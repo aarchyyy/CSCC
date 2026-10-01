@@ -1,0 +1,53 @@
+{
+  "recorded_date": "2026-10-01",
+  "source": "User relayed teacher replies in current chat",
+  "teacher_replies": [
+    "第二题没有优化，也需要跑通基线，然后我们是综合评分",
+    "以比赛账号的配置为准",
+    "理解正确",
+    "准备时间都会算进去"
+  ],
+  "confirmed": {
+    "award_scope": "Composite scoring; second task baseline required even without optimization",
+    "environment": "Competition account configuration controls",
+    "provided_package_and_baseline_alignment": "Teacher confirmed simplified third question",
+    "preparation_time": "Do not add initializer preparation to current metrics contrary to the provided script; earlier inclusion answer superseded",
+    "timing_rule": "Provided evaluator statistics are authoritative; current initializer model loading/graph capture is outside the four request metrics"
+  },
+  "remaining": "No unresolved initialization scoring formula under latest correction. Combined award requires second-task baseline; report and ranking not complete.",
+  "user_guess_not_confirmed": "Command-start timing conjecture withdrawn by latest correction; current evaluator clock controls",
+  "existing_timing_evidence": {
+    "trials": [
+      {
+        "trial": 1,
+        "graph_setup_s": 161.42605607770383,
+        "process_wall_s": 350.63140349509194
+      },
+      {
+        "trial": 2,
+        "graph_setup_s": 160.1932017649524,
+        "process_wall_s": 345.2392739779316
+      },
+      {
+        "trial": 3,
+        "graph_setup_s": 156.81505261408165,
+        "process_wall_s": 345.115897775162
+      }
+    ],
+    "graph_setup_median_s": 160.1932017649524,
+    "process_wall_median_s": 345.2392739779316,
+    "scope": "Graph setup excludes complete model loading. Evaluator process wall includes startup, loading, graphs, A/B/C, progress. Neither defines the final four metrics."
+  },
+  "frozen_main_sha256": "027d859684cdba2de8f8987db06493953cae4fc1391c66162eb44879d0788369",
+  "main_changed": false,
+  "new_performance_runs": 0,
+  "impact": "Original current-script three-run request metrics are applicable again; correct source and negative three-lane decision preserved. No proof of second-task baseline or award.",
+  "next": "Keep verified 027, no new performance experiment or default rerun. Continue learning and run second-task original public baseline on competition account; report later.",
+  "clarifications": [
+    {
+      "source": "Latest user-relayed correction in current chat",
+      "text": "那是以脚本提供的统计方式为最准，刚才我的回复有偏差",
+      "supersedes": "Earlier preparation time included reply and command-start guess"
+    }
+  ]
+}
