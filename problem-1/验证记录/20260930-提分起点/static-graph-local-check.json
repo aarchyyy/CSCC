@@ -1,0 +1,18 @@
+{
+  "status": "LOCAL_CPU_CHECKS_PASS",
+  "tests": 5,
+  "actual_hip_graph_capture_tested": false,
+  "main_submission_changed": false,
+  "sha256": {
+    "第一小题/submission/submission.py": "0556a1adb8b4ccc0b97e32169923e6896228b0005e33842bea5c3ffd1a2bf0f8",
+    "第一小题/submission/probe_static_graph.py": "bd4c8a21330da7040357ce1823daa035456a5368f77926f9bceef26029f5d394",
+    "第一小题/tests/test_static_graph_probe.py": "6f2cabeeb3486f20bf05cbc7d57475ce94c5295de038928a69fd330420975fac"
+  },
+  "checks": [
+    "tiny Qwen static vs dynamic for both token semantics and changing prompts",
+    "stable KV addresses across resets",
+    "first EOS and position update",
+    "graph loop branch with explicit CPU stub only",
+    "capacity/unprepared graph guards and first-difference reporting"
+  ]
+}

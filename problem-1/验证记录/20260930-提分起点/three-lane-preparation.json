@@ -1,0 +1,27 @@
+{
+  "status": "LOCAL_PROBE_PREPARED_REMOTE_PENDING",
+  "stable_main_sha256": "027d859684cdba2de8f8987db06493953cae4fc1391c66162eb44879d0788369",
+  "probe_sha256": "f6b945f8aa48432ec9c2954f229bd8aac86aa9618fd26f0f982cc38d3841e647",
+  "stable_snapshot": "20260930-提分起点/submission.verified-default-027d8596.py",
+  "scope": "Only three-lane development experiment; freeze verified submission; stop further performance exploration if gain is small",
+  "user_authorization": "Continue Decode; only this experiment; integrate only after correctness, three-pair benefit above observed variation and no material regression",
+  "baseline_evidence": "logs/default-full-a8kx1lz9/summary.json",
+  "thresholds": {
+    "minimum_decode_median_gain_percent": 10,
+    "minimum_each_paired_decode_gain_percent": 5,
+    "single_metric_median_regression_percent": 5,
+    "resource_spread_mib": 256
+  },
+  "control": "Same three private singleton banks resident in both two/three dispatch modes; not an original default two-bank process",
+  "local_tests": {
+    "count": 11,
+    "seconds": 1.025,
+    "log": "20260930-提分起点/three-lane-local-tests.log",
+    "scope": "CPU retained thread/replay/routing/exception/metric/gate; not HIP proof",
+    "tested_probe_sha256": "f6b945f8aa48432ec9c2954f229bd8aac86aa9618fd26f0f982cc38d3841e647"
+  },
+  "remote_execution": false,
+  "stop_if_insufficient_gain": "Keep 027; confirm final evaluation hardware/model/script/reference; prepare preserved experiment materials for later report",
+  "next_command": "python3 -u submission/probe_three_lane.py --evidence logs/default-full-a8kx1lz9/summary.json",
+  "independent_code_audit": "No blockers; frozen request math, private retained owners, gate ordering, full API clock and failure cleanup verified"
+}
