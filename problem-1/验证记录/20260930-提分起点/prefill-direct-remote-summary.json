@@ -1,0 +1,758 @@
+{
+  "status": "DIRECT_PREFILL_PROBE_PASS_NOT_OFFICIAL_SCORE",
+  "stage": "same_runner_three_paired_full_128_token_sequential_timings",
+  "scope": "One prefill K/V return candidate; unchanged existing two-lane runner/decode graphs",
+  "timing_scope": "Complete B sequential generate, 128 tokens, original TTFT/TPOT/Prefill formulas; no Decode/C score",
+  "correctness_scope": "A single/batch reference; B single/batch existing control; mixed and all-layer valid KV",
+  "interpretation": "PASS means validation/timing completed, not a performance win or official acceptance",
+  "resource_scope": "Boundary snapshots do not establish full-interval exclusive device access",
+  "sha256": {
+    "/root/private_data/第一题/(小)第一题/code/submission/probe_prefill_direct.py": "aee8ccea9be454e4b1bbd94e08bd3106cdd791b4ecf88dcd3340f9c8cb02983e",
+    "/root/private_data/第一题/(小)第一题/code/submission/probe_prefill.py": "a9e6f704551f95bce07af23b5ba2f6075b9ad31bae9a87eee27f356dd56c08d7",
+    "/root/private_data/第一题/(小)第一题/code/submission/submission.py": "e9cb3022713565de928a9f96f86275f85c01ba815bdcdcd837f4ef1fcae78edb",
+    "/root/private_data/第一题/(小)第一题/code/eval/metrics.py": "93553c5cd383e3d6cfe8d01247ec44eecb2ca6fceef834dbad7a0e263487d7f9",
+    "/root/private_data/第一题/(小)第一题/code/data/dataset_A_correctness.jsonl": "462a47891418dc9aa03e7248c05ef32ba99b7502599e9dceeb7c5f44ce923a80",
+    "/root/private_data/第一题/(小)第一题/code/data/dataset_A_reference.json": "07a3eab380ee4f31ac9ea7e4acc10b29f7bb552fe9da71950ee83c4fba535088",
+    "/root/private_data/第一题/(小)第一题/code/data/dataset_B_throughput.jsonl": "c84238385a39605c7085b241b44fe76e26c3fec4dd64e2e885fb0006c5f17b86"
+  },
+  "configuration": {
+    "TOKEN_SEMANTICS": "legacy_baseline",
+    "PREFIX_GRAPH": "1",
+    "PREFIX_GRAPH_LANES": "2",
+    "PREFIX_GRAPH_CAPACITY": "192",
+    "PREFIX_CLEAR_KV": "0"
+  },
+  "resource_snapshots": [
+    {
+      "label": "before_model_1",
+      "utc_time": "2026-09-30T16:16:39Z",
+      "returncode": 0,
+      "output": "\n============================ System Management Interface =============================\n======================================================================================\nDCU[0]\t\t: DCU use (%): 0.0\n======================================================================================\n======================================================================================\nDCU[0]\t\t: fclk clock level: 0 (1250Mhz)\nDCU[0]\t\t: mclk clock level: 0 (800Mhz)\nDCU[0]\t\t: sclk clock level: 1 (1000Mhz)\nDCU[0]\t\t: socclk clock level: 0 (971Mhz)\nDCU[0]\t\t: pcie clock level 1 (8.0GT/s, x16 308Mhz)\n======================================================================================\n======================================================================================\nDCU[0]\t\t: vram Total Memory (MiB): 16368\nDCU[0]\t\t: vram Total Used Memory (MiB): 2\n======================================================================================\n=================================== End of SMI Log ===================================\n\n",
+      "device_use_percent": 0.0,
+      "used_vram_mib": 2
+    },
+    {
+      "label": "before_model_2",
+      "utc_time": "2026-09-30T16:16:40Z",
+      "returncode": 0,
+      "output": "\n============================ System Management Interface =============================\n======================================================================================\nDCU[0]\t\t: DCU use (%): 0.0\n======================================================================================\n======================================================================================\nDCU[0]\t\t: fclk clock level: 0 (1250Mhz)\nDCU[0]\t\t: mclk clock level: 0 (800Mhz)\nDCU[0]\t\t: sclk clock level: 1 (1000Mhz)\nDCU[0]\t\t: socclk clock level: 0 (971Mhz)\nDCU[0]\t\t: pcie clock level 1 (8.0GT/s, x16 308Mhz)\n======================================================================================\n======================================================================================\nDCU[0]\t\t: vram Total Memory (MiB): 16368\nDCU[0]\t\t: vram Total Used Memory (MiB): 2\n======================================================================================\n=================================== End of SMI Log ===================================\n\n",
+      "device_use_percent": 0.0,
+      "used_vram_mib": 2
+    },
+    {
+      "label": "before_model_3",
+      "utc_time": "2026-09-30T16:16:42Z",
+      "returncode": 0,
+      "output": "\n============================ System Management Interface =============================\n======================================================================================\nDCU[0]\t\t: DCU use (%): 0.0\n======================================================================================\n======================================================================================\nDCU[0]\t\t: fclk clock level: 0 (1250Mhz)\nDCU[0]\t\t: mclk clock level: 0 (800Mhz)\nDCU[0]\t\t: sclk clock level: 1 (1000Mhz)\nDCU[0]\t\t: socclk clock level: 0 (971Mhz)\nDCU[0]\t\t: pcie clock level 1 (8.0GT/s, x16 308Mhz)\n======================================================================================\n======================================================================================\nDCU[0]\t\t: vram Total Memory (MiB): 16368\nDCU[0]\t\t: vram Total Used Memory (MiB): 2\n======================================================================================\n=================================== End of SMI Log ===================================\n\n",
+      "device_use_percent": 0.0,
+      "used_vram_mib": 2
+    },
+    {
+      "label": "after_runner_initialization",
+      "utc_time": "2026-09-30T16:19:05Z",
+      "returncode": 0,
+      "output": "\n============================ System Management Interface =============================\n======================================================================================\nDCU[0]\t\t: DCU use (%): 0.0\n======================================================================================\n======================================================================================\nDCU[0]\t\t: fclk clock level: 0 (1250Mhz)\nDCU[0]\t\t: mclk clock level: 0 (800Mhz)\nDCU[0]\t\t: sclk clock level: 3 (1250Mhz)\nDCU[0]\t\t: socclk clock level: 0 (971Mhz)\nDCU[0]\t\t: pcie clock level 1 (8.0GT/s, x16 308Mhz)\n======================================================================================\n======================================================================================\nDCU[0]\t\t: vram Total Memory (MiB): 16368\nDCU[0]\t\t: vram Total Used Memory (MiB): 5179\n======================================================================================\n=================================== End of SMI Log ===================================\n\n",
+      "device_use_percent": 0.0,
+      "used_vram_mib": 5179,
+      "device_free_bytes": 11463630848,
+      "device_total_bytes": 17163091968,
+      "allocated_bytes": 3099374080,
+      "reserved_bytes": 4102029312
+    },
+    {
+      "label": "after_output_gates_and_warmup",
+      "utc_time": "2026-09-30T16:22:21Z",
+      "returncode": 0,
+      "output": "\n============================ System Management Interface =============================\n======================================================================================\nDCU[0]\t\t: DCU use (%): 0.0\n======================================================================================\n======================================================================================\nDCU[0]\t\t: fclk clock level: 0 (1250Mhz)\nDCU[0]\t\t: mclk clock level: 0 (800Mhz)\nDCU[0]\t\t: sclk clock level: 3 (1250Mhz)\nDCU[0]\t\t: socclk clock level: 0 (971Mhz)\nDCU[0]\t\t: pcie clock level 1 (8.0GT/s, x16 308Mhz)\n======================================================================================\n======================================================================================\nDCU[0]\t\t: vram Total Memory (MiB): 16368\nDCU[0]\t\t: vram Total Used Memory (MiB): 5212\n======================================================================================\n=================================== End of SMI Log ===================================\n\n",
+      "device_use_percent": 0.0,
+      "used_vram_mib": 5212,
+      "device_free_bytes": 11428982784,
+      "device_total_bytes": 17163091968,
+      "allocated_bytes": 3099374080,
+      "reserved_bytes": 4110417920
+    },
+    {
+      "label": "after_trial_1_existing",
+      "utc_time": "2026-09-30T16:23:04Z",
+      "returncode": 0,
+      "output": "\n============================ System Management Interface =============================\n======================================================================================\nDCU[0]\t\t: DCU use (%): 0.0\n======================================================================================\n======================================================================================\nDCU[0]\t\t: fclk clock level: 0 (1250Mhz)\nDCU[0]\t\t: mclk clock level: 0 (800Mhz)\nDCU[0]\t\t: sclk clock level: 3 (1250Mhz)\nDCU[0]\t\t: socclk clock level: 0 (971Mhz)\nDCU[0]\t\t: pcie clock level 1 (8.0GT/s, x16 308Mhz)\n======================================================================================\n======================================================================================\nDCU[0]\t\t: vram Total Memory (MiB): 16368\nDCU[0]\t\t: vram Total Used Memory (MiB): 5212\n======================================================================================\n=================================== End of SMI Log ===================================\n\n",
+      "device_use_percent": 0.0,
+      "used_vram_mib": 5212,
+      "device_free_bytes": 11428982784,
+      "device_total_bytes": 17163091968,
+      "allocated_bytes": 3099374080,
+      "reserved_bytes": 4110417920
+    },
+    {
+      "label": "after_trial_1_direct_prefill",
+      "utc_time": "2026-09-30T16:23:46Z",
+      "returncode": 0,
+      "output": "\n============================ System Management Interface =============================\n======================================================================================\nDCU[0]\t\t: DCU use (%): 0.0\n======================================================================================\n======================================================================================\nDCU[0]\t\t: fclk clock level: 0 (1250Mhz)\nDCU[0]\t\t: mclk clock level: 0 (800Mhz)\nDCU[0]\t\t: sclk clock level: 3 (1250Mhz)\nDCU[0]\t\t: socclk clock level: 0 (971Mhz)\nDCU[0]\t\t: pcie clock level 1 (8.0GT/s, x16 308Mhz)\n======================================================================================\n======================================================================================\nDCU[0]\t\t: vram Total Memory (MiB): 16368\nDCU[0]\t\t: vram Total Used Memory (MiB): 5212\n======================================================================================\n=================================== End of SMI Log ===================================\n\n",
+      "device_use_percent": 0.0,
+      "used_vram_mib": 5212,
+      "device_free_bytes": 11428982784,
+      "device_total_bytes": 17163091968,
+      "allocated_bytes": 3099374080,
+      "reserved_bytes": 4110417920
+    },
+    {
+      "label": "after_trial_2_direct_prefill",
+      "utc_time": "2026-09-30T16:24:28Z",
+      "returncode": 0,
+      "output": "\n============================ System Management Interface =============================\n======================================================================================\nDCU[0]\t\t: DCU use (%): 0.0\n======================================================================================\n======================================================================================\nDCU[0]\t\t: fclk clock level: 0 (1250Mhz)\nDCU[0]\t\t: mclk clock level: 0 (800Mhz)\nDCU[0]\t\t: sclk clock level: 3 (1250Mhz)\nDCU[0]\t\t: socclk clock level: 0 (971Mhz)\nDCU[0]\t\t: pcie clock level 1 (8.0GT/s, x16 308Mhz)\n======================================================================================\n======================================================================================\nDCU[0]\t\t: vram Total Memory (MiB): 16368\nDCU[0]\t\t: vram Total Used Memory (MiB): 5212\n======================================================================================\n=================================== End of SMI Log ===================================\n\n",
+      "device_use_percent": 0.0,
+      "used_vram_mib": 5212,
+      "device_free_bytes": 11428982784,
+      "device_total_bytes": 17163091968,
+      "allocated_bytes": 3099374080,
+      "reserved_bytes": 4110417920
+    },
+    {
+      "label": "after_trial_2_existing",
+      "utc_time": "2026-09-30T16:25:09Z",
+      "returncode": 0,
+      "output": "\n============================ System Management Interface =============================\n======================================================================================\nDCU[0]\t\t: DCU use (%): 0.0\n======================================================================================\n======================================================================================\nDCU[0]\t\t: fclk clock level: 0 (1250Mhz)\nDCU[0]\t\t: mclk clock level: 0 (800Mhz)\nDCU[0]\t\t: sclk clock level: 3 (1250Mhz)\nDCU[0]\t\t: socclk clock level: 0 (971Mhz)\nDCU[0]\t\t: pcie clock level 1 (8.0GT/s, x16 308Mhz)\n======================================================================================\n======================================================================================\nDCU[0]\t\t: vram Total Memory (MiB): 16368\nDCU[0]\t\t: vram Total Used Memory (MiB): 5212\n======================================================================================\n=================================== End of SMI Log ===================================\n\n",
+      "device_use_percent": 0.0,
+      "used_vram_mib": 5212,
+      "device_free_bytes": 11428982784,
+      "device_total_bytes": 17163091968,
+      "allocated_bytes": 3099374080,
+      "reserved_bytes": 4110417920
+    },
+    {
+      "label": "after_trial_3_existing",
+      "utc_time": "2026-09-30T16:25:48Z",
+      "returncode": 0,
+      "output": "\n============================ System Management Interface =============================\n======================================================================================\nDCU[0]\t\t: DCU use (%): 0.0\n======================================================================================\n======================================================================================\nDCU[0]\t\t: fclk clock level: 0 (1250Mhz)\nDCU[0]\t\t: mclk clock level: 0 (800Mhz)\nDCU[0]\t\t: sclk clock level: 3 (1250Mhz)\nDCU[0]\t\t: socclk clock level: 0 (971Mhz)\nDCU[0]\t\t: pcie clock level 1 (8.0GT/s, x16 308Mhz)\n======================================================================================\n======================================================================================\nDCU[0]\t\t: vram Total Memory (MiB): 16368\nDCU[0]\t\t: vram Total Used Memory (MiB): 5212\n======================================================================================\n=================================== End of SMI Log ===================================\n\n",
+      "device_use_percent": 0.0,
+      "used_vram_mib": 5212,
+      "device_free_bytes": 11428982784,
+      "device_total_bytes": 17163091968,
+      "allocated_bytes": 3099374080,
+      "reserved_bytes": 4110417920
+    },
+    {
+      "label": "after_trial_3_direct_prefill",
+      "utc_time": "2026-09-30T16:26:29Z",
+      "returncode": 0,
+      "output": "\n============================ System Management Interface =============================\n======================================================================================\nDCU[0]\t\t: DCU use (%): 0.0\n======================================================================================\n======================================================================================\nDCU[0]\t\t: fclk clock level: 0 (1250Mhz)\nDCU[0]\t\t: mclk clock level: 0 (800Mhz)\nDCU[0]\t\t: sclk clock level: 3 (1250Mhz)\nDCU[0]\t\t: socclk clock level: 0 (971Mhz)\nDCU[0]\t\t: pcie clock level 1 (8.0GT/s, x16 308Mhz)\n======================================================================================\n======================================================================================\nDCU[0]\t\t: vram Total Memory (MiB): 16368\nDCU[0]\t\t: vram Total Used Memory (MiB): 5212\n======================================================================================\n=================================== End of SMI Log ===================================\n\n",
+      "device_use_percent": 0.0,
+      "used_vram_mib": 5212,
+      "device_free_bytes": 11428982784,
+      "device_total_bytes": 17163091968,
+      "allocated_bytes": 3099374080,
+      "reserved_bytes": 4110417920
+    }
+  ],
+  "graph_setup": {
+    "lanes": 2,
+    "shapes_per_lane": 191,
+    "setup_s": 119.24507982190698,
+    "capture_thread_ids": [
+      139619056219712,
+      139618810852928
+    ],
+    "lane_setup": [
+      {
+        "shapes": 191,
+        "setup_s": 63.45213586697355,
+        "reserved_before_bytes": 3292528640,
+        "reserved_after_bytes": 3695181824,
+        "free_after_bytes": 12482281472
+      },
+      {
+        "shapes": 191,
+        "setup_s": 55.71015433827415,
+        "reserved_before_bytes": 3701473280,
+        "reserved_after_bytes": 4102029312,
+        "free_after_bytes": 11463630848
+      }
+    ]
+  },
+  "environment": {
+    "torch": "2.4.1",
+    "transformers": "4.46.3",
+    "hip": "6.1.25065",
+    "device": "Z200SM_80",
+    "cpu_threads": 32,
+    "cpu_interop_threads": 32
+  },
+  "actual_requests": {
+    "A": 10,
+    "B": 10
+  },
+  "checks": [
+    {
+      "label": "A+B direct prefill prediction and all valid KV vs existing",
+      "requests": 20,
+      "status": "PASS"
+    },
+    {
+      "label": "A direct single/reference",
+      "requests": 10,
+      "status": "PASS"
+    },
+    {
+      "label": "A direct batch/reference",
+      "requests": 10,
+      "status": "PASS"
+    },
+    {
+      "label": "B existing singleton live control",
+      "requests": 10,
+      "status": "PASS"
+    },
+    {
+      "label": "B direct single/existing",
+      "requests": 10,
+      "status": "PASS"
+    },
+    {
+      "label": "B direct batch/existing",
+      "requests": 10,
+      "status": "PASS"
+    },
+    {
+      "label": "mixed/repeated 1 tokens",
+      "requests": 5,
+      "status": "PASS"
+    },
+    {
+      "label": "mixed/repeated 3 tokens",
+      "requests": 5,
+      "status": "PASS"
+    },
+    {
+      "label": "mixed/repeated 16 tokens",
+      "requests": 5,
+      "status": "PASS"
+    },
+    {
+      "label": "timing 1 existing",
+      "requests": 10,
+      "status": "PASS"
+    },
+    {
+      "label": "timing 1 direct_prefill",
+      "requests": 10,
+      "status": "PASS"
+    },
+    {
+      "label": "timing 2 direct_prefill",
+      "requests": 10,
+      "status": "PASS"
+    },
+    {
+      "label": "timing 2 existing",
+      "requests": 10,
+      "status": "PASS"
+    },
+    {
+      "label": "timing 3 existing",
+      "requests": 10,
+      "status": "PASS"
+    },
+    {
+      "label": "timing 3 direct_prefill",
+      "requests": 10,
+      "status": "PASS"
+    }
+  ],
+  "coverage": [
+    {
+      "label": "A batch=False",
+      "direct_calls": 280
+    },
+    {
+      "label": "A batch=True",
+      "direct_calls": 280
+    },
+    {
+      "label": "B batch=False",
+      "direct_calls": 280
+    },
+    {
+      "label": "B batch=True",
+      "direct_calls": 280
+    },
+    {
+      "label": "mixed 1",
+      "direct_calls": 140
+    },
+    {
+      "label": "mixed 3",
+      "direct_calls": 140
+    },
+    {
+      "label": "mixed 16",
+      "direct_calls": 140
+    }
+  ],
+  "measurements": [
+    {
+      "trial": 1,
+      "mode": "existing",
+      "requests": 10,
+      "direct_calls": 0,
+      "output_tokens": 1280,
+      "ttft_ms": 80.65924132242799,
+      "tpot_ms": 32.49363918293966,
+      "prefill_tokens_per_sec": 130.17727203789588,
+      "per_request": [
+        {
+          "prompt_len": 8,
+          "output_tokens": 128,
+          "ttft_s": 0.11442580819129944,
+          "total_s": 4.140869616996497
+        },
+        {
+          "prompt_len": 11,
+          "output_tokens": 128,
+          "ttft_s": 0.06899272697046399,
+          "total_s": 4.330728884786367
+        },
+        {
+          "prompt_len": 11,
+          "output_tokens": 128,
+          "ttft_s": 0.09715720685198903,
+          "total_s": 4.180767796002328
+        },
+        {
+          "prompt_len": 10,
+          "output_tokens": 128,
+          "ttft_s": 0.04873569309711456,
+          "total_s": 4.393586157821119
+        },
+        {
+          "prompt_len": 12,
+          "output_tokens": 128,
+          "ttft_s": 0.09581089112907648,
+          "total_s": 4.230327517259866
+        },
+        {
+          "prompt_len": 15,
+          "output_tokens": 128,
+          "ttft_s": 0.07406577188521624,
+          "total_s": 4.331534801982343
+        },
+        {
+          "prompt_len": 12,
+          "output_tokens": 128,
+          "ttft_s": 0.07538014790043235,
+          "total_s": 4.244795635808259
+        },
+        {
+          "prompt_len": 10,
+          "output_tokens": 128,
+          "ttft_s": 0.08135219058021903,
+          "total_s": 4.089210321661085
+        },
+        {
+          "prompt_len": 8,
+          "output_tokens": 128,
+          "ttft_s": 0.06777763972058892,
+          "total_s": 4.0714681930840015
+        },
+        {
+          "prompt_len": 8,
+          "output_tokens": 128,
+          "ttft_s": 0.08289433689787984,
+          "total_s": 4.385161641985178
+        }
+      ]
+    },
+    {
+      "trial": 1,
+      "mode": "direct_prefill",
+      "requests": 10,
+      "direct_calls": 280,
+      "output_tokens": 1280,
+      "ttft_ms": 67.87666650488973,
+      "tpot_ms": 31.997822522680504,
+      "prefill_tokens_per_sec": 154.69233450413475,
+      "per_request": [
+        {
+          "prompt_len": 8,
+          "output_tokens": 128,
+          "ttft_s": 0.11543734511360526,
+          "total_s": 4.173563885036856
+        },
+        {
+          "prompt_len": 11,
+          "output_tokens": 128,
+          "ttft_s": 0.04781051492318511,
+          "total_s": 4.329416047781706
+        },
+        {
+          "prompt_len": 11,
+          "output_tokens": 128,
+          "ttft_s": 0.04842487396672368,
+          "total_s": 4.170235774945468
+        },
+        {
+          "prompt_len": 10,
+          "output_tokens": 128,
+          "ttft_s": 0.09939334122464061,
+          "total_s": 4.309295095037669
+        },
+        {
+          "prompt_len": 12,
+          "output_tokens": 128,
+          "ttft_s": 0.04637391027063131,
+          "total_s": 4.2199038760736585
+        },
+        {
+          "prompt_len": 15,
+          "output_tokens": 128,
+          "ttft_s": 0.04792746575549245,
+          "total_s": 4.091546076815575
+        },
+        {
+          "prompt_len": 12,
+          "output_tokens": 128,
+          "ttft_s": 0.07762625208124518,
+          "total_s": 4.287780445069075
+        },
+        {
+          "prompt_len": 10,
+          "output_tokens": 128,
+          "ttft_s": 0.09389759693294764,
+          "total_s": 4.071528252679855
+        },
+        {
+          "prompt_len": 8,
+          "output_tokens": 128,
+          "ttft_s": 0.057070559822022915,
+          "total_s": 3.9416138879023492
+        },
+        {
+          "prompt_len": 8,
+          "output_tokens": 128,
+          "ttft_s": 0.04480480495840311,
+          "total_s": 4.041096152737737
+        }
+      ]
+    },
+    {
+      "trial": 2,
+      "mode": "direct_prefill",
+      "requests": 10,
+      "direct_calls": 280,
+      "output_tokens": 1280,
+      "ttft_ms": 73.97263096645474,
+      "tpot_ms": 31.651869276902293,
+      "prefill_tokens_per_sec": 141.9443902807994,
+      "per_request": [
+        {
+          "prompt_len": 8,
+          "output_tokens": 128,
+          "ttft_s": 0.10879823984578252,
+          "total_s": 4.119182182010263
+        },
+        {
+          "prompt_len": 11,
+          "output_tokens": 128,
+          "ttft_s": 0.04674897016957402,
+          "total_s": 4.110899673309177
+        },
+        {
+          "prompt_len": 11,
+          "output_tokens": 128,
+          "ttft_s": 0.07554678618907928,
+          "total_s": 4.232204731088132
+        },
+        {
+          "prompt_len": 10,
+          "output_tokens": 128,
+          "ttft_s": 0.04831366566941142,
+          "total_s": 4.118351239711046
+        },
+        {
+          "prompt_len": 12,
+          "output_tokens": 128,
+          "ttft_s": 0.07511194283142686,
+          "total_s": 4.377909971866757
+        },
+        {
+          "prompt_len": 15,
+          "output_tokens": 128,
+          "ttft_s": 0.07614492997527122,
+          "total_s": 4.205276181921363
+        },
+        {
+          "prompt_len": 12,
+          "output_tokens": 128,
+          "ttft_s": 0.07617015019059181,
+          "total_s": 3.8864018162712455
+        },
+        {
+          "prompt_len": 10,
+          "output_tokens": 128,
+          "ttft_s": 0.09121965616941452,
+          "total_s": 4.057346620131284
+        },
+        {
+          "prompt_len": 8,
+          "output_tokens": 128,
+          "ttft_s": 0.07739781588315964,
+          "total_s": 4.3096121000126
+        },
+        {
+          "prompt_len": 8,
+          "output_tokens": 128,
+          "ttft_s": 0.06427415274083614,
+          "total_s": 3.83693446777761
+        }
+      ]
+    },
+    {
+      "trial": 2,
+      "mode": "existing",
+      "requests": 10,
+      "direct_calls": 0,
+      "output_tokens": 1280,
+      "ttft_ms": 67.0715858694166,
+      "tpot_ms": 31.154115311437636,
+      "prefill_tokens_per_sec": 156.54915362285786,
+      "per_request": [
+        {
+          "prompt_len": 8,
+          "output_tokens": 128,
+          "ttft_s": 0.11400216026231647,
+          "total_s": 4.151855227071792
+        },
+        {
+          "prompt_len": 11,
+          "output_tokens": 128,
+          "ttft_s": 0.04895209800451994,
+          "total_s": 4.299091239925474
+        },
+        {
+          "prompt_len": 11,
+          "output_tokens": 128,
+          "ttft_s": 0.07129500433802605,
+          "total_s": 4.249530704226345
+        },
+        {
+          "prompt_len": 10,
+          "output_tokens": 128,
+          "ttft_s": 0.09938450204208493,
+          "total_s": 3.9338727979920805
+        },
+        {
+          "prompt_len": 12,
+          "output_tokens": 128,
+          "ttft_s": 0.07880941219627857,
+          "total_s": 3.9293761397711933
+        },
+        {
+          "prompt_len": 15,
+          "output_tokens": 128,
+          "ttft_s": 0.047764122020453215,
+          "total_s": 3.9870023340918124
+        },
+        {
+          "prompt_len": 12,
+          "output_tokens": 128,
+          "ttft_s": 0.0477611618116498,
+          "total_s": 4.080240604002029
+        },
+        {
+          "prompt_len": 10,
+          "output_tokens": 128,
+          "ttft_s": 0.046306645963341,
+          "total_s": 3.8631378328427672
+        },
+        {
+          "prompt_len": 8,
+          "output_tokens": 128,
+          "ttft_s": 0.047312343027442694,
+          "total_s": 4.044510358013213
+        },
+        {
+          "prompt_len": 8,
+          "output_tokens": 128,
+          "ttft_s": 0.06912840902805328,
+          "total_s": 4.009366219397634
+        }
+      ]
+    },
+    {
+      "trial": 3,
+      "mode": "existing",
+      "requests": 10,
+      "direct_calls": 0,
+      "output_tokens": 1280,
+      "ttft_ms": 67.4768328666687,
+      "tpot_ms": 29.658517741336254,
+      "prefill_tokens_per_sec": 155.60896316440258,
+      "per_request": [
+        {
+          "prompt_len": 8,
+          "output_tokens": 128,
+          "ttft_s": 0.11473852815106511,
+          "total_s": 3.831009055953473
+        },
+        {
+          "prompt_len": 11,
+          "output_tokens": 128,
+          "ttft_s": 0.04758373321965337,
+          "total_s": 3.772537365090102
+        },
+        {
+          "prompt_len": 11,
+          "output_tokens": 128,
+          "ttft_s": 0.0818494027480483,
+          "total_s": 3.8812735197134316
+        },
+        {
+          "prompt_len": 10,
+          "output_tokens": 128,
+          "ttft_s": 0.09620614210143685,
+          "total_s": 3.9310865560546517
+        },
+        {
+          "prompt_len": 12,
+          "output_tokens": 128,
+          "ttft_s": 0.04630124615505338,
+          "total_s": 3.809192538727075
+        },
+        {
+          "prompt_len": 15,
+          "output_tokens": 128,
+          "ttft_s": 0.04617298720404506,
+          "total_s": 3.8250612132251263
+        },
+        {
+          "prompt_len": 12,
+          "output_tokens": 128,
+          "ttft_s": 0.06974254827946424,
+          "total_s": 3.8599673020653427
+        },
+        {
+          "prompt_len": 10,
+          "output_tokens": 128,
+          "ttft_s": 0.0466799340210855,
+          "total_s": 4.030530496966094
+        },
+        {
+          "prompt_len": 8,
+          "output_tokens": 128,
+          "ttft_s": 0.07969411974772811,
+          "total_s": 3.8713731789030135
+        },
+        {
+          "prompt_len": 8,
+          "output_tokens": 128,
+          "ttft_s": 0.045799687039107084,
+          "total_s": 3.8256398108787835
+        }
+      ]
+    },
+    {
+      "trial": 3,
+      "mode": "direct_prefill",
+      "requests": 10,
+      "direct_calls": 280,
+      "output_tokens": 1280,
+      "ttft_ms": 77.34236884862185,
+      "tpot_ms": 31.67239977628924,
+      "prefill_tokens_per_sec": 135.76000006608407,
+      "per_request": [
+        {
+          "prompt_len": 8,
+          "output_tokens": 128,
+          "ttft_s": 0.11143714701756835,
+          "total_s": 3.9893913958221674
+        },
+        {
+          "prompt_len": 11,
+          "output_tokens": 128,
+          "ttft_s": 0.09301768988370895,
+          "total_s": 4.1837268942035735
+        },
+        {
+          "prompt_len": 11,
+          "output_tokens": 128,
+          "ttft_s": 0.08854311378672719,
+          "total_s": 3.8611938478425145
+        },
+        {
+          "prompt_len": 10,
+          "output_tokens": 128,
+          "ttft_s": 0.07087424537166953,
+          "total_s": 3.9156626211479306
+        },
+        {
+          "prompt_len": 12,
+          "output_tokens": 128,
+          "ttft_s": 0.06954506924375892,
+          "total_s": 4.046796611044556
+        },
+        {
+          "prompt_len": 15,
+          "output_tokens": 128,
+          "ttft_s": 0.10440388787537813,
+          "total_s": 4.570226316805929
+        },
+        {
+          "prompt_len": 12,
+          "output_tokens": 128,
+          "ttft_s": 0.048425993882119656,
+          "total_s": 4.296533762011677
+        },
+        {
+          "prompt_len": 10,
+          "output_tokens": 128,
+          "ttft_s": 0.0495739271864295,
+          "total_s": 4.075083776842803
+        },
+        {
+          "prompt_len": 8,
+          "output_tokens": 128,
+          "ttft_s": 0.06899219611659646,
+          "total_s": 4.221358151175082
+        },
+        {
+          "prompt_len": 8,
+          "output_tokens": 128,
+          "ttft_s": 0.06861041812226176,
+          "total_s": 4.154122025240213
+        }
+      ]
+    }
+  ],
+  "buffer_identity_unchanged": true,
+  "medians": {
+    "existing": {
+      "ttft_ms": 67.4768328666687,
+      "tpot_ms": 31.154115311437636,
+      "prefill_tokens_per_sec": 155.60896316440258
+    },
+    "direct_prefill": {
+      "ttft_ms": 73.97263096645474,
+      "tpot_ms": 31.67239977628924,
+      "prefill_tokens_per_sec": 141.9443902807994
+    }
+  },
+  "paired_differences": [
+    {
+      "trial": 1,
+      "ttft_ms": -12.782574817538261,
+      "tpot_ms": -0.4958166602591554,
+      "prefill_tokens_per_sec": 24.515062466238874
+    },
+    {
+      "trial": 2,
+      "ttft_ms": 6.90104509703815,
+      "tpot_ms": 0.497753965464657,
+      "prefill_tokens_per_sec": -14.604763342058448
+    },
+    {
+      "trial": 3,
+      "ttft_ms": 9.865535981953144,
+      "tpot_ms": 2.013882034952985,
+      "prefill_tokens_per_sec": -19.848963098318507
+    }
+  ]
+}

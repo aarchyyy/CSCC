@@ -1,0 +1,378 @@
+"""Bounded batching. Default TOKEN_SEMANTICS=legacy_baseline preserves the
+published baseline's omitted-first-token convention (including first EOS).
+Set standard only with an independently agreed reference. Both interfaces use
+the SAME generator. No vLLM/flash_attn extension; PyTorch math SDPA only.
+Near-tied batched predictions can defer a request to the same singleton
+generator. This numerical guard is empirical, not a bound on rounding error.
+PREFIX_GRAPH=1 selects exact singleton generation through prefix-shaped graphs;
+unsupported lengths use dynamic singleton generation. Capture is initialization
+work, separately reported; request timing includes cache reset and execution.
+PREFIX_CLEAR_KV defaults to 1; 0 is a development ablation that resets metadata
+only. Every visible KV position is overwritten before attention reads it.
+"""
+from __future__ import annotations
+import math
+import os
+import time
+from typing import Dict, List
+import torch
+from torch.nn.attention import SDPBackend, sdpa_kernel
+from transformers import AutoModelForCausalLM, AutoTokenizer
+from transformers.cache_utils import Cache, DynamicCache, StaticCache
+
+
+class ExactPrefixCache(Cache):
+    def __init__(self, storage):
+        super().__init__()
+        self.storage = storage
+        self.past_length = self.visible_length = 0
+
+    def prepare(self, past_length, visible_length):
+        if not 0 <= past_length < visible_length <= self.storage.max_cache_len:
+            raise ValueError('Invalid prefix cache lengths')
+        self.past_length, self.visible_length = past_length, visible_length
+
+    def get_seq_length(self, layer_idx=0):
+        return self.past_length
+
+    def get_max_cache_shape(self):
+        return self.storage.max_cache_len
+
+    def update(self, key_states, value_states, layer_idx, cache_kwargs=None):
+        k, v = self.storage.update(key_states, value_states, layer_idx, cache_kwargs)
+        return (k[:, :, :self.visible_length, :].contiguous(),
+                v[:, :, :self.visible_length, :].contiguous())
+
+    def reset(self, clear=True):
+        if clear:
+            self.storage.reset()
+        self.past_length = self.visible_length = 0
+
+
+class ExactPrefixGraph:
+    @torch.inference_mode()
+    def __init__(self, runner, capacity, clear_kv=True):
+        self.runner, self.model, self.device = runner, runner.model, runner.device
+        if getattr(self.model.config, 'sliding_window', None) is not None:
+            raise ValueError('Prefix graph requires full attention')
+        if type(capacity) is not int or not 2 <= capacity <= self.model.config.max_position_embeddings:
+            raise ValueError('Invalid PREFIX_GRAPH_CAPACITY')
+        self.capacity = capacity
+        if type(clear_kv) is not bool:
+            raise TypeError('clear_kv must be bool')
+        self.clear_kv = clear_kv
+        storage = StaticCache(self.model.config, batch_size=1, max_cache_len=capacity,
+                              device=self.device, dtype=next(self.model.parameters()).dtype)
+        self.cache = ExactPrefixCache(storage)
+        self.token = torch.zeros((1, 1), dtype=torch.long, device=self.device)
+        self.position = torch.zeros(1, dtype=torch.long, device=self.device)
+        self.graphs = {}
+
+    def _step(self, past_length):
+        self.cache.prepare(past_length, past_length + 1)
+        out = self.model(input_ids=self.token, attention_mask=None,
+                         position_ids=self.position.view(1, 1),
+                         cache_position=self.position, past_key_values=self.cache,
+                         use_cache=True, num_logits_to_keep=1)
+        self.token.copy_(out.logits[:, -1:].argmax(-1))
+        self.position.add_(1)
+
+    def memory_info(self):
+        index = self.device.index if self.device.index is not None else torch.cuda.current_device()
+        return torch.cuda.mem_get_info(index)
+
+    @torch.inference_mode()
+    def capture(self):
+        if self.device.type != 'cuda':
+            raise RuntimeError('Graph capture requires DCU')
+        self.runner._sync()
+        start = time.perf_counter()
+        reserved_before = torch.cuda.memory_reserved()
+        side = torch.cuda.Stream()
+        side.wait_stream(torch.cuda.current_stream())
+        # Cover the configured context range, irrespective of prompts/datasets.
+        for pos in range(1, self.capacity):
+            if self.memory_info()[0] < 1024 ** 3:
+                raise RuntimeError(f'Prefix graph memory budget reached after {len(self.graphs)} shapes')
+            with torch.cuda.stream(side), sdpa_kernel(SDPBackend.MATH):
+                for _ in range(3):
+                    self.position.fill_(pos)
+                    self.token.zero_()
+                    self._step(pos)
+                self.position.fill_(pos)
+                self.token.zero_()
+            side.synchronize()
+            graph = torch.cuda.CUDAGraph()
+            with sdpa_kernel(SDPBackend.MATH), torch.cuda.graph(graph, stream=side):
+                self._step(pos)
+            side.synchronize()
+            self.graphs[pos] = graph
+            if pos == 1 or pos % 32 == 0 or pos == self.capacity - 1:
+                print(f'Prefix graph setup: {pos}/{self.capacity - 1} shapes', flush=True)
+        self.runner._sync()
+        self.setup = dict(shapes=len(self.graphs), setup_s=time.perf_counter() - start,
+                          reserved_before_bytes=reserved_before,
+                          reserved_after_bytes=torch.cuda.memory_reserved(),
+                          free_after_bytes=self.memory_info()[0])
+        print(f'PREFIX GRAPH INITIALIZATION: {self.setup}', flush=True)
+
+    def supports(self, encoded, max_new_tokens):
+        steps = max_new_tokens - (self.runner.semantics == 'standard')
+        return max_new_tokens > 0 and bool(encoded) and len(encoded) + steps <= self.capacity
+
+    @torch.inference_mode()
+    def generate_encoded(self, encoded, max_new_tokens):
+        if not self.supports(encoded, max_new_tokens):
+            raise ValueError('Request exceeds prefix graph capacity')
+        width = len(encoded)
+        steps = max_new_tokens - (self.runner.semantics == 'standard')
+        if any(pos not in self.graphs for pos in range(width, width + steps)):
+            raise RuntimeError('Prefix graph initialization is incomplete')
+        ids = torch.tensor([encoded], dtype=torch.long, device=self.device)
+        positions = torch.arange(width, device=self.device)
+        self.runner._sync()
+        start = time.perf_counter()
+        # With clearing disabled, prefill overwrites [0, width) in every
+        # layer, then each decode writes its new position before returning
+        # the exact visible prefix. Stale slots are outside attention's input.
+        self.cache.reset(clear=self.clear_kv)
+        self.cache.prepare(0, width)
+        with sdpa_kernel(SDPBackend.MATH):
+            out = self.model(input_ids=ids, attention_mask=None,
+                             position_ids=positions.unsqueeze(0), cache_position=positions,
+                             past_key_values=self.cache, use_cache=True, num_logits_to_keep=1)
+            self.token.copy_(out.logits[:, -1:].argmax(-1))
+            self.position.fill_(width)
+            del out
+            self.runner._sync()
+            ttft = time.perf_counter() - start
+            tokens = []
+            if self.runner.semantics == 'standard':
+                tokens.append(int(self.token.item()))
+            for step in range(steps):
+                if tokens and tokens[-1] == self.runner.tokenizer.eos_token_id:
+                    break
+                self.graphs[width + step].replay()
+                tokens.append(int(self.token.item()))
+            self.runner._sync()
+            total = time.perf_counter() - start
+        return dict(tokens=tokens, text=self.runner.tokenizer.decode(tokens, skip_special_tokens=True),
+                    prompt_len=width, ttft_s=ttft, total_s=total)
+
+
+class BatchedGreedyRunner:
+    def __init__(self, model_id: str):
+        self.semantics = os.environ.get("TOKEN_SEMANTICS", "legacy_baseline")
+        if self.semantics not in ("legacy_baseline", "standard"):
+            raise ValueError("TOKEN_SEMANTICS must be legacy_baseline or standard")
+        self.max_batch_size = int(os.environ.get("MAX_BATCH_SIZE", "4"))
+        self.max_batch_tokens = int(os.environ.get("MAX_BATCH_TOKENS", "4096"))
+        self.batch_replay = os.environ.get("BATCH_REPLAY", "1") == "1"
+        self.replay_rtol = float(os.environ.get("BATCH_REPLAY_RTOL", "0.002"))
+        self.replay_log = os.environ.get("BATCH_REPLAY_LOG", "0") == "1"
+        if not math.isfinite(self.replay_rtol) or self.replay_rtol < 0:
+            raise ValueError("BATCH_REPLAY_RTOL must be finite and non-negative")
+        if min(self.max_batch_size, self.max_batch_tokens) < 1:
+            raise ValueError("Batch limits must be positive integers")
+        if not torch.cuda.is_available() or torch.version.hip is None:
+            raise RuntimeError("This submission requires a working HIP/DCU PyTorch runtime")
+        self.device = torch.device("cuda")
+        self.tokenizer = AutoTokenizer.from_pretrained(model_id, trust_remote_code=True)
+        self.tokenizer.padding_side = "left"
+        if self.tokenizer.pad_token_id is None:
+            if self.tokenizer.eos_token_id is None:
+                raise ValueError("Tokenizer requires a pad or EOS token")
+            self.tokenizer.pad_token_id = self.tokenizer.eos_token_id
+        self.model = AutoModelForCausalLM.from_pretrained(
+            model_id, torch_dtype=torch.float16, trust_remote_code=True,
+            attn_implementation="sdpa",
+        ).to(self.device).eval()
+        self.prefix_graph = None
+        if os.environ.get('PREFIX_GRAPH', '0') == '1':
+            capacity = int(os.environ.get('PREFIX_GRAPH_CAPACITY', '192'))
+            clear = os.environ.get('PREFIX_CLEAR_KV', '1')
+            if clear not in ('0', '1'):
+                raise ValueError('PREFIX_CLEAR_KV must be 0 or 1')
+            self.prefix_graph = ExactPrefixGraph(self, capacity, clear_kv=clear == '1')
+            self.prefix_graph.capture()
+        print(f"Runner: PyTorch math SDPA; semantics={self.semantics}; "
+              f"max_batch_size={self.max_batch_size}; "
+              f"max_batch_tokens={self.max_batch_tokens}; "
+              f"batch_replay={self.batch_replay}; replay_rtol={self.replay_rtol}; "
+              f"prefix_graph={self.prefix_graph is not None}; "
+              f"prefix_clear_kv={getattr(self.prefix_graph, 'clear_kv', None)}", flush=True)
+
+    def _sync(self):
+        if self.device.type == "cuda":
+            torch.cuda.synchronize(self.device)
+
+    def generate(self, prompt: str, max_new_tokens: int = 128) -> Dict:
+        return self.generate_batch([prompt], max_new_tokens)[0]
+
+    @torch.inference_mode()
+    def generate_batch(self, prompts: List[str], max_new_tokens: int = 128) -> List[Dict]:
+        if type(max_new_tokens) is not int or max_new_tokens < 0:
+            raise ValueError("max_new_tokens must be a non-negative integer")
+        if not prompts:
+            return []
+        if not all(isinstance(p, str) for p in prompts):
+            raise TypeError("prompts must contain strings")
+        self.last_batch_stats = dict(requests=len(prompts), replayed=0,
+                                     prefill_replays=0, decode_replays=0)
+        encoded = self.tokenizer(prompts, padding=False)["input_ids"]
+        if any(not ids for ids in encoded):
+            raise ValueError("Empty token sequences are unsupported; supply a nonempty prompt")
+        graph = getattr(self, 'prefix_graph', None)
+        if graph is not None:
+            # Shared graph/cache state is single-request. Never change its batch
+            # shape or attempt a speculative batch before singleton generation.
+            results = []
+            self.last_batch_stats.update(graph_requests=0, dynamic_single_requests=0)
+            for ids in encoded:
+                if graph.supports(ids, max_new_tokens):
+                    result = graph.generate_encoded(ids, max_new_tokens)
+                    self.last_batch_stats['graph_requests'] += 1
+                else:
+                    result = self._generate_chunk([ids], max_new_tokens)[0]
+                    self.last_batch_stats['dynamic_single_requests'] += 1
+                results.append(result)
+            if self.replay_log and len(prompts) > 1:
+                print(f'Generation paths: {self.last_batch_stats}', flush=True)
+            return results
+        ordered = sorted(enumerate(encoded), key=lambda row: len(row[1]))
+        results = [None] * len(prompts)
+        chunk = []
+        extra = max_new_tokens + (self.semantics == "legacy_baseline")
+
+        def flush():
+            if chunk:
+                generated = self._generate_chunk([ids for _, ids in chunk], max_new_tokens)
+                for (index, _), result in zip(chunk, generated):
+                    results[index] = result
+
+        for row in ordered:
+            # Bound padded inputs + generated tokens. A singleton may exceed the
+            # budget; this is a batching limit, not a guarantee against OOM.
+            cost = (len(chunk) + 1) * (len(row[1]) + extra)
+            if chunk and (len(chunk) >= self.max_batch_size or cost > self.max_batch_tokens):
+                flush()
+                chunk = []
+            chunk.append(row)
+        flush()
+        if getattr(self, "replay_log", False) and len(prompts) > 1:
+            print(f"Batch replay: {self.last_batch_stats}", flush=True)
+        return results
+
+    def _generate_chunk(self, encoded: List[List[int]], max_new_tokens: int) -> List[Dict]:
+        lengths = [int(len(ids)) for ids in encoded]
+        n = len(encoded)
+        tokens = [[] for _ in encoded]
+        if max_new_tokens == 0:
+            return [dict(tokens=[], text="", prompt_len=length, ttft_s=0.0, total_s=0.0)
+                    for length in lengths]
+        width = max(lengths)
+        pad = self.tokenizer.pad_token_id
+        ids = torch.tensor([[pad] * (width - len(row)) + row for row in encoded],
+                           dtype=torch.long, device=self.device)
+        mask = torch.tensor([[0] * (width - len(row)) + [1] * len(row) for row in encoded],
+                            dtype=torch.long, device=self.device)
+        positions = mask.cumsum(-1) - 1
+        positions.masked_fill_(mask == 0, 0)
+        # Allocate once: decode uses views instead of concatenating a growing
+        # attention mask and reducing its rows on every generated token.
+        mask_buffer = torch.ones((n, width + max_new_tokens), dtype=mask.dtype,
+                                 device=self.device)
+        mask_buffer[:, :width] = mask
+        decode_positions = torch.tensor(lengths, dtype=torch.long,
+                                        device=self.device).unsqueeze(-1)
+        prefill_cache_position = torch.arange(width, device=self.device)
+        decode_cache_position = torch.tensor([width], device=self.device)
+        done = [False] * n
+        deferred = [False] * n
+        guarded = self.batch_replay and n > 1
+        completed_at = [None] * n
+        eos = self.tokenizer.eos_token_id
+
+        def record(next_ids, logits, append=True, prefill=False):
+            # One device-to-host transfer per step, not one .item() per row.
+            if guarded:
+                top2 = logits[:, -1, :].topk(2, dim=-1).values.float()
+                scale = top2.abs().amax(-1).clamp_min(1.0)
+                ambiguous = (top2[:, 0] - top2[:, 1]) <= self.replay_rtol * scale
+                values = torch.stack((next_ids.squeeze(-1), ambiguous.long()), -1).tolist()
+            else:
+                values = [(tok, False) for tok in next_ids.squeeze(-1).tolist()]
+            elapsed = time.perf_counter() - start
+            for i, (tok, ambiguous) in enumerate(values):
+                if not done[i]:
+                    if ambiguous:
+                        # Stop trusting this row immediately. Rebuild its entire
+                        # cache from the original prompt as a singleton below;
+                        # slicing the batched cache would retain numerical drift.
+                        deferred[i] = done[i] = True
+                        self.last_batch_stats['replayed'] += 1
+                        phase = 'prefill_replays' if prefill else 'decode_replays'
+                        self.last_batch_stats[phase] += 1
+                        continue
+                    if not append:
+                        continue
+                    tokens[i].append(int(tok))
+                    if tok == eos:
+                        done[i] = True
+                        completed_at[i] = elapsed
+
+        self._sync()
+        start = time.perf_counter()
+        with sdpa_kernel(SDPBackend.MATH):
+            out = self.model(input_ids=ids, attention_mask=mask,
+                             position_ids=positions, use_cache=True,
+                             past_key_values=DynamicCache(),
+                             cache_position=prefill_cache_position,
+                             num_logits_to_keep=1)
+            past = out.past_key_values
+            next_ids = out.logits[:, -1:].argmax(-1)
+            self._sync()
+            ttft = time.perf_counter() - start
+            if self.semantics == "standard":
+                record(next_ids, out.logits, prefill=True)
+                steps = max_new_tokens - 1
+            else:
+                # Explicit compatibility with the supplied reference, not a silent
+                # modification of baseline or reference and not reference replay.
+                if guarded:
+                    record(next_ids, out.logits, append=False, prefill=True)
+                steps = max_new_tokens
+            for step in range(steps):
+                if all(done):
+                    break
+                out = self.model(input_ids=next_ids,
+                                 attention_mask=mask_buffer[:, :width + step + 1],
+                                 position_ids=decode_positions, past_key_values=past,
+                                 cache_position=decode_cache_position,
+                                 use_cache=True, num_logits_to_keep=1)
+                past = out.past_key_values
+                next_ids = out.logits[:, -1:].argmax(-1)
+                record(next_ids, out.logits)
+                decode_positions.add_(1)
+                decode_cache_position.add_(1)
+            self._sync()
+            elapsed = time.perf_counter() - start
+        results = [dict(tokens=row, text=self.tokenizer.decode(row, skip_special_tokens=True),
+                     prompt_len=lengths[i], ttft_s=float(ttft),
+                     total_s=float(completed_at[i] if completed_at[i] is not None else elapsed))
+                for i, row in enumerate(tokens)]
+        # Free the batched KV cache before singleton replay. Both interfaces use
+        # this same method. No sample IDs, references, or stored answers are used.
+        del out, past
+        for i, retry in enumerate(deferred):
+            if retry:
+                replay_start = time.perf_counter() - start
+                replacement = self._generate_chunk([encoded[i]], max_new_tokens)[0]
+                replacement['ttft_s'] += replay_start
+                replacement['total_s'] = time.perf_counter() - start
+                results[i] = replacement
+        return results
+
+
+def create_runner(model_id: str):
+    return BatchedGreedyRunner(model_id)

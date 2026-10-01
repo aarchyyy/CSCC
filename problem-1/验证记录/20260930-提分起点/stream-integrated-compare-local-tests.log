@@ -1,0 +1,76 @@
+test_diagnosis_collects_token_failures_and_continues_isolation (__main__.StreamGraphProbeTests.test_diagnosis_collects_token_failures_and_continues_isolation) ... STREAM BUFFERS DISJOINT: True
+diagnostic main-thread lane 0: PASS 2/2
+diagnostic main-thread lane 1: [{"row": 0, "first_difference": 0, "expected_length": 16, "actual_length": 16, "expected": [1, 15, 1], "actual": [-1, -1, -1]}, {"row": 1, "first_difference": 0, "expected_length": 6, "actual_length": 16, "expected": [9, 27, 14], "actual": [-1, -1, -1]}]
+diagnostic worker-thread SERIAL lane 0: PASS 2/2
+diagnostic worker-thread SERIAL lane 1: [{"row": 0, "first_difference": 0, "expected_length": 16, "actual_length": 16, "expected": [1, 15, 1], "actual": [-1, -1, -1]}, {"row": 1, "first_difference": 0, "expected_length": 6, "actual_length": 16, "expected": [9, 27, 14], "actual": [-1, -1, -1]}]
+diagnostic PARALLEL eager trial 1: [{"row": 1, "first_difference": 0, "expected_length": 6, "actual_length": 16, "expected": [9, 27, 14], "actual": [-1, -1, -1]}]
+diagnostic PARALLEL eager trial 2: [{"row": 1, "first_difference": 0, "expected_length": 6, "actual_length": 16, "expected": [9, 27, 14], "actual": [-1, -1, -1]}]
+diagnostic PARALLEL graph trial 1: [{"row": 1, "first_difference": 0, "expected_length": 6, "actual_length": 16, "expected": [9, 27, 14], "actual": [-1, -1, -1]}]
+diagnostic PARALLEL graph trial 2: [{"row": 1, "first_difference": 0, "expected_length": 6, "actual_length": 16, "expected": [9, 27, 14], "actual": [-1, -1, -1]}]
+diagnostic SERIAL prefill/PARALLEL decode trial 1: PASS 2/2
+diagnostic SERIAL prefill/PARALLEL decode trial 2: PASS 2/2
+diagnostic post-concurrency lane 0: PASS 2/2
+diagnostic post-concurrency lane 1: [{"row": 0, "first_difference": 0, "expected_length": 16, "actual_length": 16, "expected": [1, 15, 1], "actual": [-1, -1, -1]}, {"row": 1, "first_difference": 0, "expected_length": 6, "actual_length": 16, "expected": [9, 27, 14], "actual": [-1, -1, -1]}]
+STREAM_DIAGNOSIS {"diagnostic main-thread lane 0": "PASS", "diagnostic main-thread lane 1": "FAIL", "diagnostic worker-thread SERIAL lane 0": "PASS", "diagnostic worker-thread SERIAL lane 1": "FAIL", "diagnostic PARALLEL eager trial 1": "FAIL", "diagnostic PARALLEL eager trial 2": "FAIL", "diagnostic PARALLEL graph trial 1": "FAIL", "diagnostic PARALLEL graph trial 2": "FAIL", "diagnostic SERIAL prefill/PARALLEL decode trial 1": "PASS", "diagnostic SERIAL prefill/PARALLEL decode trial 2": "PASS", "diagnostic post-concurrency lane 0": "PASS", "diagnostic post-concurrency lane 1": "FAIL"}
+ok
+test_diagnosis_isolates_paths_and_restores_graphs_without_timings (__main__.StreamGraphProbeTests.test_diagnosis_isolates_paths_and_restores_graphs_without_timings) ... STREAM BUFFERS DISJOINT: True
+diagnostic main-thread lane 0: PASS 2/2
+diagnostic main-thread lane 1: PASS 2/2
+diagnostic worker-thread SERIAL lane 0: PASS 2/2
+diagnostic worker-thread SERIAL lane 1: PASS 2/2
+diagnostic PARALLEL eager trial 1: PASS 2/2
+diagnostic PARALLEL eager trial 2: PASS 2/2
+diagnostic PARALLEL graph trial 1: PASS 2/2
+diagnostic PARALLEL graph trial 2: PASS 2/2
+diagnostic SERIAL prefill/PARALLEL decode trial 1: PASS 2/2
+diagnostic SERIAL prefill/PARALLEL decode trial 2: PASS 2/2
+diagnostic post-concurrency lane 0: PASS 2/2
+diagnostic post-concurrency lane 1: PASS 2/2
+STREAM_DIAGNOSIS {"diagnostic main-thread lane 0": "PASS", "diagnostic main-thread lane 1": "PASS", "diagnostic worker-thread SERIAL lane 0": "PASS", "diagnostic worker-thread SERIAL lane 1": "PASS", "diagnostic PARALLEL eager trial 1": "PASS", "diagnostic PARALLEL eager trial 2": "PASS", "diagnostic PARALLEL graph trial 1": "PASS", "diagnostic PARALLEL graph trial 2": "PASS", "diagnostic SERIAL prefill/PARALLEL decode trial 1": "PASS", "diagnostic SERIAL prefill/PARALLEL decode trial 2": "PASS", "diagnostic post-concurrency lane 0": "PASS", "diagnostic post-concurrency lane 1": "PASS"}
+ok
+test_eos_and_single_request_dispatch (__main__.StreamGraphProbeTests.test_eos_and_single_request_dispatch) ... ok
+test_integrated_compare_reuses_pool_and_rotates_modes_with_official_formula (__main__.StreamGraphProbeTests.test_integrated_compare_reuses_pool_and_rotates_modes_with_official_formula) ... PREFIX GRAPH LANES INITIALIZATION: {'lanes': 2, 'shapes_per_lane': 31, 'setup_s': 0.0004331669770181179, 'capture_thread_ids': [6176206848, 6193033216], 'lane_setup': [{'cpu_stub': True}, {'cpu_stub': True}]}
+integrated full output dynamic_single: PASS 2/2
+integrated full output serial_graph: PASS 2/2
+integrated full output two_lane: PASS 2/2
+integrated warmup dynamic_single: PASS 2/2
+integrated warmup serial_graph: PASS 2/2
+integrated warmup two_lane: PASS 2/2
+integrated timing 1 dynamic_single: PASS 2/2
+INTEGRATED_MEASUREMENT {"mode": "dynamic_single", "trial": 1, "requests": 2, "output_tokens": 22, "wall_s": 0.007599957985803485, "tokens_per_sec": 2894.752844830906, "individual_ttft_ms": [0.32362499041482806, 0.5858750082552433], "individual_tpot_ms": [0.2982265650643967, 0.29829849760668975], "sequential_metrics": {"ttft_ms": 0.4547499993350357, "tpot_ms": 0.2982461830304766, "prefill_tokens_per_sec": 3298.5156727727217}}
+integrated timing 1 serial_graph: PASS 2/2
+INTEGRATED_MEASUREMENT {"mode": "serial_graph", "trial": 1, "requests": 2, "output_tokens": 22, "wall_s": 0.007310708984732628, "tokens_per_sec": 3009.284057940736, "individual_ttft_ms": [0.32716698478907347, 0.5062909913249314], "individual_tpot_ms": [0.28041668701916933, 0.2912848334138592], "sequential_metrics": {"ttft_ms": 0.4167289880570024, "tpot_ms": 0.28338072694499383, "prefill_tokens_per_sec": 3599.46162371316}}
+integrated timing 1 two_lane: PASS 2/2
+INTEGRATED_MEASUREMENT {"mode": "two_lane", "trial": 1, "requests": 2, "output_tokens": 22, "wall_s": 0.009497332968749106, "tokens_per_sec": 2316.4397912962318, "individual_ttft_ms": [1.1241249740123749, 1.4708330272696912], "individual_tpot_ms": [0.5091978746349923, 0.7790346668722729]}
+integrated timing 2 serial_graph: PASS 2/2
+INTEGRATED_MEASUREMENT {"mode": "serial_graph", "trial": 2, "requests": 2, "output_tokens": 22, "wall_s": 0.008656874997541308, "tokens_per_sec": 2541.3327564794863, "individual_ttft_ms": [0.46249997103586793, 0.5447909934446216], "individual_tpot_ms": [0.33692969009280205, 0.3121874954861899], "sequential_metrics": {"ttft_ms": 0.5036454822402447, "tpot_ms": 0.33018181883645326, "prefill_tokens_per_sec": 2978.285426740873}}
+integrated timing 2 two_lane: PASS 2/2
+INTEGRATED_MEASUREMENT {"mode": "two_lane", "trial": 2, "requests": 2, "output_tokens": 22, "wall_s": 0.00910316698718816, "tokens_per_sec": 2416.7413418827646, "individual_ttft_ms": [0.7340839947573841, 1.309166953433305], "individual_tpot_ms": [0.5168072493688669, 0.8576735078046719]}
+integrated timing 2 dynamic_single: PASS 2/2
+INTEGRATED_MEASUREMENT {"mode": "dynamic_single", "trial": 2, "requests": 2, "output_tokens": 22, "wall_s": 0.00718783400952816, "tokens_per_sec": 3060.72733049162, "individual_ttft_ms": [0.3106250078417361, 0.33291702857241035], "individual_tpot_ms": [0.2963879996968899, 0.2800694977243741], "sequential_metrics": {"ttft_ms": 0.3217710182070732, "tpot_ms": 0.2919374991589311, "prefill_tokens_per_sec": 4661.700138061181}}
+integrated timing 3 two_lane: PASS 2/2
+INTEGRATED_MEASUREMENT {"mode": "two_lane", "trial": 3, "requests": 2, "output_tokens": 22, "wall_s": 0.008768750005401671, "tokens_per_sec": 2508.9094781408635, "individual_ttft_ms": [0.8269589743576944, 1.111124991439283], "individual_tpot_ms": [0.48909374891081825, 0.9291319972059379]}
+integrated timing 3 dynamic_single: PASS 2/2
+INTEGRATED_MEASUREMENT {"mode": "dynamic_single", "trial": 3, "requests": 2, "output_tokens": 22, "wall_s": 0.006884417030960321, "tokens_per_sec": 3195.6227958100867, "individual_ttft_ms": [0.31274999491870403, 0.30916702235117555], "individual_tpot_ms": [0.283606812445214, 0.2748958261994024], "sequential_metrics": {"ttft_ms": 0.3109585086349398, "tpot_ms": 0.281231088923629, "prefill_tokens_per_sec": 4823.794681112829}}
+integrated timing 3 serial_graph: PASS 2/2
+INTEGRATED_MEASUREMENT {"mode": "serial_graph", "trial": 3, "requests": 2, "output_tokens": 22, "wall_s": 0.007635916001163423, "tokens_per_sec": 2881.121269098303, "individual_ttft_ms": [0.3040839801542461, 0.3803749568760395], "individual_tpot_ms": [0.30316406264319085, 0.31215283282411593], "sequential_metrics": {"ttft_ms": 0.3422294685151428, "tpot_ms": 0.3056155454198068, "prefill_tokens_per_sec": 4383.024075945782}}
+INTEGRATED_MEDIANS {"dynamic_single": {"wall_s": 0.00718783400952816, "tokens_per_sec": 3060.72733049162, "sequential_metrics": {"ttft_ms": 0.3217710182070732, "tpot_ms": 0.2919374991589311, "prefill_tokens_per_sec": 4661.700138061181}}, "serial_graph": {"wall_s": 0.007635916001163423, "tokens_per_sec": 2881.121269098303, "sequential_metrics": {"ttft_ms": 0.4167289880570024, "tpot_ms": 0.3056155454198068, "prefill_tokens_per_sec": 3599.46162371316}}, "two_lane": {"wall_s": 0.00910316698718816, "tokens_per_sec": 2416.7413418827646}}
+ok
+test_integrated_compare_stops_at_mismatch_without_timings (__main__.StreamGraphProbeTests.test_integrated_compare_stops_at_mismatch_without_timings) ... PREFIX GRAPH LANES INITIALIZATION: {'lanes': 2, 'shapes_per_lane': 31, 'setup_s': 0.000396291958168149, 'capture_thread_ids': [6176206848, 6193033216], 'lane_setup': [{'cpu_stub': True}, {'cpu_stub': True}]}
+integrated full output dynamic_single: PASS 2/2
+integrated full output serial_graph: [{"row": 0, "first_difference": 0, "expected_length": 16, "actual_length": 16, "expected": [1, 15, 1], "actual": [-1, -1, -1]}, {"row": 1, "first_difference": 0, "expected_length": 6, "actual_length": 16, "expected": [9, 27, 14], "actual": [-1, -1, -1]}]
+ok
+test_isolated_cache_state_order_and_repeated_requests (__main__.StreamGraphProbeTests.test_isolated_cache_state_order_and_repeated_requests) ... ok
+test_resource_telemetry_is_optional_and_read_command_has_no_setters (__main__.StreamGraphProbeTests.test_resource_telemetry_is_optional_and_read_command_has_no_setters) ... RESOURCE_SNAPSHOT {"label": "test_optional_telemetry", "utc_time": "2026-09-30T13:23:53Z", "pid": 87147, "cpu_threads": 1, "cpu_interop_threads": 8, "device_memory_unavailable": true, "rocm_smi": {"error": "TimeoutExpired: Command 'tool' timed out after 5 seconds"}}
+ok
+test_unsupported_requests_fail_before_worker_dispatch (__main__.StreamGraphProbeTests.test_unsupported_requests_fail_before_worker_dispatch) ... ok
+test_worker_capture_failure_closes_both_executors (__main__.StreamGraphProbeTests.test_worker_capture_failure_closes_both_executors) ... ok
+test_worker_capture_retains_distinct_threads_and_routes_all_requests (__main__.StreamGraphProbeTests.test_worker_capture_retains_distinct_threads_and_routes_all_requests) ... STREAM GRAPH SETUP: 0.000s for two independent lanes
+ok
+test_worker_failure_waits_for_other_lane_and_restores_backend_flags (__main__.StreamGraphProbeTests.test_worker_failure_waits_for_other_lane_and_restores_backend_flags) ... bad tokens: [{"row": 0, "first_difference": 0, "expected_length": 1, "actual_length": 1, "expected": [1], "actual": [2]}]
+ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.996s
+
+OK

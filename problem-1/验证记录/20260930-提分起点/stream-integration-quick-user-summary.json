@@ -1,0 +1,173 @@
+{
+  "name": "submission_quick_two_graph_lanes_metadata_reset",
+  "source": "user-pasted stdout; not direct remote JSON download",
+  "remote_pod": "baseline-858b58dd9b-pr7m4",
+  "remote_evidence_directory": "logs/batch-fix-XU4Ec48P",
+  "candidate_sha256_local_expected": "e9cb3022713565de928a9f96f86275f85c01ba815bdcdcd837f4ef1fcae78edb",
+  "remote_sha256_reverified": false,
+  "configuration": {
+    "token_semantics": "legacy_baseline",
+    "prefix_graph": true,
+    "prefix_graph_lanes": 2,
+    "prefix_graph_capacity": 192,
+    "prefix_clear_kv": false,
+    "max_batch_size": 4,
+    "max_batch_tokens": 4096
+  },
+  "environment": {
+    "torch": "2.4.1",
+    "transformers": "4.46.3",
+    "hip": "6.1.25065",
+    "device": "Z200SM_80"
+  },
+  "actual_samples": {
+    "correctness": 10,
+    "sequential": 5,
+    "throughput": 10,
+    "long_context": 2
+  },
+  "long_new_tokens": 64,
+  "correctness_gate": {
+    "live_baseline_reference": "10/10",
+    "single_baseline": "10/10",
+    "batch_baseline": "10/10",
+    "batch_single": "10/10",
+    "mixed_1": "5/5",
+    "mixed_3": "5/5",
+    "mixed_16": "5/5",
+    "status": "PASS"
+  },
+  "initializations": [
+    {
+      "stage": "correctness",
+      "lanes": 2,
+      "shapes_per_lane": 191,
+      "setup_s": 113.13572397502139,
+      "capture_thread_ids": [
+        140589869823552,
+        140589471344192
+      ],
+      "lane_setup": [
+        {
+          "shapes": 191,
+          "setup_s": 55.44015494734049,
+          "reserved_before_bytes": 3292528640,
+          "reserved_after_bytes": 3695181824,
+          "free_after_bytes": 12357443584
+        },
+        {
+          "shapes": 191,
+          "setup_s": 57.59041809896007,
+          "reserved_before_bytes": 3701473280,
+          "reserved_after_bytes": 4102029312,
+          "free_after_bytes": 11338797056
+        }
+      ]
+    },
+    {
+      "stage": "quick",
+      "lanes": 2,
+      "shapes_per_lane": 191,
+      "setup_s": 127.98211791692302,
+      "capture_thread_ids": [
+        139680215463488,
+        139679970096704
+      ],
+      "lane_setup": [
+        {
+          "shapes": 191,
+          "setup_s": 66.86344108590856,
+          "reserved_before_bytes": 3292528640,
+          "reserved_after_bytes": 3695181824,
+          "free_after_bytes": 12482179072
+        },
+        {
+          "shapes": 191,
+          "setup_s": 60.986769367940724,
+          "reserved_before_bytes": 3701473280,
+          "reserved_after_bytes": 4102029312,
+          "free_after_bytes": 7531450368
+        }
+      ]
+    }
+  ],
+  "generation_paths": {
+    "A_batch": {
+      "requests": 10,
+      "replayed": 0,
+      "prefill_replays": 0,
+      "decode_replays": 0,
+      "graph_requests": 10,
+      "dynamic_single_requests": 0,
+      "graph_lanes": 2
+    },
+    "mixed_1": {
+      "requests": 5,
+      "replayed": 0,
+      "prefill_replays": 0,
+      "decode_replays": 0,
+      "graph_requests": 4,
+      "dynamic_single_requests": 1,
+      "graph_lanes": 2
+    },
+    "mixed_3": {
+      "requests": 5,
+      "replayed": 0,
+      "prefill_replays": 0,
+      "decode_replays": 0,
+      "graph_requests": 4,
+      "dynamic_single_requests": 1,
+      "graph_lanes": 2
+    },
+    "mixed_16": {
+      "requests": 5,
+      "replayed": 0,
+      "prefill_replays": 0,
+      "decode_replays": 0,
+      "graph_requests": 4,
+      "dynamic_single_requests": 1,
+      "graph_lanes": 2
+    },
+    "B": {
+      "requests": 10,
+      "replayed": 0,
+      "prefill_replays": 0,
+      "decode_replays": 0,
+      "graph_requests": 10,
+      "dynamic_single_requests": 0,
+      "graph_lanes": 2
+    },
+    "C": {
+      "requests": 2,
+      "replayed": 0,
+      "prefill_replays": 0,
+      "decode_replays": 0,
+      "graph_requests": 0,
+      "dynamic_single_requests": 2,
+      "graph_lanes": 0
+    }
+  },
+  "batch_wall_s_printed": 49.3,
+  "long_wall_s_printed": 10.5,
+  "correctness": {
+    "matched": 10,
+    "total": 10,
+    "match_rate": 1.0
+  },
+  "performance": {
+    "ttft_ms": 114.26548399031162,
+    "tpot_ms": 55.80758751675603,
+    "prefill_tokens_per_sec": 91.01611122464416,
+    "decode_tokens_per_sec": 25.97670004246033,
+    "batch_size": 10
+  },
+  "kv_cache_oom": false,
+  "status": "PASS",
+  "assessment": "Integrated A dual interfaces and mixed probes passed; quick C2 no OOM. Performance did not reproduce B[:2] development benefit. Single quick not a formal three-run score; B/C integrated outputs not independently compared. Device free-memory difference is unexplained, not proof of external contention.",
+  "memory_observation": {
+    "final_torch_reserved_bytes_same_in_both_processes": 4102029312,
+    "gate_free_after_bytes": 11338797056,
+    "quick_free_after_bytes": 7531450368,
+    "gate_minus_quick_free_gib": 3.545867919921875
+  }
+}
