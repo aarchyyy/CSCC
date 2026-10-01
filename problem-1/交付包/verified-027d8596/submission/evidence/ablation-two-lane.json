@@ -1,0 +1,42 @@
+{
+  "source": "User pasted remote stdout; remote summary.json and hashes not directly received",
+  "pod": "baseline-858b58dd9b-pr7m4",
+  "remote_directory": "logs/stream-graph-o4zedex3",
+  "command": "TOKEN_SEMANTICS=legacy_baseline PREFIX_GRAPH=0 python3 -u submission/probe_stream_graph.py --capture-workers",
+  "environment": {"torch": "2.4.1", "transformers": "4.46.3", "hip": "6.1.25065", "device": "Z200SM_80"},
+  "capture_mode": "retained_lane_workers",
+  "capture_thread_ids": [140047628105280, 140047382738496],
+  "expected_local_probe_sha256": "c8ca84639764130bb4bdb8fe766f79d0c094b9d1cf2d7106ee2669fe40df0fec",
+  "status": "STREAM_PROBE_PASS_NOT_OFFICIAL_SCORE",
+  "stage": "interleaved_two_request_128_token_timings",
+  "combined_setup_s_rounded": 123.297,
+  "lane_setup": [
+    {"shapes": 191, "setup_s": 64.87383737927303, "reserved_before_bytes": 3292528640, "reserved_after_bytes": 3695181824, "free_after_bytes": 12482301952},
+    {"shapes": 191, "setup_s": 58.3097608811222, "reserved_before_bytes": 3701473280, "reserved_after_bytes": 4102029312, "free_after_bytes": 11463663616}
+  ],
+  "checks": {
+    "A_lane_0_single_reference": {"matched": 10, "total": 10, "output_limit": 128},
+    "A_two_lane_reference": {"matched": 10, "total": 10, "output_limit": 128},
+    "B_two_lane_live_dynamic": {"matched": 10, "total": 10, "output_limit": 128},
+    "repeated_mixed_1_token": {"matched": 4, "total": 4},
+    "repeated_mixed_3_tokens": {"matched": 4, "total": 4},
+    "repeated_mixed_16_tokens": {"matched": 4, "total": 4},
+    "all_warmup_and_timing_outputs_exact": true
+  },
+  "measurements": [
+    {"mode": "serial_graph", "trial": 1, "requests": 2, "output_tokens": 256, "wall_s": 8.784109437838197, "tokens_per_sec": 29.14353490375031, "individual_ttft_ms": [115.02483813092113, 77.30394322425127]},
+    {"mode": "two_lane", "trial": 1, "requests": 2, "output_tokens": 256, "wall_s": 5.943644742947072, "tokens_per_sec": 43.071214897858454, "individual_ttft_ms": [142.02432008460164, 154.6053779311478]},
+    {"mode": "two_lane", "trial": 2, "requests": 2, "output_tokens": 256, "wall_s": 5.7696008598431945, "tokens_per_sec": 44.37048700921012, "individual_ttft_ms": [149.3872506543994, 133.44153109937906]},
+    {"mode": "serial_graph", "trial": 2, "requests": 2, "output_tokens": 256, "wall_s": 8.35305297607556, "tokens_per_sec": 30.64747712401965, "individual_ttft_ms": [112.36652778461576, 49.8825809918344]},
+    {"mode": "serial_graph", "trial": 3, "requests": 2, "output_tokens": 256, "wall_s": 8.162213030736893, "tokens_per_sec": 31.36404294227151, "individual_ttft_ms": [82.60172605514526, 46.99812829494476]},
+    {"mode": "two_lane", "trial": 3, "requests": 2, "output_tokens": 256, "wall_s": 5.639719898812473, "tokens_per_sec": 45.3923252560654, "individual_ttft_ms": [124.19070769101381, 137.4513227492571]}
+  ],
+  "medians": {
+    "serial_graph": {"wall_s": 8.35305297607556, "tokens_per_sec": 30.64747712401965},
+    "two_lane": {"wall_s": 5.7696008598431945, "tokens_per_sec": 44.37048700921012}
+  },
+  "throughput_gain_percent": 44.77696428211117,
+  "wall_reduction_percent": 30.92823813798109,
+  "limitations": ["Timing only B[:2], not whole B or official four metrics", "No C in probe", "Initialization outside steady-state timings", "Concurrent request TTFT increased", "Private native workspace root cause not directly proved"],
+  "next_step": "Integrated candidate gate plus quick evaluator; old default modes retained"
+}

@@ -1,0 +1,28 @@
+{
+  "source_archive_name": "实验记录.md",
+  "source_archive_path": "验证记录/20260930-提分起点/实验记录.md",
+  "source_sha256": "796131bb8cf4b53792a2161ad23af710ecb54dcb04e3048bb23104a03d3c622a",
+  "kind": "Exact line excerpts of existing user-pasted remote environment checks; not new execution",
+  "excerpts": [
+    {
+      "line": 66,
+      "text": "- 运行命令与上一节相同；PyTorch 2.4.1、Transformers 4.46.3、HIP 6.1.25065、Z200SM_80，环境和 smoke test PASS。"
+    },
+    {
+      "line": 83,
+      "text": "- 环境补充：Python 3.10.16。其余源码哈希和环境同前次确认。"
+    },
+    {
+      "line": 125,
+      "text": "来源：用户回传 stdout。远程 Pod 已变为 `baseline-858b58dd9b-m78mn`；证据目录 `logs/batch-fix-GRGUveHD`。设备和软件仍为 Z200SM_80、Torch 2.4.1、Transformers 4.46.3、HIP 6.1.25065。启动行确认 replay=True、rtol=0.002，本次未回传新的文件哈希。"
+    },
+    {
+      "line": 367,
+      "text": "用户粘贴stdout：Pod baseline-858b58dd9b-pr7m4，logs/stream-graph-o4zedex3；环境Torch2.4.1/Transformers4.46.3/HIP6.1.25065/Z200SM_80。所有setup、逐轮计时、输出范围及限制保存在stream-worker-capture-user-summary.json，远程summary/哈希未直接回传。已测工具复制probe-stream-worker-capture-validated.py，预期源码c8ca8463...，不冒称已回传远程哈希。"
+    },
+    {
+      "line": 411,
+      "text": "用户附件81cd3c6b...原样保存stream-integrated-compare-user-output.txt；全部哈希、snapshot原始SMI输出及解析、9组计时、中位数/派生差值保留stream-integrated-compare-user-summary.json。Pod baseline-858b58dd9b-pr7m4，logs/stream-graph-6b5wfnkl；Torch2.4.1/Transformers4.46.3/HIP6.1.25065/Z200SM_80。本轮来源stdout，远程summary.json未直接下载。"
+    }
+  ]
+}
