@@ -1,0 +1,103 @@
+{
+  "status": "FIRST_TASK_REPORT_COMPLETE_EXISTING_EVIDENCE",
+  "packaged_at": "2026-10-01",
+  "submission_sha256": "027d859684cdba2de8f8987db06493953cae4fc1391c66162eb44879d0788369",
+  "code_changed": false,
+  "new_DCU_run": false,
+  "run_sh": "New path/argument wrapper around the organizer evaluator; local-only wrapper verification, no remote execution of this wrapper yet.",
+  "complete_final_submission": false,
+  "pending": [
+    "Second task original baseline and corresponding combined-contest deliverables"
+  ],
+  "baseline_source_kind": "Result objects parsed from user-pasted remote stdout, not original remote results JSON bytes.",
+  "candidate_source_kind": "Result fields extracted without changing values from user-pasted original remote summary.json; local pasted source has one added trailing newline.",
+  "source_hashes": {
+    "baseline-source-summary-from-stdout.json": {
+      "source_archive_name": "full-paired-user-summary.json",
+      "sha256": "26f72551d0b8610d906f580e26e2c2b1ef93151de6508f60a4c72832e795a3de"
+    },
+    "default-three-source-summary-as-pasted.json": {
+      "source_archive_name": "default-three-remote-summary-as-pasted.json",
+      "sha256": "960b1687802820716d6f479239db7cc312f64d86e4b8c99c4743f63618113909"
+    },
+    "frozen-version-027d8596.json": {
+      "source_archive_name": "frozen-version-027d8596.json",
+      "sha256": "d1f44131797c9cca8313153a78ab29917a97b64224818f553726ec2248200e29"
+    },
+    "strict-integration-source-summary.json": {
+      "source_archive_name": "prefill-integrated-user-summary.json",
+      "sha256": "7c9bf8351ca83c0e33e3b3f226acd0c4ece981ed648374093d76c43012e05175"
+    },
+    "ablation-prefix-short.json": {
+      "source_archive_name": "prefix-graph-short-user-summary.json",
+      "sha256": "737d5dc96dcb762d3b0feecc6271add95399156a9d1235ad909c32838c461b0f",
+      "packaged_path": "evidence/ablation-prefix-short.json",
+      "copy": "Byte-identical existing archive"
+    },
+    "ablation-metadata-reset.json": {
+      "source_archive_name": "prefix-reset-ablation-user-summary.json",
+      "sha256": "cd172192e23414b7c6888f2e0161ade86acbb2e3b16da7ab2aa0b002af5e0040",
+      "packaged_path": "evidence/ablation-metadata-reset.json",
+      "copy": "Byte-identical existing archive"
+    },
+    "ablation-two-lane.json": {
+      "source_archive_name": "stream-worker-capture-user-summary.json",
+      "sha256": "e6ccb34f0b4373701a991375e7f951fe213f832c19ac62fa3af7882b21b866ae",
+      "packaged_path": "evidence/ablation-two-lane.json",
+      "copy": "Byte-identical existing archive"
+    },
+    "ablation-prefill.json": {
+      "source_archive_name": "prefill-score-user-summary.json",
+      "sha256": "484800bcdd04b71d1b7829503787901d195232f925716b761d9091a3d0dffac6",
+      "packaged_path": "evidence/ablation-prefill.json",
+      "copy": "Byte-identical existing archive"
+    },
+    "ablation-three-lane.json": {
+      "source_archive_name": "three-lane-user-summary.json",
+      "sha256": "800402883f9022617466b5ef0703bf72f5039f0b3344b9c7ae001761db3b0b3f",
+      "packaged_path": "evidence/ablation-three-lane.json",
+      "copy": "Byte-identical existing archive"
+    },
+    "timing-confirmation-20261001.json": {
+      "source_archive_name": "teacher-confirmation-20261001.json",
+      "sha256": "9b048d453b5d9738a9a48846be0cb14a3238bfc3ac578ca08042bc5f05c3051a",
+      "packaged_path": "evidence/timing-confirmation-20261001.json",
+      "copy": "Byte-identical existing archive"
+    },
+    "environment-source-excerpts.json": {
+      "source_archive_name": "实验记录.md",
+      "source_sha256": "796131bb8cf4b53792a2161ad23af710ecb54dcb04e3048bb23104a03d3c622a",
+      "packaged_path": "evidence/environment-source-excerpts.json",
+      "copy": "Structured exact line excerpts; original line numbers retained"
+    }
+  },
+  "result_selection": {
+    "results_baseline.json": {
+      "source": "evidence/baseline-source-summary-from-stdout.json",
+      "mode": "baseline",
+      "trial": 1
+    },
+    "results_submission.json": {
+      "source": "evidence/default-three-source-summary-as-pasted.json",
+      "mode": "candidate",
+      "trial": 1
+    },
+    "selection_rule": "First run in chronological trial order, not the fastest; three-run medians are only in evidence/medians.json."
+  },
+  "organizer_sources_not_bundled": {
+    "baseline/baseline.py": "8d86893aa630de47758aad4da9e60f85737bfb891c92d0dc16ba0e265e8361a0",
+    "eval/evaluate.py": "86079230af8203c0fcc31023f4df9f292c3aa3a273d6ca8403ea0847a06c5298",
+    "eval/metrics.py": "93553c5cd383e3d6cfe8d01247ec44eecb2ca6fceef834dbad7a0e263487d7f9"
+  },
+  "first_task_report_complete": true,
+  "first_task_required_files_present": true,
+  "report": {
+    "path": "report.md",
+    "completed_at": "2026-10-01",
+    "sha256": "59517a3a6d13dc31c76a8e0401d605979883ca9cbebf25af04d7a4432754a95b",
+    "scope": "First-task methods, existing measurements, ablations, complexity, timing and reproduction; no new DCU run",
+    "code_changed": false,
+    "new_DCU_run": false,
+    "independent_review": "Numerical/statistical and implementation reviews completed against source records and frozen code"
+  }
+}
