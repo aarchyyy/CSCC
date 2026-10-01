@@ -1,0 +1,18 @@
+{
+  "source": "resource-idle-user-output.txt; user-pasted output, not fetched remotely",
+  "date": "2026-09-30",
+  "pod": "baseline-858b58dd9b-pr7m4",
+  "visible_processes": [
+    {"pid": 1, "ppid": 0, "elapsed": "02:03:45", "command": "sshd"},
+    {"pid": 43, "ppid": 0, "elapsed": "02:03:14", "command": "bash"},
+    {"pid": 6098, "ppid": 43, "elapsed": "00:01", "command": "ps"}
+  ],
+  "device_index": 0,
+  "device_use_percent": 0.0,
+  "total_vram_mib": 16368,
+  "used_vram_mib": 2,
+  "clocks_mhz": {"fclk": 1250, "mclk": 800, "sclk": 1000, "socclk": 971},
+  "status": "CURRENT_IDLE_SNAPSHOT_NOT_EXCLUSIVE_ACCESS_PROOF",
+  "interpretation": "No visible Python job or substantial device use at this snapshot. Previous resource variation remains unresolved; idle clocks do not explain measured inference speed.",
+  "next_step": "Three paired independent-process baseline/candidate runs using the unchanged evaluator on all available A/B/C data, with preflight resource snapshots and preserved raw results."
+}

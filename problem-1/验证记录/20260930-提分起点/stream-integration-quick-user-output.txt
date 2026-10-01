@@ -1,0 +1,140 @@
+root@baseline-858b58dd9b-pr7m4:~/private_data/第一题/(小)第一题/code# cd '/root/private_data/第一题/(小)第一题/code'
+TOKEN_SEMANTICS=legacy_baseline \
+PREFIX_GRAPH=1 PREFIX_GRAPH_LANES=2 PREFIX_CLEAR_KV=0 \
+BATCH_REPLAY_LOG=1 bash submission/verify_remote.sh
+Evidence directory: /root/private_data/第一题/(小)第一题/code/logs/batch-fix-XU4Ec48P
+[PASS] torch: 2.4.1
+[PASS] transformers: 4.46.3
+HIP runtime : 6.1.25065
+DCU visible : True
+Device      : Z200SM_80
+Smoke test  : PASS (checksum=65280.0)
+Model       : /root/private_data/第一题/(小)第一题/code/models/Qwen2.5-1.5B-Instruct
+Model files : PASS
+STATUS: PASS
+/opt/conda/lib/python3.10/site-packages/transformers/models/qwen2/modeling_qwen2.py:544: UserWarning: Flash attention was not supported for current architecture, attempting to run on torch native impl for backend=math (Triggered internally at /home/pytorch/aten/src/ATen/native/transformers/hip/sdp_utils.cpp:197.)
+  attn_output = torch.nn.functional.scaled_dot_product_attention(
+/opt/conda/lib/python3.10/site-packages/transformers/models/qwen2/modeling_qwen2.py:544: UserWarning: 1Torch was not compiled with memory efficient attention. (Triggered internally at /home/pytorch/aten/src/ATen/native/transformers/hip/sdp_utils.cpp:627.)
+  attn_output = torch.nn.functional.scaled_dot_product_attention(
+We detected that you are passing `past_key_values` as a tuple of tuples. This is deprecated and will be removed in v4.47. Please convert your cache or use an appropriate `Cache` class (https://huggingface.co/docs/transformers/kv_cache#legacy-cache-format)
+Live baseline 1/10
+Live baseline 2/10
+Live baseline 3/10
+Live baseline 4/10
+Live baseline 5/10
+Live baseline 6/10
+Live baseline 7/10
+Live baseline 8/10
+Live baseline 9/10
+Live baseline 10/10
+live baseline vs existing reference: 10/10 exact matches
+PREFIX GRAPH LANE 1/2; thread=140589869823552
+Prefix graph setup: 1/191 shapes
+Prefix graph setup: 32/191 shapes
+Prefix graph setup: 64/191 shapes
+Prefix graph setup: 96/191 shapes
+Prefix graph setup: 128/191 shapes
+Prefix graph setup: 160/191 shapes
+Prefix graph setup: 191/191 shapes
+PREFIX GRAPH INITIALIZATION: {'shapes': 191, 'setup_s': 55.44015494734049, 'reserved_before_bytes': 3292528640, 'reserved_after_bytes': 3695181824, 'free_after_bytes': 12357443584}
+PREFIX GRAPH LANE 2/2; thread=140589471344192
+Prefix graph setup: 1/191 shapes
+Prefix graph setup: 32/191 shapes
+Prefix graph setup: 64/191 shapes
+Prefix graph setup: 96/191 shapes
+Prefix graph setup: 128/191 shapes
+Prefix graph setup: 160/191 shapes
+Prefix graph setup: 191/191 shapes
+PREFIX GRAPH INITIALIZATION: {'shapes': 191, 'setup_s': 57.59041809896007, 'reserved_before_bytes': 3701473280, 'reserved_after_bytes': 4102029312, 'free_after_bytes': 11338797056}
+PREFIX GRAPH LANES INITIALIZATION: {'lanes': 2, 'shapes_per_lane': 191, 'setup_s': 113.13572397502139, 'capture_thread_ids': [140589869823552, 140589471344192], 'lane_setup': [{'shapes': 191, 'setup_s': 55.44015494734049, 'reserved_before_bytes': 3292528640, 'reserved_after_bytes': 3695181824, 'free_after_bytes': 12357443584}, {'shapes': 191, 'setup_s': 57.59041809896007, 'reserved_before_bytes': 3701473280, 'reserved_after_bytes': 4102029312, 'free_after_bytes': 11338797056}]}
+Runner: PyTorch math SDPA; semantics=legacy_baseline; max_batch_size=4; max_batch_tokens=4096; batch_replay=True; replay_rtol=0.002; prefix_graph=True; prefix_graph_lanes=2; prefix_clear_kv=False
+Candidate single 1/10
+Candidate single 2/10
+Candidate single 3/10
+Candidate single 4/10
+Candidate single 5/10
+Candidate single 6/10
+Candidate single 7/10
+Candidate single 8/10
+Candidate single 9/10
+Candidate single 10/10
+single vs live baseline: 10/10 exact matches
+Generation paths: {'requests': 10, 'replayed': 0, 'prefill_replays': 0, 'decode_replays': 0, 'graph_requests': 10, 'dynamic_single_requests': 0, 'graph_lanes': 2}
+batch vs live baseline: 10/10 exact matches
+batch vs single: 10/10 exact matches
+Generation paths: {'requests': 5, 'replayed': 0, 'prefill_replays': 0, 'decode_replays': 0, 'graph_requests': 4, 'dynamic_single_requests': 1, 'graph_lanes': 2}
+mixed lengths / repeated prompt / max_new_tokens=1: 5/5 exact matches
+Generation paths: {'requests': 5, 'replayed': 0, 'prefill_replays': 0, 'decode_replays': 0, 'graph_requests': 4, 'dynamic_single_requests': 1, 'graph_lanes': 2}
+mixed lengths / repeated prompt / max_new_tokens=3: 5/5 exact matches
+Generation paths: {'requests': 5, 'replayed': 0, 'prefill_replays': 0, 'decode_replays': 0, 'graph_requests': 4, 'dynamic_single_requests': 1, 'graph_lanes': 2}
+mixed lengths / repeated prompt / max_new_tokens=16: 5/5 exact matches
+BATCH CORRECTNESS: PASS
+PREFIX GRAPH LANE 1/2; thread=139680215463488
+/opt/conda/lib/python3.10/site-packages/transformers/models/qwen2/modeling_qwen2.py:544: UserWarning: 1Torch was not compiled with memory efficient attention. (Triggered internally at /home/pytorch/aten/src/ATen/native/transformers/hip/sdp_utils.cpp:627.)
+  attn_output = torch.nn.functional.scaled_dot_product_attention(
+Prefix graph setup: 1/191 shapes
+Prefix graph setup: 32/191 shapes
+Prefix graph setup: 64/191 shapes
+Prefix graph setup: 96/191 shapes
+Prefix graph setup: 128/191 shapes
+Prefix graph setup: 160/191 shapes
+Prefix graph setup: 191/191 shapes
+PREFIX GRAPH INITIALIZATION: {'shapes': 191, 'setup_s': 66.86344108590856, 'reserved_before_bytes': 3292528640, 'reserved_after_bytes': 3695181824, 'free_after_bytes': 12482179072}
+PREFIX GRAPH LANE 2/2; thread=139679970096704
+Prefix graph setup: 1/191 shapes
+Prefix graph setup: 32/191 shapes
+Prefix graph setup: 64/191 shapes
+Prefix graph setup: 96/191 shapes
+Prefix graph setup: 128/191 shapes
+Prefix graph setup: 160/191 shapes
+Prefix graph setup: 191/191 shapes
+PREFIX GRAPH INITIALIZATION: {'shapes': 191, 'setup_s': 60.986769367940724, 'reserved_before_bytes': 3701473280, 'reserved_after_bytes': 4102029312, 'free_after_bytes': 7531450368}
+PREFIX GRAPH LANES INITIALIZATION: {'lanes': 2, 'shapes_per_lane': 191, 'setup_s': 127.98211791692302, 'capture_thread_ids': [139680215463488, 139679970096704], 'lane_setup': [{'shapes': 191, 'setup_s': 66.86344108590856, 'reserved_before_bytes': 3292528640, 'reserved_after_bytes': 3695181824, 'free_after_bytes': 12482179072}, {'shapes': 191, 'setup_s': 60.986769367940724, 'reserved_before_bytes': 3701473280, 'reserved_after_bytes': 4102029312, 'free_after_bytes': 7531450368}]}
+Runner: PyTorch math SDPA; semantics=legacy_baseline; max_batch_size=4; max_batch_tokens=4096; batch_replay=True; replay_rtol=0.002; prefix_graph=True; prefix_graph_lanes=2; prefix_clear_kv=False
+[1/4 正确性] 开始，共 10 条
+[1/4 正确性] 1/10，已用时 5.2s
+[1/4 正确性] 2/10，已用时 10.7s
+[1/4 正确性] 3/10，已用时 16.2s
+[1/4 正确性] 4/10，已用时 21.6s
+[1/4 正确性] 5/10，已用时 27.2s
+[1/4 正确性] 6/10，已用时 32.6s
+[1/4 正确性] 7/10，已用时 38.2s
+[1/4 正确性] 8/10，已用时 43.8s
+[1/4 正确性] 9/10，已用时 49.5s
+[1/4 正确性] 10/10，已用时 55.0s
+[2/4 顺序性能] 开始，共 5 条
+[2/4 顺序性能] 1/5，已用时 7.2s
+[2/4 顺序性能] 2/5，已用时 13.8s
+[2/4 顺序性能] 3/5，已用时 20.6s
+[2/4 顺序性能] 4/5，已用时 28.6s
+[2/4 顺序性能] 5/5，已用时 36.4s
+[3/4 批处理吞吐（10 条）] 开始
+[3/4 批处理吞吐（10 条）] 仍在运行，已用时 15.0s
+[3/4 批处理吞吐（10 条）] 仍在运行，已用时 30.0s
+[3/4 批处理吞吐（10 条）] 仍在运行，已用时 45.0s
+Generation paths: {'requests': 10, 'replayed': 0, 'prefill_replays': 0, 'decode_replays': 0, 'graph_requests': 10, 'dynamic_single_requests': 0, 'graph_lanes': 2}
+[3/4 批处理吞吐（10 条）] 完成，已用时 49.3s
+[4/4 长上下文显存（2 条）] 开始
+Generation paths: {'requests': 2, 'replayed': 0, 'prefill_replays': 0, 'decode_replays': 0, 'graph_requests': 0, 'dynamic_single_requests': 2, 'graph_lanes': 0}
+[4/4 长上下文显存（2 条）] 完成，已用时 10.5s
+评测结果已写入 /root/private_data/第一题/(小)第一题/code/logs/batch-fix-XU4Ec48P/results_submission_quick.json
+{
+  "team": "/root/private_data/第一题/(小)第一题/code/submission",
+  "model": "/root/private_data/第一题/(小)第一题/code/models/Qwen2.5-1.5B-Instruct",
+  "correctness": {
+    "matched": 10,
+    "total": 10,
+    "match_rate": 1.0
+  },
+  "performance": {
+    "ttft_ms": 114.26548399031162,
+    "tpot_ms": 55.80758751675603,
+    "prefill_tokens_per_sec": 91.01611122464416,
+    "decode_tokens_per_sec": 25.97670004246033,
+    "batch_size": 10
+  },
+  "kv_cache_oom": false
+}
+STATUS: PASS
+Verification completed. Results: /root/private_data/第一题/(小)第一题/code/logs/batch-fix-XU4Ec48P
+root@baseline-858b58dd9b-pr7m4:~/private_data/第一题/(小)第一题/code# 

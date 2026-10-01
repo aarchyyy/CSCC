@@ -1,0 +1,29 @@
+test_cache_returns_exact_length_contiguous_values_and_stable_storage (test_prefix_graph_probe.PrefixProbeTests.test_cache_returns_exact_length_contiguous_values_and_stable_storage) ... ok
+test_full_correctness_failure_stops_before_timing (test_prefix_graph_probe.PrefixProbeTests.test_full_correctness_failure_stops_before_timing) ... B[0] prefix vs dynamic, 16 tokens: PASS
+PREFIX GRAPH PLAN: 128 shapes; context=2..129
+PREFIX GRAPH SETUP: {"graph_setup_s": 0.1, "graph_shape_count": 128, "allocated_before_capture_bytes": 0, "allocated_after_capture_bytes": 0, "reserved_before_capture_bytes": 0, "reserved_after_capture_bytes": 0, "free_after_capture_bytes": 4294967296}
+A[0] prefix-graph vs reference, 128 tokens: {"first_difference": 0, "expected_length": 128, "actual_length": 128, "expected": [1, 1, 1], "actual": [2, 2, 2]}
+B[0] prefix vs dynamic, 16 tokens: PASS
+PREFIX GRAPH PLAN: 128 shapes; context=2..129
+PREFIX GRAPH SETUP: {"graph_setup_s": 0.1, "graph_shape_count": 128, "allocated_before_capture_bytes": 0, "allocated_after_capture_bytes": 0, "reserved_before_capture_bytes": 0, "reserved_after_capture_bytes": 0, "free_after_capture_bytes": 4294967296}
+A[0] prefix-graph vs reference, 128 tokens: PASS
+A[1] prefix-graph vs reference, 128 tokens: PASS
+B[0] prefix-graph vs dynamic, 128 tokens: PASS
+B[1] prefix-graph vs dynamic, 128 tokens: {"first_difference": 0, "expected_length": 128, "actual_length": 128, "expected": [1, 1, 1], "actual": [2, 2, 2]}
+ok
+test_full_shape_plan_covers_all_lengths_without_duplicates (test_prefix_graph_probe.PrefixProbeTests.test_full_shape_plan_covers_all_lengths_without_duplicates) ... ok
+test_graph_dispatch_uses_each_exact_prefix_and_preserves_eos (test_prefix_graph_probe.PrefixProbeTests.test_graph_dispatch_uses_each_exact_prefix_and_preserves_eos) ... ok
+test_memory_query_resolves_indexless_device_under_torch_241_contract (test_prefix_graph_probe.PrefixProbeTests.test_memory_query_resolves_indexless_device_under_torch_241_contract) ... ok
+test_prefix_logits_and_tokens_match_dynamic_across_request_resets (test_prefix_graph_probe.PrefixProbeTests.test_prefix_logits_and_tokens_match_dynamic_across_request_resets) ... ok
+test_reset_ablation_failure_skips_timing_and_restores_graph_mode (test_prefix_graph_probe.PrefixProbeTests.test_reset_ablation_failure_skips_timing_and_restores_graph_mode) ... A[0] metadata-reset batch vs reference: {"first_difference": 0, "expected_length": 128, "actual_length": 128, "expected": [1, 1, 1], "actual": [2, 2, 2]}
+A[0] metadata-reset batch vs reference: PASS
+A[1] metadata-reset batch vs reference: PASS
+B[0] metadata-reset vs dynamic: PASS
+B[1] metadata-reset vs dynamic: {"first_difference": 0, "expected_length": 128, "actual_length": 128, "expected": [1, 1, 1], "actual": [2, 2, 2]}
+ok
+test_uncaptured_shapes_and_capacity_are_rejected (test_prefix_graph_probe.PrefixProbeTests.test_uncaptured_shapes_and_capacity_are_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.279s
+
+OK

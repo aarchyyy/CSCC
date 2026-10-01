@@ -1,0 +1,567 @@
+{
+  "status": "AVAILABLE_DATA_DEFAULT_THREE_RUN_PASS_NOT_OFFICIAL_RANKING",
+  "stage": "trial_3_candidate",
+  "runs": [
+    {
+      "trial": 1,
+      "mode": "candidate",
+      "status": "PASS",
+      "visible_processes": "    PID    PPID     ELAPSED COMMAND\n      1       0    06:04:54 sshd\n     44       0    06:03:53 bash\n    235       0    05:37:26 bash\n    426       0    05:26:09 bash\n    618       0    04:45:43 bash\n    646       0    04:41:14 bash\n    702       0    04:40:59 bash\n   1439       0       00:51 bash\n   1455    1439       00:00 python3\n   1456    1455       00:00 ps\n",
+      "before": [
+        {
+          "label": "trial_1_candidate_idle_1",
+          "utc_time": "2026-10-01T09:21:01Z",
+          "returncode": 0,
+          "output": "\n============================ System Management Interface =============================\n======================================================================================\nDCU[0]\t\t: DCU use (%): 0.0\n======================================================================================\n======================================================================================\nDCU[0]\t\t: fclk clock level: 0 (1250Mhz)\nDCU[0]\t\t: mclk clock level: 0 (800Mhz)\nDCU[0]\t\t: sclk clock level: 1 (1000Mhz)\nDCU[0]\t\t: socclk clock level: 0 (971Mhz)\nDCU[0]\t\t: pcie clock level 1 (8.0GT/s, x16 308Mhz)\n======================================================================================\n======================================================================================\nDCU[0]\t\t: vram Total Memory (MiB): 16368\nDCU[0]\t\t: vram Total Used Memory (MiB): 2\n======================================================================================\n=================================== End of SMI Log ===================================\n\n",
+          "device_use_percent": 0.0,
+          "used_vram_mib": 2
+        },
+        {
+          "label": "trial_1_candidate_idle_2",
+          "utc_time": "2026-10-01T09:21:02Z",
+          "returncode": 0,
+          "output": "\n============================ System Management Interface =============================\n======================================================================================\nDCU[0]\t\t: DCU use (%): 0.0\n======================================================================================\n======================================================================================\nDCU[0]\t\t: fclk clock level: 0 (1250Mhz)\nDCU[0]\t\t: mclk clock level: 0 (800Mhz)\nDCU[0]\t\t: sclk clock level: 1 (1000Mhz)\nDCU[0]\t\t: socclk clock level: 0 (971Mhz)\nDCU[0]\t\t: pcie clock level 1 (8.0GT/s, x16 308Mhz)\n======================================================================================\n======================================================================================\nDCU[0]\t\t: vram Total Memory (MiB): 16368\nDCU[0]\t\t: vram Total Used Memory (MiB): 2\n======================================================================================\n=================================== End of SMI Log ===================================\n\n",
+          "device_use_percent": 0.0,
+          "used_vram_mib": 2
+        },
+        {
+          "label": "trial_1_candidate_idle_3",
+          "utc_time": "2026-10-01T09:21:04Z",
+          "returncode": 0,
+          "output": "\n============================ System Management Interface =============================\n======================================================================================\nDCU[0]\t\t: DCU use (%): 0.0\n======================================================================================\n======================================================================================\nDCU[0]\t\t: fclk clock level: 0 (1250Mhz)\nDCU[0]\t\t: mclk clock level: 0 (800Mhz)\nDCU[0]\t\t: sclk clock level: 1 (1000Mhz)\nDCU[0]\t\t: socclk clock level: 0 (971Mhz)\nDCU[0]\t\t: pcie clock level 1 (8.0GT/s, x16 308Mhz)\n======================================================================================\n======================================================================================\nDCU[0]\t\t: vram Total Memory (MiB): 16368\nDCU[0]\t\t: vram Total Used Memory (MiB): 2\n======================================================================================\n=================================== End of SMI Log ===================================\n\n",
+          "device_use_percent": 0.0,
+          "used_vram_mib": 2
+        }
+      ],
+      "configuration": {
+        "TOKEN_SEMANTICS": null,
+        "MAX_BATCH_SIZE": null,
+        "MAX_BATCH_TOKENS": null,
+        "BATCH_REPLAY": null,
+        "BATCH_REPLAY_RTOL": null,
+        "BATCH_REPLAY_LOG": null,
+        "PREFIX_GRAPH": null,
+        "PREFIX_GRAPH_LANES": null,
+        "PREFIX_GRAPH_CAPACITY": null,
+        "PREFIX_CLEAR_KV": null,
+        "PREFIX_PREFILL_GRAPH": null,
+        "HF_HOME": "/tmp/hf_cache_student",
+        "XDG_CACHE_HOME": "/tmp/xdg_cache_student",
+        "XDG_CONFIG_HOME": "/tmp/xdg_config_student",
+        "MIOPEN_USER_DB_PATH": "/tmp/miopen_student",
+        "OMP_NUM_THREADS": null,
+        "MKL_NUM_THREADS": null
+      },
+      "command": [
+        "/opt/conda/bin/python3",
+        "-u",
+        "/root/private_data/第一题/(小)第一题/code/eval/evaluate.py",
+        "--submission",
+        "/root/private_data/第一题/(小)第一题/code/submission",
+        "--model",
+        "/root/private_data/第一题/(小)第一题/code/models/Qwen2.5-1.5B-Instruct",
+        "--seq-limit",
+        "50",
+        "--batch-limit",
+        "500",
+        "--long-limit",
+        "10",
+        "--long-new-tokens",
+        "256",
+        "--out",
+        "/root/private_data/第一题/(小)第一题/code/logs/default-full-a8kx1lz9/trial_1_candidate.json"
+      ],
+      "results_path": "/root/private_data/第一题/(小)第一题/code/logs/default-full-a8kx1lz9/trial_1_candidate.json",
+      "log_path": "/root/private_data/第一题/(小)第一题/code/logs/default-full-a8kx1lz9/trial_1_candidate.log",
+      "returncode": 0,
+      "process_wall_s": 350.63140349509194,
+      "after": {
+        "label": "trial_1_candidate_after",
+        "utc_time": "2026-10-01T09:26:55Z",
+        "returncode": 0,
+        "output": "\n============================ System Management Interface =============================\n======================================================================================\nDCU[0]\t\t: DCU use (%): 0.0\n======================================================================================\n======================================================================================\nDCU[0]\t\t: fclk clock level: 0 (1250Mhz)\nDCU[0]\t\t: mclk clock level: 0 (800Mhz)\nDCU[0]\t\t: sclk clock level: 1 (1000Mhz)\nDCU[0]\t\t: socclk clock level: 0 (971Mhz)\nDCU[0]\t\t: pcie clock level 1 (8.0GT/s, x16 308Mhz)\n======================================================================================\n======================================================================================\nDCU[0]\t\t: vram Total Memory (MiB): 16368\nDCU[0]\t\t: vram Total Used Memory (MiB): 2\n======================================================================================\n=================================== End of SMI Log ===================================\n\n",
+        "device_use_percent": 0.0,
+        "used_vram_mib": 2
+      },
+      "result": {
+        "team": "/root/private_data/第一题/(小)第一题/code/submission",
+        "model": "/root/private_data/第一题/(小)第一题/code/models/Qwen2.5-1.5B-Instruct",
+        "correctness": {
+          "matched": 10,
+          "total": 10,
+          "match_rate": 1.0
+        },
+        "performance": {
+          "ttft_ms": 43.61859830096364,
+          "tpot_ms": 31.136904595041415,
+          "prefill_tokens_per_sec": 240.72300369560546,
+          "decode_tokens_per_sec": 47.49299353945189,
+          "batch_size": 10
+        },
+        "kv_cache_oom": false
+      },
+      "graph_setup": [
+        {
+          "lanes": 2,
+          "shapes_per_lane": 191,
+          "setup_s": 119.70970051176846,
+          "capture_thread_ids": [
+            139801986594368,
+            139801669924416
+          ],
+          "lane_setup": [
+            {
+              "shapes": 191,
+              "setup_s": 64.32478023180738,
+              "reserved_before_bytes": 3292528640,
+              "reserved_after_bytes": 3695181824,
+              "free_after_bytes": 12482277376
+            },
+            {
+              "shapes": 191,
+              "setup_s": 55.24715697206557,
+              "reserved_before_bytes": 3701473280,
+              "reserved_after_bytes": 4102029312,
+              "free_after_bytes": 11463643136
+            }
+          ]
+        }
+      ],
+      "prefill_graph_setup": [
+        {
+          "lanes": 2,
+          "shapes_per_lane": 64,
+          "setup_s": 41.71635556593537,
+          "capture_thread_ids": [
+            139801986594368,
+            139801669924416
+          ],
+          "lane_setup": [
+            {
+              "shapes": 64,
+              "generic_width_min": 1,
+              "generic_width_max": 64,
+              "setup_s": 20.417858496773988,
+              "capture_thread_id": 139801986594368,
+              "reserved_before_bytes": 4102029312,
+              "reserved_after_bytes": 4435476480,
+              "free_after_bytes": 10994130944
+            },
+            {
+              "shapes": 64,
+              "generic_width_min": 1,
+              "generic_width_max": 64,
+              "setup_s": 21.29407495027408,
+              "capture_thread_id": 139801669924416,
+              "reserved_before_bytes": 4435476480,
+              "reserved_after_bytes": 4768923648,
+              "free_after_bytes": 10525708288
+            }
+          ]
+        }
+      ],
+      "runner_configuration_lines": [
+        "Runner: PyTorch math SDPA; semantics=legacy_baseline; max_batch_size=4; max_batch_tokens=4096; batch_replay=True; replay_rtol=0.002; prefix_graph=True; prefix_graph_lanes=2; prefix_prefill_graph=True; prefix_clear_kv=False"
+      ]
+    },
+    {
+      "trial": 2,
+      "mode": "candidate",
+      "status": "PASS",
+      "visible_processes": "    PID    PPID     ELAPSED COMMAND\n      1       0    06:10:48 sshd\n     44       0    06:09:47 bash\n    235       0    05:43:20 bash\n    426       0    05:32:03 bash\n    618       0    04:51:37 bash\n    646       0    04:47:08 bash\n    702       0    04:46:53 bash\n   1439       0       06:45 bash\n   1455    1439       05:54 python3\n   1594    1455       00:00 ps\n",
+      "before": [
+        {
+          "label": "trial_2_candidate_idle_1",
+          "utc_time": "2026-10-01T09:26:55Z",
+          "returncode": 0,
+          "output": "\n============================ System Management Interface =============================\n======================================================================================\nDCU[0]\t\t: DCU use (%): 0.0\n======================================================================================\n======================================================================================\nDCU[0]\t\t: fclk clock level: 0 (1250Mhz)\nDCU[0]\t\t: mclk clock level: 0 (800Mhz)\nDCU[0]\t\t: sclk clock level: 1 (1000Mhz)\nDCU[0]\t\t: socclk clock level: 0 (971Mhz)\nDCU[0]\t\t: pcie clock level 1 (8.0GT/s, x16 308Mhz)\n======================================================================================\n======================================================================================\nDCU[0]\t\t: vram Total Memory (MiB): 16368\nDCU[0]\t\t: vram Total Used Memory (MiB): 2\n======================================================================================\n=================================== End of SMI Log ===================================\n\n",
+          "device_use_percent": 0.0,
+          "used_vram_mib": 2
+        },
+        {
+          "label": "trial_2_candidate_idle_2",
+          "utc_time": "2026-10-01T09:26:56Z",
+          "returncode": 0,
+          "output": "\n============================ System Management Interface =============================\n======================================================================================\nDCU[0]\t\t: DCU use (%): 0.0\n======================================================================================\n======================================================================================\nDCU[0]\t\t: fclk clock level: 0 (1250Mhz)\nDCU[0]\t\t: mclk clock level: 0 (800Mhz)\nDCU[0]\t\t: sclk clock level: 1 (1000Mhz)\nDCU[0]\t\t: socclk clock level: 0 (971Mhz)\nDCU[0]\t\t: pcie clock level 1 (8.0GT/s, x16 308Mhz)\n======================================================================================\n======================================================================================\nDCU[0]\t\t: vram Total Memory (MiB): 16368\nDCU[0]\t\t: vram Total Used Memory (MiB): 2\n======================================================================================\n=================================== End of SMI Log ===================================\n\n",
+          "device_use_percent": 0.0,
+          "used_vram_mib": 2
+        },
+        {
+          "label": "trial_2_candidate_idle_3",
+          "utc_time": "2026-10-01T09:26:58Z",
+          "returncode": 0,
+          "output": "\n============================ System Management Interface =============================\n======================================================================================\nDCU[0]\t\t: DCU use (%): 0.0\n======================================================================================\n======================================================================================\nDCU[0]\t\t: fclk clock level: 0 (1250Mhz)\nDCU[0]\t\t: mclk clock level: 0 (800Mhz)\nDCU[0]\t\t: sclk clock level: 1 (1000Mhz)\nDCU[0]\t\t: socclk clock level: 0 (971Mhz)\nDCU[0]\t\t: pcie clock level 1 (8.0GT/s, x16 308Mhz)\n======================================================================================\n======================================================================================\nDCU[0]\t\t: vram Total Memory (MiB): 16368\nDCU[0]\t\t: vram Total Used Memory (MiB): 2\n======================================================================================\n=================================== End of SMI Log ===================================\n\n",
+          "device_use_percent": 0.0,
+          "used_vram_mib": 2
+        }
+      ],
+      "configuration": {
+        "TOKEN_SEMANTICS": null,
+        "MAX_BATCH_SIZE": null,
+        "MAX_BATCH_TOKENS": null,
+        "BATCH_REPLAY": null,
+        "BATCH_REPLAY_RTOL": null,
+        "BATCH_REPLAY_LOG": null,
+        "PREFIX_GRAPH": null,
+        "PREFIX_GRAPH_LANES": null,
+        "PREFIX_GRAPH_CAPACITY": null,
+        "PREFIX_CLEAR_KV": null,
+        "PREFIX_PREFILL_GRAPH": null,
+        "HF_HOME": "/tmp/hf_cache_student",
+        "XDG_CACHE_HOME": "/tmp/xdg_cache_student",
+        "XDG_CONFIG_HOME": "/tmp/xdg_config_student",
+        "MIOPEN_USER_DB_PATH": "/tmp/miopen_student",
+        "OMP_NUM_THREADS": null,
+        "MKL_NUM_THREADS": null
+      },
+      "command": [
+        "/opt/conda/bin/python3",
+        "-u",
+        "/root/private_data/第一题/(小)第一题/code/eval/evaluate.py",
+        "--submission",
+        "/root/private_data/第一题/(小)第一题/code/submission",
+        "--model",
+        "/root/private_data/第一题/(小)第一题/code/models/Qwen2.5-1.5B-Instruct",
+        "--seq-limit",
+        "50",
+        "--batch-limit",
+        "500",
+        "--long-limit",
+        "10",
+        "--long-new-tokens",
+        "256",
+        "--out",
+        "/root/private_data/第一题/(小)第一题/code/logs/default-full-a8kx1lz9/trial_2_candidate.json"
+      ],
+      "results_path": "/root/private_data/第一题/(小)第一题/code/logs/default-full-a8kx1lz9/trial_2_candidate.json",
+      "log_path": "/root/private_data/第一题/(小)第一题/code/logs/default-full-a8kx1lz9/trial_2_candidate.log",
+      "returncode": 0,
+      "process_wall_s": 345.2392739779316,
+      "after": {
+        "label": "trial_2_candidate_after",
+        "utc_time": "2026-10-01T09:32:43Z",
+        "returncode": 0,
+        "output": "\n============================ System Management Interface =============================\n======================================================================================\nDCU[0]\t\t: DCU use (%): 0.0\n======================================================================================\n======================================================================================\nDCU[0]\t\t: fclk clock level: 0 (1250Mhz)\nDCU[0]\t\t: mclk clock level: 0 (800Mhz)\nDCU[0]\t\t: sclk clock level: 1 (1000Mhz)\nDCU[0]\t\t: socclk clock level: 0 (971Mhz)\nDCU[0]\t\t: pcie clock level 1 (8.0GT/s, x16 308Mhz)\n======================================================================================\n======================================================================================\nDCU[0]\t\t: vram Total Memory (MiB): 16368\nDCU[0]\t\t: vram Total Used Memory (MiB): 2\n======================================================================================\n=================================== End of SMI Log ===================================\n\n",
+        "device_use_percent": 0.0,
+        "used_vram_mib": 2
+      },
+      "result": {
+        "team": "/root/private_data/第一题/(小)第一题/code/submission",
+        "model": "/root/private_data/第一题/(小)第一题/code/models/Qwen2.5-1.5B-Instruct",
+        "correctness": {
+          "matched": 10,
+          "total": 10,
+          "match_rate": 1.0
+        },
+        "performance": {
+          "ttft_ms": 45.04702650010586,
+          "tpot_ms": 31.89106358586287,
+          "prefill_tokens_per_sec": 233.08974677774404,
+          "decode_tokens_per_sec": 47.8566136342049,
+          "batch_size": 10
+        },
+        "kv_cache_oom": false
+      },
+      "graph_setup": [
+        {
+          "lanes": 2,
+          "shapes_per_lane": 191,
+          "setup_s": 119.29657946666703,
+          "capture_thread_ids": [
+            139710861145664,
+            139710538184256
+          ],
+          "lane_setup": [
+            {
+              "shapes": 191,
+              "setup_s": 64.28984082303941,
+              "reserved_before_bytes": 3292528640,
+              "reserved_after_bytes": 3695181824,
+              "free_after_bytes": 12482289664
+            },
+            {
+              "shapes": 191,
+              "setup_s": 54.89867924619466,
+              "reserved_before_bytes": 3701473280,
+              "reserved_after_bytes": 4102029312,
+              "free_after_bytes": 11463655424
+            }
+          ]
+        }
+      ],
+      "prefill_graph_setup": [
+        {
+          "lanes": 2,
+          "shapes_per_lane": 64,
+          "setup_s": 40.896622298285365,
+          "capture_thread_ids": [
+            139710861145664,
+            139710538184256
+          ],
+          "lane_setup": [
+            {
+              "shapes": 64,
+              "generic_width_min": 1,
+              "generic_width_max": 64,
+              "setup_s": 20.60793222580105,
+              "capture_thread_id": 139710861145664,
+              "reserved_before_bytes": 4102029312,
+              "reserved_after_bytes": 4435476480,
+              "free_after_bytes": 10994143232
+            },
+            {
+              "shapes": 64,
+              "generic_width_min": 1,
+              "generic_width_max": 64,
+              "setup_s": 20.28333294717595,
+              "capture_thread_id": 139710538184256,
+              "reserved_before_bytes": 4435476480,
+              "reserved_after_bytes": 4768923648,
+              "free_after_bytes": 10525724672
+            }
+          ]
+        }
+      ],
+      "runner_configuration_lines": [
+        "Runner: PyTorch math SDPA; semantics=legacy_baseline; max_batch_size=4; max_batch_tokens=4096; batch_replay=True; replay_rtol=0.002; prefix_graph=True; prefix_graph_lanes=2; prefix_prefill_graph=True; prefix_clear_kv=False"
+      ]
+    },
+    {
+      "trial": 3,
+      "mode": "candidate",
+      "status": "PASS",
+      "visible_processes": "    PID    PPID     ELAPSED COMMAND\n      1       0    06:16:37 sshd\n     44       0    06:15:36 bash\n    235       0    05:49:09 bash\n    426       0    05:37:52 bash\n    618       0    04:57:26 bash\n    646       0    04:52:57 bash\n    702       0    04:52:42 bash\n   1439       0       12:34 bash\n   1455    1439       11:43 python3\n   1732    1455       00:00 ps\n",
+      "before": [
+        {
+          "label": "trial_3_candidate_idle_1",
+          "utc_time": "2026-10-01T09:32:44Z",
+          "returncode": 0,
+          "output": "\n============================ System Management Interface =============================\n======================================================================================\nDCU[0]\t\t: DCU use (%): 0.0\n======================================================================================\n======================================================================================\nDCU[0]\t\t: fclk clock level: 0 (1250Mhz)\nDCU[0]\t\t: mclk clock level: 0 (800Mhz)\nDCU[0]\t\t: sclk clock level: 1 (1000Mhz)\nDCU[0]\t\t: socclk clock level: 0 (971Mhz)\nDCU[0]\t\t: pcie clock level 1 (8.0GT/s, x16 308Mhz)\n======================================================================================\n======================================================================================\nDCU[0]\t\t: vram Total Memory (MiB): 16368\nDCU[0]\t\t: vram Total Used Memory (MiB): 2\n======================================================================================\n=================================== End of SMI Log ===================================\n\n",
+          "device_use_percent": 0.0,
+          "used_vram_mib": 2
+        },
+        {
+          "label": "trial_3_candidate_idle_2",
+          "utc_time": "2026-10-01T09:32:45Z",
+          "returncode": 0,
+          "output": "\n============================ System Management Interface =============================\n======================================================================================\nDCU[0]\t\t: DCU use (%): 0.0\n======================================================================================\n======================================================================================\nDCU[0]\t\t: fclk clock level: 0 (1250Mhz)\nDCU[0]\t\t: mclk clock level: 0 (800Mhz)\nDCU[0]\t\t: sclk clock level: 1 (1000Mhz)\nDCU[0]\t\t: socclk clock level: 0 (971Mhz)\nDCU[0]\t\t: pcie clock level 1 (8.0GT/s, x16 308Mhz)\n======================================================================================\n======================================================================================\nDCU[0]\t\t: vram Total Memory (MiB): 16368\nDCU[0]\t\t: vram Total Used Memory (MiB): 2\n======================================================================================\n=================================== End of SMI Log ===================================\n\n",
+          "device_use_percent": 0.0,
+          "used_vram_mib": 2
+        },
+        {
+          "label": "trial_3_candidate_idle_3",
+          "utc_time": "2026-10-01T09:32:47Z",
+          "returncode": 0,
+          "output": "\n============================ System Management Interface =============================\n======================================================================================\nDCU[0]\t\t: DCU use (%): 0.0\n======================================================================================\n======================================================================================\nDCU[0]\t\t: fclk clock level: 0 (1250Mhz)\nDCU[0]\t\t: mclk clock level: 0 (800Mhz)\nDCU[0]\t\t: sclk clock level: 1 (1000Mhz)\nDCU[0]\t\t: socclk clock level: 0 (971Mhz)\nDCU[0]\t\t: pcie clock level 1 (8.0GT/s, x16 308Mhz)\n======================================================================================\n======================================================================================\nDCU[0]\t\t: vram Total Memory (MiB): 16368\nDCU[0]\t\t: vram Total Used Memory (MiB): 2\n======================================================================================\n=================================== End of SMI Log ===================================\n\n",
+          "device_use_percent": 0.0,
+          "used_vram_mib": 2
+        }
+      ],
+      "configuration": {
+        "TOKEN_SEMANTICS": null,
+        "MAX_BATCH_SIZE": null,
+        "MAX_BATCH_TOKENS": null,
+        "BATCH_REPLAY": null,
+        "BATCH_REPLAY_RTOL": null,
+        "BATCH_REPLAY_LOG": null,
+        "PREFIX_GRAPH": null,
+        "PREFIX_GRAPH_LANES": null,
+        "PREFIX_GRAPH_CAPACITY": null,
+        "PREFIX_CLEAR_KV": null,
+        "PREFIX_PREFILL_GRAPH": null,
+        "HF_HOME": "/tmp/hf_cache_student",
+        "XDG_CACHE_HOME": "/tmp/xdg_cache_student",
+        "XDG_CONFIG_HOME": "/tmp/xdg_config_student",
+        "MIOPEN_USER_DB_PATH": "/tmp/miopen_student",
+        "OMP_NUM_THREADS": null,
+        "MKL_NUM_THREADS": null
+      },
+      "command": [
+        "/opt/conda/bin/python3",
+        "-u",
+        "/root/private_data/第一题/(小)第一题/code/eval/evaluate.py",
+        "--submission",
+        "/root/private_data/第一题/(小)第一题/code/submission",
+        "--model",
+        "/root/private_data/第一题/(小)第一题/code/models/Qwen2.5-1.5B-Instruct",
+        "--seq-limit",
+        "50",
+        "--batch-limit",
+        "500",
+        "--long-limit",
+        "10",
+        "--long-new-tokens",
+        "256",
+        "--out",
+        "/root/private_data/第一题/(小)第一题/code/logs/default-full-a8kx1lz9/trial_3_candidate.json"
+      ],
+      "results_path": "/root/private_data/第一题/(小)第一题/code/logs/default-full-a8kx1lz9/trial_3_candidate.json",
+      "log_path": "/root/private_data/第一题/(小)第一题/code/logs/default-full-a8kx1lz9/trial_3_candidate.log",
+      "returncode": 0,
+      "process_wall_s": 345.115897775162,
+      "after": {
+        "label": "trial_3_candidate_after",
+        "utc_time": "2026-10-01T09:38:32Z",
+        "returncode": 0,
+        "output": "\n============================ System Management Interface =============================\n======================================================================================\nDCU[0]\t\t: DCU use (%): 0.0\n======================================================================================\n======================================================================================\nDCU[0]\t\t: fclk clock level: 0 (1250Mhz)\nDCU[0]\t\t: mclk clock level: 0 (800Mhz)\nDCU[0]\t\t: sclk clock level: 1 (1000Mhz)\nDCU[0]\t\t: socclk clock level: 0 (971Mhz)\nDCU[0]\t\t: pcie clock level 1 (8.0GT/s, x16 308Mhz)\n======================================================================================\n======================================================================================\nDCU[0]\t\t: vram Total Memory (MiB): 16368\nDCU[0]\t\t: vram Total Used Memory (MiB): 2\n======================================================================================\n=================================== End of SMI Log ===================================\n\n",
+        "device_use_percent": 0.0,
+        "used_vram_mib": 2
+      },
+      "result": {
+        "team": "/root/private_data/第一题/(小)第一题/code/submission",
+        "model": "/root/private_data/第一题/(小)第一题/code/models/Qwen2.5-1.5B-Instruct",
+        "correctness": {
+          "matched": 10,
+          "total": 10,
+          "match_rate": 1.0
+        },
+        "performance": {
+          "ttft_ms": 45.93245713040233,
+          "tpot_ms": 32.805780719718314,
+          "prefill_tokens_per_sec": 228.5965231555212,
+          "decode_tokens_per_sec": 46.09208851692983,
+          "batch_size": 10
+        },
+        "kv_cache_oom": false
+      },
+      "graph_setup": [
+        {
+          "lanes": 2,
+          "shapes_per_lane": 191,
+          "setup_s": 116.6038050558418,
+          "capture_thread_ids": [
+            139877876233792,
+            139877630867008
+          ],
+          "lane_setup": [
+            {
+              "shapes": 191,
+              "setup_s": 62.71244912594557,
+              "reserved_before_bytes": 3292528640,
+              "reserved_after_bytes": 3695181824,
+              "free_after_bytes": 12482269184
+            },
+            {
+              "shapes": 191,
+              "setup_s": 53.802854688838124,
+              "reserved_before_bytes": 3701473280,
+              "reserved_after_bytes": 4102029312,
+              "free_after_bytes": 11463634944
+            }
+          ]
+        }
+      ],
+      "prefill_graph_setup": [
+        {
+          "lanes": 2,
+          "shapes_per_lane": 64,
+          "setup_s": 40.21124755823985,
+          "capture_thread_ids": [
+            139877876233792,
+            139877630867008
+          ],
+          "lane_setup": [
+            {
+              "shapes": 64,
+              "generic_width_min": 1,
+              "generic_width_max": 64,
+              "setup_s": 20.085085115395486,
+              "capture_thread_id": 139877876233792,
+              "reserved_before_bytes": 4102029312,
+              "reserved_after_bytes": 4435476480,
+              "free_after_bytes": 10994122752
+            },
+            {
+              "shapes": 64,
+              "generic_width_min": 1,
+              "generic_width_max": 64,
+              "setup_s": 20.122566492296755,
+              "capture_thread_id": 139877630867008,
+              "reserved_before_bytes": 4435476480,
+              "reserved_after_bytes": 4768923648,
+              "free_after_bytes": 10525700096
+            }
+          ]
+        }
+      ],
+      "runner_configuration_lines": [
+        "Runner: PyTorch math SDPA; semantics=legacy_baseline; max_batch_size=4; max_batch_tokens=4096; batch_replay=True; replay_rtol=0.002; prefix_graph=True; prefix_graph_lanes=2; prefix_prefill_graph=True; prefix_clear_kv=False"
+      ]
+    }
+  ],
+  "scope": "Three independent default candidate runs on available data; no live baseline",
+  "resource_scope": "Pre/post snapshots and idle check do not guarantee exclusive access during evaluation",
+  "timing_scope": "process_wall includes model loading and graph setup; graph_setup measures only captured graph preparation",
+  "sha256": {
+    "/root/private_data/第一题/(小)第一题/code/submission/submission.py": "027d859684cdba2de8f8987db06493953cae4fc1391c66162eb44879d0788369",
+    "/root/private_data/第一题/(小)第一题/code/baseline/baseline.py": "8d86893aa630de47758aad4da9e60f85737bfb891c92d0dc16ba0e265e8361a0",
+    "/root/private_data/第一题/(小)第一题/code/eval/evaluate.py": "86079230af8203c0fcc31023f4df9f292c3aa3a273d6ca8403ea0847a06c5298",
+    "/root/private_data/第一题/(小)第一题/code/eval/metrics.py": "93553c5cd383e3d6cfe8d01247ec44eecb2ca6fceef834dbad7a0e263487d7f9",
+    "/root/private_data/第一题/(小)第一题/code/data/dataset_A_correctness.jsonl": "462a47891418dc9aa03e7248c05ef32ba99b7502599e9dceeb7c5f44ce923a80",
+    "/root/private_data/第一题/(小)第一题/code/data/dataset_B_throughput.jsonl": "c84238385a39605c7085b241b44fe76e26c3fec4dd64e2e885fb0006c5f17b86",
+    "/root/private_data/第一题/(小)第一题/code/data/dataset_C_longcontext.jsonl": "059dbd2a65cc614bba311adf6b3b20ccb792ec347c00bde8c50e65671d7613af",
+    "/root/private_data/第一题/(小)第一题/code/data/dataset_A_reference.json": "07a3eab380ee4f31ac9ea7e4acc10b29f7bb552fe9da71950ee83c4fba535088",
+    "/root/private_data/第一题/(小)第一题/code/submission/benchmark_remote.py": "7f57a70aaa79a8e0e8f8019ec56d4a6b3d396da287e15598f40a9ee376caf278"
+  },
+  "actual_samples": {
+    "correctness": 10,
+    "sequential": 10,
+    "throughput": 10,
+    "long_context": 3
+  },
+  "limits": {
+    "seq_limit": 50,
+    "batch_limit": 500,
+    "long_limit": 10,
+    "long_new_tokens": 256
+  },
+  "protocol": {
+    "candidate_only": true,
+    "submission_defaults": true,
+    "removed_child_settings": [
+      "TOKEN_SEMANTICS",
+      "MAX_BATCH_SIZE",
+      "MAX_BATCH_TOKENS",
+      "BATCH_REPLAY",
+      "BATCH_REPLAY_RTOL",
+      "BATCH_REPLAY_LOG",
+      "PREFIX_GRAPH",
+      "PREFIX_GRAPH_LANES",
+      "PREFIX_GRAPH_CAPACITY",
+      "PREFIX_CLEAR_KV",
+      "PREFIX_PREFILL_GRAPH"
+    ]
+  },
+  "medians": {
+    "candidate": {
+      "ttft_ms": 45.04702650010586,
+      "tpot_ms": 31.89106358586287,
+      "prefill_tokens_per_sec": 233.08974677774404,
+      "decode_tokens_per_sec": 47.49299353945189
+    }
+  },
+  "variation": {
+    "candidate": {
+      "ttft_ms": {
+        "minimum": 43.61859830096364,
+        "maximum": 45.93245713040233,
+        "population_stdev": 0.9532597409674081
+      },
+      "tpot_ms": {
+        "minimum": 31.136904595041415,
+        "maximum": 32.805780719718314,
+        "population_stdev": 0.6823660420365906
+      },
+      "prefill_tokens_per_sec": {
+        "minimum": 228.5965231555212,
+        "maximum": 240.72300369560546,
+        "population_stdev": 5.005632382986442
+      },
+      "decode_tokens_per_sec": {
+        "minimum": 46.09208851692983,
+        "maximum": 47.8566136342049,
+        "population_stdev": 0.7607235842662726
+      }
+    }
+  }
+}

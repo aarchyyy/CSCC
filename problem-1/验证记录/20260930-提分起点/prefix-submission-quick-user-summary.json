@@ -1,0 +1,96 @@
+{
+  "name": "submission_quick_prefix_graph_clear",
+  "source": "user-pasted remote stdout; remote JSON not retrieved",
+  "remote_pod": "baseline-858b58dd9b-59f8p",
+  "remote_evidence_directory": "logs/batch-fix-wMBeloW7",
+  "candidate_sha256_local_expected": "e8674846e83a1ff160887303f036efee47dcc69a4d5fb72260b318c004fa5464",
+  "remote_sha256_reverified": false,
+  "configuration": {
+    "token_semantics": "legacy_baseline",
+    "prefix_graph": true,
+    "prefix_graph_capacity": 192,
+    "prefix_clear_kv": true,
+    "max_batch_size": 4,
+    "max_batch_tokens": 4096
+  },
+  "environment": {
+    "torch": "2.4.1",
+    "transformers": "4.46.3",
+    "hip": "6.1.25065",
+    "device": "Z200SM_80"
+  },
+  "actual_samples": {
+    "correctness": 10,
+    "sequential": 5,
+    "throughput": 10,
+    "long_context": 2
+  },
+  "long_new_tokens": 64,
+  "correctness_gate": {
+    "live_baseline_reference": "10/10",
+    "single_baseline": "10/10",
+    "batch_baseline": "10/10",
+    "batch_single": "10/10",
+    "mixed_1": "5/5",
+    "mixed_3": "5/5",
+    "mixed_16": "5/5",
+    "status": "PASS"
+  },
+  "initializations": [
+    {
+      "stage": "correctness",
+      "shapes": 191,
+      "setup_s": 54.72524147294462,
+      "reserved_before_bytes": 3286237184,
+      "reserved_after_bytes": 3688890368,
+      "free_after_bytes": 12517580800
+    },
+    {
+      "stage": "quick",
+      "shapes": 191,
+      "setup_s": 59.28734920639545,
+      "reserved_before_bytes": 3286237184,
+      "reserved_after_bytes": 3688890368,
+      "free_after_bytes": 12533379072
+    }
+  ],
+  "generation_paths": {
+    "A_batch": {
+      "graph_requests": 10,
+      "dynamic_single_requests": 0,
+      "replayed": 0
+    },
+    "mixed_each": {
+      "graph_requests": 4,
+      "dynamic_single_requests": 1,
+      "replayed": 0
+    },
+    "B": {
+      "graph_requests": 10,
+      "dynamic_single_requests": 0,
+      "replayed": 0
+    },
+    "C": {
+      "graph_requests": 0,
+      "dynamic_single_requests": 2,
+      "replayed": 0
+    }
+  },
+  "batch_wall_s_printed": 42.2,
+  "long_wall_s_printed": 6.7,
+  "correctness": {
+    "matched": 10,
+    "total": 10,
+    "match_rate": 1.0
+  },
+  "performance": {
+    "ttft_ms": 74.47005212306976,
+    "tpot_ms": 32.86865555855911,
+    "prefill_tokens_per_sec": 139.6534540195149,
+    "decode_tokens_per_sec": 30.351799553684064,
+    "batch_size": 10
+  },
+  "kv_cache_oom": false,
+  "status": "PASS",
+  "assessment": "Integrated A/probes passed and quick C had no OOM. TPOT/Decode improved versus earlier runs, but TTFT/Prefill regressed; earlier quick comparison is not same-Pod paired repetition. B/C integrated outputs were not independently compared."
+}
