@@ -1,0 +1,234 @@
+{
+  "status": "REMOTE_INTEGRATED_ENTRY_PASS_AVAILABLE_DATA_SINGLE_RUN_METADATA_PENDING",
+  "source": "User-pasted stdout, actual new hash printed; gate/result JSON and omitted initialization lines not yet returned",
+  "remote_directory": "/root/private_data/第一题/(小)第一题/code/logs/prefill-integrated-FbVdWWRY",
+  "source_sha256": "2a221d7a74f254fe5c9647c52c79f9518ce7587802a4628027f22a2f69565ddf",
+  "result": {
+    "team": "submission",
+    "model": "models/Qwen2.5-1.5B-Instruct",
+    "correctness": {
+      "matched": 10,
+      "total": 10,
+      "match_rate": 1.0
+    },
+    "performance": {
+      "ttft_ms": 45.04488189704716,
+      "tpot_ms": 32.75864819661365,
+      "prefill_tokens_per_sec": 233.10084426458025,
+      "decode_tokens_per_sec": 46.261599893660964,
+      "batch_size": 10
+    },
+    "kv_cache_oom": false
+  },
+  "correctness_gate": "PASS",
+  "printed_exact_match_checks": [
+    "live baseline vs existing reference: 10/10 exact matches",
+    "single vs live baseline: 10/10 exact matches",
+    "batch vs live baseline: 10/10 exact matches",
+    "batch vs single: 10/10 exact matches",
+    "mixed lengths / repeated prompt / max_new_tokens=1: 5/5 exact matches",
+    "mixed lengths / repeated prompt / max_new_tokens=3: 5/5 exact matches",
+    "mixed lengths / repeated prompt / max_new_tokens=16: 5/5 exact matches"
+  ],
+  "generation_paths": [
+    {
+      "requests": 10,
+      "replayed": 0,
+      "prefill_replays": 0,
+      "decode_replays": 0,
+      "graph_requests": 10,
+      "dynamic_single_requests": 0,
+      "graph_lanes": 2,
+      "prefill_graph_requests": 10,
+      "prefill_eager_requests": 0,
+      "prefill_dynamic_requests": 0
+    },
+    {
+      "requests": 5,
+      "replayed": 0,
+      "prefill_replays": 0,
+      "decode_replays": 0,
+      "graph_requests": 4,
+      "dynamic_single_requests": 1,
+      "graph_lanes": 2,
+      "prefill_graph_requests": 4,
+      "prefill_eager_requests": 0,
+      "prefill_dynamic_requests": 1
+    },
+    {
+      "requests": 5,
+      "replayed": 0,
+      "prefill_replays": 0,
+      "decode_replays": 0,
+      "graph_requests": 4,
+      "dynamic_single_requests": 1,
+      "graph_lanes": 2,
+      "prefill_graph_requests": 4,
+      "prefill_eager_requests": 0,
+      "prefill_dynamic_requests": 1
+    },
+    {
+      "requests": 5,
+      "replayed": 0,
+      "prefill_replays": 0,
+      "decode_replays": 0,
+      "graph_requests": 4,
+      "dynamic_single_requests": 1,
+      "graph_lanes": 2,
+      "prefill_graph_requests": 4,
+      "prefill_eager_requests": 0,
+      "prefill_dynamic_requests": 1
+    },
+    {
+      "requests": 10,
+      "replayed": 0,
+      "prefill_replays": 0,
+      "decode_replays": 0,
+      "graph_requests": 10,
+      "dynamic_single_requests": 0,
+      "graph_lanes": 2,
+      "prefill_graph_requests": 10,
+      "prefill_eager_requests": 0,
+      "prefill_dynamic_requests": 0
+    },
+    {
+      "requests": 3,
+      "replayed": 0,
+      "prefill_replays": 0,
+      "decode_replays": 0,
+      "graph_requests": 0,
+      "dynamic_single_requests": 3,
+      "graph_lanes": 0,
+      "prefill_graph_requests": 0,
+      "prefill_eager_requests": 0,
+      "prefill_dynamic_requests": 3
+    }
+  ],
+  "configuration": {
+    "TOKEN_SEMANTICS": "legacy_baseline",
+    "MAX_BATCH_SIZE": "4",
+    "MAX_BATCH_TOKENS": "4096",
+    "BATCH_REPLAY": "1",
+    "BATCH_REPLAY_RTOL": "0.002",
+    "BATCH_REPLAY_LOG": "1",
+    "PREFIX_GRAPH": "1",
+    "PREFIX_GRAPH_LANES": "2",
+    "PREFIX_GRAPH_CAPACITY": "192",
+    "PREFIX_CLEAR_KV": "0",
+    "PREFIX_PREFILL_GRAPH": "1"
+  },
+  "actual_samples": {
+    "A_correctness": 10,
+    "B_sequential": 10,
+    "B_batch": 10,
+    "C_memory": 3
+  },
+  "long_new_tokens": 256,
+  "C_memory_scope": "No OOM; original dynamic singleton path; no C per-token reference or output-length dump",
+  "observed_decode_setup": [
+    {
+      "lanes": 2,
+      "shapes_per_lane": 191,
+      "setup_s": 119.05286333663389,
+      "capture_thread_ids": [
+        140314960459328,
+        140314715092544
+      ],
+      "lane_setup": [
+        {
+          "shapes": 191,
+          "setup_s": 64.36045021377504,
+          "reserved_before_bytes": 3292528640,
+          "reserved_after_bytes": 3695181824,
+          "free_after_bytes": 12482281472
+        },
+        {
+          "shapes": 191,
+          "setup_s": 54.58716876991093,
+          "reserved_before_bytes": 3701473280,
+          "reserved_after_bytes": 4102029312,
+          "free_after_bytes": 11463647232
+        }
+      ]
+    }
+  ],
+  "observed_prefill_setup": [
+    {
+      "lanes": 2,
+      "shapes_per_lane": 64,
+      "setup_s": 40.85664623603225,
+      "capture_thread_ids": [
+        140618235901504,
+        140617942287936
+      ],
+      "lane_setup": [
+        {
+          "shapes": 64,
+          "generic_width_min": 1,
+          "generic_width_max": 64,
+          "setup_s": 20.41099646501243,
+          "capture_thread_id": 140618235901504,
+          "reserved_before_bytes": 4102029312,
+          "reserved_after_bytes": 4435476480,
+          "free_after_bytes": 10870374400
+        },
+        {
+          "shapes": 64,
+          "generic_width_min": 1,
+          "generic_width_max": 64,
+          "setup_s": 20.442696867976338,
+          "capture_thread_id": 140617942287936,
+          "reserved_before_bytes": 4435476480,
+          "reserved_after_bytes": 4768923648,
+          "free_after_bytes": 10401951744
+        }
+      ]
+    }
+  ],
+  "missing_stdout_lines": "Gate second decode completion/setup and evaluator prefill setup/Runner were omitted in paste; read saved logs, no rerun needed",
+  "comparison_to_prior_probe_median": {
+    "scope": "Separate runs, contextual consistency only; not new paired causality evidence",
+    "change_percent": {
+      "ttft_ms": 3.443998056475306,
+      "tpot_ms": 3.538476736709395,
+      "prefill_tokens_per_sec": -3.3293357963552928,
+      "decode_tokens_per_sec": -3.1883189695185554
+    }
+  },
+  "comparison_to_historical_baseline": {
+    "scope": "New single run versus earlier three-run baseline median; historical reference only, not current paired speedup or official ranking",
+    "metrics": {
+      "ttft_ms": {
+        "baseline_historical_median": 52.009125147014856,
+        "new_single_run": 45.04488189704716,
+        "change_percent": -13.390425680650807,
+        "ratio": 0.8660957431934919
+      },
+      "tpot_ms": {
+        "baseline_historical_median": 49.353860787232406,
+        "new_single_run": 32.75864819661365,
+        "change_percent": -33.62495319699863,
+        "ratio": 0.6637504680300137
+      },
+      "prefill_tokens_per_sec": {
+        "baseline_historical_median": 201.88764895236204,
+        "new_single_run": 233.10084426458025,
+        "change_percent": 15.460676011727381,
+        "ratio": 1.1546067601172738
+      },
+      "decode_tokens_per_sec": {
+        "baseline_historical_median": 19.97691265014965,
+        "new_single_run": 46.261599893660964,
+        "change_percent": 131.5753224926596,
+        "ratio": 2.315753224926596
+      }
+    }
+  },
+  "decision": "Keep 2a as best verified current development candidate; preserve SHA snapshot and selected config. Obtain compact saved JSON/log metadata; do not change source or repeat test yet.",
+  "limitations": [
+    "One new official-entry available-data run, not a repeated median",
+    "Available data A/B/C10/10/3 do not establish award threshold",
+    "Runtime graph mode is explicitly enabled by environment; main defaults remain off",
+    "No fresh runtime resource snapshots or complete environment supplied outside gate JSON yet"
+  ]
+}
