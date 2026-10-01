@@ -1,0 +1,72 @@
+root@baseline-858b58dd9b-m78mn:~/private_data/第一题/(小)第一题/code# cd '/root/private_data/第一题/(小)第一题/code'
+TOKEN_SEMANTICS=legacy_baseline python3 -u submission/profile_submission.py
+Profile directory: /root/private_data/第一题/(小)第一题/code/logs/single-profile-_84bwd25
+Runner: PyTorch math SDPA; semantics=legacy_baseline; max_batch_size=4; max_batch_tokens=4096; batch_replay=True; replay_rtol=0.002
+Warmup: one short generation
+/opt/conda/lib/python3.10/site-packages/transformers/models/qwen2/modeling_qwen2.py:544: UserWarning: 1Torch was not compiled with memory efficient attention. (Triggered internally at /home/pytorch/aten/src/ATen/native/transformers/hip/sdp_utils.cpp:627.)
+  attn_output = torch.nn.functional.scaled_dot_product_attention(
+UNINSTRUMENTED 1/3 {"ttft_ms": 46.253615990281105, "tpot_ms": 44.816756882937625, "external_wall_ms": 764.7872930392623, "output_tokens": 16}
+UNINSTRUMENTED 2/3 {"ttft_ms": 47.376043163239956, "tpot_ms": 44.65519543737173, "external_wall_ms": 763.3303762413561, "output_tokens": 16}
+UNINSTRUMENTED 3/3 {"ttft_ms": 46.29101604223251, "tpot_ms": 44.01373700238764, "external_wall_ms": 751.950154080987, "output_tokens": 16}
+Capturing short profile: ['ProfilerActivity.CPU', 'ProfilerActivity.CUDA']
+WARNING: Logging before InitGoogleLogging() is written to STDERR
+W0930 11:15:33.175884   337 collection.cpp:1046] Warning: ROCTracer produced duplicate flow start: 9 (function operator())
+CPU SELF
+-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  
+                                                   Name    Self CPU %      Self CPU   CPU total %     CPU total  CPU time avg     Self CUDA   Self CUDA %    CUDA total  CUDA time avg    # of Calls  
+-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  
+                                           model_decode        22.45%     305.461ms        87.31%        1.188s      74.257ms       0.000us         0.00%     422.228ms      26.389ms            16  
+                                        hipLaunchKernel         9.15%     124.550ms         9.15%     124.550ms       6.838us       0.000us         0.00%       0.000us       0.000us         18214  
+                                              aten::mul         7.96%     108.343ms        10.32%     140.381ms      26.467us      27.764ms         0.89%      27.764ms       5.235us          5304  
+                                    hipMemcpyWithStream         5.91%      80.386ms         5.91%      80.386ms       2.173ms       0.000us         0.00%       0.000us       0.000us            37  
+                                            aten::addmm         5.17%      70.345ms         7.84%     106.699ms      74.719us      43.531ms         1.39%      43.531ms      30.484us          1428  
+                                               aten::mm         4.70%      63.942ms         6.52%      88.668ms      46.157us     292.288ms         9.34%     292.288ms     152.154us          1921  
+                                              aten::add         3.96%      53.909ms         5.24%      71.313ms      24.822us      14.777ms         0.47%      14.777ms       5.144us          2873  
+                               hipExtModuleLaunchKernel         3.70%      50.402ms         3.70%      50.402ms       7.588us       0.000us         0.00%       0.000us       0.000us          6642  
+                                            aten::copy_         3.23%      43.954ms        10.76%     146.412ms      48.967us      16.747ms         0.54%      16.747ms       5.601us          2990  
+                                              aten::cat         3.03%      41.290ms         4.32%      58.777ms      31.516us      17.436ms         0.56%      17.436ms       9.349us          1865  
+                                              aten::bmm         2.25%      30.630ms         2.87%      39.061ms      40.310us       8.752ms         0.28%       8.752ms       9.032us           969  
+                                           aten::matmul         2.22%      30.245ms        13.38%     182.094ms      63.008us       0.000us         0.00%     301.040ms     104.166us          2890  
+                                             aten::mean         1.77%      24.116ms         2.24%      30.529ms      31.506us      10.553ms         0.34%      10.553ms      10.890us           969  
+                                           aten::linear         1.66%      22.587ms        20.51%     279.142ms      83.351us       0.000us         0.00%     335.819ms     100.274us          3349  
+                                              aten::pow         1.55%      21.132ms         2.10%      28.601ms      29.516us       4.868ms         0.16%       4.868ms       5.024us           969  
+                                       aten::as_strided         1.49%      20.311ms         1.49%      20.311ms       1.130us       0.000us         0.00%       0.000us       0.000us         17968  
+                                    aten::empty_strided         1.49%      20.248ms         1.49%      20.248ms       9.940us       0.000us         0.00%       0.000us       0.000us          2037  
+                                          model_prefill         1.38%      18.770ms         5.84%      79.467ms      79.467ms       0.000us         0.00%      30.988ms      30.988ms             1  
+                                              aten::neg         1.37%      18.660ms         1.88%      25.541ms      26.829us       5.379ms         0.17%       5.379ms       5.650us           952  
+                                            aten::slice         1.35%      18.400ms         1.81%      24.625ms       4.187us       0.000us         0.00%       0.000us       0.000us          5881  
+-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  
+Self CPU time total: 1.361s
+Self CUDA time total: 3.129s
+
+
+DEVICE SELF
+-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  
+                                                   Name    Self CPU %      Self CPU   CPU total %     CPU total  CPU time avg     Self CUDA   Self CUDA %    CUDA total  CUDA time avg    # of Calls  
+-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  
+                                      single_generation         0.00%       0.000us         0.00%       0.000us       0.000us        1.359s        43.44%        1.359s        1.359s             1  
+                                           model_decode         0.00%       0.000us         0.00%       0.000us       0.000us        1.233s        39.39%        1.233s      77.033ms            16  
+                                               aten::mm         4.70%      63.942ms         6.52%      88.668ms      46.157us     292.288ms         9.34%     292.288ms     152.154us          1921  
+Cijk_Alik_Bljk_HBH_MT32x8x16_SN_APM1_AF0EM1_AF1EM1_A...         0.00%       0.000us         0.00%       0.000us       0.000us     161.256ms         5.15%     161.256ms     179.974us           896  
+                                          model_prefill         0.00%       0.000us         0.00%       0.000us       0.000us      82.230ms         2.63%      82.230ms      82.230ms             1  
+Cijk_Alik_Bljk_HBH_MT128x128x16_SE_APM1_AF0EM1_AF1EM...         0.00%       0.000us         0.00%       0.000us       0.000us      51.726ms         1.65%      51.726ms       3.043ms            17  
+Cijk_Alik_Bljk_HBH_MT32x8x16_SN_APM1_AF0EM1_AF1EM1_A...         0.00%       0.000us         0.00%       0.000us       0.000us      44.058ms         1.41%      44.058ms      98.343us           448  
+                                            aten::addmm         5.17%      70.345ms         7.84%     106.699ms      74.719us      43.531ms         1.39%      43.531ms      30.484us          1428  
+                                              aten::mul         7.96%     108.343ms        10.32%     140.381ms      26.467us      27.764ms         0.89%      27.764ms       5.235us          5304  
+Cijk_Alik_Bljk_HBH_MT16x16x16_SN_APM1_AF0EM1_AF1EM1_...         0.00%       0.000us         0.00%       0.000us       0.000us      26.943ms         0.86%      26.943ms      30.070us           896  
+                                              aten::cat         3.03%      41.290ms         4.32%      58.777ms      31.516us      17.436ms         0.56%      17.436ms       9.349us          1865  
+Cijk_Alik_Bljk_HBH_MT16x16x32_SN_APM1_AF0EM1_AF1EM1_...         0.00%       0.000us         0.00%       0.000us       0.000us      17.046ms         0.54%      17.046ms      17.906us           952  
+                                            aten::copy_         3.23%      43.954ms        10.76%     146.412ms      48.967us      16.747ms         0.54%      16.747ms       5.601us          2990  
+                                              aten::add         3.96%      53.909ms         5.24%      71.313ms      24.822us      14.777ms         0.47%      14.777ms       5.144us          2873  
+                                         Cijk_H_PostGSU         0.00%       0.000us         0.00%       0.000us       0.000us      11.659ms         0.37%      11.659ms       5.017us          2324  
+                                             aten::mean         1.77%      24.116ms         2.24%      30.529ms      31.506us      10.553ms         0.34%      10.553ms      10.890us           969  
+void at::native::reduce_kernel<512, 1, at::native::R...         0.00%       0.000us         0.00%       0.000us       0.000us      10.553ms         0.34%      10.553ms      10.890us           969  
+void at::native::elementwise_kernel<128, 4, at::nati...         0.00%       0.000us         0.00%       0.000us       0.000us      10.457ms         0.33%      10.457ms       5.333us          1961  
+void at::native::vectorized_elementwise_kernel<4, at...         0.00%       0.000us         0.00%       0.000us       0.000us       9.941ms         0.32%       9.941ms       5.379us          1848  
+void at::native::(anonymous namespace)::CatArrayBatc...         0.00%       0.000us         0.00%       0.000us       0.000us       9.664ms         0.31%       9.664ms       9.587us          1008  
+-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  
+Self CPU time total: 1.361s
+Self CUDA time total: 3.129s
+
+Profile summary: /root/private_data/第一题/(小)第一题/code/logs/single-profile-_84bwd25/summary.json
+root@baseline-858b58dd9b-m78mn:~/private_data/第一题/(小)第一题/code# 

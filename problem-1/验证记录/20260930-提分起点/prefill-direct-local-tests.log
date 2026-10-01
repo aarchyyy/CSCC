@@ -1,0 +1,45 @@
+test_cache_or_full_output_mismatch_stops_before_any_timing_measurement (__main__.DirectPrefillProbeTests.test_cache_or_full_output_mismatch_stops_before_any_timing_measurement) ... PREFIX GRAPH LANES INITIALIZATION: {'lanes': 2, 'shapes_per_lane': 191, 'setup_s': 0.15510500001255423, 'capture_thread_ids': [6176141312, 6192967680], 'lane_setup': [{'cpu_stub': True}, {'cpu_stub': True}]}
+PREFILL_CHECK {"label": "A+B direct prefill prediction and all valid KV vs existing", "requests": 2, "status": "FAIL", "first_difference": {"reason": "effective KV prefix differs", "request": 0, "layer": 0, "kind": "key", "expected_shape": [1, 2, 1, 8], "actual_shape": [1, 2, 1, 8], "max_abs_difference": 1.0}}
+PREFILL_CHECK {"label": "A+B direct prefill prediction and all valid KV vs existing", "requests": 2, "status": "PASS"}
+DIRECT_PREFILL_CHECK {"label": "A direct single/reference", "requests": 1, "status": "FAIL", "first_difference": {"reason": "output differs", "request": 0, "first_difference": 0, "expected_length": 128, "actual_length": 128, "expected": [1, 1, 1], "actual": [2, 1, 1]}}
+ok
+test_direct_update_returns_current_kv_and_writes_fixed_storage_then_decode_falls_back (__main__.DirectPrefillProbeTests.test_direct_update_returns_current_kv_and_writes_fixed_storage_then_decode_falls_back) ... PREFIX GRAPH LANES INITIALIZATION: {'lanes': 2, 'shapes_per_lane': 191, 'setup_s': 0.0007272500079125166, 'capture_thread_ids': [6176141312, 6192967680], 'lane_setup': [{'cpu_stub': True}, {'cpu_stub': True}]}
+ok
+test_fast_guard_and_exception_restore_a_preexisting_instance_update (__main__.DirectPrefillProbeTests.test_fast_guard_and_exception_restore_a_preexisting_instance_update) ... PREFIX GRAPH LANES INITIALIZATION: {'lanes': 2, 'shapes_per_lane': 191, 'setup_s': 0.0007476669852621853, 'capture_thread_ids': [6176141312, 6192967680], 'lane_setup': [{'cpu_stub': True}, {'cpu_stub': True}]}
+ok
+test_prefill_valid_kv_predictions_and_buffer_addresses_match_existing_route (__main__.DirectPrefillProbeTests.test_prefill_valid_kv_predictions_and_buffer_addresses_match_existing_route) ... PREFIX GRAPH LANES INITIALIZATION: {'lanes': 2, 'shapes_per_lane': 191, 'setup_s': 0.000658750010188669, 'capture_thread_ids': [6176141312, 6192967680], 'lane_setup': [{'cpu_stub': True}, {'cpu_stub': True}]}
+ok
+test_real_single_and_batch_generation_retain_threads_order_and_decode_semantics (__main__.DirectPrefillProbeTests.test_real_single_and_batch_generation_retain_threads_order_and_decode_semantics) ... PREFIX GRAPH LANES INITIALIZATION: {'lanes': 2, 'shapes_per_lane': 191, 'setup_s': 0.000564665999263525, 'capture_thread_ids': [6176141312, 6192967680], 'lane_setup': [{'cpu_stub': True}, {'cpu_stub': True}]}
+ok
+test_three_paired_rounds_use_full_generation_metrics_and_medians (__main__.DirectPrefillProbeTests.test_three_paired_rounds_use_full_generation_metrics_and_medians) ... PREFIX GRAPH LANES INITIALIZATION: {'lanes': 2, 'shapes_per_lane': 191, 'setup_s': 0.0007594170165248215, 'capture_thread_ids': [6176141312, 6192967680], 'lane_setup': [{'cpu_stub': True}, {'cpu_stub': True}]}
+PREFILL_CHECK {"label": "A+B direct prefill prediction and all valid KV vs existing", "requests": 4, "status": "PASS"}
+DIRECT_PREFILL_CHECK {"label": "A direct single/reference", "requests": 2, "status": "PASS"}
+DIRECT_PREFILL_CHECK {"label": "A direct batch/reference", "requests": 2, "status": "PASS"}
+DIRECT_PREFILL_CHECK {"label": "B existing singleton live control", "requests": 2, "status": "PASS"}
+DIRECT_PREFILL_CHECK {"label": "B direct single/existing", "requests": 2, "status": "PASS"}
+DIRECT_PREFILL_CHECK {"label": "B direct batch/existing", "requests": 2, "status": "PASS"}
+DIRECT_PREFILL_CHECK {"label": "mixed/repeated 1 tokens", "requests": 5, "status": "PASS"}
+DIRECT_PREFILL_CHECK {"label": "mixed/repeated 3 tokens", "requests": 5, "status": "PASS"}
+DIRECT_PREFILL_CHECK {"label": "mixed/repeated 16 tokens", "requests": 5, "status": "PASS"}
+DIRECT_PREFILL_CHECK {"label": "timing 1 existing", "requests": 2, "status": "PASS"}
+DIRECT_PREFILL_MEASUREMENT {"trial": 1, "mode": "existing", "requests": 2, "direct_calls": 0, "output_tokens": 256, "ttft_ms": 6.0, "tpot_ms": 24.0, "prefill_tokens_per_sec": 333.3333333333333, "per_request": [{"prompt_len": 1, "output_tokens": 128, "ttft_s": 0.003, "total_s": 3.075}, {"prompt_len": 3, "output_tokens": 128, "ttft_s": 0.009000000000000001, "total_s": 3.081}]}
+DIRECT_PREFILL_CHECK {"label": "timing 1 direct_prefill", "requests": 2, "status": "PASS"}
+DIRECT_PREFILL_MEASUREMENT {"trial": 1, "mode": "direct_prefill", "requests": 2, "direct_calls": 4, "output_tokens": 256, "ttft_ms": 12.0, "tpot_ms": 12.0, "prefill_tokens_per_sec": 166.66666666666666, "per_request": [{"prompt_len": 1, "output_tokens": 128, "ttft_s": 0.006, "total_s": 1.542}, {"prompt_len": 3, "output_tokens": 128, "ttft_s": 0.018000000000000002, "total_s": 1.554}]}
+DIRECT_PREFILL_CHECK {"label": "timing 2 direct_prefill", "requests": 2, "status": "PASS"}
+DIRECT_PREFILL_MEASUREMENT {"trial": 2, "mode": "direct_prefill", "requests": 2, "direct_calls": 4, "output_tokens": 256, "ttft_ms": 4.0, "tpot_ms": 4.0, "prefill_tokens_per_sec": 500.0, "per_request": [{"prompt_len": 1, "output_tokens": 128, "ttft_s": 0.002, "total_s": 0.514}, {"prompt_len": 3, "output_tokens": 128, "ttft_s": 0.006, "total_s": 0.518}]}
+DIRECT_PREFILL_CHECK {"label": "timing 2 existing", "requests": 2, "status": "PASS"}
+DIRECT_PREFILL_MEASUREMENT {"trial": 2, "mode": "existing", "requests": 2, "direct_calls": 0, "output_tokens": 256, "ttft_ms": 2.0, "tpot_ms": 8.0, "prefill_tokens_per_sec": 1000.0, "per_request": [{"prompt_len": 1, "output_tokens": 128, "ttft_s": 0.001, "total_s": 1.025}, {"prompt_len": 3, "output_tokens": 128, "ttft_s": 0.003, "total_s": 1.027}]}
+DIRECT_PREFILL_CHECK {"label": "timing 3 existing", "requests": 2, "status": "PASS"}
+DIRECT_PREFILL_MEASUREMENT {"trial": 3, "mode": "existing", "requests": 2, "direct_calls": 0, "output_tokens": 256, "ttft_ms": 4.0, "tpot_ms": 16.0, "prefill_tokens_per_sec": 500.0, "per_request": [{"prompt_len": 1, "output_tokens": 128, "ttft_s": 0.002, "total_s": 2.05}, {"prompt_len": 3, "output_tokens": 128, "ttft_s": 0.006, "total_s": 2.054}]}
+DIRECT_PREFILL_CHECK {"label": "timing 3 direct_prefill", "requests": 2, "status": "PASS"}
+DIRECT_PREFILL_MEASUREMENT {"trial": 3, "mode": "direct_prefill", "requests": 2, "direct_calls": 4, "output_tokens": 256, "ttft_ms": 8.0, "tpot_ms": 8.0, "prefill_tokens_per_sec": 250.0, "per_request": [{"prompt_len": 1, "output_tokens": 128, "ttft_s": 0.004, "total_s": 1.028}, {"prompt_len": 3, "output_tokens": 128, "ttft_s": 0.012, "total_s": 1.036}]}
+DIRECT_PREFILL_MEDIANS {"existing": {"ttft_ms": 4.0, "tpot_ms": 16.0, "prefill_tokens_per_sec": 500.0}, "direct_prefill": {"ttft_ms": 8.0, "tpot_ms": 8.0, "prefill_tokens_per_sec": 250.0}}
+DIRECT_PREFILL_PAIRED_DIFFERENCES [{"trial": 1, "ttft_ms": 6.0, "tpot_ms": -12.0, "prefill_tokens_per_sec": -166.66666666666666}, {"trial": 2, "ttft_ms": 2.0, "tpot_ms": -4.0, "prefill_tokens_per_sec": -500.0}, {"trial": 3, "ttft_ms": 4.0, "tpot_ms": -8.0, "prefill_tokens_per_sec": -250.0}]
+ok
+test_worker_failure_restores_cache_updates_and_pool_dispatch (__main__.DirectPrefillProbeTests.test_worker_failure_restores_cache_updates_and_pool_dispatch) ... PREFIX GRAPH LANES INITIALIZATION: {'lanes': 2, 'shapes_per_lane': 191, 'setup_s': 0.0008405420230701566, 'capture_thread_ids': [6176141312, 6192967680], 'lane_setup': [{'cpu_stub': True}, {'cpu_stub': True}]}
+ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.356s
+
+OK

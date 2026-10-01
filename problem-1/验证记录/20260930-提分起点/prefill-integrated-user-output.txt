@@ -1,0 +1,159 @@
+root@baseline-858b58dd9b-pglrn:~/private_data/第一题/(小)第一题/code# cd '/root/private_data/第一题/(小)第一题/code''
+(
+  set -euo pipefail
+  export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1
+  export TOKEN_SEMANTICS=legacy_baseline MAX_BATCH_SIZE=4 MAX_BATCH_TOKENS=4096
+  export BATCH_REPLAY=1 BATCH_REPLAY_RTOL=0.002 BATCH_REPLAY_LOG=1
+  export PREFIX_GRAPH=1 PREFIX_GRAPH_LANES=2 PREFIX_GRAPH_CAPACITY=192
+  export PREFIX_CLEAR_KV=0 PREFIX_PREFILL_GRAPH=1
+
+  PREFILL_RUN_DIR=$(mktemp -d logs/prefill-integrated-XXXXXXXX)
+  python3 -c 'from pathlib import Path; import hashlib; h=hashlib.sha256(Path("submission/submission.py").read_bytes()).hexdigest(); print("Submission SHA256:", h); assert h=="2a221d7a74f254fe5c9647c52c79f9518ce7587802a4628027f22a2f69565ddf", "Submission upload mismatch"' | tee "$PREFILL_RUN_DIR/source.log"
+
+  python3 -u submission/verify_submission.py \
+    --model models/Qwen2.5-1.5B-Instruct \
+    --out "$PREFILL_RUN_DIR/correctness.json" \
+    2>&1 | tee "$PREFILL_RUN_DIR/correctness.log"
+
+  python3 -u eval/evaluate.py \
+    --submission submission --model models/Qwen2.5-1.5B-Instruct \
+    --seq-limit 50 --batch-limit 500 --long-limit 10 --long-new-tokens 256 \
+    --out "$PREFILL_RUN_DIR/results.json" \
+    2>&1 | tee "$PREFILL_RUN_DIR/evaluation.log"
+
+  printf 'Integration evidence: %s\n' "$PREFILL_RUN_DIR"
+)
+Submission SHA256: 2a221d7a74f254fe5c9647c52c79f9518ce7587802a4628027f22a2f69565ddf
+/opt/conda/lib/python3.10/site-packages/transformers/models/qwen2/modeling_qwen2.py:544: UserWarning: Flash attention was not supported for current architecture, attempting to run on torch native impl for backend=math (Triggered internally at /home/pytorch/aten/src/ATen/native/transformers/hip/sdp_utils.cpp:197.)
+  attn_output = torch.nn.functional.scaled_dot_product_attention(
+/opt/conda/lib/python3.10/site-packages/transformers/models/qwen2/modeling_qwen2.py:544: UserWarning: 1Torch was not compiled with memory efficient attention. (Triggered internally at /home/pytorch/aten/src/ATen/native/transformers/hip/sdp_utils.cpp:627.)
+  attn_output = torch.nn.functional.scaled_dot_product_attention(
+We detected that you are passing `past_key_values` as a tuple of tuples. This is deprecated and will be removed in v4.47. Please convert your cache or use an appropriate `Cache` class (https://huggingface.co/docs/transformers/kv_cache#legacy-cache-format)
+Live baseline 1/10
+Live baseline 2/10
+Live baseline 3/10
+Live baseline 4/10
+Live baseline 5/10
+Live baseline 6/10
+Live baseline 7/10
+Live baseline 8/10
+Live baseline 9/10
+Live baseline 10/10
+live baseline vs existing reference: 10/10 exact matches
+PREFIX GRAPH LANE 1/2; thread=140618235901504
+Prefix graph setup: 1/191 shapes
+Prefix graph setup: 32/191 shapes
+Prefix graph setup: 64/191 shapes
+Prefix graph setup: 96/191 shapes
+Prefix graph setup: 128/191 shapes
+Prefix graph setup: 160/191 shapes
+Prefix graph setup: 191/191 shapes
+PREFIX GRAPH INITIALIZATION: {'shapes': 191, 'setup_s': 53.96041177213192, 'reserved_before_bytes': 3292528640, 'reserved_after_bytes': 3695181824, 'free_after_bytes': 12357439488}
+PREFIX GRAPH LANE 2/2; thread=140617942287936
+Prefix graph setup: 1/191 shapes
+Prefix graph setup: 32/191 shapes
+Prefix graph setup: 64/191 shapes
+Prefill graph setup: 64/64; thread=140618235901504
+Prefill graph setup: 1/64; thread=140617942287936
+Prefill graph setup: 16/64; thread=140617942287936
+Prefill graph setup: 32/64; thread=140617942287936
+Prefill graph setup: 48/64; thread=140617942287936
+Prefill graph setup: 64/64; thread=140617942287936
+PREFIX PREFILL GRAPH INITIALIZATION: {'lanes': 2, 'shapes_per_lane': 64, 'setup_s': 40.85664623603225, 'capture_thread_ids': [140618235901504, 140617942287936], 'lane_setup': [{'shapes': 64, 'generic_width_min': 1, 'generic_width_max': 64, 'setup_s': 20.41099646501243, 'capture_thread_id': 140618235901504, 'reserved_before_bytes': 4102029312, 'reserved_after_bytes': 4435476480, 'free_after_bytes': 10870374400}, {'shapes': 64, 'generic_width_min': 1, 'generic_width_max': 64, 'setup_s': 20.442696867976338, 'capture_thread_id': 140617942287936, 'reserved_before_bytes': 4435476480, 'reserved_after_bytes': 4768923648, 'free_after_bytes': 10401951744}]}
+Runner: PyTorch math SDPA; semantics=legacy_baseline; max_batch_size=4; max_batch_tokens=4096; batch_replay=True; replay_rtol=0.002; prefix_graph=True; prefix_graph_lanes=2; prefix_prefill_graph=True; prefix_clear_kv=False
+Candidate single 1/10
+Candidate single 2/10
+Candidate single 3/10
+Candidate single 4/10
+Candidate single 5/10
+Candidate single 6/10
+Candidate single 7/10
+Candidate single 8/10
+Candidate single 9/10
+Candidate single 10/10
+single vs live baseline: 10/10 exact matches
+Generation paths: {'requests': 10, 'replayed': 0, 'prefill_replays': 0, 'decode_replays': 0, 'graph_requests': 10, 'dynamic_single_requests': 0, 'graph_lanes': 2, 'prefill_graph_requests': 10, 'prefill_eager_requests': 0, 'prefill_dynamic_requests': 0}
+batch vs live baseline: 10/10 exact matches
+batch vs single: 10/10 exact matches
+Generation paths: {'requests': 5, 'replayed': 0, 'prefill_replays': 0, 'decode_replays': 0, 'graph_requests': 4, 'dynamic_single_requests': 1, 'graph_lanes': 2, 'prefill_graph_requests': 4, 'prefill_eager_requests': 0, 'prefill_dynamic_requests': 1}
+mixed lengths / repeated prompt / max_new_tokens=1: 5/5 exact matches
+Generation paths: {'requests': 5, 'replayed': 0, 'prefill_replays': 0, 'decode_replays': 0, 'graph_requests': 4, 'dynamic_single_requests': 1, 'graph_lanes': 2, 'prefill_graph_requests': 4, 'prefill_eager_requests': 0, 'prefill_dynamic_requests': 1}
+mixed lengths / repeated prompt / max_new_tokens=3: 5/5 exact matches
+Generation paths: {'requests': 5, 'replayed': 0, 'prefill_replays': 0, 'decode_replays': 0, 'graph_requests': 4, 'dynamic_single_requests': 1, 'graph_lanes': 2, 'prefill_graph_requests': 4, 'prefill_eager_requests': 0, 'prefill_dynamic_requests': 1}
+mixed lengths / repeated prompt / max_new_tokens=16: 5/5 exact matches
+BATCH CORRECTNESS: PASS
+PREFIX GRAPH LANE 1/2; thread=140314960459328
+/opt/conda/lib/python3.10/site-packages/transformers/models/qwen2/modeling_qwen2.py:544: UserWarning: 1Torch was not compiled with memory efficient attention. (Triggered internally at /home/pytorch/aten/src/ATen/native/transformers/hip/sdp_utils.cpp:627.)
+  attn_output = torch.nn.functional.scaled_dot_product_attention(
+Prefix graph setup: 1/191 shapes
+Prefix graph setup: 32/191 shapes
+Prefix graph setup: 64/191 shapes
+Prefix graph setup: 96/191 shapes
+Prefix graph setup: 128/191 shapes
+Prefix graph setup: 160/191 shapes
+Prefix graph setup: 191/191 shapes
+PREFIX GRAPH INITIALIZATION: {'shapes': 191, 'setup_s': 64.36045021377504, 'reserved_before_bytes': 3292528640, 'reserved_after_bytes': 3695181824, 'free_after_bytes': 12482281472}
+PREFIX GRAPH LANE 2/2; thread=140314715092544
+Prefix graph setup: 1/191 shapes
+Prefix graph setup: 32/191 shapes
+Prefix graph setup: 64/191 shapes
+Prefix graph setup: 96/191 shapes
+Prefix graph setup: 128/191 shapes
+Prefix graph setup: 160/191 shapes
+Prefix graph setup: 191/191 shapes
+PREFIX GRAPH INITIALIZATION: {'shapes': 191, 'setup_s': 54.58716876991093, 'reserved_before_bytes': 3701473280, 'reserved_after_bytes': 4102029312, 'free_after_bytes': 11463647232}
+PREFIX GRAPH LANES INITIALIZATION: {'lanes': 2, 'shapes_per_lane': 191, 'setup_s': 119.05286333663389, 'capture_thread_ids': [140314960459328, 140314715092544], 'lane_setup': [{'shapes': 191, 'setup_s': 64.36045021377504, 'reserved_before_bytes': 3292528640, 'reserved_after_bytes': 3695181824, 'free_after_bytes': 12482281472}, {'shapes': 191, 'setup_s': 54.58716876991093, 'reserved_before_bytes': 3701473280, 'reserved_after_bytes': 4102029312, 'free_after_bytes': 11463647232}]}
+Prefill graph setup: 1/64; thread=140314960459328
+Prefill graph setup: 16/64; thread=140314960459328
+[1/4 正确性] 1/10，已用时 4.2s
+[1/4 正确性] 2/10，已用时 8.5s
+[1/4 正确性] 3/10，已用时 12.7s
+[1/4 正确性] 4/10，已用时 16.8s
+[1/4 正确性] 5/10，已用时 20.8s
+[1/4 正确性] 6/10，已用时 25.0s
+[1/4 正确性] 7/10，已用时 29.2s
+[1/4 正确性] 8/10，已用时 33.4s
+[1/4 正确性] 9/10，已用时 37.7s
+[1/4 正确性] 10/10，已用时 42.0s
+[2/4 顺序性能] 开始，共 10 条
+[2/4 顺序性能] 1/10，已用时 4.4s
+[2/4 顺序性能] 2/10，已用时 8.6s
+[2/4 顺序性能] 3/10，已用时 12.9s
+[2/4 顺序性能] 4/10，已用时 17.2s
+[2/4 顺序性能] 5/10，已用时 21.4s
+[2/4 顺序性能] 6/10，已用时 25.8s
+[2/4 顺序性能] 7/10，已用时 30.0s
+[2/4 顺序性能] 8/10，已用时 34.3s
+[2/4 顺序性能] 9/10，已用时 38.3s
+[2/4 顺序性能] 10/10，已用时 42.5s
+[3/4 批处理吞吐（10 条）] 开始
+[3/4 批处理吞吐（10 条）] 仍在运行，已用时 15.0s
+Generation paths: {'requests': 10, 'replayed': 0, 'prefill_replays': 0, 'decode_replays': 0, 'graph_requests': 10, 'dynamic_single_requests': 0, 'graph_lanes': 2, 'prefill_graph_requests': 10, 'prefill_eager_requests': 0, 'prefill_dynamic_requests': 0}
+[3/4 批处理吞吐（10 条）] 完成，已用时 27.7s
+[4/4 长上下文显存（3 条）] 开始
+[4/4 长上下文显存（3 条）] 仍在运行，已用时 15.0s
+[4/4 长上下文显存（3 条）] 仍在运行，已用时 30.0s
+[4/4 长上下文显存（3 条）] 仍在运行，已用时 45.0s
+Generation paths: {'requests': 3, 'replayed': 0, 'prefill_replays': 0, 'decode_replays': 0, 'graph_requests': 0, 'dynamic_single_requests': 3, 'graph_lanes': 0, 'prefill_graph_requests': 0, 'prefill_eager_requests': 0, 'prefill_dynamic_requests': 3}
+[4/4 长上下文显存（3 条）] 完成，已用时 53.4s
+评测结果已写入 logs/prefill-integrated-FbVdWWRY/results.json
+{
+  "team": "submission",
+  "model": "models/Qwen2.5-1.5B-Instruct",
+  "correctness": {
+    "matched": 10,
+    "total": 10,
+    "match_rate": 1.0
+  },
+  "performance": {
+    "ttft_ms": 45.04488189704716,
+    "tpot_ms": 32.75864819661365,
+    "prefill_tokens_per_sec": 233.10084426458025,
+    "decode_tokens_per_sec": 46.261599893660964,
+    "batch_size": 10
+  },
+  "kv_cache_oom": false
+}
+STATUS: PASS
+Integration evidence: logs/prefill-integrated-FbVdWWRY
+root@baseline-858b58dd9b-pglrn:~/private_data/第一题/(小)第一题/code# 

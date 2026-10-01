@@ -1,0 +1,1490 @@
+{
+  "recorded_date": "2026-09-30",
+  "warning": "User-pasted DCU results, available A/B/C=10/10/3 only. New main2a actual SHA printed, strict A single/batch/mixed gate PASS, original evaluator A10/B10/C3x256 PASS with45.0449ms TTFT/32.7586ms TPOT/233.1008 Prefill/46.2616 Decode, no OOM. This is one integrated-entry run; original gate JSON/omitted initialization metadata awaited. Prior three paired B10 within-process candidate comparison and same-source old A/KV/C gates retained. No official score, ranking or award threshold.",
+  "runs": [
+    {
+      "name": "baseline_quick",
+      "source": "User-pasted remote terminal output in this conversation; not fetched from remote files",
+      "max_batch_size": null,
+      "max_batch_tokens": null,
+      "actual_samples": {
+        "correctness": 10,
+        "sequential": 5,
+        "throughput": 10,
+        "long_context": 2
+      },
+      "long_new_tokens": 64,
+      "correctness": {
+        "matched": 10,
+        "total": 10,
+        "match_rate": 1.0,
+        "scope": "single generate interface only"
+      },
+      "performance": {
+        "ttft_ms": 51.36836273595691,
+        "tpot_ms": 48.468185052479384,
+        "prefill_tokens_per_sec": 202.459246237961,
+        "decode_tokens_per_sec": 20.418870607865397,
+        "batch_size": 10
+      },
+      "kv_cache_oom": false,
+      "status": "PASS"
+    },
+    {
+      "name": "submission_quick_batch4",
+      "source": "User-pasted remote terminal output in this conversation; not fetched from remote files",
+      "max_batch_size": 4,
+      "max_batch_tokens": 4096,
+      "actual_samples": {
+        "correctness": 10,
+        "sequential": 5,
+        "throughput": 10,
+        "long_context": 2
+      },
+      "long_new_tokens": 64,
+      "correctness": {
+        "matched": 10,
+        "total": 10,
+        "match_rate": 1.0,
+        "scope": "single generate interface only"
+      },
+      "performance": {
+        "ttft_ms": 46.39599481597543,
+        "tpot_ms": 43.92139489718829,
+        "prefill_tokens_per_sec": 224.15727998182703,
+        "decode_tokens_per_sec": 72.96207132104853,
+        "batch_size": 10
+      },
+      "kv_cache_oom": false,
+      "status": "PASS"
+    },
+    {
+      "name": "submission_quick_batch10",
+      "source": "User-pasted remote terminal output in this conversation; not fetched from remote files",
+      "max_batch_size": 10,
+      "max_batch_tokens": 4096,
+      "actual_samples": {
+        "correctness": 10,
+        "sequential": 5,
+        "throughput": 10,
+        "long_context": 2
+      },
+      "long_new_tokens": 64,
+      "correctness": {
+        "matched": 10,
+        "total": 10,
+        "match_rate": 1.0,
+        "scope": "single generate interface only"
+      },
+      "performance": {
+        "ttft_ms": 46.08191708102822,
+        "tpot_ms": 43.69208034186158,
+        "prefill_tokens_per_sec": 225.68505519666513,
+        "decode_tokens_per_sec": 215.05519540488666,
+        "batch_size": 10
+      },
+      "kv_cache_oom": false,
+      "status": "PASS"
+    },
+    {
+      "name": "submission_full_available_data_batch10",
+      "source": "User-pasted remote terminal output in this conversation; not fetched from remote files",
+      "max_batch_size": 10,
+      "max_batch_tokens": 4096,
+      "actual_samples": {
+        "correctness": 10,
+        "sequential": 10,
+        "throughput": 10,
+        "long_context": 3
+      },
+      "long_new_tokens": 256,
+      "correctness": {
+        "matched": 10,
+        "total": 10,
+        "match_rate": 1.0,
+        "scope": "single generate interface only"
+      },
+      "performance": {
+        "ttft_ms": 46.17851609364152,
+        "tpot_ms": 43.791130927274935,
+        "prefill_tokens_per_sec": 227.37846271863597,
+        "decode_tokens_per_sec": 212.9351718220763,
+        "batch_size": 10
+      },
+      "kv_cache_oom": false,
+      "status": "PASS"
+    },
+    {
+      "name": "submission_quick_replay_rtol_0002",
+      "source": "User-pasted remote stdout in current chat; no direct JSON download",
+      "remote_pod": "baseline-858b58dd9b-m78mn",
+      "remote_evidence_directory": "/root/private_data/第一题/(小)第一题/code/logs/batch-fix-GRGUveHD",
+      "candidate_sha256_local_expected": "0556a1adb8b4ccc0b97e32169923e6896228b0005e33842bea5c3ffd1a2bf0f8",
+      "remote_sha256_reverified": false,
+      "configuration": {
+        "token_semantics": "legacy_baseline",
+        "max_batch_size": 10,
+        "max_batch_tokens": 4096,
+        "batch_replay": true,
+        "replay_rtol": 0.002,
+        "replay_log": true
+      },
+      "actual_samples": {
+        "correctness": 10,
+        "sequential": 5,
+        "throughput": 10,
+        "long_context": 2
+      },
+      "long_new_tokens": 64,
+      "correctness": {
+        "matched": 10,
+        "total": 10,
+        "match_rate": 1.0,
+        "scope": "A single and batch both verified; mixed probes 5/5 for each of 1,3,16 tokens; B and C outputs not compared"
+      },
+      "replays": {
+        "A": {
+          "requests": 10,
+          "replayed": 9
+        },
+        "probes_1": {
+          "requests": 5,
+          "replayed": 0
+        },
+        "probes_3": {
+          "requests": 5,
+          "replayed": 2
+        },
+        "probes_16": {
+          "requests": 5,
+          "replayed": 2
+        },
+        "B": {
+          "requests": 10,
+          "replayed": 10
+        },
+        "C_quick": {
+          "requests": 2,
+          "replayed": 0
+        }
+      },
+      "performance": {
+        "ttft_ms": 46.8352846801281,
+        "tpot_ms": 44.352528452145634,
+        "prefill_tokens_per_sec": 222.05480485555054,
+        "decode_tokens_per_sec": 20.8934728898299,
+        "batch_size": 10
+      },
+      "kv_cache_oom": false,
+      "status": "PASS",
+      "assessment": "Correctness recovery on tested A/probes, but no useful throughput gain: full singleton replay on all B requests."
+    },
+    {
+      "name": "submission_quick_prefix_graph_clear",
+      "source": "user-pasted remote stdout; remote JSON not retrieved",
+      "remote_pod": "baseline-858b58dd9b-59f8p",
+      "remote_evidence_directory": "logs/batch-fix-wMBeloW7",
+      "candidate_sha256_local_expected": "e8674846e83a1ff160887303f036efee47dcc69a4d5fb72260b318c004fa5464",
+      "remote_sha256_reverified": false,
+      "configuration": {
+        "token_semantics": "legacy_baseline",
+        "prefix_graph": true,
+        "prefix_graph_capacity": 192,
+        "prefix_clear_kv": true,
+        "max_batch_size": 4,
+        "max_batch_tokens": 4096
+      },
+      "environment": {
+        "torch": "2.4.1",
+        "transformers": "4.46.3",
+        "hip": "6.1.25065",
+        "device": "Z200SM_80"
+      },
+      "actual_samples": {
+        "correctness": 10,
+        "sequential": 5,
+        "throughput": 10,
+        "long_context": 2
+      },
+      "long_new_tokens": 64,
+      "correctness_gate": {
+        "live_baseline_reference": "10/10",
+        "single_baseline": "10/10",
+        "batch_baseline": "10/10",
+        "batch_single": "10/10",
+        "mixed_1": "5/5",
+        "mixed_3": "5/5",
+        "mixed_16": "5/5",
+        "status": "PASS"
+      },
+      "initializations": [
+        {
+          "stage": "correctness",
+          "shapes": 191,
+          "setup_s": 54.72524147294462,
+          "reserved_before_bytes": 3286237184,
+          "reserved_after_bytes": 3688890368,
+          "free_after_bytes": 12517580800
+        },
+        {
+          "stage": "quick",
+          "shapes": 191,
+          "setup_s": 59.28734920639545,
+          "reserved_before_bytes": 3286237184,
+          "reserved_after_bytes": 3688890368,
+          "free_after_bytes": 12533379072
+        }
+      ],
+      "generation_paths": {
+        "A_batch": {
+          "graph_requests": 10,
+          "dynamic_single_requests": 0,
+          "replayed": 0
+        },
+        "mixed_each": {
+          "graph_requests": 4,
+          "dynamic_single_requests": 1,
+          "replayed": 0
+        },
+        "B": {
+          "graph_requests": 10,
+          "dynamic_single_requests": 0,
+          "replayed": 0
+        },
+        "C": {
+          "graph_requests": 0,
+          "dynamic_single_requests": 2,
+          "replayed": 0
+        }
+      },
+      "batch_wall_s_printed": 42.2,
+      "long_wall_s_printed": 6.7,
+      "correctness": {
+        "matched": 10,
+        "total": 10,
+        "match_rate": 1.0
+      },
+      "performance": {
+        "ttft_ms": 74.47005212306976,
+        "tpot_ms": 32.86865555855911,
+        "prefill_tokens_per_sec": 139.6534540195149,
+        "decode_tokens_per_sec": 30.351799553684064,
+        "batch_size": 10
+      },
+      "kv_cache_oom": false,
+      "status": "PASS",
+      "assessment": "Integrated A/probes passed and quick C had no OOM. TPOT/Decode improved versus earlier runs, but TTFT/Prefill regressed; earlier quick comparison is not same-Pod paired repetition. B/C integrated outputs were not independently compared."
+    },
+    {
+      "name": "submission_quick_two_graph_lanes_metadata_reset",
+      "source": "user-pasted stdout; not direct remote JSON download",
+      "remote_pod": "baseline-858b58dd9b-pr7m4",
+      "remote_evidence_directory": "logs/batch-fix-XU4Ec48P",
+      "candidate_sha256_local_expected": "e9cb3022713565de928a9f96f86275f85c01ba815bdcdcd837f4ef1fcae78edb",
+      "remote_sha256_reverified": false,
+      "configuration": {
+        "token_semantics": "legacy_baseline",
+        "prefix_graph": true,
+        "prefix_graph_lanes": 2,
+        "prefix_graph_capacity": 192,
+        "prefix_clear_kv": false,
+        "max_batch_size": 4,
+        "max_batch_tokens": 4096
+      },
+      "environment": {
+        "torch": "2.4.1",
+        "transformers": "4.46.3",
+        "hip": "6.1.25065",
+        "device": "Z200SM_80"
+      },
+      "actual_samples": {
+        "correctness": 10,
+        "sequential": 5,
+        "throughput": 10,
+        "long_context": 2
+      },
+      "long_new_tokens": 64,
+      "correctness_gate": {
+        "live_baseline_reference": "10/10",
+        "single_baseline": "10/10",
+        "batch_baseline": "10/10",
+        "batch_single": "10/10",
+        "mixed_1": "5/5",
+        "mixed_3": "5/5",
+        "mixed_16": "5/5",
+        "status": "PASS"
+      },
+      "initializations": [
+        {
+          "stage": "correctness",
+          "lanes": 2,
+          "shapes_per_lane": 191,
+          "setup_s": 113.13572397502139,
+          "capture_thread_ids": [
+            140589869823552,
+            140589471344192
+          ],
+          "lane_setup": [
+            {
+              "shapes": 191,
+              "setup_s": 55.44015494734049,
+              "reserved_before_bytes": 3292528640,
+              "reserved_after_bytes": 3695181824,
+              "free_after_bytes": 12357443584
+            },
+            {
+              "shapes": 191,
+              "setup_s": 57.59041809896007,
+              "reserved_before_bytes": 3701473280,
+              "reserved_after_bytes": 4102029312,
+              "free_after_bytes": 11338797056
+            }
+          ]
+        },
+        {
+          "stage": "quick",
+          "lanes": 2,
+          "shapes_per_lane": 191,
+          "setup_s": 127.98211791692302,
+          "capture_thread_ids": [
+            139680215463488,
+            139679970096704
+          ],
+          "lane_setup": [
+            {
+              "shapes": 191,
+              "setup_s": 66.86344108590856,
+              "reserved_before_bytes": 3292528640,
+              "reserved_after_bytes": 3695181824,
+              "free_after_bytes": 12482179072
+            },
+            {
+              "shapes": 191,
+              "setup_s": 60.986769367940724,
+              "reserved_before_bytes": 3701473280,
+              "reserved_after_bytes": 4102029312,
+              "free_after_bytes": 7531450368
+            }
+          ]
+        }
+      ],
+      "generation_paths": {
+        "A_batch": {
+          "requests": 10,
+          "replayed": 0,
+          "prefill_replays": 0,
+          "decode_replays": 0,
+          "graph_requests": 10,
+          "dynamic_single_requests": 0,
+          "graph_lanes": 2
+        },
+        "mixed_1": {
+          "requests": 5,
+          "replayed": 0,
+          "prefill_replays": 0,
+          "decode_replays": 0,
+          "graph_requests": 4,
+          "dynamic_single_requests": 1,
+          "graph_lanes": 2
+        },
+        "mixed_3": {
+          "requests": 5,
+          "replayed": 0,
+          "prefill_replays": 0,
+          "decode_replays": 0,
+          "graph_requests": 4,
+          "dynamic_single_requests": 1,
+          "graph_lanes": 2
+        },
+        "mixed_16": {
+          "requests": 5,
+          "replayed": 0,
+          "prefill_replays": 0,
+          "decode_replays": 0,
+          "graph_requests": 4,
+          "dynamic_single_requests": 1,
+          "graph_lanes": 2
+        },
+        "B": {
+          "requests": 10,
+          "replayed": 0,
+          "prefill_replays": 0,
+          "decode_replays": 0,
+          "graph_requests": 10,
+          "dynamic_single_requests": 0,
+          "graph_lanes": 2
+        },
+        "C": {
+          "requests": 2,
+          "replayed": 0,
+          "prefill_replays": 0,
+          "decode_replays": 0,
+          "graph_requests": 0,
+          "dynamic_single_requests": 2,
+          "graph_lanes": 0
+        }
+      },
+      "batch_wall_s_printed": 49.3,
+      "long_wall_s_printed": 10.5,
+      "correctness": {
+        "matched": 10,
+        "total": 10,
+        "match_rate": 1.0
+      },
+      "performance": {
+        "ttft_ms": 114.26548399031162,
+        "tpot_ms": 55.80758751675603,
+        "prefill_tokens_per_sec": 91.01611122464416,
+        "decode_tokens_per_sec": 25.97670004246033,
+        "batch_size": 10
+      },
+      "kv_cache_oom": false,
+      "status": "PASS",
+      "assessment": "Integrated A dual interfaces and mixed probes passed; quick C2 no OOM. Performance did not reproduce B[:2] development benefit. Single quick not a formal three-run score; B/C integrated outputs not independently compared. Device free-memory difference is unexplained, not proof of external contention.",
+      "memory_observation": {
+        "final_torch_reserved_bytes_same_in_both_processes": 4102029312,
+        "gate_free_after_bytes": 11338797056,
+        "quick_free_after_bytes": 7531450368,
+        "gate_minus_quick_free_gib": 3.545867919921875
+      }
+    }
+  ],
+  "latest_idle_snapshot": {
+    "source": "20260930-提分起点/resource-idle-user-summary.json",
+    "pod": "baseline-858b58dd9b-pr7m4",
+    "device_use_percent": 0.0,
+    "used_vram_mib": 2,
+    "visible_python_processes": 0,
+    "status": "CURRENT_IDLE_SNAPSHOT_NOT_EXCLUSIVE_ACCESS_PROOF",
+    "next_step": "Available-data three-pair baseline/candidate evaluator comparison; remote results pending"
+  },
+  "latest_control_comparison": {
+    "source": "20260930-提分起点/stream-integrated-compare-user-summary.json",
+    "remote_directory": "logs/stream-graph-6b5wfnkl",
+    "scope": "B[:2], 128-token, three rotating rounds, same runner/two graphs; no full A/B/C or official score",
+    "medians": {
+      "dynamic_single": {
+        "wall_s": 19.558631205931306,
+        "tokens_per_sec": 13.088850508228102,
+        "sequential_metrics": {
+          "ttft_ms": 96.83481114916503,
+          "tpot_ms": 75.2898471273511,
+          "prefill_tokens_per_sec": 98.10521533796489
+        }
+      },
+      "serial_graph": {
+        "wall_s": 8.699293410871178,
+        "tokens_per_sec": 29.427677388152752,
+        "sequential_metrics": {
+          "ttft_ms": 99.34360906481743,
+          "tpot_ms": 33.181779414007906,
+          "prefill_tokens_per_sec": 95.62769149852065
+        }
+      },
+      "two_lane": {
+        "wall_s": 6.056691445875913,
+        "tokens_per_sec": 42.2673009328078
+      }
+    },
+    "source_hashes_verified": true,
+    "status": "INTEGRATED_COMPARISON_PASS_NOT_OFFICIAL_SCORE",
+    "resource_variation_confirmed": true,
+    "interfering_process_identified": false
+  },
+  "latest_paired_comparison": {
+    "source": "20260930-提分起点/full-paired-user-summary.json",
+    "remote_directory": "/root/private_data/第一题/(小)第一题/code/logs/full-paired-tb_r3k46",
+    "status": "AVAILABLE_DATA_PAIRED_PASS_NOT_OFFICIAL_LARGE_SCALE",
+    "actual_samples": {
+      "correctness": 10,
+      "sequential": 10,
+      "throughput": 10,
+      "long_context": 3
+    },
+    "medians": {
+      "baseline": {
+        "ttft_ms": 52.009125147014856,
+        "tpot_ms": 49.353860787232406,
+        "prefill_tokens_per_sec": 201.88764895236204,
+        "decode_tokens_per_sec": 19.97691265014965
+      },
+      "candidate": {
+        "ttft_ms": 66.31532586179674,
+        "tpot_ms": 31.82265326177003,
+        "prefill_tokens_per_sec": 158.33444024511522,
+        "decode_tokens_per_sec": 45.82045795856722
+      }
+    },
+    "change_percent": {
+      "ttft_ms": 27.507097407123005,
+      "tpot_ms": -35.52145109992614,
+      "prefill_tokens_per_sec": -21.572993163897692,
+      "decode_tokens_per_sec": 129.3670636749967
+    },
+    "source_hashes_verified": true,
+    "all_boundary_snapshots_idle": true
+  },
+  "latest_prefill_diagnostic": {
+    "remote_directory": "/root/private_data/第一题/(小)第一题/code/logs/prefill-probe-glo4pbyk",
+    "status": "PREFILL_DIAGNOSTIC_PASS_NOT_CANDIDATE_OR_OFFICIAL_SCORE",
+    "stage": "same_lane_three_round_rotating_prefill_timings",
+    "medians": {
+      "dynamic_native": {
+        "ttft_ms": 43.26752405613661,
+        "prefill_tokens_per_sec": 242.67623879695495
+      },
+      "dynamic_aligned": {
+        "ttft_ms": 43.12323848716915,
+        "prefill_tokens_per_sec": 243.4882065530436
+      },
+      "exact_prefix": {
+        "ttft_ms": 46.163820661604404,
+        "prefill_tokens_per_sec": 227.4508446120256
+      }
+    },
+    "grouped_path_differences_ms": {
+      "prefix_minus_aligned_dynamic": 3.040582174435258,
+      "aligned_minus_native_dynamic": -0.14428556896746159
+    },
+    "source_hashes_verified": true,
+    "source": "20260930-提分起点/prefill-path-user-summary.json"
+  },
+  "latest_prefill_candidate": {
+    "source": "submission/probe_prefill_direct.py",
+    "sha256": "aee8ccea9be454e4b1bbd94e08bd3106cdd791b4ecf88dcd3340f9c8cb02983e",
+    "status": "REJECT_NO_STABLE_GAIN_NOT_INTEGRATED",
+    "local_tests": 7,
+    "main_submission_unchanged": "e9cb3022713565de928a9f96f86275f85c01ba815bdcdcd837f4ef1fcae78edb",
+    "comparison": "Existing Graph vs direct-prefill candidate; full B sequential 128 tokens, three pairs",
+    "scope": "No new Decode/C score; no official baseline process; not integrated",
+    "remote_directory": "/root/private_data/第一题/(小)第一题/code/logs/prefill-direct-hze1qkhm",
+    "result_source": "20260930-提分起点/prefill-direct-user-summary.json",
+    "medians": {
+      "existing": {
+        "ttft_ms": 67.4768328666687,
+        "tpot_ms": 31.154115311437636,
+        "prefill_tokens_per_sec": 155.60896316440258
+      },
+      "direct_prefill": {
+        "ttft_ms": 73.97263096645474,
+        "tpot_ms": 31.67239977628924,
+        "prefill_tokens_per_sec": 141.9443902807994
+      }
+    },
+    "change_percent": {
+      "ttft_ms": 9.62670864031432,
+      "tpot_ms": 1.6636147734271356,
+      "prefill_tokens_per_sec": -8.78135333963147
+    },
+    "raw_evidence_incomplete": false,
+    "all_aggregate_formulas_verified": true,
+    "correctness_checks_passed": 15,
+    "buffer_identity_unchanged": true,
+    "full_summary_source": "20260930-提分起点/prefill-direct-remote-summary.json"
+  },
+  "latest_ttft_boundary_probe": {
+    "source": "submission/probe_ttft_boundary.py",
+    "sha256": "cdee31cc11a879934541c72c97edb68f3d95b93e4a2457a9c8bd822370237dcf",
+    "status": "TTFT_BOUNDARY_DIAGNOSTIC_COMPLETE_NOT_CANDIDATE_OR_OFFICIAL_SCORE",
+    "local_tests": 5,
+    "main_submission_unchanged": "e9cb3022713565de928a9f96f86275f85c01ba815bdcdcd837f4ef1fcae78edb",
+    "scope": "B0 only: 6 full generation controls/observations and 9 prefill phase observations; no candidate or score",
+    "remote_directory": "/root/private_data/第一题/(小)第一题/code/logs/ttft-boundary-ukixwbvd",
+    "result_source": "20260930-提分起点/ttft-boundary-user-summary.json",
+    "medians": {
+      "native_full": {
+        "ttft_ms": 45.69498496130109
+      },
+      "observed_full": {
+        "ttft_ms": 100.75425496324897
+      },
+      "observed_prefill": {
+        "ttft_ms": 46.267873141914606
+      }
+    },
+    "prefill_burst_medians": {
+      "1": {
+        "ttft_ms": 106.50026984512806
+      },
+      "2": {
+        "ttft_ms": 45.689813792705536
+      },
+      "3": {
+        "ttft_ms": 45.80702306702733
+      }
+    },
+    "formulas_verified": true
+  },
+  "latest_prefill_graph_candidate": {
+    "source": "submission/probe_prefill_graph.py",
+    "sha256": "0ea7151a5b8dc8d11ab9a6d35bf79fc15e4643eeb23c77b79ae41ad0e184edf5",
+    "status": "REMOTE_PROBE_PASS_OPTIONALLY_INTEGRATED_NEW_MAIN_REMOTE_PENDING",
+    "local_tests": 7,
+    "local_test_seconds": 1.17,
+    "local_test_source": "20260930-提分起点/prefill-graph-local-tests.log",
+    "main_submission_unchanged": "e9cb3022713565de928a9f96f86275f85c01ba815bdcdcd837f4ef1fcae78edb",
+    "generic_lengths": [
+      1,
+      64
+    ],
+    "lanes": 2,
+    "runtime_input_copy_inside_ttft": true,
+    "comparison": "Existing Graph vs prefill Graph candidate; full B sequential 128 tokens, three pairs after correctness gates",
+    "scope": "A/B full single and batch outputs plus valid prefill KV; C memory with banks resident; original three sequential metrics; no new Decode or official score",
+    "reason": "Observed B0 first-prefill spikes concentrate in model host forward; no own-thread GC events; exact native root cause unresolved",
+    "remote_command": "python3 -u submission/probe_prefill_graph.py",
+    "required_helpers": {
+      "probe_prefill.py": "a9e6f704551f95bce07af23b5ba2f6075b9ad31bae9a87eee27f356dd56c08d7",
+      "probe_prefill_direct.py": "aee8ccea9be454e4b1bbd94e08bd3106cdd791b4ecf88dcd3340f9c8cb02983e"
+    },
+    "remote_directory": "/root/private_data/第一题/(小)第一题/code/logs/prefill-graph-21c0n5ww",
+    "partial_result_source": "20260930-提分起点/prefill-graph-user-partial-summary.json",
+    "partial_measurements": [
+      {
+        "trial": 1,
+        "mode": "existing",
+        "requests": 10,
+        "graph_prefill_calls": 0,
+        "output_tokens": 1280,
+        "ttft_ms": 87.6497249584645,
+        "tpot_ms": 30.006438772761612,
+        "prefill_tokens_per_sec": 119.79501367489453,
+        "per_request": [
+          {
+            "prompt_len": 8,
+            "output_tokens": 128,
+            "ttft_s": 0.11733894422650337,
+            "total_s": 3.9768477673642337
+          },
+          {
+            "prompt_len": 11,
+            "output_tokens": 128,
+            "ttft_s": 0.04883540095761418,
+            "total_s": 3.750604899134487
+          },
+          {
+            "prompt_len": 11,
+            "output_tokens": 128,
+            "ttft_s": 0.09829011978581548,
+            "total_s": 3.7762959860265255
+          },
+          {
+            "prompt_len": 10,
+            "output_tokens": 128,
+            "ttft_s": 0.10317439818754792,
+            "total_s": 3.819895628839731
+          },
+          {
+            "prompt_len": 12,
+            "output_tokens": 128,
+            "ttft_s": 0.07687538769096136,
+            "total_s": 3.8802044857293367
+          },
+          {
+            "prompt_len": 15,
+            "output_tokens": 128,
+            "ttft_s": 0.09552413085475564,
+            "total_s": 3.8658001120202243
+          },
+          {
+            "prompt_len": 12,
+            "output_tokens": 128,
+            "ttft_s": 0.07047813292592764,
+            "total_s": 3.7626096196472645
+          },
+          {
+            "prompt_len": 10,
+            "output_tokens": 128,
+            "ttft_s": 0.08489815797656775,
+            "total_s": 3.9872173978947103
+          },
+          {
+            "prompt_len": 8,
+            "output_tokens": 128,
+            "ttft_s": 0.10318148182705045,
+            "total_s": 4.241943601984531
+          },
+          {
+            "prompt_len": 8,
+            "output_tokens": 128,
+            "ttft_s": 0.07790109515190125,
+            "total_s": 4.223319380078465
+          }
+        ]
+      },
+      {
+        "trial": 1,
+        "mode": "prefill_graph",
+        "requests": 10,
+        "graph_prefill_calls": 10,
+        "output_tokens": 1280,
+        "ttft_ms": 44.85433083027601,
+        "tpot_ms": 31.778279792706602,
+        "prefill_tokens_per_sec": 234.09110794074437,
+        "per_request": [
+          {
+            "prompt_len": 8,
+            "output_tokens": 128,
+            "ttft_s": 0.04231634410098195,
+            "total_s": 4.102978019043803
+          },
+          {
+            "prompt_len": 11,
+            "output_tokens": 128,
+            "ttft_s": 0.05175761133432388,
+            "total_s": 4.050577741116285
+          },
+          {
+            "prompt_len": 11,
+            "output_tokens": 128,
+            "ttft_s": 0.046417963691055775,
+            "total_s": 4.047296028584242
+          },
+          {
+            "prompt_len": 10,
+            "output_tokens": 128,
+            "ttft_s": 0.04608208406716585,
+            "total_s": 4.121524442918599
+          },
+          {
+            "prompt_len": 12,
+            "output_tokens": 128,
+            "ttft_s": 0.051337760873138905,
+            "total_s": 4.219280398916453
+          },
+          {
+            "prompt_len": 15,
+            "output_tokens": 128,
+            "ttft_s": 0.038432054221630096,
+            "total_s": 4.164979924913496
+          },
+          {
+            "prompt_len": 12,
+            "output_tokens": 128,
+            "ttft_s": 0.04774504108354449,
+            "total_s": 4.101423223037273
+          },
+          {
+            "prompt_len": 10,
+            "output_tokens": 128,
+            "ttft_s": 0.05116109177470207,
+            "total_s": 4.142314521130174
+          },
+          {
+            "prompt_len": 8,
+            "output_tokens": 128,
+            "ttft_s": 0.03648862894624472,
+            "total_s": 4.108683885075152
+          },
+          {
+            "prompt_len": 8,
+            "output_tokens": 128,
+            "ttft_s": 0.03680472820997238,
+            "total_s": 4.065683258231729
+          }
+        ]
+      },
+      {
+        "trial": 2,
+        "mode": "prefill_graph",
+        "requests": 10,
+        "graph_prefill_calls": 10,
+        "output_tokens": 1280,
+        "ttft_ms": 44.310106709599495,
+        "tpot_ms": 31.227592387222103,
+        "prefill_tokens_per_sec": 236.96625397034404,
+        "per_request": [
+          {
+            "prompt_len": 8,
+            "output_tokens": 128,
+            "ttft_s": 0.0373424356803298,
+            "total_s": 4.096796886064112
+          },
+          {
+            "prompt_len": 11,
+            "output_tokens": 128,
+            "ttft_s": 0.04766506003215909,
+            "total_s": 4.197497583925724
+          },
+          {
+            "prompt_len": 11,
+            "output_tokens": 128,
+            "ttft_s": 0.046227062586694956,
+            "total_s": 4.201246193610132
+          },
+          {
+            "prompt_len": 10,
+            "output_tokens": 128,
+            "ttft_s": 0.05363930482417345,
+            "total_s": 4.123788768891245
+          },
+          {
+            "prompt_len": 12,
+            "output_tokens": 128,
+            "ttft_s": 0.051991220097988844,
+            "total_s": 4.134354672860354
+          },
+          {
+            "prompt_len": 15,
+            "output_tokens": 128,
+            "ttft_s": 0.04340723203495145,
+            "total_s": 4.108634678181261
+          },
+          {
+            "prompt_len": 12,
+            "output_tokens": 128,
+            "ttft_s": 0.046147934161126614,
+            "total_s": 4.063512559980154
+          },
+          {
+            "prompt_len": 10,
+            "output_tokens": 128,
+            "ttft_s": 0.04281444242224097,
+            "total_s": 3.8694506562314928
+          },
+          {
+            "prompt_len": 8,
+            "output_tokens": 128,
+            "ttft_s": 0.040130969136953354,
+            "total_s": 3.8208310580812395
+          },
+          {
+            "prompt_len": 8,
+            "output_tokens": 128,
+            "ttft_s": 0.03373540611937642,
+            "total_s": 3.7983062649145722
+          }
+        ]
+      },
+      {
+        "trial": 2,
+        "mode": "existing",
+        "requests": 10,
+        "graph_prefill_calls": 0,
+        "output_tokens": 1280,
+        "ttft_ms": 83.5275907535106,
+        "tpot_ms": 29.15611621501739,
+        "prefill_tokens_per_sec": 125.70696586934292,
+        "per_request": [
+          {
+            "prompt_len": 8,
+            "output_tokens": 128,
+            "ttft_s": 0.11871047224849463,
+            "total_s": 3.9815455451607704
+          },
+          {
+            "prompt_len": 11,
+            "output_tokens": 128,
+            "ttft_s": 0.04675478208810091,
+            "total_s": 3.751003553159535
+          },
+          {
+            "prompt_len": 11,
+            "output_tokens": 128,
+            "ttft_s": 0.09685038682073355,
+            "total_s": 3.8557520508766174
+          },
+          {
+            "prompt_len": 10,
+            "output_tokens": 128,
+            "ttft_s": 0.07471748301759362,
+            "total_s": 3.7945690150372684
+          },
+          {
+            "prompt_len": 12,
+            "output_tokens": 128,
+            "ttft_s": 0.047814629040658474,
+            "total_s": 3.775747902225703
+          },
+          {
+            "prompt_len": 15,
+            "output_tokens": 128,
+            "ttft_s": 0.10350839979946613,
+            "total_s": 3.8292690967209637
+          },
+          {
+            "prompt_len": 12,
+            "output_tokens": 128,
+            "ttft_s": 0.10310641070827842,
+            "total_s": 3.8079854478128254
+          },
+          {
+            "prompt_len": 10,
+            "output_tokens": 128,
+            "ttft_s": 0.046187063213437796,
+            "total_s": 3.722500408999622
+          },
+          {
+            "prompt_len": 8,
+            "output_tokens": 128,
+            "ttft_s": 0.09598874766379595,
+            "total_s": 3.7879096339456737
+          },
+          {
+            "prompt_len": 8,
+            "output_tokens": 128,
+            "ttft_s": 0.10163753293454647,
+            "total_s": 3.848822008818388
+          }
+        ]
+      }
+    ],
+    "runtime_state": "Ended with full gate PASS; complete six sequential groups received and verified.",
+    "exit_resource_source": "20260930-提分起点/prefill-graph-user-exit-resource-summary.json",
+    "result_source": "20260930-提分起点/prefill-graph-user-summary.json",
+    "full_remote_summary_source": "20260930-提分起点/prefill-graph-remote-summary.json",
+    "medians": {
+      "existing": {
+        "ttft_ms": 83.5275907535106,
+        "tpot_ms": 29.15611621501739,
+        "prefill_tokens_per_sec": 125.70696586934292
+      },
+      "prefill_graph": {
+        "ttft_ms": 44.310106709599495,
+        "tpot_ms": 31.227592387222103,
+        "prefill_tokens_per_sec": 236.96625397034404
+      }
+    },
+    "change_percent": {
+      "ttft_ms": -46.95153264942318,
+      "tpot_ms": 7.104774027268279,
+      "prefill_tokens_per_sec": 88.50685984787954
+    },
+    "paired_differences": [
+      {
+        "trial": 1,
+        "ttft_ms": -42.79539412818849,
+        "tpot_ms": 1.7718410199449899,
+        "prefill_tokens_per_sec": 114.29609426584983
+      },
+      {
+        "trial": 2,
+        "ttft_ms": -39.2174840439111,
+        "tpot_ms": 2.0714761722047115,
+        "prefill_tokens_per_sec": 111.25928810100112
+      },
+      {
+        "trial": 3,
+        "ttft_ms": -20.65097107551992,
+        "tpot_ms": 1.753906489466317,
+        "prefill_tokens_per_sec": 79.35633305105935
+      }
+    ],
+    "all_aggregate_formulas_verified": true,
+    "correctness_checks_passed": 16,
+    "decode_identity_unchanged": true,
+    "long_context": {
+      "requests": 3,
+      "output_limit": 256,
+      "graph_prefill_calls": 0,
+      "kv_cache_oom": false,
+      "output_tokens": [
+        256,
+        256,
+        256
+      ],
+      "scope": "Memory check only with additional prefill banks resident; original dynamic path, no C token baseline comparison"
+    },
+    "source_hashes_verified_locally": [
+      "probe_prefill_graph.py",
+      "probe_prefill_direct.py",
+      "probe_prefill.py",
+      "submission.py",
+      "metrics.py",
+      "dataset_A_correctness.jsonl",
+      "dataset_B_throughput.jsonl",
+      "dataset_C_longcontext.jsonl"
+    ],
+    "reference_hash_matches_previous_remote_evidence": [
+      "dataset_A_reference.json"
+    ],
+    "unmatched_terminal_screenshot": {
+      "image_path": "/var/folders/n6/0vwnkf455kv0c_gh3jzt4h880000gp/T/codex-clipboard-169952d0-c289-43d8-bebb-7b92c9a621ac.png",
+      "last_visible_resource_utc_time": "2026-10-01T04:50:33Z",
+      "last_visible_stage": "after_trial_3_existing",
+      "visible_existing_trial3_ttft_ms_approx": 84.7176,
+      "confirmed_summary_existing_trial3_ttft_ms": 63.60813044011593,
+      "same_run_confirmed": false,
+      "interpretation": "Timestamp and measurement do not match the completed 21c0n5ww summary. Awaiting confirmation of rerun/current process; do not merge into verified result.",
+      "user_confirmed_rerun": true
+    }
+  },
+  "latest_prefill_graph_four_metric_comparison": {
+    "status": "REMOTE_FOUR_METRIC_COMPLETE_METADATA_VERIFIED_INTEGRATED_MAIN_REMOTE_PENDING",
+    "scope": "User-pasted complete stdout; original remote summary.json not yet received; not official score",
+    "remote_directory": "/root/private_data/第一题/(小)第一题/code/logs/prefill-score-o62tqnzu",
+    "raw_stdout_file": "prefill-score-user-output.txt",
+    "evidence_verified": {
+      "path": "/root/private_data/第一题/(小)第一题/code/logs/prefill-graph-21c0n5ww/summary.json",
+      "sha256": "9e09f94e57348c0799c1e1d0cbbd8efacd60332c2451cbc55d47466fdbfe8687",
+      "checks": 16,
+      "previous_C_requests": 3,
+      "previous_C_output_limit": 256,
+      "source_data_hashes": 9
+    },
+    "environment": {
+      "torch": "2.4.1",
+      "transformers": "4.46.3",
+      "hip": "6.1.25065",
+      "device": "Z200SM_80",
+      "cpu_threads": 32,
+      "cpu_interop_threads": 32
+    },
+    "checks": [
+      {
+        "label": "trial 1 existing singleton/live B control",
+        "requests": 10,
+        "status": "PASS"
+      },
+      {
+        "label": "trial 1 existing batch/live B control",
+        "requests": 10,
+        "status": "PASS"
+      },
+      {
+        "label": "trial 1 prefill_graph singleton/live B control",
+        "requests": 10,
+        "status": "PASS"
+      },
+      {
+        "label": "trial 1 prefill_graph batch/live B control",
+        "requests": 10,
+        "status": "PASS"
+      },
+      {
+        "label": "trial 2 prefill_graph singleton/live B control",
+        "requests": 10,
+        "status": "PASS"
+      },
+      {
+        "label": "trial 2 prefill_graph batch/live B control",
+        "requests": 10,
+        "status": "PASS"
+      },
+      {
+        "label": "trial 2 existing singleton/live B control",
+        "requests": 10,
+        "status": "PASS"
+      },
+      {
+        "label": "trial 2 existing batch/live B control",
+        "requests": 10,
+        "status": "PASS"
+      },
+      {
+        "label": "trial 3 existing singleton/live B control",
+        "requests": 10,
+        "status": "PASS"
+      },
+      {
+        "label": "trial 3 existing batch/live B control",
+        "requests": 10,
+        "status": "PASS"
+      },
+      {
+        "label": "trial 3 prefill_graph singleton/live B control",
+        "requests": 10,
+        "status": "PASS"
+      },
+      {
+        "label": "trial 3 prefill_graph batch/live B control",
+        "requests": 10,
+        "status": "PASS"
+      }
+    ],
+    "medians": {
+      "existing": {
+        "ttft_ms": 91.88621588982642,
+        "tpot_ms": 30.23311906690651,
+        "prefill_tokens_per_sec": 114.27176425014314,
+        "decode_tokens_per_sec": 47.27446819110125
+      },
+      "prefill_graph": {
+        "ttft_ms": 43.5451865196228,
+        "tpot_ms": 31.639105798240053,
+        "prefill_tokens_per_sec": 241.1288328106799,
+        "decode_tokens_per_sec": 47.78514266175728
+      }
+    },
+    "median_change_percent": {
+      "ttft_ms": -52.60966392191574,
+      "tpot_ms": 4.650485212002331,
+      "prefill_tokens_per_sec": 111.01348560860944,
+      "decode_tokens_per_sec": 1.0802331368206852
+    },
+    "pairs": [
+      {
+        "trial": 1,
+        "differences": {
+          "ttft_ms": -50.91099408455193,
+          "tpot_ms": -0.9822620289924089,
+          "prefill_tokens_per_sec": 132.84053566582185,
+          "decode_tokens_per_sec": 0.2226795590508317
+        },
+        "change_percent": {
+          "ttft_ms": -54.271351058391225,
+          "tpot_ms": -3.011100068502992,
+          "prefill_tokens_per_sec": 118.68129130097569,
+          "decode_tokens_per_sec": 0.48963517659006417
+        },
+        "request_internal_total_change_percent": -4.137416948504169
+      },
+      {
+        "trial": 2,
+        "differences": {
+          "ttft_ms": -35.43620593845844,
+          "tpot_ms": 2.3981946982530644,
+          "prefill_tokens_per_sec": 96.24735596269059,
+          "decode_tokens_per_sec": 0.5106744706560278
+        },
+        "change_percent": {
+          "ttft_ms": -43.021019643637835,
+          "tpot_ms": 7.932342981039464,
+          "prefill_tokens_per_sec": 75.50331609055232,
+          "decode_tokens_per_sec": 1.0802331368206852
+        },
+        "request_internal_total_change_percent": 6.870404174432476
+      },
+      {
+        "trial": 3,
+        "differences": {
+          "ttft_ms": -48.341029370203614,
+          "tpot_ms": 0.6036833441612544,
+          "prefill_tokens_per_sec": 126.85706856053677,
+          "decode_tokens_per_sec": 0.3814928941558833
+        },
+        "change_percent": {
+          "ttft_ms": -52.60966392191574,
+          "tpot_ms": 2.0482897604050976,
+          "prefill_tokens_per_sec": 111.01348560860944,
+          "decode_tokens_per_sec": 0.7973640004663718
+        },
+        "request_internal_total_change_percent": 0.748645017605476
+      }
+    ],
+    "fresh_A_run": false,
+    "fresh_C_run": false,
+    "prior_correctness_memory_evidence": "prefill-graph-21c0n5ww complete16checks/C3x256 verified source binding",
+    "independent_recompute": "All six groups, 24 metrics, 8 medians and 12 paired differences matched",
+    "decision": "Adopt as optional integrated candidate; TTFT/Prefill gains consistent, B10 Decode retained; TPOT median +4.65% cost, 1% Decode change not statistically established",
+    "limitations": [
+      "B=10/128 tokens only; no official award/score prediction",
+      "TTFT and Prefill reflect same physical improvement on identical 105 input tokens",
+      "All six post-group memory boundaries stable; not full-process exclusivity proof",
+      "Full JSON metadata and numerical/check objects verified; pasted replacement characters in one path and one control-output text prevent claiming a byte-exact remote original."
+    ],
+    "derived_record": "20260930-提分起点/prefill-score-user-summary.json",
+    "remote_summary_received": true,
+    "remote_summary_file": "prefill-score-remote-summary-as-pasted.json",
+    "remote_summary_copy_quality": "AS_PASTED_WITH_TWO_REPLACEMENT_CHARACTERS_NOT_BYTE_EXACT_REMOTE_ORIGINAL",
+    "copy_issues": [
+      {
+        "line": 22,
+        "field": "sha256 C path",
+        "replacement_char_count": 1
+      },
+      {
+        "line": 2135,
+        "field": "live_B_control text",
+        "replacement_char_count": 1
+      }
+    ],
+    "final_metadata": {
+      "decode_identity_unchanged": true,
+      "generation_methods_restored": true,
+      "runner_closed": true,
+      "source_data_evidence_hashes_unchanged": true
+    },
+    "source_hash_verification": {
+      "matching_local_or_frozen_files": 9,
+      "A_reference_hash_matches_prior": true,
+      "prior_evidence_hash_matches_original_bytes_without_local_added_newline": true,
+      "remote_main_at_benchmark": "e9cb3022713565de928a9f96f86275f85c01ba815bdcdcd837f4ef1fcae78edb",
+      "uploaded_new_main_expected": "2a221d7a74f254fe5c9647c52c79f9518ce7587802a4628027f22a2f69565ddf",
+      "uploaded_new_main_sha_verified": false
+    }
+  },
+  "latest_prefill_graph_rerun": {
+    "status": "SECOND_RUN_PARTIAL_5_OF_6_GROUPS_NO_FINAL_STATUS",
+    "remote_directory": "/root/private_data/第一题/(小)第一题/code/logs/prefill-graph-rsrkbzvq",
+    "result_source": "20260930-提分起点/prefill-graph-rerun-user-partial-summary.json",
+    "paired_comparisons": [
+      {
+        "trial": 1,
+        "existing": {
+          "ttft_ms": 67.97014689072967,
+          "tpot_ms": 33.033634865569184,
+          "prefill_tokens_per_sec": 154.47958376314878
+        },
+        "prefill_graph": {
+          "ttft_ms": 45.365711860358715,
+          "tpot_ms": 33.111054259643424,
+          "prefill_tokens_per_sec": 231.45233634424832
+        },
+        "change_percent": {
+          "ttft_ms": -33.25641633040804,
+          "tpot_ms": 0.23436535031431394,
+          "prefill_tokens_per_sec": 49.8271361859155
+        },
+        "sequential_total_comparison": {
+          "existing_request_total_s": 42.96275409683585,
+          "prefill_graph_request_total_s": 42.83580657094717,
+          "change_percent": -0.29548274675907926
+        }
+      },
+      {
+        "trial": 2,
+        "existing": {
+          "ttft_ms": 66.7758634313941,
+          "tpot_ms": 29.33604122918041,
+          "prefill_tokens_per_sec": 157.2424445067305
+        },
+        "prefill_graph": {
+          "ttft_ms": 43.16066442988813,
+          "tpot_ms": 30.538716983573977,
+          "prefill_tokens_per_sec": 243.27707042269034
+        },
+        "change_percent": {
+          "ttft_ms": -35.36487255723524,
+          "tpot_ms": 4.09965252297666,
+          "prefill_tokens_per_sec": 54.71463267176395
+        },
+        "sequential_total_comparison": {
+          "existing_request_total_s": 38.217891407664865,
+          "prefill_graph_request_total_s": 39.52116438327357,
+          "change_percent": 3.4101121951153113
+        }
+      }
+    ],
+    "source_hashes_match_first_run": true,
+    "measurements_received": 5,
+    "runtime_complete": null,
+    "not_integrated": true,
+    "matches_second_terminal_screenshot": true
+  },
+  "latest_prefill_graph_integration": {
+    "status": "REMOTE_INTEGRATED_ENTRY_PASS_AVAILABLE_DATA_SINGLE_RUN_METADATA_PENDING",
+    "main_sha256": "2a221d7a74f254fe5c9647c52c79f9518ce7587802a4628027f22a2f69565ddf",
+    "previous_main_sha256": "e9cb3022713565de928a9f96f86275f85c01ba815bdcdcd837f4ef1fcae78edb",
+    "rollback_snapshot": "20260930-提分起点/submission.before-prefill-graph-e9cb3022.py",
+    "configuration": {
+      "TOKEN_SEMANTICS": "legacy_baseline",
+      "PREFIX_GRAPH": "1",
+      "PREFIX_GRAPH_LANES": "2",
+      "PREFIX_GRAPH_CAPACITY": "192",
+      "PREFIX_CLEAR_KV": "0",
+      "PREFIX_PREFILL_GRAPH": "1"
+    },
+    "default_prefill_switch": "0",
+    "generic_widths": [
+      1,
+      64
+    ],
+    "CPU_tests": {
+      "new_targeted": 9,
+      "new_targeted_s": 1.556,
+      "combined": 40,
+      "combined_s": 3.032,
+      "log": "20260930-提分起点/prefill-graph-integration-local-tests.log"
+    },
+    "independent_review": "No blockers; original cache/decode and runner non-init methods AST unchanged; same measured prefill operations",
+    "remote_execution": true,
+    "next": "Default-entry three independent evaluations after configuration-only change; old integrated source is verified and snapshotted",
+    "benchmark_source_preserved": true,
+    "original_four_metric_remote_json_received": true,
+    "remote_source_uploaded_user_reported": true,
+    "remote_source_upload_order": "New2a uploaded after benchmark/e9 completed",
+    "remote_source_sha_verified": true,
+    "remote_directory": "/root/private_data/第一题/(小)第一题/code/logs/prefill-integrated-FbVdWWRY",
+    "actual_result": {
+      "team": "submission",
+      "model": "models/Qwen2.5-1.5B-Instruct",
+      "correctness": {
+        "matched": 10,
+        "total": 10,
+        "match_rate": 1.0
+      },
+      "performance": {
+        "ttft_ms": 45.04488189704716,
+        "tpot_ms": 32.75864819661365,
+        "prefill_tokens_per_sec": 233.10084426458025,
+        "decode_tokens_per_sec": 46.261599893660964,
+        "batch_size": 10
+      },
+      "kv_cache_oom": false
+    },
+    "gate": "PASS",
+    "gate_json_received": false,
+    "evaluation_result_json_received": false,
+    "derived_record": "20260930-提分起点/prefill-integrated-user-summary.json",
+    "verified_snapshot": "20260930-提分起点/submission.verified-prefill-2a221d7a.py"
+  },
+  "latest_submission_default_validation": {
+    "status": "AVAILABLE_DATA_DEFAULT_THREE_RUN_PASS_NOT_OFFICIAL_RANKING",
+    "main_sha256": "027d859684cdba2de8f8987db06493953cae4fc1391c66162eb44879d0788369",
+    "benchmark_sha256": "7f57a70aaa79a8e0e8f8019ec56d4a6b3d396da287e15598f40a9ee376caf278",
+    "remote_verified_parent_sha256": "2a221d7a74f254fe5c9647c52c79f9518ce7587802a4628027f22a2f69565ddf",
+    "changed_methods": [
+      [
+        "BatchedGreedyRunner",
+        "__init__"
+      ]
+    ],
+    "request_methods_AST_unchanged": true,
+    "CPU_tests": {
+      "submission": 47,
+      "submission_s": 2.956,
+      "coordinator": 13,
+      "coordinator_s": 5.021
+    },
+    "remote_execution": true,
+    "independent_audit": "No blockers; same request math and complete 11-key child environment removal",
+    "verified_snapshot": "20260930-提分起点/submission.verified-default-027d8596.py",
+    "local_candidate_snapshot": "20260930-提分起点/submission.default-candidate-027d8596.py",
+    "configuration": {
+      "TOKEN_SEMANTICS": "legacy_baseline",
+      "PREFIX_GRAPH": "1",
+      "PREFIX_GRAPH_LANES": "2",
+      "PREFIX_GRAPH_CAPACITY": "192",
+      "PREFIX_CLEAR_KV": "0",
+      "PREFIX_PREFILL_GRAPH": "1"
+    },
+    "next_command": null,
+    "result_directory_pattern": "logs/default-full-*",
+    "source": "20260930-提分起点/defaults-local-verification.json",
+    "remote_directory": "/root/private_data/第一题/(小)第一题/code/logs/default-full-a8kx1lz9",
+    "remote_source_sha_verified": true,
+    "medians": {
+      "ttft_ms": 45.04702650010586,
+      "tpot_ms": 31.89106358586287,
+      "prefill_tokens_per_sec": 233.08974677774404,
+      "decode_tokens_per_sec": 47.49299353945189
+    },
+    "variation": {
+      "ttft_ms": {
+        "minimum": 43.61859830096364,
+        "maximum": 45.93245713040233,
+        "population_stdev": 0.9532597409674081,
+        "CV_percent": 2.124680516887476,
+        "range_percent_of_median": 5.136540653650577
+      },
+      "tpot_ms": {
+        "minimum": 31.136904595041415,
+        "maximum": 32.805780719718314,
+        "population_stdev": 0.6823660420365906,
+        "CV_percent": 2.136093129605694,
+        "range_percent_of_median": 5.233052576574155
+      },
+      "prefill_tokens_per_sec": {
+        "minimum": 228.5965231555212,
+        "maximum": 240.72300369560546,
+        "population_stdev": 5.005632382986442,
+        "CV_percent": 2.137912711684064,
+        "range_percent_of_median": 5.202494192782796
+      },
+      "decode_tokens_per_sec": {
+        "minimum": 46.09208851692983,
+        "maximum": 47.8566136342049,
+        "population_stdev": 0.7607235842662727,
+        "CV_percent": 1.613506357977511,
+        "range_percent_of_median": 3.7153377493657027
+      }
+    },
+    "actual_samples": {
+      "correctness": 10,
+      "sequential": 10,
+      "throughput": 10,
+      "long_context": 3
+    },
+    "summary_json_received": true,
+    "derived_record": "20260930-提分起点/default-three-user-summary.json",
+    "next": "Verified 027 preserved; teacher clock clarification closed. No model rerun; second task baseline/learning/report materials only.",
+    "raw_summary": "20260930-提分起点/default-three-remote-summary-as-pasted.json",
+    "raw_metadata_verified": true,
+    "remote_summary_sha256_observed_from_three_lane": "c4c49a10a47aecc6b0a575674f182d4d0c7e5f80f561a0c0370f3888ed872308",
+    "formal_timing_status": "VALIDATED_CURRENT_PROVIDED_SCRIPT_TIMING_CONFIRMED"
+  },
+  "latest_three_lane_probe": {
+    "status": "THREE_LANE_PROBE_CORRECT_NO_REQUIRED_GAIN",
+    "stable_main_sha256": "027d859684cdba2de8f8987db06493953cae4fc1391c66162eb44879d0788369",
+    "probe_sha256": "f6b945f8aa48432ec9c2954f229bd8aac86aa9618fd26f0f982cc38d3841e647",
+    "stable_snapshot": "20260930-提分起点/submission.verified-default-027d8596.py",
+    "scope": "Only three-lane development experiment; freeze verified submission; stop further performance exploration if gain is small",
+    "user_authorization": "Continue Decode; only this experiment; integrate only after correctness, three-pair benefit above observed variation and no material regression",
+    "baseline_evidence": "logs/default-full-a8kx1lz9/summary.json",
+    "thresholds": {
+      "minimum_decode_median_gain_percent": 10,
+      "minimum_each_paired_decode_gain_percent": 5,
+      "single_metric_median_regression_percent": 5,
+      "resource_spread_mib": 256
+    },
+    "control": "Same three private singleton banks resident in both two/three dispatch modes; not an original default two-bank process",
+    "local_tests": {
+      "count": 11,
+      "seconds": 1.025,
+      "log": "20260930-提分起点/three-lane-local-tests.log",
+      "scope": "CPU retained thread/replay/routing/exception/metric/gate; not HIP proof",
+      "tested_probe_sha256": "f6b945f8aa48432ec9c2954f229bd8aac86aa9618fd26f0f982cc38d3841e647"
+    },
+    "remote_execution": true,
+    "stop_if_insufficient_gain": "Keep 027; confirm final evaluation hardware/model/script/reference; prepare preserved experiment materials for later report",
+    "next_command": "cat logs/three-lane-5l6zwfbx/summary.json",
+    "independent_code_audit": "No blockers; frozen request math, private retained owners, gate ordering, full API clock and failure cleanup verified",
+    "decision": "REJECT_THREE_LANE_KEEP_VERIFIED_TWO_LANE",
+    "remote_directory": "/root/private_data/第一题/(小)第一题/code/logs/three-lane-5l6zwfbx",
+    "remote_source_sha_verified": true,
+    "derived_record": "20260930-提分起点/three-lane-user-summary.json",
+    "stdout": "20260930-提分起点/three-lane-user-output.txt",
+    "summary_json_received": false,
+    "correctness_printed_checks": 29,
+    "all_printed_checks_pass": true,
+    "medians": {
+      "two_lane": {
+        "ttft_ms": 43.825728073716164,
+        "tpot_ms": 30.451859222375788,
+        "prefill_tokens_per_sec": 239.58529524800343,
+        "decode_tokens_per_sec": 47.87786663441618
+      },
+      "three_lane": {
+        "ttft_ms": 43.53996440768242,
+        "tpot_ms": 30.352405169105623,
+        "prefill_tokens_per_sec": 241.1577534075183,
+        "decode_tokens_per_sec": 41.54831959599566
+      }
+    },
+    "paired_decode_gain_percent": [
+      -11.762096292432522,
+      -13.528744383364689,
+      -13.876570675494582
+    ],
+    "gain_gate": {
+      "decode_median_gain_percent": -13.22019438909301,
+      "at_least_ten_percent": false,
+      "all_three_pairs_positive": false,
+      "all_three_pairs_above_five_percent": false,
+      "single_metrics_within_five_percent": true,
+      "promising": false
+    },
+    "resource_stability_recomputed_from_stdout": true,
+    "frozen_main_byte_identical": true,
+    "next": "Three-lane remains rejected; keep 027. Archive already-completed probe summary if supplied; no new performance run. Second task baseline and learning.",
+    "independent_result_audit": "29 checks PASS; 6 full-API throughput formulas and medians/gates independently match. Three-bank-resident scope retained; raw C/per-request/cleanup fields pending."
+  },
+  "latest_formal_scope_confirmation": {
+    "source": "teacher-confirmation-20261001.json",
+    "status": "CONFIRMED_CURRENT_SCRIPT_TIMING_WITH_CORRECTED_PREPARATION_REPLY",
+    "teacher_replies": [
+      "第二题没有优化，也需要跑通基线，然后我们是综合评分",
+      "以比赛账号的配置为准",
+      "理解正确",
+      "准备时间都会算进去"
+    ],
+    "second_task_baseline_required": true,
+    "second_task_optimization_authorized": false,
+    "main_changed": false,
+    "latest_correction": "那是以脚本提供的统计方式为最准，刚才我的回复有偏差",
+    "first_task_current_script_validation_complete": true,
+    "combined_submission_complete": false,
+    "next": "Keep 027 frozen; no repeat performance test for this clarification. Second task baseline and learning; formal report later."
+  }
+}

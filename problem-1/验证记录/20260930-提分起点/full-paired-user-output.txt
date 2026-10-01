@@ -1,0 +1,427 @@
+root@baseline-858b58dd9b-pr7m4:~/private_data/第一题/(小)第一题/code# cd '/root/private_data/第一题/(小)第一题/code'
+python3 -u submission/benchmark_remote.py
+Benchmark directory: /root/private_data/第一题/(小)第一题/code/logs/full-paired-tb_r3k46
+Coordinator PID: 7376 (no model or Torch loaded here)
+BENCH_HASHES {"/root/private_data/\u7b2c\u4e00\u9898/(\u5c0f)\u7b2c\u4e00\u9898/code/submission/submission.py": "e9cb3022713565de928a9f96f86275f85c01ba815bdcdcd837f4ef1fcae78edb", "/root/private_data/\u7b2c\u4e00\u9898/(\u5c0f)\u7b2c\u4e00\u9898/code/baseline/baseline.py": "8d86893aa630de47758aad4da9e60f85737bfb891c92d0dc16ba0e265e8361a0", "/root/private_data/\u7b2c\u4e00\u9898/(\u5c0f)\u7b2c\u4e00\u9898/code/eval/evaluate.py": "86079230af8203c0fcc31023f4df9f292c3aa3a273d6ca8403ea0847a06c5298", "/root/private_data/\u7b2c\u4e00\u9898/(\u5c0f)\u7b2c\u4e00\u9898/code/eval/metrics.py": "93553c5cd383e3d6cfe8d01247ec44eecb2ca6fceef834dbad7a0e263487d7f9", "/root/private_data/\u7b2c\u4e00\u9898/(\u5c0f)\u7b2c\u4e00\u9898/code/data/dataset_A_correctness.jsonl": "462a47891418dc9aa03e7248c05ef32ba99b7502599e9dceeb7c5f44ce923a80", "/root/private_data/\u7b2c\u4e00\u9898/(\u5c0f)\u7b2c\u4e00\u9898/code/data/dataset_B_throughput.jsonl": "c84238385a39605c7085b241b44fe76e26c3fec4dd64e2e885fb0006c5f17b86", "/root/private_data/\u7b2c\u4e00\u9898/(\u5c0f)\u7b2c\u4e00\u9898/code/data/dataset_C_longcontext.jsonl": "059dbd2a65cc614bba311adf6b3b20ccb792ec347c00bde8c50e65671d7613af", "/root/private_data/\u7b2c\u4e00\u9898/(\u5c0f)\u7b2c\u4e00\u9898/code/data/dataset_A_reference.json": "07a3eab380ee4f31ac9ea7e4acc10b29f7bb552fe9da71950ee83c4fba535088", "/root/private_data/\u7b2c\u4e00\u9898/(\u5c0f)\u7b2c\u4e00\u9898/code/submission/benchmark_remote.py": "dc2a8738cdaf39f63b453b4186ab80c92cecaa32851fc690591a8380466bf86f"}
+BENCH_SAMPLES {"correctness": 10, "sequential": 10, "throughput": 10, "long_context": 3}
+BENCH_RESOURCE {"label": "trial_1_baseline_idle_1", "utc_time": "2026-09-30T14:15:43Z", "returncode": 0, "output": "\n============================ System Management Interface =============================\n======================================================================================\nDCU[0]\t\t: DCU use (%): 0.0\n======================================================================================\n======================================================================================\nDCU[0]\t\t: fclk clock level: 0 (1250Mhz)\nDCU[0]\t\t: mclk clock level: 0 (800Mhz)\nDCU[0]\t\t: sclk clock level: 1 (1000Mhz)\nDCU[0]\t\t: socclk clock level: 0 (971Mhz)\nDCU[0]\t\t: pcie clock level 1 (8.0GT/s, x16 308Mhz)\n======================================================================================\n======================================================================================\nDCU[0]\t\t: vram Total Memory (MiB): 16368\nDCU[0]\t\t: vram Total Used Memory (MiB): 2\n======================================================================================\n=================================== End of SMI Log ===================================\n\n", "device_use_percent": 0.0, "used_vram_mib": 2}
+BENCH_RESOURCE {"label": "trial_1_baseline_idle_2", "utc_time": "2026-09-30T14:15:44Z", "returncode": 0, "output": "\n============================ System Management Interface =============================\n======================================================================================\nDCU[0]\t\t: DCU use (%): 0.0\n======================================================================================\n======================================================================================\nDCU[0]\t\t: fclk clock level: 0 (1250Mhz)\nDCU[0]\t\t: mclk clock level: 0 (800Mhz)\nDCU[0]\t\t: sclk clock level: 1 (1000Mhz)\nDCU[0]\t\t: socclk clock level: 0 (971Mhz)\nDCU[0]\t\t: pcie clock level 1 (8.0GT/s, x16 308Mhz)\n======================================================================================\n======================================================================================\nDCU[0]\t\t: vram Total Memory (MiB): 16368\nDCU[0]\t\t: vram Total Used Memory (MiB): 2\n======================================================================================\n=================================== End of SMI Log ===================================\n\n", "device_use_percent": 0.0, "used_vram_mib": 2}
+BENCH_RESOURCE {"label": "trial_1_baseline_idle_3", "utc_time": "2026-09-30T14:15:46Z", "returncode": 0, "output": "\n============================ System Management Interface =============================\n======================================================================================\nDCU[0]\t\t: DCU use (%): 0.0\n======================================================================================\n======================================================================================\nDCU[0]\t\t: fclk clock level: 0 (1250Mhz)\nDCU[0]\t\t: mclk clock level: 0 (800Mhz)\nDCU[0]\t\t: sclk clock level: 1 (1000Mhz)\nDCU[0]\t\t: socclk clock level: 0 (971Mhz)\nDCU[0]\t\t: pcie clock level 1 (8.0GT/s, x16 308Mhz)\n======================================================================================\n======================================================================================\nDCU[0]\t\t: vram Total Memory (MiB): 16368\nDCU[0]\t\t: vram Total Used Memory (MiB): 2\n======================================================================================\n=================================== End of SMI Log ===================================\n\n", "device_use_percent": 0.0, "used_vram_mib": 2}
+BENCH_RUN trial=1 mode=baseline
+[1/4 正确性] 开始，共 10 条
+/opt/conda/lib/python3.10/site-packages/transformers/models/qwen2/modeling_qwen2.py:544: UserWarning: Flash attention was not supported for current architecture, attempting to run on torch native impl for backend=math (Triggered internally at /home/pytorch/aten/src/ATen/native/transformers/hip/sdp_utils.cpp:197.)
+  attn_output = torch.nn.functional.scaled_dot_product_attention(
+/opt/conda/lib/python3.10/site-packages/transformers/models/qwen2/modeling_qwen2.py:544: UserWarning: 1Torch was not compiled with memory efficient attention. (Triggered internally at /home/pytorch/aten/src/ATen/native/transformers/hip/sdp_utils.cpp:627.)
+  attn_output = torch.nn.functional.scaled_dot_product_attention(
+We detected that you are passing `past_key_values` as a tuple of tuples. This is deprecated and will be removed in v4.47. Please convert your cache or use an appropriate `Cache` class (https://huggingface.co/docs/transformers/kv_cache#legacy-cache-format)
+[1/4 正确性] 1/10，已用时 16.0s
+[1/4 正确性] 2/10，已用时 22.4s
+[1/4 正确性] 3/10，已用时 28.8s
+[1/4 正确性] 4/10，已用时 35.2s
+[1/4 正确性] 5/10，已用时 41.5s
+[1/4 正确性] 6/10，已用时 48.0s
+[1/4 正确性] 7/10，已用时 54.3s
+[1/4 正确性] 8/10，已用时 60.7s
+[1/4 正确性] 9/10，已用时 67.2s
+[1/4 正确性] 10/10，已用时 73.6s
+[2/4 顺序性能] 开始，共 10 条
+[2/4 顺序性能] 1/10，已用时 6.4s
+[2/4 顺序性能] 2/10，已用时 12.8s
+[2/4 顺序性能] 3/10，已用时 19.1s
+[2/4 顺序性能] 4/10，已用时 25.5s
+[2/4 顺序性能] 5/10，已用时 31.9s
+[2/4 顺序性能] 6/10，已用时 38.4s
+[2/4 顺序性能] 7/10，已用时 44.7s
+[2/4 顺序性能] 8/10，已用时 51.0s
+[2/4 顺序性能] 9/10，已用时 57.4s
+[2/4 顺序性能] 10/10，已用时 63.7s
+[3/4 批处理吞吐（10 条）] 开始
+[3/4 批处理吞吐（10 条）] 仍在运行，已用时 15.0s
+[3/4 批处理吞吐（10 条）] 仍在运行，已用时 30.0s
+[3/4 批处理吞吐（10 条）] 仍在运行，已用时 45.0s
+[3/4 批处理吞吐（10 条）] 仍在运行，已用时 60.0s
+[3/4 批处理吞吐（10 条）] 完成，已用时 63.6s
+[4/4 长上下文显存（3 条）] 开始
+[4/4 长上下文显存（3 条）] 仍在运行，已用时 15.0s
+[4/4 长上下文显存（3 条）] 仍在运行，已用时 30.0s
+[4/4 长上下文显存（3 条）] 完成，已用时 37.9s
+评测结果已写入 /root/private_data/第一题/(小)第一题/code/logs/full-paired-tb_r3k46/trial_1_baseline.json
+{
+  "team": "baseline",
+  "model": "/root/private_data/第一题/(小)第一题/code/models/Qwen2.5-1.5B-Instruct",
+  "correctness": {
+    "matched": 10,
+    "total": 10,
+    "match_rate": 1.0
+  },
+  "performance": {
+    "ttft_ms": 51.80008956231177,
+    "tpot_ms": 49.353407668240834,
+    "prefill_tokens_per_sec": 202.70235222989834,
+    "decode_tokens_per_sec": 20.117492287256727,
+    "batch_size": 10
+  },
+  "kv_cache_oom": false
+}
+STATUS: PASS
+BENCH_RESOURCE {"label": "trial_1_baseline_after", "utc_time": "2026-09-30T14:20:04Z", "returncode": 0, "output": "\n============================ System Management Interface =============================\n======================================================================================\nDCU[0]\t\t: DCU use (%): 0.0\n======================================================================================\n======================================================================================\nDCU[0]\t\t: fclk clock level: 0 (1250Mhz)\nDCU[0]\t\t: mclk clock level: 0 (800Mhz)\nDCU[0]\t\t: sclk clock level: 1 (1000Mhz)\nDCU[0]\t\t: socclk clock level: 0 (971Mhz)\nDCU[0]\t\t: pcie clock level 1 (8.0GT/s, x16 308Mhz)\n======================================================================================\n======================================================================================\nDCU[0]\t\t: vram Total Memory (MiB): 16368\nDCU[0]\t\t: vram Total Used Memory (MiB): 2\n======================================================================================\n=================================== End of SMI Log ===================================\n\n", "device_use_percent": 0.0, "used_vram_mib": 2}
+BENCH_RESOURCE {"label": "trial_1_candidate_idle_1", "utc_time": "2026-09-30T14:20:04Z", "returncode": 0, "output": "\n============================ System Management Interface =============================\n======================================================================================\nDCU[0]\t\t: DCU use (%): 0.0\n======================================================================================\n======================================================================================\nDCU[0]\t\t: fclk clock level: 0 (1250Mhz)\nDCU[0]\t\t: mclk clock level: 0 (800Mhz)\nDCU[0]\t\t: sclk clock level: 1 (1000Mhz)\nDCU[0]\t\t: socclk clock level: 0 (971Mhz)\nDCU[0]\t\t: pcie clock level 1 (8.0GT/s, x16 308Mhz)\n======================================================================================\n======================================================================================\nDCU[0]\t\t: vram Total Memory (MiB): 16368\nDCU[0]\t\t: vram Total Used Memory (MiB): 2\n======================================================================================\n=================================== End of SMI Log ===================================\n\n", "device_use_percent": 0.0, "used_vram_mib": 2}
+BENCH_RESOURCE {"label": "trial_1_candidate_idle_2", "utc_time": "2026-09-30T14:20:05Z", "returncode": 0, "output": "\n============================ System Management Interface =============================\n======================================================================================\nDCU[0]\t\t: DCU use (%): 0.0\n======================================================================================\n======================================================================================\nDCU[0]\t\t: fclk clock level: 0 (1250Mhz)\nDCU[0]\t\t: mclk clock level: 0 (800Mhz)\nDCU[0]\t\t: sclk clock level: 1 (1000Mhz)\nDCU[0]\t\t: socclk clock level: 0 (971Mhz)\nDCU[0]\t\t: pcie clock level 1 (8.0GT/s, x16 308Mhz)\n======================================================================================\n======================================================================================\nDCU[0]\t\t: vram Total Memory (MiB): 16368\nDCU[0]\t\t: vram Total Used Memory (MiB): 2\n======================================================================================\n=================================== End of SMI Log ===================================\n\n", "device_use_percent": 0.0, "used_vram_mib": 2}
+BENCH_RESOURCE {"label": "trial_1_candidate_idle_3", "utc_time": "2026-09-30T14:20:07Z", "returncode": 0, "output": "\n============================ System Management Interface =============================\n======================================================================================\nDCU[0]\t\t: DCU use (%): 0.0\n======================================================================================\n======================================================================================\nDCU[0]\t\t: fclk clock level: 0 (1250Mhz)\nDCU[0]\t\t: mclk clock level: 0 (800Mhz)\nDCU[0]\t\t: sclk clock level: 1 (1000Mhz)\nDCU[0]\t\t: socclk clock level: 0 (971Mhz)\nDCU[0]\t\t: pcie clock level 1 (8.0GT/s, x16 308Mhz)\n======================================================================================\n======================================================================================\nDCU[0]\t\t: vram Total Memory (MiB): 16368\nDCU[0]\t\t: vram Total Used Memory (MiB): 2\n======================================================================================\n=================================== End of SMI Log ===================================\n\n", "device_use_percent": 0.0, "used_vram_mib": 2}
+BENCH_RUN trial=1 mode=candidate
+PREFIX GRAPH LANE 1/2; thread=139848616769088
+/opt/conda/lib/python3.10/site-packages/transformers/models/qwen2/modeling_qwen2.py:544: UserWarning: 1Torch was not compiled with memory efficient attention. (Triggered internally at /home/pytorch/aten/src/ATen/native/transformers/hip/sdp_utils.cpp:627.)
+  attn_output = torch.nn.functional.scaled_dot_product_attention(
+Prefix graph setup: 1/191 shapes
+Prefix graph setup: 32/191 shapes
+Prefix graph setup: 64/191 shapes
+Prefix graph setup: 96/191 shapes
+Prefix graph setup: 128/191 shapes
+Prefix graph setup: 160/191 shapes
+Prefix graph setup: 191/191 shapes
+PREFIX GRAPH INITIALIZATION: {'shapes': 191, 'setup_s': 67.39045570790768, 'reserved_before_bytes': 3292528640, 'reserved_after_bytes': 3695181824, 'free_after_bytes': 12482269184}
+PREFIX GRAPH LANE 2/2; thread=139848300099136
+Prefix graph setup: 1/191 shapes
+Prefix graph setup: 32/191 shapes
+Prefix graph setup: 64/191 shapes
+Prefix graph setup: 96/191 shapes
+Prefix graph setup: 128/191 shapes
+Prefix graph setup: 160/191 shapes
+Prefix graph setup: 191/191 shapes
+PREFIX GRAPH INITIALIZATION: {'shapes': 191, 'setup_s': 55.23838037112728, 'reserved_before_bytes': 3701473280, 'reserved_after_bytes': 4102029312, 'free_after_bytes': 11463634944}
+PREFIX GRAPH LANES INITIALIZATION: {'lanes': 2, 'shapes_per_lane': 191, 'setup_s': 122.71504546096548, 'capture_thread_ids': [139848616769088, 139848300099136], 'lane_setup': [{'shapes': 191, 'setup_s': 67.39045570790768, 'reserved_before_bytes': 3292528640, 'reserved_after_bytes': 3695181824, 'free_after_bytes': 12482269184}, {'shapes': 191, 'setup_s': 55.23838037112728, 'reserved_before_bytes': 3701473280, 'reserved_after_bytes': 4102029312, 'free_after_bytes': 11463634944}]}
+Runner: PyTorch math SDPA; semantics=legacy_baseline; max_batch_size=4; max_batch_tokens=4096; batch_replay=True; replay_rtol=0.002; prefix_graph=True; prefix_graph_lanes=2; prefix_clear_kv=False
+[1/4 正确性] 开始，共 10 条
+[1/4 正确性] 1/10，已用时 4.2s
+[1/4 正确性] 2/10，已用时 8.4s
+[1/4 正确性] 3/10，已用时 12.5s
+[1/4 正确性] 4/10，已用时 16.7s
+[1/4 正确性] 5/10，已用时 20.8s
+[1/4 正确性] 6/10，已用时 25.1s
+[1/4 正确性] 7/10，已用时 29.3s
+[1/4 正确性] 8/10，已用时 33.7s
+[1/4 正确性] 9/10，已用时 37.8s
+[1/4 正确性] 10/10，已用时 42.0s
+[2/4 顺序性能] 开始，共 10 条
+[2/4 顺序性能] 1/10，已用时 4.1s
+[2/4 顺序性能] 2/10，已用时 8.3s
+[2/4 顺序性能] 3/10，已用时 12.3s
+[2/4 顺序性能] 4/10，已用时 16.5s
+[2/4 顺序性能] 5/10，已用时 20.6s
+[2/4 顺序性能] 6/10，已用时 24.8s
+[2/4 顺序性能] 7/10，已用时 29.1s
+[2/4 顺序性能] 8/10，已用时 33.1s
+[2/4 顺序性能] 9/10，已用时 37.3s
+[2/4 顺序性能] 10/10，已用时 41.5s
+[3/4 批处理吞吐（10 条）] 开始
+[3/4 批处理吞吐（10 条）] 仍在运行，已用时 15.0s
+Generation paths: {'requests': 10, 'replayed': 0, 'prefill_replays': 0, 'decode_replays': 0, 'graph_requests': 10, 'dynamic_single_requests': 0, 'graph_lanes': 2}
+[3/4 批处理吞吐（10 条）] 完成，已用时 27.9s
+[4/4 长上下文显存（3 条）] 开始
+[4/4 长上下文显存（3 条）] 仍在运行，已用时 15.0s
+[4/4 长上下文显存（3 条）] 仍在运行，已用时 30.0s
+[4/4 长上下文显存（3 条）] 仍在运行，已用时 45.0s
+Generation paths: {'requests': 3, 'replayed': 0, 'prefill_replays': 0, 'decode_replays': 0, 'graph_requests': 0, 'dynamic_single_requests': 3, 'graph_lanes': 0}
+[4/4 长上下文显存（3 条）] 完成，已用时 46.8s
+评测结果已写入 /root/private_data/第一题/(小)第一题/code/logs/full-paired-tb_r3k46/trial_1_candidate.json
+{
+  "team": "/root/private_data/第一题/(小)第一题/code/submission",
+  "model": "/root/private_data/第一题/(小)第一题/code/models/Qwen2.5-1.5B-Instruct",
+  "correctness": {
+    "matched": 10,
+    "total": 10,
+    "match_rate": 1.0
+  },
+  "performance": {
+    "ttft_ms": 65.83660081960261,
+    "tpot_ms": 31.82265326177003,
+    "prefill_tokens_per_sec": 159.48575517698453,
+    "decode_tokens_per_sec": 45.82045795856722,
+    "batch_size": 10
+  },
+  "kv_cache_oom": false
+}
+STATUS: PASS
+BENCH_RESOURCE {"label": "trial_1_candidate_after", "utc_time": "2026-09-30T14:25:11Z", "returncode": 0, "output": "\n============================ System Management Interface =============================\n======================================================================================\nDCU[0]\t\t: DCU use (%): 0.0\n======================================================================================\n======================================================================================\nDCU[0]\t\t: fclk clock level: 0 (1250Mhz)\nDCU[0]\t\t: mclk clock level: 0 (800Mhz)\nDCU[0]\t\t: sclk clock level: 1 (1000Mhz)\nDCU[0]\t\t: socclk clock level: 0 (971Mhz)\nDCU[0]\t\t: pcie clock level 1 (8.0GT/s, x16 308Mhz)\n======================================================================================\n======================================================================================\nDCU[0]\t\t: vram Total Memory (MiB): 16368\nDCU[0]\t\t: vram Total Used Memory (MiB): 2\n======================================================================================\n=================================== End of SMI Log ===================================\n\n", "device_use_percent": 0.0, "used_vram_mib": 2}
+BENCH_RESOURCE {"label": "trial_2_candidate_idle_1", "utc_time": "2026-09-30T14:25:12Z", "returncode": 0, "output": "\n============================ System Management Interface =============================\n======================================================================================\nDCU[0]\t\t: DCU use (%): 0.0\n======================================================================================\n======================================================================================\nDCU[0]\t\t: fclk clock level: 0 (1250Mhz)\nDCU[0]\t\t: mclk clock level: 0 (800Mhz)\nDCU[0]\t\t: sclk clock level: 1 (1000Mhz)\nDCU[0]\t\t: socclk clock level: 0 (971Mhz)\nDCU[0]\t\t: pcie clock level 1 (8.0GT/s, x16 308Mhz)\n======================================================================================\n======================================================================================\nDCU[0]\t\t: vram Total Memory (MiB): 16368\nDCU[0]\t\t: vram Total Used Memory (MiB): 2\n======================================================================================\n=================================== End of SMI Log ===================================\n\n", "device_use_percent": 0.0, "used_vram_mib": 2}
+BENCH_RESOURCE {"label": "trial_2_candidate_idle_2", "utc_time": "2026-09-30T14:25:13Z", "returncode": 0, "output": "\n============================ System Management Interface =============================\n======================================================================================\nDCU[0]\t\t: DCU use (%): 0.0\n======================================================================================\n======================================================================================\nDCU[0]\t\t: fclk clock level: 0 (1250Mhz)\nDCU[0]\t\t: mclk clock level: 0 (800Mhz)\nDCU[0]\t\t: sclk clock level: 1 (1000Mhz)\nDCU[0]\t\t: socclk clock level: 0 (971Mhz)\nDCU[0]\t\t: pcie clock level 1 (8.0GT/s, x16 308Mhz)\n======================================================================================\n======================================================================================\nDCU[0]\t\t: vram Total Memory (MiB): 16368\nDCU[0]\t\t: vram Total Used Memory (MiB): 2\n======================================================================================\n=================================== End of SMI Log ===================================\n\n", "device_use_percent": 0.0, "used_vram_mib": 2}
+BENCH_RESOURCE {"label": "trial_2_candidate_idle_3", "utc_time": "2026-09-30T14:25:14Z", "returncode": 0, "output": "\n============================ System Management Interface =============================\n======================================================================================\nDCU[0]\t\t: DCU use (%): 0.0\n======================================================================================\n======================================================================================\nDCU[0]\t\t: fclk clock level: 0 (1250Mhz)\nDCU[0]\t\t: mclk clock level: 0 (800Mhz)\nDCU[0]\t\t: sclk clock level: 1 (1000Mhz)\nDCU[0]\t\t: socclk clock level: 0 (971Mhz)\nDCU[0]\t\t: pcie clock level 1 (8.0GT/s, x16 308Mhz)\n======================================================================================\n======================================================================================\nDCU[0]\t\t: vram Total Memory (MiB): 16368\nDCU[0]\t\t: vram Total Used Memory (MiB): 2\n======================================================================================\n=================================== End of SMI Log ===================================\n\n", "device_use_percent": 0.0, "used_vram_mib": 2}
+BENCH_RUN trial=2 mode=candidate
+PREFIX GRAPH LANE 1/2; thread=139792245323328
+/opt/conda/lib/python3.10/site-packages/transformers/models/qwen2/modeling_qwen2.py:544: UserWarning: 1Torch was not compiled with memory efficient attention. (Triggered internally at /home/pytorch/aten/src/ATen/native/transformers/hip/sdp_utils.cpp:627.)
+  attn_output = torch.nn.functional.scaled_dot_product_attention(
+Prefix graph setup: 1/191 shapes
+Prefix graph setup: 32/191 shapes
+Prefix graph setup: 64/191 shapes
+Prefix graph setup: 96/191 shapes
+Prefix graph setup: 128/191 shapes
+Prefix graph setup: 160/191 shapes
+Prefix graph setup: 191/191 shapes
+PREFIX GRAPH INITIALIZATION: {'shapes': 191, 'setup_s': 63.46741583291441, 'reserved_before_bytes': 3292528640, 'reserved_after_bytes': 3695181824, 'free_after_bytes': 12482285568}
+PREFIX GRAPH LANE 2/2; thread=139791928653376
+Prefix graph setup: 1/191 shapes
+Prefix graph setup: 32/191 shapes
+Prefix graph setup: 64/191 shapes
+Prefix graph setup: 96/191 shapes
+Prefix graph setup: 128/191 shapes
+Prefix graph setup: 160/191 shapes
+Prefix graph setup: 191/191 shapes
+PREFIX GRAPH INITIALIZATION: {'shapes': 191, 'setup_s': 54.52498436765745, 'reserved_before_bytes': 3701473280, 'reserved_after_bytes': 4102029312, 'free_after_bytes': 11463651328}
+PREFIX GRAPH LANES INITIALIZATION: {'lanes': 2, 'shapes_per_lane': 191, 'setup_s': 118.10381505591795, 'capture_thread_ids': [139792245323328, 139791928653376], 'lane_setup': [{'shapes': 191, 'setup_s': 63.46741583291441, 'reserved_before_bytes': 3292528640, 'reserved_after_bytes': 3695181824, 'free_after_bytes': 12482285568}, {'shapes': 191, 'setup_s': 54.52498436765745, 'reserved_before_bytes': 3701473280, 'reserved_after_bytes': 4102029312, 'free_after_bytes': 11463651328}]}
+Runner: PyTorch math SDPA; semantics=legacy_baseline; max_batch_size=4; max_batch_tokens=4096; batch_replay=True; replay_rtol=0.002; prefix_graph=True; prefix_graph_lanes=2; prefix_clear_kv=False
+[1/4 正确性] 开始，共 10 条
+[1/4 正确性] 1/10，已用时 4.0s
+[1/4 正确性] 2/10，已用时 8.0s
+[1/4 正确性] 3/10，已用时 12.2s
+[1/4 正确性] 4/10，已用时 16.3s
+[1/4 正确性] 5/10，已用时 20.4s
+[1/4 正确性] 6/10，已用时 24.5s
+[1/4 正确性] 7/10，已用时 28.8s
+[1/4 正确性] 8/10，已用时 33.0s
+[1/4 正确性] 9/10，已用时 37.1s
+[1/4 正确性] 10/10，已用时 41.2s
+[2/4 顺序性能] 开始，共 10 条
+[2/4 顺序性能] 1/10，已用时 4.0s
+[2/4 顺序性能] 2/10，已用时 8.3s
+[2/4 顺序性能] 3/10，已用时 12.2s
+[2/4 顺序性能] 4/10，已用时 16.3s
+[2/4 顺序性能] 5/10，已用时 20.5s
+[2/4 顺序性能] 6/10，已用时 24.9s
+[2/4 顺序性能] 7/10，已用时 29.0s
+[2/4 顺序性能] 8/10，已用时 33.1s
+[2/4 顺序性能] 9/10，已用时 37.3s
+[2/4 顺序性能] 10/10，已用时 41.2s
+[3/4 批处理吞吐（10 条）] 开始
+[3/4 批处理吞吐（10 条）] 仍在运行，已用时 15.0s
+Generation paths: {'requests': 10, 'replayed': 0, 'prefill_replays': 0, 'decode_replays': 0, 'graph_requests': 10, 'dynamic_single_requests': 0, 'graph_lanes': 2}
+[3/4 批处理吞吐（10 条）] 完成，已用时 27.2s
+[4/4 长上下文显存（3 条）] 开始
+[4/4 长上下文显存（3 条）] 仍在运行，已用时 15.0s
+[4/4 长上下文显存（3 条）] 仍在运行，已用时 30.0s
+[4/4 长上下文显存（3 条）] 仍在运行，已用时 45.0s
+Generation paths: {'requests': 3, 'replayed': 0, 'prefill_replays': 0, 'decode_replays': 0, 'graph_requests': 0, 'dynamic_single_requests': 3, 'graph_lanes': 0}
+[4/4 长上下文显存（3 条）] 完成，已用时 47.5s
+评测结果已写入 /root/private_data/第一题/(小)第一题/code/logs/full-paired-tb_r3k46/trial_2_candidate.json
+{
+  "team": "/root/private_data/第一题/(小)第一题/code/submission",
+  "model": "/root/private_data/第一题/(小)第一题/code/models/Qwen2.5-1.5B-Instruct",
+  "correctness": {
+    "matched": 10,
+    "total": 10,
+    "match_rate": 1.0
+  },
+  "performance": {
+    "ttft_ms": 72.97076913528144,
+    "tpot_ms": 31.47056547386455,
+    "prefill_tokens_per_sec": 143.893234570872,
+    "decode_tokens_per_sec": 47.03353941922143,
+    "batch_size": 10
+  },
+  "kv_cache_oom": false
+}
+STATUS: PASS
+BENCH_RESOURCE {"label": "trial_2_candidate_after", "utc_time": "2026-09-30T14:30:10Z", "returncode": 0, "output": "\n============================ System Management Interface =============================\n======================================================================================\nDCU[0]\t\t: DCU use (%): 0.0\n======================================================================================\n======================================================================================\nDCU[0]\t\t: fclk clock level: 0 (1250Mhz)\nDCU[0]\t\t: mclk clock level: 0 (800Mhz)\nDCU[0]\t\t: sclk clock level: 1 (1000Mhz)\nDCU[0]\t\t: socclk clock level: 0 (971Mhz)\nDCU[0]\t\t: pcie clock level 1 (8.0GT/s, x16 308Mhz)\n======================================================================================\n======================================================================================\nDCU[0]\t\t: vram Total Memory (MiB): 16368\nDCU[0]\t\t: vram Total Used Memory (MiB): 2\n======================================================================================\n=================================== End of SMI Log ===================================\n\n", "device_use_percent": 0.0, "used_vram_mib": 2}
+BENCH_RESOURCE {"label": "trial_2_baseline_idle_1", "utc_time": "2026-09-30T14:30:10Z", "returncode": 0, "output": "\n============================ System Management Interface =============================\n======================================================================================\nDCU[0]\t\t: DCU use (%): 0.0\n======================================================================================\n======================================================================================\nDCU[0]\t\t: fclk clock level: 0 (1250Mhz)\nDCU[0]\t\t: mclk clock level: 0 (800Mhz)\nDCU[0]\t\t: sclk clock level: 1 (1000Mhz)\nDCU[0]\t\t: socclk clock level: 0 (971Mhz)\nDCU[0]\t\t: pcie clock level 1 (8.0GT/s, x16 308Mhz)\n======================================================================================\n======================================================================================\nDCU[0]\t\t: vram Total Memory (MiB): 16368\nDCU[0]\t\t: vram Total Used Memory (MiB): 2\n======================================================================================\n=================================== End of SMI Log ===================================\n\n", "device_use_percent": 0.0, "used_vram_mib": 2}
+BENCH_RESOURCE {"label": "trial_2_baseline_idle_2", "utc_time": "2026-09-30T14:30:11Z", "returncode": 0, "output": "\n============================ System Management Interface =============================\n======================================================================================\nDCU[0]\t\t: DCU use (%): 0.0\n======================================================================================\n======================================================================================\nDCU[0]\t\t: fclk clock level: 0 (1250Mhz)\nDCU[0]\t\t: mclk clock level: 0 (800Mhz)\nDCU[0]\t\t: sclk clock level: 1 (1000Mhz)\nDCU[0]\t\t: socclk clock level: 0 (971Mhz)\nDCU[0]\t\t: pcie clock level 1 (8.0GT/s, x16 308Mhz)\n======================================================================================\n======================================================================================\nDCU[0]\t\t: vram Total Memory (MiB): 16368\nDCU[0]\t\t: vram Total Used Memory (MiB): 2\n======================================================================================\n=================================== End of SMI Log ===================================\n\n", "device_use_percent": 0.0, "used_vram_mib": 2}
+BENCH_RESOURCE {"label": "trial_2_baseline_idle_3", "utc_time": "2026-09-30T14:30:13Z", "returncode": 0, "output": "\n============================ System Management Interface =============================\n======================================================================================\nDCU[0]\t\t: DCU use (%): 0.0\n======================================================================================\n======================================================================================\nDCU[0]\t\t: fclk clock level: 0 (1250Mhz)\nDCU[0]\t\t: mclk clock level: 0 (800Mhz)\nDCU[0]\t\t: sclk clock level: 1 (1000Mhz)\nDCU[0]\t\t: socclk clock level: 0 (971Mhz)\nDCU[0]\t\t: pcie clock level 1 (8.0GT/s, x16 308Mhz)\n======================================================================================\n======================================================================================\nDCU[0]\t\t: vram Total Memory (MiB): 16368\nDCU[0]\t\t: vram Total Used Memory (MiB): 2\n======================================================================================\n=================================== End of SMI Log ===================================\n\n", "device_use_percent": 0.0, "used_vram_mib": 2}
+BENCH_RUN trial=2 mode=baseline
+[1/4 正确性] 开始，共 10 条
+/opt/conda/lib/python3.10/site-packages/transformers/models/qwen2/modeling_qwen2.py:544: UserWarning: Flash attention was not supported for current architecture, attempting to run on torch native impl for backend=math (Triggered internally at /home/pytorch/aten/src/ATen/native/transformers/hip/sdp_utils.cpp:197.)
+  attn_output = torch.nn.functional.scaled_dot_product_attention(
+/opt/conda/lib/python3.10/site-packages/transformers/models/qwen2/modeling_qwen2.py:544: UserWarning: 1Torch was not compiled with memory efficient attention. (Triggered internally at /home/pytorch/aten/src/ATen/native/transformers/hip/sdp_utils.cpp:627.)
+  attn_output = torch.nn.functional.scaled_dot_product_attention(
+We detected that you are passing `past_key_values` as a tuple of tuples. This is deprecated and will be removed in v4.47. Please convert your cache or use an appropriate `Cache` class (https://huggingface.co/docs/transformers/kv_cache#legacy-cache-format)
+[1/4 正确性] 1/10，已用时 11.0s
+[1/4 正确性] 2/10，已用时 17.3s
+[1/4 正确性] 3/10，已用时 23.7s
+[1/4 正确性] 4/10，已用时 30.1s
+[1/4 正确性] 5/10，已用时 36.4s
+[1/4 正确性] 6/10，已用时 42.8s
+[1/4 正确性] 7/10，已用时 49.1s
+[1/4 正确性] 8/10，已用时 55.4s
+[1/4 正确性] 9/10，已用时 62.0s
+[1/4 正确性] 10/10，已用时 68.5s
+[2/4 顺序性能] 开始，共 10 条
+[2/4 顺序性能] 1/10，已用时 6.4s
+[2/4 顺序性能] 2/10，已用时 12.7s
+[2/4 顺序性能] 3/10，已用时 19.0s
+[2/4 顺序性能] 4/10，已用时 25.3s
+[2/4 顺序性能] 5/10，已用时 31.6s
+[2/4 顺序性能] 6/10，已用时 37.9s
+[2/4 顺序性能] 7/10，已用时 44.3s
+[2/4 顺序性能] 8/10，已用时 50.7s
+[2/4 顺序性能] 9/10，已用时 57.3s
+[2/4 顺序性能] 10/10，已用时 63.7s
+[3/4 批处理吞吐（10 条）] 开始
+[3/4 批处理吞吐（10 条）] 仍在运行，已用时 15.0s
+[3/4 批处理吞吐（10 条）] 仍在运行，已用时 30.0s
+[3/4 批处理吞吐（10 条）] 仍在运行，已用时 45.0s
+[3/4 批处理吞吐（10 条）] 仍在运行，已用时 60.0s
+[3/4 批处理吞吐（10 条）] 完成，已用时 64.1s
+[4/4 长上下文显存（3 条）] 开始
+[4/4 长上下文显存（3 条）] 仍在运行，已用时 15.0s
+[4/4 长上下文显存（3 条）] 仍在运行，已用时 30.0s
+[4/4 长上下文显存（3 条）] 完成，已用时 38.6s
+评测结果已写入 /root/private_data/第一题/(小)第一题/code/logs/full-paired-tb_r3k46/trial_2_baseline.json
+{
+  "team": "baseline",
+  "model": "/root/private_data/第一题/(小)第一题/code/models/Qwen2.5-1.5B-Instruct",
+  "correctness": {
+    "matched": 10,
+    "total": 10,
+    "match_rate": 1.0
+  },
+  "performance": {
+    "ttft_ms": 52.009125147014856,
+    "tpot_ms": 49.353860787232406,
+    "prefill_tokens_per_sec": 201.88764895236204,
+    "decode_tokens_per_sec": 19.97691265014965,
+    "batch_size": 10
+  },
+  "kv_cache_oom": false
+}
+STATUS: PASS
+BENCH_RESOURCE {"label": "trial_2_baseline_after", "utc_time": "2026-09-30T14:34:30Z", "returncode": 0, "output": "\n============================ System Management Interface =============================\n======================================================================================\nDCU[0]\t\t: DCU use (%): 0.0\n======================================================================================\n======================================================================================\nDCU[0]\t\t: fclk clock level: 0 (1250Mhz)\nDCU[0]\t\t: mclk clock level: 0 (800Mhz)\nDCU[0]\t\t: sclk clock level: 1 (1000Mhz)\nDCU[0]\t\t: socclk clock level: 0 (971Mhz)\nDCU[0]\t\t: pcie clock level 1 (8.0GT/s, x16 308Mhz)\n======================================================================================\n======================================================================================\nDCU[0]\t\t: vram Total Memory (MiB): 16368\nDCU[0]\t\t: vram Total Used Memory (MiB): 2\n======================================================================================\n=================================== End of SMI Log ===================================\n\n", "device_use_percent": 0.0, "used_vram_mib": 2}
+BENCH_RESOURCE {"label": "trial_3_baseline_idle_1", "utc_time": "2026-09-30T14:34:30Z", "returncode": 0, "output": "\n============================ System Management Interface =============================\n======================================================================================\nDCU[0]\t\t: DCU use (%): 0.0\n======================================================================================\n======================================================================================\nDCU[0]\t\t: fclk clock level: 0 (1250Mhz)\nDCU[0]\t\t: mclk clock level: 0 (800Mhz)\nDCU[0]\t\t: sclk clock level: 1 (1000Mhz)\nDCU[0]\t\t: socclk clock level: 0 (971Mhz)\nDCU[0]\t\t: pcie clock level 1 (8.0GT/s, x16 308Mhz)\n======================================================================================\n======================================================================================\nDCU[0]\t\t: vram Total Memory (MiB): 16368\nDCU[0]\t\t: vram Total Used Memory (MiB): 2\n======================================================================================\n=================================== End of SMI Log ===================================\n\n", "device_use_percent": 0.0, "used_vram_mib": 2}
+BENCH_RESOURCE {"label": "trial_3_baseline_idle_2", "utc_time": "2026-09-30T14:34:31Z", "returncode": 0, "output": "\n============================ System Management Interface =============================\n======================================================================================\nDCU[0]\t\t: DCU use (%): 0.0\n======================================================================================\n======================================================================================\nDCU[0]\t\t: fclk clock level: 0 (1250Mhz)\nDCU[0]\t\t: mclk clock level: 0 (800Mhz)\nDCU[0]\t\t: sclk clock level: 1 (1000Mhz)\nDCU[0]\t\t: socclk clock level: 0 (971Mhz)\nDCU[0]\t\t: pcie clock level 1 (8.0GT/s, x16 308Mhz)\n======================================================================================\n======================================================================================\nDCU[0]\t\t: vram Total Memory (MiB): 16368\nDCU[0]\t\t: vram Total Used Memory (MiB): 2\n======================================================================================\n=================================== End of SMI Log ===================================\n\n", "device_use_percent": 0.0, "used_vram_mib": 2}
+BENCH_RESOURCE {"label": "trial_3_baseline_idle_3", "utc_time": "2026-09-30T14:34:33Z", "returncode": 0, "output": "\n============================ System Management Interface =============================\n======================================================================================\nDCU[0]\t\t: DCU use (%): 0.0\n======================================================================================\n======================================================================================\nDCU[0]\t\t: fclk clock level: 0 (1250Mhz)\nDCU[0]\t\t: mclk clock level: 0 (800Mhz)\nDCU[0]\t\t: sclk clock level: 1 (1000Mhz)\nDCU[0]\t\t: socclk clock level: 0 (971Mhz)\nDCU[0]\t\t: pcie clock level 1 (8.0GT/s, x16 308Mhz)\n======================================================================================\n======================================================================================\nDCU[0]\t\t: vram Total Memory (MiB): 16368\nDCU[0]\t\t: vram Total Used Memory (MiB): 2\n======================================================================================\n=================================== End of SMI Log ===================================\n\n", "device_use_percent": 0.0, "used_vram_mib": 2}
+BENCH_RUN trial=3 mode=baseline
+[1/4 正确性] 开始，共 10 条
+/opt/conda/lib/python3.10/site-packages/transformers/models/qwen2/modeling_qwen2.py:544: UserWarning: Flash attention was not supported for current architecture, attempting to run on torch native impl for backend=math (Triggered internally at /home/pytorch/aten/src/ATen/native/transformers/hip/sdp_utils.cpp:197.)
+  attn_output = torch.nn.functional.scaled_dot_product_attention(
+/opt/conda/lib/python3.10/site-packages/transformers/models/qwen2/modeling_qwen2.py:544: UserWarning: 1Torch was not compiled with memory efficient attention. (Triggered internally at /home/pytorch/aten/src/ATen/native/transformers/hip/sdp_utils.cpp:627.)
+  attn_output = torch.nn.functional.scaled_dot_product_attention(
+We detected that you are passing `past_key_values` as a tuple of tuples. This is deprecated and will be removed in v4.47. Please convert your cache or use an appropriate `Cache` class (https://huggingface.co/docs/transformers/kv_cache#legacy-cache-format)
+[1/4 正确性] 1/10，已用时 15.6s
+[1/4 正确性] 2/10，已用时 22.0s
+[1/4 正确性] 3/10，已用时 28.4s
+[1/4 正确性] 4/10，已用时 35.1s
+[1/4 正确性] 5/10，已用时 41.5s
+[1/4 正确性] 6/10，已用时 47.8s
+[1/4 正确性] 7/10，已用时 54.3s
+[1/4 正确性] 8/10，已用时 61.0s
+[1/4 正确性] 9/10，已用时 67.5s
+[1/4 正确性] 10/10，已用时 73.8s
+[2/4 顺序性能] 开始，共 10 条
+[2/4 顺序性能] 1/10，已用时 6.4s
+[2/4 顺序性能] 2/10，已用时 12.7s
+[2/4 顺序性能] 3/10，已用时 19.1s
+[2/4 顺序性能] 4/10，已用时 25.4s
+[2/4 顺序性能] 5/10，已用时 31.8s
+[2/4 顺序性能] 6/10，已用时 38.2s
+[2/4 顺序性能] 7/10，已用时 44.6s
+[2/4 顺序性能] 8/10，已用时 51.0s
+[2/4 顺序性能] 9/10，已用时 57.5s
+[2/4 顺序性能] 10/10，已用时 64.0s
+[3/4 批处理吞吐（10 条）] 开始
+[3/4 批处理吞吐（10 条）] 仍在运行，已用时 15.0s
+[3/4 批处理吞吐（10 条）] 仍在运行，已用时 30.0s
+[3/4 批处理吞吐（10 条）] 仍在运行，已用时 45.0s
+[3/4 批处理吞吐（10 条）] 仍在运行，已用时 60.0s
+[3/4 批处理吞吐（10 条）] 完成，已用时 64.3s
+[4/4 长上下文显存（3 条）] 开始
+[4/4 长上下文显存（3 条）] 仍在运行，已用时 15.0s
+[4/4 长上下文显存（3 条）] 仍在运行，已用时 30.0s
+[4/4 长上下文显存（3 条）] 完成，已用时 38.7s
+评测结果已写入 /root/private_data/第一题/(小)第一题/code/logs/full-paired-tb_r3k46/trial_3_baseline.json
+{
+  "team": "baseline",
+  "model": "/root/private_data/第一题/(小)第一题/code/models/Qwen2.5-1.5B-Instruct",
+  "correctness": {
+    "matched": 10,
+    "total": 10,
+    "match_rate": 1.0
+  },
+  "performance": {
+    "ttft_ms": 52.29348666034639,
+    "tpot_ms": 49.5777320349589,
+    "prefill_tokens_per_sec": 200.78982432743467,
+    "decode_tokens_per_sec": 19.91212410575138,
+    "batch_size": 10
+  },
+  "kv_cache_oom": false
+}
+STATUS: PASS
+BENCH_RESOURCE {"label": "trial_3_baseline_after", "utc_time": "2026-09-30T14:38:55Z", "returncode": 0, "output": "\n============================ System Management Interface =============================\n======================================================================================\nDCU[0]\t\t: DCU use (%): 0.0\n======================================================================================\n======================================================================================\nDCU[0]\t\t: fclk clock level: 0 (1250Mhz)\nDCU[0]\t\t: mclk clock level: 0 (800Mhz)\nDCU[0]\t\t: sclk clock level: 1 (1000Mhz)\nDCU[0]\t\t: socclk clock level: 0 (971Mhz)\nDCU[0]\t\t: pcie clock level 1 (8.0GT/s, x16 308Mhz)\n======================================================================================\n======================================================================================\nDCU[0]\t\t: vram Total Memory (MiB): 16368\nDCU[0]\t\t: vram Total Used Memory (MiB): 2\n======================================================================================\n=================================== End of SMI Log ===================================\n\n", "device_use_percent": 0.0, "used_vram_mib": 2}
+BENCH_RESOURCE {"label": "trial_3_candidate_idle_1", "utc_time": "2026-09-30T14:38:55Z", "returncode": 0, "output": "\n============================ System Management Interface =============================\n======================================================================================\nDCU[0]\t\t: DCU use (%): 0.0\n======================================================================================\n======================================================================================\nDCU[0]\t\t: fclk clock level: 0 (1250Mhz)\nDCU[0]\t\t: mclk clock level: 0 (800Mhz)\nDCU[0]\t\t: sclk clock level: 1 (1000Mhz)\nDCU[0]\t\t: socclk clock level: 0 (971Mhz)\nDCU[0]\t\t: pcie clock level 1 (8.0GT/s, x16 308Mhz)\n======================================================================================\n======================================================================================\nDCU[0]\t\t: vram Total Memory (MiB): 16368\nDCU[0]\t\t: vram Total Used Memory (MiB): 2\n======================================================================================\n=================================== End of SMI Log ===================================\n\n", "device_use_percent": 0.0, "used_vram_mib": 2}
+BENCH_RESOURCE {"label": "trial_3_candidate_idle_2", "utc_time": "2026-09-30T14:38:56Z", "returncode": 0, "output": "\n============================ System Management Interface =============================\n======================================================================================\nDCU[0]\t\t: DCU use (%): 0.0\n======================================================================================\n======================================================================================\nDCU[0]\t\t: fclk clock level: 0 (1250Mhz)\nDCU[0]\t\t: mclk clock level: 0 (800Mhz)\nDCU[0]\t\t: sclk clock level: 1 (1000Mhz)\nDCU[0]\t\t: socclk clock level: 0 (971Mhz)\nDCU[0]\t\t: pcie clock level 1 (8.0GT/s, x16 308Mhz)\n======================================================================================\n======================================================================================\nDCU[0]\t\t: vram Total Memory (MiB): 16368\nDCU[0]\t\t: vram Total Used Memory (MiB): 2\n======================================================================================\n=================================== End of SMI Log ===================================\n\n", "device_use_percent": 0.0, "used_vram_mib": 2}
+BENCH_RESOURCE {"label": "trial_3_candidate_idle_3", "utc_time": "2026-09-30T14:38:58Z", "returncode": 0, "output": "\n============================ System Management Interface =============================\n======================================================================================\nDCU[0]\t\t: DCU use (%): 0.0\n======================================================================================\n======================================================================================\nDCU[0]\t\t: fclk clock level: 0 (1250Mhz)\nDCU[0]\t\t: mclk clock level: 0 (800Mhz)\nDCU[0]\t\t: sclk clock level: 1 (1000Mhz)\nDCU[0]\t\t: socclk clock level: 0 (971Mhz)\nDCU[0]\t\t: pcie clock level 1 (8.0GT/s, x16 308Mhz)\n======================================================================================\n======================================================================================\nDCU[0]\t\t: vram Total Memory (MiB): 16368\nDCU[0]\t\t: vram Total Used Memory (MiB): 2\n======================================================================================\n=================================== End of SMI Log ===================================\n\n", "device_use_percent": 0.0, "used_vram_mib": 2}
+BENCH_RUN trial=3 mode=candidate
+PREFIX GRAPH LANE 1/2; thread=139883840534080
+/opt/conda/lib/python3.10/site-packages/transformers/models/qwen2/modeling_qwen2.py:544: UserWarning: 1Torch was not compiled with memory efficient attention. (Triggered internally at /home/pytorch/aten/src/ATen/native/transformers/hip/sdp_utils.cpp:627.)
+  attn_output = torch.nn.functional.scaled_dot_product_attention(
+Prefix graph setup: 1/191 shapes
+Prefix graph setup: 32/191 shapes
+Prefix graph setup: 64/191 shapes
+Prefix graph setup: 96/191 shapes
+Prefix graph setup: 128/191 shapes
+Prefix graph setup: 160/191 shapes
+Prefix graph setup: 191/191 shapes
+PREFIX GRAPH INITIALIZATION: {'shapes': 191, 'setup_s': 67.14979389309883, 'reserved_before_bytes': 3292528640, 'reserved_after_bytes': 3695181824, 'free_after_bytes': 12482265088}
+PREFIX GRAPH LANE 2/2; thread=139883595167296
+Prefix graph setup: 1/191 shapes
+Prefix graph setup: 32/191 shapes
+Prefix graph setup: 64/191 shapes
+Prefix graph setup: 96/191 shapes
+Prefix graph setup: 128/191 shapes
+Prefix graph setup: 160/191 shapes
+Prefix graph setup: 191/191 shapes
+PREFIX GRAPH INITIALIZATION: {'shapes': 191, 'setup_s': 54.87790242256597, 'reserved_before_bytes': 3701473280, 'reserved_after_bytes': 4102029312, 'free_after_bytes': 11463634944}
+PREFIX GRAPH LANES INITIALIZATION: {'lanes': 2, 'shapes_per_lane': 191, 'setup_s': 122.1140395118855, 'capture_thread_ids': [139883840534080, 139883595167296], 'lane_setup': [{'shapes': 191, 'setup_s': 67.14979389309883, 'reserved_before_bytes': 3292528640, 'reserved_after_bytes': 3695181824, 'free_after_bytes': 12482265088}, {'shapes': 191, 'setup_s': 54.87790242256597, 'reserved_before_bytes': 3701473280, 'reserved_after_bytes': 4102029312, 'free_after_bytes': 11463634944}]}
+Runner: PyTorch math SDPA; semantics=legacy_baseline; max_batch_size=4; max_batch_tokens=4096; batch_replay=True; replay_rtol=0.002; prefix_graph=True; prefix_graph_lanes=2; prefix_clear_kv=False
+[1/4 正确性] 开始，共 10 条
+[1/4 正确性] 1/10，已用时 4.3s
+[1/4 正确性] 2/10，已用时 8.7s
+[1/4 正确性] 3/10，已用时 13.0s
+[1/4 正确性] 4/10，已用时 17.6s
+[1/4 正确性] 5/10，已用时 21.8s
+[1/4 正确性] 6/10，已用时 26.3s
+[1/4 正确性] 7/10，已用时 30.6s
+[1/4 正确性] 8/10，已用时 34.9s
+[1/4 正确性] 9/10，已用时 39.5s
+[1/4 正确性] 10/10，已用时 44.0s
+[2/4 顺序性能] 开始，共 10 条
+[2/4 顺序性能] 1/10，已用时 4.4s
+[2/4 顺序性能] 2/10，已用时 8.5s
+[2/4 顺序性能] 3/10，已用时 12.7s
+[2/4 顺序性能] 4/10，已用时 17.4s
+[2/4 顺序性能] 5/10，已用时 21.8s
+[2/4 顺序性能] 6/10，已用时 26.2s
+[2/4 顺序性能] 7/10，已用时 31.1s
+[2/4 顺序性能] 8/10，已用时 35.4s
+[2/4 顺序性能] 9/10，已用时 39.7s
+[2/4 顺序性能] 10/10，已用时 44.5s
+[3/4 批处理吞吐（10 条）] 开始
+[3/4 批处理吞吐（10 条）] 仍在运行，已用时 15.0s
+Generation paths: {'requests': 10, 'replayed': 0, 'prefill_replays': 0, 'decode_replays': 0, 'graph_requests': 10, 'dynamic_single_requests': 0, 'graph_lanes': 2}
+[3/4 批处理吞吐（10 条）] 完成，已用时 29.8s
+[4/4 长上下文显存（3 条）] 开始
+[4/4 长上下文显存（3 条）] 仍在运行，已用时 15.0s
+[4/4 长上下文显存（3 条）] 仍在运行，已用时 30.0s
+[4/4 长上下文显存（3 条）] 仍在运行，已用时 45.0s
+Generation paths: {'requests': 3, 'replayed': 0, 'prefill_replays': 0, 'decode_replays': 0, 'graph_requests': 0, 'dynamic_single_requests': 3, 'graph_lanes': 0}
+[4/4 长上下文显存（3 条）] 完成，已用时 48.2s
+评测结果已写入 /root/private_data/第一题/(小)第一题/code/logs/full-paired-tb_r3k46/trial_3_candidate.json
+{
+  "team": "/root/private_data/第一题/(小)第一题/code/submission",
+  "model": "/root/private_data/第一题/(小)第一题/code/models/Qwen2.5-1.5B-Instruct",
+  "correctness": {
+    "matched": 10,
+    "total": 10,
+    "match_rate": 1.0
+  },
+  "performance": {
+    "ttft_ms": 66.31532586179674,
+    "tpot_ms": 34.070118857198395,
+    "prefill_tokens_per_sec": 158.33444024511522,
+    "decode_tokens_per_sec": 42.95124719032085,
+    "batch_size": 10
+  },
+  "kv_cache_oom": false
+}
+STATUS: PASS
+BENCH_RESOURCE {"label": "trial_3_candidate_after", "utc_time": "2026-09-30T14:44:08Z", "returncode": 0, "output": "\n============================ System Management Interface =============================\n======================================================================================\nDCU[0]\t\t: DCU use (%): 0.0\n======================================================================================\n======================================================================================\nDCU[0]\t\t: fclk clock level: 0 (1250Mhz)\nDCU[0]\t\t: mclk clock level: 0 (800Mhz)\nDCU[0]\t\t: sclk clock level: 1 (1000Mhz)\nDCU[0]\t\t: socclk clock level: 0 (971Mhz)\nDCU[0]\t\t: pcie clock level 1 (8.0GT/s, x16 308Mhz)\n======================================================================================\n======================================================================================\nDCU[0]\t\t: vram Total Memory (MiB): 16368\nDCU[0]\t\t: vram Total Used Memory (MiB): 2\n======================================================================================\n=================================== End of SMI Log ===================================\n\n", "device_use_percent": 0.0, "used_vram_mib": 2}
+BENCH_MEDIANS {"baseline": {"ttft_ms": 52.009125147014856, "tpot_ms": 49.353860787232406, "prefill_tokens_per_sec": 201.88764895236204, "decode_tokens_per_sec": 19.97691265014965}, "candidate": {"ttft_ms": 66.31532586179674, "tpot_ms": 31.82265326177003, "prefill_tokens_per_sec": 158.33444024511522, "decode_tokens_per_sec": 45.82045795856722}}
+BENCH_STATUS AVAILABLE_DATA_PAIRED_PASS_NOT_OFFICIAL_LARGE_SCALE
+Benchmark summary: /root/private_data/第一题/(小)第一题/code/logs/full-paired-tb_r3k46/summary.json
+root@baseline-858b58dd9b-pr7m4:~/private_data/第一题/(小)第一题/code# 
