@@ -13,6 +13,10 @@
 //       探针编不过等于整轮白跑。
 //
 // 编译：hipcc -O3 probe_device.hip -o probe
+//
+// 全部内核一律用可移植的 hipLaunchKernelGGL 而非 <<< >>> 语法糖，
+// 这样本文件能直接被 仿真/include/hip/hip_runtime.h 编译过去 ——
+// 探针编不过等于整轮白跑（已经发生过一次），本地能过一遍语法是廉价的保险。
 
 #include <hip/hip_runtime.h>
 
@@ -95,15 +99,98 @@ __global__ void gather_read_kernel(const float4* __restrict__ B4, int nvec,
 }
 
 // ---------------------------------------------------------------------------
+// 2b. 两个受控变量实验 —— 上一轮的 gather 只有"随机 + 未展开"一个点，
+//     不足以区分两种截然不同的病因，而它们导向完全不同的 A2 设计：
+//
+//       病因甲（访存形态）：随机行号本身就让 L2 打不出带宽
+//            -> 只能改形态：块内按列重排，让取数变成顺序的
+//       病因乙（并发不足）：在飞的请求数不够，延迟没被掩盖
+//            -> 改并发：加深展开 / 提占用率就够，不必动数据布局
+//
+//     两个实验各自只改一个变量，其余与 gather_read_kernel 逐字节相同：
+//       UNROLL 模板参数：随机行号，但 4 路展开（对上真实内核的展开深度）
+//       seq 内核       ：同样多次载入，但行号顺序递增
+// ---------------------------------------------------------------------------
+template <int UNROLL>
+__global__ void gather_unroll_kernel(const float4* __restrict__ B4, int nvec,
+                                     const int* __restrict__ colidx, int len,
+                                     int M, float* __restrict__ sink) {
+    const int lane = (int)(threadIdx.x & 31u);
+    const int wid  = (int)(threadIdx.x >> 5);
+    const int wrpb = (int)(blockDim.x >> 5);
+    const int row  = (int)blockIdx.x * wrpb + wid;
+    if (row >= M) return;
+
+    const int* __restrict__ ci = colidx + (size_t)row * (size_t)len;
+    float4 acc = make_float4(0.f, 0.f, 0.f, 0.f);
+    for (int v = lane; v < nvec; v += 32) {
+        int p = 0;
+        for (; len - p >= UNROLL; p += UNROLL) {
+            float4 t[UNROLL];
+#pragma unroll
+            for (int u = 0; u < UNROLL; ++u)
+                t[u] = B4[(size_t)ci[p + u] * (size_t)nvec + (size_t)v];
+#pragma unroll
+            for (int u = 0; u < UNROLL; ++u) {
+                acc.x += t[u].x; acc.y += t[u].y; acc.z += t[u].z; acc.w += t[u].w;
+            }
+        }
+        for (; p < len; ++p) {
+            const float4 b = B4[(size_t)ci[p] * (size_t)nvec + (size_t)v];
+            acc.x += b.x; acc.y += b.y; acc.z += b.z; acc.w += b.w;
+        }
+    }
+    if (acc.x == 12345.678f) sink[0] = acc.x;
+}
+
+// 行号 = p（递增），载入次数与上面完全相同。len <= K 保证不越界。
+__global__ void gather_seq_kernel(const float4* __restrict__ B4, int nvec,
+                                  int len, int M, float* __restrict__ sink) {
+    const int lane = (int)(threadIdx.x & 31u);
+    const int wid  = (int)(threadIdx.x >> 5);
+    const int wrpb = (int)(blockDim.x >> 5);
+    const int row  = (int)blockIdx.x * wrpb + wid;
+    if (row >= M) return;
+
+    float4 acc = make_float4(0.f, 0.f, 0.f, 0.f);
+    for (int v = lane; v < nvec; v += 32) {
+        for (int p = 0; p < len; ++p) {
+            const float4 b = B4[(size_t)p * (size_t)nvec + (size_t)v];
+            acc.x += b.x; acc.y += b.y; acc.z += b.z; acc.w += b.w;
+        }
+    }
+    if (acc.x == 12345.678f) sink[0] = acc.x;
+}
+
+// ---------------------------------------------------------------------------
 static double bench_stream(const float4* d_src, size_t n4, float* d_sink,
                            int iters, int blocks, int threads) {
     hipEvent_t t0, t1;
     hipEventCreate(&t0); hipEventCreate(&t1);
-    stream_read_kernel<<<blocks, threads>>>(d_src, n4, d_sink);   // 预热
+    hipLaunchKernelGGL(HIP_KERNEL_NAME(stream_read_kernel), blocks, threads, 0, 0,
+                       (const float4*)d_src, n4, d_sink);          // 预热
     hipDeviceSynchronize();
     hipEventRecord(t0);
     for (int i = 0; i < iters; ++i)
-        stream_read_kernel<<<blocks, threads>>>(d_src, n4, d_sink);
+        hipLaunchKernelGGL(HIP_KERNEL_NAME(stream_read_kernel), blocks, threads, 0, 0,
+                           (const float4*)d_src, n4, d_sink);
+    hipEventRecord(t1);
+    hipEventSynchronize(t1);
+    float ms = 0.f;
+    hipEventElapsedTime(&ms, t0, t1);
+    hipEventDestroy(t0); hipEventDestroy(t1);
+    return (double)ms / iters;
+}
+
+// 通用计时：把"发一次内核"包成可调用对象，三个 gather 变体共用同一套计时与预热
+template <typename Launch>
+static double bench_launch(Launch launch, int iters) {
+    hipEvent_t t0, t1;
+    hipEventCreate(&t0); hipEventCreate(&t1);
+    launch();                       // 预热：第一次会把页表和 L2 填好
+    hipDeviceSynchronize();
+    hipEventRecord(t0);
+    for (int i = 0; i < iters; ++i) launch();
     hipEventRecord(t1);
     hipEventSynchronize(t1);
     float ms = 0.f;
@@ -229,32 +316,45 @@ int main() {
         free(h_ci);
 
         const int gx = (rows + 7) / 8;      // 每 block 8 个 warp，每 warp 一行
-        hipEvent_t t0, t1;
-        hipEventCreate(&t0); hipEventCreate(&t1);
-        gather_read_kernel<<<gx, threads>>>(d_B, nvec, d_ci, len, rows, d_sink);
-        hipDeviceSynchronize();
-        const int iters = 20;
-        hipEventRecord(t0);
-        for (int i = 0; i < iters; ++i)
-            gather_read_kernel<<<gx, threads>>>(d_B, nvec, d_ci, len, rows, d_sink);
-        hipEventRecord(t1);
-        hipEventSynchronize(t1);
-        float ms = 0.f;
-        hipEventElapsedTime(&ms, t0, t1);
-        hipEventDestroy(t0); hipEventDestroy(t1);
 
         // 每次调用搬运的数据量 = 非零元数 * N * 4 字节
         const double bytes = (double)rows * len * N * sizeof(float);
-        const double per_ms = ms / iters;
-        printf("    K=%-5d N=%-4d : %8.3f ms  ->  %8.1f GB/s   (nnz=%d, 表 %.2f MB)\n",
-               K, N, per_ms, bytes / (per_ms * 1e-3) / 1e9,
-               rows * len, b_bytes / 1048576.0);
+        const int iters = 20;
+        printf("  K=%-5d N=%-4d  (nnz=%d, 表 %.2f MB)\n",
+               K, N, rows * len, b_bytes / 1048576.0);
+
+        double ms[3];
+        ms[0] = bench_launch([&]{
+            hipLaunchKernelGGL(HIP_KERNEL_NAME(gather_read_kernel), gx, threads, 0, 0,
+                               (const float4*)d_B, nvec, (const int*)d_ci, len, rows, d_sink);
+        }, iters);
+        ms[1] = bench_launch([&]{
+            hipLaunchKernelGGL(HIP_KERNEL_NAME(gather_unroll_kernel<4>), gx, threads, 0, 0,
+                               (const float4*)d_B, nvec, (const int*)d_ci, len, rows, d_sink);
+        }, iters);
+        ms[2] = bench_launch([&]{
+            hipLaunchKernelGGL(HIP_KERNEL_NAME(gather_seq_kernel), gx, threads, 0, 0,
+                               (const float4*)d_B, nvec, len, rows, d_sink);
+        }, iters);
+
+        const char* names[3] = { "随机行号, 未展开", "随机行号, 4 路展开", "顺序行号, 未展开" };
+        for (int r = 0; r < 3; ++r) {
+            printf("    %-20s : %7.3f ms  ->  %8.1f GB/s", names[r], ms[r],
+                   bytes / (ms[r] * 1e-3) / 1e9);
+            if (r > 0) printf("   (%.2fx)", ms[0] / ms[r]);
+            printf("\n");
+        }
+        // 判读：第 3 行远高于第 1 行 => 病因是"随机"本身，只能改访存形态；
+        //       第 2 行远高于第 1 行 => 病因是并发不足，加深展开就够了。
+        printf("    >> 顺序/随机 = %.1fx    4 路展开收益 = %.2fx\n",
+               ms[0] > 0.0 ? ms[2] / ms[0] : 0.0,
+               ms[1] > 0.0 ? ms[0] / ms[1] : 0.0);
 
         hipFree(d_B); hipFree(d_ci);
     }
 
     hipFree(d_sink);
-    printf("\n注：gather 这一项就是 ns_spmm 的内存侧天花板 ——\n");
-    printf("    B 常驻 L2 时它应显著高于 DRAM 流式读；若两者接近，说明 B 被反复挤出 L2。\n");
+    printf("\n注：gather 三行合起来指认瓶颈 —— 只有第 1 行高，问题在访存形态；\n");
+    printf("    只有第 2 行高，问题在并发。两个都不高，说明这一档已经贴顶。\n");
     return 0;
 }

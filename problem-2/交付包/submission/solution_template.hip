@@ -37,12 +37,16 @@
 // ---------------------------------------------------------------------------
 // 可调参数
 // ---------------------------------------------------------------------------
-#define WARP             32
-
-// 下列三个可在命令行覆盖，专供 A/B 实测（交付默认值即"未定义时"的取值）
+// 下列开关可在命令行覆盖，专供 A/B 实测（交付默认值即"未定义时"的取值）
 //   -DNS_SPMM_WPB=4 / 16
 //   -DNS_SPMM_SPLIT_MODE=1   强制整体路径（永不切分）
 //   -DNS_SPMM_SPLIT_MODE=2   强制切分路径（无视 M）
+//   -DNS_SPMM_WARP=64        逻辑 lane 分组宽度
+#ifndef NS_SPMM_WARP
+#define NS_SPMM_WARP     32    // 逻辑 warp 宽度。探针实测本卡 warpSize=64，
+#endif                         // 故 64 是候选（见 实验台账 §3.5）
+#define WARP             NS_SPMM_WARP
+
 #ifndef NS_SPMM_WPB
 #define NS_SPMM_WPB      8     // 每 block 的 warp 数
 #endif
@@ -51,6 +55,10 @@
 
 #ifndef NS_SPMM_SPLIT_MODE
 #define NS_SPMM_SPLIT_MODE 0   // 0=按 M 启发式；1=强制不切分；2=强制切分
+#endif
+
+#ifndef NS_SPMM_UNROLL
+#define NS_SPMM_UNROLL   4     // 内循环展开深度（4 或 8）：制造独立的 B 载入以掩盖延迟
 #endif
 
 #define SPLIT_CHUNK      64    // 行切分粒度（非零元 / 块）
@@ -83,6 +91,29 @@ template <> struct VecOp<4> {
         float4 acc = make_float4(0.f, 0.f, 0.f, 0.f);
 
         int p = p0;
+#if NS_SPMM_UNROLL >= 8
+        // 8 路展开：8 个互不依赖的 B4 载入同时在飞。
+        // 远端 gather 是乱序行，单个载入的延迟无法靠相邻迭代重叠 ——
+        // 只能靠"同时发出更多"来填满 MLP，这正是展开深度的作用点。
+        for (; p1 - p >= 8; p += 8) {
+            const float w0 = values[p],     w1 = values[p + 1];
+            const float w2 = values[p + 2], w3 = values[p + 3];
+            const float w4 = values[p + 4], w5 = values[p + 5];
+            const float w6 = values[p + 6], w7 = values[p + 7];
+            const float4 b0 = B4[(size_t)col_idx[p]     * (size_t)nvec + (size_t)v];
+            const float4 b1 = B4[(size_t)col_idx[p + 1] * (size_t)nvec + (size_t)v];
+            const float4 b2 = B4[(size_t)col_idx[p + 2] * (size_t)nvec + (size_t)v];
+            const float4 b3 = B4[(size_t)col_idx[p + 3] * (size_t)nvec + (size_t)v];
+            const float4 b4 = B4[(size_t)col_idx[p + 4] * (size_t)nvec + (size_t)v];
+            const float4 b5 = B4[(size_t)col_idx[p + 5] * (size_t)nvec + (size_t)v];
+            const float4 b6 = B4[(size_t)col_idx[p + 6] * (size_t)nvec + (size_t)v];
+            const float4 b7 = B4[(size_t)col_idx[p + 7] * (size_t)nvec + (size_t)v];
+            acc.x += w0*b0.x + w1*b1.x + w2*b2.x + w3*b3.x + w4*b4.x + w5*b5.x + w6*b6.x + w7*b7.x;
+            acc.y += w0*b0.y + w1*b1.y + w2*b2.y + w3*b3.y + w4*b4.y + w5*b5.y + w6*b6.y + w7*b7.y;
+            acc.z += w0*b0.z + w1*b1.z + w2*b2.z + w3*b3.z + w4*b4.z + w5*b5.z + w6*b6.z + w7*b7.z;
+            acc.w += w0*b0.w + w1*b1.w + w2*b2.w + w3*b3.w + w4*b4.w + w5*b5.w + w6*b6.w + w7*b7.w;
+        }
+#endif
         // 4 路展开：同一次迭代里发出 4 个互不依赖的 B4 载入，靠硬件做 MLP
         for (; p1 - p >= 4; p += 4) {
             const float w0 = values[p];
@@ -157,9 +188,22 @@ template <> struct VecOp<1> {
         const float* __restrict__ values,
         const float* __restrict__ B)
     {
-        // 标量每个 lane 只有一个 MAC，靠 4 个独立累加器补 ILP
+        // 标量每个 lane 只有一个 MAC，靠多个独立累加器补 ILP
         float a0 = 0.f, a1 = 0.f, a2 = 0.f, a3 = 0.f;
+        float a4 = 0.f, a5 = 0.f, a6 = 0.f, a7 = 0.f;
         int p = p0;
+#if NS_SPMM_UNROLL >= 8
+        for (; p1 - p >= 8; p += 8) {
+            a0 += values[p]     * B[(size_t)col_idx[p]     * (size_t)nvec + (size_t)v];
+            a1 += values[p + 1] * B[(size_t)col_idx[p + 1] * (size_t)nvec + (size_t)v];
+            a2 += values[p + 2] * B[(size_t)col_idx[p + 2] * (size_t)nvec + (size_t)v];
+            a3 += values[p + 3] * B[(size_t)col_idx[p + 3] * (size_t)nvec + (size_t)v];
+            a4 += values[p + 4] * B[(size_t)col_idx[p + 4] * (size_t)nvec + (size_t)v];
+            a5 += values[p + 5] * B[(size_t)col_idx[p + 5] * (size_t)nvec + (size_t)v];
+            a6 += values[p + 6] * B[(size_t)col_idx[p + 6] * (size_t)nvec + (size_t)v];
+            a7 += values[p + 7] * B[(size_t)col_idx[p + 7] * (size_t)nvec + (size_t)v];
+        }
+#endif
         for (; p1 - p >= 4; p += 4) {
             a0 += values[p]     * B[(size_t)col_idx[p]     * (size_t)nvec + (size_t)v];
             a1 += values[p + 1] * B[(size_t)col_idx[p + 1] * (size_t)nvec + (size_t)v];
@@ -168,7 +212,7 @@ template <> struct VecOp<1> {
         }
         for (; p < p1; ++p)
             a0 += values[p] * B[(size_t)col_idx[p] * (size_t)nvec + (size_t)v];
-        return (a0 + a1) + (a2 + a3);
+        return (a0 + a1) + (a2 + a3) + (a4 + a5) + (a6 + a7);
     }
 
     static __device__ __forceinline__ void store(float* __restrict__ dst, const Acc a) {
@@ -216,9 +260,11 @@ __device__ __forceinline__ void csr_spmm_body(
 {
     typedef VecOp<VEC> VK;
 
-    const int lane = (int)(threadIdx.x & (unsigned)(WARP - 1));
-    const int wid  = (int)(threadIdx.x >> 5);
-    const int wrpb = (int)(blockDim.x >> 5);
+    // 用除/模而非写死的 >>5/&31：WARP 改成 64 时这两处必须跟着变，
+    // 写成 WARP 的表达式才能保证不漏改（WARP 是编译期 2 的幂，编译器照旧出移位）。
+    const int lane = (int)(threadIdx.x % (unsigned)WARP);
+    const int wid  = (int)(threadIdx.x / (unsigned)WARP);
+    const int wrpb = (int)(blockDim.x / (unsigned)WARP);
     const int row  = (int)blockIdx.x * wrpb + wid;
     if (row >= M) return;
 
@@ -299,9 +345,11 @@ __global__ void mask_spmm_kernel(
 {
     typedef VecOp<VEC> VK;
 
-    const int lane = (int)(threadIdx.x & (unsigned)(WARP - 1));
-    const int wid  = (int)(threadIdx.x >> 5);
-    const int wrpb = (int)(blockDim.x >> 5);
+    // 用除/模而非写死的 >>5/&31：WARP 改成 64 时这两处必须跟着变，
+    // 写成 WARP 的表达式才能保证不漏改（WARP 是编译期 2 的幂，编译器照旧出移位）。
+    const int lane = (int)(threadIdx.x % (unsigned)WARP);
+    const int wid  = (int)(threadIdx.x / (unsigned)WARP);
+    const int wrpb = (int)(blockDim.x / (unsigned)WARP);
     const int row  = (int)blockIdx.x * wrpb + wid;
     if (row >= M) return;
 
