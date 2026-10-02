@@ -19,6 +19,7 @@ HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"     # problem-2/
 PACK="${PACK:-$(cd "$HERE/.." && pwd)/ns_spmm_remote.tar.gz}"
 
 FILES=(
+  "交付包/Makefile"
   "交付包/submission/solution_template.hip"
   "交付包/test/test_contract.hip"
   "交付包/bench/run_all.sh"
