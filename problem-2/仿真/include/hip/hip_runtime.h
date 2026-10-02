@@ -40,7 +40,9 @@
 #define __host__
 #define __forceinline__ inline
 #define __launch_bounds__(...)
-#define HIP_KERNEL_NAME(x) x
+// 与真实 HIP 一致：变参宏，这样 HIP_KERNEL_NAME(kernel<A,B>) 这种带逗号的
+// 模板实参列表（外层再加一层括号）也能正常工作。
+#define HIP_KERNEL_NAME(...) __VA_ARGS__
 
 // 【限制】__shared__ 展开为函数级 static：
 //   · 块内所有线程共享同一份 —— 语义正确；
@@ -327,6 +329,10 @@ inline hipError_t hipMemcpy(void* dst, const void* src, size_t bytes, hipMemcpyK
     return hipSuccess;
 }
 inline hipError_t hipMemset(void* dst, int value, size_t bytes) {
+    std::memset(dst, value, bytes);
+    return hipSuccess;
+}
+inline hipError_t hipMemsetAsync(void* dst, int value, size_t bytes, hipStream_t) {
     std::memset(dst, value, bytes);
     return hipSuccess;
 }

@@ -31,13 +31,13 @@ if [[ ! -f "$IMPL" ]]; then
   exit 2
 fi
 
-echo "===== 0/4 环境 ====="
+echo "===== 0/5 环境 ====="
 echo "编译器  : $($CXX --version | head -1)"
 echo "实现文件: $IMPL"
 echo "构建目录: $BUILD_DIR"
 
 # ---------------------------------------------------------------------------
-echo "===== 1/4 mock 自检 ====="
+echo "===== 1/5 mock 自检 ====="
 $CXX $CXXFLAGS -x c++ -I"$SIM_DIR/include" \
      "$SIM_DIR/mock_selftest.cpp" -o "$BUILD_DIR/mock_selftest.exe" || {
   echo "[FAIL] mock 自检编译失败" >&2; exit 2; }
@@ -45,7 +45,7 @@ $CXX $CXXFLAGS -x c++ -I"$SIM_DIR/include" \
   echo "[FAIL] mock 自检未通过 —— 仿真结果不可信，先修 harness" >&2; exit 2; }
 
 # ---------------------------------------------------------------------------
-echo "===== 2/4 编译官方评测程序 + 参赛实现 ====="
+echo "===== 2/5 编译官方评测程序 + 参赛实现 ====="
 $CXX $CXXFLAGS -x c++ -I"$SIM_DIR/include" -I"$TEST_DIR" \
      "$IMPL" "$TEST_DIR/test_spmm.hip" -o "$BUILD_DIR/test_spmm_local.exe" || {
   echo "[FAIL] 编译失败" >&2; exit 2; }
@@ -72,13 +72,18 @@ run_case() {           # run_case <显示名> <数据文件|"">
   [[ "$verdict" == "PASS" ]] || printf '  %-34s ^^^ %s\n' "" "$verdict"
 }
 
-echo "===== 3/4 正确性 ====="
+echo "===== 3/5 官方用例正确性 ====="
 if [[ "${SKIP_BUILTIN:-0}" != "1" ]]; then
   echo "-- 内置合成用例（4 个）--"
   run_case "builtin(uniform_50pct/extreme/longtail/misaligned)" ""
 fi
 
 echo "-- 公开静态数据集（6 个）--"
+if [[ ! -d "$DATA_DIR" || -z "$(ls -A "$DATA_DIR"/*.bin 2>/dev/null)" ]]; then
+  echo "  (数据集为空，用 数据集/generate_dataset.py 重新生成)"
+  (cd "$DATA_DIR/.." && python 数据集/generate_dataset.py --outdir 数据集 --seed 0 >/dev/null 2>&1) \
+    || echo "  [WARN] 生成失败（需要 numpy）；跳过公开数据集"
+fi
 for f in "$DATA_DIR"/*.bin; do
   [[ -e "$f" ]] || continue
   run_case "$(basename "$f" .bin)" "$f"
@@ -101,11 +106,30 @@ for f in "$EDGE_DIR"/*.bin; do
 done
 
 # ---------------------------------------------------------------------------
-echo "===== 4/4 汇总 ====="
-echo "PASS=$PASS  FAIL=$FAIL  实现=$IMPL"
+# 官方 test_spmm.hip 不覆盖 ns_spmm_fused_mask，也测不出"依赖调用方清零 C"
+# 这类缺陷（run_correct 会先 memset C，run_bench 不会）。单列一节补上。
+echo "===== 4/5 接口契约 + 掩码融合 ====="
+CONTRACT_SRC="$P2_DIR/交付包/test/test_contract.hip"
+CONTRACT_FAIL=0
+if [[ ! -f "$CONTRACT_SRC" ]]; then
+  echo "  (跳过：找不到 $CONTRACT_SRC)"
+else
+  $CXX $CXXFLAGS -x c++ -I"$SIM_DIR/include" -I"$TEST_DIR" \
+       "$CONTRACT_SRC" "$IMPL" -o "$BUILD_DIR/test_contract.exe" || {
+    echo "[FAIL] 契约测试编译失败" >&2; exit 2; }
+  "$BUILD_DIR/test_contract.exe" || CONTRACT_FAIL=1
+fi
+
+# ---------------------------------------------------------------------------
+echo "===== 5/5 汇总 ====="
+echo "官方用例: PASS=$PASS  FAIL=$FAIL"
+echo "接口契约: $([[ $CONTRACT_FAIL -eq 0 ]] && echo PASS || echo FAIL)"
+echo "实现=$IMPL"
 if (( FAIL > 0 )); then
   echo "失败用例:"
   for c in "${FAILED_CASES[@]}"; do echo "  - $c"; done
+fi
+if (( FAIL > 0 || CONTRACT_FAIL != 0 )); then
   echo "LOCAL CORRECTNESS FAILED"
   exit 1
 fi
