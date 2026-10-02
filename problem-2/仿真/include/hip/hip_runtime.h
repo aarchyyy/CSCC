@@ -352,7 +352,8 @@ inline hipError_t hipEventDestroy(hipEvent_t e) {
     delete static_cast<HipEventMock*>(e);
     return hipSuccess;
 }
-inline hipError_t hipEventRecord(hipEvent_t e, hipStream_t) {
+// stream 带默认实参，与真实 HIP 一致：既有单参调用点，也有显式传 stream 的调用点。
+inline hipError_t hipEventRecord(hipEvent_t e, hipStream_t = nullptr) {
     static_cast<HipEventMock*>(e)->t = std::chrono::steady_clock::now();
     return hipSuccess;
 }
@@ -360,6 +361,56 @@ inline hipError_t hipEventSynchronize(hipEvent_t) { return hipSuccess; }
 inline hipError_t hipEventElapsedTime(float* ms, hipEvent_t a, hipEvent_t b) {
     const auto d = static_cast<HipEventMock*>(b)->t - static_cast<HipEventMock*>(a)->t;
     *ms = std::chrono::duration<float, std::milli>(d).count();
+    return hipSuccess;
+}
+
+// ===========================================================================
+// 设备查询 —— 只为让 bench/probe_device.hip 能在本地过一遍语法。
+//
+// 【这个结构体是故意"缺字段"的】
+//   它按 DTK 25.04 的实际字段集定义：没有 regsPerMultiprocessor，
+//   也没有 sharedMemPerMultiprocessor（那个版本叫 maxSharedMemoryPerMultiProcessor）。
+//   探针里那套 SFINAE 正是为这种缺字段的版本准备的 ——
+//   本地能编过，就说明"字段不存在"那条分支是活的，这正是远程第一次编译失败的原因。
+//
+// 【数值一律是假的】
+//   warpSize=32 是 x86 主机编出来的，不是 DCU 的 64。
+//   本地跑探针看到的任何带宽数字都没有意义 —— 探针只在远程运行。
+// ===========================================================================
+struct hipDeviceProp_t {
+    char   name[256];
+    char   gcnArchName[256];
+    int    warpSize;
+    int    multiProcessorCount;
+    int    maxThreadsPerBlock;
+    int    maxThreadsPerMultiProcessor;
+    size_t sharedMemPerBlock;
+    size_t maxSharedMemoryPerMultiProcessor;
+    int    l2CacheSize;
+    size_t totalGlobalMem;
+    int    clockRate;
+    int    memoryClockRate;
+    int    memoryBusWidth;
+};
+
+inline hipError_t hipGetDeviceCount(int* n) { *n = 1; return hipSuccess; }
+inline hipError_t hipSetDevice(int) { return hipSuccess; }
+
+inline hipError_t hipGetDeviceProperties(hipDeviceProp_t* p, int) {
+    std::memset(p, 0, sizeof(*p));
+    std::strcpy(p->name, "cpu-mock (非 DCU，数值无意义)");
+    std::strcpy(p->gcnArchName, "mock");
+    p->warpSize                    = 32;
+    p->multiProcessorCount         = 1;
+    p->maxThreadsPerBlock          = 1024;
+    p->maxThreadsPerMultiProcessor = 1024;
+    p->sharedMemPerBlock           = 49152;
+    p->maxSharedMemoryPerMultiProcessor = 65536;
+    p->l2CacheSize                 = 1024 * 1024;
+    p->totalGlobalMem              = (size_t)4 << 30;
+    p->clockRate                   = 1000000;
+    p->memoryClockRate             = 1000000;
+    p->memoryBusWidth              = 128;
     return hipSuccess;
 }
 

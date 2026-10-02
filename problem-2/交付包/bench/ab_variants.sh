@@ -7,7 +7,7 @@
 # 用法：
 #   bash ab_variants.sh
 #   ITERS=50 bash ab_variants.sh
-#   VARIANTS="默认: 不切分:-DNS_SPMM_SPLIT_MODE=1" bash ab_variants.sh
+#   VARIANTS="默认:;不切分:-DNS_SPMM_SPLIT_MODE=1" bash ab_variants.sh
 #   WITH_DYNAMIC=1 bash ab_variants.sh        # 把 8 个动态帧也纳入
 #
 # 每个变体都会先过一遍正确性（在第一个数据集上），
@@ -28,8 +28,15 @@ BUILD="${BUILD:-$HERE/_build_ab}"
 ARCH_ARG=""
 [[ -n "${ARCH:-}" ]] && ARCH_ARG="--offload-arch=$ARCH"
 
-# 变体表：名字:附加编译选项（名字里不要用冒号）
-VARIANTS="${VARIANTS:-默认: 不切分:-DNS_SPMM_SPLIT_MODE=1 强制切分:-DNS_SPMM_SPLIT_MODE=2 WPB4:-DNS_SPMM_WPB=4 WPB16:-DNS_SPMM_WPB=16}"
+# 变体表：名字:附加编译选项，变体之间用 ; 分隔（不要用空格 —— 选项本身含空格）
+# 变体由探针数据定，不是拍脑袋：
+#   WARP64 —— 探针实测本卡 warpSize=64，而默认按 32 lane 分组，
+#             于是一个硬件 wavefront 被劈成两半、跨两行（分支发散）。
+#   U8     —— 真实内核实测 685 GB/s 已高于未展开的 gather 微基准 584 GB/s，
+#             说明"展开造独立载入"比"减少总流量"更早见效；加深展开是廉价试探。
+#   WPB16  —— 占用率。
+#   切分   —— 量出切分路径在均匀行长数据上的净代价（上一轮的推断未获数据支持）。
+VARIANTS="${VARIANTS:-默认:;WARP64:-DNS_SPMM_WARP=64;WARP64+U8:-DNS_SPMM_WARP=64 -DNS_SPMM_UNROLL=8;U8:-DNS_SPMM_UNROLL=8;WPB16:-DNS_SPMM_WPB=16;不切分:-DNS_SPMM_SPLIT_MODE=1;强制切分:-DNS_SPMM_SPLIT_MODE=2}"
 
 [[ -f "$IMPL" ]] || { echo "[FATAL] 找不到实现: $IMPL" >&2; exit 2; }
 mkdir -p "$BUILD"
@@ -55,8 +62,10 @@ LABELS=()
 declare -A RESULT       # RESULT["$variant|$case"] = 加速比
 declare -A THROUGHPUT   # 同上，吞吐
 
-for spec in $VARIANTS; do
-  name="${spec%%:*}"; flags="${spec#*:}"
+IFS=';' read -r -a SPECS <<< "$VARIANTS"
+for spec in ${SPECS[@]+"${SPECS[@]}"}; do
+  # 无冒号的条目视为"只有名字、无附加选项"
+  if [[ "$spec" == *:* ]]; then name="${spec%%:*}"; flags="${spec#*:}"; else name="$spec"; flags=""; fi
   bin="$BUILD/spmm_$name"
   printf '>>> 编译变体 %-14s %s\n' "$name" "$flags"
 
@@ -65,12 +74,14 @@ for spec in $VARIANTS; do
     LABELS+=("$name (编译失败)"); continue
   fi
 
-  # 先验正确性：拿第一个数据集当哨兵
+  # 先验正确性：拿第一个数据集当哨兵。结果不对就整段跳过 —— 否则加速比没有意义
   verdict="$("$bin" --correctness-only "${FILES[0]}" 2>&1 | grep -E '正确性:' | head -1)"
   if [[ "$verdict" != *PASS* ]]; then
-    echo "    [正确性未通过] ${verdict:-无输出} —— 该变体结果不可信"
+    echo "    [正确性未通过] ${verdict:-无输出} —— 该变体结果不可信，跳过"
+    LABELS+=("$name (FAIL)"); continue
   fi
   echo "    正确性 ok"
+  LABELS+=("$name")
 
   for f in "${FILES[@]}"; do
     case_name="$(basename "$f" .bin)"
@@ -115,6 +126,9 @@ for f in "${FILES[@]}"; do
 done
 
 echo
-echo "变体含义：默认=按 M 启发式切分｜不切分=强制整体路径｜强制切分=无视 M 一律切分"
-echo "          WPB4/WPB16=每 block 4/16 个 warp（默认 8）"
+echo "变体含义：默认=WARP32/WPB8/U4/按 M 启发式切分"
+echo "          WARP64=逻辑 lane 分组宽度改 64（对齐本卡实测 warpSize=64）"
+echo "          U8=内循环展开深度 8（默认 4）｜WPB16=每 block 16 个 warp（默认 8）"
+echo "          不切分/强制切分=关掉/强制行切分"
+echo "注意：每个变体都先过了正确性哨兵，标 FAIL/编译失败的变体其数字不可比"
 echo "DONE"
