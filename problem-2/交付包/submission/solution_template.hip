@@ -38,8 +38,20 @@
 // 可调参数
 // ---------------------------------------------------------------------------
 #define WARP             32
-#define WARPS_PER_BLOCK  8
+
+// 下列三个可在命令行覆盖，专供 A/B 实测（交付默认值即"未定义时"的取值）
+//   -DNS_SPMM_WPB=4 / 16
+//   -DNS_SPMM_SPLIT_MODE=1   强制整体路径（永不切分）
+//   -DNS_SPMM_SPLIT_MODE=2   强制切分路径（无视 M）
+#ifndef NS_SPMM_WPB
+#define NS_SPMM_WPB      8     // 每 block 的 warp 数
+#endif
+#define WARPS_PER_BLOCK  NS_SPMM_WPB
 #define BLOCK_THREADS    (WARP * WARPS_PER_BLOCK)
+
+#ifndef NS_SPMM_SPLIT_MODE
+#define NS_SPMM_SPLIT_MODE 0   // 0=按 M 启发式；1=强制不切分；2=强制切分
+#endif
 
 #define SPLIT_CHUNK      64    // 行切分粒度（非零元 / 块）
 #define SPLIT_SLOTS      8     // 每行最多分给多少个槽
@@ -323,7 +335,9 @@ extern "C" void ns_spmm(int M, int N, int K,
     const dim3 blk((unsigned)BLOCK_THREADS);
 
     // M 足够大时行并行度已足够，不必付行切分的代价（memset + 原子加）
-    const bool split = (M < SPLIT_MIN_ROWS);
+    const bool split = (NS_SPMM_SPLIT_MODE == 2) ? true
+                     : (NS_SPMM_SPLIT_MODE == 1) ? false
+                     : (M < SPLIT_MIN_ROWS);
 
     if (!split) {
         if (use_vec4)

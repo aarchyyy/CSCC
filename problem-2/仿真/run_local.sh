@@ -5,8 +5,9 @@
 # 只做正确性；性能数值在仿真下无意义（见设计文档 §5）。
 #
 # 用法：
-#   bash run_local.sh                          # 用 测试代码/solution_template.hip
+#   bash run_local.sh                          # 用 交付包/submission/solution_template.hip
 #   IMPL=/path/to/ns_spmm_impl.hip bash run_local.sh
+#   IMPL=测试代码/solution_template.hip bash run_local.sh    # 跑朴素基线做对照
 #   SKIP_BUILTIN=1 bash run_local.sh           # 跳过较慢的内置合成用例
 #
 # 编译产物默认落在 E 盘，避免占用紧张的 C 盘。
@@ -20,7 +21,11 @@ DATA_DIR="$P2_DIR/数据集"
 EDGE_DIR="$SIM_DIR/edge_data"
 BUILD_DIR="${BUILD_DIR:-e:/ns_spmm_build}"
 
-IMPL="${IMPL:-$TEST_DIR/solution_template.hip}"
+# 默认测"交付实现"，不是题面给的朴素基线模板。
+# 注意 测试代码/solution_template.hip 是题面原始 stub（67 行、fused_mask 是空的），
+# 拿它当默认会让每次本地全绿都变成"验证了基线"—— 想跑基线对照请显式指定：
+#   IMPL=测试代码/solution_template.hip bash run_local.sh
+IMPL="${IMPL:-$P2_DIR/交付包/submission/solution_template.hip}"
 CXX="${CXX:-g++}"
 CXXFLAGS="${CXXFLAGS:--std=c++17 -O2}"
 
