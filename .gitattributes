@@ -1,0 +1,17 @@
+# 行尾统一为 LF。
+#
+# 本仓库 core.autocrlf=true，而远程 DCU 容器是 Linux：脚本一旦在 checkout 时
+# 被转成 CRLF，远程 bash 会在 shebang 处直接报
+#   bash: ./run_all.sh: /bin/bash^M: bad interpreter
+# 打包上传走的是工作区副本（目前恰好是 LF）所以还没炸，但那是运气不是设计。
+# 这里把"经 git 走一圈"的那条路径堵上。
+*.sh    text eol=lf
+*.hip   text eol=lf
+*.cpp   text eol=lf
+*.py    text eol=lf
+*.h     text eol=lf
+*.hpp   text eol=lf
+*.md    text eol=lf
+
+# 数据集是二进制，不得做任何行尾/编码转换
+*.bin   binary
