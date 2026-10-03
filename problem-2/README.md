@@ -1,119 +1,82 @@
-# 第二题 HIP SpMM
+# 第二题当前最佳：vector4 + p4 预载
 
-本目录包含独立第二题工作副本、受控候选、正确性工具和真实 DCU 实验记录。实现入口为 `第二题/测试代码/solution_template.hip`，接口为 fp32 CSR × 行主序 B，尺寸参数顺序 `M,N,K`。融合掩码接口保留空实现，尚未验证。
+2026-10-03。当前默认为前轮实卡验收选出的 `p4_prefetch`。续轮三个独立候选已完成实卡实验，全部未通过换版门槛，正式源码保持不变。没有整体合并或 cherry-pick 队友代码。
 
-本轮实验 `experiments/20261003-113747` 已完成，最佳实现为 `vector4`：原入口公开18用例与最新补充验证通过，3个独立进程×200次同Release/O3复现全部退出0。原入口六场景加速比中位数的几何平均为 **3.67×**，最差 **1.58×**，全部场景快于同配置 naive。源码 SHA、验证范围和后续实验见 [HANDOFF.md](HANDOFF.md)，完整三轮数据见 [results.json](experiments/20261003-113747/results.json)。这些是工程比较，不是官方分数。
+## 最新续轮：保留 p4
 
-## 最终结果
+证据目录 [experiments/next-round-20261003-085852/](experiments/next-round-20261003-085852/)，结论见 [RESULTS.md](experiments/next-round-20261003-085852/RESULTS.md)，复现见 [RUNBOOK.md](experiments/next-round-20261003-085852/RUNBOOK.md)。
 
-以下是冻结原入口的三轮中位数（候选与同轮 naive 对照，均200次）。时间与加速比分别对三轮结果取中位数，不用中位数时间相除重算加速比。时间保留原程序打印的3位小数，因此相同打印值不代表没有波动；逐轮值、对照范围与吞吐见 `results.json` 的 `final_public_three_rounds`。
+- Group64×Rows4：三轮×200相对p4，公开原入口1.04246×、公开precision1.04653×、调优20项0.99713×、留出8项0.97451×。公开precision未达5%；完整block N256及两个小N留出三轮持续慢5.47%/15.59%/8.66%，拒绝换版。
+- Regs8+p2 / p4：仅宽N标量路径预载。50次初筛调优为1.59066×/1.70212×，但公开N512有12%–22%退化，淘汰无条件版本。源码、差分和机器码证据保留；未构造用例特判，未做第四个组合。
+- 公开18/18、扩展63静态/32动态、对齐/stream/finite/guards、20调优以及最终8留出正确性通过。动态公开serial call+wait0.99612×，扩展含异常波动，未证明稳定改善。
 
-- 块稀疏 1024×1024×256：候选 0.184 ms，对照 1.065 ms，5.76×；候选三轮范围 0.184–0.186 ms，加速比 5.75–5.79×。
-- 1% 极稀疏 2048×2048×512：候选 0.134 ms，对照 0.488 ms，3.64×；候选三轮范围 0.134–0.134 ms，加速比 3.58–3.65×。
-- 5% 长尾 1024×1024×256：候选 0.334 ms，对照 1.933 ms，5.78×；候选三轮范围 0.329–0.335 ms，加速比 5.78–5.82×。
-- 边界尺寸 250×130×40：候选 0.021 ms，对照 0.033 ms，1.58×；候选三轮范围 0.021–0.021 ms，加速比 1.57–1.59×。
-- 50% 均匀 1024×1024×256：候选 0.782 ms，对照 2.107 ms，2.70×；候选三轮范围 0.782–0.783 ms，加速比 2.69–2.70×。
-- 10% 均匀 2048×2048×512：候选 1.007 ms，对照 4.758 ms，4.72×；候选三轮范围 1.007–1.007 ms，加速比 4.70–4.73×。
+正式源码和20个保护文件未变。本轮源码包 [ns-spmm-source-20261003-next-round.zip](交付包/ns-spmm-source-20261003-next-round.zip) 包含当前p4、候选、固定样本生成器和验证/证据元数据，排除二进制、公开bin与凭据。下文保留前轮p4相对旧vector4的历史结果，不能与本轮相对p4混用。
 
-独立 precision 工具作为另一组测量保存在 `final_three_rounds`，其几何平均3.7113×、最差1.7298×，不替代上述原入口结果。尤其 N=40：precision 的候选/对照中位数约20.04/34.69 µs，原入口打印约21/33 µs；差异不止小数舍入，原因尚未归因，宿主调用与入口条件需要另做对照实验。
+## 源码与真实改动
 
-最新独立验证通过42个合成静态、9个错位指针、16个同地址合成动态帧和两组stream路径探针；另对6个公开静态、8个公开动态逐帧检查finite、guard和同地址更新。两个故意错误GPU算子分别按预期退出1，负控脚本退出0。验证器SHA及原始日志链接见HANDOFF。
+正式源码 `第二题/测试代码/solution_template.hip`，本地/远程实测 SHA256：**`9ce92a56bc4fe9202508806f60088de052849bd2d506d3fa1f5125014d956f38`**。
 
-补充计时保存48条静态、72条动态记录。公开8动态帧各重复3次，第一调用event的逐帧中位数27.04–30.72 µs；同帧第二独立调用的纯调用+等待wall中位数40.951–42.231 µs，均排除外部H2D。公开6静态串行调用+等待wall依上述场景顺序为204.301、142.134、518.997、60.044、965.946、1177.959 µs（单组200次）；未测naive wall对照，不声称wall加速。
+只在安全float4路径提前读取四个CSR项及四个B向量，然后仍按原p顺序依次乘加。保留我方Group32/Rows8、size_t、指针对齐检测、fp32及stream；N>256仍Regs8，其他fallback仍Regs2。无新分配、内容缓存、统计、格式转换、atomic或清零。不按公开文件/种子/精确形状身份分派。
 
-算子内部没有设备初始化、分配、临时缓冲、统计/转换或跨调用缓存；已测事件采用5次warmup后的口径。整个进程HIP context/module冷启动未单独计时。
+参考队友6400fb的独立p载入思路，但重新应用到我方已验证的列tiling与加法顺序。队友的旋转切分没有进入默认版本。`ns_spmm_fused_mask`仍原模板no-op，未实现/未验证。
 
-## 环境与来源
+## 前轮三轮原入口结果：旧 vector4 → 当前 p4
 
-2026-10-03 实卡：Z200SM_80、gfx906、物理 wavefront=64、64 CU，HIP/容器报告约 16 GiB 显存、64 KiB LDS；DTK 25.04、clang 15、CMake 3.26.3。本实现的 32 线程是逻辑分组。未启用 fast-math。
+同卡、冻结数据、相同Release配置，旧最佳/候选交替各三轮独立进程×200，warmup5。以下是原评测打印耗时中位数：
 
-当前仓库已有材料副本；提示词中的旧 Mac 来源目录已不存在。本轮将现有副本与远程已有材料核对：模板、接口、评测、run_all、生成器和数据 SHA 一致；远程旧材料的 CMake 原有 `-O3`，本地原 CMake 没有显式优化参数，差异保存在 `baseline-default.log`。原模板/原 CMake 快照位于 `experiments/20261003-113747/original/`，冻结清单位于 `source-manifest.json`。
+- block：旧 0.185 → 新 **0.117 ms**；相对本轮旧最佳 1.58×；相对同轮naive 9.03×。
+- extreme N512：旧 0.134 → 新 **0.134 ms**；相对本轮旧最佳 1.00×；相对同轮naive 3.60×。
+- longtail：旧 0.332 → 新 **0.161 ms**；相对本轮旧最佳 2.06×；相对同轮naive 11.98×。
+- N40：旧 0.021 → 新 **0.012 ms**；相对本轮旧最佳 1.75×；相对同轮naive 2.81×。
+- uniform N256：旧 0.782 → 新 **0.576 ms**；相对本轮旧最佳 1.36×；相对同轮naive 3.65×。
+- uniform N512：旧 1.007 → 新 **1.008 ms**；相对本轮旧最佳 1.00×；相对同轮naive 4.70×。
 
-本轮构建策略是在原 CMake 中增加默认 Release 条件；未指定 build type 时使用 Release，显式配置仍由调用方决定。优化基线和候选均使用相同编译参数。原默认无优化构建也保留实测记录，算法收益以同配置 naive 对照计算。
+相对本轮旧最佳六项几何平均 **1.406×**；相对naive旧 **3.659×**、新 **5.155×**。非官方评分，全部逐轮值/范围保留，未挑最快一轮。
 
-## 原入口与独立验证
+独立高精度入口另记：相对旧最佳 **1.298×**，相对naive **4.822×**。N40为20.123→18.382μs，仅1.095×，与原入口1.75×不同。续轮已在同一包装器binary中复现p4单文件约11.88μs、六文件进程约18.66–18.73μs；正确性前置不是必要条件，进程内工作负载条件影响成立，底层缓存/频率/分配原因仍未确定。两个计时口径分别保留，不能只归因于舍入或把高值当普适收益。详见本轮n40-results.json。
 
-在有 DTK/HIP 的第二题副本执行原入口；新 build 目录可避免沿用历史 CMake 缓存：
+## 验收与完整调用成本
 
-```bash
-cd '第二题/测试代码'
-BUILD_DIR="$PWD/build-reproduce" BENCH_ITERS=200 bash run_all.sh
-```
+公开 **18/18**，最终三轮全部通过。独立harness **55静态边界随机+6公开静态**，9个B/C偏移探针、16同地址动态结构更新+8公开帧同地址更新、非默认/延迟双stream全部通过。显式检查finite、dirty/repeated C、guards、空CSR/K0、重复/无序列、非dyadic抵消、16387/65539项向量超长行；公开PASS没有代替这些门槛。
 
-必须同时看到 `ALL PUBLIC TESTS PASSED` 和退出码 0。它检查 4 个内置、6 个静态、8 个动态帧，共 18 个正确性用例；只对 6 个静态文件测性能。正确性是 CPU double 参考转 float 的全矩阵最大范数容差。`--bench` 会跳过正确性。
+公开动态帧三次更新的每帧event中位：旧26.72–27.52μs，新20.80–21.12μs；同帧重新污染C后的serial call+wait：旧42.30–42.87μs，新36.45–36.87μs。外部H2D不算入算子；第一种wall含event API，第二种wall是同帧另一次调用，口径在results.json中单列。
 
-独立验证不改变公开评测。其用法和当前用例数量见 [validation/README.md](validation/README.md)。它补验 finite、空行/全零、重复乱序、超长行、非零 C 哨兵与重复覆盖、尾块、错位指针、同地址改变 row_ptr/nnz/列结构/数值、非默认与双 stream。checker 和故意错误算子的负控记录保存在实验日志，最新 `negative-controls-v4.log` 已通过。双 stream 是调度探针，保护区各 64 个 float；通过这些检查仍不能证明所有输入与所有调度。
+N512一次wall出现约8%差异，追加固定三轮交替复核：extreme旧140.94/新142.08μs、uniform512旧1180.87/新1166.16μs，未发现持续显著退化。初始异常保留，不以最快复测替换。没有新算子初始化或分配；进程/HIP上下文/module冷启动未测。
 
-```bash
-hipcc -O3 -std=c++17 --offload-arch=gfx906 -I'第二题/测试代码' \
-  validation/validate_spmm.hip '第二题/测试代码/solution_template.hip' \
-  -o validate_spmm
-./validate_spmm
-```
+设备Z200SM_80、gfx906:sramecc+:xnack-、wave64、64CU、可见约16GiB、LDS64KiB；DTK25.04、dcc24.10/clang15、CMake3.26.3。CMake默认Release，baseline/candidate同flags，无fast-math；配置SHA `16854971592e6722b1649be6b0289bb1d16dc45b116767b82a87d232ab62bd1a`。
 
-## 远程目录与复现
+## 复现与回滚
 
-本轮隔离目录如下；旧 `/work/home/scnros34z4/第二题` 和冻结 `package/` 保持原样。
-
-- host 持久化根目录：`/work/home/scnros34z4/cscc-problem2-20261003-113747`
-- 当前容器对应目录：`/root/private_data/cscc-problem2-20261003-113747`
-- `package/` 保存冻结材料；`versions/<版本>/` 保存实际编译来源；`logs/` 保存远程原始日志及退出码。
-
-现有 `dcu-run` 会自动发现当前 Pod，参数是远程 shell 命令，可用 `dcu-run 'pwd'` 查询。不要固定历史 Pod，也不要把 `dcu-run --help` 当成本地帮助。先确认卡空闲，性能实验串行运行。
-
-从仓库根目录复现已有版本时，无需覆盖源码或重新上传。下面复现已选 `vector4`；三个命令分别启动独立进程，每轮 200 次。用带时间戳的新标签保留原日志，final/supplement 工具拒绝覆盖已存在的日志；本地工具保留完整命令、日志与退出码：
+正式测试材料在 `第二题/`。原header/test/run_all/生成器及14个 `.bin` 冻结，除solution外19个审计保护文件未变。具备DTK的DCU上按原目录组织冻结数据后：
 
 ```bash
-REPLAY_TAG="reproduce-$(date +%Y%m%d-%H%M%S)"
-python3 problem-2/tools/remote_exec.py --quiet --name "$REPLAY_TAG-r1" \
-  --command "bash /root/private_data/cscc-problem2-20261003-113747/tools/final_round.sh vector4 $REPLAY_TAG-1"
-python3 problem-2/tools/remote_exec.py --quiet --name "$REPLAY_TAG-r2" \
-  --command "bash /root/private_data/cscc-problem2-20261003-113747/tools/final_round.sh vector4 $REPLAY_TAG-2"
-python3 problem-2/tools/remote_exec.py --quiet --name "$REPLAY_TAG-r3" \
-  --command "bash /root/private_data/cscc-problem2-20261003-113747/tools/final_round.sh vector4 $REPLAY_TAG-3"
-python3 problem-2/tools/remote_exec.py --quiet --name "$REPLAY_TAG-supplement" \
-  --command "bash /root/private_data/cscc-problem2-20261003-113747/tools/supplement.sh vector4 $REPLAY_TAG"
+cd 测试代码
+BENCH_ITERS=200 bash run_all.sh
 ```
 
-`final_round.sh` 调用原 run_all，再用独立高精度工具计时；高精度工具与原评测来自相同 CMake 参数，并保留编译 flags、二进制/源码 SHA。`supplement.sh` 补测动态和静态 wall time。结果分别报告 HIP events、批量调用加等待 wall time、串行调用加 stream 等待；动态含事件 API 的 wall time 与不含事件 API 的第二次调用 wall time分别记录。必要的算子内部统计、转换、初始化和分派均处于计时区间；外部 H2D 准备及验证 D2H 排除。动态纯 wall time 使用同帧第二次独立调用，需保留这一测量顺序说明。
+本续轮远程host `/work/home/scnros34z4/cscc-p2-audit-repro-20261003-01`，container `/root/private_data/cscc-p2-audit-repro-20261003-01`；最佳 `versions/p4_prefetch/测试代码/`，控制 `versions/vector4/测试代码/`。`dcu-run`自动发现运行中的Pod，复测前确认GPU空闲。现有连接无需安装/升级组件；不要使用旧 `sync-second` 的失效Mac路径。
 
-已验证的上传连接为 SSH 别名 `scnet`。开发工具与新候选可从仓库根目录同步到本轮根目录；不要同步修改后的 `第二题/` 覆盖冻结 `package/`，不要改写已测 `versions/`：
+保留证据重放（替换成唯一标签，避免覆盖日志）：
 
 ```bash
-rsync -a problem-2/tools problem-2/validation \
-  'problem-2/experiments/20261003-113747/candidates' \
-  'scnet:/work/home/scnros34z4/cscc-problem2-20261003-113747/'
+python3 problem-2/teammate-audit/20261003/reproduction/run_remote.py \
+  --name replay-unique-tag \
+  --command 'cd /root/private_data/cscc-p2-audit-repro-20261003-01 && bash tools/final_round.sh p4_prefetch replay-unique-tag'
 ```
 
-已失效的 `sync-second` 指向旧 Mac 路径，不用于本仓库。若需要重新同步最终源码，建立新的复现目录，上传 `第二题/测试代码/`，数据通过本轮冻结 `package/数据集` 只读引用；保留已实测版本和日志，再运行原入口及 SHA 核对。
-
-## 回退与后续实验
-
-本地回退原模板前先保存当前文件。回退仍可用相同 Release 配置测合法 naive 基线：
+回滚旧vector4（SHA a5d59706...）：
 
 ```bash
-cp 'problem-2/第二题/测试代码/solution_template.hip' \
-  'problem-2/experiments/20261003-113747/pre-rollback.hip'
-cp 'problem-2/experiments/20261003-113747/original/solution_template.hip' \
-  'problem-2/第二题/测试代码/solution_template.hip'
+cp problem-2/teammate-audit/20261003/reproduction/previous-best/solution_template.hip \
+   problem-2/第二题/测试代码/solution_template.hip
 ```
 
-恢复优化实现时，从 HANDOFF 指定的最终候选快照复制回来并核对 SHA。冻结材料可核对：
+旧源码、CMake、README/HANDOFF在 `previous-best/`；首轮原模板和六候选在 `experiments/20261003-113747/`。本轮源码包 `交付包/ns-spmm-source-20261003-p4.zip` 排除二进制、凭据、公开 `.bin` 和完整raw logs；解压后须复制原冻结14个数据文件，不能重新生成后冒充原数据。
 
-```bash
-python3 problem-2/tools/check_manifest.py 'problem-2/第二题' \
-  problem-2/experiments/20261003-113747/source-manifest.json \
-  --allow-solution --allow-cmake
-```
+## 取舍与停止
 
-源码交付包见 [ns-spmm-source-20261003.zip](交付包/ns-spmm-source-20261003.zip)，保留 `problem-2/` 目录结构，排除 `.bin` 数据、编译产物和完整原始日志。解包复现先从本轮冻结材料复制公开14个二进制数据，核对manifest；不要运行生成器替换原数据。现有连接可只读取回二进制数据：
+本续轮仅三个候选。无旋转/旋转split都让longtail约快2倍，却让block从.187变.248/.412ms；旋转的长尾额外收益约1%，未证实。p4不需memset/atomic已达到相近长尾性能，故两种split不保留默认值。队友20项清单及9个commit的diff在 `teammate-audit/20261003/`；不再追加vllm-test分支审查。
 
-```bash
-rsync -a --include='*/' --include='*.bin' --exclude='*' \
-  'scnet:/work/home/scnros34z4/cscc-problem2-20261003-113747/package/数据集/' \
-  'problem-2/第二题/数据集/'
-```
+其他DCU卡、官方隐藏集、融合接口、进程冷启动未验证；不承诺奖项或分数。续轮已完成Group64与两种宽N预载实验、三轮交替复核、动态及留出验收，保留p4并停止搜索，不写正式PDF。若另开新轮，应收集宽N收益/退化取舍的硬件证据，另冻结新留出集；不能反复用本轮已暴露留出调分派。
 
-完整原始日志保留在 [实验目录](experiments/20261003-113747/) 和其 `remote-logs/`；源码包内的结构化结果保留原始数据索引。
-
-数据分布和公开程序缺口见 [evaluation-audit.md](experiments/evaluation-audit.md) 与 [dataset-stats.json](experiments/dataset-stats.json)。后续只在可复现最佳版本上尝试一项有依据的变化，优先验证随机位置长行的协作/负载均衡和更多真实分布。最终源码提交包排除实验二进制及无关文件；本轮未撰写正式技术报告。
+完整证据：`teammate-audit/20261003/reproduction/results.json`、`logs/*.command.json`和stdout、`remote-logs/*.exit`、`run-config.json`；交接见HANDOFF。

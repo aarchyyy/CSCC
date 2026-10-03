@@ -1,0 +1,8 @@
+-O3
+-DNDEBUG
+-std=gnu++17
+--offload-arch=gfx906
+-mllvm
+-amdgpu-early-inline-all=true
+-mllvm
+-amdgpu-function-calls=false
