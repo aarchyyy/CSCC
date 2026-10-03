@@ -1,0 +1,390 @@
+** WARNING: connection is not using a post-quantum key exchange algorithm.
+** This session may be vulnerable to "store now, decrypt later" attacks.
+** The server may need to be upgraded. See https://openssh.com/pq.html
+[DCU] pod: baseline-858b58dd9b-q8vk5
+Sat Oct  3 04:13:07 AM UTC 2026
+
+============================ System Management Interface =============================
+======================================================================================
+DCU     Temp     AvgPwr     Perf     PwrCap     VRAM%      DCU%      Mode     
+0       47.0C    20.0W      auto     450.0W     0%         0.0%      Normal   
+======================================================================================
+=================================== End of SMI Log ===================================
+
+a5d59706fb73d8a8b0f4a754a859079f74cbd85aef519d3c8cd362c203b4f40e  solution_template.hip
+16854971592e6722b1649be6b0289bb1d16dc45b116767b82a87d232ab62bd1a  CMakeLists.txt
+dd59b39867b3fbf82fc205443f5b4dbeaf4cea6bfa1209041b385badf47d1ab0  /root/private_data/cscc-problem2-20261003-113747/validation/validate_spmm.hip
+solution_template.hip:88:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+1 warning generated when compiling for gfx906.
+/root/private_data/cscc-problem2-20261003-113747/validation/validate_spmm.hip:316:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/cscc-problem2-20261003-113747/validation/validate_spmm.hip:359:5: warning: void function is missing a return statement [-Wreturn-type]
+    }
+    ^
+/root/private_data/cscc-problem2-20261003-113747/validation/validate_spmm.hip:381:5: warning: void function is missing a return statement [-Wreturn-type]
+    }
+    ^
+/root/private_data/cscc-problem2-20261003-113747/validation/validate_spmm.hip:386:5: warning: void function is missing a return statement [-Wreturn-type]
+    }
+    ^
+/root/private_data/cscc-problem2-20261003-113747/validation/validate_spmm.hip:419:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/cscc-problem2-20261003-113747/validation/validate_spmm.hip:433:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/cscc-problem2-20261003-113747/validation/validate_spmm.hip:490:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/cscc-problem2-20261003-113747/validation/validate_spmm.hip:529:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/cscc-problem2-20261003-113747/validation/validate_spmm.hip:569:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/cscc-problem2-20261003-113747/validation/validate_spmm.hip:302:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/cscc-problem2-20261003-113747/validation/validate_spmm.hip:337:9: note: in instantiation of function template specialization '(anonymous namespace)::allocate_device<int>' requested here
+        allocate_device(rp, rp_capacity); allocate_device(ci, nnz_capacity);
+        ^
+/root/private_data/cscc-problem2-20261003-113747/validation/validate_spmm.hip:302:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/cscc-problem2-20261003-113747/validation/validate_spmm.hip:338:9: note: in instantiation of function template specialization '(anonymous namespace)::allocate_device<float>' requested here
+        allocate_device(val, nnz_capacity); allocate_device(B_storage, B_capacity + B_offset);
+        ^
+/root/private_data/cscc-problem2-20261003-113747/validation/validate_spmm.hip:302:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/cscc-problem2-20261003-113747/validation/validate_spmm.hip:340:73: note: in instantiation of function template specialization '(anonymous namespace)::allocate_device<unsigned int>' requested here
+        allocate_device(C_storage, C_capacity + 2 * kGuard + C_offset); allocate_device(delay_sink, 1);
+                                                                        ^
+/root/private_data/cscc-problem2-20261003-113747/validation/validate_spmm.hip:305:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/cscc-problem2-20261003-113747/validation/validate_spmm.hip:341:9: note: in instantiation of function template specialization '(anonymous namespace)::allocate_pinned<int>' requested here
+        allocate_pinned(host_rp, rp_capacity); allocate_pinned(host_ci, nnz_capacity);
+        ^
+/root/private_data/cscc-problem2-20261003-113747/validation/validate_spmm.hip:305:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/cscc-problem2-20261003-113747/validation/validate_spmm.hip:342:9: note: in instantiation of function template specialization '(anonymous namespace)::allocate_pinned<float>' requested here
+        allocate_pinned(host_val, nnz_capacity); allocate_pinned(host_B, B_capacity);
+        ^
+14 warnings generated when compiling for gfx906.
+solution_template.hip:88:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+1 warning generated when compiling for host.
+/root/private_data/cscc-problem2-20261003-113747/validation/validate_spmm.hip:316:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/cscc-problem2-20261003-113747/validation/validate_spmm.hip:359:5: warning: void function is missing a return statement [-Wreturn-type]
+    }
+    ^
+/root/private_data/cscc-problem2-20261003-113747/validation/validate_spmm.hip:381:5: warning: void function is missing a return statement [-Wreturn-type]
+    }
+    ^
+/root/private_data/cscc-problem2-20261003-113747/validation/validate_spmm.hip:386:5: warning: void function is missing a return statement [-Wreturn-type]
+    }
+    ^
+/root/private_data/cscc-problem2-20261003-113747/validation/validate_spmm.hip:419:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/cscc-problem2-20261003-113747/validation/validate_spmm.hip:433:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/cscc-problem2-20261003-113747/validation/validate_spmm.hip:490:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/cscc-problem2-20261003-113747/validation/validate_spmm.hip:529:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/cscc-problem2-20261003-113747/validation/validate_spmm.hip:569:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/cscc-problem2-20261003-113747/validation/validate_spmm.hip:302:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/cscc-problem2-20261003-113747/validation/validate_spmm.hip:337:9: note: in instantiation of function template specialization '(anonymous namespace)::allocate_device<int>' requested here
+        allocate_device(rp, rp_capacity); allocate_device(ci, nnz_capacity);
+        ^
+/root/private_data/cscc-problem2-20261003-113747/validation/validate_spmm.hip:302:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/cscc-problem2-20261003-113747/validation/validate_spmm.hip:338:9: note: in instantiation of function template specialization '(anonymous namespace)::allocate_device<float>' requested here
+        allocate_device(val, nnz_capacity); allocate_device(B_storage, B_capacity + B_offset);
+        ^
+/root/private_data/cscc-problem2-20261003-113747/validation/validate_spmm.hip:302:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/cscc-problem2-20261003-113747/validation/validate_spmm.hip:340:73: note: in instantiation of function template specialization '(anonymous namespace)::allocate_device<unsigned int>' requested here
+        allocate_device(C_storage, C_capacity + 2 * kGuard + C_offset); allocate_device(delay_sink, 1);
+                                                                        ^
+/root/private_data/cscc-problem2-20261003-113747/validation/validate_spmm.hip:305:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/cscc-problem2-20261003-113747/validation/validate_spmm.hip:341:9: note: in instantiation of function template specialization '(anonymous namespace)::allocate_pinned<int>' requested here
+        allocate_pinned(host_rp, rp_capacity); allocate_pinned(host_ci, nnz_capacity);
+        ^
+/root/private_data/cscc-problem2-20261003-113747/validation/validate_spmm.hip:305:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/cscc-problem2-20261003-113747/validation/validate_spmm.hip:342:9: note: in instantiation of function template specialization '(anonymous namespace)::allocate_pinned<float>' requested here
+        allocate_pinned(host_val, nnz_capacity); allocate_pinned(host_B, B_capacity);
+        ^
+14 warnings generated when compiling for host.
+PASS checker_selftest: correct/global-tolerance accepted; wrong/NaN/Inf/unwritten/both-guards rejected
+DEVICE name=Z200SM_80 warpSize=64 seed=1397771597 atol=0.001 rtol=0.0001
+PASS case=zero_M M=0 K=7 N=33 nnz=0 max_error=0 tolerance=0.001
+PASS case=zero_N M=7 K=11 N=0 nnz=71 max_error=0 tolerance=0.001
+PASS case=zero_K M=9 K=0 N=5 nnz=0 max_error=0 tolerance=0.001
+PASS case=zero_MNK M=0 K=0 N=0 nnz=0 max_error=0 tolerance=0.001
+PASS case=all_zero_CSR M=13 K=17 N=33 nnz=0 max_error=0 tolerance=0.001
+PASS case=single_nonzero M=5 K=7 N=3 nnz=1 max_error=0 tolerance=0.00101914063
+PASS case=tails_N1 M=19 K=37 N=1 nnz=884 max_error=0 tolerance=0.00119941406
+PASS case=tails_N3 M=19 K=37 N=3 nnz=1057 max_error=0 tolerance=0.00135664062
+PASS case=tails_N31 M=19 K=37 N=31 nnz=830 max_error=0 tolerance=0.0014953125
+PASS case=tails_N33 M=19 K=37 N=33 nnz=1002 max_error=0 tolerance=0.00146855469
+PASS case=tails_N63 M=19 K=37 N=63 nnz=836 max_error=0 tolerance=0.00144804688
+PASS case=tails_N65 M=19 K=37 N=65 nnz=913 max_error=0 tolerance=0.00147207031
+PASS case=longtail_16387 M=257 K=127 N=33 nnz=18906 max_error=0 tolerance=0.00593046875
+PASS case=superlong_65539 M=9 K=17 N=1 nnz=65547 max_error=0 tolerance=0.00816386719
+PASS case=wide_tail_129 M=65 K=77 N=129 nnz=4657 max_error=0 tolerance=0.00184628906
+PASS case=wide_tail_257 M=33 K=39 N=257 nnz=1507 max_error=0 tolerance=0.0016265625
+PASS case=random_0 M=11 K=47 N=63 nnz=744 max_error=2.14576721e-06 tolerance=0.00231921568
+PASS case=random_1 M=15 K=17 N=129 nnz=393 max_error=1.43051147e-06 tolerance=0.00173131189
+PASS case=random_2 M=14 K=46 N=67 nnz=981 max_error=3.33786011e-06 tolerance=0.00218410282
+PASS case=random_3 M=77 K=28 N=5 nnz=3010 max_error=1.43051147e-06 tolerance=0.00180545712
+PASS case=random_4 M=40 K=63 N=257 nnz=2992 max_error=7.62939453e-06 tolerance=0.0027301199
+PASS case=random_5 M=70 K=28 N=31 nnz=2753 max_error=2.38418579e-06 tolerance=0.00180331688
+PASS case=random_6 M=22 K=130 N=129 nnz=3430 max_error=1.14440918e-05 tolerance=0.00308253326
+PASS case=random_7 M=28 K=89 N=257 nnz=2987 max_error=7.15255737e-06 tolerance=0.00282247429
+PASS case=random_8 M=66 K=81 N=67 nnz=6661 max_error=7.62939453e-06 tolerance=0.00289562817
+PASS case=random_9 M=62 K=99 N=257 nnz=7516 max_error=9.53674316e-06 tolerance=0.0032518343
+PASS case=random_10 M=5 K=115 N=65 nnz=562 max_error=5.7220459e-06 tolerance=0.0022396843
+PASS case=random_11 M=4 K=87 N=40 nnz=538 max_error=3.81469727e-06 tolerance=0.00212930479
+PASS case=random_12 M=73 K=81 N=63 nnz=7038 max_error=7.62939453e-06 tolerance=0.00264659901
+PASS case=random_13 M=41 K=84 N=129 nnz=4772 max_error=7.62939453e-06 tolerance=0.00288923225
+PASS case=random_14 M=58 K=47 N=127 nnz=3571 max_error=5.7220459e-06 tolerance=0.00225265255
+PASS case=random_15 M=34 K=1 N=31 nnz=188 max_error=2.38418579e-07 tolerance=0.00136002235
+PASS case=fp32_random_N3 M=23 K=29 N=3 nnz=801 max_error=4.76837158e-07 tolerance=0.00114977729
+PASS case=fp32_random_N257 M=17 K=31 N=257 nnz=737 max_error=6.55651093e-07 tolerance=0.00127806358
+PASS case=fp32_cancel_4099_N65 M=9 K=23 N=65 nnz=4134 max_error=3.49758193e-06 tolerance=0.00100025965
+PASS case=fp32_cancel_65539_N3 M=7 K=17 N=3 nnz=65567 max_error=3.45287845e-07 tolerance=0.00100025312
+PASS case=fp32_aligned_N4 M=17 K=29 N=4 nnz=630 max_error=2.38418579e-07 tolerance=0.00117769905
+PASS case=fp32_aligned_N16 M=17 K=29 N=16 nnz=504 max_error=4.76837158e-07 tolerance=0.0011915758
+PASS case=fp32_aligned_N32 M=17 K=29 N=32 nnz=709 max_error=4.76837158e-07 tolerance=0.0011885221
+PASS case=fp32_aligned_N64 M=17 K=29 N=64 nnz=669 max_error=5.96046448e-07 tolerance=0.00121778383
+PASS case=fp32_aligned_N128 M=17 K=29 N=128 nnz=632 max_error=7.15255737e-07 tolerance=0.00129975846
+PASS case=fp32_aligned_N256 M=17 K=29 N=256 nnz=589 max_error=5.96046448e-07 tolerance=0.00127772193
+TIMING_STATIC case=zero_M M=0 K=7 N=33 nnz=0 iters=200 event_us=2.291990072 batch_call_wait_wall_us=2.623515000 serial_call_wait_wall_us=5.999695000
+TIMING_STATIC case=zero_N M=7 K=11 N=0 nnz=71 iters=200 event_us=2.102400064 batch_call_wait_wall_us=2.324965000 serial_call_wait_wall_us=5.998395000
+TIMING_STATIC case=zero_K M=9 K=0 N=5 nnz=0 iters=200 event_us=19.815984964 batch_call_wait_wall_us=19.957440000 serial_call_wait_wall_us=41.673950000
+TIMING_STATIC case=zero_MNK M=0 K=0 N=0 nnz=0 iters=200 event_us=2.106399983 batch_call_wait_wall_us=2.329020000 serial_call_wait_wall_us=6.005240000
+TIMING_STATIC case=all_zero_CSR M=13 K=17 N=33 nnz=0 iters=200 event_us=21.492784023 batch_call_wait_wall_us=21.710555000 serial_call_wait_wall_us=41.073195000
+TIMING_STATIC case=single_nonzero M=5 K=7 N=3 nnz=1 iters=200 event_us=20.969583988 batch_call_wait_wall_us=21.190850000 serial_call_wait_wall_us=41.218840000
+TIMING_STATIC case=tails_N1 M=19 K=37 N=1 nnz=884 iters=200 event_us=44.826364517 batch_call_wait_wall_us=45.779980000 serial_call_wait_wall_us=85.926310000
+TIMING_STATIC case=tails_N3 M=19 K=37 N=3 nnz=1057 iters=200 event_us=46.091017723 batch_call_wait_wall_us=47.006935000 serial_call_wait_wall_us=89.013980000
+TIMING_STATIC case=tails_N31 M=19 K=37 N=31 nnz=830 iters=200 event_us=46.219825745 batch_call_wait_wall_us=46.905430000 serial_call_wait_wall_us=63.063300000
+TIMING_STATIC case=tails_N33 M=19 K=37 N=33 nnz=1002 iters=200 event_us=59.682970047 batch_call_wait_wall_us=60.187580000 serial_call_wait_wall_us=76.745650000
+TIMING_STATIC case=tails_N63 M=19 K=37 N=63 nnz=836 iters=200 event_us=64.534263611 batch_call_wait_wall_us=65.065570000 serial_call_wait_wall_us=82.861095000
+TIMING_STATIC case=tails_N65 M=19 K=37 N=65 nnz=913 iters=200 event_us=62.172675133 batch_call_wait_wall_us=62.706450000 serial_call_wait_wall_us=76.903950000
+TIMING_STATIC case=longtail_16387 M=257 K=127 N=33 nnz=18906 iters=200 event_us=8666.439208984 batch_call_wait_wall_us=8667.594910000 serial_call_wait_wall_us=9072.723500000
+TIMING_STATIC case=superlong_65539 M=9 K=17 N=1 nnz=65547 iters=200 event_us=24217.272949219 batch_call_wait_wall_us=24218.868440000 serial_call_wait_wall_us=25368.325480000
+TIMING_STATIC case=wide_tail_129 M=65 K=77 N=129 nnz=4657 iters=200 event_us=104.690322876 batch_call_wait_wall_us=105.640560000 serial_call_wait_wall_us=142.884220000
+TIMING_STATIC case=wide_tail_257 M=33 K=39 N=257 nnz=1507 iters=200 event_us=271.263027191 batch_call_wait_wall_us=272.262300000 serial_call_wait_wall_us=440.009305000
+TIMING_STATIC case=random_0 M=11 K=47 N=63 nnz=744 iters=200 event_us=79.405541420 batch_call_wait_wall_us=80.319075000 serial_call_wait_wall_us=125.719400000
+TIMING_STATIC case=random_1 M=15 K=17 N=129 nnz=393 iters=200 event_us=30.676779747 batch_call_wait_wall_us=31.551775000 serial_call_wait_wall_us=69.081300000
+TIMING_STATIC case=random_2 M=14 K=46 N=67 nnz=981 iters=200 event_us=73.978338242 batch_call_wait_wall_us=74.434880000 serial_call_wait_wall_us=90.697050000
+TIMING_STATIC case=random_3 M=77 K=28 N=5 nnz=3010 iters=200 event_us=36.607174873 batch_call_wait_wall_us=36.939610000 serial_call_wait_wall_us=52.887625000
+TIMING_STATIC case=random_4 M=40 K=63 N=257 nnz=2992 iters=200 event_us=406.466064453 batch_call_wait_wall_us=406.887660000 serial_call_wait_wall_us=567.222955000
+TIMING_STATIC case=random_5 M=70 K=28 N=31 nnz=2753 iters=200 event_us=36.076765060 batch_call_wait_wall_us=37.036670000 serial_call_wait_wall_us=76.829550000
+TIMING_STATIC case=random_6 M=22 K=130 N=129 nnz=3430 iters=200 event_us=261.547031403 batch_call_wait_wall_us=262.506330000 serial_call_wait_wall_us=419.999550000
+TIMING_STATIC case=random_7 M=28 K=89 N=257 nnz=2987 iters=200 event_us=620.122795105 batch_call_wait_wall_us=621.164545000 serial_call_wait_wall_us=823.116135000
+TIMING_STATIC case=random_8 M=66 K=81 N=67 nnz=6661 iters=200 event_us=164.171886444 batch_call_wait_wall_us=165.176385000 serial_call_wait_wall_us=301.693110000
+TIMING_STATIC case=random_9 M=62 K=99 N=257 nnz=7516 iters=200 event_us=653.755493164 batch_call_wait_wall_us=655.364790000 serial_call_wait_wall_us=814.878780000
+TIMING_STATIC case=random_10 M=5 K=115 N=65 nnz=562 iters=200 event_us=167.185478210 batch_call_wait_wall_us=167.708455000 serial_call_wait_wall_us=240.645625000
+TIMING_STATIC case=random_11 M=4 K=87 N=40 nnz=538 iters=200 event_us=67.850346565 batch_call_wait_wall_us=68.718240000 serial_call_wait_wall_us=125.086045000
+TIMING_STATIC case=random_12 M=73 K=81 N=63 nnz=7038 iters=200 event_us=161.512699127 batch_call_wait_wall_us=162.463165000 serial_call_wait_wall_us=210.250405000
+TIMING_STATIC case=random_13 M=41 K=84 N=129 nnz=4772 iters=200 event_us=170.604686737 batch_call_wait_wall_us=171.523280000 serial_call_wait_wall_us=210.579555000
+TIMING_STATIC case=random_14 M=58 K=47 N=127 nnz=3571 iters=200 event_us=81.139144897 batch_call_wait_wall_us=82.084990000 serial_call_wait_wall_us=122.139215000
+TIMING_STATIC case=random_15 M=34 K=1 N=31 nnz=188 iters=200 event_us=20.319180489 batch_call_wait_wall_us=20.563495000 serial_call_wait_wall_us=36.375865000
+TIMING_STATIC case=fp32_random_N3 M=23 K=29 N=3 nnz=801 iters=200 event_us=36.212775707 batch_call_wait_wall_us=36.619960000 serial_call_wait_wall_us=51.129315000
+TIMING_STATIC case=fp32_random_N257 M=17 K=31 N=257 nnz=737 iters=200 event_us=200.992641449 batch_call_wait_wall_us=201.413090000 serial_call_wait_wall_us=324.434025000
+TIMING_STATIC case=fp32_cancel_4099_N65 M=9 K=23 N=65 nnz=4134 iters=200 event_us=2082.752227783 batch_call_wait_wall_us=2083.766915000 serial_call_wait_wall_us=2252.218720000
+TIMING_STATIC case=fp32_cancel_65539_N3 M=7 K=17 N=3 nnz=65567 iters=200 event_us=24221.372070312 batch_call_wait_wall_us=24222.131330000 serial_call_wait_wall_us=25350.780655000
+TIMING_STATIC case=fp32_aligned_N4 M=17 K=29 N=4 nnz=630 iters=200 event_us=29.396774769 batch_call_wait_wall_us=39.431235000 serial_call_wait_wall_us=68.093840000
+TIMING_STATIC case=fp32_aligned_N16 M=17 K=29 N=16 nnz=504 iters=200 event_us=28.287980556 batch_call_wait_wall_us=29.448510000 serial_call_wait_wall_us=68.394690000
+TIMING_STATIC case=fp32_aligned_N32 M=17 K=29 N=32 nnz=709 iters=200 event_us=30.394380093 batch_call_wait_wall_us=31.284125000 serial_call_wait_wall_us=72.284720000
+TIMING_STATIC case=fp32_aligned_N64 M=17 K=29 N=64 nnz=669 iters=200 event_us=27.762374878 batch_call_wait_wall_us=28.677560000 serial_call_wait_wall_us=67.049780000
+TIMING_STATIC case=fp32_aligned_N128 M=17 K=29 N=128 nnz=632 iters=200 event_us=30.855178833 batch_call_wait_wall_us=31.798630000 serial_call_wait_wall_us=48.617345000
+TIMING_STATIC case=fp32_aligned_N256 M=17 K=29 N=256 nnz=589 iters=200 event_us=24.399180412 batch_call_wait_wall_us=24.730425000 serial_call_wait_wall_us=40.102735000
+PASS dynamic_frame=0 case=dynamic_0 nnz=0 max_error=0
+PASS dynamic_frame=1 case=dynamic_1 nnz=2059 max_error=0
+PASS dynamic_frame=2 case=dynamic_2 nnz=5530 max_error=0
+PASS dynamic_frame=3 case=dynamic_3 nnz=1753 max_error=0
+PASS dynamic_frame=4 case=dynamic_4 nnz=0 max_error=0
+PASS dynamic_frame=5 case=dynamic_5 nnz=2176 max_error=0
+PASS dynamic_frame=6 case=dynamic_6 nnz=5506 max_error=0
+PASS dynamic_frame=7 case=dynamic_7 nnz=1816 max_error=0
+PASS dynamic_frame=8 case=dynamic_8 nnz=0 max_error=0
+PASS dynamic_frame=9 case=dynamic_9 nnz=2131 max_error=0
+PASS dynamic_frame=10 case=dynamic_10 nnz=5492 max_error=0
+PASS dynamic_frame=11 case=dynamic_11 nnz=2111 max_error=0
+PASS dynamic_frame=12 case=dynamic_12 nnz=0 max_error=0
+PASS dynamic_frame=13 case=dynamic_13 nnz=1802 max_error=0
+PASS dynamic_frame=14 case=dynamic_14 nnz=5544 max_error=0
+PASS dynamic_frame=15 case=dynamic_15 nnz=2126 max_error=0
+PASS same_address_dynamic frames=16 (row_ptr/col_idx/values/B/C addresses unchanged)
+TIMING_DYNAMIC repeat=0 frame=0 case=dynamic_0 nnz=0 event_us=10.400000028 instrumented_call_wait_wall_us=32.861000000 serial_call_wait_wall_us=22.990000000
+TIMING_DYNAMIC repeat=0 frame=1 case=dynamic_1 nnz=2059 event_us=85.440002382 instrumented_call_wait_wall_us=103.301000000 serial_call_wait_wall_us=100.801000000
+TIMING_DYNAMIC repeat=0 frame=2 case=dynamic_2 nnz=5530 event_us=2078.717947006 instrumented_call_wait_wall_us=2144.785000000 serial_call_wait_wall_us=2214.696000000
+TIMING_DYNAMIC repeat=0 frame=3 case=dynamic_3 nnz=1753 event_us=79.999998212 instrumented_call_wait_wall_us=101.160000000 serial_call_wait_wall_us=92.781000000
+TIMING_DYNAMIC repeat=0 frame=4 case=dynamic_4 nnz=0 event_us=10.239999741 instrumented_call_wait_wall_us=28.750000000 serial_call_wait_wall_us=24.280000000
+TIMING_DYNAMIC repeat=0 frame=5 case=dynamic_5 nnz=2176 event_us=81.119999290 instrumented_call_wait_wall_us=99.261000000 serial_call_wait_wall_us=95.991000000
+TIMING_DYNAMIC repeat=0 frame=6 case=dynamic_6 nnz=5506 event_us=2143.038034439 instrumented_call_wait_wall_us=2202.426000000 serial_call_wait_wall_us=2112.295000000
+TIMING_DYNAMIC repeat=0 frame=7 case=dynamic_7 nnz=1816 event_us=82.399003208 instrumented_call_wait_wall_us=103.090000000 serial_call_wait_wall_us=97.040000000
+TIMING_DYNAMIC repeat=0 frame=8 case=dynamic_8 nnz=0 event_us=10.080000386 instrumented_call_wait_wall_us=27.120000000 serial_call_wait_wall_us=24.110000000
+TIMING_DYNAMIC repeat=0 frame=9 case=dynamic_9 nnz=2131 event_us=83.839997649 instrumented_call_wait_wall_us=102.661000000 serial_call_wait_wall_us=97.531000000
+TIMING_DYNAMIC repeat=0 frame=10 case=dynamic_10 nnz=5492 event_us=2101.118087769 instrumented_call_wait_wall_us=2169.975000000 serial_call_wait_wall_us=2151.336000000
+TIMING_DYNAMIC repeat=0 frame=11 case=dynamic_11 nnz=2111 event_us=82.400001585 instrumented_call_wait_wall_us=103.440000000 serial_call_wait_wall_us=97.210000000
+TIMING_DYNAMIC repeat=0 frame=12 case=dynamic_12 nnz=0 event_us=9.920000099 instrumented_call_wait_wall_us=27.740000000 serial_call_wait_wall_us=24.310000000
+TIMING_DYNAMIC repeat=0 frame=13 case=dynamic_13 nnz=1802 event_us=82.879997790 instrumented_call_wait_wall_us=100.131000000 serial_call_wait_wall_us=97.751000000
+TIMING_DYNAMIC repeat=0 frame=14 case=dynamic_14 nnz=5544 event_us=2063.038110733 instrumented_call_wait_wall_us=2132.176000000 serial_call_wait_wall_us=2157.905000000
+TIMING_DYNAMIC repeat=0 frame=15 case=dynamic_15 nnz=2126 event_us=81.119999290 instrumented_call_wait_wall_us=104.371000000 serial_call_wait_wall_us=94.401000000
+TIMING_DYNAMIC repeat=1 frame=0 case=dynamic_0 nnz=0 event_us=10.239999741 instrumented_call_wait_wall_us=27.381000000 serial_call_wait_wall_us=24.360000000
+TIMING_DYNAMIC repeat=1 frame=1 case=dynamic_1 nnz=2059 event_us=80.799996853 instrumented_call_wait_wall_us=98.811000000 serial_call_wait_wall_us=96.491000000
+TIMING_DYNAMIC repeat=1 frame=2 case=dynamic_2 nnz=5530 event_us=2100.477933884 instrumented_call_wait_wall_us=2159.455000000 serial_call_wait_wall_us=2152.625000000
+TIMING_DYNAMIC repeat=1 frame=3 case=dynamic_3 nnz=1753 event_us=85.759997368 instrumented_call_wait_wall_us=107.071000000 serial_call_wait_wall_us=97.751000000
+TIMING_DYNAMIC repeat=1 frame=4 case=dynamic_4 nnz=0 event_us=10.239999741 instrumented_call_wait_wall_us=27.590000000 serial_call_wait_wall_us=24.211000000
+TIMING_DYNAMIC repeat=1 frame=5 case=dynamic_5 nnz=2176 event_us=85.919998586 instrumented_call_wait_wall_us=102.971000000 serial_call_wait_wall_us=98.801000000
+TIMING_DYNAMIC repeat=1 frame=6 case=dynamic_6 nnz=5506 event_us=2157.598018646 instrumented_call_wait_wall_us=2221.356000000 serial_call_wait_wall_us=2148.516000000
+TIMING_DYNAMIC repeat=1 frame=7 case=dynamic_7 nnz=1816 event_us=82.240000367 instrumented_call_wait_wall_us=103.140000000 serial_call_wait_wall_us=96.190000000
+TIMING_DYNAMIC repeat=1 frame=8 case=dynamic_8 nnz=0 event_us=19.360000268 instrumented_call_wait_wall_us=36.530000000 serial_call_wait_wall_us=23.650000000
+TIMING_DYNAMIC repeat=1 frame=9 case=dynamic_9 nnz=2131 event_us=90.719997883 instrumented_call_wait_wall_us=109.291000000 serial_call_wait_wall_us=100.331000000
+TIMING_DYNAMIC repeat=1 frame=10 case=dynamic_10 nnz=5492 event_us=2132.797956467 instrumented_call_wait_wall_us=2192.416000000 serial_call_wait_wall_us=2155.936000000
+TIMING_DYNAMIC repeat=1 frame=11 case=dynamic_11 nnz=2111 event_us=88.320001960 instrumented_call_wait_wall_us=110.800000000 serial_call_wait_wall_us=100.870000000
+TIMING_DYNAMIC repeat=1 frame=12 case=dynamic_12 nnz=0 event_us=10.719999671 instrumented_call_wait_wall_us=26.460000000 serial_call_wait_wall_us=24.890000000
+TIMING_DYNAMIC repeat=1 frame=13 case=dynamic_13 nnz=1802 event_us=86.879998446 instrumented_call_wait_wall_us=103.861000000 serial_call_wait_wall_us=100.341000000
+TIMING_DYNAMIC repeat=1 frame=14 case=dynamic_14 nnz=5544 event_us=2159.838914871 instrumented_call_wait_wall_us=2219.336000000 serial_call_wait_wall_us=2148.325000000
+TIMING_DYNAMIC repeat=1 frame=15 case=dynamic_15 nnz=2126 event_us=80.159999430 instrumented_call_wait_wall_us=101.711000000 serial_call_wait_wall_us=95.020000000
+TIMING_DYNAMIC repeat=2 frame=0 case=dynamic_0 nnz=0 event_us=10.080000386 instrumented_call_wait_wall_us=28.180000000 serial_call_wait_wall_us=23.980000000
+TIMING_DYNAMIC repeat=2 frame=1 case=dynamic_1 nnz=2059 event_us=86.879998446 instrumented_call_wait_wall_us=105.121000000 serial_call_wait_wall_us=100.071000000
+TIMING_DYNAMIC repeat=2 frame=2 case=dynamic_2 nnz=5530 event_us=2134.879112244 instrumented_call_wait_wall_us=2201.025000000 serial_call_wait_wall_us=2114.596000000
+TIMING_DYNAMIC repeat=2 frame=3 case=dynamic_3 nnz=1753 event_us=80.320000648 instrumented_call_wait_wall_us=101.940000000 serial_call_wait_wall_us=94.220000000
+TIMING_DYNAMIC repeat=2 frame=4 case=dynamic_4 nnz=0 event_us=10.080000386 instrumented_call_wait_wall_us=27.330000000 serial_call_wait_wall_us=23.780000000
+TIMING_DYNAMIC repeat=2 frame=5 case=dynamic_5 nnz=2176 event_us=80.319002271 instrumented_call_wait_wall_us=96.321000000 serial_call_wait_wall_us=95.551000000
+TIMING_DYNAMIC repeat=2 frame=6 case=dynamic_6 nnz=5506 event_us=2100.158929825 instrumented_call_wait_wall_us=2164.146000000 serial_call_wait_wall_us=2154.465000000
+TIMING_DYNAMIC repeat=2 frame=7 case=dynamic_7 nnz=1816 event_us=81.119999290 instrumented_call_wait_wall_us=100.031000000 serial_call_wait_wall_us=96.731000000
+TIMING_DYNAMIC repeat=2 frame=8 case=dynamic_8 nnz=0 event_us=10.080000386 instrumented_call_wait_wall_us=26.431000000 serial_call_wait_wall_us=24.070000000
+TIMING_DYNAMIC repeat=2 frame=9 case=dynamic_9 nnz=2131 event_us=84.160000086 instrumented_call_wait_wall_us=101.441000000 serial_call_wait_wall_us=98.981000000
+TIMING_DYNAMIC repeat=2 frame=10 case=dynamic_10 nnz=5492 event_us=2132.798910141 instrumented_call_wait_wall_us=2312.096000000 serial_call_wait_wall_us=2309.516000000
+TIMING_DYNAMIC repeat=2 frame=11 case=dynamic_11 nnz=2111 event_us=114.878997207 instrumented_call_wait_wall_us=163.072000000 serial_call_wait_wall_us=125.181000000
+TIMING_DYNAMIC repeat=2 frame=12 case=dynamic_12 nnz=0 event_us=47.359999269 instrumented_call_wait_wall_us=92.781000000 serial_call_wait_wall_us=49.880000000
+TIMING_DYNAMIC repeat=2 frame=13 case=dynamic_13 nnz=1802 event_us=102.237999439 instrumented_call_wait_wall_us=147.362000000 serial_call_wait_wall_us=126.341000000
+TIMING_DYNAMIC repeat=2 frame=14 case=dynamic_14 nnz=5544 event_us=2230.557918549 instrumented_call_wait_wall_us=2401.117000000 serial_call_wait_wall_us=2246.316000000
+TIMING_DYNAMIC repeat=2 frame=15 case=dynamic_15 nnz=2126 event_us=108.159996569 instrumented_call_wait_wall_us=153.161000000 serial_call_wait_wall_us=123.601000000
+PASS case=alignment_probe_N4 M=17 K=23 N=4 nnz=399 max_error=2.38418579e-07 tolerance=0.00111186507
+PASS alignment_probe N=4 B_mod16=4 C_mod16=0 output_guards_relative_to_shifted_C=1
+PASS case=alignment_probe_N4 M=17 K=23 N=4 nnz=399 max_error=2.38418579e-07 tolerance=0.00111186507
+PASS alignment_probe N=4 B_mod16=0 C_mod16=4 output_guards_relative_to_shifted_C=1
+PASS case=alignment_probe_N4 M=17 K=23 N=4 nnz=399 max_error=2.38418579e-07 tolerance=0.00111186507
+PASS alignment_probe N=4 B_mod16=4 C_mod16=4 output_guards_relative_to_shifted_C=1
+PASS case=alignment_probe_N40 M=17 K=23 N=40 nnz=589 max_error=4.76837158e-07 tolerance=0.00117205185
+PASS alignment_probe N=40 B_mod16=4 C_mod16=0 output_guards_relative_to_shifted_C=1
+PASS case=alignment_probe_N40 M=17 K=23 N=40 nnz=589 max_error=4.76837158e-07 tolerance=0.00117205185
+PASS alignment_probe N=40 B_mod16=0 C_mod16=4 output_guards_relative_to_shifted_C=1
+PASS case=alignment_probe_N40 M=17 K=23 N=40 nnz=589 max_error=4.76837158e-07 tolerance=0.00117205185
+PASS alignment_probe N=40 B_mod16=4 C_mod16=4 output_guards_relative_to_shifted_C=1
+PASS case=alignment_probe_N128 M=17 K=23 N=128 nnz=404 max_error=3.57627869e-07 tolerance=0.00116271969
+PASS alignment_probe N=128 B_mod16=4 C_mod16=0 output_guards_relative_to_shifted_C=1
+PASS case=alignment_probe_N128 M=17 K=23 N=128 nnz=404 max_error=3.57627869e-07 tolerance=0.00116271969
+PASS alignment_probe N=128 B_mod16=0 C_mod16=4 output_guards_relative_to_shifted_C=1
+PASS case=alignment_probe_N128 M=17 K=23 N=128 nnz=404 max_error=3.57627869e-07 tolerance=0.00116271969
+PASS alignment_probe N=128 B_mod16=4 C_mod16=4 output_guards_relative_to_shifted_C=1
+PASS alignment_probes cases=9 (B-only/C-only/both +4 bytes; N=4/40/128)
+STREAM_PROBES N_A=65 N_B=33
+PASS case=stream_old_A_N65 M=37 K=43 N=65 nnz=1321 max_error=0 tolerance=0.00149023438
+PASS case=stream_old_B_N33 M=43 K=29 N=33 nnz=1002 max_error=0 tolerance=0.00133066406
+PASS delayed_nondefault_stream_dependency rounds=4 N_A=65 N_B=33
+PASS two_independent_nondefault_streams rounds=8 N_A=65 N_B=33; probe, not proof of every schedule
+PASS default_stream N_A=65 N_B=33
+STREAM_PROBES N_A=64 N_B=40
+PASS case=stream_old_A_N64 M=37 K=43 N=64 nnz=1116 max_error=0 tolerance=0.00145820313
+PASS case=stream_old_B_N40 M=43 K=29 N=40 nnz=1265 max_error=0 tolerance=0.00144199219
+PASS delayed_nondefault_stream_dependency rounds=4 N_A=64 N_B=40
+PASS two_independent_nondefault_streams rounds=8 N_A=64 N_B=40; probe, not proof of every schedule
+PASS default_stream N_A=64 N_B=40
+VALIDATION_PASS static_cases=42 dynamic_frames=16 default_suite=1
+PASS checker_selftest: correct/global-tolerance accepted; wrong/NaN/Inf/unwritten/both-guards rejected
+DEVICE name=Z200SM_80 warpSize=64 seed=1397771597 atol=0.001 rtol=0.0001
+PASS case=block_1024x1024x256_d25.bin M=1024 K=1024 N=256 nnz=267520 max_error=4.76837158e-06 tolerance=0.00165421371
+PASS case=extreme_2048x2048x512_d1pct.bin M=2048 K=2048 N=512 nnz=41943 max_error=3.57627869e-07 tolerance=0.0012000401
+PASS case=longtail_1024x1024x256_d5.bin M=1024 K=1024 N=256 nnz=52428 max_error=8.10623169e-06 tolerance=0.00181499367
+PASS case=misaligned_250x130x40_d30.bin M=250 K=130 N=40 nnz=9750 max_error=4.76837158e-07 tolerance=0.00120781116
+PASS case=uniform_1024x1024x256_d50.bin M=1024 K=1024 N=256 nnz=524288 max_error=7.62939453e-06 tolerance=0.00187414761
+PASS case=uniform_2048x2048x512_d10.bin M=2048 K=2048 N=512 nnz=419430 max_error=3.81469727e-06 tolerance=0.00158835769
+TIMING_STATIC case=block_1024x1024x256_d25.bin M=1024 K=1024 N=256 nnz=267520 iters=200 event_us=184.632606506 batch_call_wait_wall_us=184.966170000 serial_call_wait_wall_us=204.300760000
+TIMING_STATIC case=extreme_2048x2048x512_d1pct.bin M=2048 K=2048 N=512 nnz=41943 iters=200 event_us=136.095533371 batch_call_wait_wall_us=136.438980000 serial_call_wait_wall_us=142.133515000
+TIMING_STATIC case=longtail_1024x1024x256_d5.bin M=1024 K=1024 N=256 nnz=52428 iters=200 event_us=319.422492981 batch_call_wait_wall_us=320.148090000 serial_call_wait_wall_us=518.997415000
+TIMING_STATIC case=misaligned_250x130x40_d30.bin M=250 K=130 N=40 nnz=9750 iters=200 event_us=21.352005005 batch_call_wait_wall_us=22.218460000 serial_call_wait_wall_us=60.044075000
+TIMING_STATIC case=uniform_1024x1024x256_d50.bin M=1024 K=1024 N=256 nnz=524288 iters=200 event_us=782.377624512 batch_call_wait_wall_us=783.484405000 serial_call_wait_wall_us=965.946015000
+TIMING_STATIC case=uniform_2048x2048x512_d10.bin M=2048 K=2048 N=512 nnz=419430 iters=200 event_us=1012.382049561 batch_call_wait_wall_us=1013.290255000 serial_call_wait_wall_us=1177.959025000
+PASS dynamic_frame=0 case=frame_00.bin nnz=13107 max_error=3.57627869e-07
+PASS dynamic_frame=1 case=frame_01.bin nnz=13107 max_error=3.57627869e-07
+PASS dynamic_frame=2 case=frame_02.bin nnz=13107 max_error=3.57627869e-07
+PASS dynamic_frame=3 case=frame_03.bin nnz=13107 max_error=3.57627869e-07
+PASS dynamic_frame=4 case=frame_04.bin nnz=13107 max_error=3.57627869e-07
+PASS dynamic_frame=5 case=frame_05.bin nnz=13107 max_error=3.57627869e-07
+PASS dynamic_frame=6 case=frame_06.bin nnz=13107 max_error=3.57627869e-07
+PASS dynamic_frame=7 case=frame_07.bin nnz=13107 max_error=3.57627869e-07
+PASS same_address_dynamic frames=8 (row_ptr/col_idx/values/B/C addresses unchanged)
+TIMING_DYNAMIC repeat=0 frame=0 case=frame_00.bin nnz=13107 event_us=26.720000431 instrumented_call_wait_wall_us=58.100000000 serial_call_wait_wall_us=40.350000000
+TIMING_DYNAMIC repeat=0 frame=1 case=frame_01.bin nnz=13107 event_us=26.879999787 instrumented_call_wait_wall_us=54.560000000 serial_call_wait_wall_us=41.380000000
+TIMING_DYNAMIC repeat=0 frame=2 case=frame_02.bin nnz=13107 event_us=26.720000431 instrumented_call_wait_wall_us=55.220000000 serial_call_wait_wall_us=42.270000000
+TIMING_DYNAMIC repeat=0 frame=3 case=frame_03.bin nnz=13107 event_us=30.719999224 instrumented_call_wait_wall_us=50.281000000 serial_call_wait_wall_us=40.551000000
+TIMING_DYNAMIC repeat=0 frame=4 case=frame_04.bin nnz=13107 event_us=29.920000583 instrumented_call_wait_wall_us=49.391000000 serial_call_wait_wall_us=41.440000000
+TIMING_DYNAMIC repeat=0 frame=5 case=frame_05.bin nnz=13107 event_us=30.719999224 instrumented_call_wait_wall_us=50.270000000 serial_call_wait_wall_us=41.640000000
+TIMING_DYNAMIC repeat=0 frame=6 case=frame_06.bin nnz=13107 event_us=31.360000372 instrumented_call_wait_wall_us=50.420000000 serial_call_wait_wall_us=41.031000000
+TIMING_DYNAMIC repeat=0 frame=7 case=frame_07.bin nnz=13107 event_us=29.920000583 instrumented_call_wait_wall_us=49.081000000 serial_call_wait_wall_us=41.661000000
+TIMING_DYNAMIC repeat=1 frame=0 case=frame_00.bin nnz=13107 event_us=29.920000583 instrumented_call_wait_wall_us=48.680000000 serial_call_wait_wall_us=42.000000000
+TIMING_DYNAMIC repeat=1 frame=1 case=frame_01.bin nnz=13107 event_us=32.960001379 instrumented_call_wait_wall_us=53.051000000 serial_call_wait_wall_us=41.221000000
+TIMING_DYNAMIC repeat=1 frame=2 case=frame_02.bin nnz=13107 event_us=30.079999939 instrumented_call_wait_wall_us=49.181000000 serial_call_wait_wall_us=41.081000000
+TIMING_DYNAMIC repeat=1 frame=3 case=frame_03.bin nnz=13107 event_us=30.719999224 instrumented_call_wait_wall_us=50.521000000 serial_call_wait_wall_us=42.231000000
+TIMING_DYNAMIC repeat=1 frame=4 case=frame_04.bin nnz=13107 event_us=30.239999294 instrumented_call_wait_wall_us=49.591000000 serial_call_wait_wall_us=41.321000000
+TIMING_DYNAMIC repeat=1 frame=5 case=frame_05.bin nnz=13107 event_us=30.559999868 instrumented_call_wait_wall_us=50.401000000 serial_call_wait_wall_us=41.911000000
+TIMING_DYNAMIC repeat=1 frame=6 case=frame_06.bin nnz=13107 event_us=27.039999142 instrumented_call_wait_wall_us=55.571000000 serial_call_wait_wall_us=40.911000000
+TIMING_DYNAMIC repeat=1 frame=7 case=frame_07.bin nnz=13107 event_us=30.239999294 instrumented_call_wait_wall_us=49.851000000 serial_call_wait_wall_us=41.751000000
+TIMING_DYNAMIC repeat=2 frame=0 case=frame_00.bin nnz=13107 event_us=30.559999868 instrumented_call_wait_wall_us=50.041000000 serial_call_wait_wall_us=40.951000000
+TIMING_DYNAMIC repeat=2 frame=1 case=frame_01.bin nnz=13107 event_us=27.039999142 instrumented_call_wait_wall_us=54.681000000 serial_call_wait_wall_us=41.370000000
+TIMING_DYNAMIC repeat=2 frame=2 case=frame_02.bin nnz=13107 event_us=30.079999939 instrumented_call_wait_wall_us=49.501000000 serial_call_wait_wall_us=41.821000000
+TIMING_DYNAMIC repeat=2 frame=3 case=frame_03.bin nnz=13107 event_us=30.559999868 instrumented_call_wait_wall_us=50.051000000 serial_call_wait_wall_us=42.421000000
+TIMING_DYNAMIC repeat=2 frame=4 case=frame_04.bin nnz=13107 event_us=26.559999213 instrumented_call_wait_wall_us=54.041000000 serial_call_wait_wall_us=41.370000000
+TIMING_DYNAMIC repeat=2 frame=5 case=frame_05.bin nnz=13107 event_us=27.519999072 instrumented_call_wait_wall_us=56.000000000 serial_call_wait_wall_us=41.460000000
+TIMING_DYNAMIC repeat=2 frame=6 case=frame_06.bin nnz=13107 event_us=26.879999787 instrumented_call_wait_wall_us=54.660000000 serial_call_wait_wall_us=41.420000000
+TIMING_DYNAMIC repeat=2 frame=7 case=frame_07.bin nnz=13107 event_us=31.679999083 instrumented_call_wait_wall_us=52.610000000 serial_call_wait_wall_us=41.510000000
+VALIDATION_PASS static_cases=6 dynamic_frames=8 default_suite=0
+4408483f08a7f928b860cf7d72c9126ba8e6646aa555944fb514d5774262e51d 测试代码/ns_spmm.h
+55836285e19014db9b88190a81b72cb7b712f8646610637ec6b67e330d94c965 测试代码/test_spmm.hip
+9f78e1efc05e670a8efa37a3eb37a6c899946dc23a06163fc9d3ee153bd51b7b 测试代码/run_all.sh
+79b24bf242410d2e4edaa7f1e87b2f4e9756b1e5da226dc18602c0bceca65cf2 数据集/uniform_1024x1024x256_d50.bin
+1a58d61d8fbade2f08eac028f06011e233f3c4ff75348174b06092a66f85f09e 数据集/misaligned_250x130x40_d30.bin
+543179179c727394c5f71840ff4353010acb01976a77f803f9d0197f663bbaf6 数据集/extreme_2048x2048x512_d1pct.bin
+9f3bc49a6b69526bfaa22c37d35621a602f911a7b0e0a8f17c3bd23f9428ba7f 数据集/generate_dataset.py
+a84236ee618ecb3de24e9d61df08c7d8d13a7ecc85a84a1b7ed6863628559c41 数据集/uniform_2048x2048x512_d10.bin
+ac5f096e011df7e53d60af3a0641880453723b117bbe3d93c44ba95384a268d1 数据集/longtail_1024x1024x256_d5.bin
+526e73762c66c7a8f01eac3eb0b3dfe30663c0f4714556c13f0c50fe164c73fa 数据集/block_1024x1024x256_d25.bin
+65ceb7c15d04b0ed2632489d0c6f8d8f99e3aa72d772b5094254890b92cae74b 数据集/dynamic/frame_07.bin
+788f2bf222cd335f99dc69831f311adc7ce05acba6627eb163b13d19428ef3fb 数据集/dynamic/frame_06.bin
+a78ab9f6e1486ef3b1fe9342e51108c3457ba42bf38d4613d8157528256dfc4a 数据集/dynamic/frame_04.bin
+c9e6002774443daba7846d21ee9daa4fe514cc25edfa773de95f4c06b8ba0a8f 数据集/dynamic/frame_05.bin
+48e4066cf2df1dcda507e017c8e37a16f9d3f120d75940406f925f330be3e672 数据集/dynamic/frame_01.bin
+b9af4bf3d8fac782d9891136edc7ce0dc9a9b99524149ebc720a38cc4da23d44 数据集/dynamic/frame_00.bin
+b42a5ab65d13a533401dfc8a08b6de4f6645c427bdfcb47a4e97309b4d7b822d 数据集/dynamic/frame_02.bin
+55d14068e895e59f6c471c3cc8dad529024ceb09bdd03b1b63ab910b3f4226d3 数据集/dynamic/frame_03.bin
+MANIFEST PASS

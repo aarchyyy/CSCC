@@ -1,0 +1,20 @@
+第 1 节  ns_spmm 输出契约（C 预置脏值 3.0f，不提前清零）
+  [ ok ] uniform/M<2048           M=300   K=200   N=48    nnz=18000   路径=切分 max_abs_err=0.0000e+00
+  [ ok ] longtail/M<2048          M=128   K=256   N=64    nnz=5440    路径=切分 max_abs_err=0.0000e+00
+  [ ok ] uniform/M>=2048          M=2200  K=128   N=32    nnz=55000   路径=整体 max_abs_err=0.0000e+00
+  [ ok ] N%4!=0                   M=400   K=100   N=37    nnz=10000   路径=切分 max_abs_err=0.0000e+00
+  [ ok ] all_empty_rows           M=512   K=64    N=32    nnz=0       路径=切分 max_abs_err=0.0000e+00
+
+第 2 节  ns_spmm_fused_mask 正确性（官方测试完全不覆盖该接口）
+  [ ok ] vec4/dense_mask        M=256   K=128   N=64    mask=88   /128  密度=0.688  max_abs_err=0.0000e+00
+  [ ok ] vec4/sparse_mask       M=128   K=256   N=128   mask=30   /256  密度=0.117  max_abs_err=0.0000e+00
+  [ ok ] vec4/dense_rows        M=32    K=64    N=256   mask=64   /64  密度=1.000  max_abs_err=0.0000e+00
+  [ ok ] scalar/N=37            M=64    K=64    N=37    mask=43   /64  密度=0.672  max_abs_err=0.0000e+00
+  [ ok ] scalar/N=1             M=8     K=32    N=1     mask=32   /32  密度=1.000  max_abs_err=0.0000e+00
+  [ ok ] scalar/N=65            M=63    K=65    N=65    mask=57   /65  密度=0.877  max_abs_err=0.0000e+00
+  [ ok ] empty_mask             M=64    K=128   N=32    mask=0    /128  密度=0.000  max_abs_err=0.0000e+00
+  [ ok ] single_element         M=1     K=1     N=1     mask=1    /1  密度=1.000  max_abs_err=0.0000e+00
+  [ ok ] K_not_mult32           M=16    K=33    N=16    mask=33   /33  密度=1.000  max_abs_err=0.0000e+00
+  [ ok ] wide_N                 M=16    K=32    N=1024  mask=16   /32  密度=0.500  max_abs_err=0.0000e+00
+
+汇总: ns_spmm 契约 5/5，掩码融合 10/10
