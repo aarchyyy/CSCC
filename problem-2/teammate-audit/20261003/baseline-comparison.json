@@ -1,0 +1,87 @@
+{
+  "baseline_source_sha256": "a5d59706fb73d8a8b0f4a754a859079f74cbd85aef519d3c8cd362c203b4f40e",
+  "baseline_source": "problem-2/第二题/测试代码/solution_template.hip",
+  "ours_evidence": "problem-2/experiments/20261003-113747/results.json:final_public_three_rounds",
+  "peer_evidence": "origin-snapshot/problem-2/实验台账.md:213-223",
+  "note": "Historical comparison only. Teammate times are reported claims; dataset bytes, compiler flags and same-run conditions are not verified. These ratios are screening signals, not established speedups.",
+  "rows": [
+    {
+      "file": "block_1024x1024x256_d25.bin",
+      "current_vector4_public_median_ms": 0.184,
+      "current_public_range_ms": [
+        0.184,
+        0.186
+      ],
+      "peer_ledger_reported_ms": 0.475,
+      "peer_ledger_reported_vs_naive_speedup": 2.26,
+      "historical_signal_current_ms_div_peer_ms": 0.3873684210526316,
+      "direct_AB": false,
+      "peer_raw_logs_available": false
+    },
+    {
+      "file": "extreme_2048x2048x512_d1pct.bin",
+      "current_vector4_public_median_ms": 0.134,
+      "current_public_range_ms": [
+        0.134,
+        0.134
+      ],
+      "peer_ledger_reported_ms": 0.263,
+      "peer_ledger_reported_vs_naive_speedup": 1.86,
+      "historical_signal_current_ms_div_peer_ms": 0.5095057034220533,
+      "direct_AB": false,
+      "peer_raw_logs_available": false
+    },
+    {
+      "file": "longtail_1024x1024x256_d5.bin",
+      "current_vector4_public_median_ms": 0.334,
+      "current_public_range_ms": [
+        0.329,
+        0.335
+      ],
+      "peer_ledger_reported_ms": 0.206,
+      "peer_ledger_reported_vs_naive_speedup": 9.42,
+      "historical_signal_current_ms_div_peer_ms": 1.621359223300971,
+      "direct_AB": false,
+      "peer_raw_logs_available": false
+    },
+    {
+      "file": "misaligned_250x130x40_d30.bin",
+      "current_vector4_public_median_ms": 0.021,
+      "current_public_range_ms": [
+        0.021,
+        0.021
+      ],
+      "peer_ledger_reported_ms": 0.018,
+      "peer_ledger_reported_vs_naive_speedup": 1.91,
+      "historical_signal_current_ms_div_peer_ms": 1.1666666666666667,
+      "direct_AB": false,
+      "peer_raw_logs_available": false
+    },
+    {
+      "file": "uniform_1024x1024x256_d50.bin",
+      "current_vector4_public_median_ms": 0.782,
+      "current_public_range_ms": [
+        0.782,
+        0.783
+      ],
+      "peer_ledger_reported_ms": 0.784,
+      "peer_ledger_reported_vs_naive_speedup": 2.69,
+      "historical_signal_current_ms_div_peer_ms": 0.9974489795918368,
+      "direct_AB": false,
+      "peer_raw_logs_available": false
+    },
+    {
+      "file": "uniform_2048x2048x512_d10.bin",
+      "current_vector4_public_median_ms": 1.007,
+      "current_public_range_ms": [
+        1.007,
+        1.007
+      ],
+      "peer_ledger_reported_ms": 2.56,
+      "peer_ledger_reported_vs_naive_speedup": 1.85,
+      "historical_signal_current_ms_div_peer_ms": 0.39335937499999996,
+      "direct_AB": false,
+      "peer_raw_logs_available": false
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "remote_container_root": "/root/private_data/cscc-p2-audit-repro-20261003-01",
+  "remote_host_root": "/work/home/scnros34z4/cscc-p2-audit-repro-20261003-01",
+  "immutable_package": "/root/private_data/cscc-problem2-20261003-113747/package",
+  "baseline": "vector4",
+  "candidates": [
+    "split_plain",
+    "split_rotate"
+  ],
+  "candidate_origin": "6400fb1b rotated chunk formula, adapted to current float4/group32/rows8/column tiles",
+  "scope": "Isolated mechanism reproduction; no current baseline edits. Force split only under existing safe float4 guard.",
+  "compile_policy": "Identical Release CMake for baseline/candidates, no fast-math, frozen evaluator/data; extended harness identical for all.",
+  "timing_policy": "50 screening iterations; if value found, 3x200 interleaved original entry and separately precision/call+wait; all memset/atomic included"
+}
