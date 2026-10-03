@@ -1,0 +1,371 @@
+{
+  "schema_version": 1,
+  "generator_sha256": "cfb724241b511f83756bd72da0dc1d3179ed50170920ebaf9681ec3c4c9581f3",
+  "format": "little endian int32 magic/version; int64 M,K,N,nnz; int32 rp,ci; fp32 values,B",
+  "rng": "xorshift64* shifts 12,25,27 multiplier 2685821657736338717; explicit partial Fisher-Yates",
+  "signed_values": "uniform [-0.5,0.5), magnitude clamped to at least 0.002, rounded to fp32",
+  "selection": "representative fixed cases, no Cartesian search; custom nonofficial panels",
+  "holdout_policy": "eight predeclared acceptance-only cases; do not tune dispatch after observing holdout",
+  "cases": [
+    {
+      "id": "t01_n31_short",
+      "panel": "tuning",
+      "M": 512,
+      "K": 257,
+      "N": 31,
+      "pattern": "uniform",
+      "seed": 3101001,
+      "parameters": {
+        "degree": 7
+      },
+      "file": "tuning/t01_n31_short.bin"
+    },
+    {
+      "id": "t02_n32_short",
+      "panel": "tuning",
+      "M": 512,
+      "K": 257,
+      "N": 32,
+      "pattern": "uniform",
+      "seed": 3101002,
+      "parameters": {
+        "degree": 7
+      },
+      "file": "tuning/t02_n32_short.bin"
+    },
+    {
+      "id": "t03_n33_dense",
+      "panel": "tuning",
+      "M": 385,
+      "K": 263,
+      "N": 33,
+      "pattern": "uniform",
+      "seed": 3101003,
+      "parameters": {
+        "degree": 128
+      },
+      "file": "tuning/t03_n33_dense.bin"
+    },
+    {
+      "id": "t04_n127_dense",
+      "panel": "tuning",
+      "M": 512,
+      "K": 512,
+      "N": 127,
+      "pattern": "uniform",
+      "seed": 3101004,
+      "parameters": {
+        "degree": 192
+      },
+      "file": "tuning/t04_n127_dense.bin"
+    },
+    {
+      "id": "t05_n128_dense",
+      "panel": "tuning",
+      "M": 512,
+      "K": 512,
+      "N": 128,
+      "pattern": "uniform",
+      "seed": 3101005,
+      "parameters": {
+        "degree": 192
+      },
+      "file": "tuning/t05_n128_dense.bin"
+    },
+    {
+      "id": "t06_n129_dense",
+      "panel": "tuning",
+      "M": 513,
+      "K": 521,
+      "N": 129,
+      "pattern": "uniform",
+      "seed": 3101006,
+      "parameters": {
+        "degree": 192
+      },
+      "file": "tuning/t06_n129_dense.bin"
+    },
+    {
+      "id": "t07_n255_multitier",
+      "panel": "tuning",
+      "M": 769,
+      "K": 1024,
+      "N": 255,
+      "pattern": "multitier",
+      "seed": 3101007,
+      "parameters": {},
+      "file": "tuning/t07_n255_multitier.bin"
+    },
+    {
+      "id": "t08_n256_multitier",
+      "panel": "tuning",
+      "M": 769,
+      "K": 1024,
+      "N": 256,
+      "pattern": "multitier",
+      "seed": 3101008,
+      "parameters": {},
+      "file": "tuning/t08_n256_multitier.bin"
+    },
+    {
+      "id": "t09_n257_multitier",
+      "panel": "tuning",
+      "M": 769,
+      "K": 1024,
+      "N": 257,
+      "pattern": "multitier",
+      "seed": 3101009,
+      "parameters": {},
+      "file": "tuning/t09_n257_multitier.bin"
+    },
+    {
+      "id": "t10_n384_short",
+      "panel": "tuning",
+      "M": 1024,
+      "K": 1024,
+      "N": 384,
+      "pattern": "uniform",
+      "seed": 3101010,
+      "parameters": {
+        "degree": 8
+      },
+      "file": "tuning/t10_n384_short.bin"
+    },
+    {
+      "id": "t11_n384_dense",
+      "panel": "tuning",
+      "M": 512,
+      "K": 768,
+      "N": 384,
+      "pattern": "uniform",
+      "seed": 3101011,
+      "parameters": {
+        "degree": 192
+      },
+      "file": "tuning/t11_n384_dense.bin"
+    },
+    {
+      "id": "t12_n512_dense",
+      "panel": "tuning",
+      "M": 768,
+      "K": 1024,
+      "N": 512,
+      "pattern": "uniform",
+      "seed": 3101012,
+      "parameters": {
+        "degree": 128
+      },
+      "file": "tuning/t12_n512_dense.bin"
+    },
+    {
+      "id": "t13_n512_block_complete",
+      "panel": "tuning",
+      "M": 512,
+      "K": 512,
+      "N": 512,
+      "pattern": "block",
+      "seed": 3101013,
+      "parameters": {
+        "block": 16,
+        "kept_blocks": 8
+      },
+      "file": "tuning/t13_n512_block_complete.bin"
+    },
+    {
+      "id": "t14_n768_multitier",
+      "panel": "tuning",
+      "M": 513,
+      "K": 769,
+      "N": 768,
+      "pattern": "multitier",
+      "seed": 3101014,
+      "parameters": {},
+      "file": "tuning/t14_n768_multitier.bin"
+    },
+    {
+      "id": "t15_n1024_dense",
+      "panel": "tuning",
+      "M": 384,
+      "K": 768,
+      "N": 1024,
+      "pattern": "uniform",
+      "seed": 3101015,
+      "parameters": {
+        "degree": 192
+      },
+      "file": "tuning/t15_n1024_dense.bin"
+    },
+    {
+      "id": "t16_n777_short",
+      "panel": "tuning",
+      "M": 769,
+      "K": 513,
+      "N": 777,
+      "pattern": "uniform",
+      "seed": 3101016,
+      "parameters": {
+        "degree": 8
+      },
+      "file": "tuning/t16_n777_short.bin"
+    },
+    {
+      "id": "t17_n385_block_incomplete",
+      "panel": "tuning",
+      "M": 259,
+      "K": 389,
+      "N": 385,
+      "pattern": "block",
+      "seed": 3101017,
+      "parameters": {
+        "block": 16,
+        "kept_blocks": 9
+      },
+      "file": "tuning/t17_n385_block_incomplete.bin"
+    },
+    {
+      "id": "t18_n256_block_complete",
+      "panel": "tuning",
+      "M": 512,
+      "K": 512,
+      "N": 256,
+      "pattern": "block",
+      "seed": 3101018,
+      "parameters": {
+        "block": 16,
+        "kept_blocks": 8
+      },
+      "file": "tuning/t18_n256_block_complete.bin"
+    },
+    {
+      "id": "t19_n128_isolated_long",
+      "panel": "tuning",
+      "M": 129,
+      "K": 257,
+      "N": 128,
+      "pattern": "isolated",
+      "seed": 3101019,
+      "parameters": {
+        "short_degree": 3,
+        "long_degree": 16387
+      },
+      "file": "tuning/t19_n128_isolated_long.bin"
+    },
+    {
+      "id": "t20_n513_isolated_long",
+      "panel": "tuning",
+      "M": 131,
+      "K": 263,
+      "N": 513,
+      "pattern": "isolated",
+      "seed": 3101020,
+      "parameters": {
+        "short_degree": 3,
+        "long_degree": 16387
+      },
+      "file": "tuning/t20_n513_isolated_long.bin"
+    },
+    {
+      "id": "h01_n32_dense_newshape",
+      "panel": "holdout",
+      "M": 647,
+      "K": 389,
+      "N": 32,
+      "pattern": "uniform",
+      "seed": 9712001,
+      "parameters": {
+        "degree": 128
+      },
+      "file": "holdout/h01_n32_dense_newshape.bin"
+    },
+    {
+      "id": "h02_n128_block_incomplete",
+      "panel": "holdout",
+      "M": 397,
+      "K": 521,
+      "N": 128,
+      "pattern": "block",
+      "seed": 9712002,
+      "parameters": {
+        "block": 16,
+        "kept_blocks": 8
+      },
+      "file": "holdout/h02_n128_block_incomplete.bin"
+    },
+    {
+      "id": "h03_n256_multitier_newshape",
+      "panel": "holdout",
+      "M": 911,
+      "K": 641,
+      "N": 256,
+      "pattern": "multitier",
+      "seed": 9712003,
+      "parameters": {},
+      "file": "holdout/h03_n256_multitier_newshape.bin"
+    },
+    {
+      "id": "h04_n257_dense_newshape",
+      "panel": "holdout",
+      "M": 641,
+      "K": 769,
+      "N": 257,
+      "pattern": "uniform",
+      "seed": 9712004,
+      "parameters": {
+        "degree": 192
+      },
+      "file": "holdout/h04_n257_dense_newshape.bin"
+    },
+    {
+      "id": "h05_n512_short_newshape",
+      "panel": "holdout",
+      "M": 1009,
+      "K": 769,
+      "N": 512,
+      "pattern": "uniform",
+      "seed": 9712005,
+      "parameters": {
+        "degree": 9
+      },
+      "file": "holdout/h05_n512_short_newshape.bin"
+    },
+    {
+      "id": "h06_n768_block_incomplete",
+      "panel": "holdout",
+      "M": 519,
+      "K": 1031,
+      "N": 768,
+      "pattern": "block",
+      "seed": 9712006,
+      "parameters": {
+        "block": 16,
+        "kept_blocks": 16
+      },
+      "file": "holdout/h06_n768_block_incomplete.bin"
+    },
+    {
+      "id": "h07_n1024_isolated_long",
+      "panel": "holdout",
+      "M": 139,
+      "K": 521,
+      "N": 1024,
+      "pattern": "isolated",
+      "seed": 9712007,
+      "parameters": {
+        "short_degree": 5,
+        "long_degree": 32771
+      },
+      "file": "holdout/h07_n1024_isolated_long.bin"
+    },
+    {
+      "id": "h08_n1025_multitier_tail",
+      "panel": "holdout",
+      "M": 777,
+      "K": 521,
+      "N": 1025,
+      "pattern": "multitier",
+      "seed": 9712008,
+      "parameters": {},
+      "file": "holdout/h08_n1025_multitier_tail.bin"
+    }
+  ]
+}

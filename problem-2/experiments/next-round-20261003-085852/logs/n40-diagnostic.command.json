@@ -1,0 +1,9 @@
+{
+  "command": [
+    "dcu-run",
+    "set -e\ncd /root/private_data/cscc-p2-next-round-20261003-085852\ntar xzf candidates-tools.tar.gz\nmkdir -p versions/vector4_diag/测试代码\ncp /root/private_data/cscc-p2-audit-repro-20261003-01/versions/vector4/测试代码/solution_template.hip versions/vector4_diag/测试代码/\ncp candidates/CMakeLists.txt versions/vector4_diag/测试代码/\ncp package/测试代码/ns_spmm.h package/测试代码/test_spmm.hip package/测试代码/run_all.sh versions/vector4_diag/测试代码/\nln -s ../../package/数据集 versions/vector4_diag/数据集\nrocm-smi\nbash tools/n40_round.sh vector4_diag 1 200\nbash tools/n40_round.sh p4_control 1 200\nbash tools/n40_round.sh vector4_diag 2 200\nbash tools/n40_round.sh p4_control 2 200\nbash tools/n40_round.sh vector4_diag 3 200\nbash tools/n40_round.sh p4_control 3 200"
+  ],
+  "started_utc": "2026-10-03T09:09:47.061898+00:00",
+  "exit_code": 1,
+  "finished_utc": "2026-10-03T09:09:49.243043+00:00"
+}

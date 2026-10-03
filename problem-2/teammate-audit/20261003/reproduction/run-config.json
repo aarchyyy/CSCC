@@ -5,10 +5,19 @@
   "baseline": "vector4",
   "candidates": [
     "split_plain",
-    "split_rotate"
+    "split_rotate",
+    "p4_prefetch"
   ],
-  "candidate_origin": "6400fb1b rotated chunk formula, adapted to current float4/group32/rows8/column tiles",
+  "candidate_origin": "Split mechanism from teammate 6400fb; p4_prefetch borrows independent load idea while preserving our output tiling, addition order, alignment and Regs8 fallback.",
   "scope": "Isolated mechanism reproduction; no current baseline edits. Force split only under existing safe float4 guard.",
   "compile_policy": "Identical Release CMake for baseline/candidates, no fast-math, frozen evaluator/data; extended harness identical for all.",
-  "timing_policy": "50 screening iterations; if value found, 3x200 interleaved original entry and separately precision/call+wait; all memset/atomic included"
+  "timing_policy": "50 screening iterations; if value found, 3x200 interleaved original entry and separately precision/call+wait; all memset/atomic included",
+  "provisional_best": "p4_prefetch",
+  "baseline_control_final_rounds": 3,
+  "candidate_final_rounds": 3,
+  "candidate_final_iterations": 200,
+  "chosen": "p4_prefetch",
+  "formal_source_sha256": "9ce92a56bc4fe9202508806f60088de052849bd2d506d3fa1f5125014d956f38",
+  "promotion_authorization": "User: baseline动或者不动都按你的来; 继续...按prompt",
+  "selection": "3x200 original public + separate precision + extended correctness + same-address dynamic + wall checks. Split rejected for block regressions."
 }

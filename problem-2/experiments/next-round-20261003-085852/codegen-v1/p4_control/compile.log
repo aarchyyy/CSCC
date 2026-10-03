@@ -1,0 +1,21 @@
+Sat Oct  3 09:14:16 AM UTC 2026
+STATIC_COMPILATION_ONLY VERSION p4_control
+9ce92a56bc4fe9202508806f60088de052849bd2d506d3fa1f5125014d956f38  /root/private_data/cscc-p2-next-round-20261003-085852/versions/p4_control/测试代码/solution_template.hip
+4408483f08a7f928b860cf7d72c9126ba8e6646aa555944fb514d5774262e51d  /root/private_data/cscc-p2-next-round-20261003-085852/versions/p4_control/测试代码/ns_spmm.h
+16854971592e6722b1649be6b0289bb1d16dc45b116767b82a87d232ab62bd1a  /root/private_data/cscc-p2-next-round-20261003-085852/versions/p4_control/测试代码/CMakeLists.txt
+dcc version: 24.10.0-0
+clang version 15.0.0
+Target: x86_64-unknown-linux-gnu
+Thread model: posix
+InstalledDir: /opt/dtk-25.04/llvm/bin
+COMMAND /opt/dtk/bin/hipcc -O3 -DNDEBUG -std=gnu++17 --offload-arch=gfx906 -mllvm -amdgpu-early-inline-all=true -mllvm -amdgpu-function-calls=false -I /root/private_data/cscc-p2-next-round-20261003-085852/versions/p4_control/测试代码 --genco /root/private_data/cscc-p2-next-round-20261003-085852/versions/p4_control/测试代码/solution_template.hip -o /root/private_data/cscc-p2-next-round-20261003-085852/codegen/p4_control/solution-gfx906.co
+/root/private_data/cscc-p2-next-round-20261003-085852/versions/p4_control/测试代码/solution_template.hip:122:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+1 warning generated when compiling for gfx906.
+COMMAND /opt/dtk/bin/hipcc -O3 -DNDEBUG -std=gnu++17 --offload-arch=gfx906 -mllvm -amdgpu-early-inline-all=true -mllvm -amdgpu-function-calls=false -I /root/private_data/cscc-p2-next-round-20261003-085852/versions/p4_control/测试代码 --genco -S /root/private_data/cscc-p2-next-round-20261003-085852/versions/p4_control/测试代码/solution_template.hip -o /root/private_data/cscc-p2-next-round-20261003-085852/codegen/p4_control/solution-gfx906.s
+/root/private_data/cscc-p2-next-round-20261003-085852/versions/p4_control/测试代码/solution_template.hip:122:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+1 warning generated when compiling for gfx906.
+/opt/dtk/llvm/bin/llvm-objdump: error: '/root/private_data/cscc-p2-next-round-20261003-085852/codegen/p4_control/solution-gfx906.co': The file was not recognized as a valid object file

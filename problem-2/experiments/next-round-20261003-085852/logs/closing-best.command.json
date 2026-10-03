@@ -1,0 +1,9 @@
+{
+  "command": [
+    "dcu-run",
+    "set -e\ncd /root/private_data/cscc-p2-next-round-20261003-085852\nmkdir best\ncp versions/p4_control/测试代码/solution_template.hip versions/p4_control/测试代码/CMakeLists.txt best/\nsha256sum best/solution_template.hip best/CMakeLists.txt versions/p4_control/测试代码/solution_template.hip versions/group64_rows4/测试代码/solution_template.hip\npython3 tools/check_manifest.py package source-manifest.json\npython3 tools/check_manifest.py custom-data custom-data/sha256-manifest.json\nrocm-smi"
+  ],
+  "started_utc": "2026-10-03T09:51:11.340059+00:00",
+  "exit_code": 0,
+  "finished_utc": "2026-10-03T09:51:13.122798+00:00"
+}

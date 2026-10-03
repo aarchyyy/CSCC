@@ -1,0 +1,9 @@
+{
+  "command": [
+    "dcu-run",
+    "set -e\ncd /root/private_data/cscc-p2-next-round-20261003-085852\ntar xzf custom-tools.tar.gz\npython3 tools/check_manifest.py custom-data custom-data/sha256-manifest.json\nbash tools/panel.sh p4_control screen tuning 50\nbash tools/codegen.sh p4_control\nbash tools/screen.sh group64_rows4 screen 50\nbash tools/panel.sh group64_rows4 screen tuning 50\nbash tools/codegen.sh group64_rows4\nbash tools/screen.sh regs8_p2 screen 50\nbash tools/panel.sh regs8_p2 screen tuning 50\nbash tools/codegen.sh regs8_p2\nbash tools/screen.sh regs8_p4 screen 50\nbash tools/panel.sh regs8_p4 screen tuning 50\nbash tools/codegen.sh regs8_p4"
+  ],
+  "started_utc": "2026-10-03T09:13:32.100293+00:00",
+  "exit_code": 1,
+  "finished_utc": "2026-10-03T09:14:20.068071+00:00"
+}

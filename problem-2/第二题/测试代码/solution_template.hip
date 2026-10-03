@@ -43,7 +43,41 @@ __global__ void csr_vector4_tile(
     const size_t j = (size_t(blockIdx.y) * Group + threadIdx.x) * 4;
     if (row >= size_t(M) || j >= size_t(N)) return;
     float4 acc{0.f, 0.f, 0.f, 0.f};
-    for (int p = rp[row]; p < rp[row + 1]; ++p) {
+    const int end = rp[row + 1];
+    int p = rp[row];
+    // Issue four independent dense-row loads; retain the original p addition order.
+    // Valid CSR ensures end>=p>=0, so end-p>=4 also protects p+1/p+2/p+3.
+    for (; end - p >= 4; p += 4) {
+        const float w0 = val[p];
+        const float w1 = val[p + 1];
+        const float w2 = val[p + 2];
+        const float w3 = val[p + 3];
+        const size_t b0 = size_t(ci[p]) * size_t(N) + j;
+        const size_t b1 = size_t(ci[p + 1]) * size_t(N) + j;
+        const size_t b2 = size_t(ci[p + 2]) * size_t(N) + j;
+        const size_t b3 = size_t(ci[p + 3]) * size_t(N) + j;
+        const float4 dense0 = *reinterpret_cast<const float4*>(B + b0);
+        const float4 dense1 = *reinterpret_cast<const float4*>(B + b1);
+        const float4 dense2 = *reinterpret_cast<const float4*>(B + b2);
+        const float4 dense3 = *reinterpret_cast<const float4*>(B + b3);
+        acc.x += w0 * dense0.x;
+        acc.y += w0 * dense0.y;
+        acc.z += w0 * dense0.z;
+        acc.w += w0 * dense0.w;
+        acc.x += w1 * dense1.x;
+        acc.y += w1 * dense1.y;
+        acc.z += w1 * dense1.z;
+        acc.w += w1 * dense1.w;
+        acc.x += w2 * dense2.x;
+        acc.y += w2 * dense2.y;
+        acc.z += w2 * dense2.z;
+        acc.w += w2 * dense2.w;
+        acc.x += w3 * dense3.x;
+        acc.y += w3 * dense3.y;
+        acc.z += w3 * dense3.z;
+        acc.w += w3 * dense3.w;
+    }
+    for (; p < end; ++p) {
         const float a = val[p];
         const size_t b = size_t(ci[p]) * size_t(N) + j;
         const float4 dense = *reinterpret_cast<const float4*>(B + b);

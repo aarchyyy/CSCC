@@ -1,0 +1,35 @@
+--- control/solution_template.hip
++++ candidates/group64_rows4.hip
+@@ -7,6 +7,8 @@
+ namespace {
+ constexpr int Group = 32;
+ constexpr int Rows = 8;
++constexpr int VectorGroup = 64;
++constexpr int VectorRows = 4;
+ 
+ template<int Regs>
+ __global__ void csr_register_tile(
+@@ -39,8 +41,8 @@
+     int M, int N, const int* __restrict__ rp, const int* __restrict__ ci,
+     const float* __restrict__ val, const float* __restrict__ B,
+     float* __restrict__ C) {
+-    const size_t row = size_t(blockIdx.x) * Rows + threadIdx.y;
+-    const size_t j = (size_t(blockIdx.y) * Group + threadIdx.x) * 4;
++    const size_t row = size_t(blockIdx.x) * VectorRows + threadIdx.y;
++    const size_t j = (size_t(blockIdx.y) * VectorGroup + threadIdx.x) * 4;
+     if (row >= size_t(M) || j >= size_t(N)) return;
+     float4 acc{0.f, 0.f, 0.f, 0.f};
+     const int end = rp[row + 1];
+@@ -104,9 +106,9 @@
+     const bool aligned = (reinterpret_cast<std::uintptr_t>(B) & 15u) == 0 &&
+                          (reinterpret_cast<std::uintptr_t>(C) & 15u) == 0;
+     if (N <= 256 && N % 4 == 0 && aligned) {
+-        const dim3 grid((size_t(M) + Rows - 1) / Rows,
+-                       (size_t(N) + Group * 4 - 1) / (Group * 4));
+-        const dim3 block(Group, Rows);
++        const dim3 grid((size_t(M) + VectorRows - 1) / VectorRows,
++                       (size_t(N) + VectorGroup * 4 - 1) / (VectorGroup * 4));
++        const dim3 block(VectorGroup, VectorRows);
+         hipLaunchKernelGGL(csr_vector4_tile, grid, block, 0, stream,
+                            M, N, rp, ci, val, B, C);
+         return;

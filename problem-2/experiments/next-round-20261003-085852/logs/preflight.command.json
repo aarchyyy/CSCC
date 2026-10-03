@@ -1,0 +1,9 @@
+{
+  "command": [
+    "dcu-run",
+    "set -e\npwd\nrocm-smi\nhipcc --version\ncmake --version\nls -ld /root/private_data/cscc-p2-audit-repro-20261003-01 /root/private_data/cscc-problem2-20261003-113747/package\nsha256sum /root/private_data/cscc-p2-audit-repro-20261003-01/versions/p4_prefetch/测试代码/solution_template.hip /root/private_data/cscc-p2-audit-repro-20261003-01/versions/p4_prefetch/测试代码/CMakeLists.txt\nfind /root/private_data/cscc-problem2-20261003-113747 -maxdepth 2 -type f -name \"*probe*\" -print\ncommand -v llvm-objdump || true\ncommand -v llvm-readelf || true\nps -eo pid,comm,args | head -25"
+  ],
+  "started_utc": "2026-10-03T09:04:46.061828+00:00",
+  "exit_code": 0,
+  "finished_utc": "2026-10-03T09:04:47.818178+00:00"
+}

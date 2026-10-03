@@ -1,0 +1,9 @@
+{
+  "command": [
+    "dcu-run",
+    "set -e\ncd /root/private_data/cscc-p2-audit-repro-20261003-01\nfor round in 1 2 3; do\nfor version in vector4 p4_prefetch; do\nprintf \"WALL_CHECK VERSION=%s ROUND=%s\\n\" \"$version\" \"$round\"\nversions/$version/测试代码/build/validate_spmm --timing --iters 200 --dataset package/数据集/extreme_2048x2048x512_d1pct.bin --dataset package/数据集/uniform_2048x2048x512_d10.bin\ndone\ndone"
+  ],
+  "started_utc": "2026-10-03T08:20:24.517635+00:00",
+  "exit_code": 0,
+  "finished_utc": "2026-10-03T08:20:33.417054+00:00"
+}

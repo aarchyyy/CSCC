@@ -1,0 +1,65 @@
+{
+  "screens": {
+    "vector4": {
+      "relative_vector4_geomean": 1.0,
+      "case_gains": {
+        "block_1024x1024x256_d25.bin": 1.0,
+        "extreme_2048x2048x512_d1pct.bin": 1.0,
+        "longtail_1024x1024x256_d5.bin": 1.0,
+        "misaligned_250x130x40_d30.bin": 1.0,
+        "uniform_1024x1024x256_d50.bin": 1.0,
+        "uniform_2048x2048x512_d10.bin": 1.0
+      }
+    },
+    "split_plain": {
+      "relative_vector4_geomean": 1.0892898550979664,
+      "case_gains": {
+        "block_1024x1024x256_d25.bin": 0.7540322580645161,
+        "extreme_2048x2048x512_d1pct.bin": 1.0,
+        "longtail_1024x1024x256_d5.bin": 1.9940828402366864,
+        "misaligned_250x130x40_d30.bin": 1.2352941176470589,
+        "uniform_1024x1024x256_d50.bin": 0.8985176738882554,
+        "uniform_2048x2048x512_d10.bin": 1.0009920634920635
+      }
+    },
+    "split_rotate": {
+      "relative_vector4_geomean": 1.0313944385036553,
+      "case_gains": {
+        "block_1024x1024x256_d25.bin": 0.4538834951456311,
+        "extreme_2048x2048x512_d1pct.bin": 0.9927536231884058,
+        "longtail_1024x1024x256_d5.bin": 2.0179640718562872,
+        "misaligned_250x130x40_d30.bin": 1.2352941176470589,
+        "uniform_1024x1024x256_d50.bin": 1.0706521739130435,
+        "uniform_2048x2048x512_d10.bin": 1.0009920634920635
+      }
+    },
+    "p4_prefetch": {
+      "relative_vector4_geomean": 1.3925175812634578,
+      "case_gains": {
+        "block_1024x1024x256_d25.bin": 1.5454545454545454,
+        "extreme_2048x2048x512_d1pct.bin": 1.0,
+        "longtail_1024x1024x256_d5.bin": 1.9823529411764707,
+        "misaligned_250x130x40_d30.bin": 1.75,
+        "uniform_1024x1024x256_d50.bin": 1.3586206896551725,
+        "uniform_2048x2048x512_d10.bin": 1.0009920634920635
+      }
+    }
+  },
+  "final_relative": {
+    "case_gains_from_public_median_ms": {
+      "block_1024x1024x256_d25.bin": 1.5811965811965811,
+      "extreme_2048x2048x512_d1pct.bin": 1.0,
+      "longtail_1024x1024x256_d5.bin": 2.062111801242236,
+      "misaligned_250x130x40_d30.bin": 1.75,
+      "uniform_1024x1024x256_d50.bin": 1.357638888888889,
+      "uniform_2048x2048x512_d10.bin": 0.9990079365079364
+    },
+    "geomean": 1.4064195299666924,
+    "worst": 0.9990079365079364,
+    "note": "Ratios of median rounded public milliseconds; use separate precision records for small cases."
+  },
+  "final_naive": {
+    "vector4": 3.658515159576168,
+    "p4_prefetch": 5.155340464987471
+  }
+}

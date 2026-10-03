@@ -1,0 +1,9 @@
+{
+  "command": [
+    "dcu-run",
+    "set -e\ncd /root/private_data/cscc-p2-next-round-20261003-085852\ntar xzf n40-fix.tar.gz\nrocm-smi\nbash tools/n40_round.sh vector4_diag 4 200\nbash tools/n40_round.sh p4_control 4 200\nbash tools/n40_round.sh vector4_diag 5 200\nbash tools/n40_round.sh p4_control 5 200\nbash tools/n40_round.sh vector4_diag 6 200\nbash tools/n40_round.sh p4_control 6 200"
+  ],
+  "started_utc": "2026-10-03T09:11:28.692777+00:00",
+  "exit_code": 0,
+  "finished_utc": "2026-10-03T09:12:46.748899+00:00"
+}

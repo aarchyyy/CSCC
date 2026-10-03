@@ -1,0 +1,428 @@
+Sat Oct  3 09:13:35 AM UTC 2026
+
+============================ System Management Interface =============================
+======================================================================================
+DCU     Temp     AvgPwr     Perf     PwrCap     VRAM%      DCU%      Mode     
+0       47.0C    20.0W      auto     450.0W     0%         0.0%      Normal   
+======================================================================================
+=================================== End of SMI Log ===================================
+
+9ce92a56bc4fe9202508806f60088de052849bd2d506d3fa1f5125014d956f38  /root/private_data/cscc-p2-next-round-20261003-085852/versions/p4_control/测试代码/solution_template.hip
+16854971592e6722b1649be6b0289bb1d16dc45b116767b82a87d232ab62bd1a  /root/private_data/cscc-p2-next-round-20261003-085852/versions/p4_control/测试代码/CMakeLists.txt
+9e73fb87dd66b1efd3b2d538355410b5f3c8dfb7dd47ba82a2a120dbc551f99b holdout/h01_n32_dense_newshape.bin
+5006b396d6405335fb7f5bdc5aaf6655536a3580679e6fe274ebbe2cf71e4908 holdout/h02_n128_block_incomplete.bin
+f94c19038d416702b2e6bfbe86d9e78279b3751907a8db991da43cced5e4865b holdout/h03_n256_multitier_newshape.bin
+f5a42af0a5ba0d3769169291c6d4c2d4938640a3e5f1b238de3f205f91f66f27 holdout/h04_n257_dense_newshape.bin
+96c74b0ca6773d5a8f2d9269743796b7c3fbd4bf9c15f9cdbe360e21f0e86d15 holdout/h05_n512_short_newshape.bin
+e9990a8bcd56d94d1f82006fe13bb0c66e538cabc8d35562bf650bf81fd50d88 holdout/h06_n768_block_incomplete.bin
+be03e1a665f49842b167bfc324ee97153148e09cca0a917311066d42f4d72df3 holdout/h07_n1024_isolated_long.bin
+05ebfcc1f8cf80916b6d32b36ae1e70461694faca4b51ada65d8b938c6d5e23a holdout/h08_n1025_multitier_tail.bin
+eafa78f6088e4850c14ff6da4290b22cbc4d821e5d4e3c8793e4eeda22ffd303 holdout-files.txt
+24d588198febae764b380e2b35db1cbd17b59d6636209df2fa2f66c35159f2e5 manifest.json
+03289b7a7057a70b4fb51ca5a984d58f6225ac495f32aad8f130e8fd86127b07 spec.json
+4aea40d9b352d78a3f484ed92e17efea6f9b829b27c67b222b19e9ea9b904e44 tuning/t01_n31_short.bin
+23ba58ec02fe072c420a08e6bf08577338770f30c30472dbba5121d0424668a0 tuning/t02_n32_short.bin
+199aea252c1116984a7b20ce705a75201eae8c7835a722d123f4a0a517dad8aa tuning/t03_n33_dense.bin
+d0813ed77e09df50f0d6b547eed126f460482c5e285c5e81338babf8ff4e1498 tuning/t04_n127_dense.bin
+4fbdbaab3dfde092436d9fa9e3ceb5fd1bfb4039f6932e0034909e03b0a3373c tuning/t05_n128_dense.bin
+98c7ab4db9b0e8a6e280b4fc01d69a58cb1aaec96d9edb2f0c7032f2e815fbc9 tuning/t06_n129_dense.bin
+60a9e89f8ad73b7580212908c13bcf42f0a1e68c024d93920812b0886cd6dea9 tuning/t07_n255_multitier.bin
+8da42abe102a338dd39a9b1234c0a8b1f6c2390192ff3dd545532e0f8de46167 tuning/t08_n256_multitier.bin
+725e1d1c5cb5bf88d623b19fa92a33ee13a83faaa0da23aab4cbb197d75a86a9 tuning/t09_n257_multitier.bin
+c146b6d8bad28edd5fd330bde7b3795c1126236683d0b13edd90c5b5f4f3ad8a tuning/t10_n384_short.bin
+dd1afddc55b367cd6eb0381ae661d97799f968d139710f7178f0c85ea27f443d tuning/t11_n384_dense.bin
+3f6e117b8633d34d380957a38a22db786d977c585563525f88dae317212bc700 tuning/t12_n512_dense.bin
+b14fec9a7f5e8cdf384876ffb003072a23ed878cba52242fd562ded5e9a3af8c tuning/t13_n512_block_complete.bin
+b6ee4b4e12db70fa452aa69621750c773bb342289dc0619ca5acf6e5a61b1ea7 tuning/t14_n768_multitier.bin
+a246e03144833b5ed2dfd05a6003f6e9a34740b491589b62e12edf88127f81d1 tuning/t15_n1024_dense.bin
+7d36fb55f29cfa865cd21d5f0601b028791e6a6f41441de2dcdba40b22ebb1ad tuning/t16_n777_short.bin
+84bdb4a80224a8c6dc90b7894f51b97ab47c2d6f442c3e3c3de6d62e716695b7 tuning/t17_n385_block_incomplete.bin
+f6879a93f1c95387da0bdffc2febb03ae03a4f6231bf074f5f92d72d7e665bbf tuning/t18_n256_block_complete.bin
+55950b6edf13d985c072cbf07256ad20a22ee0839acc3e33413fcdb05f3eaa92 tuning/t19_n128_isolated_long.bin
+656f9097f2b37163ec28e437823603e213c5a92e80a6c7d13807f24610b36a60 tuning/t20_n513_isolated_long.bin
+23861bfc32dba3924499bee250c91d0871c05964f3b3c9712d397e4da4ec7e57 tuning-files.txt
+MANIFEST PASS
+solution_template.hip:122:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+1 warning generated when compiling for gfx906.
+/root/private_data/cscc-p2-next-round-20261003-085852/validation/next_validate.hip:353:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/cscc-p2-next-round-20261003-085852/validation/next_validate.hip:396:5: warning: void function is missing a return statement [-Wreturn-type]
+    }
+    ^
+/root/private_data/cscc-p2-next-round-20261003-085852/validation/next_validate.hip:418:5: warning: void function is missing a return statement [-Wreturn-type]
+    }
+    ^
+/root/private_data/cscc-p2-next-round-20261003-085852/validation/next_validate.hip:423:5: warning: void function is missing a return statement [-Wreturn-type]
+    }
+    ^
+/root/private_data/cscc-p2-next-round-20261003-085852/validation/next_validate.hip:456:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/cscc-p2-next-round-20261003-085852/validation/next_validate.hip:470:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/cscc-p2-next-round-20261003-085852/validation/next_validate.hip:527:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/cscc-p2-next-round-20261003-085852/validation/next_validate.hip:566:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/cscc-p2-next-round-20261003-085852/validation/next_validate.hip:606:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/cscc-p2-next-round-20261003-085852/validation/next_validate.hip:339:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/cscc-p2-next-round-20261003-085852/validation/next_validate.hip:374:9: note: in instantiation of function template specialization '(anonymous namespace)::allocate_device<int>' requested here
+        allocate_device(rp, rp_capacity); allocate_device(ci, nnz_capacity);
+        ^
+/root/private_data/cscc-p2-next-round-20261003-085852/validation/next_validate.hip:339:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/cscc-p2-next-round-20261003-085852/validation/next_validate.hip:375:9: note: in instantiation of function template specialization '(anonymous namespace)::allocate_device<float>' requested here
+        allocate_device(val, nnz_capacity); allocate_device(B_storage, B_capacity + B_offset);
+        ^
+/root/private_data/cscc-p2-next-round-20261003-085852/validation/next_validate.hip:339:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/cscc-p2-next-round-20261003-085852/validation/next_validate.hip:377:73: note: in instantiation of function template specialization '(anonymous namespace)::allocate_device<unsigned int>' requested here
+        allocate_device(C_storage, C_capacity + 2 * kGuard + C_offset); allocate_device(delay_sink, 1);
+                                                                        ^
+/root/private_data/cscc-p2-next-round-20261003-085852/validation/next_validate.hip:342:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/cscc-p2-next-round-20261003-085852/validation/next_validate.hip:378:9: note: in instantiation of function template specialization '(anonymous namespace)::allocate_pinned<int>' requested here
+        allocate_pinned(host_rp, rp_capacity); allocate_pinned(host_ci, nnz_capacity);
+        ^
+/root/private_data/cscc-p2-next-round-20261003-085852/validation/next_validate.hip:342:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/cscc-p2-next-round-20261003-085852/validation/next_validate.hip:379:9: note: in instantiation of function template specialization '(anonymous namespace)::allocate_pinned<float>' requested here
+        allocate_pinned(host_val, nnz_capacity); allocate_pinned(host_B, B_capacity);
+        ^
+14 warnings generated when compiling for gfx906.
+solution_template.hip:122:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+1 warning generated when compiling for host.
+/root/private_data/cscc-p2-next-round-20261003-085852/validation/next_validate.hip:353:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/cscc-p2-next-round-20261003-085852/validation/next_validate.hip:396:5: warning: void function is missing a return statement [-Wreturn-type]
+    }
+    ^
+/root/private_data/cscc-p2-next-round-20261003-085852/validation/next_validate.hip:418:5: warning: void function is missing a return statement [-Wreturn-type]
+    }
+    ^
+/root/private_data/cscc-p2-next-round-20261003-085852/validation/next_validate.hip:423:5: warning: void function is missing a return statement [-Wreturn-type]
+    }
+    ^
+/root/private_data/cscc-p2-next-round-20261003-085852/validation/next_validate.hip:456:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/cscc-p2-next-round-20261003-085852/validation/next_validate.hip:470:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/cscc-p2-next-round-20261003-085852/validation/next_validate.hip:527:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/cscc-p2-next-round-20261003-085852/validation/next_validate.hip:566:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/cscc-p2-next-round-20261003-085852/validation/next_validate.hip:606:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/cscc-p2-next-round-20261003-085852/validation/next_validate.hip:339:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/cscc-p2-next-round-20261003-085852/validation/next_validate.hip:374:9: note: in instantiation of function template specialization '(anonymous namespace)::allocate_device<int>' requested here
+        allocate_device(rp, rp_capacity); allocate_device(ci, nnz_capacity);
+        ^
+/root/private_data/cscc-p2-next-round-20261003-085852/validation/next_validate.hip:339:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/cscc-p2-next-round-20261003-085852/validation/next_validate.hip:375:9: note: in instantiation of function template specialization '(anonymous namespace)::allocate_device<float>' requested here
+        allocate_device(val, nnz_capacity); allocate_device(B_storage, B_capacity + B_offset);
+        ^
+/root/private_data/cscc-p2-next-round-20261003-085852/validation/next_validate.hip:339:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/cscc-p2-next-round-20261003-085852/validation/next_validate.hip:377:73: note: in instantiation of function template specialization '(anonymous namespace)::allocate_device<unsigned int>' requested here
+        allocate_device(C_storage, C_capacity + 2 * kGuard + C_offset); allocate_device(delay_sink, 1);
+                                                                        ^
+/root/private_data/cscc-p2-next-round-20261003-085852/validation/next_validate.hip:342:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/cscc-p2-next-round-20261003-085852/validation/next_validate.hip:378:9: note: in instantiation of function template specialization '(anonymous namespace)::allocate_pinned<int>' requested here
+        allocate_pinned(host_rp, rp_capacity); allocate_pinned(host_ci, nnz_capacity);
+        ^
+/root/private_data/cscc-p2-next-round-20261003-085852/validation/next_validate.hip:342:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/cscc-p2-next-round-20261003-085852/validation/next_validate.hip:379:9: note: in instantiation of function template specialization '(anonymous namespace)::allocate_pinned<float>' requested here
+        allocate_pinned(host_val, nnz_capacity); allocate_pinned(host_B, B_capacity);
+        ^
+14 warnings generated when compiling for host.
+PASS checker_selftest: correct/global-tolerance accepted; wrong/NaN/Inf/unwritten/both-guards rejected
+DEVICE name=Z200SM_80 warpSize=64 seed=1397771597 atol=0.001 rtol=0.0001
+PASS case=zero_M M=0 K=7 N=33 nnz=0 max_error=0 tolerance=0.001
+PASS case=zero_N M=7 K=11 N=0 nnz=71 max_error=0 tolerance=0.001
+PASS case=zero_K M=9 K=0 N=5 nnz=0 max_error=0 tolerance=0.001
+PASS case=zero_MNK M=0 K=0 N=0 nnz=0 max_error=0 tolerance=0.001
+PASS case=all_zero_CSR M=13 K=17 N=33 nnz=0 max_error=0 tolerance=0.001
+PASS case=single_nonzero M=5 K=7 N=3 nnz=1 max_error=0 tolerance=0.00101914063
+PASS case=tails_N1 M=19 K=37 N=1 nnz=884 max_error=0 tolerance=0.00119941406
+PASS case=tails_N3 M=19 K=37 N=3 nnz=1057 max_error=0 tolerance=0.00135664062
+PASS case=tails_N31 M=19 K=37 N=31 nnz=830 max_error=0 tolerance=0.0014953125
+PASS case=tails_N33 M=19 K=37 N=33 nnz=1002 max_error=0 tolerance=0.00146855469
+PASS case=tails_N63 M=19 K=37 N=63 nnz=836 max_error=0 tolerance=0.00144804688
+PASS case=tails_N65 M=19 K=37 N=65 nnz=913 max_error=0 tolerance=0.00147207031
+PASS case=longtail_16387 M=257 K=127 N=33 nnz=18906 max_error=0 tolerance=0.00593046875
+PASS case=superlong_65539 M=9 K=17 N=1 nnz=65547 max_error=0 tolerance=0.00816386719
+PASS case=wide_tail_129 M=65 K=77 N=129 nnz=4657 max_error=0 tolerance=0.00184628906
+PASS case=wide_tail_257 M=33 K=39 N=257 nnz=1507 max_error=0 tolerance=0.0016265625
+PASS case=random_0 M=11 K=47 N=63 nnz=744 max_error=2.14576721e-06 tolerance=0.00231921568
+PASS case=random_1 M=15 K=17 N=129 nnz=393 max_error=1.43051147e-06 tolerance=0.00173131189
+PASS case=random_2 M=14 K=46 N=67 nnz=981 max_error=3.33786011e-06 tolerance=0.00218410282
+PASS case=random_3 M=77 K=28 N=5 nnz=3010 max_error=1.43051147e-06 tolerance=0.00180545712
+PASS case=random_4 M=40 K=63 N=257 nnz=2992 max_error=7.62939453e-06 tolerance=0.0027301199
+PASS case=random_5 M=70 K=28 N=31 nnz=2753 max_error=2.38418579e-06 tolerance=0.00180331688
+PASS case=random_6 M=22 K=130 N=129 nnz=3430 max_error=1.14440918e-05 tolerance=0.00308253326
+PASS case=random_7 M=28 K=89 N=257 nnz=2987 max_error=7.15255737e-06 tolerance=0.00282247429
+PASS case=random_8 M=66 K=81 N=67 nnz=6661 max_error=7.62939453e-06 tolerance=0.00289562817
+PASS case=random_9 M=62 K=99 N=257 nnz=7516 max_error=9.53674316e-06 tolerance=0.0032518343
+PASS case=random_10 M=5 K=115 N=65 nnz=562 max_error=5.7220459e-06 tolerance=0.0022396843
+PASS case=random_11 M=4 K=87 N=40 nnz=538 max_error=3.81469727e-06 tolerance=0.00212930479
+PASS case=random_12 M=73 K=81 N=63 nnz=7038 max_error=7.62939453e-06 tolerance=0.00264659901
+PASS case=random_13 M=41 K=84 N=129 nnz=4772 max_error=7.62939453e-06 tolerance=0.00288923225
+PASS case=random_14 M=58 K=47 N=127 nnz=3571 max_error=5.7220459e-06 tolerance=0.00225265255
+PASS case=random_15 M=34 K=1 N=31 nnz=188 max_error=2.38418579e-07 tolerance=0.00136002235
+PASS case=fp32_random_N3 M=23 K=29 N=3 nnz=801 max_error=4.76837158e-07 tolerance=0.00114977729
+PASS case=fp32_random_N257 M=17 K=31 N=257 nnz=737 max_error=6.55651093e-07 tolerance=0.00127806358
+PASS case=fp32_cancel_4099_N65 M=9 K=23 N=65 nnz=4134 max_error=3.49758193e-06 tolerance=0.00100025965
+PASS case=fp32_cancel_65539_N3 M=7 K=17 N=3 nnz=65567 max_error=3.45287845e-07 tolerance=0.00100025312
+PASS case=fp32_aligned_N4 M=17 K=29 N=4 nnz=630 max_error=2.38418579e-07 tolerance=0.00117769905
+PASS case=fp32_aligned_N16 M=17 K=29 N=16 nnz=504 max_error=4.76837158e-07 tolerance=0.0011915758
+PASS case=fp32_aligned_N32 M=17 K=29 N=32 nnz=709 max_error=4.76837158e-07 tolerance=0.0011885221
+PASS case=fp32_aligned_N64 M=17 K=29 N=64 nnz=669 max_error=5.96046448e-07 tolerance=0.00121778383
+PASS case=fp32_aligned_N128 M=17 K=29 N=128 nnz=632 max_error=7.15255737e-07 tolerance=0.00129975846
+PASS case=fp32_aligned_N256 M=17 K=29 N=256 nnz=589 max_error=5.96046448e-07 tolerance=0.00127772193
+PASS case=audit_vector_long_16387_N64 M=17 K=29 N=64 nnz=16574 max_error=0 tolerance=0.0057234375
+PASS case=audit_vector_superlong_65539_N64 M=9 K=17 N=64 nnz=65546 max_error=0 tolerance=0.00844394531
+PASS case=audit_vector_fp32_signed_cancel_16387_N64 M=9 K=23 N=64 nnz=16422 max_error=9.7672455e-07 tolerance=0.00100025999
+PASS case=audit_vector_long_16387_N128 M=17 K=29 N=128 nnz=16531 max_error=0 tolerance=0.00778164062
+PASS case=audit_vector_superlong_65539_N128 M=9 K=17 N=128 nnz=65546 max_error=0 tolerance=0.0105103516
+PASS case=audit_vector_fp32_signed_cancel_65539_N128 M=9 K=23 N=128 nnz=65574 max_error=2.54030024e-06 tolerance=0.00100025981
+PASS case=audit_vector_long_16387_N256 M=17 K=29 N=256 nnz=16561 max_error=0 tolerance=0.00820488281
+PASS case=audit_vector_superlong_65539_N256 M=9 K=17 N=256 nnz=65547 max_error=0 tolerance=0.0105853516
+PASS case=audit_vector_fp32_signed_cancel_16387_N256 M=9 K=23 N=256 nnz=16422 max_error=7.12927431e-07 tolerance=0.00100025984
+PASS case=audit_vector_zero_K_N4 M=17 K=0 N=4 nnz=0 max_error=0 tolerance=0.001
+PASS case=audit_vector_all_zero_CSR_N4 M=17 K=29 N=4 nnz=0 max_error=0 tolerance=0.001
+PASS case=audit_vector_zero_K_N64 M=17 K=0 N=64 nnz=0 max_error=0 tolerance=0.001
+PASS case=audit_vector_all_zero_CSR_N64 M=17 K=29 N=64 nnz=0 max_error=0 tolerance=0.001
+PASS case=next_wide_long_16387_N257 M=17 K=29 N=257 nnz=16562 max_error=0 tolerance=0.0066375
+PASS case=next_wide_fp32_signed_cancel_N257 M=9 K=23 N=257 nnz=16422 max_error=7.58649549e-07 tolerance=0.00100025999
+PASS case=next_wide_long_16387_N384 M=17 K=29 N=384 nnz=16507 max_error=0 tolerance=0.00704863281
+PASS case=next_wide_fp32_signed_cancel_N384 M=9 K=23 N=384 nnz=16422 max_error=1.01304613e-06 tolerance=0.0010002601
+PASS case=next_wide_long_16387_N512 M=17 K=29 N=512 nnz=16533 max_error=0 tolerance=0.00820292969
+PASS case=next_wide_fp32_signed_cancel_N512 M=9 K=23 N=512 nnz=16422 max_error=1.16298907e-06 tolerance=0.0010002601
+PASS case=next_wide_long_16387_N777 M=17 K=29 N=777 nnz=16561 max_error=0 tolerance=0.00884863281
+PASS case=next_wide_fp32_signed_cancel_N777 M=9 K=23 N=777 nnz=16422 max_error=1.12410635e-06 tolerance=0.0010002601
+PASS dynamic_frame=0 case=dynamic_0 nnz=0 max_error=0
+PASS dynamic_frame=1 case=dynamic_1 nnz=2059 max_error=0
+PASS dynamic_frame=2 case=dynamic_2 nnz=5530 max_error=0
+PASS dynamic_frame=3 case=dynamic_3 nnz=1753 max_error=0
+PASS dynamic_frame=4 case=dynamic_4 nnz=0 max_error=0
+PASS dynamic_frame=5 case=dynamic_5 nnz=2176 max_error=0
+PASS dynamic_frame=6 case=dynamic_6 nnz=5506 max_error=0
+PASS dynamic_frame=7 case=dynamic_7 nnz=1816 max_error=0
+PASS dynamic_frame=8 case=dynamic_8 nnz=0 max_error=0
+PASS dynamic_frame=9 case=dynamic_9 nnz=2131 max_error=0
+PASS dynamic_frame=10 case=dynamic_10 nnz=5492 max_error=0
+PASS dynamic_frame=11 case=dynamic_11 nnz=2111 max_error=0
+PASS dynamic_frame=12 case=dynamic_12 nnz=0 max_error=0
+PASS dynamic_frame=13 case=dynamic_13 nnz=1802 max_error=0
+PASS dynamic_frame=14 case=dynamic_14 nnz=5544 max_error=0
+PASS dynamic_frame=15 case=dynamic_15 nnz=2126 max_error=0
+PASS dynamic_frame=16 case=next_wide_dynamic_0 nnz=0 max_error=0
+PASS dynamic_frame=17 case=next_wide_dynamic_1 nnz=2104 max_error=0
+PASS dynamic_frame=18 case=next_wide_dynamic_2 nnz=16782 max_error=0
+PASS dynamic_frame=19 case=next_wide_dynamic_3 nnz=2127 max_error=0
+PASS dynamic_frame=20 case=next_wide_dynamic_4 nnz=0 max_error=0
+PASS dynamic_frame=21 case=next_wide_dynamic_5 nnz=1980 max_error=0
+PASS dynamic_frame=22 case=next_wide_dynamic_6 nnz=16744 max_error=0
+PASS dynamic_frame=23 case=next_wide_dynamic_7 nnz=2432 max_error=0
+PASS dynamic_frame=24 case=next_wide_dynamic_8 nnz=0 max_error=0
+PASS dynamic_frame=25 case=next_wide_dynamic_9 nnz=2400 max_error=0
+PASS dynamic_frame=26 case=next_wide_dynamic_10 nnz=16692 max_error=0
+PASS dynamic_frame=27 case=next_wide_dynamic_11 nnz=2268 max_error=0
+PASS dynamic_frame=28 case=next_wide_dynamic_12 nnz=0 max_error=0
+PASS dynamic_frame=29 case=next_wide_dynamic_13 nnz=1827 max_error=0
+PASS dynamic_frame=30 case=next_wide_dynamic_14 nnz=16729 max_error=0
+PASS dynamic_frame=31 case=next_wide_dynamic_15 nnz=2182 max_error=0
+PASS same_address_dynamic frames=32 (row_ptr/col_idx/values/B/C addresses unchanged)
+PASS case=alignment_probe_N4 M=17 K=23 N=4 nnz=399 max_error=2.38418579e-07 tolerance=0.00111186507
+PASS alignment_probe N=4 B_mod16=4 C_mod16=0 output_guards_relative_to_shifted_C=1
+PASS case=alignment_probe_N4 M=17 K=23 N=4 nnz=399 max_error=2.38418579e-07 tolerance=0.00111186507
+PASS alignment_probe N=4 B_mod16=0 C_mod16=4 output_guards_relative_to_shifted_C=1
+PASS case=alignment_probe_N4 M=17 K=23 N=4 nnz=399 max_error=2.38418579e-07 tolerance=0.00111186507
+PASS alignment_probe N=4 B_mod16=4 C_mod16=4 output_guards_relative_to_shifted_C=1
+PASS case=alignment_probe_N40 M=17 K=23 N=40 nnz=589 max_error=4.76837158e-07 tolerance=0.00117205185
+PASS alignment_probe N=40 B_mod16=4 C_mod16=0 output_guards_relative_to_shifted_C=1
+PASS case=alignment_probe_N40 M=17 K=23 N=40 nnz=589 max_error=4.76837158e-07 tolerance=0.00117205185
+PASS alignment_probe N=40 B_mod16=0 C_mod16=4 output_guards_relative_to_shifted_C=1
+PASS case=alignment_probe_N40 M=17 K=23 N=40 nnz=589 max_error=4.76837158e-07 tolerance=0.00117205185
+PASS alignment_probe N=40 B_mod16=4 C_mod16=4 output_guards_relative_to_shifted_C=1
+PASS case=alignment_probe_N128 M=17 K=23 N=128 nnz=404 max_error=3.57627869e-07 tolerance=0.00116271969
+PASS alignment_probe N=128 B_mod16=4 C_mod16=0 output_guards_relative_to_shifted_C=1
+PASS case=alignment_probe_N128 M=17 K=23 N=128 nnz=404 max_error=3.57627869e-07 tolerance=0.00116271969
+PASS alignment_probe N=128 B_mod16=0 C_mod16=4 output_guards_relative_to_shifted_C=1
+PASS case=alignment_probe_N128 M=17 K=23 N=128 nnz=404 max_error=3.57627869e-07 tolerance=0.00116271969
+PASS alignment_probe N=128 B_mod16=4 C_mod16=4 output_guards_relative_to_shifted_C=1
+PASS alignment_probes cases=9 (B-only/C-only/both +4 bytes; N=4/40/128)
+STREAM_PROBES N_A=65 N_B=33
+PASS case=stream_old_A_N65 M=37 K=43 N=65 nnz=1321 max_error=0 tolerance=0.00149023438
+PASS case=stream_old_B_N33 M=43 K=29 N=33 nnz=1002 max_error=0 tolerance=0.00133066406
+PASS delayed_nondefault_stream_dependency rounds=4 N_A=65 N_B=33
+PASS two_independent_nondefault_streams rounds=8 N_A=65 N_B=33; probe, not proof of every schedule
+PASS default_stream N_A=65 N_B=33
+STREAM_PROBES N_A=64 N_B=40
+PASS case=stream_old_A_N64 M=37 K=43 N=64 nnz=1116 max_error=0 tolerance=0.00145820313
+PASS case=stream_old_B_N40 M=43 K=29 N=40 nnz=1265 max_error=0 tolerance=0.00144199219
+PASS delayed_nondefault_stream_dependency rounds=4 N_A=64 N_B=40
+PASS two_independent_nondefault_streams rounds=8 N_A=64 N_B=40; probe, not proof of every schedule
+PASS default_stream N_A=64 N_B=40
+STREAM_PROBES N_A=512 N_B=777
+PASS case=stream_old_A_N512 M=37 K=43 N=512 nnz=1406 max_error=0 tolerance=0.00160566406
+PASS case=stream_old_B_N777 M=43 K=29 N=777 nnz=841 max_error=0 tolerance=0.00146054688
+PASS delayed_nondefault_stream_dependency rounds=4 N_A=512 N_B=777
+PASS two_independent_nondefault_streams rounds=8 N_A=512 N_B=777; probe, not proof of every schedule
+PASS default_stream N_A=512 N_B=777
+VALIDATION_PASS static_cases=63 dynamic_frames=32 default_suite=1
+PASS checker_selftest: correct/global-tolerance accepted; wrong/NaN/Inf/unwritten/both-guards rejected
+DEVICE name=Z200SM_80 warpSize=64 seed=1397771597 atol=0.001 rtol=0.0001
+PASS case=t01_n31_short.bin M=512 K=257 N=31 nnz=3584 max_error=1.1920929e-07 tolerance=0.00108048214
+PASS case=t02_n32_short.bin M=512 K=257 N=32 nnz=3584 max_error=1.1920929e-07 tolerance=0.0010885742
+PASS case=t03_n33_dense.bin M=385 K=263 N=33 nnz=49280 max_error=1.66893005e-06 tolerance=0.00135973032
+PASS case=t04_n127_dense.bin M=512 K=512 N=127 nnz=98304 max_error=3.09944153e-06 tolerance=0.00151167278
+PASS case=t05_n128_dense.bin M=512 K=512 N=128 nnz=98304 max_error=3.33786011e-06 tolerance=0.00155611625
+PASS case=t06_n129_dense.bin M=513 K=521 N=129 nnz=98496 max_error=2.38418579e-06 tolerance=0.00150448871
+PASS case=t07_n255_multitier.bin M=769 K=1024 N=255 nnz=58615 max_error=2.67028809e-05 tolerance=0.00245367794
+PASS case=t08_n256_multitier.bin M=769 K=1024 N=256 nnz=58615 max_error=2.38418579e-05 tolerance=0.00243402882
+PASS case=t09_n257_multitier.bin M=769 K=1024 N=257 nnz=58615 max_error=2.76565552e-05 tolerance=0.00236924286
+PASS case=t10_n384_short.bin M=1024 K=1024 N=384 nnz=8192 max_error=1.1920929e-07 tolerance=0.00112364165
+PASS case=t11_n384_dense.bin M=512 K=768 N=384 nnz=98304 max_error=2.62260437e-06 tolerance=0.00150357823
+PASS case=t12_n512_dense.bin M=768 K=1024 N=512 nnz=98304 max_error=2.2649765e-06 tolerance=0.00141657734
+PASS case=t13_n512_block_complete.bin M=512 K=512 N=512 nnz=65536 max_error=2.02655792e-06 tolerance=0.00141821909
+PASS case=t14_n768_multitier.bin M=513 K=769 N=768 nnz=39014 max_error=1.90734863e-05 tolerance=0.0023494854
+PASS case=t15_n1024_dense.bin M=384 K=768 N=1024 nnz=73728 max_error=3.09944153e-06 tolerance=0.00150910621
+PASS case=t16_n777_short.bin M=769 K=513 N=777 nnz=6152 max_error=1.1920929e-07 tolerance=0.00110881671
+PASS case=t17_n385_block_incomplete.bin M=259 K=389 N=385 nnz=36383 max_error=1.66893005e-06 tolerance=0.00144589071
+PASS case=t18_n256_block_complete.bin M=512 K=512 N=256 nnz=65536 max_error=1.90734863e-06 tolerance=0.00154744678
+PASS case=t19_n128_isolated_long.bin M=129 K=257 N=128 nnz=16771 max_error=9.6321106e-05 tolerance=0.00430765533
+PASS case=t20_n513_isolated_long.bin M=131 K=263 N=513 nnz=16777 max_error=9.44137573e-05 tolerance=0.00418133736
+VALIDATION_PASS static_cases=20 dynamic_frames=0 default_suite=0
+/root/private_data/cscc-p2-next-round-20261003-085852/versions/p4_control/precision-src
+-- The CXX compiler identification is GNU 11.4.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+-- Found Threads: TRUE  
+-- System architecture is x86_64
+-- The HIP compiler identification is Clang 15.0.0
+-- Detecting HIP compiler ABI info
+-- Detecting HIP compiler ABI info - done
+-- Check for working HIP compiler: /opt/dtk/llvm/bin/clang++ - skipped
+-- Detecting HIP compile features
+-- Detecting HIP compile features - done
+-- Configuring done (7.1s)
+-- Generating done (0.2s)
+-- Build files have been written to: /root/private_data/cscc-p2-next-round-20261003-085852/versions/p4_control/precision-build
+[ 66%] Building HIP object CMakeFiles/precision_bench.dir/solution_template.hip.o
+[ 66%] Building HIP object CMakeFiles/precision_bench.dir/precision_bench.hip.o
+/root/private_data/cscc-p2-next-round-20261003-085852/versions/p4_control/precision-src/solution_template.hip:122:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/cscc-p2-next-round-20261003-085852/versions/p4_control/precision-src/solution_template.hip:122:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/cscc-p2-next-round-20261003-085852/versions/p4_control/precision-src/solution_template.hip:122:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+1 warning generated when compiling for gfx906.
+1 warning generated when compiling for gfx926.
+1 warning generated when compiling for gfx928.
+/root/private_data/cscc-p2-next-round-20261003-085852/versions/p4_control/precision-src/solution_template.hip:122:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+1 warning generated when compiling for gfx936.
+/root/private_data/cscc-p2-next-round-20261003-085852/versions/p4_control/precision-src/solution_template.hip:122:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+1 warning generated when compiling for host.
+[100%] Linking HIP executable precision_bench
+[100%] Built target precision_bench
+# CMAKE generated file: DO NOT EDIT!
+# Generated by "Unix Makefiles" Generator, CMake Version 3.26
+
+# compile HIP with /opt/dtk/llvm/bin/clang++
+HIP_DEFINES = -D__HIP_ROCclr__=1
+
+HIP_INCLUDES = -I/root/private_data/cscc-p2-next-round-20261003-085852/versions/p4_control/precision-src
+
+HIP_FLAGS = -O3 -DNDEBUG -std=gnu++17 --offload-arch=gfx906 --offload-arch=gfx926 --offload-arch=gfx928 --offload-arch=gfx936 -mllvm -amdgpu-early-inline-all=true -mllvm -amdgpu-function-calls=false
+
+PUBLIC_PRECISION_PANEL
+PRECISION {"file":"/root/private_data/cscc-p2-next-round-20261003-085852/versions/p4_control/数据集/block_1024x1024x256_d25.bin","iters":50,"candidate_ms":0.122003279626,"baseline_ms":1.05244290829,"speedup":8.62634932036,"gflops":1122.67670524}
+PRECISION {"file":"/root/private_data/cscc-p2-next-round-20261003-085852/versions/p4_control/数据集/extreme_2048x2048x512_d1pct.bin","iters":50,"candidate_ms":0.13712733984,"baseline_ms":0.490483433008,"speedup":3.57684640846,"gflops":313.209838754}
+PRECISION {"file":"/root/private_data/cscc-p2-next-round-20261003-085852/versions/p4_control/数据集/longtail_1024x1024x256_d5.bin","iters":50,"candidate_ms":0.169252380729,"baseline_ms":1.91986298561,"speedup":11.34319634,"gflops":158.598277226}
+PRECISION {"file":"/root/private_data/cscc-p2-next-round-20261003-085852/versions/p4_control/数据集/misaligned_250x130x40_d30.bin","iters":50,"candidate_ms":0.0194080993533,"baseline_ms":0.0352001823485,"speedup":1.81368518924,"gflops":40.1894067936}
+PRECISION {"file":"/root/private_data/cscc-p2-next-round-20261003-085852/versions/p4_control/数据集/uniform_1024x1024x256_d50.bin","iters":50,"candidate_ms":0.580245196819,"baseline_ms":2.10977482796,"speedup":3.63600567402,"gflops":462.624175903}
+PRECISION {"file":"/root/private_data/cscc-p2-next-round-20261003-085852/versions/p4_control/数据集/uniform_2048x2048x512_d10.bin","iters":50,"candidate_ms":1.00936210155,"baseline_ms":4.74750375748,"speedup":4.7034693993,"gflops":425.512627568}
+CUSTOM_PRECISION_PANEL tuning
+PRECISION {"file":"/root/private_data/cscc-p2-next-round-20261003-085852/custom-data/tuning/t01_n31_short.bin","iters":50,"candidate_ms":0.00673916004598,"baseline_ms":0.00767997978255,"speedup":1.13960489588,"gflops":32.9726551208}
+PRECISION {"file":"/root/private_data/cscc-p2-next-round-20261003-085852/custom-data/tuning/t02_n32_short.bin","iters":50,"candidate_ms":0.00546238012612,"baseline_ms":0.00799036026001,"speedup":1.46279828125,"gflops":41.9919512564}
+PRECISION {"file":"/root/private_data/cscc-p2-next-round-20261003-085852/custom-data/tuning/t03_n33_dense.bin","iters":50,"candidate_ms":0.0882524177432,"baseline_ms":0.0946267768741,"speedup":1.07222871955,"gflops":36.8542877711}
+PRECISION {"file":"/root/private_data/cscc-p2-next-round-20261003-085852/custom-data/tuning/t04_n127_dense.bin","iters":50,"candidate_ms":0.166484713554,"baseline_ms":0.287745058537,"speedup":1.72835723108,"gflops":149.979030909}
+PRECISION {"file":"/root/private_data/cscc-p2-next-round-20261003-085852/custom-data/tuning/t05_n128_dense.bin","iters":50,"candidate_ms":0.0566423796117,"baseline_ms":0.290344685316,"speedup":5.12592668787,"gflops":444.293198353}
+PRECISION {"file":"/root/private_data/cscc-p2-next-round-20261003-085852/custom-data/tuning/t06_n129_dense.bin","iters":50,"candidate_ms":0.166731536388,"baseline_ms":0.359462887049,"speedup":2.15593819163,"gflops":152.412486267}
+PRECISION {"file":"/root/private_data/cscc-p2-next-round-20261003-085852/custom-data/tuning/t07_n255_multitier.bin","iters":50,"candidate_ms":1.57210040092,"baseline_ms":6.01434612274,"speedup":3.82567558612,"gflops":19.0151023322}
+PRECISION {"file":"/root/private_data/cscc-p2-next-round-20261003-085852/custom-data/tuning/t08_n256_multitier.bin","iters":50,"candidate_ms":0.417406886816,"baseline_ms":5.81477212906,"speedup":13.9307048176,"gflops":71.8983824846}
+PRECISION {"file":"/root/private_data/cscc-p2-next-round-20261003-085852/custom-data/tuning/t09_n257_multitier.bin","iters":50,"candidate_ms":4.68331766129,"baseline_ms":7.03727865219,"speedup":1.50262680458,"gflops":6.43306992585}
+PRECISION {"file":"/root/private_data/cscc-p2-next-round-20261003-085852/custom-data/tuning/t10_n384_short.bin","iters":50,"candidate_ms":0.0274623613805,"baseline_ms":0.0546207390726,"speedup":1.98893089767,"gflops":229.093773578}
+PRECISION {"file":"/root/private_data/cscc-p2-next-round-20261003-085852/custom-data/tuning/t11_n384_dense.bin","iters":50,"candidate_ms":0.452763676643,"baseline_ms":0.850109934807,"speedup":1.8776018896,"gflops":166.748076082}
+PRECISION {"file":"/root/private_data/cscc-p2-next-round-20261003-085852/custom-data/tuning/t12_n512_dense.bin","iters":50,"candidate_ms":0.346729189157,"baseline_ms":1.03588986397,"speedup":2.98760501383,"gflops":290.32253167}
+PRECISION {"file":"/root/private_data/cscc-p2-next-round-20261003-085852/custom-data/tuning/t13_n512_block_complete.bin","iters":50,"candidate_ms":0.290326029062,"baseline_ms":0.718549489975,"speedup":2.47497440135,"gflops":231.150008205}
+PRECISION {"file":"/root/private_data/cscc-p2-next-round-20261003-085852/custom-data/tuning/t14_n768_multitier.bin","iters":50,"candidate_ms":4.58071517944,"baseline_ms":17.4627094269,"speedup":3.81222336312,"gflops":13.0821283692}
+PRECISION {"file":"/root/private_data/cscc-p2-next-round-20261003-085852/custom-data/tuning/t15_n1024_dense.bin","iters":50,"candidate_ms":0.62367939949,"baseline_ms":3.38480949402,"speedup":5.42716257228,"gflops":242.103465536}
+PRECISION {"file":"/root/private_data/cscc-p2-next-round-20261003-085852/custom-data/tuning/t16_n777_short.bin","iters":50,"candidate_ms":0.0348319411278,"baseline_ms":0.101155117154,"speedup":2.90409072475,"gflops":274.466701839}
+PRECISION {"file":"/root/private_data/cscc-p2-next-round-20261003-085852/custom-data/tuning/t17_n385_block_incomplete.bin","iters":50,"candidate_ms":0.332543760538,"baseline_ms":0.686786830425,"speedup":2.06525249283,"gflops":84.2442809772}
+PRECISION {"file":"/root/private_data/cscc-p2-next-round-20261003-085852/custom-data/tuning/t18_n256_block_complete.bin","iters":50,"candidate_ms":0.0316927805543,"baseline_ms":0.371641278267,"speedup":11.7263702259,"gflops":1058.74055268}
+PRECISION {"file":"/root/private_data/cscc-p2-next-round-20261003-085852/custom-data/tuning/t19_n128_isolated_long.bin","iters":50,"candidate_ms":2.9648809433,"baseline_ms":22.1070537567,"speedup":7.45630404036,"gflops":1.44807703315}
+PRECISION {"file":"/root/private_data/cscc-p2-next-round-20261003-085852/custom-data/tuning/t20_n513_isolated_long.bin","iters":50,"candidate_ms":36.6900062561,"baseline_ms":93.1638259888,"speedup":2.53921532034,"gflops":0.469152332105}
+4408483f08a7f928b860cf7d72c9126ba8e6646aa555944fb514d5774262e51d 测试代码/ns_spmm.h
+55836285e19014db9b88190a81b72cb7b712f8646610637ec6b67e330d94c965 测试代码/test_spmm.hip
+9f78e1efc05e670a8efa37a3eb37a6c899946dc23a06163fc9d3ee153bd51b7b 测试代码/run_all.sh
+79b24bf242410d2e4edaa7f1e87b2f4e9756b1e5da226dc18602c0bceca65cf2 数据集/uniform_1024x1024x256_d50.bin
+1a58d61d8fbade2f08eac028f06011e233f3c4ff75348174b06092a66f85f09e 数据集/misaligned_250x130x40_d30.bin
+543179179c727394c5f71840ff4353010acb01976a77f803f9d0197f663bbaf6 数据集/extreme_2048x2048x512_d1pct.bin
+9f3bc49a6b69526bfaa22c37d35621a602f911a7b0e0a8f17c3bd23f9428ba7f 数据集/generate_dataset.py
+a84236ee618ecb3de24e9d61df08c7d8d13a7ecc85a84a1b7ed6863628559c41 数据集/uniform_2048x2048x512_d10.bin
+ac5f096e011df7e53d60af3a0641880453723b117bbe3d93c44ba95384a268d1 数据集/longtail_1024x1024x256_d5.bin
+526e73762c66c7a8f01eac3eb0b3dfe30663c0f4714556c13f0c50fe164c73fa 数据集/block_1024x1024x256_d25.bin
+65ceb7c15d04b0ed2632489d0c6f8d8f99e3aa72d772b5094254890b92cae74b 数据集/dynamic/frame_07.bin
+788f2bf222cd335f99dc69831f311adc7ce05acba6627eb163b13d19428ef3fb 数据集/dynamic/frame_06.bin
+a78ab9f6e1486ef3b1fe9342e51108c3457ba42bf38d4613d8157528256dfc4a 数据集/dynamic/frame_04.bin
+c9e6002774443daba7846d21ee9daa4fe514cc25edfa773de95f4c06b8ba0a8f 数据集/dynamic/frame_05.bin
+48e4066cf2df1dcda507e017c8e37a16f9d3f120d75940406f925f330be3e672 数据集/dynamic/frame_01.bin
+b9af4bf3d8fac782d9891136edc7ce0dc9a9b99524149ebc720a38cc4da23d44 数据集/dynamic/frame_00.bin
+b42a5ab65d13a533401dfc8a08b6de4f6645c427bdfcb47a4e97309b4d7b822d 数据集/dynamic/frame_02.bin
+55d14068e895e59f6c471c3cc8dad529024ceb09bdd03b1b63ab910b3f4226d3 数据集/dynamic/frame_03.bin
+MANIFEST PASS
