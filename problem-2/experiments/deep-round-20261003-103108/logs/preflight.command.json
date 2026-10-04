@@ -1,0 +1,9 @@
+{
+  "command": [
+    "dcu-run",
+    "set -e\npwd\nrocm-smi\n/root/private_data/cscc-problem2-20261003-113747/bin/device_probe_limits\nhipcc --version\ncmake --version\nls -ld /root/private_data/cscc-p2-next-round-20261003-085852 /root/private_data/cscc-problem2-20261003-113747/package\nsha256sum /root/private_data/cscc-p2-next-round-20261003-085852/best/solution_template.hip /root/private_data/cscc-p2-next-round-20261003-085852/best/CMakeLists.txt\nfor name in rocprof rocprofv2 rocprofiler rocscope llvm-objcopy llvm-objdump clang-offload-bundler rocm-smi; do command -v \"$name\" || true; done\nps -eo pid,comm,args | head -15"
+  ],
+  "started_utc": "2026-10-03T10:40:09.379393+00:00",
+  "exit_code": 0,
+  "finished_utc": "2026-10-03T10:40:11.429659+00:00"
+}

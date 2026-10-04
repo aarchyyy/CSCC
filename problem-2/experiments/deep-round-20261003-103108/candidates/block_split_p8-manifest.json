@@ -1,0 +1,22 @@
+{
+  "control_sha256": "9ce92a56bc4fe9202508806f60088de052849bd2d506d3fa1f5125014d956f38",
+  "candidate_sha256": "962b0bcd83b9c6687b9628b1187636d92dca6dd604f3b531c817ec4ba359f503",
+  "candidate_file": "block_split_p8.hip",
+  "diff_sha256": "05a748db3d797befbdea59c7990816f69256dae699263c42bfa17be67046c388",
+  "guard": {
+    "min_max_length": 1024,
+    "min_max_to_second_ratio": 4,
+    "product_type": "int64_t"
+  },
+  "segments": 8,
+  "arithmetic_change": "only exceptional row; contiguous partial sums, fixed segment-index accumulation",
+  "extra_kernels": 0,
+  "allocations": 0,
+  "input_cache": false,
+  "shared_arrays_bytes": {
+    "regs2": 2080,
+    "regs8": 8224,
+    "vector4": 4128
+  },
+  "validation_status": "source review only; not compiled or run"
+}

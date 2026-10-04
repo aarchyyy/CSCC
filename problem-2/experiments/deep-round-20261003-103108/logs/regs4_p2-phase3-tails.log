@@ -1,0 +1,123 @@
+Sat Oct  3 04:29:39 PM UTC 2026
+
+============================ System Management Interface =============================
+======================================================================================
+DCU     Temp     AvgPwr     Perf     PwrCap     VRAM%      DCU%      Mode     
+0       47.0C    20.0W      auto     450.0W     0%         0.0%      Normal   
+======================================================================================
+=================================== End of SMI Log ===================================
+
+VERSION regs4_p2 PANEL diagnostics/tails ITERS 50
+98ea7f07be5ab3c5ec6557fb5a867f8095d4be8ae1c123ac82a980ee005a4afe  /root/private_data/cscc-p2-deep-round-20261003-103108/versions/regs4_p2/测试代码/solution_template.hip
+PASS checker_selftest: correct/global-tolerance accepted; wrong/NaN/Inf/unwritten/both-guards rejected
+DEVICE name=Z200SM_80 warpSize=64 seed=1397771597 atol=0.001 rtol=0.0001
+PASS case=tail128_dense_s1_n127.bin M=384 K=512 N=127 nnz=73728 max_error=2.38418579e-06 tolerance=0.00147543912
+PASS case=tail128_dense_s1_n128.bin M=384 K=512 N=128 nnz=73728 max_error=2.38418579e-06 tolerance=0.00147543912
+PASS case=tail128_dense_s1_n129.bin M=384 K=512 N=129 nnz=73728 max_error=2.38418579e-06 tolerance=0.00147543912
+PASS case=tail128_dense_s2_n127.bin M=384 K=512 N=127 nnz=73728 max_error=2.38418579e-06 tolerance=0.00149518404
+PASS case=tail128_dense_s2_n128.bin M=384 K=512 N=128 nnz=73728 max_error=2.38418579e-06 tolerance=0.00149518404
+PASS case=tail128_dense_s2_n129.bin M=384 K=512 N=129 nnz=73728 max_error=2.38418579e-06 tolerance=0.00149518404
+PASS case=tail128_multitier_s1_n127.bin M=384 K=512 N=127 nnz=28283 max_error=1.52587891e-05 tolerance=0.00253446846
+PASS case=tail128_multitier_s1_n128.bin M=384 K=512 N=128 nnz=28283 max_error=1.52587891e-05 tolerance=0.00253446846
+PASS case=tail128_multitier_s1_n129.bin M=384 K=512 N=129 nnz=28283 max_error=1.52587891e-05 tolerance=0.00253446846
+PASS case=tail128_multitier_s2_n127.bin M=384 K=512 N=127 nnz=28283 max_error=1.71661377e-05 tolerance=0.00216619701
+PASS case=tail128_multitier_s2_n128.bin M=384 K=512 N=128 nnz=28283 max_error=1.71661377e-05 tolerance=0.00216619701
+PASS case=tail128_multitier_s2_n129.bin M=384 K=512 N=129 nnz=28283 max_error=1.71661377e-05 tolerance=0.00216619701
+PASS case=tail128_short_s1_n127.bin M=384 K=512 N=127 nnz=3072 max_error=1.1920929e-07 tolerance=0.00110438843
+PASS case=tail128_short_s1_n128.bin M=384 K=512 N=128 nnz=3072 max_error=1.1920929e-07 tolerance=0.00110438843
+PASS case=tail128_short_s1_n129.bin M=384 K=512 N=129 nnz=3072 max_error=1.1920929e-07 tolerance=0.00110438843
+PASS case=tail128_short_s2_n127.bin M=384 K=512 N=127 nnz=3072 max_error=1.1920929e-07 tolerance=0.00109967264
+PASS case=tail128_short_s2_n128.bin M=384 K=512 N=128 nnz=3072 max_error=1.1920929e-07 tolerance=0.00109967264
+PASS case=tail128_short_s2_n129.bin M=384 K=512 N=129 nnz=3072 max_error=1.1920929e-07 tolerance=0.00109967264
+PASS case=tail256_dense_s1_n255.bin M=384 K=512 N=255 nnz=73728 max_error=2.38418579e-06 tolerance=0.00152129421
+PASS case=tail256_dense_s1_n256.bin M=384 K=512 N=256 nnz=73728 max_error=2.38418579e-06 tolerance=0.00152129421
+PASS case=tail256_dense_s1_n257.bin M=384 K=512 N=257 nnz=73728 max_error=2.38418579e-06 tolerance=0.00152129421
+PASS case=tail256_dense_s2_n255.bin M=384 K=512 N=255 nnz=73728 max_error=3.09944153e-06 tolerance=0.00155693069
+PASS case=tail256_dense_s2_n256.bin M=384 K=512 N=256 nnz=73728 max_error=3.09944153e-06 tolerance=0.00155693069
+PASS case=tail256_dense_s2_n257.bin M=384 K=512 N=257 nnz=73728 max_error=3.09944153e-06 tolerance=0.00155693069
+PASS case=tail256_multitier_s1_n255.bin M=384 K=512 N=255 nnz=28283 max_error=1.90734863e-05 tolerance=0.00230828972
+PASS case=tail256_multitier_s1_n256.bin M=384 K=512 N=256 nnz=28283 max_error=1.90734863e-05 tolerance=0.00230828972
+PASS case=tail256_multitier_s1_n257.bin M=384 K=512 N=257 nnz=28283 max_error=1.90734863e-05 tolerance=0.00230828972
+PASS case=tail256_multitier_s2_n255.bin M=384 K=512 N=255 nnz=28283 max_error=1.8119812e-05 tolerance=0.00236797762
+PASS case=tail256_multitier_s2_n256.bin M=384 K=512 N=256 nnz=28283 max_error=1.8119812e-05 tolerance=0.00236797762
+PASS case=tail256_multitier_s2_n257.bin M=384 K=512 N=257 nnz=28283 max_error=1.8119812e-05 tolerance=0.00236797762
+PASS case=tail256_short_s1_n255.bin M=384 K=512 N=255 nnz=3072 max_error=1.49011612e-07 tolerance=0.00110140449
+PASS case=tail256_short_s1_n256.bin M=384 K=512 N=256 nnz=3072 max_error=1.49011612e-07 tolerance=0.00110140449
+PASS case=tail256_short_s1_n257.bin M=384 K=512 N=257 nnz=3072 max_error=1.49011612e-07 tolerance=0.00110140449
+PASS case=tail256_short_s2_n255.bin M=384 K=512 N=255 nnz=3072 max_error=1.1920929e-07 tolerance=0.00110871273
+PASS case=tail256_short_s2_n256.bin M=384 K=512 N=256 nnz=3072 max_error=1.1920929e-07 tolerance=0.00110871273
+PASS case=tail256_short_s2_n257.bin M=384 K=512 N=257 nnz=3072 max_error=1.1920929e-07 tolerance=0.00110871273
+PASS case=tail512_dense_s1_n511.bin M=384 K=512 N=511 nnz=73728 max_error=3.09944153e-06 tolerance=0.00152740664
+PASS case=tail512_dense_s1_n512.bin M=384 K=512 N=512 nnz=73728 max_error=3.09944153e-06 tolerance=0.00152740664
+PASS case=tail512_dense_s1_n513.bin M=384 K=512 N=513 nnz=73728 max_error=3.09944153e-06 tolerance=0.00152740664
+PASS case=tail512_dense_s2_n511.bin M=384 K=512 N=511 nnz=73728 max_error=3.33786011e-06 tolerance=0.00152533646
+PASS case=tail512_dense_s2_n512.bin M=384 K=512 N=512 nnz=73728 max_error=3.33786011e-06 tolerance=0.00152533646
+PASS case=tail512_dense_s2_n513.bin M=384 K=512 N=513 nnz=73728 max_error=3.33786011e-06 tolerance=0.00152533646
+PASS case=tail512_multitier_s1_n511.bin M=384 K=512 N=511 nnz=28283 max_error=2.62260437e-05 tolerance=0.00243441572
+PASS case=tail512_multitier_s1_n512.bin M=384 K=512 N=512 nnz=28283 max_error=2.62260437e-05 tolerance=0.00243441572
+PASS case=tail512_multitier_s1_n513.bin M=384 K=512 N=513 nnz=28283 max_error=2.62260437e-05 tolerance=0.00243441572
+PASS case=tail512_multitier_s2_n511.bin M=384 K=512 N=511 nnz=28283 max_error=2.28881836e-05 tolerance=0.00255711451
+PASS case=tail512_multitier_s2_n512.bin M=384 K=512 N=512 nnz=28283 max_error=2.28881836e-05 tolerance=0.00255711451
+PASS case=tail512_multitier_s2_n513.bin M=384 K=512 N=513 nnz=28283 max_error=2.28881836e-05 tolerance=0.00255711451
+PASS case=tail512_short_s1_n511.bin M=384 K=512 N=511 nnz=3072 max_error=1.1920929e-07 tolerance=0.00110915641
+PASS case=tail512_short_s1_n512.bin M=384 K=512 N=512 nnz=3072 max_error=1.1920929e-07 tolerance=0.00110915641
+PASS case=tail512_short_s1_n513.bin M=384 K=512 N=513 nnz=3072 max_error=1.1920929e-07 tolerance=0.00110915641
+PASS case=tail512_short_s2_n511.bin M=384 K=512 N=511 nnz=3072 max_error=1.1920929e-07 tolerance=0.00110500906
+PASS case=tail512_short_s2_n512.bin M=384 K=512 N=512 nnz=3072 max_error=1.1920929e-07 tolerance=0.00110500906
+PASS case=tail512_short_s2_n513.bin M=384 K=512 N=513 nnz=3072 max_error=1.1920929e-07 tolerance=0.00110500906
+VALIDATION_PASS static_cases=54 dynamic_frames=0 default_suite=0
+CUSTOM_PRECISION_PANEL diagnostics/tails
+PRECISION {"file":"/root/private_data/cscc-p2-deep-round-20261003-103108/data/diagnostics/tails/tail128_dense_s1_n127.bin","iters":50,"candidate_ms":0.0798283219337,"baseline_ms":0.2930085361,"speedup":3.67048347006,"gflops":234.589824092}
+PRECISION {"file":"/root/private_data/cscc-p2-deep-round-20261003-103108/data/diagnostics/tails/tail128_dense_s1_n128.bin","iters":50,"candidate_ms":0.0503712780774,"baseline_ms":0.282780349255,"speedup":5.6139204731,"gflops":374.704965219}
+PRECISION {"file":"/root/private_data/cscc-p2-deep-round-20261003-103108/data/diagnostics/tails/tail128_dense_s1_n129.bin","iters":50,"candidate_ms":0.0864587575197,"baseline_ms":0.35954734683,"speedup":4.15859951201,"gflops":220.010378887}
+PRECISION {"file":"/root/private_data/cscc-p2-deep-round-20261003-103108/data/diagnostics/tails/tail128_dense_s2_n127.bin","iters":50,"candidate_ms":0.0804806649685,"baseline_ms":0.292511284351,"speedup":3.63455352246,"gflops":232.688335855}
+PRECISION {"file":"/root/private_data/cscc-p2-deep-round-20261003-103108/data/diagnostics/tails/tail128_dense_s2_n128.bin","iters":50,"candidate_ms":0.050749078393,"baseline_ms":0.288897693157,"speedup":5.69266875982,"gflops":371.915482954}
+PRECISION {"file":"/root/private_data/cscc-p2-deep-round-20261003-103108/data/diagnostics/tails/tail128_dense_s2_n129.bin","iters":50,"candidate_ms":0.0864132940769,"baseline_ms":0.363586008549,"speedup":4.2075239977,"gflops":220.126129934}
+PRECISION {"file":"/root/private_data/cscc-p2-deep-round-20261003-103108/data/diagnostics/tails/tail128_multitier_s1_n127.bin","iters":50,"candidate_ms":0.75203615427,"baseline_ms":2.92579936981,"speedup":3.89050360571,"gflops":9.55257531065}
+PRECISION {"file":"/root/private_data/cscc-p2-deep-round-20261003-103108/data/diagnostics/tails/tail128_multitier_s1_n128.bin","iters":50,"candidate_ms":0.389520943165,"baseline_ms":2.87935161591,"speedup":7.39203287123,"gflops":18.588083971}
+PRECISION {"file":"/root/private_data/cscc-p2-deep-round-20261003-103108/data/diagnostics/tails/tail128_multitier_s1_n129.bin","iters":50,"candidate_ms":0.753739535809,"baseline_ms":3.59384799004,"speedup":4.7680237261,"gflops":9.6810816646}
+PRECISION {"file":"/root/private_data/cscc-p2-deep-round-20261003-103108/data/diagnostics/tails/tail128_multitier_s2_n127.bin","iters":50,"candidate_ms":0.751596450806,"baseline_ms":2.96496725082,"speedup":3.94489256521,"gflops":9.55816381557}
+PRECISION {"file":"/root/private_data/cscc-p2-deep-round-20261003-103108/data/diagnostics/tails/tail128_multitier_s2_n128.bin","iters":50,"candidate_ms":0.409324496984,"baseline_ms":2.90125203133,"speedup":7.08790226996,"gflops":17.68877273}
+PRECISION {"file":"/root/private_data/cscc-p2-deep-round-20261003-103108/data/diagnostics/tails/tail128_multitier_s2_n129.bin","iters":50,"candidate_ms":0.75336587429,"baseline_ms":3.64203858376,"speedup":4.83435566707,"gflops":9.68588337887}
+PRECISION {"file":"/root/private_data/cscc-p2-deep-round-20261003-103108/data/diagnostics/tails/tail128_short_s1_n127.bin","iters":50,"candidate_ms":0.00903038028628,"baseline_ms":0.0170815810561,"speedup":1.89156829664,"gflops":86.4069923152}
+PRECISION {"file":"/root/private_data/cscc-p2-deep-round-20261003-103108/data/diagnostics/tails/tail128_short_s1_n128.bin","iters":50,"candidate_ms":0.00900478009135,"baseline_ms":0.0169599801302,"speedup":1.88344190065,"gflops":87.3349478857}
+PRECISION {"file":"/root/private_data/cscc-p2-deep-round-20261003-103108/data/diagnostics/tails/tail128_short_s1_n129.bin","iters":50,"candidate_ms":0.00833600014448,"baseline_ms":0.0196447800845,"speedup":2.35661945106,"gflops":95.0786931697}
+PRECISION {"file":"/root/private_data/cscc-p2-deep-round-20261003-103108/data/diagnostics/tails/tail128_short_s2_n127.bin","iters":50,"candidate_ms":0.00831359997392,"baseline_ms":0.0171199794859,"speedup":2.05927390536,"gflops":93.8568132275}
+PRECISION {"file":"/root/private_data/cscc-p2-deep-round-20261003-103108/data/diagnostics/tails/tail128_short_s2_n128.bin","iters":50,"candidate_ms":0.00837120041251,"baseline_ms":0.0177855808288,"speedup":2.12461534217,"gflops":93.9449494991}
+PRECISION {"file":"/root/private_data/cscc-p2-deep-round-20261003-103108/data/diagnostics/tails/tail128_short_s2_n129.bin","iters":50,"candidate_ms":0.00832320004702,"baseline_ms":0.0203743800521,"speedup":2.44790224157,"gflops":95.2249129569}
+PRECISION {"file":"/root/private_data/cscc-p2-deep-round-20261003-103108/data/diagnostics/tails/tail256_dense_s1_n255.bin","iters":50,"candidate_ms":0.105823919177,"baseline_ms":0.571727573872,"speedup":5.40263088267,"gflops":355.319291635}
+PRECISION {"file":"/root/private_data/cscc-p2-deep-round-20261003-103108/data/diagnostics/tails/tail256_dense_s1_n256.bin","iters":50,"candidate_ms":0.0771487355232,"baseline_ms":0.562588393688,"speedup":7.29225683185,"gflops":489.298181545}
+PRECISION {"file":"/root/private_data/cscc-p2-deep-round-20261003-103108/data/diagnostics/tails/tail256_dense_s1_n257.bin","iters":50,"candidate_ms":0.450198173523,"baseline_ms":0.642982125282,"speedup":1.42822019968,"gflops":84.1766897974}
+PRECISION {"file":"/root/private_data/cscc-p2-deep-round-20261003-103108/data/diagnostics/tails/tail256_dense_s2_n255.bin","iters":50,"candidate_ms":0.10585590452,"baseline_ms":0.573433220387,"speedup":5.41711133629,"gflops":355.211928618}
+PRECISION {"file":"/root/private_data/cscc-p2-deep-round-20261003-103108/data/diagnostics/tails/tail256_dense_s2_n256.bin","iters":50,"candidate_ms":0.0770911425352,"baseline_ms":0.564041137695,"speedup":7.31654920587,"gflops":489.663724763}
+PRECISION {"file":"/root/private_data/cscc-p2-deep-round-20261003-103108/data/diagnostics/tails/tail256_dense_s2_n257.bin","iters":50,"candidate_ms":0.449871659279,"baseline_ms":0.642226815224,"speedup":1.42757784799,"gflops":84.2377847512}
+PRECISION {"file":"/root/private_data/cscc-p2-deep-round-20261003-103108/data/diagnostics/tails/tail256_multitier_s1_n255.bin","iters":50,"candidate_ms":0.769096970558,"baseline_ms":5.88284301758,"speedup":7.6490263813,"gflops":18.7548911934}
+PRECISION {"file":"/root/private_data/cscc-p2-deep-round-20261003-103108/data/diagnostics/tails/tail256_multitier_s1_n256.bin","iters":50,"candidate_ms":0.394060492516,"baseline_ms":5.77329778671,"speedup":14.6507906689,"gflops":36.7479010838}
+PRECISION {"file":"/root/private_data/cscc-p2-deep-round-20261003-103108/data/diagnostics/tails/tail256_multitier_s1_n257.bin","iters":50,"candidate_ms":4.62740707397,"baseline_ms":6.54321718216,"speedup":1.41401373978,"gflops":3.14159998626}
+PRECISION {"file":"/root/private_data/cscc-p2-deep-round-20261003-103108/data/diagnostics/tails/tail256_multitier_s2_n255.bin","iters":50,"candidate_ms":0.755816936493,"baseline_ms":5.87261676788,"speedup":7.76989305788,"gflops":19.0844228325}
+PRECISION {"file":"/root/private_data/cscc-p2-deep-round-20261003-103108/data/diagnostics/tails/tail256_multitier_s2_n256.bin","iters":50,"candidate_ms":0.401910096407,"baseline_ms":5.7383055687,"speedup":14.2775850122,"gflops":36.0301871724}
+PRECISION {"file":"/root/private_data/cscc-p2-deep-round-20261003-103108/data/diagnostics/tails/tail256_multitier_s2_n257.bin","iters":50,"candidate_ms":4.62150621414,"baseline_ms":6.5352678299,"speedup":1.41409911122,"gflops":3.14561126317}
+PRECISION {"file":"/root/private_data/cscc-p2-deep-round-20261003-103108/data/diagnostics/tails/tail256_short_s1_n255.bin","iters":50,"candidate_ms":0.00868159998208,"baseline_ms":0.0298303794116,"speedup":3.43604629022,"gflops":180.464430892}
+PRECISION {"file":"/root/private_data/cscc-p2-deep-round-20261003-103108/data/diagnostics/tails/tail256_short_s1_n256.bin","iters":50,"candidate_ms":0.00847360026091,"baseline_ms":0.0294111799449,"speedup":3.4709189765,"gflops":185.619329632}
+PRECISION {"file":"/root/private_data/cscc-p2-deep-round-20261003-103108/data/diagnostics/tails/tail256_short_s1_n257.bin","iters":50,"candidate_ms":0.0237503796816,"baseline_ms":0.0335711613297,"speedup":1.41349998526,"gflops":66.483484524}
+PRECISION {"file":"/root/private_data/cscc-p2-deep-round-20261003-103108/data/diagnostics/tails/tail256_short_s2_n255.bin","iters":50,"candidate_ms":0.00871999934316,"baseline_ms":0.0312895812094,"speedup":3.58825499614,"gflops":179.669738304}
+PRECISION {"file":"/root/private_data/cscc-p2-deep-round-20261003-103108/data/diagnostics/tails/tail256_short_s2_n256.bin","iters":50,"candidate_ms":0.00870078057051,"baseline_ms":0.0311007816344,"speedup":3.57448178154,"gflops":180.772746451}
+PRECISION {"file":"/root/private_data/cscc-p2-deep-round-20261003-103108/data/diagnostics/tails/tail256_short_s2_n257.bin","iters":50,"candidate_ms":0.0236959606409,"baseline_ms":0.0338431820273,"speedup":1.42822578667,"gflops":66.6361674012}
+PRECISION {"file":"/root/private_data/cscc-p2-deep-round-20261003-103108/data/diagnostics/tails/tail512_dense_s1_n511.bin","iters":50,"candidate_ms":0.462885975838,"baseline_ms":1.14333987236,"speedup":2.47002487014,"gflops":162.783104119}
+PRECISION {"file":"/root/private_data/cscc-p2-deep-round-20261003-103108/data/diagnostics/tails/tail512_dense_s1_n512.bin","iters":50,"candidate_ms":0.464085996151,"baseline_ms":1.16806936264,"speedup":2.51692438972,"gflops":162.679918434}
+PRECISION {"file":"/root/private_data/cscc-p2-deep-round-20261003-103108/data/diagnostics/tails/tail512_dense_s1_n513.bin","iters":50,"candidate_ms":0.462825208902,"baseline_ms":1.21418452263,"speedup":2.62341916403,"gflops":163.44167635}
+PRECISION {"file":"/root/private_data/cscc-p2-deep-round-20261003-103108/data/diagnostics/tails/tail512_dense_s2_n511.bin","iters":50,"candidate_ms":0.462338805199,"baseline_ms":1.14116704464,"speedup":2.46824846154,"gflops":162.975755339}
+PRECISION {"file":"/root/private_data/cscc-p2-deep-round-20261003-103108/data/diagnostics/tails/tail512_dense_s2_n512.bin","iters":50,"candidate_ms":0.463903605938,"baseline_ms":1.16768848896,"speedup":2.51709293486,"gflops":162.743878327}
+PRECISION {"file":"/root/private_data/cscc-p2-deep-round-20261003-103108/data/diagnostics/tails/tail512_dense_s2_n513.bin","iters":50,"candidate_ms":0.463561207056,"baseline_ms":1.2092757225,"speedup":2.60866462529,"gflops":163.182179286}
+PRECISION {"file":"/root/private_data/cscc-p2-deep-round-20261003-103108/data/diagnostics/tails/tail512_multitier_s1_n511.bin","iters":50,"candidate_ms":4.60164070129,"baseline_ms":11.725944519,"speedup":2.54820949314,"gflops":6.28150433211}
+PRECISION {"file":"/root/private_data/cscc-p2-deep-round-20261003-103108/data/diagnostics/tails/tail512_multitier_s1_n512.bin","iters":50,"candidate_ms":4.5290555954,"baseline_ms":11.3965921402,"speedup":2.5163286032,"gflops":6.3946647132}
+PRECISION {"file":"/root/private_data/cscc-p2-deep-round-20261003-103108/data/diagnostics/tails/tail512_multitier_s1_n513.bin","iters":50,"candidate_ms":4.60129833221,"baseline_ms":12.4022035599,"speedup":2.69537045078,"gflops":6.30655869384}
+PRECISION {"file":"/root/private_data/cscc-p2-deep-round-20261003-103108/data/diagnostics/tails/tail512_multitier_s2_n511.bin","iters":50,"candidate_ms":4.67199230194,"baseline_ms":11.795044899,"speedup":2.52462849609,"gflops":6.18691644419}
+PRECISION {"file":"/root/private_data/cscc-p2-deep-round-20261003-103108/data/diagnostics/tails/tail512_multitier_s2_n512.bin","iters":50,"candidate_ms":4.58745193481,"baseline_ms":11.4841175079,"speedup":2.50337609442,"gflops":6.31326331295}
+PRECISION {"file":"/root/private_data/cscc-p2-deep-round-20261003-103108/data/diagnostics/tails/tail512_multitier_s2_n513.bin","iters":50,"candidate_ms":4.63509654999,"baseline_ms":12.4395828247,"speedup":2.68378073478,"gflops":6.26057250093}
+PRECISION {"file":"/root/private_data/cscc-p2-deep-round-20261003-103108/data/diagnostics/tails/tail512_short_s1_n511.bin","iters":50,"candidate_ms":0.0243263784796,"baseline_ms":0.0562879405916,"speedup":2.31386437726,"gflops":129.060887655}
+PRECISION {"file":"/root/private_data/cscc-p2-deep-round-20261003-103108/data/diagnostics/tails/tail512_short_s1_n512.bin","iters":50,"candidate_ms":0.0252799801528,"baseline_ms":0.0596031397581,"speedup":2.35772098703,"gflops":124.435540731}
+PRECISION {"file":"/root/private_data/cscc-p2-deep-round-20261003-103108/data/diagnostics/tails/tail512_short_s1_n513.bin","iters":50,"candidate_ms":0.0243903808296,"baseline_ms":0.0622943602502,"speedup":2.55405443177,"gflops":129.226026523}
+PRECISION {"file":"/root/private_data/cscc-p2-deep-round-20261003-103108/data/diagnostics/tails/tail512_short_s2_n511.bin","iters":50,"candidate_ms":0.0241695810109,"baseline_ms":0.0597887411714,"speedup":2.47371856154,"gflops":129.898155809}
+PRECISION {"file":"/root/private_data/cscc-p2-deep-round-20261003-103108/data/diagnostics/tails/tail512_short_s2_n512.bin","iters":50,"candidate_ms":0.0253279805183,"baseline_ms":0.0609151422977,"speedup":2.40505326722,"gflops":124.199716504}
+PRECISION {"file":"/root/private_data/cscc-p2-deep-round-20261003-103108/data/diagnostics/tails/tail512_short_s2_n513.bin","iters":50,"candidate_ms":0.0243007596582,"baseline_ms":0.0620095394552,"speedup":2.55175312736,"gflops":129.702611948}

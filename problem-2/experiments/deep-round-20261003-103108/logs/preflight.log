@@ -1,0 +1,37 @@
+** WARNING: connection is not using a post-quantum key exchange algorithm.
+** This session may be vulnerable to "store now, decrypt later" attacks.
+** The server may need to be upgraded. See https://openssh.com/pq.html
+[DCU] pod: baseline-858b58dd9b-q8vk5
+/
+
+============================ System Management Interface =============================
+======================================================================================
+DCU     Temp     AvgPwr     Perf     PwrCap     VRAM%      DCU%      Mode     
+0       47.0C    20.0W      auto     450.0W     0%         0.0%      Normal   
+======================================================================================
+=================================== End of SMI Log ===================================
+
+device=0 name=Z200SM_80 arch=gfx906:sramecc+:xnack- warpSize=64 CU=64 memory=17163091968 LDS=65536 maxThreads=1024 clockKHz=1319000 memoryClockKHz=800000 busBits=4096
+maxGridSize=2147483647,2147483647,2147483647 maxThreadsDim=1024,1024,1024
+dcc version: 24.10.0-0
+clang version 15.0.0
+Target: x86_64-unknown-linux-gnu
+Thread model: posix
+InstalledDir: /opt/dtk-25.04/llvm/bin
+cmake version 3.26.3
+
+CMake suite maintained and supported by Kitware (kitware.com/cmake).
+drwxrwxr-x 14 30595 30595 8192 Oct  3 18:00 /root/private_data/cscc-p2-next-round-20261003-085852
+drwxr-xr-x  5 30595 30595 8192 Oct  3 11:26 /root/private_data/cscc-problem2-20261003-113747/package
+9ce92a56bc4fe9202508806f60088de052849bd2d506d3fa1f5125014d956f38  /root/private_data/cscc-p2-next-round-20261003-085852/best/solution_template.hip
+16854971592e6722b1649be6b0289bb1d16dc45b116767b82a87d232ab62bd1a  /root/private_data/cscc-p2-next-round-20261003-085852/best/CMakeLists.txt
+/opt/dtk/llvm/bin/llvm-objcopy
+/opt/dtk/llvm/bin/llvm-objdump
+/opt/dtk/llvm/bin/clang-offload-bundler
+/opt/dtk/bin/rocm-smi
+    PID COMMAND         COMMAND
+      1 sshd            sshd: /usr/sbin/sshd -D [listener] 0 of 10-100 startups
+     44 bash            /bin/bash
+  13838 bash            bash -lc set -e pwd rocm-smi /root/private_data/cscc-problem2-20261003-113747/bin/device_probe_limits hipcc --version cmake --version ls -ld /root/private_data/cscc-p2-next-round-20261003-085852 /root/private_data/cscc-problem2-20261003-113747/package sha256sum /root/private_data/cscc-p2-next-round-20261003-085852/best/solution_template.hip /root/private_data/cscc-p2-next-round-20261003-085852/best/CMakeLists.txt for name in rocprof rocprofv2 rocprofiler rocscope llvm-objcopy llvm-objdump clang-offload-bundler rocm-smi; do command -v "$name" || true; done ps -eo pid,comm,args | head -15
+  13861 ps              ps -eo pid,comm,args
+  13862 head            head -15

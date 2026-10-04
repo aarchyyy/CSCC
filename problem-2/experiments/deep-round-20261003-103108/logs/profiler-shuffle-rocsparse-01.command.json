@@ -1,0 +1,9 @@
+{
+  "command": [
+    "dcu-run",
+    "python3 - <<'REMOTE_PY'\nfrom pathlib import Path\nimport json\npaths=[Path('/opt/dtk/hip/include/hip/amd_detail/amd_device_functions.h'),Path('/opt/dtk/hip/include/hip/amd_detail/amd_hip_runtime.h')]\nout={}\nfor p in paths:\n lines=p.read_text().splitlines(); wanted=set()\n for i,line in enumerate(lines):\n  if '__shfl' in line:\n   wanted.update(range(max(0,i-8),min(len(lines),i+24)))\n out[str(p)]='\\n'.join(f'{i+1}:{lines[i]}' for i in sorted(wanted))\np=Path('/opt/dtk/include/rocsparse/rocsparse-version.h');out[str(p)]=p.read_text()\np=Path('/opt/dtk/lib/cmake/rocsparse/rocsparse-config-version.cmake');out[str(p)]='\\n'.join(line for line in p.read_text().splitlines() if 'PACKAGE_VERSION' in line)\nprint(json.dumps(out))\nREMOTE_PY\n"
+  ],
+  "started_utc": "2026-10-03T15:36:09.388421+00:00",
+  "exit_code": 0,
+  "finished_utc": "2026-10-03T15:36:10.542536+00:00"
+}

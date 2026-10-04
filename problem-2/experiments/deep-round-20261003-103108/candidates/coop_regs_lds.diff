@@ -1,0 +1,63 @@
+--- p4_control
++++ coop_regs_lds
+@@ -14,22 +14,47 @@
+     const float* __restrict__ val, const float* __restrict__ B,
+     float* __restrict__ C) {
+     const size_t row = size_t(blockIdx.x) * Rows + threadIdx.y;
+-    if (row >= size_t(M)) return;
+-    const size_t first = size_t(blockIdx.y) * (Group * Regs) + threadIdx.x;
++    const int lane = int(threadIdx.x);
++    const size_t first = size_t(blockIdx.y) * (Group * Regs) + lane;
++    const bool valid_row = row < size_t(M);
++    const int begin = valid_row ? rp[row] : 0;
++    const int end = valid_row ? rp[row+1] : 0;
+     float acc[Regs] = {};
+-    for (int p = rp[row]; p < rp[row + 1]; ++p) {
+-        const float a = val[p];
+-        const size_t b = size_t(ci[p]) * size_t(N);
++    __shared__ int lengths[Rows];
++    __shared__ int columns[Rows][Group];
++    __shared__ float weights[Rows][Group];
++    if(lane==0) lengths[threadIdx.y]=end-begin;
++    __syncthreads();
++    int max_length=0;
++    #pragma unroll
++    for(int r=0;r<Rows;++r) if(lengths[r]>max_length) max_length=lengths[r];
++    // All 256 threads execute identical chunk counts and both barriers.
++    for(int offset=0;offset<max_length;) {
++        const int remaining=end-begin;
++        const bool active = offset<remaining && lane<remaining-offset;
++        columns[threadIdx.y][lane]=active?ci[begin+offset+lane]:0;
++        weights[threadIdx.y][lane]=active?val[begin+offset+lane]:0.f;
++        __syncthreads();
++        const int count=offset<remaining ? (remaining-offset<Group?remaining-offset:Group) : 0;
++        for(int k=0;k<count;++k) {
++            const size_t b=size_t(columns[threadIdx.y][k])*size_t(N);
++            const float weight=weights[threadIdx.y][k];
++            #pragma unroll
++            for(int q=0;q<Regs;++q) {
++                const size_t j=first+size_t(q)*Group;
++                if(j<size_t(N)) acc[q]+=weight*B[b+j];
++            }
++        }
++        __syncthreads();
++        // Avoid signed overflow even when max_length approaches INT_MAX.
++        offset += max_length-offset<Group ? max_length-offset : Group;
++    }
++    if (valid_row) {
+         #pragma unroll
+-        for (int q = 0; q < Regs; ++q) {
+-            const size_t j = first + q * Group;
+-            if (j < size_t(N)) acc[q] += a * B[b + j];
++        for (int q=0; q<Regs; ++q) {
++            const size_t j=first+size_t(q)*Group;
++            if (j < size_t(N)) C[row*size_t(N)+j]=acc[q];
+         }
+-    }
+-    #pragma unroll
+-    for (int q = 0; q < Regs; ++q) {
+-        const size_t j = first + q * Group;
+-        if (j < size_t(N)) C[row * size_t(N) + j] = acc[q];
+     }
+ }
+ 

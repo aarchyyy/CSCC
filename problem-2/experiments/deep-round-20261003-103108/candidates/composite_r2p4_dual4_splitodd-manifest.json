@@ -1,0 +1,31 @@
+{
+  "candidate_file": "composite_r2p4_dual4_splitodd.hip",
+  "candidate_sha256": "f9693731c647826c2bde0392dc7e93ce430a8cd4aa59668a700c59d4f06ca35c",
+  "base_composite_sha256": "5dc9361e6b133983385e1e9b5b5c9c8a4503c8e62f44c11e82fdfbe5de36f3fc",
+  "split_source_sha256": "962b0bcd83b9c6687b9628b1187636d92dca6dd604f3b531c817ec4ba359f503",
+  "control_sha256": "9ce92a56bc4fe9202508806f60088de052849bd2d506d3fa1f5125014d956f38",
+  "cmake_sha256": "16854971592e6722b1649be6b0289bb1d16dc45b116767b82a87d232ab62bd1a",
+  "build_change": false,
+  "new_path_guard": "N>256 after unchanged aligned && N%4==0 dual4 guard fails",
+  "online_split_condition": {
+    "max_length_at_least": 1024,
+    "max_to_second_ratio_at_least": 4,
+    "ratio_multiply": "int64_t"
+  },
+  "new_kernel": "csr_split_wide8<8>",
+  "partial_shared_bytes": 8192,
+  "lengths_shared_bytes": 32,
+  "arithmetic_change": "only exceptional wide fallback row: fp32 contiguous p partials reduced in fixed segment index order",
+  "unchanged": [
+    "small aligned vector4+p4",
+    "small scalar Regs2+p4",
+    "wide aligned dual4_p1",
+    "stream",
+    "fused_mask no-op"
+  ],
+  "allocations": 0,
+  "extra_kernel_launches": 0,
+  "workspace": 0,
+  "cache_state": false,
+  "validation_status": "source audit only; composite2 not compiled or run"
+}

@@ -1,0 +1,34 @@
+ROCProfilerV2 Run Script Usage:
+-h   | --help               For showing this message
+--list-counters             For showing all available counters for the current GPUs
+--hip-api                     For Collecting HIP API Traces
+--hip-activity | --hip-trace  For Collecting HIP API Activities Traces
+--hsa-api                     For Collecting HSA API Traces
+--hsa-activity | --hsa-trace  For Collecting HSA API Activities Traces
+--roctx-trace                 For Collecting ROCTx Traces
+--kernel-trace                For Collecting Kernel dispatch Traces
+--sys-trace                   For Collecting HIP and HSA APIs and their Activities Traces along ROCTX and Kernel Dispatch traces
+
+	#usage e.g: rocprofv2 --[hip-trace|hsa-trace|roctx-trace|kernel-trace|sys-trace]  <executable>
+
+--plugin  PLUGIN_NAME         For enabling a plugin (file/perfetto/att/ctf)
+	# usage(file/perfetto/ctf) e.g: rocprofv2 -i pmc.txt --plugin [file/perfetto/ctf] -d out_dir <executable>
+	# usage(att): rocprofv2 <rocprofv2_params> --plugin att <ISA_file> <att_parameters> <executable>
+	# use "rocprofv2 --plugin att --help" for ATT-specific parameters help.
+
+-i   | --input                For adding counters file path (every line in the text file represents a counter)
+	# usage: rocprofv2 -i pmc.txt -d <executable>
+
+-o   | --output-file          For the output file name
+	# usage e.g:(with current dir): rocprofv2 --hip-trace -o <file_name> <executable>
+	# usage e.g:(with custom dir):  rocprofv2 --hip-trace -d <out_dir> -o <file_name> <executable>
+
+-d   | --output-directory     For adding output path where the output files will be saved
+	# usage e.g:(with custom dir):  rocprofv2 --hip-trace -d <out_dir> <executable>
+
+-fi  | --flush-interval       For adding a flush interval in milliseconds, every "flush interval" the buffers will be flushed
+	# usage e.g:  rocprofv2 --hip-trace -fi 1000 <executable>
+
+-tp  | --trace-period        Specifies a trace period in milliseconds, with format "-tp <DELAY>:<ACTIVE_TIME>:<LOOP_RESET_TIME>".
+	# usage e.g:  rocprofv2 --hip-trace -tp 1000:2000:4000 <executable>
+

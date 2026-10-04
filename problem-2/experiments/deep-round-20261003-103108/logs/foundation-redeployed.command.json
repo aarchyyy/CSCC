@@ -1,0 +1,9 @@
+{
+  "command": [
+    "dcu-run",
+    "set -euo pipefail; cd /root/private_data/cscc-p2-deep-round-20261003-103108; test ! -d versions; tar -xzf bootstrap.tar.gz; tar -xzf prepared-update.tar.gz; bash tools/bootstrap.sh; bash tools/build_check.sh p4_control foundation-r1 50; bash tools/panel.sh p4_control diagnostics/tails tails-r1 50; bash tools/panel.sh p4_control diagnostics/wide wide-r1 50"
+  ],
+  "started_utc": "2026-10-03T15:25:01.754098+00:00",
+  "exit_code": 0,
+  "finished_utc": "2026-10-03T15:27:24.916979+00:00"
+}

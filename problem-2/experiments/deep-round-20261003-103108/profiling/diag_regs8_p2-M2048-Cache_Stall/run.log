@@ -1,0 +1,32 @@
+37dbb91adc71f094885d86b341edb40e49f8d19527fffd2d61a4102b09b5a25d  /root/private_data/cscc-p2-deep-round-20261003-103108/versions/diag_regs8_p2/precision_bench-build/precision_bench
+e9c691f0cf612bb65a3b4bca4963f7ec1bb297f395c8704deb9a17f709f49c2a  /root/private_data/cscc-p2-deep-round-20261003-103108/versions/diag_regs8_p2/测试代码/solution_template.hip
+ca2f673d27a0055b7db3dd61bd41f630c3f654ff5c471a3e1116001ef739b320  /root/private_data/cscc-p2-deep-round-20261003-103108/data/diagnostics/wide/wide_M2048_K2048_d205.bin
+Sat Oct  3 04:18:13 PM UTC 2026
+
+============================ System Management Interface =============================
+======================================================================================
+DCU     Temp     AvgPwr     Perf     PwrCap     VRAM%      DCU%      Mode     
+0       47.0C    20.0W      auto     450.0W     0%         0.0%      Normal   
+======================================================================================
+=================================== End of SMI Log ===================================
+
+PROFILE_GROUP Cache_Stall VERSION diag_regs8_p2 FILE /root/private_data/cscc-p2-deep-round-20261003-103108/data/diagnostics/wide/wide_M2048_K2048_d205.bin scope=instrumented_only
+RPL: on '261004_001813' from '/opt/dtk-25.04/rocprofiler' in '/root/private_data/cscc-p2-deep-round-20261003-103108/profiling/diag_regs8_p2-M2048-Cache_Stall'
+RPL: profiling '"/root/private_data/cscc-p2-deep-round-20261003-103108/versions/diag_regs8_p2/precision_bench-build/precision_bench" "2" "/root/private_data/cscc-p2-deep-round-20261003-103108/data/diagnostics/wide/wide_M2048_K2048_d205.bin"'
+RPL: input file '/root/private_data/cscc-p2-deep-round-20261003-103108/profiling/diag_regs8_p2-M2048-Cache_Stall/input.txt'
+RPL: output dir '/tmp/rpl_data_261004_001813_21644'
+RPL: result dir '/tmp/rpl_data_261004_001813_21644/input0_results_261004_001813'
+ROCProfiler: input from "/tmp/rpl_data_261004_001813_21644/input0.xml"
+  gpu_index = 0
+  kernel = csr_register_tile
+  range = 
+  2 metrics
+    L2CacheHit, MemUnitStalled
+PRECISION {"file":"/root/private_data/cscc-p2-deep-round-20261003-103108/data/diagnostics/wide/wide_M2048_K2048_d205.bin","iters":2,"candidate_ms":2.86496090889,"baseline_ms":4.82464265823,"speedup":1.68401692437,"gflops":150.060043984}
+
+ROCPRofiler: 8 contexts collected, output directory /tmp/rpl_data_261004_001813_21644/input0_results_261004_001813
+File '/root/private_data/cscc-p2-deep-round-20261003-103108/profiling/diag_regs8_p2-M2048-Cache_Stall/results.csv' is generating
+/root/private_data/cscc-p2-deep-round-20261003-103108/versions/diag_regs8_p2/precision_bench-build/precision_bench: OK
+/root/private_data/cscc-p2-deep-round-20261003-103108/versions/diag_regs8_p2/测试代码/solution_template.hip: OK
+/root/private_data/cscc-p2-deep-round-20261003-103108/data/diagnostics/wide/wide_M2048_K2048_d205.bin: OK
+PROFILE_GROUP_COMPLETE

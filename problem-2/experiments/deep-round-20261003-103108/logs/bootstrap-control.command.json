@@ -1,0 +1,9 @@
+{
+  "command": [
+    "dcu-run",
+    "set -euo pipefail; R=/root/private_data/cscc-p2-deep-round-20261003-103108; cd \"$R\"; test -f bootstrap.tar.gz; tar -xzf bootstrap.tar.gz; test ! -e package; ln -s /root/private_data/cscc-problem2-20261003-113747/package package; ln -s /root/private_data/cscc-p2-next-round-20261003-085852/custom-data regression-data; python3 tools/check_manifest.py data data/sha256-manifest.json; bash tools/discover_machine_tools.sh; bash tools/build_check.sh p4_control foundation 50; bash tools/panel.sh p4_control diagnostics/tails tails-r1 50; bash tools/panel.sh p4_control diagnostics/wide wide-r1 50; bash tools/extract_actual.sh p4_control"
+  ],
+  "started_utc": "2026-10-03T13:25:54.260949+00:00",
+  "exit_code": 1,
+  "finished_utc": "2026-10-03T13:25:55.245779+00:00"
+}

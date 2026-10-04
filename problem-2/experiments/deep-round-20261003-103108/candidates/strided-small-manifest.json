@@ -1,0 +1,74 @@
+{
+  "control_sha256": "9ce92a56bc4fe9202508806f60088de052849bd2d506d3fa1f5125014d956f38",
+  "cmake_sha256": "16854971592e6722b1649be6b0289bb1d16dc45b116767b82a87d232ab62bd1a",
+  "build_change": false,
+  "group": 32,
+  "rows": 8,
+  "threads": 256,
+  "p_addition_order": "original per-output CSR p order",
+  "candidates": {
+    "regs2_p2": {
+      "file": "regs2_p2.hip",
+      "sha256": "0c00fa71258dfaae571a3d879cbff49e90571671a284510ce1c28e782d3e6958",
+      "diff_sha256": "b27d6868ad097cf2c590ccaa48b60506723415371f8d8ab914d219583c9fbd70",
+      "derived_from": "diag_regs8_p2.hip",
+      "derived_from_sha256": "e9c691f0cf612bb65a3b4bca4963f7ec1bb297f395c8704deb9a17f709f49c2a",
+      "regs": 2,
+      "preload_depth": 2,
+      "column_tile": 64,
+      "column_layout": "first = tile*(32*Regs)+lane; output[q]=first+q*32",
+      "guard": "N<=256 after unchanged vector4 guard fails",
+      "unchanged": [
+        "wide Regs8 scalar p1",
+        "aligned N<=256 divisible-by-four vector4+p4",
+        "M/N<=0 return",
+        "fused_mask no-op"
+      ],
+      "state": "none",
+      "allocations": 0,
+      "validation_status": "source audit only; not compiled or run"
+    },
+    "regs2_p4": {
+      "file": "regs2_p4.hip",
+      "sha256": "dd20fb84a40b55a36f264c9ece9076ebfa1eb50a68f0b43dd7833ec028de6e6f",
+      "diff_sha256": "271bf81ec93cbde684d867094c05e955e3d706fb97ed729b5f65e5c829187302",
+      "derived_from": "diag_regs8_p4.hip",
+      "derived_from_sha256": "42e619687048ee6fd659042435ddbc43036f51803b8e74fa4a3f379ac7498899",
+      "regs": 2,
+      "preload_depth": 4,
+      "column_tile": 64,
+      "column_layout": "first = tile*(32*Regs)+lane; output[q]=first+q*32",
+      "guard": "N<=256 after unchanged vector4 guard fails",
+      "unchanged": [
+        "wide Regs8 scalar p1",
+        "aligned N<=256 divisible-by-four vector4+p4",
+        "M/N<=0 return",
+        "fused_mask no-op"
+      ],
+      "state": "none",
+      "allocations": 0,
+      "validation_status": "source audit only; not compiled or run"
+    },
+    "regs4_p2": {
+      "file": "regs4_p2.hip",
+      "sha256": "98ea7f07be5ab3c5ec6557fb5a867f8095d4be8ae1c123ac82a980ee005a4afe",
+      "diff_sha256": "9a97d363dff4d0379c4492d824147adaab92a5aa8eee3567787adc704201efb1",
+      "derived_from": "diag_regs8_p2.hip",
+      "derived_from_sha256": "e9c691f0cf612bb65a3b4bca4963f7ec1bb297f395c8704deb9a17f709f49c2a",
+      "regs": 4,
+      "preload_depth": 2,
+      "column_tile": 128,
+      "column_layout": "first = tile*(32*Regs)+lane; output[q]=first+q*32",
+      "guard": "N<=256 after unchanged vector4 guard fails",
+      "unchanged": [
+        "wide Regs8 scalar p1",
+        "aligned N<=256 divisible-by-four vector4+p4",
+        "M/N<=0 return",
+        "fused_mask no-op"
+      ],
+      "state": "none",
+      "allocations": 0,
+      "validation_status": "source audit only; not compiled or run"
+    }
+  }
+}

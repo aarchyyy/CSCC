@@ -1,0 +1,37 @@
+VERSION p4_control PANEL dynamic-public8 LABEL final-r6 ITERS 200
+PASS checker_selftest: correct/global-tolerance accepted; wrong/NaN/Inf/unwritten/both-guards rejected
+DEVICE name=Z200SM_80 warpSize=64 seed=1397771597 atol=0.001 rtol=0.0001
+PASS dynamic_frame=0 case=frame_00.bin nnz=13107 max_error=3.57627869e-07
+PASS dynamic_frame=1 case=frame_01.bin nnz=13107 max_error=3.57627869e-07
+PASS dynamic_frame=2 case=frame_02.bin nnz=13107 max_error=3.57627869e-07
+PASS dynamic_frame=3 case=frame_03.bin nnz=13107 max_error=3.57627869e-07
+PASS dynamic_frame=4 case=frame_04.bin nnz=13107 max_error=3.57627869e-07
+PASS dynamic_frame=5 case=frame_05.bin nnz=13107 max_error=3.57627869e-07
+PASS dynamic_frame=6 case=frame_06.bin nnz=13107 max_error=3.57627869e-07
+PASS dynamic_frame=7 case=frame_07.bin nnz=13107 max_error=3.57627869e-07
+PASS same_address_dynamic frames=8 (row_ptr/col_idx/values/B/C addresses unchanged)
+TIMING_DYNAMIC repeat=0 frame=0 case=frame_00.bin nnz=13107 event_us=21.120000631 instrumented_call_wait_wall_us=39.980000000 serial_call_wait_wall_us=32.480000000
+TIMING_DYNAMIC repeat=0 frame=1 case=frame_01.bin nnz=13107 event_us=21.120000631 instrumented_call_wait_wall_us=37.490000000 serial_call_wait_wall_us=32.270000000
+TIMING_DYNAMIC repeat=0 frame=2 case=frame_02.bin nnz=13107 event_us=20.959999412 instrumented_call_wait_wall_us=37.010000000 serial_call_wait_wall_us=32.400000000
+TIMING_DYNAMIC repeat=0 frame=3 case=frame_03.bin nnz=13107 event_us=20.801000297 instrumented_call_wait_wall_us=36.230000000 serial_call_wait_wall_us=32.110000000
+TIMING_DYNAMIC repeat=0 frame=4 case=frame_04.bin nnz=13107 event_us=20.959999412 instrumented_call_wait_wall_us=37.520000000 serial_call_wait_wall_us=32.300000000
+TIMING_DYNAMIC repeat=0 frame=5 case=frame_05.bin nnz=13107 event_us=20.640000701 instrumented_call_wait_wall_us=36.940000000 serial_call_wait_wall_us=32.130000000
+TIMING_DYNAMIC repeat=0 frame=6 case=frame_06.bin nnz=13107 event_us=20.801000297 instrumented_call_wait_wall_us=36.440000000 serial_call_wait_wall_us=32.370000000
+TIMING_DYNAMIC repeat=0 frame=7 case=frame_07.bin nnz=13107 event_us=20.800000057 instrumented_call_wait_wall_us=36.890000000 serial_call_wait_wall_us=32.010000000
+TIMING_DYNAMIC repeat=1 frame=0 case=frame_00.bin nnz=13107 event_us=20.640000701 instrumented_call_wait_wall_us=36.420000000 serial_call_wait_wall_us=32.020000000
+TIMING_DYNAMIC repeat=1 frame=1 case=frame_01.bin nnz=13107 event_us=21.120000631 instrumented_call_wait_wall_us=37.180000000 serial_call_wait_wall_us=32.190000000
+TIMING_DYNAMIC repeat=1 frame=2 case=frame_02.bin nnz=13107 event_us=20.800000057 instrumented_call_wait_wall_us=36.920000000 serial_call_wait_wall_us=32.100000000
+TIMING_DYNAMIC repeat=1 frame=3 case=frame_03.bin nnz=13107 event_us=21.121000871 instrumented_call_wait_wall_us=36.570000000 serial_call_wait_wall_us=32.110000000
+TIMING_DYNAMIC repeat=1 frame=4 case=frame_04.bin nnz=13107 event_us=20.479999483 instrumented_call_wait_wall_us=36.210000000 serial_call_wait_wall_us=32.010000000
+TIMING_DYNAMIC repeat=1 frame=5 case=frame_05.bin nnz=13107 event_us=20.959999412 instrumented_call_wait_wall_us=37.150000000 serial_call_wait_wall_us=32.150000000
+TIMING_DYNAMIC repeat=1 frame=6 case=frame_06.bin nnz=13107 event_us=20.800000057 instrumented_call_wait_wall_us=36.790000000 serial_call_wait_wall_us=32.170000000
+TIMING_DYNAMIC repeat=1 frame=7 case=frame_07.bin nnz=13107 event_us=21.279999986 instrumented_call_wait_wall_us=36.910000000 serial_call_wait_wall_us=32.221000000
+TIMING_DYNAMIC repeat=2 frame=0 case=frame_00.bin nnz=13107 event_us=20.959999412 instrumented_call_wait_wall_us=36.750000000 serial_call_wait_wall_us=32.070000000
+TIMING_DYNAMIC repeat=2 frame=1 case=frame_01.bin nnz=13107 event_us=20.959999412 instrumented_call_wait_wall_us=36.880000000 serial_call_wait_wall_us=31.860000000
+TIMING_DYNAMIC repeat=2 frame=2 case=frame_02.bin nnz=13107 event_us=21.120000631 instrumented_call_wait_wall_us=36.460000000 serial_call_wait_wall_us=32.140000000
+TIMING_DYNAMIC repeat=2 frame=3 case=frame_03.bin nnz=13107 event_us=21.120000631 instrumented_call_wait_wall_us=36.840000000 serial_call_wait_wall_us=31.970000000
+TIMING_DYNAMIC repeat=2 frame=4 case=frame_04.bin nnz=13107 event_us=20.959999412 instrumented_call_wait_wall_us=36.470000000 serial_call_wait_wall_us=32.010000000
+TIMING_DYNAMIC repeat=2 frame=5 case=frame_05.bin nnz=13107 event_us=20.959999412 instrumented_call_wait_wall_us=36.250000000 serial_call_wait_wall_us=31.960000000
+TIMING_DYNAMIC repeat=2 frame=6 case=frame_06.bin nnz=13107 event_us=20.640000701 instrumented_call_wait_wall_us=36.740000000 serial_call_wait_wall_us=32.520000000
+TIMING_DYNAMIC repeat=2 frame=7 case=frame_07.bin nnz=13107 event_us=20.800000057 instrumented_call_wait_wall_us=36.510000000 serial_call_wait_wall_us=31.961000000
+VALIDATION_PASS static_cases=0 dynamic_frames=8 default_suite=0

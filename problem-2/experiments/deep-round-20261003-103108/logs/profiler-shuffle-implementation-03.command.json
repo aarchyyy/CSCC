@@ -1,0 +1,9 @@
+{
+  "command": [
+    "dcu-run",
+    "python3 - <<'REMOTE_PY'\nfrom pathlib import Path\np=Path('/opt/dtk/hip/include/hip/amd_detail/amd_warp_functions.h')\nfor i,line in enumerate(p.read_text().splitlines(),1):\n if 1 <= i <= 335:print(f'{i}:{line}')\nREMOTE_PY\n"
+  ],
+  "started_utc": "2026-10-03T15:37:46.726679+00:00",
+  "exit_code": 0,
+  "finished_utc": "2026-10-03T15:37:47.924236+00:00"
+}

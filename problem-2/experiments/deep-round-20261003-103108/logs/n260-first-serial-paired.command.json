@@ -1,0 +1,9 @@
+{
+  "command": [
+    "dcu-run",
+    "set -euo pipefail\ncd /root/private_data/cscc-p2-deep-round-20261003-103108\ntar -xzf ../cscc-deep-first-dynamic-103108.tar.gz\nrocm-smi\nfor v in p4_control composite_r2p4_dual4_coop; do\n python3 tools/prepare_first_dynamic.py \"$v\"\n cmake -S \"versions/$v/first_dynamic-src\" -B \"versions/$v/first_dynamic-build\" -DCMAKE_BUILD_TYPE=Release\n cmake --build \"versions/$v/first_dynamic-build\" -j2\ndone\npython3 tools/run_first_dynamic.py\ntar -czf ../cscc-deep-first-dynamic-evidence-103108.tar.gz first-dynamic-paired/n260-first6 versions/p4_control/first_dynamic-src/first-dynamic-provenance.json versions/composite_r2p4_dual4_coop/first_dynamic-src/first-dynamic-provenance.json\nrocm-smi"
+  ],
+  "started_utc": "2026-10-04T04:59:00.399128+00:00",
+  "exit_code": 0,
+  "finished_utc": "2026-10-04T05:00:28.313680+00:00"
+}

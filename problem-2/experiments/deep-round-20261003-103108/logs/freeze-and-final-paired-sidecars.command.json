@@ -1,0 +1,9 @@
+{
+  "command": [
+    "dcu-run",
+    "set -euo pipefail; cd /root/private_data/cscc-p2-deep-round-20261003-103108; tar -xzf ../cscc-deep-final-appledouble-filter-103108.tar.gz; cmp ../cscc-deep-selection-before-holdout-103108.json selection-before-holdout.json; python3 tools/final_paired.py freeze --selection selection-before-holdout.json --name qualified-coop6; python3 tools/final_paired.py run --name qualified-coop6; tar -czf ../cscc-deep-final-paired-evidence-103108.tar.gz final-paired/qualified-coop6 logs/final-wrapper-build.log logs/final-wrapper-build.exit; rocm-smi"
+  ],
+  "started_utc": "2026-10-04T03:59:10.135201+00:00",
+  "exit_code": 0,
+  "finished_utc": "2026-10-04T04:45:16.770337+00:00"
+}

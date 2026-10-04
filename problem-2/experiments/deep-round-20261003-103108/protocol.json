@@ -1,0 +1,16 @@
+{
+  "control_sha256": "9ce92a56bc4fe9202508806f60088de052849bd2d506d3fa1f5125014d956f38",
+  "correctness": {
+    "public": 18,
+    "static": 86,
+    "dynamic": 48,
+    "guard_and_offsets": true,
+    "non_default_stream": true
+  },
+  "screen_iters": 50,
+  "final_iters": 200,
+  "final_process_rounds": 6,
+  "final_order": "AB BA AB BA AB BA; per-panel deterministic random file order per round",
+  "holdout": "sealed until frozen candidate selection",
+  "promotion": "full correctness, sustained paired gain and evaluated regressions before formal source replacement"
+}

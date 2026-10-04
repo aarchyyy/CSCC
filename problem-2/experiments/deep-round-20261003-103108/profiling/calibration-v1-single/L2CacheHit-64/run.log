@@ -1,0 +1,23 @@
+RPL: on '261004_004426' from '/opt/dtk-25.04/rocprofiler' in '/root/private_data/cscc-p2-deep-round-20261003-103108/profiling/calibration-v1-single/L2CacheHit-64'
+RPL: profiling '"/root/private_data/cscc-p2-deep-round-20261003-103108/versions/p4_control/calibrate-build/counter_calibrate" "64"'
+RPL: input file '/root/private_data/cscc-p2-deep-round-20261003-103108/profiling/calibration-v1-single/L2CacheHit-64/input.txt'
+RPL: output dir '/tmp/rpl_data_261004_004426_38033'
+RPL: result dir '/tmp/rpl_data_261004_004426_38033/input0_results_261004_004426'
+ROCProfiler: input from "/tmp/rpl_data_261004_004426_38033/input0.xml"
+  gpu_index = 0
+  kernel = counter_stream_copy
+  range = 
+  1 metrics
+    L2CacheHit
+COUNTER_WORKLOAD {"MiB":64,"logical_read_bytes_per_dispatch":67108864,"logical_write_bytes_per_dispatch":67108864,"allocated_device_bytes":134218752,"distinct_input_bytes":67108864,"distinct_output_bytes":67108864,"float4_vectors":4194304,"threads_per_CTA":256,"blocks":16384,"warmup_dispatches":5,"measured_dispatches":2,"single_GPU":true,"disjoint_input_output":true,"host_input_preparation_us":174967.391,"runtime_stream_init_us":135174.78,"device_allocation_us":11857.628000000001,"external_initial_H2D_us":22409.061000000002}
+COUNTER_DISPATCH {"dispatch":1,"phase":"warmup","phase_iteration":0,"call_wait_us":164776.29000000001,"logical_read_bytes":67108864,"logical_write_bytes":67108864,"all_output_words_finite_and_exact":true,"output_guards":true}
+COUNTER_DISPATCH {"dispatch":2,"phase":"warmup","phase_iteration":1,"call_wait_us":2023.048,"logical_read_bytes":67108864,"logical_write_bytes":67108864,"all_output_words_finite_and_exact":true,"output_guards":true}
+COUNTER_DISPATCH {"dispatch":3,"phase":"warmup","phase_iteration":2,"call_wait_us":1959.538,"logical_read_bytes":67108864,"logical_write_bytes":67108864,"all_output_words_finite_and_exact":true,"output_guards":true}
+COUNTER_DISPATCH {"dispatch":4,"phase":"warmup","phase_iteration":3,"call_wait_us":1942.9680000000001,"logical_read_bytes":67108864,"logical_write_bytes":67108864,"all_output_words_finite_and_exact":true,"output_guards":true}
+COUNTER_DISPATCH {"dispatch":5,"phase":"warmup","phase_iteration":4,"call_wait_us":1922.1479999999999,"logical_read_bytes":67108864,"logical_write_bytes":67108864,"all_output_words_finite_and_exact":true,"output_guards":true}
+COUNTER_DISPATCH {"dispatch":6,"phase":"measured","phase_iteration":0,"call_wait_us":1886.068,"logical_read_bytes":67108864,"logical_write_bytes":67108864,"all_output_words_finite_and_exact":true,"output_guards":true}
+COUNTER_DISPATCH {"dispatch":7,"phase":"measured","phase_iteration":1,"call_wait_us":1897.058,"logical_read_bytes":67108864,"logical_write_bytes":67108864,"all_output_words_finite_and_exact":true,"output_guards":true}
+COUNTER_CALIBRATION_PASS {"MiB":64,"validated_dispatches":7,"output_words_checked_per_dispatch":16777216,"input_guards":true,"pass":true}
+
+ROCPRofiler: 7 contexts collected, output directory /tmp/rpl_data_261004_004426_38033/input0_results_261004_004426
+File '/root/private_data/cscc-p2-deep-round-20261003-103108/profiling/calibration-v1-single/L2CacheHit-64/results.csv' is generating

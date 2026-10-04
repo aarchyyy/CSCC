@@ -1,0 +1,54 @@
+[
+  {
+    "family": "M_ofat",
+    "invariants_verified": true,
+    "files": [
+      "diagnostics/wide/wide_M512_K2048_d205.bin",
+      "diagnostics/wide/wide_M1024_K2048_d205.bin",
+      "diagnostics/wide/wide_M2048_K2048_d205.bin"
+    ]
+  },
+  {
+    "family": "K_ofat",
+    "invariants_verified": true,
+    "files": [
+      "diagnostics/wide/wide_M1024_K512_d128.bin",
+      "diagnostics/wide/wide_M1024_K1024_d128.bin",
+      "diagnostics/wide/wide_M1024_K2048_d128.bin",
+      "diagnostics/wide/wide_M1024_K4096_d128.bin"
+    ]
+  },
+  {
+    "family": "degree_ofat",
+    "invariants_verified": true,
+    "files": [
+      "diagnostics/wide/wide_degree_M1024_K1024_d8.bin",
+      "diagnostics/wide/wide_degree_M1024_K1024_d32.bin",
+      "diagnostics/wide/wide_degree_M1024_K1024_d128.bin",
+      "diagnostics/wide/wide_degree_M1024_K1024_d256.bin"
+    ]
+  },
+  {
+    "family": "row_order",
+    "invariants_verified": true,
+    "files": [
+      "diagnostics/wide/wide_multitier_scattered.bin",
+      "diagnostics/wide/wide_multitier_interleaved.bin",
+      "diagnostics/wide/wide_multitier_grouped.bin"
+    ]
+  },
+  {
+    "family": "column_relabel",
+    "invariants_verified": true,
+    "files": [
+      "diagnostics/wide/wide_locality_identity.bin",
+      "diagnostics/wide/wide_locality_global_random.bin"
+    ]
+  },
+  {
+    "family": "column_relabel",
+    "every_B_row_equality_verified": true,
+    "every_ci_permutation_verified": true,
+    "math_and_p_order_preserved": true
+  }
+]

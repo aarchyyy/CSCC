@@ -1,0 +1,497 @@
+** WARNING: connection is not using a post-quantum key exchange algorithm.
+** This session may be vulnerable to "store now, decrypt later" attacks.
+** The server may need to be upgraded. See https://openssh.com/pq.html
+[DCU] pod: baseline-858b58dd9b-hh79m
+RPL: on '261003_232514' from '/opt/dtk-25.04/rocprofiler' in '/root/private_data/cscc-p2-deep-round-20261003-103108'
+/opt/dtk/rocprofiler/bin/rocprof: Error: Wrong option '--help'
+
+ROCm Profiling Library (RPL) run script, a part of ROCprofiler library package.
+Full path: /opt/dtk-25.04/rocprofiler/bin/rocprof
+Metrics definition: /opt/dtk-25.04/rocprofiler/lib/rocprofiler/metrics.xml
+
+Usage:
+  rocprof [-h] [--list-basic] [--list-derived] [-i <input .txt/.xml file>] [-o <output CSV file>] <app command line>
+
+Options:
+  -h - this help
+  --verbose - verbose mode, dumping all base counters used in the input metrics
+  --list-basic - to print the list of basic HW counters
+  --list-derived - to print the list of derived metrics with formulas
+  --cmd-qts <on|off> - quoting profiled cmd line [on]
+
+  -i <.txt|.xml file> - input file
+      Input file .txt format, automatically rerun application for every profiling features line:
+
+        # Perf counters group 1
+        pmc : Wavefronts VALUInsts SALUInsts SFetchInsts FlatVMemInsts LDSInsts FlatLDSInsts GDSInsts VALUUtilization FetchSize
+        # Perf counters group 2
+        pmc : WriteSize L2CacheHit
+        # Filter by dispatches range, GPU index and kernel names
+        # supported range formats: "3:9", "3:", "3"
+        range: 1 : 4
+        gpu: 0 1 2 3
+        kernel: simple Pass1 simpleConvolutionPass2
+
+      Input file .xml format, for single profiling run:
+
+        # Metrics list definition, also the form "<block-name>:<event-id>" can be used
+        # All defined metrics can be found in the 'metrics.xml'
+        # There are basic metrics for raw HW counters and high-level metrics for derived counters
+        <metric name=SQ:4,SQ_WAVES,VFetchInsts
+        ></metric>
+
+        # Filter by dispatches range, GPU index and kernel names
+        <metric
+          # range formats: "3:9", "3:", "3"
+          range=""
+          # list of gpu indexes "0,1,2,3"
+          gpu_index=""
+          # list of matched sub-strings "Simple1,Conv1,SimpleConvolution"
+          kernel=""
+        ></metric>
+
+  -o <output file> - output CSV file [<input file base>.csv]
+  -d <data directory> - directory where profiler store profiling data including traces [/tmp]
+      The data directory is automatically removed if it is matching the default temporary directory.
+  -t <temporary directory> - to change the temporary directory [/tmp]
+      By changing the temporary directory you can prevent removing the profiling data from /tmp or enable removing from not '/tmp' directory.
+  -m <metric file> - file defining custom metrics to use in-place of defaults.
+
+  --basenames <on|off> - to turn on/off truncating of the kernel full function names till the base ones [off]
+  --timestamp <on|off> - to turn on/off the kernel dispatches timestamps, dispatch/begin/end/complete during kernel profiling [off]
+  --ctx-wait <on|off> - to wait for outstanding contexts on profiler exit [on]
+  --ctx-limit <max number> - maximum number of outstanding contexts [0 - unlimited]
+  --heartbeat <rate sec> - to print progress heartbeats [0 - disabled]
+  --obj-tracking <on|off> - to turn on/off kernels code objects tracking [on]
+    To support V3 code object
+
+  --stats - generating kernel execution stats, file <output name>.stats.csv
+
+  --roctx-trace - to enable rocTX application code annotation trace, "Markers and Ranges" JSON trace section.
+  --hip-trace - to trace HIP, generates API execution stats and JSON file chrome-tracing compatible
+  --hsa-trace - to trace HSA, generates API execution stats and JSON file chrome-tracing compatible
+  --sys-trace - to trace HIP/HSA APIs and GPU activity, generates stats and JSON trace chrome-tracing compatible
+    '--hsa-trace' can be used in addition to select activity tracing from HSA (ROCr runtime) level
+    Generated files: <output name>.<domain>_stats.txt <output name>.json
+    Traced API list can be set by input .txt or .xml files.
+    Input .txt:
+      hsa: hsa_queue_create hsa_amd_memory_pool_allocate
+    Input .xml:
+      <trace name="HSA">
+        <parameters list="hsa_queue_create, hsa_amd_memory_pool_allocate">
+        </parameters>
+      </trace>
+
+  --roctx-rename - to rename kernels with their enclosing rocTX range's message.
+
+  --trace-start <on|off> - to enable tracing on start [on]
+  --trace-period <dealy:length:rate> - to enable trace with initial delay, with periodic sample length and rate
+    Supported time formats: <number(m|s|ms|us)>
+  --flush-rate <rate> - to enable trace flush rate (time period)
+    Supported time formats: <number(m|s|ms|us)>
+  --parallel-kernels - to enable concurrent kernels
+
+Configuration file:
+  You can set your parameters defaults preferences in the configuration file 'rpl_rc.xml'. The search path sequence: .:/root:<installation directory>
+  First the configuration file is searched in the current directory, then in the current user's home directory, and then in the installation directory.
+  Configurable options: 'basenames', 'timestamp', 'ctx-limit', 'heartbeat', 'obj-tracking'.
+  An example of 'rpl_rc.xml':
+    <defaults
+      basenames=off
+      timestamp=off
+      ctx-limit=0
+      heartbeat=0
+      obj-tracking=off
+    ></defaults>
+
+ROCProfilerV2 Run Script Usage:
+-h   | --help               For showing this message
+--list-counters             For showing all available counters for the current GPUs
+--hip-api                     For Collecting HIP API Traces
+--hip-activity | --hip-trace  For Collecting HIP API Activities Traces
+--hsa-api                     For Collecting HSA API Traces
+--hsa-activity | --hsa-trace  For Collecting HSA API Activities Traces
+--roctx-trace                 For Collecting ROCTx Traces
+--kernel-trace                For Collecting Kernel dispatch Traces
+--sys-trace                   For Collecting HIP and HSA APIs and their Activities Traces along ROCTX and Kernel Dispatch traces
+
+	#usage e.g: rocprofv2 --[hip-trace|hsa-trace|roctx-trace|kernel-trace|sys-trace]  <executable>
+
+--plugin  PLUGIN_NAME         For enabling a plugin (file/perfetto/att/ctf)
+	# usage(file/perfetto/ctf) e.g: rocprofv2 -i pmc.txt --plugin [file/perfetto/ctf] -d out_dir <executable>
+	# usage(att): rocprofv2 <rocprofv2_params> --plugin att <ISA_file> <att_parameters> <executable>
+	# use "rocprofv2 --plugin att --help" for ATT-specific parameters help.
+
+-i   | --input                For adding counters file path (every line in the text file represents a counter)
+	# usage: rocprofv2 -i pmc.txt -d <executable>
+
+-o   | --output-file          For the output file name
+	# usage e.g:(with current dir): rocprofv2 --hip-trace -o <file_name> <executable>
+	# usage e.g:(with custom dir):  rocprofv2 --hip-trace -d <out_dir> -o <file_name> <executable>
+
+-d   | --output-directory     For adding output path where the output files will be saved
+	# usage e.g:(with custom dir):  rocprofv2 --hip-trace -d <out_dir> <executable>
+
+-fi  | --flush-interval       For adding a flush interval in milliseconds, every "flush interval" the buffers will be flushed
+	# usage e.g:  rocprofv2 --hip-trace -fi 1000 <executable>
+
+-tp  | --trace-period        Specifies a trace period in milliseconds, with format "-tp <DELAY>:<ACTIVE_TIME>:<LOOP_RESET_TIME>".
+	# usage e.g:  rocprofv2 --hip-trace -tp 1000:2000:4000 <executable>
+
+/opt/dtk/cuda/extras/CUPTI/include/cupti_metrics.h
+/opt/dtk/hip/samples/0_Simple/2dshfl
+/opt/dtk/hip/samples/0_Simple/2dshfl/2dshfl.cpp
+/opt/dtk/hip/samples/0_Simple/shfl
+/opt/dtk/hip/samples/0_Simple/shfl/shfl.cpp
+/opt/dtk/include/internal/conversion/rocsparse_bsr2csr.h
+/opt/dtk/include/internal/conversion/rocsparse_bsrpad_value.h
+/opt/dtk/include/internal/conversion/rocsparse_coo2csr.h
+/opt/dtk/include/internal/conversion/rocsparse_coo2dense.h
+/opt/dtk/include/internal/conversion/rocsparse_coosort.h
+/opt/dtk/include/internal/conversion/rocsparse_csc2dense.h
+/opt/dtk/include/internal/conversion/rocsparse_cscsort.h
+/opt/dtk/include/internal/conversion/rocsparse_csr2bsr.h
+/opt/dtk/include/internal/conversion/rocsparse_csr2coo.h
+/opt/dtk/include/internal/conversion/rocsparse_csr2csc.h
+/opt/dtk/include/internal/conversion/rocsparse_csr2csr_compress.h
+/opt/dtk/include/internal/conversion/rocsparse_csr2dense.h
+/opt/dtk/include/internal/conversion/rocsparse_csr2ell.h
+/opt/dtk/include/internal/conversion/rocsparse_csr2gebsr.h
+/opt/dtk/include/internal/conversion/rocsparse_csr2hyb.h
+/opt/dtk/include/internal/conversion/rocsparse_csrsort.h
+/opt/dtk/include/internal/conversion/rocsparse_dense2coo.h
+/opt/dtk/include/internal/conversion/rocsparse_dense2csc.h
+/opt/dtk/include/internal/conversion/rocsparse_dense2csr.h
+/opt/dtk/include/internal/conversion/rocsparse_ell2csr.h
+/opt/dtk/include/internal/conversion/rocsparse_gebsr2csr.h
+/opt/dtk/include/internal/conversion/rocsparse_gebsr2gebsc.h
+/opt/dtk/include/internal/conversion/rocsparse_gebsr2gebsr.h
+/opt/dtk/include/internal/conversion/rocsparse_hyb2csr.h
+/opt/dtk/include/internal/conversion/rocsparse_inverse_permutation.h
+/opt/dtk/include/internal/conversion/rocsparse_nnz.h
+/opt/dtk/include/internal/conversion/rocsparse_nnz_compress.h
+/opt/dtk/include/internal/conversion/rocsparse_prune_csr2csr.h
+/opt/dtk/include/internal/conversion/rocsparse_prune_csr2csr_by_percentage.h
+/opt/dtk/include/internal/conversion/rocsparse_prune_dense2csr.h
+/opt/dtk/include/internal/conversion/rocsparse_prune_dense2csr_by_percentage.h
+/opt/dtk/include/internal/extra/rocsparse_bsrgeam.h
+/opt/dtk/include/internal/extra/rocsparse_bsrgemm.h
+/opt/dtk/include/internal/extra/rocsparse_csrgeam.h
+/opt/dtk/include/internal/extra/rocsparse_csrgemm.h
+/opt/dtk/include/internal/generic/rocsparse_axpby.h
+/opt/dtk/include/internal/generic/rocsparse_check_spmat.h
+/opt/dtk/include/internal/generic/rocsparse_dense_to_sparse.h
+/opt/dtk/include/internal/generic/rocsparse_gather.h
+/opt/dtk/include/internal/generic/rocsparse_rot.h
+/opt/dtk/include/internal/generic/rocsparse_scatter.h
+/opt/dtk/include/internal/generic/rocsparse_sddmm.h
+/opt/dtk/include/internal/generic/rocsparse_sparse_to_dense.h
+/opt/dtk/include/internal/generic/rocsparse_sparse_to_sparse.h
+/opt/dtk/include/internal/generic/rocsparse_spgemm.h
+/opt/dtk/include/internal/generic/rocsparse_spitsv.h
+/opt/dtk/include/internal/generic/rocsparse_spmm.h
+/opt/dtk/include/internal/generic/rocsparse_spmv.h
+/opt/dtk/include/internal/generic/rocsparse_spsm.h
+/opt/dtk/include/internal/generic/rocsparse_spsv.h
+/opt/dtk/include/internal/generic/rocsparse_spvv.h
+/opt/dtk/include/internal/level1/rocsparse_axpyi.h
+/opt/dtk/include/internal/level1/rocsparse_dotci.h
+/opt/dtk/include/internal/level1/rocsparse_doti.h
+/opt/dtk/include/internal/level1/rocsparse_gthr.h
+/opt/dtk/include/internal/level1/rocsparse_gthrz.h
+/opt/dtk/include/internal/level1/rocsparse_roti.h
+/opt/dtk/include/internal/level1/rocsparse_sctr.h
+/opt/dtk/include/internal/level2/rocsparse_bsrmv.h
+/opt/dtk/include/internal/level2/rocsparse_bsrsv.h
+/opt/dtk/include/internal/level2/rocsparse_bsrxmv.h
+/opt/dtk/include/internal/level2/rocsparse_coomv.h
+/opt/dtk/include/internal/level2/rocsparse_csritsv.h
+/opt/dtk/include/internal/level2/rocsparse_csrmv.h
+/opt/dtk/include/internal/level2/rocsparse_csrsv.h
+/opt/dtk/include/internal/level2/rocsparse_ellmv.h
+/opt/dtk/include/internal/level2/rocsparse_gebsrmv.h
+/opt/dtk/include/internal/level2/rocsparse_gemvi.h
+/opt/dtk/include/internal/level2/rocsparse_hybmv.h
+/opt/dtk/include/internal/level3/rocsparse_bsrmm.h
+/opt/dtk/include/internal/level3/rocsparse_bsrsm.h
+/opt/dtk/include/internal/level3/rocsparse_csrmm.h
+/opt/dtk/include/internal/level3/rocsparse_csrsm.h
+/opt/dtk/include/internal/level3/rocsparse_gebsrmm.h
+/opt/dtk/include/internal/level3/rocsparse_gemmi.h
+/opt/dtk/include/internal/precond/rocsparse_bsric0.h
+/opt/dtk/include/internal/precond/rocsparse_bsrilu0.h
+/opt/dtk/include/internal/precond/rocsparse_csric0.h
+/opt/dtk/include/internal/precond/rocsparse_csrilu0.h
+/opt/dtk/include/internal/precond/rocsparse_csritilu0.h
+/opt/dtk/include/internal/precond/rocsparse_gpsv.h
+/opt/dtk/include/internal/precond/rocsparse_gtsv.h
+/opt/dtk/include/internal/reordering/rocsparse_csrcolor.h
+/opt/dtk/include/internal/rocsparse-conversion.h
+/opt/dtk/include/internal/rocsparse-extra.h
+/opt/dtk/include/internal/rocsparse-generic.h
+/opt/dtk/include/internal/rocsparse-level1.h
+/opt/dtk/include/internal/rocsparse-level2.h
+/opt/dtk/include/internal/rocsparse-level3.h
+/opt/dtk/include/internal/rocsparse-precond.h
+/opt/dtk/include/internal/rocsparse-reordering.h
+/opt/dtk/include/internal/rocsparse-util.h
+/opt/dtk/include/internal/util/rocsparse_check_matrix_coo.h
+/opt/dtk/include/internal/util/rocsparse_check_matrix_csc.h
+/opt/dtk/include/internal/util/rocsparse_check_matrix_csr.h
+/opt/dtk/include/internal/util/rocsparse_check_matrix_ell.h
+/opt/dtk/include/internal/util/rocsparse_check_matrix_gebsc.h
+/opt/dtk/include/internal/util/rocsparse_check_matrix_gebsr.h
+/opt/dtk/include/internal/util/rocsparse_check_matrix_hyb.h
+/opt/dtk/include/rocsparse
+/opt/dtk/include/rocsparse/internal/conversion/rocsparse_bsr2csr.h
+/opt/dtk/include/rocsparse/internal/conversion/rocsparse_bsrpad_value.h
+/opt/dtk/include/rocsparse/internal/conversion/rocsparse_coo2csr.h
+/opt/dtk/include/rocsparse/internal/conversion/rocsparse_coo2dense.h
+/opt/dtk/include/rocsparse/internal/conversion/rocsparse_coosort.h
+/opt/dtk/include/rocsparse/internal/conversion/rocsparse_csc2dense.h
+/opt/dtk/include/rocsparse/internal/conversion/rocsparse_cscsort.h
+/opt/dtk/include/rocsparse/internal/conversion/rocsparse_csr2bsr.h
+/opt/dtk/include/rocsparse/internal/conversion/rocsparse_csr2coo.h
+/opt/dtk/include/rocsparse/internal/conversion/rocsparse_csr2csc.h
+/opt/dtk/include/rocsparse/internal/conversion/rocsparse_csr2csr_compress.h
+/opt/dtk/include/rocsparse/internal/conversion/rocsparse_csr2dense.h
+/opt/dtk/include/rocsparse/internal/conversion/rocsparse_csr2ell.h
+/opt/dtk/include/rocsparse/internal/conversion/rocsparse_csr2gebsr.h
+/opt/dtk/include/rocsparse/internal/conversion/rocsparse_csr2hyb.h
+/opt/dtk/include/rocsparse/internal/conversion/rocsparse_csrsort.h
+/opt/dtk/include/rocsparse/internal/conversion/rocsparse_dense2coo.h
+/opt/dtk/include/rocsparse/internal/conversion/rocsparse_dense2csc.h
+/opt/dtk/include/rocsparse/internal/conversion/rocsparse_dense2csr.h
+/opt/dtk/include/rocsparse/internal/conversion/rocsparse_ell2csr.h
+/opt/dtk/include/rocsparse/internal/conversion/rocsparse_gebsr2csr.h
+/opt/dtk/include/rocsparse/internal/conversion/rocsparse_gebsr2gebsc.h
+/opt/dtk/include/rocsparse/internal/conversion/rocsparse_gebsr2gebsr.h
+/opt/dtk/include/rocsparse/internal/conversion/rocsparse_hyb2csr.h
+/opt/dtk/include/rocsparse/internal/conversion/rocsparse_inverse_permutation.h
+/opt/dtk/include/rocsparse/internal/conversion/rocsparse_nnz.h
+/opt/dtk/include/rocsparse/internal/conversion/rocsparse_nnz_compress.h
+/opt/dtk/include/rocsparse/internal/conversion/rocsparse_prune_csr2csr.h
+/opt/dtk/include/rocsparse/internal/conversion/rocsparse_prune_csr2csr_by_percentage.h
+/opt/dtk/include/rocsparse/internal/conversion/rocsparse_prune_dense2csr.h
+/opt/dtk/include/rocsparse/internal/conversion/rocsparse_prune_dense2csr_by_percentage.h
+/opt/dtk/include/rocsparse/internal/extra/rocsparse_bsrgeam.h
+/opt/dtk/include/rocsparse/internal/extra/rocsparse_bsrgemm.h
+/opt/dtk/include/rocsparse/internal/extra/rocsparse_csrgeam.h
+/opt/dtk/include/rocsparse/internal/extra/rocsparse_csrgemm.h
+/opt/dtk/include/rocsparse/internal/generic/rocsparse_axpby.h
+/opt/dtk/include/rocsparse/internal/generic/rocsparse_check_spmat.h
+/opt/dtk/include/rocsparse/internal/generic/rocsparse_dense_to_sparse.h
+/opt/dtk/include/rocsparse/internal/generic/rocsparse_gather.h
+/opt/dtk/include/rocsparse/internal/generic/rocsparse_rot.h
+/opt/dtk/include/rocsparse/internal/generic/rocsparse_scatter.h
+/opt/dtk/include/rocsparse/internal/generic/rocsparse_sddmm.h
+/opt/dtk/include/rocsparse/internal/generic/rocsparse_sparse_to_dense.h
+/opt/dtk/include/rocsparse/internal/generic/rocsparse_sparse_to_sparse.h
+/opt/dtk/include/rocsparse/internal/generic/rocsparse_spgemm.h
+/opt/dtk/include/rocsparse/internal/generic/rocsparse_spitsv.h
+/opt/dtk/include/rocsparse/internal/generic/rocsparse_spmm.h
+/opt/dtk/include/rocsparse/internal/generic/rocsparse_spmv.h
+/opt/dtk/include/rocsparse/internal/generic/rocsparse_spsm.h
+/opt/dtk/include/rocsparse/internal/generic/rocsparse_spsv.h
+/opt/dtk/include/rocsparse/internal/generic/rocsparse_spvv.h
+/opt/dtk/include/rocsparse/internal/level1/rocsparse_axpyi.h
+/opt/dtk/include/rocsparse/internal/level1/rocsparse_dotci.h
+/opt/dtk/include/rocsparse/internal/level1/rocsparse_doti.h
+/opt/dtk/include/rocsparse/internal/level1/rocsparse_gthr.h
+/opt/dtk/include/rocsparse/internal/level1/rocsparse_gthrz.h
+/opt/dtk/include/rocsparse/internal/level1/rocsparse_roti.h
+/opt/dtk/include/rocsparse/internal/level1/rocsparse_sctr.h
+/opt/dtk/include/rocsparse/internal/level2/rocsparse_bsrmv.h
+/opt/dtk/include/rocsparse/internal/level2/rocsparse_bsrsv.h
+/opt/dtk/include/rocsparse/internal/level2/rocsparse_bsrxmv.h
+/opt/dtk/include/rocsparse/internal/level2/rocsparse_coomv.h
+/opt/dtk/include/rocsparse/internal/level2/rocsparse_csritsv.h
+/opt/dtk/include/rocsparse/internal/level2/rocsparse_csrmv.h
+/opt/dtk/include/rocsparse/internal/level2/rocsparse_csrsv.h
+/opt/dtk/include/rocsparse/internal/level2/rocsparse_ellmv.h
+/opt/dtk/include/rocsparse/internal/level2/rocsparse_gebsrmv.h
+/opt/dtk/include/rocsparse/internal/level2/rocsparse_gemvi.h
+/opt/dtk/include/rocsparse/internal/level2/rocsparse_hybmv.h
+/opt/dtk/include/rocsparse/internal/level3/rocsparse_bsrmm.h
+/opt/dtk/include/rocsparse/internal/level3/rocsparse_bsrsm.h
+/opt/dtk/include/rocsparse/internal/level3/rocsparse_csrmm.h
+/opt/dtk/include/rocsparse/internal/level3/rocsparse_csrsm.h
+/opt/dtk/include/rocsparse/internal/level3/rocsparse_gebsrmm.h
+/opt/dtk/include/rocsparse/internal/level3/rocsparse_gemmi.h
+/opt/dtk/include/rocsparse/internal/precond/rocsparse_bsric0.h
+/opt/dtk/include/rocsparse/internal/precond/rocsparse_bsrilu0.h
+/opt/dtk/include/rocsparse/internal/precond/rocsparse_csric0.h
+/opt/dtk/include/rocsparse/internal/precond/rocsparse_csrilu0.h
+/opt/dtk/include/rocsparse/internal/precond/rocsparse_csritilu0.h
+/opt/dtk/include/rocsparse/internal/precond/rocsparse_gpsv.h
+/opt/dtk/include/rocsparse/internal/precond/rocsparse_gtsv.h
+/opt/dtk/include/rocsparse/internal/reordering/rocsparse_csrcolor.h
+/opt/dtk/include/rocsparse/internal/rocsparse-conversion.h
+/opt/dtk/include/rocsparse/internal/rocsparse-extra.h
+/opt/dtk/include/rocsparse/internal/rocsparse-generic.h
+/opt/dtk/include/rocsparse/internal/rocsparse-level1.h
+/opt/dtk/include/rocsparse/internal/rocsparse-level2.h
+/opt/dtk/include/rocsparse/internal/rocsparse-level3.h
+/opt/dtk/include/rocsparse/internal/rocsparse-precond.h
+/opt/dtk/include/rocsparse/internal/rocsparse-reordering.h
+/opt/dtk/include/rocsparse/internal/rocsparse-util.h
+/opt/dtk/include/rocsparse/internal/util/rocsparse_check_matrix_coo.h
+/opt/dtk/include/rocsparse/internal/util/rocsparse_check_matrix_csc.h
+/opt/dtk/include/rocsparse/internal/util/rocsparse_check_matrix_csr.h
+/opt/dtk/include/rocsparse/internal/util/rocsparse_check_matrix_ell.h
+/opt/dtk/include/rocsparse/internal/util/rocsparse_check_matrix_gebsc.h
+/opt/dtk/include/rocsparse/internal/util/rocsparse_check_matrix_gebsr.h
+/opt/dtk/include/rocsparse/internal/util/rocsparse_check_matrix_hyb.h
+/opt/dtk/include/rocsparse/rocsparse-auxiliary.h
+/opt/dtk/include/rocsparse/rocsparse-complex-types.h
+/opt/dtk/include/rocsparse/rocsparse-export.h
+/opt/dtk/include/rocsparse/rocsparse-functions.h
+/opt/dtk/include/rocsparse/rocsparse-types.h
+/opt/dtk/include/rocsparse/rocsparse-version.h
+/opt/dtk/include/rocsparse/rocsparse.f90
+/opt/dtk/include/rocsparse/rocsparse.h
+/opt/dtk/include/rocsparse/rocsparse_enums.f90
+/opt/dtk/include/rocsparse-auxiliary.h
+/opt/dtk/include/rocsparse-complex-types.h
+/opt/dtk/include/rocsparse-export.h
+/opt/dtk/include/rocsparse-functions.h
+/opt/dtk/include/rocsparse-types.h
+/opt/dtk/include/rocsparse-version.h
+/opt/dtk/include/rocsparse.f90
+/opt/dtk/include/rocsparse.h
+/opt/dtk/include/rocsparse_enums.f90
+/opt/dtk/lib/cmake/rocsparse
+/opt/dtk/lib/cmake/rocsparse/rocsparse-config-version.cmake
+/opt/dtk/lib/cmake/rocsparse/rocsparse-config.cmake
+/opt/dtk/lib/cmake/rocsparse/rocsparse-targets-release.cmake
+/opt/dtk/lib/cmake/rocsparse/rocsparse-targets.cmake
+/opt/dtk/lib/librocsparse.so
+/opt/dtk/lib/librocsparse.so.0
+/opt/dtk/lib/librocsparse.so.1
+/opt/dtk/lib/librocsparse.so.1.0
+/opt/dtk/llvm/include/llvm/Analysis/CodeMetrics.h
+/opt/dtk/llvm/include/llvm/CodeGen/MachineTraceMetrics.h
+/opt/dtk/llvm/include/llvm/Support/DebugCounter.h
+/opt/dtk/llvm/include/llvm/Target/TargetPfmCounters.td
+/opt/dtk/rocprofiler/lib/rocprofiler/gfx_metrics.xml
+/opt/dtk/rocprofiler/lib/rocprofiler/metrics.xml
+/opt/dtk/rocprofiler/libexec/rocprofiler/counters
+/opt/dtk/rocprofiler/libexec/rocprofiler/counters/basic_counters.xml
+/opt/dtk/rocprofiler/libexec/rocprofiler/counters/derived_counters.xml
+/opt/dtk/rocprofiler/rocprofiler/lib/gfx_metrics.xml
+/opt/dtk/rocprofiler/rocprofiler/lib/metrics.xml
+/opt/dtk/rocsparse
+/opt/dtk/rocsparse/include/internal/conversion/rocsparse_bsr2csr.h
+/opt/dtk/rocsparse/include/internal/conversion/rocsparse_bsrpad_value.h
+/opt/dtk/rocsparse/include/internal/conversion/rocsparse_coo2csr.h
+/opt/dtk/rocsparse/include/internal/conversion/rocsparse_coo2dense.h
+/opt/dtk/rocsparse/include/internal/conversion/rocsparse_coosort.h
+/opt/dtk/rocsparse/include/internal/conversion/rocsparse_csc2dense.h
+/opt/dtk/rocsparse/include/internal/conversion/rocsparse_cscsort.h
+/opt/dtk/rocsparse/include/internal/conversion/rocsparse_csr2bsr.h
+/opt/dtk/rocsparse/include/internal/conversion/rocsparse_csr2coo.h
+/opt/dtk/rocsparse/include/internal/conversion/rocsparse_csr2csc.h
+/opt/dtk/rocsparse/include/internal/conversion/rocsparse_csr2csr_compress.h
+/opt/dtk/rocsparse/include/internal/conversion/rocsparse_csr2dense.h
+/opt/dtk/rocsparse/include/internal/conversion/rocsparse_csr2ell.h
+/opt/dtk/rocsparse/include/internal/conversion/rocsparse_csr2gebsr.h
+/opt/dtk/rocsparse/include/internal/conversion/rocsparse_csr2hyb.h
+/opt/dtk/rocsparse/include/internal/conversion/rocsparse_csrsort.h
+/opt/dtk/rocsparse/include/internal/conversion/rocsparse_dense2coo.h
+/opt/dtk/rocsparse/include/internal/conversion/rocsparse_dense2csc.h
+/opt/dtk/rocsparse/include/internal/conversion/rocsparse_dense2csr.h
+/opt/dtk/rocsparse/include/internal/conversion/rocsparse_ell2csr.h
+/opt/dtk/rocsparse/include/internal/conversion/rocsparse_gebsr2csr.h
+/opt/dtk/rocsparse/include/internal/conversion/rocsparse_gebsr2gebsc.h
+/opt/dtk/rocsparse/include/internal/conversion/rocsparse_gebsr2gebsr.h
+/opt/dtk/rocsparse/include/internal/conversion/rocsparse_hyb2csr.h
+/opt/dtk/rocsparse/include/internal/conversion/rocsparse_inverse_permutation.h
+/opt/dtk/rocsparse/include/internal/conversion/rocsparse_nnz.h
+/opt/dtk/rocsparse/include/internal/conversion/rocsparse_nnz_compress.h
+/opt/dtk/rocsparse/include/internal/conversion/rocsparse_prune_csr2csr.h
+/opt/dtk/rocsparse/include/internal/conversion/rocsparse_prune_csr2csr_by_percentage.h
+/opt/dtk/rocsparse/include/internal/conversion/rocsparse_prune_dense2csr.h
+/opt/dtk/rocsparse/include/internal/conversion/rocsparse_prune_dense2csr_by_percentage.h
+/opt/dtk/rocsparse/include/internal/extra/rocsparse_bsrgeam.h
+/opt/dtk/rocsparse/include/internal/extra/rocsparse_bsrgemm.h
+/opt/dtk/rocsparse/include/internal/extra/rocsparse_csrgeam.h
+/opt/dtk/rocsparse/include/internal/extra/rocsparse_csrgemm.h
+/opt/dtk/rocsparse/include/internal/generic/rocsparse_axpby.h
+/opt/dtk/rocsparse/include/internal/generic/rocsparse_check_spmat.h
+/opt/dtk/rocsparse/include/internal/generic/rocsparse_dense_to_sparse.h
+/opt/dtk/rocsparse/include/internal/generic/rocsparse_gather.h
+/opt/dtk/rocsparse/include/internal/generic/rocsparse_rot.h
+/opt/dtk/rocsparse/include/internal/generic/rocsparse_scatter.h
+/opt/dtk/rocsparse/include/internal/generic/rocsparse_sddmm.h
+/opt/dtk/rocsparse/include/internal/generic/rocsparse_sparse_to_dense.h
+/opt/dtk/rocsparse/include/internal/generic/rocsparse_sparse_to_sparse.h
+/opt/dtk/rocsparse/include/internal/generic/rocsparse_spgemm.h
+/opt/dtk/rocsparse/include/internal/generic/rocsparse_spitsv.h
+/opt/dtk/rocsparse/include/internal/generic/rocsparse_spmm.h
+/opt/dtk/rocsparse/include/internal/generic/rocsparse_spmv.h
+/opt/dtk/rocsparse/include/internal/generic/rocsparse_spsm.h
+/opt/dtk/rocsparse/include/internal/generic/rocsparse_spsv.h
+/opt/dtk/rocsparse/include/internal/generic/rocsparse_spvv.h
+/opt/dtk/rocsparse/include/internal/level1/rocsparse_axpyi.h
+/opt/dtk/rocsparse/include/internal/level1/rocsparse_dotci.h
+/opt/dtk/rocsparse/include/internal/level1/rocsparse_doti.h
+/opt/dtk/rocsparse/include/internal/level1/rocsparse_gthr.h
+/opt/dtk/rocsparse/include/internal/level1/rocsparse_gthrz.h
+/opt/dtk/rocsparse/include/internal/level1/rocsparse_roti.h
+/opt/dtk/rocsparse/include/internal/level1/rocsparse_sctr.h
+/opt/dtk/rocsparse/include/internal/level2/rocsparse_bsrmv.h
+/opt/dtk/rocsparse/include/internal/level2/rocsparse_bsrsv.h
+/opt/dtk/rocsparse/include/internal/level2/rocsparse_bsrxmv.h
+/opt/dtk/rocsparse/include/internal/level2/rocsparse_coomv.h
+/opt/dtk/rocsparse/include/internal/level2/rocsparse_csritsv.h
+/opt/dtk/rocsparse/include/internal/level2/rocsparse_csrmv.h
+/opt/dtk/rocsparse/include/internal/level2/rocsparse_csrsv.h
+/opt/dtk/rocsparse/include/internal/level2/rocsparse_ellmv.h
+/opt/dtk/rocsparse/include/internal/level2/rocsparse_gebsrmv.h
+/opt/dtk/rocsparse/include/internal/level2/rocsparse_gemvi.h
+/opt/dtk/rocsparse/include/internal/level2/rocsparse_hybmv.h
+/opt/dtk/rocsparse/include/internal/level3/rocsparse_bsrmm.h
+/opt/dtk/rocsparse/include/internal/level3/rocsparse_bsrsm.h
+/opt/dtk/rocsparse/include/internal/level3/rocsparse_csrmm.h
+/opt/dtk/rocsparse/include/internal/level3/rocsparse_csrsm.h
+/opt/dtk/rocsparse/include/internal/level3/rocsparse_gebsrmm.h
+/opt/dtk/rocsparse/include/internal/level3/rocsparse_gemmi.h
+/opt/dtk/rocsparse/include/internal/precond/rocsparse_bsric0.h
+/opt/dtk/rocsparse/include/internal/precond/rocsparse_bsrilu0.h
+/opt/dtk/rocsparse/include/internal/precond/rocsparse_csric0.h
+/opt/dtk/rocsparse/include/internal/precond/rocsparse_csrilu0.h
+/opt/dtk/rocsparse/include/internal/precond/rocsparse_csritilu0.h
+/opt/dtk/rocsparse/include/internal/precond/rocsparse_gpsv.h
+/opt/dtk/rocsparse/include/internal/precond/rocsparse_gtsv.h
+/opt/dtk/rocsparse/include/internal/reordering/rocsparse_csrcolor.h
+/opt/dtk/rocsparse/include/internal/rocsparse-conversion.h
+/opt/dtk/rocsparse/include/internal/rocsparse-extra.h
+/opt/dtk/rocsparse/include/internal/rocsparse-generic.h
+/opt/dtk/rocsparse/include/internal/rocsparse-level1.h
+/opt/dtk/rocsparse/include/internal/rocsparse-level2.h
+/opt/dtk/rocsparse/include/internal/rocsparse-level3.h
+/opt/dtk/rocsparse/include/internal/rocsparse-precond.h
+/opt/dtk/rocsparse/include/internal/rocsparse-reordering.h
+/opt/dtk/rocsparse/include/internal/rocsparse-util.h
+/opt/dtk/rocsparse/include/internal/util/rocsparse_check_matrix_coo.h
+/opt/dtk/rocsparse/include/internal/util/rocsparse_check_matrix_csc.h
+/opt/dtk/rocsparse/include/internal/util/rocsparse_check_matrix_csr.h
+/opt/dtk/rocsparse/include/internal/util/rocsparse_check_matrix_ell.h
+/opt/dtk/rocsparse/include/internal/util/rocsparse_check_matrix_gebsc.h
+/opt/dtk/rocsparse/include/internal/util/rocsparse_check_matrix_gebsr.h
+/opt/dtk/rocsparse/include/internal/util/rocsparse_check_matrix_hyb.h
+/opt/dtk/rocsparse/include/rocsparse-auxiliary.h
+/opt/dtk/rocsparse/include/rocsparse-complex-types.h
+/opt/dtk/rocsparse/include/rocsparse-export.h
+/opt/dtk/rocsparse/include/rocsparse-functions.h
+/opt/dtk/rocsparse/include/rocsparse-types.h
+/opt/dtk/rocsparse/include/rocsparse-version.h
+/opt/dtk/rocsparse/include/rocsparse.f90
+/opt/dtk/rocsparse/include/rocsparse.h
+/opt/dtk/rocsparse/include/rocsparse_enums.f90
+/opt/dtk/rocsparse/lib/cmake/rocsparse-config-version.cmake
+/opt/dtk/rocsparse/lib/cmake/rocsparse-config.cmake
+/opt/dtk/rocsparse/lib/cmake/rocsparse-targets-release.cmake
+/opt/dtk/rocsparse/lib/cmake/rocsparse-targets.cmake
+/opt/dtk/rocsparse/lib/librocsparse.so
+/opt/dtk/share/doc/rocsparse

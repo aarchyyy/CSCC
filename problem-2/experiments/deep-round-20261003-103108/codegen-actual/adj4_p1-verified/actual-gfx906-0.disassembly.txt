@@ -1,0 +1,661 @@
+COMMAND /opt/dtk/llvm/bin/llvm-objdump --disassemble --mcpu=gfx906 /root/private_data/cscc-p2-deep-round-20261003-103108/codegen-actual/adj4_p1-verified/actual-gfx906-0.co
+
+/root/private_data/cscc-p2-deep-round-20261003-103108/codegen-actual/adj4_p1-verified/actual-gfx906-0.co:	file format elf64-amdgpu
+
+Disassembly of section .text:
+
+0000000000001000 <_ZN12_GLOBAL__N_116csr_vector4_tileEiiPKiS1_PKfS3_Pf>:
+	s_load_dwordx2 s[0:1], s[4:5], 0x0                         // 000000001000: C0060002 00000000
+	s_mov_b32 s3, 0                                            // 000000001008: BE830080
+	s_mov_b32 s2, s7                                           // 00000000100C: BE820007
+	s_mov_b32 s7, s3                                           // 000000001010: BE870003
+	s_lshl_b64 s[6:7], s[6:7], 3                               // 000000001014: 8E868306
+	v_mov_b32_e32 v2, s7                                       // 000000001018: 7E040207
+	v_add_co_u32_e32 v4, vcc, s6, v1                           // 00000000101C: 32080206
+	v_addc_co_u32_e32 v5, vcc, 0, v2, vcc                      // 000000001020: 380A0480
+	s_waitcnt lgkmcnt(0)                                       // 000000001024: BF8CC07F
+	s_ashr_i32 s7, s0, 31                                      // 000000001028: 90079F00
+	s_mov_b32 s6, s0                                           // 00000000102C: BE860000
+	v_cmp_gt_u64_e32 vcc, s[6:7], v[4:5]                       // 000000001030: 7DD80806
+	s_and_saveexec_b64 s[6:7], vcc                             // 000000001034: BE86206A
+	s_cbranch_execz 192                                        // 000000001038: BF8800C0 <_ZN12_GLOBAL__N_116csr_vector4_tileEiiPKiS1_PKfS3_Pf+0x33c>
+	s_lshl_b64 s[2:3], s[2:3], 7                               // 00000000103C: 8E828702
+	v_lshlrev_b32_e32 v0, 2, v0                                // 000000001040: 24000082
+	v_mov_b32_e32 v1, s3                                       // 000000001044: 7E020203
+	v_add_co_u32_e32 v6, vcc, s2, v0                           // 000000001048: 320C0002
+	v_addc_co_u32_e32 v7, vcc, 0, v1, vcc                      // 00000000104C: 380E0280
+	s_ashr_i32 s3, s1, 31                                      // 000000001050: 90039F01
+	s_mov_b32 s2, s1                                           // 000000001054: BE820001
+	v_cmp_gt_u64_e32 vcc, s[2:3], v[6:7]                       // 000000001058: 7DD80C02
+	s_and_b64 exec, exec, vcc                                  // 00000000105C: 86FE6A7E
+	s_cbranch_execz 182                                        // 000000001060: BF8800B6 <_ZN12_GLOBAL__N_116csr_vector4_tileEiiPKiS1_PKfS3_Pf+0x33c>
+	s_load_dwordx2 s[0:1], s[4:5], 0x8                         // 000000001064: C0060002 00000008
+	s_load_dwordx2 s[10:11], s[4:5], 0x10                      // 00000000106C: C0060282 00000010
+	s_load_dwordx2 s[8:9], s[4:5], 0x18                        // 000000001074: C0060202 00000018
+	s_load_dwordx2 s[6:7], s[4:5], 0x20                        // 00000000107C: C0060182 00000020
+	v_lshlrev_b64 v[0:1], 2, v[4:5]                            // 000000001084: D28F0000 00020882
+	s_waitcnt lgkmcnt(0)                                       // 00000000108C: BF8CC07F
+	v_mov_b32_e32 v2, s1                                       // 000000001090: 7E040201
+	v_add_co_u32_e32 v0, vcc, s0, v0                           // 000000001094: 32000000
+	v_addc_co_u32_e32 v1, vcc, v2, v1, vcc                     // 000000001098: 38020302
+	global_load_dwordx2 v[8:9], v[0:1], off                    // 00000000109C: DC548000 087F0000
+	s_load_dwordx2 s[4:5], s[4:5], 0x28                        // 0000000010A4: C0060102 00000028
+	v_mov_b32_e32 v0, 0                                        // 0000000010AC: 7E000280
+	v_mov_b32_e32 v1, 0                                        // 0000000010B0: 7E020280
+	v_mov_b32_e32 v2, 0                                        // 0000000010B4: 7E040280
+	s_waitcnt vmcnt(0)                                         // 0000000010B8: BF8C0F70
+	v_sub_u32_e32 v3, v9, v8                                   // 0000000010BC: 6A061109
+	v_cmp_lt_i32_e32 vcc, 3, v3                                // 0000000010C0: 7D820683
+	v_mov_b32_e32 v3, 0                                        // 0000000010C4: 7E060280
+	s_and_saveexec_b64 s[12:13], vcc                           // 0000000010C8: BE8C206A
+	s_cbranch_execz 90                                         // 0000000010CC: BF88005A <_ZN12_GLOBAL__N_116csr_vector4_tileEiiPKiS1_PKfS3_Pf+0x238>
+	v_ashrrev_i32_e32 v1, 31, v8                               // 0000000010D0: 2202109F
+	v_mov_b32_e32 v0, v8                                       // 0000000010D4: 7E000308
+	v_lshlrev_b64 v[10:11], 2, v[0:1]                          // 0000000010D8: D28F000A 00020082
+	v_sub_u32_e32 v8, 0, v8                                    // 0000000010E0: 6A101080
+	s_mov_b64 s[14:15], 0                                      // 0000000010E4: BE8E0180
+	v_mov_b32_e32 v0, 0                                        // 0000000010E8: 7E000280
+	s_mov_b64 s[16:17], s[8:9]                                 // 0000000010EC: BE900108
+	s_mov_b64 s[18:19], s[10:11]                               // 0000000010F0: BE92010A
+	v_mov_b32_e32 v1, 0                                        // 0000000010F4: 7E020280
+	v_mov_b32_e32 v2, 0                                        // 0000000010F8: 7E040280
+	v_mov_b32_e32 v3, 0                                        // 0000000010FC: 7E060280
+	v_mov_b32_e32 v13, s19                                     // 000000001100: 7E1A0213
+	v_add_co_u32_e64 v12, s[0:1], s18, v10                     // 000000001104: D119000C 00021412
+	v_mov_b32_e32 v14, s17                                     // 00000000110C: 7E1C0211
+	v_add_co_u32_e32 v28, vcc, s16, v10                        // 000000001110: 32381410
+	v_addc_co_u32_e64 v13, s[0:1], v13, v11, s[0:1]            // 000000001114: D11C000D 0002170D
+	v_addc_co_u32_e32 v29, vcc, v14, v11, vcc                  // 00000000111C: 383A170E
+	global_load_dwordx4 v[12:15], v[12:13], off                // 000000001120: DC5C8000 0C7F000C
+	v_mov_b32_e32 v32, s7                                      // 000000001128: 7E400207
+	s_add_u32 s18, s18, 16                                     // 00000000112C: 80129012
+	v_add_u32_e32 v8, -4, v8                                   // 000000001130: 681010C4
+	s_addc_u32 s19, s19, 0                                     // 000000001134: 82138013
+	s_add_u32 s16, s16, 16                                     // 000000001138: 80109010
+	s_addc_u32 s17, s17, 0                                     // 00000000113C: 82118011
+	s_waitcnt vmcnt(0)                                         // 000000001140: BF8C0F70
+	v_mad_i64_i32 v[16:17], s[0:1], v12, s2, v[6:7]            // 000000001144: D1E90010 0418050C
+	v_mad_i64_i32 v[12:13], s[0:1], v13, s2, v[6:7]            // 00000000114C: D1E9000C 0418050D
+	v_lshlrev_b64 v[16:17], 2, v[16:17]                        // 000000001154: D28F0010 00022082
+	v_lshlrev_b64 v[12:13], 2, v[12:13]                        // 00000000115C: D28F000C 00021882
+	v_add_co_u32_e32 v30, vcc, s6, v16                         // 000000001164: 323C2006
+	v_addc_co_u32_e32 v31, vcc, v32, v17, vcc                  // 000000001168: 383E2320
+	v_add_co_u32_e32 v12, vcc, s6, v12                         // 00000000116C: 32181806
+	v_addc_co_u32_e32 v13, vcc, v32, v13, vcc                  // 000000001170: 381A1B20
+	global_load_dwordx4 v[16:19], v[28:29], off                // 000000001174: DC5C8000 107F001C
+	global_load_dwordx4 v[20:23], v[30:31], off                // 00000000117C: DC5C8000 147F001E
+	global_load_dwordx4 v[24:27], v[12:13], off                // 000000001184: DC5C8000 187F000C
+	v_mad_i64_i32 v[12:13], s[0:1], v14, s2, v[6:7]            // 00000000118C: D1E9000C 0418050E
+	v_mad_i64_i32 v[14:15], s[0:1], v15, s2, v[6:7]            // 000000001194: D1E9000E 0418050F
+	v_lshlrev_b64 v[12:13], 2, v[12:13]                        // 00000000119C: D28F000C 00021882
+	v_add_co_u32_e32 v28, vcc, s6, v12                         // 0000000011A4: 32381806
+	v_addc_co_u32_e32 v29, vcc, v32, v13, vcc                  // 0000000011A8: 383A1B20
+	v_lshlrev_b64 v[12:13], 2, v[14:15]                        // 0000000011AC: D28F000C 00021C82
+	v_add_co_u32_e32 v30, vcc, s6, v12                         // 0000000011B4: 323C1806
+	v_addc_co_u32_e32 v31, vcc, v32, v13, vcc                  // 0000000011B8: 383E1B20
+	s_waitcnt vmcnt(1)                                         // 0000000011BC: BF8C0F71
+	v_fmac_f32_e32 v0, v16, v20                                // 0000000011C0: 76002910
+	v_fmac_f32_e32 v1, v16, v21                                // 0000000011C4: 76022B10
+	v_fmac_f32_e32 v2, v16, v22                                // 0000000011C8: 76042D10
+	v_fmac_f32_e32 v3, v16, v23                                // 0000000011CC: 76062F10
+	global_load_dwordx4 v[12:15], v[28:29], off                // 0000000011D0: DC5C8000 0C7F001C
+	global_load_dwordx4 v[20:23], v[30:31], off                // 0000000011D8: DC5C8000 147F001E
+	s_waitcnt vmcnt(2)                                         // 0000000011E0: BF8C0F72
+	v_fmac_f32_e32 v0, v17, v24                                // 0000000011E4: 76003111
+	v_fmac_f32_e32 v1, v17, v25                                // 0000000011E8: 76023311
+	v_fmac_f32_e32 v2, v17, v26                                // 0000000011EC: 76043511
+	v_fmac_f32_e32 v3, v17, v27                                // 0000000011F0: 76063711
+	v_add_u32_e32 v16, v9, v8                                  // 0000000011F4: 68201109
+	v_cmp_gt_i32_e32 vcc, 4, v16                               // 0000000011F8: 7D882084
+	s_or_b64 s[14:15], vcc, s[14:15]                           // 0000000011FC: 878E0E6A
+	s_waitcnt vmcnt(1)                                         // 000000001200: BF8C0F71
+	v_fmac_f32_e32 v0, v18, v12                                // 000000001204: 76001912
+	v_fmac_f32_e32 v1, v18, v13                                // 000000001208: 76021B12
+	v_fmac_f32_e32 v2, v18, v14                                // 00000000120C: 76041D12
+	v_fmac_f32_e32 v3, v18, v15                                // 000000001210: 76061F12
+	s_waitcnt vmcnt(0)                                         // 000000001214: BF8C0F70
+	v_fmac_f32_e32 v0, v19, v20                                // 000000001218: 76002913
+	v_fmac_f32_e32 v1, v19, v21                                // 00000000121C: 76022B13
+	v_fmac_f32_e32 v2, v19, v22                                // 000000001220: 76042D13
+	v_fmac_f32_e32 v3, v19, v23                                // 000000001224: 76062F13
+	s_andn2_b64 exec, exec, s[14:15]                           // 000000001228: 89FE0E7E
+	s_cbranch_execnz 65460                                     // 00000000122C: BF89FFB4 <_ZN12_GLOBAL__N_116csr_vector4_tileEiiPKiS1_PKfS3_Pf+0x100>
+	s_or_b64 exec, exec, s[14:15]                              // 000000001230: 87FE0E7E
+	v_sub_u32_e32 v8, 0, v8                                    // 000000001234: 6A101080
+	s_or_b64 exec, exec, s[12:13]                              // 000000001238: 87FE0C7E
+	v_cmp_lt_i32_e32 vcc, v8, v9                               // 00000000123C: 7D821308
+	s_and_saveexec_b64 s[0:1], vcc                             // 000000001240: BE80206A
+	s_cbranch_execz 40                                         // 000000001244: BF880028 <_ZN12_GLOBAL__N_116csr_vector4_tileEiiPKiS1_PKfS3_Pf+0x2e8>
+	v_ashrrev_i32_e32 v11, 31, v8                              // 000000001248: 2216109F
+	v_mov_b32_e32 v10, v8                                      // 00000000124C: 7E140308
+	v_lshlrev_b64 v[12:13], 2, v[10:11]                        // 000000001250: D28F000C 00021482
+	v_mov_b32_e32 v11, s11                                     // 000000001258: 7E16020B
+	v_add_co_u32_e32 v10, vcc, s10, v12                        // 00000000125C: 3214180A
+	v_addc_co_u32_e32 v11, vcc, v11, v13, vcc                  // 000000001260: 38161B0B
+	v_mov_b32_e32 v14, s9                                      // 000000001264: 7E1C0209
+	v_add_co_u32_e32 v12, vcc, s8, v12                         // 000000001268: 32181808
+	v_addc_co_u32_e32 v13, vcc, v14, v13, vcc                  // 00000000126C: 381A1B0E
+	s_mov_b64 s[8:9], 0                                        // 000000001270: BE880180
+	global_load_dword v14, v[10:11], off                       // 000000001274: DC508000 0E7F000A
+	global_load_dword v18, v[12:13], off                       // 00000000127C: DC508000 127F000C
+	v_mov_b32_e32 v16, s7                                      // 000000001284: 7E200207
+	v_add_u32_e32 v8, 1, v8                                    // 000000001288: 68101081
+	s_waitcnt vmcnt(1)                                         // 00000000128C: BF8C0F71
+	v_mad_i64_i32 v[14:15], s[10:11], v14, s2, v[6:7]          // 000000001290: D1E90A0E 0418050E
+	v_lshlrev_b64 v[14:15], 2, v[14:15]                        // 000000001298: D28F000E 00021C82
+	v_add_co_u32_e32 v14, vcc, s6, v14                         // 0000000012A0: 321C1C06
+	v_addc_co_u32_e32 v15, vcc, v16, v15, vcc                  // 0000000012A4: 381E1F10
+	global_load_dwordx4 v[14:17], v[14:15], off                // 0000000012A8: DC5C8000 0E7F000E
+	v_add_co_u32_e32 v10, vcc, 4, v10                          // 0000000012B0: 32141484
+	v_addc_co_u32_e32 v11, vcc, 0, v11, vcc                    // 0000000012B4: 38161680
+	v_add_co_u32_e32 v12, vcc, 4, v12                          // 0000000012B8: 32181884
+	v_addc_co_u32_e32 v13, vcc, 0, v13, vcc                    // 0000000012BC: 381A1A80
+	v_cmp_ge_i32_e32 vcc, v8, v9                               // 0000000012C0: 7D8C1308
+	s_or_b64 s[8:9], vcc, s[8:9]                               // 0000000012C4: 8788086A
+	s_waitcnt vmcnt(0)                                         // 0000000012C8: BF8C0F70
+	v_fmac_f32_e32 v0, v18, v14                                // 0000000012CC: 76001D12
+	v_fmac_f32_e32 v1, v18, v15                                // 0000000012D0: 76021F12
+	v_fmac_f32_e32 v2, v18, v16                                // 0000000012D4: 76042112
+	v_fmac_f32_e32 v3, v18, v17                                // 0000000012D8: 76062312
+	s_andn2_b64 exec, exec, s[8:9]                             // 0000000012DC: 89FE087E
+	s_cbranch_execnz 65508                                     // 0000000012E0: BF89FFE4 <_ZN12_GLOBAL__N_116csr_vector4_tileEiiPKiS1_PKfS3_Pf+0x274>
+	s_or_b64 exec, exec, s[8:9]                                // 0000000012E4: 87FE087E
+	s_or_b64 exec, exec, s[0:1]                                // 0000000012E8: 87FE007E
+	v_mul_lo_u32 v8, v5, s2                                    // 0000000012EC: D2850008 00000505
+	v_mul_lo_u32 v9, v4, s3                                    // 0000000012F4: D2850009 00000704
+	v_mad_u64_u32 v[4:5], s[0:1], v4, s2, 0                    // 0000000012FC: D1E80004 02000504
+	v_add3_u32 v5, v5, v9, v8                                  // 000000001304: D1FF0005 04221305
+	v_lshlrev_b64 v[4:5], 2, v[4:5]                            // 00000000130C: D28F0004 00020882
+	s_waitcnt lgkmcnt(0)                                       // 000000001314: BF8CC07F
+	v_mov_b32_e32 v8, s5                                       // 000000001318: 7E100205
+	v_add_co_u32_e32 v9, vcc, s4, v4                           // 00000000131C: 32120804
+	v_addc_co_u32_e32 v8, vcc, v8, v5, vcc                     // 000000001320: 38100B08
+	v_lshlrev_b64 v[4:5], 2, v[6:7]                            // 000000001324: D28F0004 00020C82
+	v_add_co_u32_e32 v4, vcc, v9, v4                           // 00000000132C: 32080909
+	v_addc_co_u32_e32 v5, vcc, v8, v5, vcc                     // 000000001330: 380A0B08
+	global_store_dwordx4 v[4:5], v[0:3], off                   // 000000001334: DC7C8000 007F0004
+	s_endpgm                                                   // 00000000133C: BF810000
+		...
+
+0000000000001400 <_ZN12_GLOBAL__N_116csr_adjacent4_p1EiiPKiS1_PKfS3_Pf>:
+	s_load_dwordx2 s[0:1], s[4:5], 0x0                         // 000000001400: C0060002 00000000
+	s_mov_b32 s3, 0                                            // 000000001408: BE830080
+	s_mov_b32 s2, s7                                           // 00000000140C: BE820007
+	s_mov_b32 s7, s3                                           // 000000001410: BE870003
+	s_lshl_b64 s[6:7], s[6:7], 3                               // 000000001414: 8E868306
+	v_mov_b32_e32 v3, s7                                       // 000000001418: 7E060207
+	v_add_co_u32_e32 v2, vcc, s6, v1                           // 00000000141C: 32040206
+	v_addc_co_u32_e32 v3, vcc, 0, v3, vcc                      // 000000001420: 38060680
+	s_waitcnt lgkmcnt(0)                                       // 000000001424: BF8CC07F
+	s_ashr_i32 s7, s0, 31                                      // 000000001428: 90079F00
+	s_mov_b32 s6, s0                                           // 00000000142C: BE860000
+	v_cmp_gt_u64_e32 vcc, s[6:7], v[2:3]                       // 000000001430: 7DD80406
+	s_and_saveexec_b64 s[6:7], vcc                             // 000000001434: BE86206A
+	s_cbranch_execz 171                                        // 000000001438: BF8800AB <_ZN12_GLOBAL__N_116csr_adjacent4_p1EiiPKiS1_PKfS3_Pf+0x2e8>
+	s_lshl_b64 s[2:3], s[2:3], 7                               // 00000000143C: 8E828702
+	v_lshlrev_b32_e32 v0, 2, v0                                // 000000001440: 24000082
+	v_mov_b32_e32 v1, s3                                       // 000000001444: 7E020203
+	v_add_co_u32_e32 v0, vcc, s2, v0                           // 000000001448: 32000002
+	v_addc_co_u32_e32 v1, vcc, 0, v1, vcc                      // 00000000144C: 38020280
+	s_ashr_i32 s7, s1, 31                                      // 000000001450: 90079F01
+	s_mov_b32 s6, s1                                           // 000000001454: BE860001
+	v_cmp_gt_u64_e32 vcc, s[6:7], v[0:1]                       // 000000001458: 7DD80006
+	s_and_b64 exec, exec, vcc                                  // 00000000145C: 86FE6A7E
+	s_cbranch_execz 161                                        // 000000001460: BF8800A1 <_ZN12_GLOBAL__N_116csr_adjacent4_p1EiiPKiS1_PKfS3_Pf+0x2e8>
+	s_load_dwordx2 s[0:1], s[4:5], 0x8                         // 000000001464: C0060002 00000008
+	v_lshlrev_b64 v[4:5], 2, v[2:3]                            // 00000000146C: D28F0004 00020482
+	s_waitcnt lgkmcnt(0)                                       // 000000001474: BF8CC07F
+	v_mov_b32_e32 v6, s1                                       // 000000001478: 7E0C0201
+	v_add_co_u32_e32 v4, vcc, s0, v4                           // 00000000147C: 32080800
+	v_addc_co_u32_e32 v5, vcc, v6, v5, vcc                     // 000000001480: 380A0B06
+	global_load_dwordx2 v[6:7], v[4:5], off                    // 000000001484: DC548000 067F0004
+	s_waitcnt vmcnt(0)                                         // 00000000148C: BF8C0F70
+	v_cmp_ge_i32_e32 vcc, v6, v7                               // 000000001490: 7D8C0F06
+	s_and_saveexec_b64 s[0:1], vcc                             // 000000001494: BE80206A
+	s_xor_b64 s[0:1], exec, s[0:1]                             // 000000001498: 8880007E
+	v_or_b32_e32 v4, 1, v0                                     // 00000000149C: 28080081
+	v_mov_b32_e32 v5, v1                                       // 0000000014A0: 7E0A0301
+	s_or_saveexec_b64 s[10:11], s[0:1]                         // 0000000014A4: BE8A2100
+	s_load_dwordx2 s[8:9], s[4:5], 0x28                        // 0000000014A8: C0060202 00000028
+	v_mov_b32_e32 v14, 0                                       // 0000000014B0: 7E1C0280
+	v_mov_b32_e32 v15, 0                                       // 0000000014B4: 7E1E0280
+	v_mov_b32_e32 v16, 0                                       // 0000000014B8: 7E200280
+	v_mov_b32_e32 v17, 0                                       // 0000000014BC: 7E220280
+	s_xor_b64 exec, exec, s[10:11]                             // 0000000014C0: 88FE0A7E
+	s_cbranch_execz 99                                         // 0000000014C4: BF880063 <_ZN12_GLOBAL__N_116csr_adjacent4_p1EiiPKiS1_PKfS3_Pf+0x254>
+	v_or_b32_e32 v8, 2, v0                                     // 0000000014C8: 28100082
+	v_mov_b32_e32 v9, v1                                       // 0000000014CC: 7E120301
+	v_cmp_gt_u64_e64 s[0:1], s[6:7], v[8:9]                    // 0000000014D0: D0EC0000 00021006
+	v_or_b32_e32 v8, 3, v0                                     // 0000000014D8: 28100083
+	s_load_dwordx2 s[14:15], s[4:5], 0x10                      // 0000000014DC: C0060382 00000010
+	s_load_dwordx2 s[16:17], s[4:5], 0x18                      // 0000000014E4: C0060402 00000018
+	s_load_dwordx2 s[12:13], s[4:5], 0x20                      // 0000000014EC: C0060302 00000020
+	v_cmp_gt_u64_e64 s[2:3], s[6:7], v[8:9]                    // 0000000014F4: D0EC0002 00021006
+	v_ashrrev_i32_e32 v9, 31, v6                               // 0000000014FC: 22120C9F
+	v_mov_b32_e32 v8, v6                                       // 000000001500: 7E100306
+	v_lshlrev_b64 v[10:11], 2, v[8:9]                          // 000000001504: D28F000A 00021082
+	s_waitcnt lgkmcnt(0)                                       // 00000000150C: BF8CC07F
+	v_mov_b32_e32 v9, s15                                      // 000000001510: 7E12020F
+	v_add_co_u32_e64 v8, s[4:5], s14, v10                      // 000000001514: D1190408 0002140E
+	v_or_b32_e32 v4, 1, v0                                     // 00000000151C: 28080081
+	v_mov_b32_e32 v5, v1                                       // 000000001520: 7E0A0301
+	v_addc_co_u32_e64 v9, s[4:5], v9, v11, s[4:5]              // 000000001524: D11C0409 00121709
+	v_cmp_gt_u64_e32 vcc, s[6:7], v[4:5]                       // 00000000152C: 7DD80806
+	v_mov_b32_e32 v12, s17                                     // 000000001530: 7E180211
+	v_add_co_u32_e64 v10, s[4:5], s16, v10                     // 000000001534: D119040A 00021410
+	v_addc_co_u32_e64 v11, s[4:5], v12, v11, s[4:5]            // 00000000153C: D11C040B 0012170C
+	s_mov_b64 s[14:15], 0                                      // 000000001544: BE8E0180
+	v_mov_b32_e32 v17, 0                                       // 000000001548: 7E220280
+	v_mov_b32_e32 v16, 0                                       // 00000000154C: 7E200280
+	v_mov_b32_e32 v15, 0                                       // 000000001550: 7E1E0280
+	v_mov_b32_e32 v14, 0                                       // 000000001554: 7E1C0280
+	s_branch 17                                                // 000000001558: BF820011 <_ZN12_GLOBAL__N_116csr_adjacent4_p1EiiPKiS1_PKfS3_Pf+0x1a0>
+	s_or_b64 exec, exec, s[4:5]                                // 00000000155C: 87FE047E
+	v_add_co_u32_e64 v8, s[4:5], 4, v8                         // 000000001560: D1190408 00021084
+	v_add_u32_e32 v6, 1, v6                                    // 000000001568: 680C0C81
+	v_addc_co_u32_e64 v9, s[4:5], 0, v9, s[4:5]                // 00000000156C: D11C0409 00121280
+	v_cmp_ge_i32_e64 s[4:5], v6, v7                            // 000000001574: D0C60004 00020F06
+	s_or_b64 s[14:15], s[4:5], s[14:15]                        // 00000000157C: 878E0E04
+	v_add_co_u32_e64 v10, s[4:5], 4, v10                       // 000000001580: D119040A 00021484
+	s_waitcnt vmcnt(0)                                         // 000000001588: BF8C0F70
+	v_fmac_f32_e32 v17, v18, v19                               // 00000000158C: 76222712
+	v_addc_co_u32_e64 v11, s[4:5], 0, v11, s[4:5]              // 000000001590: D11C040B 00121680
+	s_andn2_b64 exec, exec, s[14:15]                           // 000000001598: 89FE0E7E
+	s_cbranch_execz 44                                         // 00000000159C: BF88002C <_ZN12_GLOBAL__N_116csr_adjacent4_p1EiiPKiS1_PKfS3_Pf+0x250>
+	global_load_dword v12, v[8:9], off                         // 0000000015A0: DC508000 0C7F0008
+	v_mov_b32_e32 v19, s13                                     // 0000000015A8: 7E26020D
+	global_load_dword v18, v[10:11], off                       // 0000000015AC: DC508000 127F000A
+	s_waitcnt vmcnt(1)                                         // 0000000015B4: BF8C0F71
+	v_mad_i64_i32 v[12:13], s[4:5], v12, s6, v[0:1]            // 0000000015B8: D1E9040C 04000D0C
+	v_lshlrev_b64 v[12:13], 2, v[12:13]                        // 0000000015C0: D28F000C 00021882
+	v_add_co_u32_e64 v12, s[4:5], s12, v12                     // 0000000015C8: D119040C 0002180C
+	v_addc_co_u32_e64 v13, s[4:5], v19, v13, s[4:5]            // 0000000015D0: D11C040D 00121B13
+	global_load_dword v19, v[12:13], off                       // 0000000015D8: DC508000 137F000C
+	s_and_saveexec_b64 s[4:5], vcc                             // 0000000015E0: BE84206A
+	s_cbranch_execnz 7                                         // 0000000015E4: BF890007 <_ZN12_GLOBAL__N_116csr_adjacent4_p1EiiPKiS1_PKfS3_Pf+0x204>
+	s_or_b64 exec, exec, s[4:5]                                // 0000000015E8: 87FE047E
+	s_and_saveexec_b64 s[4:5], s[0:1]                          // 0000000015EC: BE842000
+	s_cbranch_execnz 11                                        // 0000000015F0: BF89000B <_ZN12_GLOBAL__N_116csr_adjacent4_p1EiiPKiS1_PKfS3_Pf+0x220>
+	s_or_b64 exec, exec, s[4:5]                                // 0000000015F4: 87FE047E
+	s_and_saveexec_b64 s[4:5], s[2:3]                          // 0000000015F8: BE842002
+	s_cbranch_execz 65495                                      // 0000000015FC: BF88FFD7 <_ZN12_GLOBAL__N_116csr_adjacent4_p1EiiPKiS1_PKfS3_Pf+0x15c>
+	s_branch 14                                                // 000000001600: BF82000E <_ZN12_GLOBAL__N_116csr_adjacent4_p1EiiPKiS1_PKfS3_Pf+0x23c>
+	global_load_dword v20, v[12:13], off offset:4              // 000000001604: DC508004 147F000C
+	s_waitcnt vmcnt(0)                                         // 00000000160C: BF8C0F70
+	v_fmac_f32_e32 v16, v18, v20                               // 000000001610: 76202912
+	s_or_b64 exec, exec, s[4:5]                                // 000000001614: 87FE047E
+	s_and_saveexec_b64 s[4:5], s[0:1]                          // 000000001618: BE842000
+	s_cbranch_execz 65525                                      // 00000000161C: BF88FFF5 <_ZN12_GLOBAL__N_116csr_adjacent4_p1EiiPKiS1_PKfS3_Pf+0x1f4>
+	global_load_dword v20, v[12:13], off offset:8              // 000000001620: DC508008 147F000C
+	s_waitcnt vmcnt(0)                                         // 000000001628: BF8C0F70
+	v_fmac_f32_e32 v15, v18, v20                               // 00000000162C: 761E2912
+	s_or_b64 exec, exec, s[4:5]                                // 000000001630: 87FE047E
+	s_and_saveexec_b64 s[4:5], s[2:3]                          // 000000001634: BE842002
+	s_cbranch_execz 65480                                      // 000000001638: BF88FFC8 <_ZN12_GLOBAL__N_116csr_adjacent4_p1EiiPKiS1_PKfS3_Pf+0x15c>
+	global_load_dword v12, v[12:13], off offset:12             // 00000000163C: DC50800C 0C7F000C
+	s_waitcnt vmcnt(0)                                         // 000000001644: BF8C0F70
+	v_fmac_f32_e32 v14, v18, v12                               // 000000001648: 761C1912
+	s_branch 65475                                             // 00000000164C: BF82FFC3 <_ZN12_GLOBAL__N_116csr_adjacent4_p1EiiPKiS1_PKfS3_Pf+0x15c>
+	s_or_b64 exec, exec, s[14:15]                              // 000000001650: 87FE0E7E
+	s_or_b64 exec, exec, s[10:11]                              // 000000001654: 87FE0A7E
+	v_mad_u64_u32 v[6:7], s[0:1], v2, s6, v[0:1]               // 000000001658: D1E80006 04000D02
+	v_mul_lo_u32 v2, v2, s7                                    // 000000001660: D2850002 00000F02
+	v_mul_lo_u32 v3, v3, s6                                    // 000000001668: D2850003 00000D03
+	v_add3_u32 v7, v3, v7, v2                                  // 000000001670: D1FF0007 040A0F03
+	v_lshlrev_b64 v[2:3], 2, v[6:7]                            // 000000001678: D28F0002 00020C82
+	s_waitcnt lgkmcnt(0)                                       // 000000001680: BF8CC07F
+	v_mov_b32_e32 v6, s9                                       // 000000001684: 7E0C0209
+	v_add_co_u32_e32 v2, vcc, s8, v2                           // 000000001688: 32040408
+	v_addc_co_u32_e32 v3, vcc, v6, v3, vcc                     // 00000000168C: 38060706
+	v_cmp_gt_u64_e32 vcc, s[6:7], v[4:5]                       // 000000001690: 7DD80806
+	global_store_dword v[2:3], v17, off                        // 000000001694: DC708000 007F1102
+	s_and_saveexec_b64 s[0:1], vcc                             // 00000000169C: BE80206A
+	s_cbranch_execz 2                                          // 0000000016A0: BF880002 <_ZN12_GLOBAL__N_116csr_adjacent4_p1EiiPKiS1_PKfS3_Pf+0x2ac>
+	global_store_dword v[2:3], v16, off offset:4               // 0000000016A4: DC708004 007F1002
+	s_or_b64 exec, exec, s[0:1]                                // 0000000016AC: 87FE007E
+	v_or_b32_e32 v4, 2, v0                                     // 0000000016B0: 28080082
+	v_mov_b32_e32 v5, v1                                       // 0000000016B4: 7E0A0301
+	v_cmp_gt_u64_e32 vcc, s[6:7], v[4:5]                       // 0000000016B8: 7DD80806
+	s_and_saveexec_b64 s[0:1], vcc                             // 0000000016BC: BE80206A
+	s_cbranch_execz 2                                          // 0000000016C0: BF880002 <_ZN12_GLOBAL__N_116csr_adjacent4_p1EiiPKiS1_PKfS3_Pf+0x2cc>
+	global_store_dword v[2:3], v15, off offset:8               // 0000000016C4: DC708008 007F0F02
+	s_or_b64 exec, exec, s[0:1]                                // 0000000016CC: 87FE007E
+	v_or_b32_e32 v0, 3, v0                                     // 0000000016D0: 28000083
+	v_cmp_gt_u64_e32 vcc, s[6:7], v[0:1]                       // 0000000016D4: 7DD80006
+	s_and_b64 exec, exec, vcc                                  // 0000000016D8: 86FE6A7E
+	s_cbranch_execz 2                                          // 0000000016DC: BF880002 <_ZN12_GLOBAL__N_116csr_adjacent4_p1EiiPKiS1_PKfS3_Pf+0x2e8>
+	global_store_dword v[2:3], v14, off offset:12              // 0000000016E0: DC70800C 007F0E02
+	s_endpgm                                                   // 0000000016E8: BF810000
+		...
+
+0000000000001700 <_ZN12_GLOBAL__N_117csr_register_tileILi8EEEviiPKiS2_PKfS4_Pf>:
+	s_load_dwordx2 s[2:3], s[4:5], 0x0                         // 000000001700: C0060082 00000000
+	s_mov_b32 s1, 0                                            // 000000001708: BE810080
+	s_mov_b32 s0, s7                                           // 00000000170C: BE800007
+	s_mov_b32 s7, s1                                           // 000000001710: BE870001
+	s_lshl_b64 s[6:7], s[6:7], 3                               // 000000001714: 8E868306
+	v_mov_b32_e32 v3, s7                                       // 000000001718: 7E060207
+	v_add_co_u32_e32 v2, vcc, s6, v1                           // 00000000171C: 32040206
+	v_addc_co_u32_e32 v3, vcc, 0, v3, vcc                      // 000000001720: 38060680
+	s_waitcnt lgkmcnt(0)                                       // 000000001724: BF8CC07F
+	s_ashr_i32 s7, s2, 31                                      // 000000001728: 90079F02
+	s_mov_b32 s6, s2                                           // 00000000172C: BE860002
+	v_cmp_gt_u64_e32 vcc, s[6:7], v[2:3]                       // 000000001730: 7DD80406
+	s_and_saveexec_b64 s[6:7], vcc                             // 000000001734: BE86206A
+	s_cbranch_execz 415                                        // 000000001738: BF88019F <_ZN12_GLOBAL__N_117csr_register_tileILi8EEEviiPKiS2_PKfS4_Pf+0x6b8>
+	s_load_dwordx2 s[6:7], s[4:5], 0x8                         // 00000000173C: C0060182 00000008
+	s_load_dwordx2 s[16:17], s[4:5], 0x28                      // 000000001744: C0060402 00000028
+	v_lshlrev_b64 v[4:5], 2, v[2:3]                            // 00000000174C: D28F0004 00020482
+	s_lshl_b64 s[0:1], s[0:1], 8                               // 000000001754: 8E808800
+	s_ashr_i32 s19, s3, 31                                     // 000000001758: 90139F03
+	s_waitcnt lgkmcnt(0)                                       // 00000000175C: BF8CC07F
+	v_mov_b32_e32 v1, s7                                       // 000000001760: 7E020207
+	v_add_co_u32_e32 v4, vcc, s6, v4                           // 000000001764: 32080806
+	v_addc_co_u32_e32 v5, vcc, v1, v5, vcc                     // 000000001768: 380A0B01
+	global_load_dwordx2 v[4:5], v[4:5], off                    // 00000000176C: DC548000 047F0004
+	s_mov_b32 s18, s3                                          // 000000001774: BE920003
+	v_mov_b32_e32 v12, 0                                       // 000000001778: 7E180280
+	v_mov_b32_e32 v13, 0                                       // 00000000177C: 7E1A0280
+	v_mov_b32_e32 v14, 0                                       // 000000001780: 7E1C0280
+	v_mov_b32_e32 v15, 0                                       // 000000001784: 7E1E0280
+	v_mov_b32_e32 v16, 0                                       // 000000001788: 7E200280
+	v_mov_b32_e32 v17, 0                                       // 00000000178C: 7E220280
+	v_mov_b32_e32 v18, 0                                       // 000000001790: 7E240280
+	v_or_b32_e32 v0, s0, v0                                    // 000000001794: 28000000
+	v_mov_b32_e32 v1, s1                                       // 000000001798: 7E020201
+	v_mov_b32_e32 v19, 0                                       // 00000000179C: 7E260280
+	s_waitcnt vmcnt(0)                                         // 0000000017A0: BF8C0F70
+	v_cmp_lt_i32_e32 vcc, v4, v5                               // 0000000017A4: 7D820B04
+	s_and_saveexec_b64 s[20:21], vcc                           // 0000000017A8: BE94206A
+	s_cbranch_execz 255                                        // 0000000017AC: BF8800FF <_ZN12_GLOBAL__N_117csr_register_tileILi8EEEviiPKiS2_PKfS4_Pf+0x4ac>
+	v_add_co_u32_e32 v6, vcc, 32, v0                           // 0000000017B0: 320C00A0
+	v_addc_co_u32_e32 v7, vcc, 0, v1, vcc                      // 0000000017B4: 380E0280
+	v_cmp_gt_u64_e64 s[2:3], s[18:19], v[6:7]                  // 0000000017B8: D0EC0002 00020C12
+	v_add_co_u32_e32 v6, vcc, 64, v0                           // 0000000017C0: 320C00C0
+	v_addc_co_u32_e32 v7, vcc, 0, v1, vcc                      // 0000000017C4: 380E0280
+	s_movk_i32 s6, 0x60                                        // 0000000017C8: B0060060
+	s_load_dwordx2 s[14:15], s[4:5], 0x10                      // 0000000017CC: C0060382 00000010
+	s_load_dwordx2 s[24:25], s[4:5], 0x18                      // 0000000017D4: C0060602 00000018
+	s_load_dwordx2 s[22:23], s[4:5], 0x20                      // 0000000017DC: C0060582 00000020
+	v_cmp_gt_u64_e64 s[4:5], s[18:19], v[6:7]                  // 0000000017E4: D0EC0004 00020C12
+	v_add_co_u32_e32 v6, vcc, s6, v0                           // 0000000017EC: 320C0006
+	v_addc_co_u32_e32 v7, vcc, 0, v1, vcc                      // 0000000017F0: 380E0280
+	s_movk_i32 s8, 0x80                                        // 0000000017F4: B0080080
+	v_cmp_gt_u64_e64 s[6:7], s[18:19], v[6:7]                  // 0000000017F8: D0EC0006 00020C12
+	v_add_co_u32_e32 v6, vcc, s8, v0                           // 000000001800: 320C0008
+	v_addc_co_u32_e32 v7, vcc, 0, v1, vcc                      // 000000001804: 380E0280
+	s_movk_i32 s10, 0xa0                                       // 000000001808: B00A00A0
+	v_cmp_gt_u64_e64 s[8:9], s[18:19], v[6:7]                  // 00000000180C: D0EC0008 00020C12
+	v_add_co_u32_e32 v6, vcc, s10, v0                          // 000000001814: 320C000A
+	v_addc_co_u32_e32 v7, vcc, 0, v1, vcc                      // 000000001818: 380E0280
+	s_movk_i32 s12, 0xc0                                       // 00000000181C: B00C00C0
+	v_cmp_gt_u64_e64 s[10:11], s[18:19], v[6:7]                // 000000001820: D0EC000A 00020C12
+	v_add_co_u32_e32 v6, vcc, s12, v0                          // 000000001828: 320C000C
+	v_addc_co_u32_e32 v7, vcc, 0, v1, vcc                      // 00000000182C: 380E0280
+	s_movk_i32 s26, 0xe0                                       // 000000001830: B01A00E0
+	v_cmp_gt_u64_e64 s[12:13], s[18:19], v[6:7]                // 000000001834: D0EC000C 00020C12
+	v_add_co_u32_e32 v6, vcc, s26, v0                          // 00000000183C: 320C001A
+	v_addc_co_u32_e32 v7, vcc, 0, v1, vcc                      // 000000001840: 380E0280
+	v_cmp_gt_u64_e32 vcc, s[18:19], v[6:7]                     // 000000001844: 7DD80C12
+	v_ashrrev_i32_e32 v7, 31, v4                               // 000000001848: 220E089F
+	v_mov_b32_e32 v6, v4                                       // 00000000184C: 7E0C0304
+	v_lshlrev_b64 v[8:9], 2, v[6:7]                            // 000000001850: D28F0008 00020C82
+	s_waitcnt lgkmcnt(0)                                       // 000000001858: BF8CC07F
+	v_mov_b32_e32 v7, s15                                      // 00000000185C: 7E0E020F
+	v_add_co_u32_e64 v6, s[14:15], s14, v8                     // 000000001860: D1190E06 0002100E
+	v_addc_co_u32_e64 v7, s[14:15], v7, v9, s[14:15]           // 000000001868: D11C0E07 003A1307
+	v_cmp_gt_u64_e64 s[0:1], s[18:19], v[0:1]                  // 000000001870: D0EC0000 00020012
+	v_mov_b32_e32 v10, s25                                     // 000000001878: 7E140219
+	v_add_co_u32_e64 v8, s[14:15], s24, v8                     // 00000000187C: D1190E08 00021018
+	v_addc_co_u32_e64 v9, s[14:15], v10, v9, s[14:15]          // 000000001884: D11C0E09 003A130A
+	s_mov_b64 s[24:25], 0                                      // 00000000188C: BE980180
+	v_mov_b32_e32 v19, 0                                       // 000000001890: 7E260280
+	v_mov_b32_e32 v18, 0                                       // 000000001894: 7E240280
+	v_mov_b32_e32 v17, 0                                       // 000000001898: 7E220280
+	v_mov_b32_e32 v16, 0                                       // 00000000189C: 7E200280
+	v_mov_b32_e32 v15, 0                                       // 0000000018A0: 7E1E0280
+	v_mov_b32_e32 v14, 0                                       // 0000000018A4: 7E1C0280
+	v_mov_b32_e32 v13, 0                                       // 0000000018A8: 7E1A0280
+	v_mov_b32_e32 v12, 0                                       // 0000000018AC: 7E180280
+	s_branch 15                                                // 0000000018B0: BF82000F <_ZN12_GLOBAL__N_117csr_register_tileILi8EEEviiPKiS2_PKfS4_Pf+0x1f0>
+	s_or_b64 exec, exec, s[26:27]                              // 0000000018B4: 87FE1A7E
+	v_add_co_u32_e64 v6, s[14:15], 4, v6                       // 0000000018B8: D1190E06 00020C84
+	v_add_u32_e32 v4, 1, v4                                    // 0000000018C0: 68080881
+	v_addc_co_u32_e64 v7, s[14:15], 0, v7, s[14:15]            // 0000000018C4: D11C0E07 003A0E80
+	v_cmp_ge_i32_e64 s[14:15], v4, v5                          // 0000000018CC: D0C6000E 00020B04
+	s_or_b64 s[24:25], s[14:15], s[24:25]                      // 0000000018D4: 8798180E
+	v_add_co_u32_e64 v8, s[14:15], 4, v8                       // 0000000018D8: D1190E08 00021084
+	v_addc_co_u32_e64 v9, s[14:15], 0, v9, s[14:15]            // 0000000018E0: D11C0E09 003A1280
+	s_andn2_b64 exec, exec, s[24:25]                           // 0000000018E8: 89FE187E
+	s_cbranch_execz 174                                        // 0000000018EC: BF8800AE <_ZN12_GLOBAL__N_117csr_register_tileILi8EEEviiPKiS2_PKfS4_Pf+0x4a8>
+	global_load_dword v10, v[6:7], off                         // 0000000018F0: DC508000 0A7F0006
+	s_waitcnt vmcnt(1)                                         // 0000000018F8: BF8C0F71
+	global_load_dword v20, v[8:9], off                         // 0000000018FC: DC508000 147F0008
+	s_waitcnt vmcnt(1)                                         // 000000001904: BF8C0F71
+	v_mad_i64_i32 v[10:11], s[14:15], v10, s18, 0              // 000000001908: D1E90E0A 0200250A
+	s_and_saveexec_b64 s[26:27], s[0:1]                        // 000000001910: BE9A2000
+	s_cbranch_execnz 22                                        // 000000001914: BF890016 <_ZN12_GLOBAL__N_117csr_register_tileILi8EEEviiPKiS2_PKfS4_Pf+0x270>
+	s_or_b64 exec, exec, s[26:27]                              // 000000001918: 87FE1A7E
+	s_and_saveexec_b64 s[26:27], s[2:3]                        // 00000000191C: BE9A2002
+	s_cbranch_execnz 37                                        // 000000001920: BF890025 <_ZN12_GLOBAL__N_117csr_register_tileILi8EEEviiPKiS2_PKfS4_Pf+0x2b8>
+	s_or_b64 exec, exec, s[26:27]                              // 000000001924: 87FE1A7E
+	s_and_saveexec_b64 s[26:27], s[4:5]                        // 000000001928: BE9A2004
+	s_cbranch_execnz 52                                        // 00000000192C: BF890034 <_ZN12_GLOBAL__N_117csr_register_tileILi8EEEviiPKiS2_PKfS4_Pf+0x300>
+	s_or_b64 exec, exec, s[26:27]                              // 000000001930: 87FE1A7E
+	s_and_saveexec_b64 s[26:27], s[6:7]                        // 000000001934: BE9A2006
+	s_cbranch_execnz 67                                        // 000000001938: BF890043 <_ZN12_GLOBAL__N_117csr_register_tileILi8EEEviiPKiS2_PKfS4_Pf+0x348>
+	s_or_b64 exec, exec, s[26:27]                              // 00000000193C: 87FE1A7E
+	s_and_saveexec_b64 s[26:27], s[8:9]                        // 000000001940: BE9A2008
+	s_cbranch_execnz 82                                        // 000000001944: BF890052 <_ZN12_GLOBAL__N_117csr_register_tileILi8EEEviiPKiS2_PKfS4_Pf+0x390>
+	s_or_b64 exec, exec, s[26:27]                              // 000000001948: 87FE1A7E
+	s_and_saveexec_b64 s[26:27], s[10:11]                      // 00000000194C: BE9A200A
+	s_cbranch_execnz 97                                        // 000000001950: BF890061 <_ZN12_GLOBAL__N_117csr_register_tileILi8EEEviiPKiS2_PKfS4_Pf+0x3d8>
+	s_or_b64 exec, exec, s[26:27]                              // 000000001954: 87FE1A7E
+	s_and_saveexec_b64 s[26:27], s[12:13]                      // 000000001958: BE9A200C
+	s_cbranch_execnz 112                                       // 00000000195C: BF890070 <_ZN12_GLOBAL__N_117csr_register_tileILi8EEEviiPKiS2_PKfS4_Pf+0x420>
+	s_or_b64 exec, exec, s[26:27]                              // 000000001960: 87FE1A7E
+	s_and_saveexec_b64 s[26:27], vcc                           // 000000001964: BE9A206A
+	s_cbranch_execz 65490                                      // 000000001968: BF88FFD2 <_ZN12_GLOBAL__N_117csr_register_tileILi8EEEviiPKiS2_PKfS4_Pf+0x1b4>
+	s_branch 126                                               // 00000000196C: BF82007E <_ZN12_GLOBAL__N_117csr_register_tileILi8EEEviiPKiS2_PKfS4_Pf+0x468>
+	v_add_co_u32_e64 v21, s[14:15], v0, v10                    // 000000001970: D1190E15 00021500
+	v_addc_co_u32_e64 v22, s[14:15], v1, v11, s[14:15]         // 000000001978: D11C0E16 003A1701
+	v_lshlrev_b64 v[21:22], 2, v[21:22]                        // 000000001980: D28F0015 00022A82
+	v_mov_b32_e32 v23, s23                                     // 000000001988: 7E2E0217
+	v_add_co_u32_e64 v21, s[14:15], s22, v21                   // 00000000198C: D1190E15 00022A16
+	v_addc_co_u32_e64 v22, s[14:15], v23, v22, s[14:15]        // 000000001994: D11C0E16 003A2D17
+	global_load_dword v21, v[21:22], off                       // 00000000199C: DC508000 157F0015
+	s_waitcnt vmcnt(0)                                         // 0000000019A4: BF8C0F70
+	v_fmac_f32_e32 v19, v20, v21                               // 0000000019A8: 76262B14
+	s_or_b64 exec, exec, s[26:27]                              // 0000000019AC: 87FE1A7E
+	s_and_saveexec_b64 s[26:27], s[2:3]                        // 0000000019B0: BE9A2002
+	s_cbranch_execz 65499                                      // 0000000019B4: BF88FFDB <_ZN12_GLOBAL__N_117csr_register_tileILi8EEEviiPKiS2_PKfS4_Pf+0x224>
+	v_add_co_u32_e64 v21, s[14:15], v0, v10                    // 0000000019B8: D1190E15 00021500
+	v_addc_co_u32_e64 v22, s[14:15], v1, v11, s[14:15]         // 0000000019C0: D11C0E16 003A1701
+	v_lshlrev_b64 v[21:22], 2, v[21:22]                        // 0000000019C8: D28F0015 00022A82
+	v_mov_b32_e32 v23, s23                                     // 0000000019D0: 7E2E0217
+	v_add_co_u32_e64 v21, s[14:15], s22, v21                   // 0000000019D4: D1190E15 00022A16
+	v_addc_co_u32_e64 v22, s[14:15], v23, v22, s[14:15]        // 0000000019DC: D11C0E16 003A2D17
+	global_load_dword v21, v[21:22], off offset:128            // 0000000019E4: DC508080 157F0015
+	s_waitcnt vmcnt(0)                                         // 0000000019EC: BF8C0F70
+	v_fmac_f32_e32 v18, v20, v21                               // 0000000019F0: 76242B14
+	s_or_b64 exec, exec, s[26:27]                              // 0000000019F4: 87FE1A7E
+	s_and_saveexec_b64 s[26:27], s[4:5]                        // 0000000019F8: BE9A2004
+	s_cbranch_execz 65484                                      // 0000000019FC: BF88FFCC <_ZN12_GLOBAL__N_117csr_register_tileILi8EEEviiPKiS2_PKfS4_Pf+0x230>
+	v_add_co_u32_e64 v21, s[14:15], v0, v10                    // 000000001A00: D1190E15 00021500
+	v_addc_co_u32_e64 v22, s[14:15], v1, v11, s[14:15]         // 000000001A08: D11C0E16 003A1701
+	v_lshlrev_b64 v[21:22], 2, v[21:22]                        // 000000001A10: D28F0015 00022A82
+	v_mov_b32_e32 v23, s23                                     // 000000001A18: 7E2E0217
+	v_add_co_u32_e64 v21, s[14:15], s22, v21                   // 000000001A1C: D1190E15 00022A16
+	v_addc_co_u32_e64 v22, s[14:15], v23, v22, s[14:15]        // 000000001A24: D11C0E16 003A2D17
+	global_load_dword v21, v[21:22], off offset:256            // 000000001A2C: DC508100 157F0015
+	s_waitcnt vmcnt(0)                                         // 000000001A34: BF8C0F70
+	v_fmac_f32_e32 v17, v20, v21                               // 000000001A38: 76222B14
+	s_or_b64 exec, exec, s[26:27]                              // 000000001A3C: 87FE1A7E
+	s_and_saveexec_b64 s[26:27], s[6:7]                        // 000000001A40: BE9A2006
+	s_cbranch_execz 65469                                      // 000000001A44: BF88FFBD <_ZN12_GLOBAL__N_117csr_register_tileILi8EEEviiPKiS2_PKfS4_Pf+0x23c>
+	v_add_co_u32_e64 v21, s[14:15], v0, v10                    // 000000001A48: D1190E15 00021500
+	v_addc_co_u32_e64 v22, s[14:15], v1, v11, s[14:15]         // 000000001A50: D11C0E16 003A1701
+	v_lshlrev_b64 v[21:22], 2, v[21:22]                        // 000000001A58: D28F0015 00022A82
+	v_mov_b32_e32 v23, s23                                     // 000000001A60: 7E2E0217
+	v_add_co_u32_e64 v21, s[14:15], s22, v21                   // 000000001A64: D1190E15 00022A16
+	v_addc_co_u32_e64 v22, s[14:15], v23, v22, s[14:15]        // 000000001A6C: D11C0E16 003A2D17
+	global_load_dword v21, v[21:22], off offset:384            // 000000001A74: DC508180 157F0015
+	s_waitcnt vmcnt(0)                                         // 000000001A7C: BF8C0F70
+	v_fmac_f32_e32 v16, v20, v21                               // 000000001A80: 76202B14
+	s_or_b64 exec, exec, s[26:27]                              // 000000001A84: 87FE1A7E
+	s_and_saveexec_b64 s[26:27], s[8:9]                        // 000000001A88: BE9A2008
+	s_cbranch_execz 65454                                      // 000000001A8C: BF88FFAE <_ZN12_GLOBAL__N_117csr_register_tileILi8EEEviiPKiS2_PKfS4_Pf+0x248>
+	v_add_co_u32_e64 v21, s[14:15], v0, v10                    // 000000001A90: D1190E15 00021500
+	v_addc_co_u32_e64 v22, s[14:15], v1, v11, s[14:15]         // 000000001A98: D11C0E16 003A1701
+	v_lshlrev_b64 v[21:22], 2, v[21:22]                        // 000000001AA0: D28F0015 00022A82
+	v_mov_b32_e32 v23, s23                                     // 000000001AA8: 7E2E0217
+	v_add_co_u32_e64 v21, s[14:15], s22, v21                   // 000000001AAC: D1190E15 00022A16
+	v_addc_co_u32_e64 v22, s[14:15], v23, v22, s[14:15]        // 000000001AB4: D11C0E16 003A2D17
+	global_load_dword v21, v[21:22], off offset:512            // 000000001ABC: DC508200 157F0015
+	s_waitcnt vmcnt(0)                                         // 000000001AC4: BF8C0F70
+	v_fmac_f32_e32 v15, v20, v21                               // 000000001AC8: 761E2B14
+	s_or_b64 exec, exec, s[26:27]                              // 000000001ACC: 87FE1A7E
+	s_and_saveexec_b64 s[26:27], s[10:11]                      // 000000001AD0: BE9A200A
+	s_cbranch_execz 65439                                      // 000000001AD4: BF88FF9F <_ZN12_GLOBAL__N_117csr_register_tileILi8EEEviiPKiS2_PKfS4_Pf+0x254>
+	v_add_co_u32_e64 v21, s[14:15], v0, v10                    // 000000001AD8: D1190E15 00021500
+	v_addc_co_u32_e64 v22, s[14:15], v1, v11, s[14:15]         // 000000001AE0: D11C0E16 003A1701
+	v_lshlrev_b64 v[21:22], 2, v[21:22]                        // 000000001AE8: D28F0015 00022A82
+	v_mov_b32_e32 v23, s23                                     // 000000001AF0: 7E2E0217
+	v_add_co_u32_e64 v21, s[14:15], s22, v21                   // 000000001AF4: D1190E15 00022A16
+	v_addc_co_u32_e64 v22, s[14:15], v23, v22, s[14:15]        // 000000001AFC: D11C0E16 003A2D17
+	global_load_dword v21, v[21:22], off offset:640            // 000000001B04: DC508280 157F0015
+	s_waitcnt vmcnt(0)                                         // 000000001B0C: BF8C0F70
+	v_fmac_f32_e32 v14, v20, v21                               // 000000001B10: 761C2B14
+	s_or_b64 exec, exec, s[26:27]                              // 000000001B14: 87FE1A7E
+	s_and_saveexec_b64 s[26:27], s[12:13]                      // 000000001B18: BE9A200C
+	s_cbranch_execz 65424                                      // 000000001B1C: BF88FF90 <_ZN12_GLOBAL__N_117csr_register_tileILi8EEEviiPKiS2_PKfS4_Pf+0x260>
+	v_add_co_u32_e64 v21, s[14:15], v0, v10                    // 000000001B20: D1190E15 00021500
+	v_addc_co_u32_e64 v22, s[14:15], v1, v11, s[14:15]         // 000000001B28: D11C0E16 003A1701
+	v_lshlrev_b64 v[21:22], 2, v[21:22]                        // 000000001B30: D28F0015 00022A82
+	v_mov_b32_e32 v23, s23                                     // 000000001B38: 7E2E0217
+	v_add_co_u32_e64 v21, s[14:15], s22, v21                   // 000000001B3C: D1190E15 00022A16
+	v_addc_co_u32_e64 v22, s[14:15], v23, v22, s[14:15]        // 000000001B44: D11C0E16 003A2D17
+	global_load_dword v21, v[21:22], off offset:768            // 000000001B4C: DC508300 157F0015
+	s_waitcnt vmcnt(0)                                         // 000000001B54: BF8C0F70
+	v_fmac_f32_e32 v13, v20, v21                               // 000000001B58: 761A2B14
+	s_or_b64 exec, exec, s[26:27]                              // 000000001B5C: 87FE1A7E
+	s_and_saveexec_b64 s[26:27], vcc                           // 000000001B60: BE9A206A
+	s_cbranch_execz 65363                                      // 000000001B64: BF88FF53 <_ZN12_GLOBAL__N_117csr_register_tileILi8EEEviiPKiS2_PKfS4_Pf+0x1b4>
+	v_add_co_u32_e64 v10, s[14:15], v0, v10                    // 000000001B68: D1190E0A 00021500
+	v_addc_co_u32_e64 v11, s[14:15], v1, v11, s[14:15]         // 000000001B70: D11C0E0B 003A1701
+	v_lshlrev_b64 v[10:11], 2, v[10:11]                        // 000000001B78: D28F000A 00021482
+	v_mov_b32_e32 v21, s23                                     // 000000001B80: 7E2A0217
+	v_add_co_u32_e64 v10, s[14:15], s22, v10                   // 000000001B84: D1190E0A 00021416
+	v_addc_co_u32_e64 v11, s[14:15], v21, v11, s[14:15]        // 000000001B8C: D11C0E0B 003A1715
+	global_load_dword v10, v[10:11], off offset:896            // 000000001B94: DC508380 0A7F000A
+	s_waitcnt vmcnt(0)                                         // 000000001B9C: BF8C0F70
+	v_fmac_f32_e32 v12, v20, v10                               // 000000001BA0: 76181514
+	s_branch 65347                                             // 000000001BA4: BF82FF43 <_ZN12_GLOBAL__N_117csr_register_tileILi8EEEviiPKiS2_PKfS4_Pf+0x1b4>
+	s_or_b64 exec, exec, s[24:25]                              // 000000001BA8: 87FE187E
+	s_or_b64 exec, exec, s[20:21]                              // 000000001BAC: 87FE147E
+	v_mul_lo_u32 v4, v3, s18                                   // 000000001BB0: D2850004 00002503
+	v_mul_lo_u32 v5, v2, s19                                   // 000000001BB8: D2850005 00002702
+	v_mad_u64_u32 v[2:3], s[0:1], v2, s18, 0                   // 000000001BC0: D1E80002 02002502
+	v_cmp_gt_u64_e32 vcc, s[18:19], v[0:1]                     // 000000001BC8: 7DD80012
+	v_add3_u32 v3, v3, v5, v4                                  // 000000001BCC: D1FF0003 04120B03
+	s_and_saveexec_b64 s[0:1], vcc                             // 000000001BD4: BE80206A
+	s_cbranch_execz 9                                          // 000000001BD8: BF880009 <_ZN12_GLOBAL__N_117csr_register_tileILi8EEEviiPKiS2_PKfS4_Pf+0x500>
+	v_add_co_u32_e32 v4, vcc, v0, v2                           // 000000001BDC: 32080500
+	v_addc_co_u32_e32 v5, vcc, v1, v3, vcc                     // 000000001BE0: 380A0701
+	v_lshlrev_b64 v[4:5], 2, v[4:5]                            // 000000001BE4: D28F0004 00020882
+	v_mov_b32_e32 v6, s17                                      // 000000001BEC: 7E0C0211
+	v_add_co_u32_e32 v4, vcc, s16, v4                          // 000000001BF0: 32080810
+	v_addc_co_u32_e32 v5, vcc, v6, v5, vcc                     // 000000001BF4: 380A0B06
+	global_store_dword v[4:5], v19, off                        // 000000001BF8: DC708000 007F1304
+	s_or_b64 exec, exec, s[0:1]                                // 000000001C00: 87FE007E
+	v_add_co_u32_e32 v4, vcc, 32, v0                           // 000000001C04: 320800A0
+	v_addc_co_u32_e32 v5, vcc, 0, v1, vcc                      // 000000001C08: 380A0280
+	v_cmp_gt_u64_e32 vcc, s[18:19], v[4:5]                     // 000000001C0C: 7DD80812
+	s_and_saveexec_b64 s[0:1], vcc                             // 000000001C10: BE80206A
+	s_cbranch_execz 9                                          // 000000001C14: BF880009 <_ZN12_GLOBAL__N_117csr_register_tileILi8EEEviiPKiS2_PKfS4_Pf+0x53c>
+	v_add_co_u32_e32 v4, vcc, v0, v2                           // 000000001C18: 32080500
+	v_addc_co_u32_e32 v5, vcc, v1, v3, vcc                     // 000000001C1C: 380A0701
+	v_lshlrev_b64 v[4:5], 2, v[4:5]                            // 000000001C20: D28F0004 00020882
+	v_mov_b32_e32 v6, s17                                      // 000000001C28: 7E0C0211
+	v_add_co_u32_e32 v4, vcc, s16, v4                          // 000000001C2C: 32080810
+	v_addc_co_u32_e32 v5, vcc, v6, v5, vcc                     // 000000001C30: 380A0B06
+	global_store_dword v[4:5], v18, off offset:128             // 000000001C34: DC708080 007F1204
+	s_or_b64 exec, exec, s[0:1]                                // 000000001C3C: 87FE007E
+	v_add_co_u32_e32 v4, vcc, 64, v0                           // 000000001C40: 320800C0
+	v_addc_co_u32_e32 v5, vcc, 0, v1, vcc                      // 000000001C44: 380A0280
+	v_cmp_gt_u64_e32 vcc, s[18:19], v[4:5]                     // 000000001C48: 7DD80812
+	s_and_saveexec_b64 s[0:1], vcc                             // 000000001C4C: BE80206A
+	s_cbranch_execz 9                                          // 000000001C50: BF880009 <_ZN12_GLOBAL__N_117csr_register_tileILi8EEEviiPKiS2_PKfS4_Pf+0x578>
+	v_add_co_u32_e32 v4, vcc, v0, v2                           // 000000001C54: 32080500
+	v_addc_co_u32_e32 v5, vcc, v1, v3, vcc                     // 000000001C58: 380A0701
+	v_lshlrev_b64 v[4:5], 2, v[4:5]                            // 000000001C5C: D28F0004 00020882
+	v_mov_b32_e32 v6, s17                                      // 000000001C64: 7E0C0211
+	v_add_co_u32_e32 v4, vcc, s16, v4                          // 000000001C68: 32080810
+	v_addc_co_u32_e32 v5, vcc, v6, v5, vcc                     // 000000001C6C: 380A0B06
+	global_store_dword v[4:5], v17, off offset:256             // 000000001C70: DC708100 007F1104
+	s_or_b64 exec, exec, s[0:1]                                // 000000001C78: 87FE007E
+	v_add_co_u32_e32 v4, vcc, 0x60, v0                         // 000000001C7C: 320800FF 00000060
+	v_addc_co_u32_e32 v5, vcc, 0, v1, vcc                      // 000000001C84: 380A0280
+	v_cmp_gt_u64_e32 vcc, s[18:19], v[4:5]                     // 000000001C88: 7DD80812
+	s_and_saveexec_b64 s[0:1], vcc                             // 000000001C8C: BE80206A
+	s_cbranch_execz 9                                          // 000000001C90: BF880009 <_ZN12_GLOBAL__N_117csr_register_tileILi8EEEviiPKiS2_PKfS4_Pf+0x5b8>
+	v_add_co_u32_e32 v4, vcc, v0, v2                           // 000000001C94: 32080500
+	v_addc_co_u32_e32 v5, vcc, v1, v3, vcc                     // 000000001C98: 380A0701
+	v_lshlrev_b64 v[4:5], 2, v[4:5]                            // 000000001C9C: D28F0004 00020882
+	v_mov_b32_e32 v6, s17                                      // 000000001CA4: 7E0C0211
+	v_add_co_u32_e32 v4, vcc, s16, v4                          // 000000001CA8: 32080810
+	v_addc_co_u32_e32 v5, vcc, v6, v5, vcc                     // 000000001CAC: 380A0B06
+	global_store_dword v[4:5], v16, off offset:384             // 000000001CB0: DC708180 007F1004
+	s_or_b64 exec, exec, s[0:1]                                // 000000001CB8: 87FE007E
+	v_add_co_u32_e32 v4, vcc, 0x80, v0                         // 000000001CBC: 320800FF 00000080
+	v_addc_co_u32_e32 v5, vcc, 0, v1, vcc                      // 000000001CC4: 380A0280
+	v_cmp_gt_u64_e32 vcc, s[18:19], v[4:5]                     // 000000001CC8: 7DD80812
+	s_and_saveexec_b64 s[0:1], vcc                             // 000000001CCC: BE80206A
+	s_cbranch_execz 9                                          // 000000001CD0: BF880009 <_ZN12_GLOBAL__N_117csr_register_tileILi8EEEviiPKiS2_PKfS4_Pf+0x5f8>
+	v_add_co_u32_e32 v4, vcc, v0, v2                           // 000000001CD4: 32080500
+	v_addc_co_u32_e32 v5, vcc, v1, v3, vcc                     // 000000001CD8: 380A0701
+	v_lshlrev_b64 v[4:5], 2, v[4:5]                            // 000000001CDC: D28F0004 00020882
+	v_mov_b32_e32 v6, s17                                      // 000000001CE4: 7E0C0211
+	v_add_co_u32_e32 v4, vcc, s16, v4                          // 000000001CE8: 32080810
+	v_addc_co_u32_e32 v5, vcc, v6, v5, vcc                     // 000000001CEC: 380A0B06
+	global_store_dword v[4:5], v15, off offset:512             // 000000001CF0: DC708200 007F0F04
+	s_or_b64 exec, exec, s[0:1]                                // 000000001CF8: 87FE007E
+	v_add_co_u32_e32 v4, vcc, 0xa0, v0                         // 000000001CFC: 320800FF 000000A0
+	v_addc_co_u32_e32 v5, vcc, 0, v1, vcc                      // 000000001D04: 380A0280
+	v_cmp_gt_u64_e32 vcc, s[18:19], v[4:5]                     // 000000001D08: 7DD80812
+	s_and_saveexec_b64 s[0:1], vcc                             // 000000001D0C: BE80206A
+	s_cbranch_execz 9                                          // 000000001D10: BF880009 <_ZN12_GLOBAL__N_117csr_register_tileILi8EEEviiPKiS2_PKfS4_Pf+0x638>
+	v_add_co_u32_e32 v4, vcc, v0, v2                           // 000000001D14: 32080500
+	v_addc_co_u32_e32 v5, vcc, v1, v3, vcc                     // 000000001D18: 380A0701
+	v_lshlrev_b64 v[4:5], 2, v[4:5]                            // 000000001D1C: D28F0004 00020882
+	v_mov_b32_e32 v6, s17                                      // 000000001D24: 7E0C0211
+	v_add_co_u32_e32 v4, vcc, s16, v4                          // 000000001D28: 32080810
+	v_addc_co_u32_e32 v5, vcc, v6, v5, vcc                     // 000000001D2C: 380A0B06
+	global_store_dword v[4:5], v14, off offset:640             // 000000001D30: DC708280 007F0E04
+	s_or_b64 exec, exec, s[0:1]                                // 000000001D38: 87FE007E
+	v_add_co_u32_e32 v4, vcc, 0xc0, v0                         // 000000001D3C: 320800FF 000000C0
+	v_addc_co_u32_e32 v5, vcc, 0, v1, vcc                      // 000000001D44: 380A0280
+	v_cmp_gt_u64_e32 vcc, s[18:19], v[4:5]                     // 000000001D48: 7DD80812
+	s_and_saveexec_b64 s[0:1], vcc                             // 000000001D4C: BE80206A
+	s_cbranch_execz 9                                          // 000000001D50: BF880009 <_ZN12_GLOBAL__N_117csr_register_tileILi8EEEviiPKiS2_PKfS4_Pf+0x678>
+	v_add_co_u32_e32 v4, vcc, v0, v2                           // 000000001D54: 32080500
+	v_addc_co_u32_e32 v5, vcc, v1, v3, vcc                     // 000000001D58: 380A0701
+	v_lshlrev_b64 v[4:5], 2, v[4:5]                            // 000000001D5C: D28F0004 00020882
+	v_mov_b32_e32 v6, s17                                      // 000000001D64: 7E0C0211
+	v_add_co_u32_e32 v4, vcc, s16, v4                          // 000000001D68: 32080810
+	v_addc_co_u32_e32 v5, vcc, v6, v5, vcc                     // 000000001D6C: 380A0B06
+	global_store_dword v[4:5], v13, off offset:768             // 000000001D70: DC708300 007F0D04
+	s_or_b64 exec, exec, s[0:1]                                // 000000001D78: 87FE007E
+	v_add_co_u32_e32 v4, vcc, 0xe0, v0                         // 000000001D7C: 320800FF 000000E0
+	v_addc_co_u32_e32 v5, vcc, 0, v1, vcc                      // 000000001D84: 380A0280
+	v_cmp_gt_u64_e32 vcc, s[18:19], v[4:5]                     // 000000001D88: 7DD80812
+	s_and_b64 exec, exec, vcc                                  // 000000001D8C: 86FE6A7E
+	s_cbranch_execz 9                                          // 000000001D90: BF880009 <_ZN12_GLOBAL__N_117csr_register_tileILi8EEEviiPKiS2_PKfS4_Pf+0x6b8>
+	v_add_co_u32_e32 v0, vcc, v0, v2                           // 000000001D94: 32000500
+	v_addc_co_u32_e32 v1, vcc, v1, v3, vcc                     // 000000001D98: 38020701
+	v_lshlrev_b64 v[0:1], 2, v[0:1]                            // 000000001D9C: D28F0000 00020082
+	v_mov_b32_e32 v2, s17                                      // 000000001DA4: 7E040211
+	v_add_co_u32_e32 v0, vcc, s16, v0                          // 000000001DA8: 32000010
+	v_addc_co_u32_e32 v1, vcc, v2, v1, vcc                     // 000000001DAC: 38020302
+	global_store_dword v[0:1], v12, off offset:896             // 000000001DB0: DC708380 007F0C00
+	s_endpgm                                                   // 000000001DB8: BF810000

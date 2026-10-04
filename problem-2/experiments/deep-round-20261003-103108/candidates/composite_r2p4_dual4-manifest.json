@@ -1,0 +1,37 @@
+{
+  "candidate_file": "composite_r2p4_dual4.hip",
+  "candidate_sha256": "5dc9361e6b133983385e1e9b5b5c9c8a4503c8e62f44c11e82fdfbe5de36f3fc",
+  "control_sha256": "9ce92a56bc4fe9202508806f60088de052849bd2d506d3fa1f5125014d956f38",
+  "component_sources": {
+    "dual4_p1.hip": "ccd7b84d6f45ee921055c1fe9159ae529ab203ea9a6fdecb7b022a711a5368de",
+    "regs2_p4.hip": "dd20fb84a40b55a36f264c9ece9076ebfa1eb50a68f0b43dd7833ec028de6e6f"
+  },
+  "cmake_sha256": "16854971592e6722b1649be6b0289bb1d16dc45b116767b82a87d232ab62bd1a",
+  "build_change": false,
+  "dispatch": [
+    {
+      "guard": "N<=256 && N%4==0 && B/C mod16==0",
+      "implementation": "original vector4+p4"
+    },
+    {
+      "guard": "N>256 && N%4==0 && B/C mod16==0",
+      "implementation": "dual4_p1"
+    },
+    {
+      "guard": "N>256 after vector guard fails",
+      "implementation": "original Regs8 scalar p1"
+    },
+    {
+      "guard": "remaining positive N<=256",
+      "implementation": "regs2_p4 scalar"
+    }
+  ],
+  "arithmetic": "fp32 original per-output p order",
+  "addressing": "size_t row/column/B/C intermediates",
+  "stream": "caller supplied",
+  "global_state": false,
+  "allocations": 0,
+  "scratch": 0,
+  "optional_fused_mask": "unchanged no-op",
+  "validation_status": "components previously measured by root; composite source audit only, not compiled or run"
+}

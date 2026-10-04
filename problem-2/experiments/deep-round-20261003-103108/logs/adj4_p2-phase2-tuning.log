@@ -1,0 +1,47 @@
+Sat Oct  3 03:46:59 PM UTC 2026
+
+============================ System Management Interface =============================
+======================================================================================
+DCU     Temp     AvgPwr     Perf     PwrCap     VRAM%      DCU%      Mode     
+0       47.0C    20.0W      auto     450.0W     0%         0.0%      Normal   
+======================================================================================
+=================================== End of SMI Log ===================================
+
+VERSION adj4_p2 PANEL tuning ITERS 50
+d490755f51a70a54f5945f4a5463dad8c4b166a5bd5d4e926f4603120706dac2  /root/private_data/cscc-p2-deep-round-20261003-103108/versions/adj4_p2/测试代码/solution_template.hip
+PASS checker_selftest: correct/global-tolerance accepted; wrong/NaN/Inf/unwritten/both-guards rejected
+DEVICE name=Z200SM_80 warpSize=64 seed=1397771597 atol=0.001 rtol=0.0001
+PASS case=mt01_n31_short.bin M=701 K=383 N=31 nnz=6309 max_error=1.1920929e-07 tolerance=0.00110461434
+PASS case=mt02_n32_dense.bin M=523 K=601 N=32 nnz=107215 max_error=2.14576721e-06 tolerance=0.00151429963
+PASS case=mt03_n40_block.bin M=529 K=641 N=40 nnz=74496 max_error=1.90734863e-06 tolerance=0.00142924004
+PASS case=mt04_n65_short.bin M=1033 K=773 N=65 nnz=7231 max_error=8.94069672e-08 tolerance=0.00109819199
+PASS case=mt05_n127_dense.bin M=593 K=769 N=127 nnz=102589 max_error=2.14576721e-06 tolerance=0.00151401982
+PASS case=mt06_n128_multitier.bin M=811 K=1031 N=128 nnz=62064 max_error=1.52587891e-05 tolerance=0.00227523203
+PASS case=mt07_n129_block.bin M=517 K=521 N=129 nnz=89872 max_error=2.62260437e-06 tolerance=0.00143483033
+PASS case=mt08_n255_dense.bin M=727 K=641 N=255 nnz=131587 max_error=2.62260437e-06 tolerance=0.00151274128
+PASS case=mt09_n256_short.bin M=1537 K=997 N=256 nnz=16907 max_error=2.38418579e-07 tolerance=0.00113592818
+PASS case=mt10_n257_multitier.bin M=617 K=769 N=257 nnz=48781 max_error=1.8119812e-05 tolerance=0.0023665864
+PASS case=mt11_n384_dense.bin M=897 K=641 N=384 nnz=155181 max_error=3.33786011e-06 tolerance=0.0014949163
+PASS case=mt12_n512_dense.bin M=1536 K=601 N=512 nnz=278016 max_error=2.86102295e-06 tolerance=0.00153191042
+PASS case=mt13_n513_block.bin M=643 K=641 N=513 nnz=131344 max_error=3.33786011e-06 tolerance=0.00157271285
+PASS case=mt14_n768_short.bin M=1153 K=521 N=768 nnz=14989 max_error=2.38418579e-07 tolerance=0.00116310532
+PASS case=mt15_n1024_multitier.bin M=419 K=521 N=1024 nnz=31644 max_error=2.47955322e-05 tolerance=0.00244793415
+PASS case=mt16_n777_isolated.bin M=137 K=389 N=777 nnz=8603 max_error=6.58035278e-05 tolerance=0.00324428215
+VALIDATION_PASS static_cases=16 dynamic_frames=0 default_suite=0
+CUSTOM_PRECISION_PANEL tuning
+PRECISION {"file":"/root/private_data/cscc-p2-deep-round-20261003-103108/data/tuning/mt01_n31_short.bin","iters":50,"candidate_ms":0.00975047983229,"baseline_ms":0.0100289201364,"speedup":1.02855657454,"gflops":40.1167949401}
+PRECISION {"file":"/root/private_data/cscc-p2-deep-round-20261003-103108/data/tuning/mt02_n32_dense.bin","iters":50,"candidate_ms":0.0466501004994,"baseline_ms":0.0888801366091,"speedup":1.90525069952,"gflops":147.089929637}
+PRECISION {"file":"/root/private_data/cscc-p2-deep-round-20261003-103108/data/tuning/mt03_n40_block.bin","iters":50,"candidate_ms":0.0334272421896,"baseline_ms":0.108825780451,"speedup":3.25560151908,"gflops":178.288115011}
+PRECISION {"file":"/root/private_data/cscc-p2-deep-round-20261003-103108/data/tuning/mt04_n65_short.bin","iters":50,"candidate_ms":0.0140608204529,"baseline_ms":0.0151808205992,"speedup":1.07965396828,"gflops":66.8545625165}
+PRECISION {"file":"/root/private_data/cscc-p2-deep-round-20261003-103108/data/tuning/mt05_n127_dense.bin","iters":50,"candidate_ms":0.295136809349,"baseline_ms":0.287165999413,"speedup":0.972992830159,"gflops":88.2899224176}
+PRECISION {"file":"/root/private_data/cscc-p2-deep-round-20261003-103108/data/tuning/mt06_n128_multitier.bin","iters":50,"candidate_ms":0.414535224438,"baseline_ms":2.93675136566,"speedup":7.08444347436,"gflops":38.3281879641}
+PRECISION {"file":"/root/private_data/cscc-p2-deep-round-20261003-103108/data/tuning/mt07_n129_block.bin","iters":50,"candidate_ms":0.258550345898,"baseline_ms":0.322899132967,"speedup":1.24888300515,"gflops":89.6806999793}
+PRECISION {"file":"/root/private_data/cscc-p2-deep-round-20261003-103108/data/tuning/mt08_n255_dense.bin","iters":50,"candidate_ms":0.462189108133,"baseline_ms":0.599763691425,"speedup":1.2976586442,"gflops":145.198943071}
+PRECISION {"file":"/root/private_data/cscc-p2-deep-round-20261003-103108/data/tuning/mt09_n256_short.bin","iters":50,"candidate_ms":0.0263359993696,"baseline_ms":0.0645344033837,"speedup":2.45042546053,"gflops":328.690165826}
+PRECISION {"file":"/root/private_data/cscc-p2-deep-round-20261003-103108/data/tuning/mt10_n257_multitier.bin","iters":50,"candidate_ms":4.64300060272,"baseline_ms":6.67633867264,"speedup":1.43793620632,"gflops":5.40026507541}
+PRECISION {"file":"/root/private_data/cscc-p2-deep-round-20261003-103108/data/tuning/mt11_n384_dense.bin","iters":50,"candidate_ms":0.435583770275,"baseline_ms":0.859593331814,"speedup":1.97342828286,"gflops":273.60754953}
+PRECISION {"file":"/root/private_data/cscc-p2-deep-round-20261003-103108/data/tuning/mt12_n512_dense.bin","iters":50,"candidate_ms":0.609279632568,"baseline_ms":2.97160148621,"speedup":4.8772375234,"gflops":467.254063294}
+PRECISION {"file":"/root/private_data/cscc-p2-deep-round-20261003-103108/data/tuning/mt13_n513_block.bin","iters":50,"candidate_ms":0.487257301807,"baseline_ms":1.32366347313,"speedup":2.71655954302,"gflops":276.566289515}
+PRECISION {"file":"/root/private_data/cscc-p2-deep-round-20261003-103108/data/tuning/mt14_n768_short.bin","iters":50,"candidate_ms":0.0671167597175,"baseline_ms":0.173811137676,"speedup":2.58968308971,"gflops":343.030624496}
+PRECISION {"file":"/root/private_data/cscc-p2-deep-round-20261003-103108/data/tuning/mt15_n1024_multitier.bin","iters":50,"candidate_ms":4.56936454773,"baseline_ms":22.6191864014,"speedup":4.95018205816,"gflops":14.1829156599}
+PRECISION {"file":"/root/private_data/cscc-p2-deep-round-20261003-103108/data/tuning/mt16_n777_isolated.bin","iters":50,"candidate_ms":18.4835720062,"baseline_ms":71.2592086792,"speedup":3.85527259856,"gflops":0.723294285082}

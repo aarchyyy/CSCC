@@ -1,0 +1,292 @@
+** WARNING: connection is not using a post-quantum key exchange algorithm.
+** This session may be vulnerable to "store now, decrypt later" attacks.
+** The server may need to be upgraded. See https://openssh.com/pq.html
+[DCU] pod: baseline-858b58dd9b-hh79m
+54:export PATH=.:$PATH
+55:
+56:# enable error logging
+57:export HSA_TOOLS_REPORT_LOAD_FAILURE=1
+58:export HSA_VEN_AMD_AQLPROFILE_LOG=1
+59:export ROCPROFILER_LOG=1
+60:unset ROCPROFILER_SESS
+61:
+62:# Profiler environment
+63:# Loading of profiler library by HSA runtime
+64:MY_HSA_TOOLS_LIB="$RPL_PATH/librocprofiler64.so.1"
+65:# Loading of the test tool by ROC Profiler
+66:export ROCP_TOOL_LIB=$TLIB_PATH/librocprof-tool.so
+67:# Enabling HSA dispatches intercepting by ROC PRofiler
+68:export ROCP_HSA_INTERCEPT=1
+69:# Disabling internal ROC Profiler proxy queue (simple version supported for testing purposes)
+70:unset ROCP_PROXY_QUEUE
+80:# error handling
+81:fatal() {
+82:  echo "$0: Error: $1"
+83:  echo ""
+84:  usage
+85:  exit 1
+86:}
+87:
+88:error() {
+89:  echo "$0: Error: $1"
+90:  echo ""
+91:  exit 1
+92:}
+93:
+94:error_message=""
+95:errck() {
+96:  if [ -n "$error_message" ]; then
+97:    fatal "$1 : $error_message"
+98:  fi
+99:}
+100:
+101:# usage method
+102:usage() {
+104:  echo "ROCm Profiling Library (RPL) run script, a part of ROCprofiler library package."
+105:  echo "Full path: $BIN_DIR/$bin_name"
+106:  echo "Metrics definition: $TLIB_PATH/metrics.xml"
+107:  echo ""
+108:  echo "Usage:"
+109:  echo "  $bin_name [-h] [--list-basic] [--list-derived] [-i <input .txt/.xml file>] [-o <output CSV file>] <app command line>"
+110:  echo ""
+111:  echo "Options:"
+112:  echo "  -h - this help"
+113:  echo "  --verbose - verbose mode, dumping all base counters used in the input metrics"
+114:  echo "  --list-basic - to print the list of basic HW counters"
+115:  echo "  --list-derived - to print the list of derived metrics with formulas"
+116:  echo "  --cmd-qts <on|off> - quoting profiled cmd line [on]"
+117:  echo ""
+118:  echo "  -i <.txt|.xml file> - input file"
+119:  echo "      Input file .txt format, automatically rerun application for every profiling features line:"
+120:  echo ""
+121:  echo "        # Perf counters group 1"
+122:  echo "        pmc : Wavefronts VALUInsts SALUInsts SFetchInsts FlatVMemInsts LDSInsts FlatLDSInsts GDSInsts VALUUtilization FetchSize"
+123:  echo "        # Perf counters group 2"
+124:  echo "        pmc : WriteSize L2CacheHit"
+125:  echo "        # Filter by dispatches range, GPU index and kernel names"
+126:  echo "        # supported range formats: \"3:9\", \"3:\", \"3\""
+153:  echo "      By changing the temporary directory you can prevent removing the profiling data from /tmp or enable removing from not '/tmp' directory."
+154:  echo "  -m <metric file> - file defining custom metrics to use in-place of defaults."
+155:  echo ""
+156:  echo "  --basenames <on|off> - to turn on/off truncating of the kernel full function names till the base ones [off]"
+157:  echo "  --timestamp <on|off> - to turn on/off the kernel dispatches timestamps, dispatch/begin/end/complete during kernel profiling [off]"
+158:  echo "  --ctx-wait <on|off> - to wait for outstanding contexts on profiler exit [on]"
+159:  echo "  --ctx-limit <max number> - maximum number of outstanding contexts [0 - unlimited]"
+160:  echo "  --heartbeat <rate sec> - to print progress heartbeats [0 - disabled]"
+161:  echo "  --obj-tracking <on|off> - to turn on/off kernels code objects tracking [on]"
+162:  echo "    To support V3 code object"
+163:  echo ""
+164:  echo "  --stats - generating kernel execution stats, file <output name>.stats.csv"
+165:  echo ""
+166:  echo "  --roctx-trace - to enable rocTX application code annotation trace, \"Markers and Ranges\" JSON trace section."
+167:  echo "  --hip-trace - to trace HIP, generates API execution stats and JSON file chrome-tracing compatible"
+168:  echo "  --hsa-trace - to trace HSA, generates API execution stats and JSON file chrome-tracing compatible"
+169:  echo "  --sys-trace - to trace HIP/HSA APIs and GPU activity, generates stats and JSON trace chrome-tracing compatible"
+198:  echo "      ctx-limit=0"
+199:  echo "      heartbeat=0"
+200:  echo "      obj-tracking=off"
+201:  echo "    ></defaults>"
+202:  echo ""
+203:  exit 1
+204:}
+205:
+206:# checking for availability of rocminfo utility
+207:if !command -v rocminfo > /dev/null 2>&1 ;  then
+208:  error "'rocminfo' utility is not found: please add ROCM bin path to PATH env var.";
+209:fi
+210:
+211:# setting ROCM_LIB_PATH
+212:set_rocm_lib_path() {
+213:
+214:  for ROCM_LIB_PATH in "$ROOT_DIR/lib" "$ROOT_DIR/lib64" ; do
+286:      MY_HSA_TOOLS_LIB="$ROCM_LIB_PATH/libroctracer64.so.4"
+287:      MY_LD_PRELOAD="$TTLIB_PATH/libhip_stats.so"
+288:    else
+289:      error_message="ROCP_STATS_OPT is only available with --hip-trace option"
+290:      echo $error_message
+291:      exit 1
+292:    fi
+293:  fi
+294:
+295:  retval=1
+296:  if [ -n "$ROCP_OUTPUT_DIR" ] ; then
+297:    log_file="$ROCP_OUTPUT_DIR/log.txt"
+298:    exit_file="$ROCP_OUTPUT_DIR/exit.txt"
+299:    {
+300:      HSA_TOOLS_LIB="$MY_HSA_TOOLS_LIB" LD_PRELOAD=$LD_PRELOAD:"$MY_LD_PRELOAD" eval "$APP_CMD"
+301:      retval=$?
+302:      echo "exit($retval)" > $exit_file
+372:    INPUT_FILE="$2"
+373:  elif [ "$1" = "-o" ] ; then
+374:    output="$2"
+375:    if [[ $output != *.csv ]]; then
+376:      echo "error: file name must have .CSV extension"
+377:      exit 1
+378:    fi
+379:  elif [ "$1" = "-d" ] ; then
+380:    DATA_PATH=$2
+381:  elif [ "$1" = "-t" ] ; then
+382:    TMP_DIR="$2"
+383:    if [ "$OUTPUT_DIR" = "-" ] ; then
+384:      DATA_PATH=$TMP_DIR
+385:    fi
+386:  elif [ "$1" = "-m" ] ; then
+387:    unset ROCP_METRICS
+388:    export ROCP_METRICS="$2"
+389:  elif [ "$1" = "--list-basic" ] ; then
+390:    export ROCP_INFO=b
+391:    HSA_TOOLS_LIB="$MY_HSA_TOOLS_LIB" eval "$TLIB_PATH/rocprof-ctrl"
+392:    exit 1
+393:  elif [ "$1" = "--list-derived" ] ; then
+394:    export ROCP_INFO=d
+395:    HSA_TOOLS_LIB="$MY_HSA_TOOLS_LIB" eval "$TLIB_PATH/rocprof-ctrl"
+396:    exit 1
+397:  elif [ "$1" = "--basenames" ] ; then
+398:    if [ "$2" = "on" ] ; then
+399:      export ROCP_TRUNCATE_NAMES=1
+400:    else
+401:      export ROCP_TRUNCATE_NAMES=0
+402:    fi
+403:  elif [ "$1" = "--timestamp" ] ; then
+404:    if [ "$2" = "on" ] ; then
+405:      export ROCP_TIMESTAMP_ON=1
+406:    else
+407:      export ROCP_TIMESTAMP_ON=0
+599:  if [ -e "$RES_DIR" ] ; then
+600:    rm -rf $RES_DIR
+601:  fi
+602:fi
+603:
+604:exit $RET
+15:
+16:usage() {
+17:  echo -e "ROCProfilerV2 Run Script Usage:"
+18:  echo -e "-h   | --help               For showing this message"
+19:  echo -e "--list-counters             For showing all available counters for the current GPUs"
+20:  if [ $RUN_FROM_BUILD == 1 ]; then
+21:    echo -e "-t   | --test               For Running the tests"
+22:    echo -e "-mt  | --mem-test           For Running the Memory Leak tests. This run requires building using -acb | --asan-clean-build option"
+23:  fi
+24:  echo -e "${GREEN}--hip-api ${RESET}                    For Collecting HIP API Traces"
+25:  echo -e "${GREEN}--hip-activity | --hip-trace ${RESET} For Collecting HIP API Activities Traces"
+26:  echo -e "${GREEN}--hsa-api ${RESET}                    For Collecting HSA API Traces"
+27:  echo -e "${GREEN}--hsa-activity | --hsa-trace ${RESET} For Collecting HSA API Activities Traces"
+44:  echo -e "${GREEN}-fi  | --flush-interval ${RESET}      For adding a flush interval in milliseconds, every \"flush interval\" the buffers will be flushed"
+45:  echo -e "\t#${GREY} usage e.g:  rocprofv2 --hip-trace -fi 1000 <executable>${RESET}\n"
+46:  echo -e "${GREEN}-tp  | --trace-period ${RESET}       Specifies a trace period in milliseconds, with format \"-tp <DELAY>:<ACTIVE_TIME>:<LOOP_RESET_TIME>\"."
+47:  echo -e "\t#${GREY} usage e.g:  rocprofv2 --hip-trace -tp 1000:2000:4000 <executable>${RESET}\n"
+48:  exit 1
+49:}
+50:
+51:if [ -z "$1" ]; then
+52:  usage
+53:  exit 1
+54:fi
+55:
+56:while [ 1 ]; do
+57:  if [[ "$1" = "-h" || "$1" = "--help" ]]; then
+58:    usage
+59:    exit 1
+60:  elif [[ "$1" = "-t" || "$1" = "--test" ]]; then
+61:    if [ $RUN_FROM_BUILD == 1 ]; then
+62:      ./run_tests.sh
+63:      exit 1
+64:    fi
+65:  elif [[ "$1" = "-mt" || "$1" = "--mem-test" ]]; then
+66:    if [ $RUN_FROM_BUILD == 1 ]; then
+67:      $ROCM_DIR/tests-v2/memorytests/run_asan_tests.sh $ROCM_DIR/tests-v2/featuretests/profiler/apps/hip_vectoradd $ROCM_DIR/memleaks.log
+68:      exit 1
+69:    fi
+70:  elif [[ "$1" = "--list-counters" ]]; then
+71:    export LD_PRELOAD=$LD_PRELOAD:$ROCM_DIR/lib/rocprofiler/librocprofiler_tool.so
+72:    eval $ROCM_DIR/libexec/rocprofiler/ctrl
+73:    exit 1
+74:  elif [[ "$1" = "-i" || "$1" = "--input" ]]; then
+75:    if [ $2 ] && [ -n $2 ] && [ -r $2 ]; then
+76:      export COUNTERS_PATH=$2
+77:    else
+78:      echo -e "Error: \"$2\" doesn't exist!"
+79:      usage
+80:      exit 1
+81:    fi
+82:    shift
+83:    shift
+84:  elif [[ "$1" = "-o" || "$1" = "--output-file-name" ]]; then
+85:    if [ $2 ]; then
+86:      export OUT_FILE_NAME=$2
+87:    else
+88:      usage
+89:      exit 1
+90:    fi
+91:    shift
+92:    shift
+93:  elif [[ "$1" = "-d" || "$1" = "--output-directory" ]]; then
+94:    if [ $2 ]; then
+95:      OUTPUT_PATH_INTERNAL=$2
+96:      MPI_RANK_INTERNAL=""
+97:      if [ -n "$MPI_RANK" ]; then
+108:      mkdir -p $OUTPUT_PATH_INTERNAL
+109:      export OUTPUT_PATH=$OUTPUT_PATH_INTERNAL
+110:    else
+111:      usage
+112:      exit 1
+113:    fi
+114:    shift
+115:    shift
+116:  elif [[ "$1" = "-fi" || "$1" = "--flush-interval" ]]; then
+117:    if [ $2 ] && [ $2 -gt 0 ]; then
+118:      export ROCPROFILER_FLUSH_INTERVAL=$2
+119:    else
+120:      echo -e "Wrong input \"$2\" for flush interval, it needs to be integer greater than zero!"
+121:      usage
+122:      exit 1
+123:    fi
+124:    shift
+125:    shift
+126:  elif [[ "$1" = "-tp" || "$1" = "--trace-period" ]]; then
+127:    if [ $2 ] && [[ "$2" == *":"* ]]; then
+128:      export ROCPROFILER_TRACE_PERIOD=$2
+129:    else
+130:      echo -e "Wrong input \"$2\" for trace period!"
+131:      usage
+132:      exit 1
+133:    fi
+134:    shift
+135:    shift
+136:  elif [ "$1" = "--hip-api" ]; then
+137:    export ROCPROFILER_HIP_API_TRACE=1
+138:    shift
+139:  elif [[ "$1" = "--hip-activity" || "$1" = "--hip-trace" ]]; then
+140:    export ROCPROFILER_HIP_API_TRACE=1
+169:      PLUGIN=$2
+170:      if [[ ! "${PLUGIN_LIST[*]}" =~ $PLUGIN ]]; then
+171:        echo -e "Wrong input \"$2\" for plugin!"
+172:        usage
+173:        exit 1
+174:      fi
+175:      export ROCPROFILER_PLUGIN_LIB=lib${PLUGIN}_plugin.so
+176:    else
+177:      echo -e "Wrong input \"$2\" for plugin!"
+178:      usage
+179:      exit 1
+180:    fi
+181:    if [ "$2" = "att" ]; then
+182:      if [ $RUN_FROM_BUILD == 1 ]; then
+183:        ATT_PATH=$ROCM_DIR/plugin/att/att/att.py
+184:      else
+185:        ATT_PATH=$ROCM_DIR/libexec/rocprofiler/att/att.py
+186:        export ROCPROFV2_ATT_LIB_PATH=$ROCM_DIR/lib/hsa-amd-aqlprofile/librocprofv2_att.so
+187:      fi
+212:    shift
+213:  elif [[ "$1" = "-"* || "$1" = "--"* ]]; then
+214:    echo -e "Wrong option \"$1\", Please use the following options:\n"
+215:    usage
+216:    exit 1
+217:  else
+218:    break
+219:  fi
+220:done
+221:
+222:PMC_LINES=()
+223:if [ -n "$COUNTERS_PATH" ]; then
+224:  input=$COUNTERS_PATH

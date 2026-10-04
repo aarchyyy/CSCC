@@ -1,0 +1,36 @@
+** WARNING: connection is not using a post-quantum key exchange algorithm.
+** This session may be vulnerable to "store now, decrypt later" attacks.
+** The server may need to be upgraded. See https://openssh.com/pq.html
+[DCU] pod: baseline-858b58dd9b-hh79m
+1611143b3e84389d1534eb8e6fc3d11269f85005c3454289939431832ce35ab5  /root/private_data/cscc-p2-deep-round-20261003-103108/versions/p4_control/precision_bench-build/precision_bench
+9ce92a56bc4fe9202508806f60088de052849bd2d506d3fa1f5125014d956f38  /root/private_data/cscc-p2-deep-round-20261003-103108/versions/p4_control/测试代码/solution_template.hip
+8db030c7681b72985572a83a1933c2bbde52358ad567904914f96a6053df95b6  /root/private_data/cscc-p2-deep-round-20261003-103108/data/diagnostics/wide/wide_M512_K2048_d205.bin
+Sat Oct  3 04:11:29 PM UTC 2026
+
+============================ System Management Interface =============================
+======================================================================================
+DCU     Temp     AvgPwr     Perf     PwrCap     VRAM%      DCU%      Mode     
+0       46.0C    20.0W      auto     450.0W     0%         0.0%      Normal   
+======================================================================================
+=================================== End of SMI Log ===================================
+
+PROFILE metric=FetchSize file=/root/private_data/cscc-p2-deep-round-20261003-103108/data/diagnostics/wide/wide_M512_K2048_d205.bin version=p4_control scope=instrumented_independent_process_not_final_timing
+RPL: on '261004_001129' from '/opt/dtk-25.04/rocprofiler' in '/root/private_data/cscc-p2-deep-round-20261003-103108/profiling/p4_control-dispatch-FetchSize'
+RPL: profiling '"/root/private_data/cscc-p2-deep-round-20261003-103108/versions/p4_control/precision_bench-build/precision_bench" "2" "/root/private_data/cscc-p2-deep-round-20261003-103108/data/diagnostics/wide/wide_M512_K2048_d205.bin"'
+RPL: input file '/root/private_data/cscc-p2-deep-round-20261003-103108/profiling/p4_control-dispatch-FetchSize/input.txt'
+RPL: output dir '/tmp/rpl_data_261004_001129_19622'
+RPL: result dir '/tmp/rpl_data_261004_001129_19622/input0_results_261004_001129'
+ROCProfiler: input from "/tmp/rpl_data_261004_001129_19622/input0.xml"
+  gpu_index = 0
+  kernel = csr_register_tile
+  range = 
+  1 metrics
+    FetchSize
+PRECISION {"file":"/root/private_data/cscc-p2-deep-round-20261003-103108/data/diagnostics/wide/wide_M512_K2048_d205.bin","iters":2,"candidate_ms":2.88471460342,"baseline_ms":1.50775694847,"speedup":0.522671097751,"gflops":37.2581190085}
+
+ROCPRofiler: 8 contexts collected, output directory /tmp/rpl_data_261004_001129_19622/input0_results_261004_001129
+File '/root/private_data/cscc-p2-deep-round-20261003-103108/profiling/p4_control-dispatch-FetchSize/results.csv' is generating
+/root/private_data/cscc-p2-deep-round-20261003-103108/versions/p4_control/precision_bench-build/precision_bench: OK
+/root/private_data/cscc-p2-deep-round-20261003-103108/versions/p4_control/测试代码/solution_template.hip: OK
+/root/private_data/cscc-p2-deep-round-20261003-103108/data/diagnostics/wide/wide_M512_K2048_d205.bin: OK
+PROFILE_ATTEMPT_COMPLETE

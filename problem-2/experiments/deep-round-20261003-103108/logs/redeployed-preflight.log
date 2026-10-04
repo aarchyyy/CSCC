@@ -1,0 +1,34 @@
+** WARNING: connection is not using a post-quantum key exchange algorithm.
+** This session may be vulnerable to "store now, decrypt later" attacks.
+** The server may need to be upgraded. See https://openssh.com/pq.html
+[DCU] pod: baseline-858b58dd9b-hh79m
+Sat Oct  3 03:22:03 PM UTC 2026
+/
+
+============================ System Management Interface =============================
+======================================================================================
+DCU     Temp     AvgPwr     Perf     PwrCap     VRAM%      DCU%      Mode     
+0       46.0C    20.0W      auto     450.0W     0%         0.0%      Normal   
+======================================================================================
+=================================== End of SMI Log ===================================
+
+dcc version: 24.10.0-0
+clang version 15.0.0
+Target: x86_64-unknown-linux-gnu
+Thread model: posix
+InstalledDir: /opt/dtk-25.04/llvm/bin
+cmake version 3.26.3
+
+CMake suite maintained and supported by Kitware (kitware.com/cmake).
+drwxrwxr-x  2 30595 30595 4096 Oct  3 21:23 /root/private_data/cscc-p2-deep-round-20261003-103108
+drwxrwxr-x 14 30595 30595 8192 Oct  3 18:00 /root/private_data/cscc-p2-next-round-20261003-085852
+drwxr-xr-x  5 30595 30595 8192 Oct  3 11:26 /root/private_data/cscc-problem2-20261003-113747/package
+device=0 name=Z200SM_80 arch=gfx906:sramecc+:xnack- warpSize=64 CU=64 memory=17163091968 LDS=65536 maxThreads=1024 clockKHz=1319000 memoryClockKHz=800000 busBits=4096
+maxGridSize=2147483647,2147483647,2147483647 maxThreadsDim=1024,1024,1024
+    PID COMMAND         COMMAND
+      1 sshd            sshd: /usr/sbin/sshd -D [listener] 0 of 10-100 startups
+     44 bash            /bin/bash
+     60 bash            /bin/bash
+     76 bash            bash -lc set -e; date -u; pwd; rocm-smi; hipcc --version; cmake --version; ls -ld /root/private_data/cscc-p2-deep-round-20261003-103108 /root/private_data/cscc-p2-next-round-20261003-085852 /root/private_data/cscc-problem2-20261003-113747/package; /root/private_data/cscc-problem2-20261003-113747/bin/device_probe_limits; ps -eo pid,comm,args | head -15
+     99 ps              ps -eo pid,comm,args
+    100 head            head -15

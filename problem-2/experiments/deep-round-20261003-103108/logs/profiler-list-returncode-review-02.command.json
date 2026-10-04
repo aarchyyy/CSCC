@@ -1,0 +1,9 @@
+{
+  "command": [
+    "dcu-run",
+    "python3 - <<'REMOTE_PY'\nfrom pathlib import Path\np=Path('/opt/dtk/rocprofiler/bin/rocprof');lines=p.read_text().splitlines();idx=set()\nfor i,line in enumerate(lines):\n if any(word in line for word in ['--list-basic','--list-derived','list_basic','list_derived','exit ', 'ROCPROFILER_LOG', 'rpl_run_cmd', 'cmdarg']):\n  idx.update(range(max(0,i-5),min(len(lines),i+12)))\nprint('\\n'.join(f'{i+1}:{lines[i]}' for i in sorted(idx)))\np=Path('/opt/dtk/rocprofiler/bin/rocprofv2');lines=p.read_text().splitlines();idx=set()\nfor i,line in enumerate(lines):\n if any(word in line for word in ['--list-counters','list_counters','exit ', 'ROCPROFILER_LOG']):\n  idx.update(range(max(0,i-4),min(len(lines),i+9)))\nprint('\\n'.join(f'{i+1}:{lines[i]}' for i in sorted(idx)))\nREMOTE_PY\n"
+  ],
+  "started_utc": "2026-10-03T16:10:27.890958+00:00",
+  "exit_code": 0,
+  "finished_utc": "2026-10-03T16:10:29.025885+00:00"
+}

@@ -1,0 +1,32 @@
+37dbb91adc71f094885d86b341edb40e49f8d19527fffd2d61a4102b09b5a25d  /root/private_data/cscc-p2-deep-round-20261003-103108/versions/diag_regs8_p2/precision_bench-build/precision_bench
+e9c691f0cf612bb65a3b4bca4963f7ec1bb297f395c8704deb9a17f709f49c2a  /root/private_data/cscc-p2-deep-round-20261003-103108/versions/diag_regs8_p2/测试代码/solution_template.hip
+8db030c7681b72985572a83a1933c2bbde52358ad567904914f96a6053df95b6  /root/private_data/cscc-p2-deep-round-20261003-103108/data/diagnostics/wide/wide_M512_K2048_d205.bin
+Sat Oct  3 04:18:07 PM UTC 2026
+
+============================ System Management Interface =============================
+======================================================================================
+DCU     Temp     AvgPwr     Perf     PwrCap     VRAM%      DCU%      Mode     
+0       47.0C    20.0W      auto     450.0W     0%         0.0%      Normal   
+======================================================================================
+=================================== End of SMI Log ===================================
+
+PROFILE_GROUP Fetch_VALU VERSION diag_regs8_p2 FILE /root/private_data/cscc-p2-deep-round-20261003-103108/data/diagnostics/wide/wide_M512_K2048_d205.bin scope=instrumented_only
+RPL: on '261004_001807' from '/opt/dtk-25.04/rocprofiler' in '/root/private_data/cscc-p2-deep-round-20261003-103108/profiling/diag_regs8_p2-M512-Fetch_VALU'
+RPL: profiling '"/root/private_data/cscc-p2-deep-round-20261003-103108/versions/diag_regs8_p2/precision_bench-build/precision_bench" "2" "/root/private_data/cscc-p2-deep-round-20261003-103108/data/diagnostics/wide/wide_M512_K2048_d205.bin"'
+RPL: input file '/root/private_data/cscc-p2-deep-round-20261003-103108/profiling/diag_regs8_p2-M512-Fetch_VALU/input.txt'
+RPL: output dir '/tmp/rpl_data_261004_001807_21164'
+RPL: result dir '/tmp/rpl_data_261004_001807_21164/input0_results_261004_001807'
+ROCProfiler: input from "/tmp/rpl_data_261004_001807_21164/input0.xml"
+  gpu_index = 0
+  kernel = csr_register_tile
+  range = 
+  2 metrics
+    FetchSize, VALUUtilization
+PRECISION {"file":"/root/private_data/cscc-p2-deep-round-20261003-103108/data/diagnostics/wide/wide_M512_K2048_d205.bin","iters":2,"candidate_ms":3.12176156044,"baseline_ms":1.50352096558,"speedup":0.481625818137,"gflops":34.4289715659}
+
+ROCPRofiler: 8 contexts collected, output directory /tmp/rpl_data_261004_001807_21164/input0_results_261004_001807
+File '/root/private_data/cscc-p2-deep-round-20261003-103108/profiling/diag_regs8_p2-M512-Fetch_VALU/results.csv' is generating
+/root/private_data/cscc-p2-deep-round-20261003-103108/versions/diag_regs8_p2/precision_bench-build/precision_bench: OK
+/root/private_data/cscc-p2-deep-round-20261003-103108/versions/diag_regs8_p2/测试代码/solution_template.hip: OK
+/root/private_data/cscc-p2-deep-round-20261003-103108/data/diagnostics/wide/wide_M512_K2048_d205.bin: OK
+PROFILE_GROUP_COMPLETE

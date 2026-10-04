@@ -1,0 +1,161 @@
+{
+  "protocol": {
+    "created_utc": "2026-10-04T04:55:52.689016+00:00",
+    "purpose": "diagnose original dynamic_event empty N260 flag without changing candidate/guard/holdout or primary outcome",
+    "control": "p4_control",
+    "winner": "composite_r2p4_dual4_coop",
+    "control_sha256": "9ce92a56bc4fe9202508806f60088de052849bd2d506d3fa1f5125014d956f38",
+    "winner_sha256": "55363c42e20443d10f9149dcfa4ae9ca79e28146dcd4e721db1bb4cfdd1b64a0",
+    "harness": "exact four N260 frames from frozen stage3 dynamic_cases; same device buffers across frames",
+    "process_pairs": 6,
+    "order": "AB BA AB BA AB BA",
+    "frame_repeats_per_process": 200,
+    "frames": [
+      "deep_dynamic_N260_0",
+      "deep_dynamic_N260_1",
+      "deep_dynamic_N260_2",
+      "deep_dynamic_N260_3"
+    ],
+    "boundary": "external CPU reference, input upload, C poison, stream wait excluded; first ns_spmm after each new frame plus passed stream wait included; no event or earlier operator on the just-uploaded frame",
+    "warmup": "five first-frame calls once before measurements; no per-frame operator warmup",
+    "checks": "all 800 output instances per process CPU reference+finite+guards; all raw values retained",
+    "metric": "per-frame per-process median, six same-round control/winner ratios, median; all four frames separately",
+    "review_rule": "any frame median ratio<1/1.05 and >=4/6 pairs with >5% latency regression prevents promotion pending resolution; original event flag stays in final report even if this diagnostic passes",
+    "not_acceptance_holdout": "explicit diagnostic on known N260 frame; no retuning or new candidate selection; original six-round primary/holdout unchanged"
+  },
+  "original_final_plan_sha256": "af45d690cad9f8c86691af74b6a2c01992a95efe629546ff7f7d694e826998f6",
+  "created_utc": "2026-10-04T04:59:35.203233+00:00",
+  "snapshots": {
+    "first-dynamic-protocol.json": "f61ea9cd7f176c54a07fce082723414fe8a2d2dae9a852ba6346cc3b01d69ef0",
+    "validation/probe_dynamic_first.hip": "1b68c4c6485bd41fed9210438c17f297718d2e97ae17a7e58a2d8f3b97039089",
+    "validation/stage3_validate.hip": "e9156bfffe730b79849f0a364e1d506e973415b3ec3484be5b19b8d3286c926a",
+    "tools/prepare_first_dynamic.py": "98beb3857047031e792b145bcd198538e71d8b7346dc64dbcdb274f89f62b3f0",
+    "tools/run_first_dynamic.py": "5a2990275fe41aafdcd53081caefec1c5e3d88e63c302b1a1511105ea3c0ea1c",
+    "versions/p4_control/测试代码/solution_template.hip": "9ce92a56bc4fe9202508806f60088de052849bd2d506d3fa1f5125014d956f38",
+    "versions/p4_control/测试代码/CMakeLists.txt": "16854971592e6722b1649be6b0289bb1d16dc45b116767b82a87d232ab62bd1a",
+    "versions/p4_control/first_dynamic-build/probe_dynamic_first": "22e141042255e9622b296813fa15fc6a32c5d157a5fc65eca1b38c97d542a3e3",
+    "versions/p4_control/first_dynamic-build/CMakeFiles/probe_dynamic_first.dir/flags.make": "a31fa8b522aaffe24e74dc753647a52c948a5fd7410ceea36ea6fc62ba880c39",
+    "versions/p4_control/first_dynamic-src/CMakeLists.txt": "d90a5d8560e764ed0a8c0bebb9f81f78ba34b44d8694efa3ef5e295b3bd44525",
+    "versions/p4_control/first_dynamic-src/first-dynamic-provenance.json": "9ddb6dbab944d4ddbabdfcd88b0953a2f90085df0fa0e86b48cc514579cf717c",
+    "versions/composite_r2p4_dual4_coop/测试代码/solution_template.hip": "55363c42e20443d10f9149dcfa4ae9ca79e28146dcd4e721db1bb4cfdd1b64a0",
+    "versions/composite_r2p4_dual4_coop/测试代码/CMakeLists.txt": "16854971592e6722b1649be6b0289bb1d16dc45b116767b82a87d232ab62bd1a",
+    "versions/composite_r2p4_dual4_coop/first_dynamic-build/probe_dynamic_first": "83c16081ece011cf5704e393b5e1c48f2734b00a448329a32b6b67f65fd0396b",
+    "versions/composite_r2p4_dual4_coop/first_dynamic-build/CMakeFiles/probe_dynamic_first.dir/flags.make": "b42827ce6d6ff1f498dbbb6bea28e43ed24d350a4824aa8e11fcd3be435e5d5f",
+    "versions/composite_r2p4_dual4_coop/first_dynamic-src/CMakeLists.txt": "d90a5d8560e764ed0a8c0bebb9f81f78ba34b44d8694efa3ef5e295b3bd44525",
+    "versions/composite_r2p4_dual4_coop/first_dynamic-src/first-dynamic-provenance.json": "7975900f2cb25c3ab76c6fe8edb0869e3463934a07a57b36d9425b4b0abe2335"
+  },
+  "flags": {
+    "HIP_DEFINES": "-D__HIP_ROCclr__=1",
+    "HIP_FLAGS": "-O3 -DNDEBUG -std=gnu++17 --offload-arch=gfx906 --offload-arch=gfx926 --offload-arch=gfx928 --offload-arch=gfx936 -mllvm -amdgpu-early-inline-all=true -mllvm -amdgpu-function-calls=false"
+  },
+  "tasks": [
+    {
+      "id": "r01-p4_control",
+      "round": 1,
+      "version": "p4_control",
+      "command": [
+        "/root/private_data/cscc-p2-deep-round-20261003-103108/versions/p4_control/first_dynamic-build/probe_dynamic_first"
+      ],
+      "cwd": "/root/private_data/cscc-p2-deep-round-20261003-103108"
+    },
+    {
+      "id": "r01-composite_r2p4_dual4_coop",
+      "round": 1,
+      "version": "composite_r2p4_dual4_coop",
+      "command": [
+        "/root/private_data/cscc-p2-deep-round-20261003-103108/versions/composite_r2p4_dual4_coop/first_dynamic-build/probe_dynamic_first"
+      ],
+      "cwd": "/root/private_data/cscc-p2-deep-round-20261003-103108"
+    },
+    {
+      "id": "r02-composite_r2p4_dual4_coop",
+      "round": 2,
+      "version": "composite_r2p4_dual4_coop",
+      "command": [
+        "/root/private_data/cscc-p2-deep-round-20261003-103108/versions/composite_r2p4_dual4_coop/first_dynamic-build/probe_dynamic_first"
+      ],
+      "cwd": "/root/private_data/cscc-p2-deep-round-20261003-103108"
+    },
+    {
+      "id": "r02-p4_control",
+      "round": 2,
+      "version": "p4_control",
+      "command": [
+        "/root/private_data/cscc-p2-deep-round-20261003-103108/versions/p4_control/first_dynamic-build/probe_dynamic_first"
+      ],
+      "cwd": "/root/private_data/cscc-p2-deep-round-20261003-103108"
+    },
+    {
+      "id": "r03-p4_control",
+      "round": 3,
+      "version": "p4_control",
+      "command": [
+        "/root/private_data/cscc-p2-deep-round-20261003-103108/versions/p4_control/first_dynamic-build/probe_dynamic_first"
+      ],
+      "cwd": "/root/private_data/cscc-p2-deep-round-20261003-103108"
+    },
+    {
+      "id": "r03-composite_r2p4_dual4_coop",
+      "round": 3,
+      "version": "composite_r2p4_dual4_coop",
+      "command": [
+        "/root/private_data/cscc-p2-deep-round-20261003-103108/versions/composite_r2p4_dual4_coop/first_dynamic-build/probe_dynamic_first"
+      ],
+      "cwd": "/root/private_data/cscc-p2-deep-round-20261003-103108"
+    },
+    {
+      "id": "r04-composite_r2p4_dual4_coop",
+      "round": 4,
+      "version": "composite_r2p4_dual4_coop",
+      "command": [
+        "/root/private_data/cscc-p2-deep-round-20261003-103108/versions/composite_r2p4_dual4_coop/first_dynamic-build/probe_dynamic_first"
+      ],
+      "cwd": "/root/private_data/cscc-p2-deep-round-20261003-103108"
+    },
+    {
+      "id": "r04-p4_control",
+      "round": 4,
+      "version": "p4_control",
+      "command": [
+        "/root/private_data/cscc-p2-deep-round-20261003-103108/versions/p4_control/first_dynamic-build/probe_dynamic_first"
+      ],
+      "cwd": "/root/private_data/cscc-p2-deep-round-20261003-103108"
+    },
+    {
+      "id": "r05-p4_control",
+      "round": 5,
+      "version": "p4_control",
+      "command": [
+        "/root/private_data/cscc-p2-deep-round-20261003-103108/versions/p4_control/first_dynamic-build/probe_dynamic_first"
+      ],
+      "cwd": "/root/private_data/cscc-p2-deep-round-20261003-103108"
+    },
+    {
+      "id": "r05-composite_r2p4_dual4_coop",
+      "round": 5,
+      "version": "composite_r2p4_dual4_coop",
+      "command": [
+        "/root/private_data/cscc-p2-deep-round-20261003-103108/versions/composite_r2p4_dual4_coop/first_dynamic-build/probe_dynamic_first"
+      ],
+      "cwd": "/root/private_data/cscc-p2-deep-round-20261003-103108"
+    },
+    {
+      "id": "r06-composite_r2p4_dual4_coop",
+      "round": 6,
+      "version": "composite_r2p4_dual4_coop",
+      "command": [
+        "/root/private_data/cscc-p2-deep-round-20261003-103108/versions/composite_r2p4_dual4_coop/first_dynamic-build/probe_dynamic_first"
+      ],
+      "cwd": "/root/private_data/cscc-p2-deep-round-20261003-103108"
+    },
+    {
+      "id": "r06-p4_control",
+      "round": 6,
+      "version": "p4_control",
+      "command": [
+        "/root/private_data/cscc-p2-deep-round-20261003-103108/versions/p4_control/first_dynamic-build/probe_dynamic_first"
+      ],
+      "cwd": "/root/private_data/cscc-p2-deep-round-20261003-103108"
+    }
+  ]
+}

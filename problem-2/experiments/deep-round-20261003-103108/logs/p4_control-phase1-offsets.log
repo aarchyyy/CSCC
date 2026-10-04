@@ -1,0 +1,76 @@
+PASS checker_selftest: correct/global-tolerance accepted; wrong/NaN/Inf/unwritten/both-guards rejected
+OFFSET_BENCH b_offset_floats=0 c_offset_floats=0 iters=50
+PASS case=tail128_dense_s1_n128.bin M=384 K=512 N=128 nnz=73728 max_error=2.38418579e-06 tolerance=0.00147543912
+TIMING_STATIC case=tail128_dense_s1_n128.bin M=384 K=512 N=128 nnz=73728 iters=50 event_us=50.486860275 batch_call_wait_wall_us=51.562620000 serial_call_wait_wall_us=68.046880000
+PASS case=tail128_dense_s2_n128.bin M=384 K=512 N=128 nnz=73728 max_error=2.38418579e-06 tolerance=0.00149518404
+TIMING_STATIC case=tail128_dense_s2_n128.bin M=384 K=512 N=128 nnz=73728 iters=50 event_us=50.330061913 batch_call_wait_wall_us=51.322020000 serial_call_wait_wall_us=68.107860000
+PASS case=tail128_multitier_s1_n128.bin M=384 K=512 N=128 nnz=28283 max_error=1.52587891e-05 tolerance=0.00253446846
+TIMING_STATIC case=tail128_multitier_s1_n128.bin M=384 K=512 N=128 nnz=28283 iters=50 event_us=388.433456421 batch_call_wait_wall_us=389.495520000 serial_call_wait_wall_us=483.593320000
+PASS case=tail128_multitier_s2_n128.bin M=384 K=512 N=128 nnz=28283 max_error=1.71661377e-05 tolerance=0.00216619701
+TIMING_STATIC case=tail128_multitier_s2_n128.bin M=384 K=512 N=128 nnz=28283 iters=50 event_us=407.741775513 batch_call_wait_wall_us=409.221220000 serial_call_wait_wall_us=560.441420000
+PASS case=tail256_dense_s1_n256.bin M=384 K=512 N=256 nnz=73728 max_error=2.38418579e-06 tolerance=0.00152129421
+TIMING_STATIC case=tail256_dense_s1_n256.bin M=384 K=512 N=256 nnz=73728 iters=50 event_us=77.046442032 batch_call_wait_wall_us=78.607900000 serial_call_wait_wall_us=97.132380000
+PASS case=tail256_dense_s2_n256.bin M=384 K=512 N=256 nnz=73728 max_error=3.09944153e-06 tolerance=0.00155693069
+TIMING_STATIC case=tail256_dense_s2_n256.bin M=384 K=512 N=256 nnz=73728 iters=50 event_us=76.630458832 batch_call_wait_wall_us=77.693100000 serial_call_wait_wall_us=88.177560000
+PASS case=tail256_multitier_s1_n256.bin M=384 K=512 N=256 nnz=28283 max_error=1.90734863e-05 tolerance=0.00230828972
+TIMING_STATIC case=tail256_multitier_s1_n256.bin M=384 K=512 N=256 nnz=28283 iters=50 event_us=391.270866394 batch_call_wait_wall_us=392.325340000 serial_call_wait_wall_us=477.302100000
+PASS case=tail256_multitier_s2_n256.bin M=384 K=512 N=256 nnz=28283 max_error=1.8119812e-05 tolerance=0.00236797762
+TIMING_STATIC case=tail256_multitier_s2_n256.bin M=384 K=512 N=256 nnz=28283 iters=50 event_us=411.843719482 batch_call_wait_wall_us=412.916640000 serial_call_wait_wall_us=496.656960000
+OFFSET_PASS cases=8
+PASS checker_selftest: correct/global-tolerance accepted; wrong/NaN/Inf/unwritten/both-guards rejected
+OFFSET_BENCH b_offset_floats=1 c_offset_floats=0 iters=50
+PASS case=tail128_dense_s1_n128.bin M=384 K=512 N=128 nnz=73728 max_error=2.38418579e-06 tolerance=0.00147543912
+TIMING_STATIC case=tail128_dense_s1_n128.bin M=384 K=512 N=128 nnz=73728 iters=50 event_us=166.909408569 batch_call_wait_wall_us=168.005680000 serial_call_wait_wall_us=175.604700000
+PASS case=tail128_dense_s2_n128.bin M=384 K=512 N=128 nnz=73728 max_error=2.38418579e-06 tolerance=0.00149518404
+TIMING_STATIC case=tail128_dense_s2_n128.bin M=384 K=512 N=128 nnz=73728 iters=50 event_us=167.030696869 batch_call_wait_wall_us=168.097480000 serial_call_wait_wall_us=176.020100000
+PASS case=tail128_multitier_s1_n128.bin M=384 K=512 N=128 nnz=28283 max_error=1.52587891e-05 tolerance=0.00253446846
+TIMING_STATIC case=tail128_multitier_s1_n128.bin M=384 K=512 N=128 nnz=28283 iters=50 event_us=1488.251342773 batch_call_wait_wall_us=1489.631080000 serial_call_wait_wall_us=1570.237600000
+PASS case=tail128_multitier_s2_n128.bin M=384 K=512 N=128 nnz=28283 max_error=1.71661377e-05 tolerance=0.00216619701
+TIMING_STATIC case=tail128_multitier_s2_n128.bin M=384 K=512 N=128 nnz=28283 iters=50 event_us=1570.665130615 batch_call_wait_wall_us=1572.507020000 serial_call_wait_wall_us=1644.242500000
+PASS case=tail256_dense_s1_n256.bin M=384 K=512 N=256 nnz=73728 max_error=2.38418579e-06 tolerance=0.00152129421
+TIMING_STATIC case=tail256_dense_s1_n256.bin M=384 K=512 N=256 nnz=73728 iters=50 event_us=174.137516022 batch_call_wait_wall_us=175.726100000 serial_call_wait_wall_us=193.586960000
+PASS case=tail256_dense_s2_n256.bin M=384 K=512 N=256 nnz=73728 max_error=3.09944153e-06 tolerance=0.00155693069
+TIMING_STATIC case=tail256_dense_s2_n256.bin M=384 K=512 N=256 nnz=73728 iters=50 event_us=174.499053955 batch_call_wait_wall_us=175.562700000 serial_call_wait_wall_us=185.012140000
+PASS case=tail256_multitier_s1_n256.bin M=384 K=512 N=256 nnz=28283 max_error=1.90734863e-05 tolerance=0.00230828972
+TIMING_STATIC case=tail256_multitier_s1_n256.bin M=384 K=512 N=256 nnz=28283 iters=50 event_us=1493.217773438 batch_call_wait_wall_us=1494.370100000 serial_call_wait_wall_us=1568.974000000
+PASS case=tail256_multitier_s2_n256.bin M=384 K=512 N=256 nnz=28283 max_error=1.8119812e-05 tolerance=0.00236797762
+TIMING_STATIC case=tail256_multitier_s2_n256.bin M=384 K=512 N=256 nnz=28283 iters=50 event_us=1577.078247070 batch_call_wait_wall_us=1578.705440000 serial_call_wait_wall_us=1648.274300000
+OFFSET_PASS cases=8
+PASS checker_selftest: correct/global-tolerance accepted; wrong/NaN/Inf/unwritten/both-guards rejected
+OFFSET_BENCH b_offset_floats=0 c_offset_floats=1 iters=50
+PASS case=tail128_dense_s1_n128.bin M=384 K=512 N=128 nnz=73728 max_error=2.38418579e-06 tolerance=0.00147543912
+TIMING_STATIC case=tail128_dense_s1_n128.bin M=384 K=512 N=128 nnz=73728 iters=50 event_us=162.855243683 batch_call_wait_wall_us=163.945440000 serial_call_wait_wall_us=175.793100000
+PASS case=tail128_dense_s2_n128.bin M=384 K=512 N=128 nnz=73728 max_error=2.38418579e-06 tolerance=0.00149518404
+TIMING_STATIC case=tail128_dense_s2_n128.bin M=384 K=512 N=128 nnz=73728 iters=50 event_us=164.819984436 batch_call_wait_wall_us=165.870260000 serial_call_wait_wall_us=175.626300000
+PASS case=tail128_multitier_s1_n128.bin M=384 K=512 N=128 nnz=28283 max_error=1.52587891e-05 tolerance=0.00253446846
+TIMING_STATIC case=tail128_multitier_s1_n128.bin M=384 K=512 N=128 nnz=28283 iters=50 event_us=1425.926666260 batch_call_wait_wall_us=1427.373240000 serial_call_wait_wall_us=1512.471180000
+PASS case=tail128_multitier_s2_n128.bin M=384 K=512 N=128 nnz=28283 max_error=1.71661377e-05 tolerance=0.00216619701
+TIMING_STATIC case=tail128_multitier_s2_n128.bin M=384 K=512 N=128 nnz=28283 iters=50 event_us=1476.965942383 batch_call_wait_wall_us=1478.583240000 serial_call_wait_wall_us=1568.527180000
+PASS case=tail256_dense_s1_n256.bin M=384 K=512 N=256 nnz=73728 max_error=2.38418579e-06 tolerance=0.00152129421
+TIMING_STATIC case=tail256_dense_s1_n256.bin M=384 K=512 N=256 nnz=73728 iters=50 event_us=170.668735504 batch_call_wait_wall_us=172.199680000 serial_call_wait_wall_us=190.091940000
+PASS case=tail256_dense_s2_n256.bin M=384 K=512 N=256 nnz=73728 max_error=3.09944153e-06 tolerance=0.00155693069
+TIMING_STATIC case=tail256_dense_s2_n256.bin M=384 K=512 N=256 nnz=73728 iters=50 event_us=171.103897095 batch_call_wait_wall_us=172.187460000 serial_call_wait_wall_us=181.933540000
+PASS case=tail256_multitier_s1_n256.bin M=384 K=512 N=256 nnz=28283 max_error=1.90734863e-05 tolerance=0.00230828972
+TIMING_STATIC case=tail256_multitier_s1_n256.bin M=384 K=512 N=256 nnz=28283 iters=50 event_us=1431.857757568 batch_call_wait_wall_us=1432.915260000 serial_call_wait_wall_us=1513.702580000
+PASS case=tail256_multitier_s2_n256.bin M=384 K=512 N=256 nnz=28283 max_error=1.8119812e-05 tolerance=0.00236797762
+TIMING_STATIC case=tail256_multitier_s2_n256.bin M=384 K=512 N=256 nnz=28283 iters=50 event_us=1497.004089355 batch_call_wait_wall_us=1498.648100000 serial_call_wait_wall_us=1575.860020000
+OFFSET_PASS cases=8
+PASS checker_selftest: correct/global-tolerance accepted; wrong/NaN/Inf/unwritten/both-guards rejected
+OFFSET_BENCH b_offset_floats=1 c_offset_floats=1 iters=50
+PASS case=tail128_dense_s1_n128.bin M=384 K=512 N=128 nnz=73728 max_error=2.38418579e-06 tolerance=0.00147543912
+TIMING_STATIC case=tail128_dense_s1_n128.bin M=384 K=512 N=128 nnz=73728 iters=50 event_us=164.902954102 batch_call_wait_wall_us=166.004060000 serial_call_wait_wall_us=176.837300000
+PASS case=tail128_dense_s2_n128.bin M=384 K=512 N=128 nnz=73728 max_error=2.38418579e-06 tolerance=0.00149518404
+TIMING_STATIC case=tail128_dense_s2_n128.bin M=384 K=512 N=128 nnz=73728 iters=50 event_us=165.862522125 batch_call_wait_wall_us=166.923460000 serial_call_wait_wall_us=178.300900000
+PASS case=tail128_multitier_s1_n128.bin M=384 K=512 N=128 nnz=28283 max_error=1.52587891e-05 tolerance=0.00253446846
+TIMING_STATIC case=tail128_multitier_s1_n128.bin M=384 K=512 N=128 nnz=28283 iters=50 event_us=1481.797943115 batch_call_wait_wall_us=1482.957660000 serial_call_wait_wall_us=1566.788780000
+PASS case=tail128_multitier_s2_n128.bin M=384 K=512 N=128 nnz=28283 max_error=1.71661377e-05 tolerance=0.00216619701
+TIMING_STATIC case=tail128_multitier_s2_n128.bin M=384 K=512 N=128 nnz=28283 iters=50 event_us=1566.040649414 batch_call_wait_wall_us=1567.654780000 serial_call_wait_wall_us=1644.028300000
+PASS case=tail256_dense_s1_n256.bin M=384 K=512 N=256 nnz=73728 max_error=2.38418579e-06 tolerance=0.00152129421
+TIMING_STATIC case=tail256_dense_s1_n256.bin M=384 K=512 N=256 nnz=73728 iters=50 event_us=175.779132843 batch_call_wait_wall_us=177.361300000 serial_call_wait_wall_us=193.302160000
+PASS case=tail256_dense_s2_n256.bin M=384 K=512 N=256 nnz=73728 max_error=3.09944153e-06 tolerance=0.00155693069
+TIMING_STATIC case=tail256_dense_s2_n256.bin M=384 K=512 N=256 nnz=73728 iters=50 event_us=174.607887268 batch_call_wait_wall_us=175.724480000 serial_call_wait_wall_us=185.219940000
+PASS case=tail256_multitier_s1_n256.bin M=384 K=512 N=256 nnz=28283 max_error=1.90734863e-05 tolerance=0.00230828972
+TIMING_STATIC case=tail256_multitier_s1_n256.bin M=384 K=512 N=256 nnz=28283 iters=50 event_us=1491.217498779 batch_call_wait_wall_us=1492.276300000 serial_call_wait_wall_us=1569.917600000
+PASS case=tail256_multitier_s2_n256.bin M=384 K=512 N=256 nnz=28283 max_error=1.8119812e-05 tolerance=0.00236797762
+TIMING_STATIC case=tail256_multitier_s2_n256.bin M=384 K=512 N=256 nnz=28283 iters=50 event_us=1585.006866455 batch_call_wait_wall_us=1586.677880000 serial_call_wait_wall_us=1657.462940000
+OFFSET_PASS cases=8
