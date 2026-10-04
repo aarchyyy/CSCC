@@ -1,0 +1,15 @@
+# composite_r2p4_dual4_splitodd 源码审查
+
+候选SHA `f9693731c647826c2bde0392dc7e93ce430a8cd4aa59668a700c59d4f06ca35c`，来源为未修改的combo1 SHA `5dc9361e6b133983385e1e9b5b5c9c8a4503c8e62f44c11e82fdfbe5de36f3fc`，以及独立block_split_p8 SHA `962b0bcd83b9c6687b9628b1187636d92dca6dd604f3b531c817ec4ba359f503`。附对p4控制与combo1的两份diff、独立manifest。未编译或运行组合；正式、combo1及其他既有候选均未修改。
+
+仅改变wide scalar fallback：N>256且不同时满足B/C16字节对齐及N%4==0时，调用独立 `csr_split_wide8<8>`。名字中的splitodd也包含宽四倍数N但基址偏移的合法scalar输入，不能将其误写为仅N为奇数。
+
+复制block_split中必要的selector、scalar累计helper及scalar kernel，分别改名；没有复制其vector拆分路径，kernel以static_assert限定Regs8，唯一实例化/launch为 `<8>`。small scalar仍为Regs2+p4，small aligned vector仍原float4+p4，wide aligned四倍数仍dual4_p1；这些内核和原guard逐字核对与combo1相同。CMake同控制SHA，无改动。
+
+split的在线条件固定为最大行长≥1024且int64(max)≥4×int64(second)，没有调整阈值。每个wide fallback CTA当次从row_ptr读取8个长度、全256线程barrier后选择唯一owner；无异常时自身8行原p1计算。异常时其余7行原p1，最大行由8组按连续p段处理，8192字节partial与32字节lengths LDS后固定0..7段次序归并。无缓存、allocation、全局scratch、atomic、额外kernel或host统计同步。
+
+安全审查继承block_split证明：initial barrier前无M/输出early return；无效M行贡献0长度，选中长度≥1024证明owner为有效行。所有256线程在有异常时处理其分段并参加partial barrier，输出尾lane也写零partial。无异常return是全CTA一致条件且后续无barrier。每个输出first+q×32独立guard，B/C地址为size_t；完全使用scalar读取，对任意合法float基址偏移和行stride安全。CSR分段边界的size_t乘法/加法不超过合法end，p逐项到end不溢出。全部launch使用caller stream，动态输入每次重读分类，不涉及共享全局状态或双stream workspace竞态。
+
+异常行求和次序改变，必须独立执行stage3强抵消/尾CTA/偏移/同地址动态门禁；不因曾通过block_split门禁而跳过本组合。无异常wide fallback仍承担8224字节静态LDS、一次barrier与分类成本，短行可能退化；shape/stride guard只是隔离已实测不同机制，不证明这一分支全面有效。screen之后才可按预冻结比较协议选型；任何新guard修改都须新留出，不能在已打开留出上再选参数。
+
+真实计时binary还应检查只生成wide8 split实例、未对vector内核增加LDS，记录VGPR/SGPR/private及resource占用。source片段相同不能替代整binary的正确性/性能验收。
