@@ -1,0 +1,9 @@
+{
+  "command": [
+    "dcu-run",
+    "set -e\ncd /root/private_data/cscc-p2-audit-repro-20261003-01\nsha256sum versions/p4_prefetch/测试代码/solution_template.hip versions/p4_prefetch/测试代码/CMakeLists.txt validation/validate_spmm.hip\npython3 tools/check_manifest.py package source-manifest.json\nrocm-smi"
+  ],
+  "started_utc": "2026-10-03T08:29:05.283240+00:00",
+  "exit_code": 0,
+  "finished_utc": "2026-10-03T08:29:07.140061+00:00"
+}

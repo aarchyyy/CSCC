@@ -1,0 +1,3 @@
+#include "ns_spmm.h"
+extern "C" void ns_spmm(int M,int N,int K,const int*rp,const int*ci,const float*v,const float*B,float*C,hipStream_t){for(int r=0;r<M;++r)for(int n=0;n<N;++n){double a=0;for(int p=rp[r];p<rp[r+1];++p)a+=double(v[p])*B[size_t(ci[p])*N+n];C[size_t(r)*N+n]=float(a);}}
+extern "C" void ns_spmm_fused_mask(int M,int N,int K,const float*W,const float*B,const unsigned*mask,float*C,hipStream_t){bool any=false;for(int k=0;k<K;++k)any|=(mask[k>>5]>>(k&31))&1u;if(!any)return;for(int r=0;r<M;++r)for(int n=0;n<N;++n){double a=0;for(int k=0;k<K;++k)if((mask[k>>5]>>(k&31))&1u)a+=double(W[size_t(r)*K+k])*B[size_t(k)*N+n];C[size_t(r)*N+n]=float(a);}}

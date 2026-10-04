@@ -1,0 +1,217 @@
+Sat Oct  3 08:11:33 AM UTC 2026
+
+============================ System Management Interface =============================
+======================================================================================
+DCU     Temp     AvgPwr     Perf     PwrCap     VRAM%      DCU%      Mode     
+0       49.0C    20.0W      auto     450.0W     0%         0.0%      Normal   
+======================================================================================
+=================================== End of SMI Log ===================================
+
+FINAL VERSION=vector4 ROUND=p4-control-3 ITERS=200
+a5d59706fb73d8a8b0f4a754a859079f74cbd85aef519d3c8cd362c203b4f40e  /root/private_data/cscc-p2-audit-repro-20261003-01/versions/vector4/测试代码/solution_template.hip
+16854971592e6722b1649be6b0289bb1d16dc45b116767b82a87d232ab62bd1a  /root/private_data/cscc-p2-audit-repro-20261003-01/versions/vector4/测试代码/CMakeLists.txt
+4408483f08a7f928b860cf7d72c9126ba8e6646aa555944fb514d5774262e51d 测试代码/ns_spmm.h
+55836285e19014db9b88190a81b72cb7b712f8646610637ec6b67e330d94c965 测试代码/test_spmm.hip
+9f78e1efc05e670a8efa37a3eb37a6c899946dc23a06163fc9d3ee153bd51b7b 测试代码/run_all.sh
+79b24bf242410d2e4edaa7f1e87b2f4e9756b1e5da226dc18602c0bceca65cf2 数据集/uniform_1024x1024x256_d50.bin
+1a58d61d8fbade2f08eac028f06011e233f3c4ff75348174b06092a66f85f09e 数据集/misaligned_250x130x40_d30.bin
+543179179c727394c5f71840ff4353010acb01976a77f803f9d0197f663bbaf6 数据集/extreme_2048x2048x512_d1pct.bin
+9f3bc49a6b69526bfaa22c37d35621a602f911a7b0e0a8f17c3bd23f9428ba7f 数据集/generate_dataset.py
+a84236ee618ecb3de24e9d61df08c7d8d13a7ecc85a84a1b7ed6863628559c41 数据集/uniform_2048x2048x512_d10.bin
+ac5f096e011df7e53d60af3a0641880453723b117bbe3d93c44ba95384a268d1 数据集/longtail_1024x1024x256_d5.bin
+526e73762c66c7a8f01eac3eb0b3dfe30663c0f4714556c13f0c50fe164c73fa 数据集/block_1024x1024x256_d25.bin
+65ceb7c15d04b0ed2632489d0c6f8d8f99e3aa72d772b5094254890b92cae74b 数据集/dynamic/frame_07.bin
+788f2bf222cd335f99dc69831f311adc7ce05acba6627eb163b13d19428ef3fb 数据集/dynamic/frame_06.bin
+a78ab9f6e1486ef3b1fe9342e51108c3457ba42bf38d4613d8157528256dfc4a 数据集/dynamic/frame_04.bin
+c9e6002774443daba7846d21ee9daa4fe514cc25edfa773de95f4c06b8ba0a8f 数据集/dynamic/frame_05.bin
+48e4066cf2df1dcda507e017c8e37a16f9d3f120d75940406f925f330be3e672 数据集/dynamic/frame_01.bin
+b9af4bf3d8fac782d9891136edc7ce0dc9a9b99524149ebc720a38cc4da23d44 数据集/dynamic/frame_00.bin
+b42a5ab65d13a533401dfc8a08b6de4f6645c427bdfcb47a4e97309b4d7b822d 数据集/dynamic/frame_02.bin
+55d14068e895e59f6c471c3cc8dad529024ceb09bdd03b1b63ab910b3f4226d3 数据集/dynamic/frame_03.bin
+MANIFEST PASS
+===== 1/4 环境 =====
+hipcc : /opt/dtk/bin/hipcc
+dcc version: 24.10.0-0
+clang version 15.0.0
+Target: x86_64-unknown-linux-gnu
+Thread model: posix
+InstalledDir: /opt/dtk-25.04/llvm/bin
+cmake version 3.26.3
+
+CMake suite maintained and supported by Kitware (kitware.com/cmake).
+===== 2/4 编译 =====
+-- System architecture is x86_64
+-- Configuring done (0.1s)
+-- Generating done (0.1s)
+-- Build files have been written to: /root/private_data/cscc-p2-audit-repro-20261003-01/versions/vector4/测试代码/build
+[100%] Built target test_spmm
+===== 3/4 全量正确性 =====
+
+[case] uniform_50pct  M=1024 K=1024 N=256 nnz=524430 (密度=50.0135%)
+  正确性: PASS  (max_abs_err=8.106232e-06)
+
+[case] extreme_99pct  M=2048 K=2048 N=512 nnz=41994 (密度=1.0012%)
+  正确性: PASS  (max_abs_err=4.768372e-07)
+
+[case] longtail  M=1024 K=1024 N=256 nnz=51849 (密度=4.9447%)
+  正确性: PASS  (max_abs_err=9.536743e-06)
+
+[case] misaligned  M=250 K=130 N=40 nnz=9741 (密度=29.9723%)
+  正确性: PASS  (max_abs_err=4.768372e-07)
+
+正确性汇总: 4/4 通过
+----- block_1024x1024x256_d25.bin -----
+
+[case] /root/private_data/cscc-p2-audit-repro-20261003-01/versions/vector4/数据集/block_1024x1024x256_d25.bin  M=1024 K=1024 N=256 nnz=267520 (密度=25.5127%)
+  正确性: PASS  (max_abs_err=4.768372e-06)
+
+正确性汇总: 1/1 通过
+----- extreme_2048x2048x512_d1pct.bin -----
+
+[case] /root/private_data/cscc-p2-audit-repro-20261003-01/versions/vector4/数据集/extreme_2048x2048x512_d1pct.bin  M=2048 K=2048 N=512 nnz=41943 (密度=1.0000%)
+  正确性: PASS  (max_abs_err=3.576279e-07)
+
+正确性汇总: 1/1 通过
+----- longtail_1024x1024x256_d5.bin -----
+
+[case] /root/private_data/cscc-p2-audit-repro-20261003-01/versions/vector4/数据集/longtail_1024x1024x256_d5.bin  M=1024 K=1024 N=256 nnz=52428 (密度=4.9999%)
+  正确性: PASS  (max_abs_err=8.106232e-06)
+
+正确性汇总: 1/1 通过
+----- misaligned_250x130x40_d30.bin -----
+
+[case] /root/private_data/cscc-p2-audit-repro-20261003-01/versions/vector4/数据集/misaligned_250x130x40_d30.bin  M=250 K=130 N=40 nnz=9750 (密度=30.0000%)
+  正确性: PASS  (max_abs_err=4.768372e-07)
+
+正确性汇总: 1/1 通过
+----- uniform_1024x1024x256_d50.bin -----
+
+[case] /root/private_data/cscc-p2-audit-repro-20261003-01/versions/vector4/数据集/uniform_1024x1024x256_d50.bin  M=1024 K=1024 N=256 nnz=524288 (密度=50.0000%)
+  正确性: PASS  (max_abs_err=7.629395e-06)
+
+正确性汇总: 1/1 通过
+----- uniform_2048x2048x512_d10.bin -----
+
+[case] /root/private_data/cscc-p2-audit-repro-20261003-01/versions/vector4/数据集/uniform_2048x2048x512_d10.bin  M=2048 K=2048 N=512 nnz=419430 (密度=10.0000%)
+  正确性: PASS  (max_abs_err=3.814697e-06)
+
+正确性汇总: 1/1 通过
+----- frame_00.bin -----
+
+[case] /root/private_data/cscc-p2-audit-repro-20261003-01/versions/vector4/数据集/dynamic/frame_00.bin  M=512 K=512 N=128 nnz=13107 (密度=4.9999%)
+  正确性: PASS  (max_abs_err=3.576279e-07)
+
+正确性汇总: 1/1 通过
+----- frame_01.bin -----
+
+[case] /root/private_data/cscc-p2-audit-repro-20261003-01/versions/vector4/数据集/dynamic/frame_01.bin  M=512 K=512 N=128 nnz=13107 (密度=4.9999%)
+  正确性: PASS  (max_abs_err=3.576279e-07)
+
+正确性汇总: 1/1 通过
+----- frame_02.bin -----
+
+[case] /root/private_data/cscc-p2-audit-repro-20261003-01/versions/vector4/数据集/dynamic/frame_02.bin  M=512 K=512 N=128 nnz=13107 (密度=4.9999%)
+  正确性: PASS  (max_abs_err=3.576279e-07)
+
+正确性汇总: 1/1 通过
+----- frame_03.bin -----
+
+[case] /root/private_data/cscc-p2-audit-repro-20261003-01/versions/vector4/数据集/dynamic/frame_03.bin  M=512 K=512 N=128 nnz=13107 (密度=4.9999%)
+  正确性: PASS  (max_abs_err=3.576279e-07)
+
+正确性汇总: 1/1 通过
+----- frame_04.bin -----
+
+[case] /root/private_data/cscc-p2-audit-repro-20261003-01/versions/vector4/数据集/dynamic/frame_04.bin  M=512 K=512 N=128 nnz=13107 (密度=4.9999%)
+  正确性: PASS  (max_abs_err=3.576279e-07)
+
+正确性汇总: 1/1 通过
+----- frame_05.bin -----
+
+[case] /root/private_data/cscc-p2-audit-repro-20261003-01/versions/vector4/数据集/dynamic/frame_05.bin  M=512 K=512 N=128 nnz=13107 (密度=4.9999%)
+  正确性: PASS  (max_abs_err=3.576279e-07)
+
+正确性汇总: 1/1 通过
+----- frame_06.bin -----
+
+[case] /root/private_data/cscc-p2-audit-repro-20261003-01/versions/vector4/数据集/dynamic/frame_06.bin  M=512 K=512 N=128 nnz=13107 (密度=4.9999%)
+  正确性: PASS  (max_abs_err=3.576279e-07)
+
+正确性汇总: 1/1 通过
+----- frame_07.bin -----
+
+[case] /root/private_data/cscc-p2-audit-repro-20261003-01/versions/vector4/数据集/dynamic/frame_07.bin  M=512 K=512 N=128 nnz=13107 (密度=4.9999%)
+  正确性: PASS  (max_abs_err=3.576279e-07)
+
+正确性汇总: 1/1 通过
+===== 4/4 静态数据性能（200 次） =====
+----- block_1024x1024x256_d25.bin -----
+
+[case] /root/private_data/cscc-p2-audit-repro-20261003-01/versions/vector4/数据集/block_1024x1024x256_d25.bin  M=1024 K=1024 N=256 nnz=267520 (密度=25.5127%)
+  性能: ns_spmm=0.183 ms  baseline=1.060 ms  加速比=5.79x  吞吐=747.66 GFLOP/s
+----- extreme_2048x2048x512_d1pct.bin -----
+
+[case] /root/private_data/cscc-p2-audit-repro-20261003-01/versions/vector4/数据集/extreme_2048x2048x512_d1pct.bin  M=2048 K=2048 N=512 nnz=41943 (密度=1.0000%)
+  性能: ns_spmm=0.134 ms  baseline=0.487 ms  加速比=3.63x  吞吐=320.20 GFLOP/s
+----- longtail_1024x1024x256_d5.bin -----
+
+[case] /root/private_data/cscc-p2-audit-repro-20261003-01/versions/vector4/数据集/longtail_1024x1024x256_d5.bin  M=1024 K=1024 N=256 nnz=52428 (密度=4.9999%)
+  性能: ns_spmm=0.321 ms  baseline=1.888 ms  加速比=5.87x  吞吐=83.50 GFLOP/s
+----- misaligned_250x130x40_d30.bin -----
+
+[case] /root/private_data/cscc-p2-audit-repro-20261003-01/versions/vector4/数据集/misaligned_250x130x40_d30.bin  M=250 K=130 N=40 nnz=9750 (密度=30.0000%)
+  性能: ns_spmm=0.021 ms  baseline=0.032 ms  加速比=1.55x  吞吐=37.43 GFLOP/s
+----- uniform_1024x1024x256_d50.bin -----
+
+[case] /root/private_data/cscc-p2-audit-repro-20261003-01/versions/vector4/数据集/uniform_1024x1024x256_d50.bin  M=1024 K=1024 N=256 nnz=524288 (密度=50.0000%)
+  性能: ns_spmm=0.782 ms  baseline=2.104 ms  加速比=2.69x  吞吐=343.19 GFLOP/s
+----- uniform_2048x2048x512_d10.bin -----
+
+[case] /root/private_data/cscc-p2-audit-repro-20261003-01/versions/vector4/数据集/uniform_2048x2048x512_d10.bin  M=2048 K=2048 N=512 nnz=419430 (密度=10.0000%)
+  性能: ns_spmm=1.007 ms  baseline=4.758 ms  加速比=4.72x  吞吐=426.38 GFLOP/s
+ALL PUBLIC TESTS PASSED
+/root/private_data/cscc-p2-audit-repro-20261003-01/versions/vector4/precision-src
+-- System architecture is x86_64
+-- Configuring done (0.1s)
+-- Generating done (0.2s)
+-- Build files have been written to: /root/private_data/cscc-p2-audit-repro-20261003-01/versions/vector4/precision-build
+[100%] Built target precision_bench
+# CMAKE generated file: DO NOT EDIT!
+# Generated by "Unix Makefiles" Generator, CMake Version 3.26
+
+# compile HIP with /opt/dtk/llvm/bin/clang++
+HIP_DEFINES = -D__HIP_ROCclr__=1
+
+HIP_INCLUDES = -I/root/private_data/cscc-p2-audit-repro-20261003-01/versions/vector4/precision-src
+
+HIP_FLAGS = -O3 -DNDEBUG -std=gnu++17 --offload-arch=gfx906 --offload-arch=gfx926 --offload-arch=gfx928 --offload-arch=gfx936 -mllvm -amdgpu-early-inline-all=true -mllvm -amdgpu-function-calls=false
+
+258c79c466fb60f796ab5eb24b325d722a6a91f4e02d22ef45186ce4166a3a6d  /root/private_data/cscc-p2-audit-repro-20261003-01/versions/vector4/precision-build/precision_bench
+30a6fccbfe3618037f7404cee454f26d58809181a2953e6fc0095405c5c0cc6d  /root/private_data/cscc-p2-audit-repro-20261003-01/versions/vector4/测试代码/build/test_spmm
+PRECISION {"file":"/root/private_data/cscc-p2-audit-repro-20261003-01/versions/vector4/数据集/block_1024x1024x256_d25.bin","iters":200,"candidate_ms":0.179844915867,"baseline_ms":1.04455411434,"speedup":5.80808253215,"gflops":761.601957663}
+PRECISION {"file":"/root/private_data/cscc-p2-audit-repro-20261003-01/versions/vector4/数据集/extreme_2048x2048x512_d1pct.bin","iters":200,"candidate_ms":0.133822247386,"baseline_ms":0.490712016821,"speedup":3.66689415554,"gflops":320.945379703}
+PRECISION {"file":"/root/private_data/cscc-p2-audit-repro-20261003-01/versions/vector4/数据集/longtail_1024x1024x256_d5.bin","iters":200,"candidate_ms":0.333729505539,"baseline_ms":1.92987763882,"speedup":5.78276001009,"gflops":80.433811079}
+PRECISION {"file":"/root/private_data/cscc-p2-audit-repro-20261003-01/versions/vector4/数据集/misaligned_250x130x40_d30.bin","iters":200,"candidate_ms":0.0201232153922,"baseline_ms":0.0335984267294,"speedup":1.66963509929,"gflops":38.7612011697}
+PRECISION {"file":"/root/private_data/cscc-p2-audit-repro-20261003-01/versions/vector4/数据集/uniform_1024x1024x256_d50.bin","iters":200,"candidate_ms":0.783710420132,"baseline_ms":2.1039249897,"speedup":2.6845693711,"gflops":342.518676675}
+PRECISION {"file":"/root/private_data/cscc-p2-audit-repro-20261003-01/versions/vector4/数据集/uniform_2048x2048x512_d10.bin","iters":200,"candidate_ms":1.00830543041,"baseline_ms":4.73509836197,"speedup":4.6960952695,"gflops":425.958550897}
+4408483f08a7f928b860cf7d72c9126ba8e6646aa555944fb514d5774262e51d 测试代码/ns_spmm.h
+55836285e19014db9b88190a81b72cb7b712f8646610637ec6b67e330d94c965 测试代码/test_spmm.hip
+9f78e1efc05e670a8efa37a3eb37a6c899946dc23a06163fc9d3ee153bd51b7b 测试代码/run_all.sh
+335096051f3da93799c3d7e5df7f8733629add7ee0befc62a1f1df1374fc861c 测试代码/CMakeLists.txt
+1225879a6b0e39a132bc5516050121593565bbd75d61d593c054d1b3be53aad7 测试代码/solution_template.hip
+79b24bf242410d2e4edaa7f1e87b2f4e9756b1e5da226dc18602c0bceca65cf2 数据集/uniform_1024x1024x256_d50.bin
+1a58d61d8fbade2f08eac028f06011e233f3c4ff75348174b06092a66f85f09e 数据集/misaligned_250x130x40_d30.bin
+543179179c727394c5f71840ff4353010acb01976a77f803f9d0197f663bbaf6 数据集/extreme_2048x2048x512_d1pct.bin
+9f3bc49a6b69526bfaa22c37d35621a602f911a7b0e0a8f17c3bd23f9428ba7f 数据集/generate_dataset.py
+a84236ee618ecb3de24e9d61df08c7d8d13a7ecc85a84a1b7ed6863628559c41 数据集/uniform_2048x2048x512_d10.bin
+ac5f096e011df7e53d60af3a0641880453723b117bbe3d93c44ba95384a268d1 数据集/longtail_1024x1024x256_d5.bin
+526e73762c66c7a8f01eac3eb0b3dfe30663c0f4714556c13f0c50fe164c73fa 数据集/block_1024x1024x256_d25.bin
+65ceb7c15d04b0ed2632489d0c6f8d8f99e3aa72d772b5094254890b92cae74b 数据集/dynamic/frame_07.bin
+788f2bf222cd335f99dc69831f311adc7ce05acba6627eb163b13d19428ef3fb 数据集/dynamic/frame_06.bin
+a78ab9f6e1486ef3b1fe9342e51108c3457ba42bf38d4613d8157528256dfc4a 数据集/dynamic/frame_04.bin
+c9e6002774443daba7846d21ee9daa4fe514cc25edfa773de95f4c06b8ba0a8f 数据集/dynamic/frame_05.bin
+48e4066cf2df1dcda507e017c8e37a16f9d3f120d75940406f925f330be3e672 数据集/dynamic/frame_01.bin
+b9af4bf3d8fac782d9891136edc7ce0dc9a9b99524149ebc720a38cc4da23d44 数据集/dynamic/frame_00.bin
+b42a5ab65d13a533401dfc8a08b6de4f6645c427bdfcb47a4e97309b4d7b822d 数据集/dynamic/frame_02.bin
+55d14068e895e59f6c471c3cc8dad529024ceb09bdd03b1b63ab910b3f4226d3 数据集/dynamic/frame_03.bin
+MANIFEST PASS
