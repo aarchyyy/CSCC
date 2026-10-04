@@ -1,0 +1,9 @@
+{
+  "command": [
+    "dcu-run",
+    "set -euo pipefail; cd /root/private_data/cscc-p2-deep-round-20261003-103108; sed -n \"130,153p\" tools/final_paired.py; python3 -c \"import runpy; d=runpy.run_path(\\\"tools/final_paired.py\\\",run_name=\\\"audit\\\"); print(\\\"ROOT\\\",d[\\\"ROOT\\\"]); print(\\\"numerics_count\\\",len(list((d[\\\"ROOT\\\"]/\\\"numerics\\\").glob(\\\"*.bin\\\"))))\"; rocm-smi; versions/p4_control/stage3_validate-build/stage3_validate --dataset numerics/order_loss_n257.bin; sha256sum candidates/composite_r2p4_dual4_coop.hip tools/final_paired.py; /opt/dtk/bin/hipcc --version"
+  ],
+  "started_utc": "2026-10-04T03:54:40.992355+00:00",
+  "exit_code": 0,
+  "finished_utc": "2026-10-04T03:54:42.615800+00:00"
+}

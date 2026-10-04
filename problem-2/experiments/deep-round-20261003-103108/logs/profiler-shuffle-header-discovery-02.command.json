@@ -1,0 +1,9 @@
+{
+  "command": [
+    "dcu-run",
+    "python3 - <<'REMOTE_PY'\nfrom pathlib import Path\nimport json\npaths=[Path('/opt/dtk/hip/include/hip/amd_detail/amd_device_functions.h'),Path('/opt/dtk/hip/include/hip/amd_detail/amd_hip_runtime.h')]\nout={}\nfor p in paths:\n lines=p.read_text().splitlines();out[str(p)]={'lines':len(lines),'first60':'\\n'.join(lines[:60]),'includes':[line for line in lines if '#include' in line]}\nfor base in [Path('/opt/dtk/hip/include'),Path('/opt/dtk/llvm/lib/clang')]:\n found={}\n for p in base.rglob('*.h'):\n  try:\n   txt=p.read_text()\n  except (OSError,UnicodeError):continue\n  if '__shfl' in txt:\n   found[str(p)]=[i+1 for i,line in enumerate(txt.splitlines()) if '__shfl' in line][:40]\n out[str(base)]=found\nprint(json.dumps(out))\nREMOTE_PY\n"
+  ],
+  "started_utc": "2026-10-03T15:37:05.827022+00:00",
+  "exit_code": 0,
+  "finished_utc": "2026-10-03T15:37:07.028170+00:00"
+}

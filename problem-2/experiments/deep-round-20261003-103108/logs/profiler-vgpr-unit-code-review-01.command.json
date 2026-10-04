@@ -1,0 +1,9 @@
+{
+  "command": [
+    "dcu-run",
+    "python3 - <<'REMOTE_PY'\nfrom pathlib import Path\nimport json\nbase=Path('/opt/dtk/rocprofiler');out={}\nfor p in base.rglob('*'):\n if not p.is_file() or len(p.relative_to(base).parts)>5 or p.suffix not in ['.h','.hpp','.c','.cpp','.cc','.cxx','.py']:continue\n try:lines=p.read_text().splitlines()\n except (OSError,UnicodeError):continue\n idx=set()\n for i,line in enumerate(lines):\n  if 'arch_vgpr' in line or 'accum_vgpr' in line or 'vgpr_count' in line:\n   idx.update(range(max(0,i-4),min(len(lines),i+6)))\n if idx:out[str(p)]='\\n'.join(f'{i+1}:{lines[i]}' for i in sorted(idx))\nprint(json.dumps(out))\nREMOTE_PY\n"
+  ],
+  "started_utc": "2026-10-03T16:25:01.840190+00:00",
+  "exit_code": 0,
+  "finished_utc": "2026-10-03T16:25:03.542357+00:00"
+}

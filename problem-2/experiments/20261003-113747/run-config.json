@@ -1,0 +1,39 @@
+{
+  "remote_host_root": "/work/home/scnros34z4/cscc-problem2-20261003-113747",
+  "remote_container_root": "/root/private_data/cscc-problem2-20261003-113747",
+  "pod_seen": "baseline-858b58dd9b-q8vk5",
+  "source_origin": "existing workspace copy; old Mac source missing",
+  "build_policy": "original default baseline recorded separately; unchanged template and all six candidates then use identical default Release (-O3 -DNDEBUG), no fast-math",
+  "hardware": {
+    "name": "Z200SM_80",
+    "arch": "gfx906:sramecc+:xnack-",
+    "warpSize": 64,
+    "CU": 64,
+    "memory_bytes": 17163091968,
+    "LDS_bytes": 65536,
+    "maxThreads": 1024,
+    "maxGridSize": [
+      2147483647,
+      2147483647,
+      2147483647
+    ]
+  },
+  "software": {
+    "DTK": "25.04",
+    "dcc": "24.10.0-0",
+    "clang": "15.0.0",
+    "CMake": "3.26.3"
+  },
+  "completed_candidates": [
+    "reg2",
+    "reg4",
+    "reg8",
+    "adaptive",
+    "adaptive_rows4",
+    "vector4"
+  ],
+  "chosen": "vector4",
+  "reporting_policy": "primary unchanged public entry 3x200; independent precision executable reported separately",
+  "cold_start_scope": "ns_spmm has no own initialization, allocation, reusable buffers, input/output cache or transforms; HIP context/module/process cold start not measured; normal benchmark warmup=5",
+  "original_remote_cmake_sha256": "4b8c0d90e9232050f4de1c537fb99c788476f3598e6aa953f04fcb3c3f3e2519"
+}

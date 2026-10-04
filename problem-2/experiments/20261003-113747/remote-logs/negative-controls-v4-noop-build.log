@@ -1,0 +1,130 @@
+/root/private_data/cscc-problem2-20261003-113747/validation/negative_control.hip:40:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/cscc-problem2-20261003-113747/validation/negative_control.hip:45:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+2 warnings generated when compiling for gfx906.
+/root/private_data/cscc-problem2-20261003-113747/validation/validate_spmm.hip:316:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/cscc-problem2-20261003-113747/validation/validate_spmm.hip:359:5: warning: void function is missing a return statement [-Wreturn-type]
+    }
+    ^
+/root/private_data/cscc-problem2-20261003-113747/validation/validate_spmm.hip:381:5: warning: void function is missing a return statement [-Wreturn-type]
+    }
+    ^
+/root/private_data/cscc-problem2-20261003-113747/validation/validate_spmm.hip:386:5: warning: void function is missing a return statement [-Wreturn-type]
+    }
+    ^
+/root/private_data/cscc-problem2-20261003-113747/validation/validate_spmm.hip:419:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/cscc-problem2-20261003-113747/validation/validate_spmm.hip:433:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/cscc-problem2-20261003-113747/validation/validate_spmm.hip:490:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/cscc-problem2-20261003-113747/validation/validate_spmm.hip:529:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/cscc-problem2-20261003-113747/validation/validate_spmm.hip:569:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/cscc-problem2-20261003-113747/validation/validate_spmm.hip:302:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/cscc-problem2-20261003-113747/validation/validate_spmm.hip:337:9: note: in instantiation of function template specialization '(anonymous namespace)::allocate_device<int>' requested here
+        allocate_device(rp, rp_capacity); allocate_device(ci, nnz_capacity);
+        ^
+/root/private_data/cscc-problem2-20261003-113747/validation/validate_spmm.hip:302:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/cscc-problem2-20261003-113747/validation/validate_spmm.hip:338:9: note: in instantiation of function template specialization '(anonymous namespace)::allocate_device<float>' requested here
+        allocate_device(val, nnz_capacity); allocate_device(B_storage, B_capacity + B_offset);
+        ^
+/root/private_data/cscc-problem2-20261003-113747/validation/validate_spmm.hip:302:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/cscc-problem2-20261003-113747/validation/validate_spmm.hip:340:73: note: in instantiation of function template specialization '(anonymous namespace)::allocate_device<unsigned int>' requested here
+        allocate_device(C_storage, C_capacity + 2 * kGuard + C_offset); allocate_device(delay_sink, 1);
+                                                                        ^
+/root/private_data/cscc-problem2-20261003-113747/validation/validate_spmm.hip:305:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/cscc-problem2-20261003-113747/validation/validate_spmm.hip:341:9: note: in instantiation of function template specialization '(anonymous namespace)::allocate_pinned<int>' requested here
+        allocate_pinned(host_rp, rp_capacity); allocate_pinned(host_ci, nnz_capacity);
+        ^
+/root/private_data/cscc-problem2-20261003-113747/validation/validate_spmm.hip:305:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/cscc-problem2-20261003-113747/validation/validate_spmm.hip:342:9: note: in instantiation of function template specialization '(anonymous namespace)::allocate_pinned<float>' requested here
+        allocate_pinned(host_val, nnz_capacity); allocate_pinned(host_B, B_capacity);
+        ^
+14 warnings generated when compiling for gfx906.
+/root/private_data/cscc-problem2-20261003-113747/validation/negative_control.hip:40:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/cscc-problem2-20261003-113747/validation/negative_control.hip:45:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+2 warnings generated when compiling for host.
+/root/private_data/cscc-problem2-20261003-113747/validation/validate_spmm.hip:316:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/cscc-problem2-20261003-113747/validation/validate_spmm.hip:359:5: warning: void function is missing a return statement [-Wreturn-type]
+    }
+    ^
+/root/private_data/cscc-problem2-20261003-113747/validation/validate_spmm.hip:381:5: warning: void function is missing a return statement [-Wreturn-type]
+    }
+    ^
+/root/private_data/cscc-problem2-20261003-113747/validation/validate_spmm.hip:386:5: warning: void function is missing a return statement [-Wreturn-type]
+    }
+    ^
+/root/private_data/cscc-problem2-20261003-113747/validation/validate_spmm.hip:419:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/cscc-problem2-20261003-113747/validation/validate_spmm.hip:433:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/cscc-problem2-20261003-113747/validation/validate_spmm.hip:490:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/cscc-problem2-20261003-113747/validation/validate_spmm.hip:529:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/cscc-problem2-20261003-113747/validation/validate_spmm.hip:569:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/cscc-problem2-20261003-113747/validation/validate_spmm.hip:302:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/cscc-problem2-20261003-113747/validation/validate_spmm.hip:337:9: note: in instantiation of function template specialization '(anonymous namespace)::allocate_device<int>' requested here
+        allocate_device(rp, rp_capacity); allocate_device(ci, nnz_capacity);
+        ^
+/root/private_data/cscc-problem2-20261003-113747/validation/validate_spmm.hip:302:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/cscc-problem2-20261003-113747/validation/validate_spmm.hip:338:9: note: in instantiation of function template specialization '(anonymous namespace)::allocate_device<float>' requested here
+        allocate_device(val, nnz_capacity); allocate_device(B_storage, B_capacity + B_offset);
+        ^
+/root/private_data/cscc-problem2-20261003-113747/validation/validate_spmm.hip:302:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/cscc-problem2-20261003-113747/validation/validate_spmm.hip:340:73: note: in instantiation of function template specialization '(anonymous namespace)::allocate_device<unsigned int>' requested here
+        allocate_device(C_storage, C_capacity + 2 * kGuard + C_offset); allocate_device(delay_sink, 1);
+                                                                        ^
+/root/private_data/cscc-problem2-20261003-113747/validation/validate_spmm.hip:305:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/cscc-problem2-20261003-113747/validation/validate_spmm.hip:341:9: note: in instantiation of function template specialization '(anonymous namespace)::allocate_pinned<int>' requested here
+        allocate_pinned(host_rp, rp_capacity); allocate_pinned(host_ci, nnz_capacity);
+        ^
+/root/private_data/cscc-problem2-20261003-113747/validation/validate_spmm.hip:305:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/cscc-problem2-20261003-113747/validation/validate_spmm.hip:342:9: note: in instantiation of function template specialization '(anonymous namespace)::allocate_pinned<float>' requested here
+        allocate_pinned(host_val, nnz_capacity); allocate_pinned(host_B, B_capacity);
+        ^
+14 warnings generated when compiling for host.

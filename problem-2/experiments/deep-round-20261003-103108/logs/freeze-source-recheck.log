@@ -1,0 +1,49 @@
+** WARNING: connection is not using a post-quantum key exchange algorithm.
+** This session may be vulnerable to "store now, decrypt later" attacks.
+** The server may need to be upgraded. See https://openssh.com/pq.html
+[DCU] pod: baseline-858b58dd9b-t5ccf
+    require(selection.get("primary_metric", PRIMARY) == PRIMARY, "primary metric differs from fixed protocol")
+    protocol = read_json(ROOT / "protocol.json")
+    require(selection["control_sha256"] == protocol["control_sha256"] == digest(ROOT / "candidates/p4_control.hip"), "control SHA differs")
+    require(selection["winner_sha256"] == digest(ROOT / "candidates" / (winner + ".hip")), "winner SHA differs")
+    # Hash verification is permitted before opening holdout performance.
+    expected_hashes(ROOT / "package", read_json(ROOT / "source-manifest.json"))
+    expected_hashes(ROOT / "data", read_json(ROOT / "data/sha256-manifest.json"))
+    expected_hashes(ROOT / "regression-data", read_json(ROOT / "regression-sha256-manifest.json"))
+    public = sorted((ROOT / "package/数据集").glob("*.bin"))
+    public_dynamic = sorted((ROOT / "package/数据集/dynamic").glob("*.bin"))
+    tuning = sorted((ROOT / "data/tuning").glob("*.bin"))
+    holdout = sorted((ROOT / "data/holdout").glob("*.bin"))
+    regression = sorted((ROOT / "regression-data/tuning").glob("*.bin")) + sorted((ROOT / "regression-data/holdout").glob("*.bin"))
+    numerical = sorted((ROOT / "numerics").glob("*.bin"))
+    require(len(numerical) == 14, "additional numerical-pressure coverage differs")
+    for name, entry in read_json(ROOT / "numerics/manifest.json").items():
+        require(digest(ROOT / "numerics" / name) == entry["sha256"], "numerical-pressure SHA differs")
+    require(tuple(map(len, (public, public_dynamic, tuning, holdout, regression))) == (6, 8, 16, 12, 28), "panel counts differ")
+    cold = [next(p for p in public if p.name == "misaligned_250x130x40_d30.bin"),
+            next(p for p in public if p.name == "uniform_2048x2048x512_d10.bin")]
+    versions = [CONTROL, winner]
+    snapshots, gate_target = snapshot_versions(versions)
+    widths = {p.name: struct.unpack("<iiqqqq", p.open("rb").read(40))[4] for p in public}
+    secondary_groups = {
+ROOT /root/private_data/cscc-p2-deep-round-20261003-103108
+numerics_count 28
+
+============================ System Management Interface =============================
+======================================================================================
+DCU     Temp     AvgPwr     Perf     PwrCap     VRAM%      DCU%      Mode     
+0       48.0C    25.0W      auto     450.0W     0%         0.0%      Normal   
+======================================================================================
+=================================== End of SMI Log ===================================
+
+PASS checker_selftest: correct/global-tolerance accepted; wrong/NaN/Inf/unwritten/both-guards rejected
+DEVICE name=Z200SM_80 warpSize=64 seed=1397771597 atol=0.001 rtol=0.0001
+PASS case=order_loss_n257.bin M=9 K=1 N=257 nnz=16408 max_error=0 tolerance=0.0013
+VALIDATION_PASS static_cases=1 dynamic_frames=0 default_suite=0
+55363c42e20443d10f9149dcfa4ae9ca79e28146dcd4e721db1bb4cfdd1b64a0  candidates/composite_r2p4_dual4_coop.hip
+760a3cbd0d3294dfecf219614c2c2498827858e1b5c1bdf99b7c6dd877562f52  tools/final_paired.py
+dcc version: 24.10.0-0
+clang version 15.0.0
+Target: x86_64-unknown-linux-gnu
+Thread model: posix
+InstalledDir: /opt/dtk-25.04/llvm/bin

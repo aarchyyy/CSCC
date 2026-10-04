@@ -1,0 +1,9 @@
+{
+  "command": [
+    "dcu-run",
+    "set -euo pipefail\ncd /root/private_data/cscc-p2-deep-round-20261003-103108\npython3 - <<'PY'\nfrom pathlib import Path\nimport shutil\nroot=Path.cwd()\nbase=root/\"first-dynamic-paired/n260-first6/artifacts\"\nfor v in (\"p4_control\", \"composite_r2p4_dual4_coop\"):\n for rel in (\"first_dynamic-build/CMakeFiles/probe_dynamic_first.dir/flags.make\", \"测试代码/build/CMakeFiles/test_spmm.dir/flags.make\", \"first_dynamic-src/CMakeLists.txt\", \"first_dynamic-src/first-dynamic-provenance.json\", \"测试代码/CMakeLists.txt\"):\n  src=root/\"versions\"/v/rel\n  dest=base/\"versions\"/v/rel\n  if dest.exists(): raise SystemExit(\"refuse existing artifact\")\n  dest.parent.mkdir(parents=True,exist_ok=True)\n  shutil.copyfile(src,dest)\nprint(\"COLLECTED_FIRST_DYNAMIC_FLAGS 10\")\nPY\ntar -czf ../cscc-deep-first-dynamic-auditable-103108.tar.gz first-dynamic-paired/n260-first6"
+  ],
+  "started_utc": "2026-10-04T05:02:50.476512+00:00",
+  "exit_code": 0,
+  "finished_utc": "2026-10-04T05:02:51.917217+00:00"
+}

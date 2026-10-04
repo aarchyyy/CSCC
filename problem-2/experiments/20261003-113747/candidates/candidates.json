@@ -1,0 +1,518 @@
+[
+  {
+    "name": "reg2",
+    "group": 32,
+    "register_outputs": 2,
+    "block_threads": 256,
+    "hypothesis": "reuse CSR value/index across outputs; expose independent fp32 accumulator chains",
+    "expected_scenarios": "N >= 64; improvement is unmeasured until correctness and DCU timing",
+    "source_sha256": "d2c6224fcfb349a12595cc2eb79c1dcdb8aa3d223b32b2cd8116f146747db324",
+    "measurement": {
+      "screen_iters": 50,
+      "exit_code": 0,
+      "public_correctness_pass": true,
+      "independent_validation": [
+        "VALIDATION_PASS static_cases=32 dynamic_frames=16 default_suite=1"
+      ],
+      "performance": [
+        {
+          "file": "block_1024x1024x256_d25.bin",
+          "M": 1024,
+          "K": 1024,
+          "N": 256,
+          "nnz": 267520,
+          "candidate_ms_printed": 0.327,
+          "baseline_ms_printed": 1.061,
+          "speedup_printed": 3.25,
+          "gflops_printed": 418.89
+        },
+        {
+          "file": "extreme_2048x2048x512_d1pct.bin",
+          "M": 2048,
+          "K": 2048,
+          "N": 512,
+          "nnz": 41943,
+          "candidate_ms_printed": 0.331,
+          "baseline_ms_printed": 0.492,
+          "speedup_printed": 1.49,
+          "gflops_printed": 129.68
+        },
+        {
+          "file": "longtail_1024x1024x256_d5.bin",
+          "M": 1024,
+          "K": 1024,
+          "N": 256,
+          "nnz": 52428,
+          "candidate_ms_printed": 0.534,
+          "baseline_ms_printed": 1.898,
+          "speedup_printed": 3.55,
+          "gflops_printed": 50.26
+        },
+        {
+          "file": "misaligned_250x130x40_d30.bin",
+          "M": 250,
+          "K": 130,
+          "N": 40,
+          "nnz": 9750,
+          "candidate_ms_printed": 0.031,
+          "baseline_ms_printed": 0.033,
+          "speedup_printed": 1.09,
+          "gflops_printed": 25.34
+        },
+        {
+          "file": "uniform_1024x1024x256_d50.bin",
+          "M": 1024,
+          "K": 1024,
+          "N": 256,
+          "nnz": 524288,
+          "candidate_ms_printed": 1.187,
+          "baseline_ms_printed": 2.105,
+          "speedup_printed": 1.77,
+          "gflops_printed": 226.21
+        },
+        {
+          "file": "uniform_2048x2048x512_d10.bin",
+          "M": 2048,
+          "K": 2048,
+          "N": 512,
+          "nnz": 419430,
+          "candidate_ms_printed": 3.063,
+          "baseline_ms_printed": 4.748,
+          "speedup_printed": 1.55,
+          "gflops_printed": 140.24
+        }
+      ],
+      "log": "reg2-screen.log"
+    }
+  },
+  {
+    "name": "reg4",
+    "group": 32,
+    "register_outputs": 4,
+    "block_threads": 256,
+    "hypothesis": "reuse CSR value/index across outputs; expose independent fp32 accumulator chains",
+    "expected_scenarios": "N >= 64; improvement is unmeasured until correctness and DCU timing",
+    "source_sha256": "e1ad03ec34acd8070fa597edc80816600ee34ab2b144e6500308ffd110f7229f",
+    "measurement": {
+      "screen_iters": 50,
+      "exit_code": 0,
+      "public_correctness_pass": true,
+      "independent_validation": [
+        "VALIDATION_PASS static_cases=32 dynamic_frames=16 default_suite=1"
+      ],
+      "performance": [
+        {
+          "file": "block_1024x1024x256_d25.bin",
+          "M": 1024,
+          "K": 1024,
+          "N": 256,
+          "nnz": 267520,
+          "candidate_ms_printed": 0.461,
+          "baseline_ms_printed": 1.059,
+          "speedup_printed": 2.3,
+          "gflops_printed": 296.98
+        },
+        {
+          "file": "extreme_2048x2048x512_d1pct.bin",
+          "M": 2048,
+          "K": 2048,
+          "N": 512,
+          "nnz": 41943,
+          "candidate_ms_printed": 0.196,
+          "baseline_ms_printed": 0.493,
+          "speedup_printed": 2.52,
+          "gflops_printed": 219.65
+        },
+        {
+          "file": "longtail_1024x1024x256_d5.bin",
+          "M": 1024,
+          "K": 1024,
+          "N": 256,
+          "nnz": 52428,
+          "candidate_ms_printed": 0.842,
+          "baseline_ms_printed": 1.918,
+          "speedup_printed": 2.28,
+          "gflops_printed": 31.87
+        },
+        {
+          "file": "misaligned_250x130x40_d30.bin",
+          "M": 250,
+          "K": 130,
+          "N": 40,
+          "nnz": 9750,
+          "candidate_ms_printed": 0.033,
+          "baseline_ms_printed": 0.033,
+          "speedup_printed": 1.03,
+          "gflops_printed": 23.94
+        },
+        {
+          "file": "uniform_1024x1024x256_d50.bin",
+          "M": 1024,
+          "K": 1024,
+          "N": 256,
+          "nnz": 524288,
+          "candidate_ms_printed": 1.032,
+          "baseline_ms_printed": 2.104,
+          "speedup_printed": 2.04,
+          "gflops_printed": 260.09
+        },
+        {
+          "file": "uniform_2048x2048x512_d10.bin",
+          "M": 2048,
+          "K": 2048,
+          "N": 512,
+          "nnz": 419430,
+          "candidate_ms_printed": 1.606,
+          "baseline_ms_printed": 4.73,
+          "speedup_printed": 2.95,
+          "gflops_printed": 267.43
+        }
+      ],
+      "log": "reg4-screen.log"
+    }
+  },
+  {
+    "name": "reg8",
+    "group": 32,
+    "register_outputs": 8,
+    "block_threads": 256,
+    "hypothesis": "reuse CSR value/index across outputs; expose independent fp32 accumulator chains",
+    "expected_scenarios": "N >= 64; improvement is unmeasured until correctness and DCU timing",
+    "source_sha256": "a28e68d9dbb29d2d405d64a17dcc717332717e629bc15796218aa75cfd9145da",
+    "measurement": {
+      "screen_iters": 50,
+      "exit_code": 0,
+      "public_correctness_pass": true,
+      "independent_validation": [
+        "VALIDATION_PASS static_cases=32 dynamic_frames=16 default_suite=1"
+      ],
+      "performance": [
+        {
+          "file": "block_1024x1024x256_d25.bin",
+          "M": 1024,
+          "K": 1024,
+          "N": 256,
+          "nnz": 267520,
+          "candidate_ms_printed": 0.809,
+          "baseline_ms_printed": 1.066,
+          "speedup_printed": 1.32,
+          "gflops_printed": 169.21
+        },
+        {
+          "file": "extreme_2048x2048x512_d1pct.bin",
+          "M": 2048,
+          "K": 2048,
+          "N": 512,
+          "nnz": 41943,
+          "candidate_ms_printed": 0.137,
+          "baseline_ms_printed": 0.496,
+          "speedup_printed": 3.61,
+          "gflops_printed": 312.64
+        },
+        {
+          "file": "longtail_1024x1024x256_d5.bin",
+          "M": 1024,
+          "K": 1024,
+          "N": 256,
+          "nnz": 52428,
+          "candidate_ms_printed": 1.482,
+          "baseline_ms_printed": 1.946,
+          "speedup_printed": 1.31,
+          "gflops_printed": 18.12
+        },
+        {
+          "file": "misaligned_250x130x40_d30.bin",
+          "M": 250,
+          "K": 130,
+          "N": 40,
+          "nnz": 9750,
+          "candidate_ms_printed": 0.036,
+          "baseline_ms_printed": 0.033,
+          "speedup_printed": 0.93,
+          "gflops_printed": 21.82
+        },
+        {
+          "file": "uniform_1024x1024x256_d50.bin",
+          "M": 1024,
+          "K": 1024,
+          "N": 256,
+          "nnz": 524288,
+          "candidate_ms_printed": 1.273,
+          "baseline_ms_printed": 2.109,
+          "speedup_printed": 1.66,
+          "gflops_printed": 210.93
+        },
+        {
+          "file": "uniform_2048x2048x512_d10.bin",
+          "M": 2048,
+          "K": 2048,
+          "N": 512,
+          "nnz": 419430,
+          "candidate_ms_printed": 1.008,
+          "baseline_ms_printed": 4.733,
+          "speedup_printed": 4.69,
+          "gflops_printed": 425.96
+        }
+      ],
+      "log": "reg8-screen.log"
+    }
+  },
+  {
+    "name": "adaptive",
+    "change": "dispatch existing Regs2 for N<=256, Regs8 for N>256",
+    "reason": "measured tradeoff: reg2 best block/longtail/N40; reg8 best N512; no per-input preprocessing",
+    "source_sha256": "dfe23bfeee57aa0e70725cfc5615c55f598f63d3bab328ad92ff82ee82e25f74",
+    "measurement": {
+      "screen_iters": 50,
+      "exit_code": 0,
+      "public_correctness_pass": true,
+      "independent_validation": [
+        "VALIDATION_PASS static_cases=36 dynamic_frames=16 default_suite=1"
+      ],
+      "performance": [
+        {
+          "file": "block_1024x1024x256_d25.bin",
+          "M": 1024,
+          "K": 1024,
+          "N": 256,
+          "nnz": 267520,
+          "candidate_ms_printed": 0.331,
+          "baseline_ms_printed": 1.063,
+          "speedup_printed": 3.22,
+          "gflops_printed": 414.38
+        },
+        {
+          "file": "extreme_2048x2048x512_d1pct.bin",
+          "M": 2048,
+          "K": 2048,
+          "N": 512,
+          "nnz": 41943,
+          "candidate_ms_printed": 0.137,
+          "baseline_ms_printed": 0.49,
+          "speedup_printed": 3.58,
+          "gflops_printed": 314.02
+        },
+        {
+          "file": "longtail_1024x1024x256_d5.bin",
+          "M": 1024,
+          "K": 1024,
+          "N": 256,
+          "nnz": 52428,
+          "candidate_ms_printed": 0.541,
+          "baseline_ms_printed": 1.908,
+          "speedup_printed": 3.53,
+          "gflops_printed": 49.6
+        },
+        {
+          "file": "misaligned_250x130x40_d30.bin",
+          "M": 250,
+          "K": 130,
+          "N": 40,
+          "nnz": 9750,
+          "candidate_ms_printed": 0.031,
+          "baseline_ms_printed": 0.034,
+          "speedup_printed": 1.09,
+          "gflops_printed": 25.31
+        },
+        {
+          "file": "uniform_1024x1024x256_d50.bin",
+          "M": 1024,
+          "K": 1024,
+          "N": 256,
+          "nnz": 524288,
+          "candidate_ms_printed": 1.19,
+          "baseline_ms_printed": 2.106,
+          "speedup_printed": 1.77,
+          "gflops_printed": 225.54
+        },
+        {
+          "file": "uniform_2048x2048x512_d10.bin",
+          "M": 2048,
+          "K": 2048,
+          "N": 512,
+          "nnz": 419430,
+          "candidate_ms_printed": 1.009,
+          "baseline_ms_printed": 4.766,
+          "speedup_printed": 4.72,
+          "gflops_printed": 425.56
+        }
+      ],
+      "log": "adaptive-screen.log"
+    }
+  },
+  {
+    "name": "adaptive_rows4",
+    "change": "only Rows8->Rows4, group32 and adaptive register counts unchanged",
+    "reason": "longtail concentrated heavy rows; smaller blocks can distribute row work across more blocks/CUs; hypothesis not confirmed",
+    "source_sha256": "65027190a03e4ce9b027297bd0c2bbe8a4bdc08f4e9130a11722f6e94d01e9df",
+    "measurement": {
+      "screen_iters": 50,
+      "exit_code": 0,
+      "public_correctness_pass": true,
+      "independent_validation": [
+        "VALIDATION_PASS static_cases=36 dynamic_frames=16 default_suite=1"
+      ],
+      "performance": [
+        {
+          "file": "block_1024x1024x256_d25.bin",
+          "M": 1024,
+          "K": 1024,
+          "N": 256,
+          "nnz": 267520,
+          "candidate_ms_printed": 0.334,
+          "baseline_ms_printed": 1.062,
+          "speedup_printed": 3.18,
+          "gflops_printed": 409.99
+        },
+        {
+          "file": "extreme_2048x2048x512_d1pct.bin",
+          "M": 2048,
+          "K": 2048,
+          "N": 512,
+          "nnz": 41943,
+          "candidate_ms_printed": 0.141,
+          "baseline_ms_printed": 0.488,
+          "speedup_printed": 3.46,
+          "gflops_printed": 304.57
+        },
+        {
+          "file": "longtail_1024x1024x256_d5.bin",
+          "M": 1024,
+          "K": 1024,
+          "N": 256,
+          "nnz": 52428,
+          "candidate_ms_printed": 0.537,
+          "baseline_ms_printed": 1.926,
+          "speedup_printed": 3.59,
+          "gflops_printed": 50.02
+        },
+        {
+          "file": "misaligned_250x130x40_d30.bin",
+          "M": 250,
+          "K": 130,
+          "N": 40,
+          "nnz": 9750,
+          "candidate_ms_printed": 0.03,
+          "baseline_ms_printed": 0.033,
+          "speedup_printed": 1.08,
+          "gflops_printed": 25.63
+        },
+        {
+          "file": "uniform_1024x1024x256_d50.bin",
+          "M": 1024,
+          "K": 1024,
+          "N": 256,
+          "nnz": 524288,
+          "candidate_ms_printed": 1.192,
+          "baseline_ms_printed": 2.102,
+          "speedup_printed": 1.76,
+          "gflops_printed": 225.23
+        },
+        {
+          "file": "uniform_2048x2048x512_d10.bin",
+          "M": 2048,
+          "K": 2048,
+          "N": 512,
+          "nnz": 419430,
+          "candidate_ms_printed": 1.013,
+          "baseline_ms_printed": 4.705,
+          "speedup_printed": 4.65,
+          "gflops_printed": 424.08
+        }
+      ],
+      "log": "adaptive_rows4-screen.log"
+    },
+    "conclusion": "No reproducible aggregate improvement established over adaptive; not selected."
+  },
+  {
+    "name": "vector4",
+    "change": "add contiguous float4 per-thread path only for N<=256, N%4==0, and 16-byte aligned B/C; retain identical adaptive scalar fallback",
+    "group": 32,
+    "rows_per_block": 8,
+    "register_outputs": 4,
+    "block_threads": 256,
+    "hypothesis": "reuse each CSR item across four neighboring columns and allow aligned float4 loads/stores",
+    "expected_scenarios": "aligned narrow/medium N (including N40/N128/N256); benefits unmeasured and partial tiles may lose lane utilization",
+    "measured_status": "Passed final v4 correctness; best of six; reproduced unchanged public entry in 3 independent processes x200; final statistics in results.json.",
+    "validation_requirements": "unaligned B/C scalar fallback; N%4 tails; empty/zero CSR; dynamic same-address structures; nondefault and concurrent streams",
+    "source_sha256": "a5d59706fb73d8a8b0f4a754a859079f74cbd85aef519d3c8cd362c203b4f40e",
+    "measurement": {
+      "screen_iters": 50,
+      "exit_code": 0,
+      "public_correctness_pass": true,
+      "independent_validation": [
+        "VALIDATION_PASS static_cases=42 dynamic_frames=16 default_suite=1"
+      ],
+      "performance": [
+        {
+          "file": "block_1024x1024x256_d25.bin",
+          "M": 1024,
+          "K": 1024,
+          "N": 256,
+          "nnz": 267520,
+          "candidate_ms_printed": 0.191,
+          "baseline_ms_printed": 1.067,
+          "speedup_printed": 5.58,
+          "gflops_printed": 715.7
+        },
+        {
+          "file": "extreme_2048x2048x512_d1pct.bin",
+          "M": 2048,
+          "K": 2048,
+          "N": 512,
+          "nnz": 41943,
+          "candidate_ms_printed": 0.137,
+          "baseline_ms_printed": 0.492,
+          "speedup_printed": 3.59,
+          "gflops_printed": 313.4
+        },
+        {
+          "file": "longtail_1024x1024x256_d5.bin",
+          "M": 1024,
+          "K": 1024,
+          "N": 256,
+          "nnz": 52428,
+          "candidate_ms_printed": 0.34,
+          "baseline_ms_printed": 1.935,
+          "speedup_printed": 5.69,
+          "gflops_printed": 78.96
+        },
+        {
+          "file": "misaligned_250x130x40_d30.bin",
+          "M": 250,
+          "K": 130,
+          "N": 40,
+          "nnz": 9750,
+          "candidate_ms_printed": 0.021,
+          "baseline_ms_printed": 0.034,
+          "speedup_printed": 1.6,
+          "gflops_printed": 37.18
+        },
+        {
+          "file": "uniform_1024x1024x256_d50.bin",
+          "M": 1024,
+          "K": 1024,
+          "N": 256,
+          "nnz": 524288,
+          "candidate_ms_printed": 0.785,
+          "baseline_ms_printed": 2.109,
+          "speedup_printed": 2.69,
+          "gflops_printed": 342.12
+        },
+        {
+          "file": "uniform_2048x2048x512_d10.bin",
+          "M": 2048,
+          "K": 2048,
+          "N": 512,
+          "nnz": 419430,
+          "candidate_ms_printed": 1.01,
+          "baseline_ms_printed": 4.737,
+          "speedup_printed": 4.69,
+          "gflops_printed": 425.38
+        }
+      ],
+      "log": "vector4-screen.log"
+    },
+    "conclusion": "Select vector4 path for aligned N<=256 divisible by4; retain adaptive scalar fallback. Broad unseen distributions still require more evidence."
+  }
+]

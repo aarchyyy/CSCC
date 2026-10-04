@@ -1,0 +1,198 @@
+Sat Oct  3 09:24:47 AM UTC 2026
+STATIC_COMPILATION_ONLY VERSION regs8_p4
+42e619687048ee6fd659042435ddbc43036f51803b8e74fa4a3f379ac7498899  /root/private_data/cscc-p2-next-round-20261003-085852/versions/regs8_p4/测试代码/solution_template.hip
+4408483f08a7f928b860cf7d72c9126ba8e6646aa555944fb514d5774262e51d  /root/private_data/cscc-p2-next-round-20261003-085852/versions/regs8_p4/测试代码/ns_spmm.h
+16854971592e6722b1649be6b0289bb1d16dc45b116767b82a87d232ab62bd1a  /root/private_data/cscc-p2-next-round-20261003-085852/versions/regs8_p4/测试代码/CMakeLists.txt
+dcc version: 24.10.0-0
+clang version 15.0.0
+Target: x86_64-unknown-linux-gnu
+Thread model: posix
+InstalledDir: /opt/dtk-25.04/llvm/bin
+COMMAND /opt/dtk/bin/hipcc -O3 -DNDEBUG -std=gnu++17 --offload-arch=gfx906 -mllvm -amdgpu-early-inline-all=true -mllvm -amdgpu-function-calls=false -I /root/private_data/cscc-p2-next-round-20261003-085852/versions/regs8_p4/测试代码 --genco /root/private_data/cscc-p2-next-round-20261003-085852/versions/regs8_p4/测试代码/solution_template.hip -o /root/private_data/cscc-p2-next-round-20261003-085852/codegen-v2/regs8_p4/solution-gfx906.co
+/root/private_data/cscc-p2-next-round-20261003-085852/versions/regs8_p4/测试代码/solution_template.hip:172:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+1 warning generated when compiling for gfx906.
+COMMAND /opt/dtk/bin/hipcc -O3 -DNDEBUG -std=gnu++17 --offload-arch=gfx906 -mllvm -amdgpu-early-inline-all=true -mllvm -amdgpu-function-calls=false -I /root/private_data/cscc-p2-next-round-20261003-085852/versions/regs8_p4/测试代码 --genco -S /root/private_data/cscc-p2-next-round-20261003-085852/versions/regs8_p4/测试代码/solution_template.hip -o /root/private_data/cscc-p2-next-round-20261003-085852/codegen-v2/regs8_p4/solution-gfx906.s
+/root/private_data/cscc-p2-next-round-20261003-085852/versions/regs8_p4/测试代码/solution_template.hip:172:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+1 warning generated when compiling for gfx906.
+UNBUNDLED_TARGET hipv4-amdgcn-amd-amdhsa--gfx906
+COMMAND python3 /root/private_data/cscc-p2-next-round-20261003-085852/tools/summarize_codegen.py /root/private_data/cscc-p2-next-round-20261003-085852/codegen-v2/regs8_p4
+{
+  "architecture": "gfx906",
+  "source": "solution-gfx906.s",
+  "interpretation": "Compiler static resource metadata; no GPU timing or measured occupancy. Missing spill fields mean unavailable, not zero.",
+  "kernels": [
+    {
+      "fp64_status": 0,
+      "group_segment_fixed_size": 0,
+      "kernarg_segment_align": 8,
+      "kernarg_segment_size": 48,
+      "language": "OpenCL C",
+      "max_flat_workgroup_size": 256,
+      "name": "_ZN12_GLOBAL__N_116csr_vector4_tileEiiPKiS1_PKfS3_Pf",
+      "private_segment_fixed_size": 0,
+      "sgpr_count": 22,
+      "sgpr_spill_count": 0,
+      "symbol": "_ZN12_GLOBAL__N_116csr_vector4_tileEiiPKiS1_PKfS3_Pf.kd",
+      "vgpr_count": 33,
+      "vgpr_spill_count": 0,
+      "wavefront_size": 64
+    },
+    {
+      "fp64_status": 0,
+      "group_segment_fixed_size": 0,
+      "kernarg_segment_align": 8,
+      "kernarg_segment_size": 48,
+      "language": "OpenCL C",
+      "max_flat_workgroup_size": 256,
+      "name": "_ZN12_GLOBAL__N_117csr_register_tileILi8EEEviiPKiS2_PKfS4_Pf",
+      "private_segment_fixed_size": 0,
+      "sgpr_count": 40,
+      "sgpr_spill_count": 0,
+      "symbol": "_ZN12_GLOBAL__N_117csr_register_tileILi8EEEviiPKiS2_PKfS4_Pf.kd",
+      "vgpr_count": 64,
+      "vgpr_spill_count": 0,
+      "wavefront_size": 64
+    },
+    {
+      "fp64_status": 0,
+      "group_segment_fixed_size": 0,
+      "kernarg_segment_align": 8,
+      "kernarg_segment_size": 48,
+      "language": "OpenCL C",
+      "max_flat_workgroup_size": 256,
+      "name": "_ZN12_GLOBAL__N_117csr_register_tileILi2EEEviiPKiS2_PKfS4_Pf",
+      "private_segment_fixed_size": 0,
+      "sgpr_count": 18,
+      "sgpr_spill_count": 0,
+      "symbol": "_ZN12_GLOBAL__N_117csr_register_tileILi2EEEviiPKiS2_PKfS4_Pf.kd",
+      "vgpr_count": 18,
+      "vgpr_spill_count": 0,
+      "wavefront_size": 64
+    }
+  ],
+  "kernel_descriptors": [
+    {
+      "symbol": "_ZN12_GLOBAL__N_116csr_vector4_tileEiiPKiS1_PKfS3_Pf",
+      "group_segment_fixed_size": 0,
+      "private_segment_fixed_size": 0,
+      "kernarg_size": 48,
+      "user_sgpr_count": 6,
+      "user_sgpr_private_segment_buffer": 1,
+      "user_sgpr_dispatch_ptr": 0,
+      "user_sgpr_queue_ptr": 0,
+      "user_sgpr_kernarg_segment_ptr": 1,
+      "user_sgpr_dispatch_id": 0,
+      "user_sgpr_flat_scratch_init": 0,
+      "user_sgpr_private_segment_size": 0,
+      "system_sgpr_private_segment_wavefront_offset": 0,
+      "system_sgpr_workgroup_id_x": 1,
+      "system_sgpr_workgroup_id_y": 1,
+      "system_sgpr_workgroup_id_z": 0,
+      "system_sgpr_workgroup_info": 0,
+      "system_vgpr_workitem_id": 1,
+      "next_free_vgpr": 33,
+      "next_free_sgpr": 20,
+      "reserve_flat_scratch": 0,
+      "reserve_xnack_mask": 1,
+      "float_round_mode_32": 0,
+      "float_round_mode_16_64": 0,
+      "float_denorm_mode_32": 3,
+      "float_denorm_mode_16_64": 3,
+      "dx10_clamp": 1,
+      "ieee_mode": 1,
+      "fp16_overflow": 0,
+      "exception_fp_ieee_invalid_op": 0,
+      "exception_fp_denorm_src": 0,
+      "exception_fp_ieee_div_zero": 0,
+      "exception_fp_ieee_overflow": 0,
+      "exception_fp_ieee_underflow": 0,
+      "exception_fp_ieee_inexact": 0,
+      "exception_int_div_zero": 0
+    },
+    {
+      "symbol": "_ZN12_GLOBAL__N_117csr_register_tileILi8EEEviiPKiS2_PKfS4_Pf",
+      "group_segment_fixed_size": 0,
+      "private_segment_fixed_size": 0,
+      "kernarg_size": 48,
+      "user_sgpr_count": 6,
+      "user_sgpr_private_segment_buffer": 1,
+      "user_sgpr_dispatch_ptr": 0,
+      "user_sgpr_queue_ptr": 0,
+      "user_sgpr_kernarg_segment_ptr": 1,
+      "user_sgpr_dispatch_id": 0,
+      "user_sgpr_flat_scratch_init": 0,
+      "user_sgpr_private_segment_size": 0,
+      "system_sgpr_private_segment_wavefront_offset": 0,
+      "system_sgpr_workgroup_id_x": 1,
+      "system_sgpr_workgroup_id_y": 1,
+      "system_sgpr_workgroup_id_z": 0,
+      "system_sgpr_workgroup_info": 0,
+      "system_vgpr_workitem_id": 1,
+      "next_free_vgpr": 64,
+      "next_free_sgpr": 38,
+      "reserve_flat_scratch": 0,
+      "reserve_xnack_mask": 1,
+      "float_round_mode_32": 0,
+      "float_round_mode_16_64": 0,
+      "float_denorm_mode_32": 3,
+      "float_denorm_mode_16_64": 3,
+      "dx10_clamp": 1,
+      "ieee_mode": 1,
+      "fp16_overflow": 0,
+      "exception_fp_ieee_invalid_op": 0,
+      "exception_fp_denorm_src": 0,
+      "exception_fp_ieee_div_zero": 0,
+      "exception_fp_ieee_overflow": 0,
+      "exception_fp_ieee_underflow": 0,
+      "exception_fp_ieee_inexact": 0,
+      "exception_int_div_zero": 0
+    },
+    {
+      "symbol": "_ZN12_GLOBAL__N_117csr_register_tileILi2EEEviiPKiS2_PKfS4_Pf",
+      "group_segment_fixed_size": 0,
+      "private_segment_fixed_size": 0,
+      "kernarg_size": 48,
+      "user_sgpr_count": 6,
+      "user_sgpr_private_segment_buffer": 1,
+      "user_sgpr_dispatch_ptr": 0,
+      "user_sgpr_queue_ptr": 0,
+      "user_sgpr_kernarg_segment_ptr": 1,
+      "user_sgpr_dispatch_id": 0,
+      "user_sgpr_flat_scratch_init": 0,
+      "user_sgpr_private_segment_size": 0,
+      "system_sgpr_private_segment_wavefront_offset": 0,
+      "system_sgpr_workgroup_id_x": 1,
+      "system_sgpr_workgroup_id_y": 1,
+      "system_sgpr_workgroup_id_z": 0,
+      "system_sgpr_workgroup_info": 0,
+      "system_vgpr_workitem_id": 1,
+      "next_free_vgpr": 18,
+      "next_free_sgpr": 16,
+      "reserve_flat_scratch": 0,
+      "reserve_xnack_mask": 1,
+      "float_round_mode_32": 0,
+      "float_round_mode_16_64": 0,
+      "float_denorm_mode_32": 3,
+      "float_denorm_mode_16_64": 3,
+      "dx10_clamp": 1,
+      "ieee_mode": 1,
+      "fp16_overflow": 0,
+      "exception_fp_ieee_invalid_op": 0,
+      "exception_fp_denorm_src": 0,
+      "exception_fp_ieee_div_zero": 0,
+      "exception_fp_ieee_overflow": 0,
+      "exception_fp_ieee_underflow": 0,
+      "exception_fp_ieee_inexact": 0,
+      "exception_int_div_zero": 0
+    }
+  ],
+  "raw_metadata_file": "compiler-metadata.txt"
+}
+/root/private_data/cscc-p2-next-round-20261003-085852/versions/regs8_p4/测试代码/solution_template.hip: OK
+/root/private_data/cscc-p2-next-round-20261003-085852/versions/regs8_p4/测试代码/ns_spmm.h: OK
+/root/private_data/cscc-p2-next-round-20261003-085852/versions/regs8_p4/测试代码/CMakeLists.txt: OK
+CODEGEN_COMPLETE regs8_p4

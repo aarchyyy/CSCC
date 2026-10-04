@@ -1,0 +1,3 @@
+FAIL case=order_loss_n777.bin phase=nondefault-stream M=9 K=1 N=777 nnz=16408 reason=whole-matrix error exceeds tolerance max_error=1 tolerance=0.0013 worst=6216
+PASS checker_selftest: correct/global-tolerance accepted; wrong/NaN/Inf/unwritten/both-guards rejected
+DEVICE name=Z200SM_80 warpSize=64 seed=1397771597 atol=0.001 rtol=0.0001

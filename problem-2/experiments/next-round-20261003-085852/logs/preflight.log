@@ -1,0 +1,36 @@
+** WARNING: connection is not using a post-quantum key exchange algorithm.
+** This session may be vulnerable to "store now, decrypt later" attacks.
+** The server may need to be upgraded. See https://openssh.com/pq.html
+[DCU] pod: baseline-858b58dd9b-q8vk5
+/
+
+============================ System Management Interface =============================
+======================================================================================
+DCU     Temp     AvgPwr     Perf     PwrCap     VRAM%      DCU%      Mode     
+0       47.0C    20.0W      auto     450.0W     0%         0.0%      Normal   
+======================================================================================
+=================================== End of SMI Log ===================================
+
+dcc version: 24.10.0-0
+clang version 15.0.0
+Target: x86_64-unknown-linux-gnu
+Thread model: posix
+InstalledDir: /opt/dtk-25.04/llvm/bin
+cmake version 3.26.3
+
+CMake suite maintained and supported by Kitware (kitware.com/cmake).
+drwxrwxr-x 7 30595 30595 8192 Oct  3 16:34 /root/private_data/cscc-p2-audit-repro-20261003-01
+drwxr-xr-x 5 30595 30595 8192 Oct  3 11:26 /root/private_data/cscc-problem2-20261003-113747/package
+9ce92a56bc4fe9202508806f60088de052849bd2d506d3fa1f5125014d956f38  /root/private_data/cscc-p2-audit-repro-20261003-01/versions/p4_prefetch/测试代码/solution_template.hip
+16854971592e6722b1649be6b0289bb1d16dc45b116767b82a87d232ab62bd1a  /root/private_data/cscc-p2-audit-repro-20261003-01/versions/p4_prefetch/测试代码/CMakeLists.txt
+/root/private_data/cscc-problem2-20261003-113747/tools/device_probe.hip
+/root/private_data/cscc-problem2-20261003-113747/bin/device_probe
+/root/private_data/cscc-problem2-20261003-113747/bin/device_probe_limits
+/opt/dtk/llvm/bin/llvm-objdump
+/opt/dtk/llvm/bin/llvm-readelf
+    PID COMMAND         COMMAND
+      1 sshd            sshd: /usr/sbin/sshd -D [listener] 0 of 10-100 startups
+     44 bash            /bin/bash
+   8768 bash            bash -lc set -e pwd rocm-smi hipcc --version cmake --version ls -ld /root/private_data/cscc-p2-audit-repro-20261003-01 /root/private_data/cscc-problem2-20261003-113747/package sha256sum /root/private_data/cscc-p2-audit-repro-20261003-01/versions/p4_prefetch/测试代码/solution_template.hip /root/private_data/cscc-p2-audit-repro-20261003-01/versions/p4_prefetch/测试代码/CMakeLists.txt find /root/private_data/cscc-problem2-20261003-113747 -maxdepth 2 -type f -name "*probe*" -print command -v llvm-objdump || true command -v llvm-readelf || true ps -eo pid,comm,args | head -25
+   8788 ps              ps -eo pid,comm,args
+   8789 head            head -25

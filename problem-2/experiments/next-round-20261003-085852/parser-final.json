@@ -1,0 +1,226 @@
+{
+  "output": "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/next-round-20261003-085852/results-draft.json",
+  "comparisons": {
+    "final": {
+      "group64_rows4": {
+        "holdout_precision": {
+          "complete": true,
+          "cases": 8,
+          "metrics": {
+            "candidate_ms": {
+              "geomean_speedup_vs_p4": 0.9745128707165823,
+              "regressions_over_5_percent": [
+                "h01_n32_dense_newshape.bin",
+                "h02_n128_block_incomplete.bin"
+              ]
+            }
+          }
+        },
+        "public_precision": {
+          "complete": true,
+          "cases": 6,
+          "metrics": {
+            "candidate_ms": {
+              "geomean_speedup_vs_p4": 1.0465291322674553,
+              "regressions_over_5_percent": []
+            }
+          }
+        },
+        "tuning_precision": {
+          "complete": true,
+          "cases": 20,
+          "metrics": {
+            "candidate_ms": {
+              "geomean_speedup_vs_p4": 0.9971348897962466,
+              "regressions_over_5_percent": [
+                "t18_n256_block_complete.bin"
+              ]
+            }
+          }
+        },
+        "public_rounded": {
+          "complete": true,
+          "cases": 6,
+          "metrics": {
+            "candidate_ms": {
+              "geomean_speedup_vs_p4": 1.0424576151009468,
+              "regressions_over_5_percent": []
+            }
+          }
+        },
+        "dynamic_extended_timing_dynamic": {
+          "complete": true,
+          "cases": 32,
+          "metrics": {
+            "event_us": {
+              "geomean_speedup_vs_p4": 1.004554442889303,
+              "regressions_over_5_percent": [
+                "next_wide_dynamic_12",
+                "next_wide_dynamic_4"
+              ]
+            },
+            "instrumented_call_wait_wall_us": {
+              "geomean_speedup_vs_p4": 1.0106353668863088,
+              "regressions_over_5_percent": [
+                "next_wide_dynamic_4"
+              ]
+            },
+            "serial_call_wait_wall_us": {
+              "geomean_speedup_vs_p4": 1.0112872718723773,
+              "regressions_over_5_percent": []
+            }
+          }
+        },
+        "dynamic_public_timing_dynamic": {
+          "complete": true,
+          "cases": 8,
+          "metrics": {
+            "event_us": {
+              "geomean_speedup_vs_p4": 0.9914955006784254,
+              "regressions_over_5_percent": []
+            },
+            "instrumented_call_wait_wall_us": {
+              "geomean_speedup_vs_p4": 1.0090665031919361,
+              "regressions_over_5_percent": []
+            },
+            "serial_call_wait_wall_us": {
+              "geomean_speedup_vs_p4": 0.9961209512485578,
+              "regressions_over_5_percent": []
+            }
+          }
+        },
+        "public_timing_static": {
+          "complete": true,
+          "cases": 6,
+          "metrics": {
+            "event_us": {
+              "geomean_speedup_vs_p4": 1.0595751593376905,
+              "regressions_over_5_percent": []
+            },
+            "batch_call_wait_wall_us": {
+              "geomean_speedup_vs_p4": 1.0563551807467586,
+              "regressions_over_5_percent": []
+            },
+            "serial_call_wait_wall_us": {
+              "geomean_speedup_vs_p4": 1.0807016353473002,
+              "regressions_over_5_percent": []
+            }
+          }
+        }
+      }
+    },
+    "screen": {
+      "group64_rows4": {
+        "public_precision": {
+          "complete": true,
+          "cases": 6,
+          "metrics": {
+            "candidate_ms": {
+              "geomean_speedup_vs_p4": 1.052849828239675,
+              "regressions_over_5_percent": []
+            }
+          }
+        },
+        "tuning_precision": {
+          "complete": true,
+          "cases": 20,
+          "metrics": {
+            "candidate_ms": {
+              "geomean_speedup_vs_p4": 0.9992653581905268,
+              "regressions_over_5_percent": [
+                "t18_n256_block_complete.bin"
+              ]
+            }
+          }
+        },
+        "public_rounded": {
+          "complete": true,
+          "cases": 6,
+          "metrics": {
+            "candidate_ms": {
+              "geomean_speedup_vs_p4": 1.048250821135509,
+              "regressions_over_5_percent": []
+            }
+          }
+        }
+      },
+      "regs8_p2": {
+        "public_precision": {
+          "complete": true,
+          "cases": 6,
+          "metrics": {
+            "candidate_ms": {
+              "geomean_speedup_vs_p4": 0.9818022007902468,
+              "regressions_over_5_percent": [
+                "uniform_2048x2048x512_d10.bin"
+              ]
+            }
+          }
+        },
+        "tuning_precision": {
+          "complete": true,
+          "cases": 20,
+          "metrics": {
+            "candidate_ms": {
+              "geomean_speedup_vs_p4": 1.5906630966967124,
+              "regressions_over_5_percent": []
+            }
+          }
+        },
+        "public_rounded": {
+          "complete": true,
+          "cases": 6,
+          "metrics": {
+            "candidate_ms": {
+              "geomean_speedup_vs_p4": 0.9850552277252832,
+              "regressions_over_5_percent": [
+                "uniform_2048x2048x512_d10.bin"
+              ]
+            }
+          }
+        }
+      },
+      "regs8_p4": {
+        "public_precision": {
+          "complete": true,
+          "cases": 6,
+          "metrics": {
+            "candidate_ms": {
+              "geomean_speedup_vs_p4": 0.9542515370868029,
+              "regressions_over_5_percent": [
+                "extreme_2048x2048x512_d1pct.bin",
+                "uniform_2048x2048x512_d10.bin"
+              ]
+            }
+          }
+        },
+        "tuning_precision": {
+          "complete": true,
+          "cases": 20,
+          "metrics": {
+            "candidate_ms": {
+              "geomean_speedup_vs_p4": 1.7021181439234117,
+              "regressions_over_5_percent": []
+            }
+          }
+        },
+        "public_rounded": {
+          "complete": true,
+          "cases": 6,
+          "metrics": {
+            "candidate_ms": {
+              "geomean_speedup_vs_p4": 0.9527522736238432,
+              "regressions_over_5_percent": [
+                "extreme_2048x2048x512_d1pct.bin",
+                "uniform_2048x2048x512_d10.bin"
+              ]
+            }
+          }
+        }
+      }
+    }
+  },
+  "log_count": 18,
+  "unresolved_version_measurements": 0,
+  "holdout_results_included": true
+}

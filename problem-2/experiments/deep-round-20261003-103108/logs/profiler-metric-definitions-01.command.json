@@ -1,0 +1,9 @@
+{
+  "command": [
+    "dcu-run",
+    "python3 - <<'REMOTE_PY'\nimport json\nfrom pathlib import Path\npaths=[Path('/opt/dtk/rocprofiler/lib/rocprofiler/metrics.xml'),Path('/opt/dtk/rocprofiler/lib/rocprofiler/gfx_metrics.xml'),Path('/opt/dtk/rocprofiler/libexec/rocprofiler/counters/basic_counters.xml'),Path('/opt/dtk/rocprofiler/libexec/rocprofiler/counters/derived_counters.xml')]\nprint(json.dumps({str(p):p.read_text() for p in paths}))\nREMOTE_PY\nfind -H /opt/dtk -maxdepth 5 \\( -iname '*hip_runtime*' -o -iname '*device_functions*' -o -iname '*rocsparse-version*' \\) -print\n"
+  ],
+  "started_utc": "2026-10-03T15:34:07.777244+00:00",
+  "exit_code": 0,
+  "finished_utc": "2026-10-03T15:34:09.304396+00:00"
+}

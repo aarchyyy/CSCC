@@ -1,0 +1,108 @@
+{
+  "final_correctness_gate_version_assignment": "PASS",
+  "final_gate_versions": [
+    "p4_control",
+    "group64_rows4"
+  ],
+  "dedup_and_panel_checks": [
+    {
+      "version": "p4_control",
+      "panel": "public_rounded",
+      "cases": 6,
+      "independent_process_rounds": 3,
+      "rows_per_case": 3,
+      "outer_and_individual_log_origins_per_row": 2
+    },
+    {
+      "version": "p4_control",
+      "panel": "public_precision",
+      "cases": 6,
+      "independent_process_rounds": 3,
+      "rows_per_case": 3,
+      "outer_and_individual_log_origins_per_row": 2
+    },
+    {
+      "version": "p4_control",
+      "panel": "tuning_precision",
+      "cases": 20,
+      "independent_process_rounds": 3,
+      "rows_per_case": 3,
+      "outer_and_individual_log_origins_per_row": 2
+    },
+    {
+      "version": "p4_control",
+      "panel": "holdout_precision",
+      "cases": 8,
+      "independent_process_rounds": 3,
+      "rows_per_case": 3,
+      "outer_and_individual_log_origins_per_row": 2
+    },
+    {
+      "version": "p4_control",
+      "panel": "dynamic_extended_timing_dynamic",
+      "cases": 32,
+      "independent_process_rounds": 3,
+      "repeats_per_case_per_process": 3,
+      "rows_per_case": 9
+    },
+    {
+      "version": "p4_control",
+      "panel": "dynamic_public_timing_dynamic",
+      "cases": 8,
+      "independent_process_rounds": 3,
+      "repeats_per_case_per_process": 3,
+      "rows_per_case": 9
+    },
+    {
+      "version": "group64_rows4",
+      "panel": "public_rounded",
+      "cases": 6,
+      "independent_process_rounds": 3,
+      "rows_per_case": 3,
+      "outer_and_individual_log_origins_per_row": 2
+    },
+    {
+      "version": "group64_rows4",
+      "panel": "public_precision",
+      "cases": 6,
+      "independent_process_rounds": 3,
+      "rows_per_case": 3,
+      "outer_and_individual_log_origins_per_row": 2
+    },
+    {
+      "version": "group64_rows4",
+      "panel": "tuning_precision",
+      "cases": 20,
+      "independent_process_rounds": 3,
+      "rows_per_case": 3,
+      "outer_and_individual_log_origins_per_row": 2
+    },
+    {
+      "version": "group64_rows4",
+      "panel": "holdout_precision",
+      "cases": 8,
+      "independent_process_rounds": 3,
+      "rows_per_case": 3,
+      "outer_and_individual_log_origins_per_row": 2
+    },
+    {
+      "version": "group64_rows4",
+      "panel": "dynamic_extended_timing_dynamic",
+      "cases": 32,
+      "independent_process_rounds": 3,
+      "repeats_per_case_per_process": 3,
+      "rows_per_case": 9
+    },
+    {
+      "version": "group64_rows4",
+      "panel": "dynamic_public_timing_dynamic",
+      "cases": 8,
+      "independent_process_rounds": 3,
+      "repeats_per_case_per_process": 3,
+      "rows_per_case": 9
+    }
+  ],
+  "screen_measurements_per_case_after_dedup": 1,
+  "unresolved_version_measurements": 0,
+  "final_execution_exit_code": 0
+}

@@ -1,0 +1,63 @@
+** WARNING: connection is not using a post-quantum key exchange algorithm.
+** This session may be vulnerable to "store now, decrypt later" attacks.
+** The server may need to be upgraded. See https://openssh.com/pq.html
+[DCU] pod: baseline-858b58dd9b-hh79m
+222:PMC_LINES=()
+223:if [ -n "$COUNTERS_PATH" ]; then
+224:  input=$COUNTERS_PATH
+225:  while IFS= read -r line || [[ -n "$line" ]]; do
+226:    #skip empty lines
+227:    if [[ -z "$line" ]]; then
+228:      continue
+229:    fi
+230:    # if in att mode, only add the first line
+231:    if [[ ! -n "$PMC_LINES" ]] || [[ ! -n "$ATT_ARGV" ]]; then
+232:      PMC_LINES+=("$line")
+233:    fi
+234:  done <$input
+235:fi
+236:
+237:COUNTERS_PMC_DIRS=""
+238:if [ -n "$PMC_LINES" ]; then
+239:  COUNTER=1
+240:  for i in ${!PMC_LINES[@]}; do
+241:    export ROCPROFILER_COUNTERS="${PMC_LINES[$i]}"
+242:    #Skipping lines without pmc when not in att mode
+243:    if [[ ! ${PMC_LINES[$i]} =~ "pmc" && ! ${PMC_LINES[$i]} =~ "att" ]]; then
+244:      continue
+245:    fi
+246:
+247:    if [ -n "$OUTPUT_PATH" ]; then
+248:      if [ ! -n "$ATT_ARGV" ]; then
+249:        FINAL_PATH="$OUTPUT_PATH_INTERNAL/pmc_$COUNTER"
+250:        COUNTERS_PMC_DIRS="$COUNTERS_PMC_DIRS $FINAL_PATH"
+251:      else
+252:        FINAL_PATH="$OUTPUT_PATH"
+253:      fi
+254:      echo -e "\nThe output path for the following counters: $FINAL_PATH"
+255:      mkdir -p $FINAL_PATH
+256:      echo $ROCPROFILER_COUNTERS >$FINAL_PATH/pmc.txt
+257:      export OUTPUT_PATH=$FINAL_PATH
+258:      let COUNTER=COUNTER+1
+259:    fi
+260:    LD_PRELOAD=$LD_PRELOAD:$ROCM_DIR/lib/rocprofiler/librocprofiler_tool.so $*
+261:  done
+262:elif [ ! -n "$ATT_ARGV" ]; then
+263:  LD_PRELOAD=$LD_PRELOAD:$ROCM_DIR/lib/rocprofiler/librocprofiler_tool.so $*
+264:fi
+265:
+266:get_pmc_results_txt_path() {
+267:  for file_name in $(ls $1); do
+268:    if [[ $file_name == *results.txt ]]; then
+269:      echo "$1/$file_name"
+270:    fi
+271:  done
+272:}
+273:
+274:if [ -n "$ATT_PATH" ]; then
+275:  if [ -n "$ATT_ARGV" ]; then
+276:    eval "$ATT_PYTHON3_ARG $ATT_PATH $ATT_ARGV"
+277:  elif [ ! -n "$PMC_LINES" ]; then
+278:    echo "ATT File  is required!"
+279:  fi
+280:fi

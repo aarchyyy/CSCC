@@ -1,0 +1,32 @@
+fc55ec81fb5d3e6132eac792f4e8e7045424dbf8cb04eb4ee4f3ef90488e10d5  /root/private_data/cscc-p2-deep-round-20261003-103108/versions/dual4_p1/precision_bench-build/precision_bench
+ccd7b84d6f45ee921055c1fe9159ae529ab203ea9a6fdecb7b022a711a5368de  /root/private_data/cscc-p2-deep-round-20261003-103108/versions/dual4_p1/测试代码/solution_template.hip
+ca2f673d27a0055b7db3dd61bd41f630c3f654ff5c471a3e1116001ef739b320  /root/private_data/cscc-p2-deep-round-20261003-103108/data/diagnostics/wide/wide_M2048_K2048_d205.bin
+Sat Oct  3 04:18:26 PM UTC 2026
+
+============================ System Management Interface =============================
+======================================================================================
+DCU     Temp     AvgPwr     Perf     PwrCap     VRAM%      DCU%      Mode     
+0       47.0C    20.0W      auto     450.0W     0%         0.0%      Normal   
+======================================================================================
+=================================== End of SMI Log ===================================
+
+PROFILE_GROUP Fetch_VALU VERSION dual4_p1 FILE /root/private_data/cscc-p2-deep-round-20261003-103108/data/diagnostics/wide/wide_M2048_K2048_d205.bin scope=instrumented_only
+RPL: on '261004_001826' from '/opt/dtk-25.04/rocprofiler' in '/root/private_data/cscc-p2-deep-round-20261003-103108/profiling/dual4_p1-M2048-Fetch_VALU'
+RPL: profiling '"/root/private_data/cscc-p2-deep-round-20261003-103108/versions/dual4_p1/precision_bench-build/precision_bench" "2" "/root/private_data/cscc-p2-deep-round-20261003-103108/data/diagnostics/wide/wide_M2048_K2048_d205.bin"'
+RPL: input file '/root/private_data/cscc-p2-deep-round-20261003-103108/profiling/dual4_p1-M2048-Fetch_VALU/input.txt'
+RPL: output dir '/tmp/rpl_data_261004_001826_22764'
+RPL: result dir '/tmp/rpl_data_261004_001826_22764/input0_results_261004_001826'
+ROCProfiler: input from "/tmp/rpl_data_261004_001826_22764/input0.xml"
+  gpu_index = 0
+  kernel = csr_dual4_p1
+  range = 
+  2 metrics
+    FetchSize, VALUUtilization
+PRECISION {"file":"/root/private_data/cscc-p2-deep-round-20261003-103108/data/diagnostics/wide/wide_M2048_K2048_d205.bin","iters":2,"candidate_ms":2.87207889557,"baseline_ms":4.81295967102,"speedup":1.67577557791,"gflops":149.688144244}
+
+ROCPRofiler: 8 contexts collected, output directory /tmp/rpl_data_261004_001826_22764/input0_results_261004_001826
+File '/root/private_data/cscc-p2-deep-round-20261003-103108/profiling/dual4_p1-M2048-Fetch_VALU/results.csv' is generating
+/root/private_data/cscc-p2-deep-round-20261003-103108/versions/dual4_p1/precision_bench-build/precision_bench: OK
+/root/private_data/cscc-p2-deep-round-20261003-103108/versions/dual4_p1/测试代码/solution_template.hip: OK
+/root/private_data/cscc-p2-deep-round-20261003-103108/data/diagnostics/wide/wide_M2048_K2048_d205.bin: OK
+PROFILE_GROUP_COMPLETE

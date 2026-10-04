@@ -1,0 +1,24 @@
+Sat Oct  3 03:53:57 AM UTC 2026
+NEGATIVE GPU VALIDATION CONTROLS (expected harness exit=1)
+4408483f08a7f928b860cf7d72c9126ba8e6646aa555944fb514d5774262e51d  /root/private_data/cscc-problem2-20261003-113747/package/测试代码/ns_spmm.h
+aae8ac091b2f812bb97ef8f6cab21a6afea00db8881af91327b7d4e90e90f147  /root/private_data/cscc-problem2-20261003-113747/validation/validate_spmm.hip
+8b65e1a877ac7a22c7651f123a1921074dc31970b121f2cf76a61f32f4ea96ee  /root/private_data/cscc-problem2-20261003-113747/validation/negative_control.hip
+BUILD negative-noop BAD_MODE=0
+62e92cb16d705f35e65e5201c776ac4f79d7f60af967bd27a2da2e7e4ea9a6a6  /root/private_data/cscc-problem2-20261003-113747/bin/negative-noop
+RUN negative-noop default independent suite
+FAIL case=zero_K phase=nondefault-stream M=9 K=0 N=5 nnz=0 reason=whole-matrix error exceeds tolerance max_error=12345.25 tolerance=0.001 worst=0
+PASS checker_selftest: correct/global-tolerance accepted; wrong/NaN/Inf/unwritten/both-guards rejected
+DEVICE name=Z200SM_80 warpSize=64 seed=1397771597 atol=0.001 rtol=0.0001
+PASS case=zero_M M=0 K=7 N=33 nnz=0 max_error=0 tolerance=0.001
+PASS case=zero_N M=7 K=11 N=0 nnz=71 max_error=0 tolerance=0.001
+PASS negative-noop: deliberate bad GPU output rejected (exit=1)
+BUILD negative-nan BAD_MODE=1
+6a3d2ad8fe4caa2a16e8f8ec496c0b4f10ac968d8acf15d164b5568ce1cb54ce  /root/private_data/cscc-problem2-20261003-113747/bin/negative-nan
+RUN negative-nan default independent suite
+FAIL case=zero_K phase=nondefault-stream M=9 K=0 N=5 nnz=0 reason=NaN/Inf output or reference max_error=0 tolerance=0 worst=0
+PASS checker_selftest: correct/global-tolerance accepted; wrong/NaN/Inf/unwritten/both-guards rejected
+DEVICE name=Z200SM_80 warpSize=64 seed=1397771597 atol=0.001 rtol=0.0001
+PASS case=zero_M M=0 K=7 N=33 nnz=0 max_error=0 tolerance=0.001
+PASS case=zero_N M=7 K=11 N=0 nnz=71 max_error=0 tolerance=0.001
+PASS negative-nan: deliberate bad GPU output rejected (exit=1)
+NEGATIVE_CONTROLS_PASS controls=2 (noop and NaN; not optimization candidates)

@@ -1,0 +1,5 @@
+FAIL case=zero_K phase=nondefault-stream M=9 K=0 N=5 nnz=0 reason=NaN/Inf output or reference max_error=0 tolerance=0 worst=0
+PASS checker_selftest: correct/global-tolerance accepted; wrong/NaN/Inf/unwritten/both-guards rejected
+DEVICE name=Z200SM_80 warpSize=64 seed=1397771597 atol=0.001 rtol=0.0001
+PASS case=zero_M M=0 K=7 N=33 nnz=0 max_error=0 tolerance=0.001
+PASS case=zero_N M=7 K=11 N=0 nnz=71 max_error=0 tolerance=0.001

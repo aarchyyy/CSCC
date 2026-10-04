@@ -1,0 +1,9 @@
+{
+  "command": [
+    "dcu-run",
+    "set -euo pipefail; cd /root/private_data/cscc-p2-deep-round-20261003-103108; tar -czf ../cscc-deep-stage2-evidence-103108.tar.gz logs codegen-actual; tar -xzf ../cscc-deep-profile-helper-103108.tar.gz; mkdir -p profiling; /opt/dtk/rocprofiler/bin/rocprof --list-basic > profiling/list-basic.log 2>&1; /opt/dtk/rocprofiler/bin/rocprof --list-derived > profiling/list-derived.log 2>&1; bash tools/profile_once.sh p4_control first FetchSize \"$PWD/data/diagnostics/wide/wide_M512_K2048_d205.bin\""
+  ],
+  "started_utc": "2026-10-03T16:06:03.162845+00:00",
+  "exit_code": 1,
+  "finished_utc": "2026-10-03T16:06:05.055043+00:00"
+}

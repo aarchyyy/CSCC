@@ -1,0 +1,9 @@
+{
+  "command": [
+    "dcu-run",
+    "set -euo pipefail; cd /root/private_data/cscc-p2-deep-round-20261003-103108; pwd; ls -l numerics; ls -ld final-paired; rocm-smi; versions/p4_control/stage3_validate-build/stage3_validate --dataset numerics/order_loss_n257.bin; sha256sum candidates/composite_r2p4_dual4_coop.hip tools/final_paired.py; /opt/dtk/bin/hipcc --version"
+  ],
+  "started_utc": "2026-10-04T03:53:34.352202+00:00",
+  "exit_code": 2,
+  "finished_utc": "2026-10-04T03:53:35.383582+00:00"
+}

@@ -1,0 +1,9 @@
+{
+  "command": [
+    "dcu-run",
+    "set -e\ncd /root/private_data/cscc-p2-next-round-20261003-085852\ntar xzf bootstrap.tar.gz\nln -s /root/private_data/cscc-problem2-20261003-113747/package package\n/root/private_data/cscc-problem2-20261003-113747/bin/device_probe_limits\npython3 tools/check_manifest.py package source-manifest.json\nbash tools/screen.sh p4_control screen 50"
+  ],
+  "started_utc": "2026-10-03T09:06:13.393796+00:00",
+  "exit_code": 0,
+  "finished_utc": "2026-10-03T09:06:54.151657+00:00"
+}

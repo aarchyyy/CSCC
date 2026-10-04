@@ -1,0 +1,34 @@
+{
+  "run_name": "next-round-20261003-085852",
+  "control_sha256": "9ce92a56bc4fe9202508806f60088de052849bd2d506d3fa1f5125014d956f38",
+  "expected_previous_sha256": "9ce92a56bc4fe9202508806f60088de052849bd2d506d3fa1f5125014d956f38",
+  "new_prompt": "problem-2/NEXT_ROUND_OPTIMIZATION_PROMPT.md",
+  "status": "complete",
+  "max_independent_candidates": 3,
+  "conditional_combination_limit": 1,
+  "remote_container_root": "/root/private_data/cscc-p2-next-round-20261003-085852",
+  "remote_host_root": "/work/home/scnros34z4/cscc-p2-next-round-20261003-085852",
+  "immutable_package": "/root/private_data/cscc-problem2-20261003-113747/package",
+  "baseline": "p4_control",
+  "candidates": [
+    "group64_rows4",
+    "regs8_p2",
+    "regs8_p4"
+  ],
+  "compile_policy": "Same Release CMake; no fast-math; frozen evaluator+14 public bins",
+  "timing_policy": "50 screening; winners only interleaved3x200; custom panels precision; public and dynamic separately",
+  "chosen": "p4_control",
+  "formal_updated": false,
+  "formal_source_sha256": "9ce92a56bc4fe9202508806f60088de052849bd2d506d3fa1f5125014d956f38",
+  "finalists": [
+    "group64_rows4"
+  ],
+  "combination_tested": false,
+  "stop_reason": "Three independent candidates exhausted; no candidate passes engineering acceptance; holdout not retuned",
+  "git_head": "7b9498b871495f77cf5b5c91edaddf02d628fd1b",
+  "git_branch": "feat/p2-solution",
+  "performance_control_process_rounds": 3,
+  "performance_candidate_process_rounds": 3,
+  "performance_final_iterations": 200,
+  "warmups": 5
+}

@@ -1,0 +1,82 @@
+--- p4_control.hip
++++ regs2_p4.hip
+@@ -17,13 +17,63 @@
+     if (row >= size_t(M)) return;
+     const size_t first = size_t(blockIdx.y) * (Group * Regs) + threadIdx.x;
+     float acc[Regs] = {};
+-    for (int p = rp[row]; p < rp[row + 1]; ++p) {
+-        const float a = val[p];
+-        const size_t b = size_t(ci[p]) * size_t(N);
+-        #pragma unroll
+-        for (int q = 0; q < Regs; ++q) {
+-            const size_t j = first + q * Group;
+-            if (j < size_t(N)) acc[q] += a * B[b + j];
++    if constexpr (Regs == 2) {
++        const int end = rp[row + 1];
++        int p = rp[row];
++        // Preload 4 CSR items and their 2 strided dense values before accumulation.
++        // Keep each output accumulator in the original CSR p addition order.
++        for (; end - p >= 4; p += 4) {
++            const float w0 = val[p];
++            const float w1 = val[p + 1];
++            const float w2 = val[p + 2];
++            const float w3 = val[p + 3];
++            const size_t b0 = size_t(ci[p]) * size_t(N);
++            const size_t b1 = size_t(ci[p + 1]) * size_t(N);
++            const size_t b2 = size_t(ci[p + 2]) * size_t(N);
++            const size_t b3 = size_t(ci[p + 3]) * size_t(N);
++            float dense0[Regs] = {};
++            float dense1[Regs] = {};
++            float dense2[Regs] = {};
++            float dense3[Regs] = {};
++            #pragma unroll
++            for (int q = 0; q < Regs; ++q) {
++                const size_t j = first + q * Group;
++                if (j < size_t(N)) {
++                    dense0[q] = B[b0 + j];
++                    dense1[q] = B[b1 + j];
++                    dense2[q] = B[b2 + j];
++                    dense3[q] = B[b3 + j];
++                }
++            }
++            #pragma unroll
++            for (int q = 0; q < Regs; ++q) {
++                const size_t j = first + q * Group;
++                if (j < size_t(N)) {
++                    acc[q] += w0 * dense0[q];
++                    acc[q] += w1 * dense1[q];
++                    acc[q] += w2 * dense2[q];
++                    acc[q] += w3 * dense3[q];
++                }
++            }
++        }
++        for (; p < end; ++p) {
++            const float a = val[p];
++            const size_t b = size_t(ci[p]) * size_t(N);
++            #pragma unroll
++            for (int q = 0; q < Regs; ++q) {
++                const size_t j = first + q * Group;
++                if (j < size_t(N)) acc[q] += a * B[b + j];
++            }
++        }
++    } else {
++        for (int p = rp[row]; p < rp[row + 1]; ++p) {
++            const float a = val[p];
++            const size_t b = size_t(ci[p]) * size_t(N);
++            #pragma unroll
++            for (int q = 0; q < Regs; ++q) {
++                const size_t j = first + q * Group;
++                if (j < size_t(N)) acc[q] += a * B[b + j];
++            }
+         }
+     }
+     #pragma unroll
+@@ -111,7 +161,7 @@
+                            M, N, rp, ci, val, B, C);
+         return;
+     }
+-    // Identical scalar dispatch and implementation to the measured adaptive.
++    // Wide scalar path is unchanged; small scalar fallback uses Regs2+p4.
+     if (N > 256) launch_registers<8>(M, N, rp, ci, val, B, C, stream);
+     else launch_registers<2>(M, N, rp, ci, val, B, C, stream);
+     return;

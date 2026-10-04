@@ -1,0 +1,339 @@
+** WARNING: connection is not using a post-quantum key exchange algorithm.
+** This session may be vulnerable to "store now, decrypt later" attacks.
+** The server may need to be upgraded. See https://openssh.com/pq.html
+[DCU] pod: baseline-858b58dd9b-hh79m
+1:/*
+2:Copyright (c) 2022 - 2023 Advanced Micro Devices, Inc. All rights reserved.
+3:
+4:Permission is hereby granted, free of charge, to any person obtaining a copy
+5:of this software and associated documentation files (the "Software"), to deal
+6:in the Software without restriction, including without limitation the rights
+7:to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+8:copies of the Software, and to permit persons to whom the Software is
+9:furnished to do so, subject to the following conditions:
+10:
+11:The above copyright notice and this permission notice shall be included in
+12:all copies or substantial portions of the Software.
+13:
+14:THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+15:IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+16:FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.  IN NO EVENT SHALL THE
+17:AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+18:LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+19:OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+20:THE SOFTWARE.
+21:*/
+22:
+23:#ifndef HIP_INCLUDE_HIP_AMD_DETAIL_WARP_FUNCTIONS_H
+24:#define HIP_INCLUDE_HIP_AMD_DETAIL_WARP_FUNCTIONS_H
+25:
+26:
+27:// warp vote function __all __any __ballot
+28:__device__
+29:inline
+30:int __all(int predicate) {
+31:    return __ockl_wfall_i32(predicate);
+32:}
+33:
+34:__device__
+35:inline
+36:int __any(int predicate) {
+37:    return __ockl_wfany_i32(predicate);
+38:}
+39:
+40:// XXX from llvm/include/llvm/IR/InstrTypes.h
+41:#define ICMP_NE 33
+42:
+43:__device__
+44:inline
+45:unsigned long long int __ballot(int predicate) {
+46:    return __builtin_amdgcn_uicmp(predicate, 0, ICMP_NE);
+47:}
+48:
+49:__device__
+50:inline
+51:unsigned long long int __ballot64(int predicate) {
+52:    return __builtin_amdgcn_uicmp(predicate, 0, ICMP_NE);
+53:}
+54:
+55:// See amd_warp_sync_functions.h for an explanation of this preprocessor flag.
+56:#ifdef HIP_ENABLE_WARP_SYNC_BUILTINS
+57:// Since threads in a wave do not make independent progress, __activemask()
+58:// always returns the exact active mask, i.e, all active threads in the wave.
+59:__device__
+60:inline
+61:unsigned long long __activemask() {
+62:  return __ballot(true);
+63:}
+64:#endif // HIP_ENABLE_WARP_SYNC_BUILTINS
+65:
+66:__device__ static inline unsigned int __lane_id() {
+67:    return  __builtin_amdgcn_mbcnt_hi(
+68:        -1, __builtin_amdgcn_mbcnt_lo(-1, 0));
+69:}
+70:
+71:#if defined(__clang__)
+72:#pragma clang diagnostic push
+73:#pragma clang diagnostic ignored "-Wreserved-identifier"
+74:#pragma clang diagnostic ignored "-Wreserved-macro-identifier"
+75:#pragma clang diagnostic ignored "-Wsign-conversion"
+76:#pragma clang diagnostic ignored "-Wold-style-cast"
+77:#pragma clang diagnostic ignored "-Wc++98-compat"
+78:#pragma clang diagnostic ignored "-Wc++98-compat-pedantic"
+79:#endif
+80:
+81:__device__ static inline unsigned __hip_ds_bpermute(int index, unsigned src) {
+82:    union { int i; unsigned u; float f; } tmp; tmp.u = src;
+83:    tmp.i = __builtin_amdgcn_ds_bpermute(index, tmp.i);
+84:    return tmp.u;
+85:}
+86:
+87:__device__ static inline float __hip_ds_bpermutef(int index, float src) {
+88:    union { int i; unsigned u; float f; } tmp; tmp.f = src;
+89:    tmp.i = __builtin_amdgcn_ds_bpermute(index, tmp.i);
+90:    return tmp.f;
+91:}
+92:
+93:__device__ static inline unsigned __hip_ds_permute(int index, unsigned src) {
+94:    union { int i; unsigned u; float f; } tmp; tmp.u = src;
+95:    tmp.i = __builtin_amdgcn_ds_permute(index, tmp.i);
+96:    return tmp.u;
+97:}
+98:
+99:__device__ static inline float __hip_ds_permutef(int index, float src) {
+100:    union { int i; unsigned u; float f; } tmp; tmp.f = src;
+101:    tmp.i = __builtin_amdgcn_ds_permute(index, tmp.i);
+102:    return tmp.f;
+103:}
+104:
+105:#define __hip_ds_swizzle(src, pattern)  __hip_ds_swizzle_N<(pattern)>((src))
+106:#define __hip_ds_swizzlef(src, pattern) __hip_ds_swizzlef_N<(pattern)>((src))
+107:
+108:template <int pattern>
+109:__device__ static inline unsigned __hip_ds_swizzle_N(unsigned int src) {
+110:    union { int i; unsigned u; float f; } tmp; tmp.u = src;
+111:    tmp.i = __builtin_amdgcn_ds_swizzle(tmp.i, pattern);
+112:    return tmp.u;
+113:}
+114:
+115:template <int pattern>
+116:__device__ static inline float __hip_ds_swizzlef_N(float src) {
+117:    union { int i; unsigned u; float f; } tmp; tmp.f = src;
+118:    tmp.i = __builtin_amdgcn_ds_swizzle(tmp.i, pattern);
+119:    return tmp.f;
+120:}
+121:
+122:#define __hip_move_dpp(src, dpp_ctrl, row_mask, bank_mask, bound_ctrl) \
+123:  __hip_move_dpp_N<(dpp_ctrl), (row_mask), (bank_mask), (bound_ctrl)>((src))
+124:
+125:template <int dpp_ctrl, int row_mask, int bank_mask, bool bound_ctrl>
+126:__device__ static inline int __hip_move_dpp_N(int src) {
+127:    return __builtin_amdgcn_mov_dpp(src, dpp_ctrl, row_mask, bank_mask,
+128:                                    bound_ctrl);
+129:}
+130:
+131:static constexpr int warpSize = __AMDGCN_WAVEFRONT_SIZE;
+132:
+133:__device__
+134:inline
+135:int __shfl(int var, int src_lane, int width = warpSize) {
+136:    int self = __lane_id();
+137:    int index = (src_lane & (width - 1)) + (self & ~(width-1));
+138:    return __builtin_amdgcn_ds_bpermute(index<<2, var);
+139:}
+140:__device__
+141:inline
+142:short __shfl(short var, int src_lane, int width = warpSize) {
+143:    int i = __shfl(static_cast<int>(var), src_lane, width);
+144:    return static_cast<short>(i);
+145:}
+146:__device__
+147:inline
+148:unsigned short __shfl(unsigned short var, int src_lane, int width = warpSize) {
+149:    union { short s; unsigned short us; } tmp;
+150:    tmp.us = var;
+151:    tmp.s = __shfl(tmp.s, src_lane, width);
+152:    return tmp.us;
+153:}
+154:__device__
+155:inline
+156:unsigned int __shfl(unsigned int var, int src_lane, int width = warpSize) {
+157:     union { int i; unsigned u; float f; } tmp; tmp.u = var;
+158:    tmp.i = __shfl(tmp.i, src_lane, width);
+159:    return tmp.u;
+160:}
+161:__device__
+162:inline
+163:float __shfl(float var, int src_lane, int width = warpSize) {
+164:    union { int i; unsigned u; float f; } tmp; tmp.f = var;
+165:    tmp.i = __shfl(tmp.i, src_lane, width);
+166:    return tmp.f;
+167:}
+168:__device__
+169:inline
+170:double __shfl(double var, int src_lane, int width = warpSize) {
+171:    static_assert(sizeof(double) == 2 * sizeof(int), "");
+172:    static_assert(sizeof(double) == sizeof(uint64_t), "");
+173:
+174:    int tmp[2]; __builtin_memcpy(tmp, &var, sizeof(tmp));
+175:    tmp[0] = __shfl(tmp[0], src_lane, width);
+176:    tmp[1] = __shfl(tmp[1], src_lane, width);
+177:
+178:    uint64_t tmp0 = (static_cast<uint64_t>(tmp[1]) << 32ull) | static_cast<uint32_t>(tmp[0]);
+179:    double tmp1;  __builtin_memcpy(&tmp1, &tmp0, sizeof(tmp0));
+180:    return tmp1;
+181:}
+182:__device__
+183:inline
+184:long __shfl(long var, int src_lane, int width = warpSize)
+185:{
+186:    #ifndef _MSC_VER
+187:    static_assert(sizeof(long) == 2 * sizeof(int), "");
+188:    static_assert(sizeof(long) == sizeof(uint64_t), "");
+189:
+190:    int tmp[2]; __builtin_memcpy(tmp, &var, sizeof(tmp));
+191:    tmp[0] = __shfl(tmp[0], src_lane, width);
+192:    tmp[1] = __shfl(tmp[1], src_lane, width);
+193:
+194:    uint64_t tmp0 = (static_cast<uint64_t>(tmp[1]) << 32ull) | static_cast<uint32_t>(tmp[0]);
+195:    long tmp1;  __builtin_memcpy(&tmp1, &tmp0, sizeof(tmp0));
+196:    return tmp1;
+197:    #else
+198:    static_assert(sizeof(long) == sizeof(int), "");
+199:    return static_cast<long>(__shfl(static_cast<int>(var), src_lane, width));
+200:    #endif
+201:}
+202:__device__
+203:inline
+204:unsigned long __shfl(unsigned long var, int src_lane, int width = warpSize) {
+205:    #ifndef _MSC_VER
+206:    static_assert(sizeof(unsigned long) == 2 * sizeof(unsigned int), "");
+207:    static_assert(sizeof(unsigned long) == sizeof(uint64_t), "");
+208:
+209:    unsigned int tmp[2]; __builtin_memcpy(tmp, &var, sizeof(tmp));
+210:    tmp[0] = __shfl(tmp[0], src_lane, width);
+211:    tmp[1] = __shfl(tmp[1], src_lane, width);
+212:
+213:    uint64_t tmp0 = (static_cast<uint64_t>(tmp[1]) << 32ull) | static_cast<uint32_t>(tmp[0]);
+214:    unsigned long tmp1;  __builtin_memcpy(&tmp1, &tmp0, sizeof(tmp0));
+215:    return tmp1;
+216:    #else
+217:    static_assert(sizeof(unsigned long) == sizeof(unsigned int), "");
+218:    return static_cast<unsigned long>(__shfl(static_cast<unsigned int>(var), src_lane, width));
+219:    #endif
+220:}
+221:__device__
+222:inline
+223:long long __shfl(long long var, int src_lane, int width = warpSize)
+224:{
+225:    static_assert(sizeof(long long) == 2 * sizeof(int), "");
+226:    static_assert(sizeof(long long) == sizeof(uint64_t), "");
+227:
+228:    int tmp[2]; __builtin_memcpy(tmp, &var, sizeof(tmp));
+229:    tmp[0] = __shfl(tmp[0], src_lane, width);
+230:    tmp[1] = __shfl(tmp[1], src_lane, width);
+231:
+232:    uint64_t tmp0 = (static_cast<uint64_t>(tmp[1]) << 32ull) | static_cast<uint32_t>(tmp[0]);
+233:    long long tmp1;  __builtin_memcpy(&tmp1, &tmp0, sizeof(tmp0));
+234:    return tmp1;
+235:}
+236:__device__
+237:inline
+238:unsigned long long __shfl(unsigned long long var, int src_lane, int width = warpSize) {
+239:    static_assert(sizeof(unsigned long long) == 2 * sizeof(unsigned int), "");
+240:    static_assert(sizeof(unsigned long long) == sizeof(uint64_t), "");
+241:
+242:    unsigned int tmp[2]; __builtin_memcpy(tmp, &var, sizeof(tmp));
+243:    tmp[0] = __shfl(tmp[0], src_lane, width);
+244:    tmp[1] = __shfl(tmp[1], src_lane, width);
+245:
+246:    uint64_t tmp0 = (static_cast<uint64_t>(tmp[1]) << 32ull) | static_cast<uint32_t>(tmp[0]);
+247:    unsigned long long tmp1;  __builtin_memcpy(&tmp1, &tmp0, sizeof(tmp0));
+248:    return tmp1;
+249:}
+250:
+251:__device__
+252:inline
+253:int __shfl_up(int var, unsigned int lane_delta, int width = warpSize) {
+254:    int self = __lane_id();
+255:    int index = self - lane_delta;
+256:    index = (index < (self & ~(width-1)))?self:index;
+257:    return __builtin_amdgcn_ds_bpermute(index<<2, var);
+258:}
+259:__device__
+260:inline
+261:short __shfl_up(short var, unsigned int lane_delta, int width = warpSize) {
+262:    int i = __shfl_up(static_cast<int>(var), lane_delta, width);
+263:    return static_cast<short>(i);
+264:}
+265:__device__
+266:inline
+267:unsigned short __shfl_up(unsigned short var, unsigned int lane_delta, int width = warpSize) {
+268:    union { short s; unsigned short us; } tmp;
+269:    tmp.us = var;
+270:    tmp.s = __shfl_up(tmp.s, lane_delta, width);
+271:    return tmp.us;
+272:}
+273:__device__
+274:inline
+275:unsigned int __shfl_up(unsigned int var, unsigned int lane_delta, int width = warpSize) {
+276:    union { int i; unsigned u; float f; } tmp; tmp.u = var;
+277:    tmp.i = __shfl_up(tmp.i, lane_delta, width);
+278:    return tmp.u;
+279:}
+280:__device__
+281:inline
+282:float __shfl_up(float var, unsigned int lane_delta, int width = warpSize) {
+283:    union { int i; unsigned u; float f; } tmp; tmp.f = var;
+284:    tmp.i = __shfl_up(tmp.i, lane_delta, width);
+285:    return tmp.f;
+286:}
+287:__device__
+288:inline
+289:double __shfl_up(double var, unsigned int lane_delta, int width = warpSize) {
+290:    static_assert(sizeof(double) == 2 * sizeof(int), "");
+291:    static_assert(sizeof(double) == sizeof(uint64_t), "");
+292:
+293:    int tmp[2]; __builtin_memcpy(tmp, &var, sizeof(tmp));
+294:    tmp[0] = __shfl_up(tmp[0], lane_delta, width);
+295:    tmp[1] = __shfl_up(tmp[1], lane_delta, width);
+296:
+297:    uint64_t tmp0 = (static_cast<uint64_t>(tmp[1]) << 32ull) | static_cast<uint32_t>(tmp[0]);
+298:    double tmp1;  __builtin_memcpy(&tmp1, &tmp0, sizeof(tmp0));
+299:    return tmp1;
+300:}
+301:__device__
+302:inline
+303:long __shfl_up(long var, unsigned int lane_delta, int width = warpSize)
+304:{
+305:    #ifndef _MSC_VER
+306:    static_assert(sizeof(long) == 2 * sizeof(int), "");
+307:    static_assert(sizeof(long) == sizeof(uint64_t), "");
+308:
+309:    int tmp[2]; __builtin_memcpy(tmp, &var, sizeof(tmp));
+310:    tmp[0] = __shfl_up(tmp[0], lane_delta, width);
+311:    tmp[1] = __shfl_up(tmp[1], lane_delta, width);
+312:
+313:    uint64_t tmp0 = (static_cast<uint64_t>(tmp[1]) << 32ull) | static_cast<uint32_t>(tmp[0]);
+314:    long tmp1;  __builtin_memcpy(&tmp1, &tmp0, sizeof(tmp0));
+315:    return tmp1;
+316:    #else
+317:    static_assert(sizeof(long) == sizeof(int), "");
+318:    return static_cast<long>(__shfl_up(static_cast<int>(var), lane_delta, width));
+319:    #endif
+320:}
+321:
+322:__device__
+323:inline
+324:unsigned long __shfl_up(unsigned long var, unsigned int lane_delta, int width = warpSize)
+325:{
+326:    #ifndef _MSC_VER
+327:    static_assert(sizeof(unsigned long) == 2 * sizeof(unsigned int), "");
+328:    static_assert(sizeof(unsigned long) == sizeof(uint64_t), "");
+329:
+330:    unsigned int tmp[2]; __builtin_memcpy(tmp, &var, sizeof(tmp));
+331:    tmp[0] = __shfl_up(tmp[0], lane_delta, width);
+332:    tmp[1] = __shfl_up(tmp[1], lane_delta, width);
+333:
+334:    uint64_t tmp0 = (static_cast<uint64_t>(tmp[1]) << 32ull) | static_cast<uint32_t>(tmp[0]);
+335:    unsigned long tmp1;  __builtin_memcpy(&tmp1, &tmp0, sizeof(tmp0));

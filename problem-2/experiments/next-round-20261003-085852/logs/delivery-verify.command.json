@@ -1,0 +1,9 @@
+{
+  "command": [
+    "dcu-run",
+    "set -e\ncd /root/private_data/cscc-p2-next-round-20261003-085852\ntest ! -e delivery\ntar xzf delivery.tar.gz\npython3 - <<'PY'\nfrom pathlib import Path\nimport hashlib,json,zipfile\np=Path(\"delivery/ns-spmm-source-20261003-next-round.zip\")\nm=json.loads(p.with_suffix(\".manifest.json\").read_text())\nassert hashlib.sha256(p.read_bytes()).hexdigest()==m[\"sha256\"]\nwith zipfile.ZipFile(p) as z:\n assert z.testzip() is None\n for n,h in m[\"entries\"].items():assert hashlib.sha256(z.read(n)).hexdigest()==h\n sha=hashlib.sha256(z.read(\"problem-2/第二题/测试代码/solution_template.hip\")).hexdigest()\n assert sha==hashlib.sha256(Path(\"best/solution_template.hip\").read_bytes()).hexdigest()\nprint(\"DELIVERY_PACKAGE_PASS\",m[\"file_count\"],m[\"sha256\"],\"best_source\",sha)\nPY\nsha256sum best/solution_template.hip best/CMakeLists.txt versions/p4_control/测试代码/solution_template.hip\npython3 tools/check_manifest.py package source-manifest.json\nrocm-smi"
+  ],
+  "started_utc": "2026-10-03T10:00:02.400762+00:00",
+  "exit_code": 0,
+  "finished_utc": "2026-10-03T10:00:04.471967+00:00"
+}

@@ -1,0 +1,116 @@
+{
+  "control_sha256": "9ce92a56bc4fe9202508806f60088de052849bd2d506d3fa1f5125014d956f38",
+  "control_file": "../control/solution_template.hip",
+  "candidate_count": 6,
+  "shared": {
+    "group": 32,
+    "rows": 8,
+    "threads": 256,
+    "arithmetic": "fp32, original per-output p order",
+    "addressing": "size_t row, column and B/C offsets",
+    "stream": "caller supplied",
+    "state": "none",
+    "allocations": "none",
+    "scratch": "none",
+    "fused_mask": "unchanged unimplemented optional interface",
+    "validation_status": "source audit only; no compilation or GPU evidence"
+  },
+  "candidates": {
+    "adj4_p1": {
+      "path": "N <= 256 after unchanged original float4 guard fails",
+      "columns_per_thread": 4,
+      "column_tile": 128,
+      "csr_chunk": 1,
+      "dense_vectors": false,
+      "unchanged": [
+        "aligned N<=256 divisible-by-four float4+p4",
+        "N>256 Regs8"
+      ],
+      "file": "adj4_p1.hip",
+      "sha256": "703e9da422d9ab751d4fba548476d71331f901832c88ee2f0b7249484d2d07c6",
+      "diff_file": "adj4_p1.diff",
+      "diff_sha256": "708e325ed169a631c065f11df35af9d5b0b16a55f925522ec02c27dabf148756"
+    },
+    "adj4_p2": {
+      "path": "N <= 256 after unchanged original float4 guard fails",
+      "columns_per_thread": 4,
+      "column_tile": 128,
+      "csr_chunk": 2,
+      "dense_vectors": false,
+      "unchanged": [
+        "aligned N<=256 divisible-by-four float4+p4",
+        "N>256 Regs8"
+      ],
+      "file": "adj4_p2.hip",
+      "sha256": "d490755f51a70a54f5945f4a5463dad8c4b166a5bd5d4e926f4603120706dac2",
+      "diff_file": "adj4_p2.diff",
+      "diff_sha256": "ecf402a01dc8de51e28b15592e7cdacd876c35b140c987fdfbf6ebd2b8940407"
+    },
+    "adj4_p4": {
+      "path": "N <= 256 after unchanged original float4 guard fails",
+      "columns_per_thread": 4,
+      "column_tile": 128,
+      "csr_chunk": 4,
+      "dense_vectors": false,
+      "unchanged": [
+        "aligned N<=256 divisible-by-four float4+p4",
+        "N>256 Regs8"
+      ],
+      "file": "adj4_p4.hip",
+      "sha256": "0cb64b0e493ce74cb42264974fe9a2527778d99b953a2db849ae62bb957c24e2",
+      "diff_file": "adj4_p4.diff",
+      "diff_sha256": "c5a7a51f1ec685aab445df907c79174fe8aaec7a0f80bb10510241901de929fe"
+    },
+    "dual4_p1": {
+      "path": "N>256 && N%4==0 && B/C base addresses 16-byte aligned",
+      "columns_per_thread": 8,
+      "column_tile": 256,
+      "csr_chunk": 1,
+      "dense_vectors": true,
+      "dense_schedule": "two groups for one CSR item",
+      "unchanged": [
+        "all N<=256 paths",
+        "wide odd/non-multiple-of-four widths",
+        "wide offset base pointers"
+      ],
+      "file": "dual4_p1.hip",
+      "sha256": "ccd7b84d6f45ee921055c1fe9159ae529ab203ea9a6fdecb7b022a711a5368de",
+      "diff_file": "dual4_p1.diff",
+      "diff_sha256": "4e712d277af1c006052a810598d3901bc58711135fc2eff114203da739ce59e0"
+    },
+    "dual4_rollp2": {
+      "path": "N>256 && N%4==0 && B/C base addresses 16-byte aligned",
+      "columns_per_thread": 8,
+      "column_tile": 256,
+      "csr_chunk": 2,
+      "dense_vectors": true,
+      "dense_schedule": "two p items for first group, then second group",
+      "unchanged": [
+        "all N<=256 paths",
+        "wide odd/non-multiple-of-four widths",
+        "wide offset base pointers"
+      ],
+      "file": "dual4_rollp2.hip",
+      "sha256": "3f19f0e2c8e86b45781927bcfb6413df61d474c3a7407f1d4932f61f0b259be2",
+      "diff_file": "dual4_rollp2.diff",
+      "diff_sha256": "8a66af94988123594cb612caa4a0e0f26f9684bdc075bc7fc08ff5b67c22cab6"
+    },
+    "dual4_csrp2": {
+      "path": "N>256 && N%4==0 && B/C base addresses 16-byte aligned",
+      "columns_per_thread": 8,
+      "column_tile": 256,
+      "csr_chunk": 2,
+      "dense_vectors": true,
+      "dense_schedule": "two CSR addresses/weights preloaded, each p item consumed separately",
+      "unchanged": [
+        "all N<=256 paths",
+        "wide odd/non-multiple-of-four widths",
+        "wide offset base pointers"
+      ],
+      "file": "dual4_csrp2.hip",
+      "sha256": "c1db8e001a48a06f1f514ddec8c5e5dfe62a17d13c87e1755e1f88c582207a38",
+      "diff_file": "dual4_csrp2.diff",
+      "diff_sha256": "72b96c77ecf83b7add0bd0df28869cb38c547be7234512da63bd0bd7fa7bcf80"
+    }
+  }
+}

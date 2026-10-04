@@ -1,0 +1,9 @@
+{
+  "command": [
+    "dcu-run",
+    "python3 - <<'REMOTE_PY'\nfrom pathlib import Path\np=Path('/opt/dtk/rocprofiler/bin/rocprofv2')\nfor i,line in enumerate(p.read_text().splitlines(),1):\n if 222<=i<=315:print(f'{i}:{line}')\nREMOTE_PY\n"
+  ],
+  "started_utc": "2026-10-03T16:12:05.582440+00:00",
+  "exit_code": 0,
+  "finished_utc": "2026-10-03T16:12:06.807721+00:00"
+}

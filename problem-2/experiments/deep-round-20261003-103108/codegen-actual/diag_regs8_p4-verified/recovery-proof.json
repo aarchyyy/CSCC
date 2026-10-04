@@ -1,0 +1,33 @@
+{
+  "version": "diag_regs8_p4",
+  "first_measurement_executable": "/root/private_data/cscc-p2-deep-round-20261003-103108/versions/diag_regs8_p4/\u6d4b\u8bd5\u4ee3\u7801/build/test_spmm",
+  "first_measurement_sha256": "6b56feb8cde5b9141154db521550bdb2efa4bf50fa772aec36b3cfe8580e6436",
+  "saved_snapshot": "/root/private_data/cscc-p2-deep-round-20261003-103108/codegen-actual/diag_regs8_p4/test_spmm.actual",
+  "saved_snapshot_sha256": "6b56feb8cde5b9141154db521550bdb2efa4bf50fa772aec36b3cfe8580e6436",
+  "original_before_recovery_sha256": "559fa2cce0d72aa981bfc9c18887106f67f9a589f45074aaa7d611ade5c2b111",
+  "original_after_recovery_sha256": "6b56feb8cde5b9141154db521550bdb2efa4bf50fa772aec36b3cfe8580e6436",
+  "restored": true,
+  "rewritten_executable_evidence_backup": "original-before-recovery.elf",
+  "source_build_sha_all_match": true,
+  "payload_comparisons": [
+    {
+      "file": "hip-fatbin.raw",
+      "old_sha256": "ea561030ca0a38180566774b02ee68d6a95a2b88f8aa3f680526d1eed6488a76",
+      "new_sha256": "ea561030ca0a38180566774b02ee68d6a95a2b88f8aa3f680526d1eed6488a76",
+      "byte_identical": true
+    },
+    {
+      "file": "actual-gfx906-0.co",
+      "old_sha256": "4fffde460ece59030ef55eab7b6af7ad9b46ac3b74000622e4d24bc38d9f9d0f",
+      "new_sha256": "4fffde460ece59030ef55eab7b6af7ad9b46ac3b74000622e4d24bc38d9f9d0f",
+      "byte_identical": true
+    },
+    {
+      "file": "actual-gfx906-1.co",
+      "old_sha256": "3e3bd74a15d200c19e973fa10ec14859002f84a25dfdfebffab3bed92f986233",
+      "new_sha256": "3e3bd74a15d200c19e973fa10ec14859002f84a25dfdfebffab3bed92f986233",
+      "byte_identical": true
+    }
+  ],
+  "interpretation": "Old raw section and every gfx906 object are byte-identical to a fresh non-mutating extraction from first-measurement executable bytes. Timings precede extraction; no GPU retiming or recompilation performed. Old failures remain preserved."
+}

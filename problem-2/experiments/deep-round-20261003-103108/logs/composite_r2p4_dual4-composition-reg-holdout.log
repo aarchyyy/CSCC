@@ -1,0 +1,31 @@
+Sat Oct  3 04:56:10 PM UTC 2026
+
+============================ System Management Interface =============================
+======================================================================================
+DCU     Temp     AvgPwr     Perf     PwrCap     VRAM%      DCU%      Mode     
+0       47.0C    20.0W      auto     450.0W     0%         0.0%      Normal   
+======================================================================================
+=================================== End of SMI Log ===================================
+
+VERSION composite_r2p4_dual4 PANEL regression-holdout ITERS 50
+5dc9361e6b133983385e1e9b5b5c9c8a4503c8e62f44c11e82fdfbe5de36f3fc  /root/private_data/cscc-p2-deep-round-20261003-103108/versions/composite_r2p4_dual4/测试代码/solution_template.hip
+PASS checker_selftest: correct/global-tolerance accepted; wrong/NaN/Inf/unwritten/both-guards rejected
+DEVICE name=Z200SM_80 warpSize=64 seed=1397771597 atol=0.001 rtol=0.0001
+PASS case=h01_n32_dense_newshape.bin M=647 K=389 N=32 nnz=82816 max_error=1.66893005e-06 tolerance=0.00138653131
+PASS case=h02_n128_block_incomplete.bin M=397 K=521 N=128 nnz=50032 max_error=1.66893005e-06 tolerance=0.00144336414
+PASS case=h03_n256_multitier_newshape.bin M=911 K=641 N=256 nnz=69770 max_error=2.47955322e-05 tolerance=0.00246402569
+PASS case=h04_n257_dense_newshape.bin M=641 K=769 N=257 nnz=123072 max_error=2.38418579e-06 tolerance=0.00151952176
+PASS case=h05_n512_short_newshape.bin M=1009 K=769 N=512 nnz=9081 max_error=1.1920929e-07 tolerance=0.00112193565
+PASS case=h06_n768_block_incomplete.bin M=519 K=1031 N=768 nnz=131712 max_error=4.76837158e-06 tolerance=0.00164418826
+PASS case=h07_n1024_isolated_long.bin M=139 K=521 N=1024 nnz=33461 max_error=0.000221252441 tolerance=0.00725576706
+PASS case=h08_n1025_multitier_tail.bin M=777 K=521 N=1025 nnz=60752 max_error=2.86102295e-05 tolerance=0.00245067663
+VALIDATION_PASS static_cases=8 dynamic_frames=0 default_suite=0
+CUSTOM_PRECISION_PANEL regression-holdout
+PRECISION {"file":"/root/private_data/cscc-p2-deep-round-20261003-103108/regression-data/holdout/h01_n32_dense_newshape.bin","iters":50,"candidate_ms":0.0308355595917,"baseline_ms":0.0557319037616,"speedup":1.8073907041,"gflops":171.886746023}
+PRECISION {"file":"/root/private_data/cscc-p2-deep-round-20261003-103108/regression-data/holdout/h02_n128_block_incomplete.bin","iters":50,"candidate_ms":0.0274656787515,"baseline_ms":0.190813496709,"speedup":6.94734320734,"gflops":466.334442921}
+PRECISION {"file":"/root/private_data/cscc-p2-deep-round-20261003-103108/regression-data/holdout/h03_n256_multitier_newshape.bin","iters":50,"candidate_ms":0.420587152243,"baseline_ms":6.06872320175,"speedup":14.4291692445,"gflops":84.9342159158}
+PRECISION {"file":"/root/private_data/cscc-p2-deep-round-20261003-103108/regression-data/holdout/h04_n257_dense_newshape.bin","iters":50,"candidate_ms":0.459571421146,"baseline_ms":0.690563499928,"speedup":1.50262498526,"gflops":137.647828149}
+PRECISION {"file":"/root/private_data/cscc-p2-deep-round-20261003-103108/regression-data/holdout/h05_n512_short_newshape.bin","iters":50,"candidate_ms":0.0238784011453,"baseline_ms":0.119705677032,"speedup":5.01313619383,"gflops":389.429088799}
+PRECISION {"file":"/root/private_data/cscc-p2-deep-round-20261003-103108/regression-data/holdout/h06_n768_block_incomplete.bin","iters":50,"candidate_ms":0.179619237781,"baseline_ms":2.25172233582,"speedup":12.5360866889,"gflops":1126.32496663}
+PRECISION {"file":"/root/private_data/cscc-p2-deep-round-20261003-103108/regression-data/holdout/h07_n1024_isolated_long.bin","iters":50,"candidate_ms":13.8759269714,"baseline_ms":367.353973389,"speedup":26.4741933382,"gflops":4.93863423619}
+PRECISION {"file":"/root/private_data/cscc-p2-deep-round-20261003-103108/regression-data/holdout/h08_n1025_multitier_tail.bin","iters":50,"candidate_ms":4.64272451401,"baseline_ms":24.3310317993,"speedup":5.24067963238,"gflops":26.8251109072}

@@ -1,0 +1,228 @@
+VERSION composite_r2p4_dual4_coop PANEL dynamic-stage3-56 LABEL final-r4 ITERS 200
+PASS checker_selftest: correct/global-tolerance accepted; wrong/NaN/Inf/unwritten/both-guards rejected
+PASS dynamic_frame=0 case=dynamic_0 nnz=0 max_error=0
+PASS dynamic_frame=1 case=dynamic_1 nnz=2059 max_error=0
+PASS dynamic_frame=2 case=dynamic_2 nnz=5530 max_error=0
+PASS dynamic_frame=3 case=dynamic_3 nnz=1753 max_error=0
+PASS dynamic_frame=4 case=dynamic_4 nnz=0 max_error=0
+PASS dynamic_frame=5 case=dynamic_5 nnz=2176 max_error=0
+PASS dynamic_frame=6 case=dynamic_6 nnz=5506 max_error=0
+PASS dynamic_frame=7 case=dynamic_7 nnz=1816 max_error=0
+PASS dynamic_frame=8 case=dynamic_8 nnz=0 max_error=0
+PASS dynamic_frame=9 case=dynamic_9 nnz=2131 max_error=0
+PASS dynamic_frame=10 case=dynamic_10 nnz=5492 max_error=0
+PASS dynamic_frame=11 case=dynamic_11 nnz=2111 max_error=0
+PASS dynamic_frame=12 case=dynamic_12 nnz=0 max_error=0
+PASS dynamic_frame=13 case=dynamic_13 nnz=1802 max_error=0
+PASS dynamic_frame=14 case=dynamic_14 nnz=5544 max_error=0
+PASS dynamic_frame=15 case=dynamic_15 nnz=2126 max_error=0
+PASS dynamic_frame=16 case=next_wide_dynamic_0 nnz=0 max_error=0
+PASS dynamic_frame=17 case=next_wide_dynamic_1 nnz=2104 max_error=0
+PASS dynamic_frame=18 case=next_wide_dynamic_2 nnz=16782 max_error=0
+PASS dynamic_frame=19 case=next_wide_dynamic_3 nnz=2127 max_error=0
+PASS dynamic_frame=20 case=next_wide_dynamic_4 nnz=0 max_error=0
+PASS dynamic_frame=21 case=next_wide_dynamic_5 nnz=1980 max_error=0
+PASS dynamic_frame=22 case=next_wide_dynamic_6 nnz=16744 max_error=0
+PASS dynamic_frame=23 case=next_wide_dynamic_7 nnz=2432 max_error=0
+PASS dynamic_frame=24 case=next_wide_dynamic_8 nnz=0 max_error=0
+PASS dynamic_frame=25 case=next_wide_dynamic_9 nnz=2400 max_error=0
+PASS dynamic_frame=26 case=next_wide_dynamic_10 nnz=16692 max_error=0
+PASS dynamic_frame=27 case=next_wide_dynamic_11 nnz=2268 max_error=0
+PASS dynamic_frame=28 case=next_wide_dynamic_12 nnz=0 max_error=0
+PASS dynamic_frame=29 case=next_wide_dynamic_13 nnz=1827 max_error=0
+PASS dynamic_frame=30 case=next_wide_dynamic_14 nnz=16729 max_error=0
+PASS dynamic_frame=31 case=next_wide_dynamic_15 nnz=2182 max_error=0
+PASS dynamic_frame=32 case=deep_dynamic_N127_0 nnz=0 max_error=0
+PASS dynamic_frame=33 case=deep_dynamic_N127_1 nnz=384 max_error=0
+PASS dynamic_frame=34 case=deep_dynamic_N127_2 nnz=16486 max_error=0
+PASS dynamic_frame=35 case=deep_dynamic_N127_3 nnz=575 max_error=0
+PASS dynamic_frame=36 case=deep_dynamic_N260_0 nnz=0 max_error=0
+PASS dynamic_frame=37 case=deep_dynamic_N260_1 nnz=341 max_error=0
+PASS dynamic_frame=38 case=deep_dynamic_N260_2 nnz=16505 max_error=0
+PASS dynamic_frame=39 case=deep_dynamic_N260_3 nnz=506 max_error=0
+PASS dynamic_frame=40 case=deep_dynamic_N384_0 nnz=0 max_error=0
+PASS dynamic_frame=41 case=deep_dynamic_N384_1 nnz=461 max_error=0
+PASS dynamic_frame=42 case=deep_dynamic_N384_2 nnz=16465 max_error=0
+PASS dynamic_frame=43 case=deep_dynamic_N384_3 nnz=405 max_error=0
+PASS dynamic_frame=44 case=deep_dynamic_N516_0 nnz=0 max_error=0
+PASS dynamic_frame=45 case=deep_dynamic_N516_1 nnz=478 max_error=0
+PASS dynamic_frame=46 case=deep_dynamic_N516_2 nnz=16497 max_error=0
+PASS dynamic_frame=47 case=deep_dynamic_N516_3 nnz=427 max_error=0
+PASS dynamic_frame=48 case=coop_dynamic_N33_0 nnz=289 max_error=0
+PASS dynamic_frame=49 case=coop_dynamic_N33_1 nnz=65828 max_error=4.37197741e-07
+PASS dynamic_frame=50 case=coop_dynamic_N33_2 nnz=0 max_error=0
+PASS dynamic_frame=51 case=coop_dynamic_N33_3 nnz=289 max_error=0
+PASS dynamic_frame=52 case=coop_dynamic_N777_0 nnz=289 max_error=0
+PASS dynamic_frame=53 case=coop_dynamic_N777_1 nnz=65828 max_error=8.74511898e-07
+PASS dynamic_frame=54 case=coop_dynamic_N777_2 nnz=0 max_error=0
+PASS dynamic_frame=55 case=coop_dynamic_N777_3 nnz=289 max_error=0
+PASS same_address_dynamic frames=56 (row_ptr/col_idx/values/B/C addresses unchanged)
+TIMING_DYNAMIC repeat=0 frame=0 case=dynamic_0 nnz=0 event_us=14.560000040 instrumented_call_wait_wall_us=44.260000000 serial_call_wait_wall_us=28.700000000
+TIMING_DYNAMIC repeat=0 frame=1 case=dynamic_1 nnz=2059 event_us=34.880001098 instrumented_call_wait_wall_us=58.190000000 serial_call_wait_wall_us=50.441000000
+TIMING_DYNAMIC repeat=0 frame=2 case=dynamic_2 nnz=5530 event_us=656.961023808 instrumented_call_wait_wall_us=731.171000000 serial_call_wait_wall_us=721.521000000
+TIMING_DYNAMIC repeat=0 frame=3 case=dynamic_3 nnz=1753 event_us=35.360001028 instrumented_call_wait_wall_us=58.140000000 serial_call_wait_wall_us=50.300000000
+TIMING_DYNAMIC repeat=0 frame=4 case=dynamic_4 nnz=0 event_us=14.240000397 instrumented_call_wait_wall_us=35.950000000 serial_call_wait_wall_us=27.470000000
+TIMING_DYNAMIC repeat=0 frame=5 case=dynamic_5 nnz=2176 event_us=33.599998802 instrumented_call_wait_wall_us=54.880000000 serial_call_wait_wall_us=51.390000000
+TIMING_DYNAMIC repeat=0 frame=6 case=dynamic_6 nnz=5506 event_us=657.280981541 instrumented_call_wait_wall_us=729.971000000 serial_call_wait_wall_us=714.241000000
+TIMING_DYNAMIC repeat=0 frame=7 case=dynamic_7 nnz=1816 event_us=36.159999669 instrumented_call_wait_wall_us=58.760000000 serial_call_wait_wall_us=52.460000000
+TIMING_DYNAMIC repeat=0 frame=8 case=dynamic_8 nnz=0 event_us=13.279999606 instrumented_call_wait_wall_us=34.840000000 serial_call_wait_wall_us=27.871000000
+TIMING_DYNAMIC repeat=0 frame=9 case=dynamic_9 nnz=2131 event_us=36.959998310 instrumented_call_wait_wall_us=58.190000000 serial_call_wait_wall_us=54.320000000
+TIMING_DYNAMIC repeat=0 frame=10 case=dynamic_10 nnz=5492 event_us=652.320981026 instrumented_call_wait_wall_us=720.131000000 serial_call_wait_wall_us=715.801000000
+TIMING_DYNAMIC repeat=0 frame=11 case=dynamic_11 nnz=2111 event_us=37.439998239 instrumented_call_wait_wall_us=59.400000000 serial_call_wait_wall_us=53.301000000
+TIMING_DYNAMIC repeat=0 frame=12 case=dynamic_12 nnz=0 event_us=13.120000251 instrumented_call_wait_wall_us=34.720000000 serial_call_wait_wall_us=27.660000000
+TIMING_DYNAMIC repeat=0 frame=13 case=dynamic_13 nnz=1802 event_us=33.119998872 instrumented_call_wait_wall_us=54.550000000 serial_call_wait_wall_us=50.500000000
+TIMING_DYNAMIC repeat=0 frame=14 case=dynamic_14 nnz=5544 event_us=657.599985600 instrumented_call_wait_wall_us=724.351000000 serial_call_wait_wall_us=718.911000000
+TIMING_DYNAMIC repeat=0 frame=15 case=dynamic_15 nnz=2126 event_us=36.800000817 instrumented_call_wait_wall_us=59.290000000 serial_call_wait_wall_us=52.230000000
+TIMING_DYNAMIC repeat=0 frame=16 case=next_wide_dynamic_0 nnz=0 event_us=14.720000327 instrumented_call_wait_wall_us=36.950000000 serial_call_wait_wall_us=28.780000000
+TIMING_DYNAMIC repeat=0 frame=17 case=next_wide_dynamic_1 nnz=2104 event_us=296.160012484 instrumented_call_wait_wall_us=361.220000000 serial_call_wait_wall_us=357.590000000
+TIMING_DYNAMIC repeat=0 frame=18 case=next_wide_dynamic_2 nnz=16782 event_us=32202.899932861 instrumented_call_wait_wall_us=32290.345000000 serial_call_wait_wall_us=31769.375000000
+TIMING_DYNAMIC repeat=0 frame=19 case=next_wide_dynamic_3 nnz=2127 event_us=313.919991255 instrumented_call_wait_wall_us=383.980000000 serial_call_wait_wall_us=369.220000000
+TIMING_DYNAMIC repeat=0 frame=20 case=next_wide_dynamic_4 nnz=0 event_us=16.319999471 instrumented_call_wait_wall_us=39.850000000 serial_call_wait_wall_us=28.890000000
+TIMING_DYNAMIC repeat=0 frame=21 case=next_wide_dynamic_5 nnz=1980 event_us=308.640003204 instrumented_call_wait_wall_us=378.861000000 serial_call_wait_wall_us=362.761000000
+TIMING_DYNAMIC repeat=0 frame=22 case=next_wide_dynamic_6 nnz=16744 event_us=32123.523712158 instrumented_call_wait_wall_us=32202.286000000 serial_call_wait_wall_us=31814.035000000
+TIMING_DYNAMIC repeat=0 frame=23 case=next_wide_dynamic_7 nnz=2432 event_us=302.397996187 instrumented_call_wait_wall_us=372.850000000 serial_call_wait_wall_us=369.230000000
+TIMING_DYNAMIC repeat=0 frame=24 case=next_wide_dynamic_8 nnz=0 event_us=17.279999331 instrumented_call_wait_wall_us=41.280000000 serial_call_wait_wall_us=28.700000000
+TIMING_DYNAMIC repeat=0 frame=25 case=next_wide_dynamic_9 nnz=2400 event_us=301.279991865 instrumented_call_wait_wall_us=371.920000000 serial_call_wait_wall_us=350.580000000
+TIMING_DYNAMIC repeat=0 frame=26 case=next_wide_dynamic_10 nnz=16692 event_us=31798.879623413 instrumented_call_wait_wall_us=31875.345000000 serial_call_wait_wall_us=31574.955000000
+TIMING_DYNAMIC repeat=0 frame=27 case=next_wide_dynamic_11 nnz=2268 event_us=317.597985268 instrumented_call_wait_wall_us=393.071000000 serial_call_wait_wall_us=369.641000000
+TIMING_DYNAMIC repeat=0 frame=28 case=next_wide_dynamic_12 nnz=0 event_us=16.799999401 instrumented_call_wait_wall_us=40.040000000 serial_call_wait_wall_us=28.300000000
+TIMING_DYNAMIC repeat=0 frame=29 case=next_wide_dynamic_13 nnz=1827 event_us=286.559998989 instrumented_call_wait_wall_us=357.200000000 serial_call_wait_wall_us=343.280000000
+TIMING_DYNAMIC repeat=0 frame=30 case=next_wide_dynamic_14 nnz=16729 event_us=31979.679107666 instrumented_call_wait_wall_us=32056.755000000 serial_call_wait_wall_us=31768.795000000
+TIMING_DYNAMIC repeat=0 frame=31 case=next_wide_dynamic_15 nnz=2182 event_us=317.117989063 instrumented_call_wait_wall_us=388.351000000 serial_call_wait_wall_us=380.701000000
+TIMING_DYNAMIC repeat=0 frame=32 case=deep_dynamic_N127_0 nnz=0 event_us=16.160000116 instrumented_call_wait_wall_us=39.310000000 serial_call_wait_wall_us=27.320000000
+TIMING_DYNAMIC repeat=0 frame=33 case=deep_dynamic_N127_1 nnz=384 event_us=31.679999083 instrumented_call_wait_wall_us=52.780000000 serial_call_wait_wall_us=48.810000000
+TIMING_DYNAMIC repeat=0 frame=34 case=deep_dynamic_N127_2 nnz=16486 event_us=2675.838947296 instrumented_call_wait_wall_us=2749.204000000 serial_call_wait_wall_us=2720.694000000
+TIMING_DYNAMIC repeat=0 frame=35 case=deep_dynamic_N127_3 nnz=575 event_us=37.439998239 instrumented_call_wait_wall_us=60.090000000 serial_call_wait_wall_us=52.600000000
+TIMING_DYNAMIC repeat=0 frame=36 case=deep_dynamic_N260_0 nnz=0 event_us=24.480000138 instrumented_call_wait_wall_us=53.260000000 serial_call_wait_wall_us=27.180000000
+TIMING_DYNAMIC repeat=0 frame=37 case=deep_dynamic_N260_1 nnz=341 event_us=65.119996667 instrumented_call_wait_wall_us=86.530000000 serial_call_wait_wall_us=80.080000000
+TIMING_DYNAMIC repeat=0 frame=38 case=deep_dynamic_N260_2 nnz=16505 event_us=6478.077888489 instrumented_call_wait_wall_us=6553.479000000 serial_call_wait_wall_us=6244.839000000
+TIMING_DYNAMIC repeat=0 frame=39 case=deep_dynamic_N260_3 nnz=506 event_us=72.800002992 instrumented_call_wait_wall_us=95.931000000 serial_call_wait_wall_us=88.180000000
+TIMING_DYNAMIC repeat=0 frame=40 case=deep_dynamic_N384_0 nnz=0 event_us=13.600000180 instrumented_call_wait_wall_us=35.490000000 serial_call_wait_wall_us=27.210000000
+TIMING_DYNAMIC repeat=0 frame=41 case=deep_dynamic_N384_1 nnz=461 event_us=75.039997697 instrumented_call_wait_wall_us=96.660000000 serial_call_wait_wall_us=92.410000000
+TIMING_DYNAMIC repeat=0 frame=42 case=deep_dynamic_N384_2 nnz=16465 event_us=6682.557106018 instrumented_call_wait_wall_us=6761.679000000 serial_call_wait_wall_us=6452.939000000
+TIMING_DYNAMIC repeat=0 frame=43 case=deep_dynamic_N384_3 nnz=405 event_us=56.800000370 instrumented_call_wait_wall_us=79.660000000 serial_call_wait_wall_us=71.240000000
+TIMING_DYNAMIC repeat=0 frame=44 case=deep_dynamic_N516_0 nnz=0 event_us=13.439999893 instrumented_call_wait_wall_us=35.350000000 serial_call_wait_wall_us=27.550000000
+TIMING_DYNAMIC repeat=0 frame=45 case=deep_dynamic_N516_1 nnz=478 event_us=74.400000274 instrumented_call_wait_wall_us=96.150000000 serial_call_wait_wall_us=93.440000000
+TIMING_DYNAMIC repeat=0 frame=46 case=deep_dynamic_N516_2 nnz=16497 event_us=6751.996994019 instrumented_call_wait_wall_us=6827.139000000 serial_call_wait_wall_us=6616.119000000
+TIMING_DYNAMIC repeat=0 frame=47 case=deep_dynamic_N516_3 nnz=427 event_us=63.997998834 instrumented_call_wait_wall_us=86.540000000 serial_call_wait_wall_us=77.650000000
+TIMING_DYNAMIC repeat=0 frame=48 case=coop_dynamic_N33_0 nnz=289 event_us=23.840000853 instrumented_call_wait_wall_us=44.400000000 serial_call_wait_wall_us=40.970000000
+TIMING_DYNAMIC repeat=0 frame=49 case=coop_dynamic_N33_1 nnz=65828 event_us=10608.478546143 instrumented_call_wait_wall_us=10685.325000000 serial_call_wait_wall_us=10689.755000000
+TIMING_DYNAMIC repeat=0 frame=50 case=coop_dynamic_N33_2 nnz=0 event_us=16.480000690 instrumented_call_wait_wall_us=41.050000000 serial_call_wait_wall_us=27.340000000
+TIMING_DYNAMIC repeat=0 frame=51 case=coop_dynamic_N33_3 nnz=289 event_us=24.000000209 instrumented_call_wait_wall_us=52.240000000 serial_call_wait_wall_us=42.150000000
+TIMING_DYNAMIC repeat=0 frame=52 case=coop_dynamic_N777_0 nnz=289 event_us=172.000005841 instrumented_call_wait_wall_us=193.850000000 serial_call_wait_wall_us=189.070000000
+TIMING_DYNAMIC repeat=0 frame=53 case=coop_dynamic_N777_1 nnz=65828 event_us=110776.260375977 instrumented_call_wait_wall_us=110858.796000000 serial_call_wait_wall_us=110547.646000000
+TIMING_DYNAMIC repeat=0 frame=54 case=coop_dynamic_N777_2 nnz=0 event_us=17.759999260 instrumented_call_wait_wall_us=43.000000000 serial_call_wait_wall_us=30.100000000
+TIMING_DYNAMIC repeat=0 frame=55 case=coop_dynamic_N777_3 nnz=289 event_us=169.440001249 instrumented_call_wait_wall_us=192.401000000 serial_call_wait_wall_us=188.890000000
+TIMING_DYNAMIC repeat=1 frame=0 case=dynamic_0 nnz=0 event_us=15.200000256 instrumented_call_wait_wall_us=37.070000000 serial_call_wait_wall_us=27.210000000
+TIMING_DYNAMIC repeat=1 frame=1 case=dynamic_1 nnz=2059 event_us=33.760000020 instrumented_call_wait_wall_us=55.140000000 serial_call_wait_wall_us=51.310000000
+TIMING_DYNAMIC repeat=1 frame=2 case=dynamic_2 nnz=5530 event_us=650.560021400 instrumented_call_wait_wall_us=721.531000000 serial_call_wait_wall_us=684.141000000
+TIMING_DYNAMIC repeat=1 frame=3 case=dynamic_3 nnz=1753 event_us=33.599998802 instrumented_call_wait_wall_us=55.710000000 serial_call_wait_wall_us=50.920000000
+TIMING_DYNAMIC repeat=1 frame=4 case=dynamic_4 nnz=0 event_us=13.439999893 instrumented_call_wait_wall_us=34.530000000 serial_call_wait_wall_us=27.521000000
+TIMING_DYNAMIC repeat=1 frame=5 case=dynamic_5 nnz=2176 event_us=34.239999950 instrumented_call_wait_wall_us=55.070000000 serial_call_wait_wall_us=50.690000000
+TIMING_DYNAMIC repeat=1 frame=6 case=dynamic_6 nnz=5506 event_us=658.079981804 instrumented_call_wait_wall_us=728.791000000 serial_call_wait_wall_us=685.161000000
+TIMING_DYNAMIC repeat=1 frame=7 case=dynamic_7 nnz=1816 event_us=37.760000676 instrumented_call_wait_wall_us=60.420000000 serial_call_wait_wall_us=51.750000000
+TIMING_DYNAMIC repeat=1 frame=8 case=dynamic_8 nnz=0 event_us=13.120000251 instrumented_call_wait_wall_us=34.090000000 serial_call_wait_wall_us=27.510000000
+TIMING_DYNAMIC repeat=1 frame=9 case=dynamic_9 nnz=2131 event_us=36.320000887 instrumented_call_wait_wall_us=57.950000000 serial_call_wait_wall_us=53.240000000
+TIMING_DYNAMIC repeat=1 frame=10 case=dynamic_10 nnz=5492 event_us=657.598972321 instrumented_call_wait_wall_us=726.131000000 serial_call_wait_wall_us=715.211000000
+TIMING_DYNAMIC repeat=1 frame=11 case=dynamic_11 nnz=2111 event_us=37.919998169 instrumented_call_wait_wall_us=60.770000000 serial_call_wait_wall_us=53.220000000
+TIMING_DYNAMIC repeat=1 frame=12 case=dynamic_12 nnz=0 event_us=13.600000180 instrumented_call_wait_wall_us=34.620000000 serial_call_wait_wall_us=27.560000000
+TIMING_DYNAMIC repeat=1 frame=13 case=dynamic_13 nnz=1802 event_us=33.119998872 instrumented_call_wait_wall_us=54.441000000 serial_call_wait_wall_us=50.180000000
+TIMING_DYNAMIC repeat=1 frame=14 case=dynamic_14 nnz=5544 event_us=657.280027866 instrumented_call_wait_wall_us=725.791000000 serial_call_wait_wall_us=718.131000000
+TIMING_DYNAMIC repeat=1 frame=15 case=dynamic_15 nnz=2126 event_us=57.119999081 instrumented_call_wait_wall_us=79.580000000 serial_call_wait_wall_us=52.250000000
+TIMING_DYNAMIC repeat=1 frame=16 case=next_wide_dynamic_0 nnz=0 event_us=14.399999753 instrumented_call_wait_wall_us=36.800000000 serial_call_wait_wall_us=28.580000000
+TIMING_DYNAMIC repeat=1 frame=17 case=next_wide_dynamic_1 nnz=2104 event_us=298.880010843 instrumented_call_wait_wall_us=367.661000000 serial_call_wait_wall_us=356.551000000
+TIMING_DYNAMIC repeat=1 frame=18 case=next_wide_dynamic_2 nnz=16782 event_us=32155.185699463 instrumented_call_wait_wall_us=32230.805000000 serial_call_wait_wall_us=31792.104000000
+TIMING_DYNAMIC repeat=1 frame=19 case=next_wide_dynamic_3 nnz=2127 event_us=309.437990189 instrumented_call_wait_wall_us=380.661000000 serial_call_wait_wall_us=369.280000000
+TIMING_DYNAMIC repeat=1 frame=20 case=next_wide_dynamic_4 nnz=0 event_us=16.480000690 instrumented_call_wait_wall_us=39.980000000 serial_call_wait_wall_us=28.600000000
+TIMING_DYNAMIC repeat=1 frame=21 case=next_wide_dynamic_5 nnz=1980 event_us=302.240014076 instrumented_call_wait_wall_us=375.051000000 serial_call_wait_wall_us=368.370000000
+TIMING_DYNAMIC repeat=1 frame=22 case=next_wide_dynamic_6 nnz=16744 event_us=31922.227859497 instrumented_call_wait_wall_us=32000.725000000 serial_call_wait_wall_us=31715.185000000
+TIMING_DYNAMIC repeat=1 frame=23 case=next_wide_dynamic_7 nnz=2432 event_us=308.638006449 instrumented_call_wait_wall_us=379.850000000 serial_call_wait_wall_us=347.481000000
+TIMING_DYNAMIC repeat=1 frame=24 case=next_wide_dynamic_8 nnz=0 event_us=16.480000690 instrumented_call_wait_wall_us=39.500000000 serial_call_wait_wall_us=28.450000000
+TIMING_DYNAMIC repeat=1 frame=25 case=next_wide_dynamic_9 nnz=2400 event_us=305.920004845 instrumented_call_wait_wall_us=375.520000000 serial_call_wait_wall_us=360.361000000
+TIMING_DYNAMIC repeat=1 frame=26 case=next_wide_dynamic_10 nnz=16692 event_us=31811.662673950 instrumented_call_wait_wall_us=31887.875000000 serial_call_wait_wall_us=31677.965000000
+TIMING_DYNAMIC repeat=1 frame=27 case=next_wide_dynamic_11 nnz=2268 event_us=311.838001013 instrumented_call_wait_wall_us=382.461000000 serial_call_wait_wall_us=359.881000000
+TIMING_DYNAMIC repeat=1 frame=28 case=next_wide_dynamic_12 nnz=0 event_us=16.799999401 instrumented_call_wait_wall_us=40.200000000 serial_call_wait_wall_us=29.950000000
+TIMING_DYNAMIC repeat=1 frame=29 case=next_wide_dynamic_13 nnz=1827 event_us=277.599006891 instrumented_call_wait_wall_us=347.580000000 serial_call_wait_wall_us=335.311000000
+TIMING_DYNAMIC repeat=1 frame=30 case=next_wide_dynamic_14 nnz=16729 event_us=32144.939422607 instrumented_call_wait_wall_us=32224.196000000 serial_call_wait_wall_us=31719.145000000
+TIMING_DYNAMIC repeat=1 frame=31 case=next_wide_dynamic_15 nnz=2182 event_us=316.318005323 instrumented_call_wait_wall_us=389.411000000 serial_call_wait_wall_us=360.561000000
+TIMING_DYNAMIC repeat=1 frame=32 case=deep_dynamic_N127_0 nnz=0 event_us=15.680000186 instrumented_call_wait_wall_us=39.500000000 serial_call_wait_wall_us=27.790000000
+TIMING_DYNAMIC repeat=1 frame=33 case=deep_dynamic_N127_1 nnz=384 event_us=33.119998872 instrumented_call_wait_wall_us=54.850000000 serial_call_wait_wall_us=50.241000000
+TIMING_DYNAMIC repeat=1 frame=34 case=deep_dynamic_N127_2 nnz=16486 event_us=2688.797950745 instrumented_call_wait_wall_us=2764.464000000 serial_call_wait_wall_us=2722.654000000
+TIMING_DYNAMIC repeat=1 frame=35 case=deep_dynamic_N127_3 nnz=575 event_us=39.360001683 instrumented_call_wait_wall_us=62.690000000 serial_call_wait_wall_us=54.310000000
+TIMING_DYNAMIC repeat=1 frame=36 case=deep_dynamic_N260_0 nnz=0 event_us=24.159999564 instrumented_call_wait_wall_us=49.700000000 serial_call_wait_wall_us=27.630000000
+TIMING_DYNAMIC repeat=1 frame=37 case=deep_dynamic_N260_1 nnz=341 event_us=64.159996808 instrumented_call_wait_wall_us=85.350000000 serial_call_wait_wall_us=81.231000000
+TIMING_DYNAMIC repeat=1 frame=38 case=deep_dynamic_N260_2 nnz=16505 event_us=6513.596057892 instrumented_call_wait_wall_us=6590.689000000 serial_call_wait_wall_us=6486.240000000
+TIMING_DYNAMIC repeat=1 frame=39 case=deep_dynamic_N260_3 nnz=506 event_us=67.039996386 instrumented_call_wait_wall_us=90.690000000 serial_call_wait_wall_us=82.311000000
+TIMING_DYNAMIC repeat=1 frame=40 case=deep_dynamic_N384_0 nnz=0 event_us=13.120000251 instrumented_call_wait_wall_us=34.390000000 serial_call_wait_wall_us=26.880000000
+TIMING_DYNAMIC repeat=1 frame=41 case=deep_dynamic_N384_1 nnz=461 event_us=75.199998915 instrumented_call_wait_wall_us=96.500000000 serial_call_wait_wall_us=90.900000000
+TIMING_DYNAMIC repeat=1 frame=42 case=deep_dynamic_N384_2 nnz=16465 event_us=6479.997158051 instrumented_call_wait_wall_us=6554.970000000 serial_call_wait_wall_us=6281.809000000
+TIMING_DYNAMIC repeat=1 frame=43 case=deep_dynamic_N384_3 nnz=405 event_us=55.679999292 instrumented_call_wait_wall_us=78.310000000 serial_call_wait_wall_us=70.490000000
+TIMING_DYNAMIC repeat=1 frame=44 case=deep_dynamic_N516_0 nnz=0 event_us=13.759999536 instrumented_call_wait_wall_us=35.670000000 serial_call_wait_wall_us=27.130000000
+TIMING_DYNAMIC repeat=1 frame=45 case=deep_dynamic_N516_1 nnz=478 event_us=72.800002992 instrumented_call_wait_wall_us=94.910000000 serial_call_wait_wall_us=90.460000000
+TIMING_DYNAMIC repeat=1 frame=46 case=deep_dynamic_N516_2 nnz=16497 event_us=6615.356922150 instrumented_call_wait_wall_us=6691.389000000 serial_call_wait_wall_us=6511.219000000
+TIMING_DYNAMIC repeat=1 frame=47 case=deep_dynamic_N516_3 nnz=427 event_us=62.717996538 instrumented_call_wait_wall_us=85.450000000 serial_call_wait_wall_us=77.410000000
+TIMING_DYNAMIC repeat=1 frame=48 case=coop_dynamic_N33_0 nnz=289 event_us=24.960000068 instrumented_call_wait_wall_us=45.380000000 serial_call_wait_wall_us=41.090000000
+TIMING_DYNAMIC repeat=1 frame=49 case=coop_dynamic_N33_1 nnz=65828 event_us=10740.796089172 instrumented_call_wait_wall_us=10816.325000000 serial_call_wait_wall_us=10735.195000000
+TIMING_DYNAMIC repeat=1 frame=50 case=coop_dynamic_N33_2 nnz=0 event_us=15.359999612 instrumented_call_wait_wall_us=39.250000000 serial_call_wait_wall_us=26.990000000
+TIMING_DYNAMIC repeat=1 frame=51 case=coop_dynamic_N33_3 nnz=289 event_us=23.840000853 instrumented_call_wait_wall_us=52.001000000 serial_call_wait_wall_us=40.410000000
+TIMING_DYNAMIC repeat=1 frame=52 case=coop_dynamic_N777_0 nnz=289 event_us=173.120006919 instrumented_call_wait_wall_us=194.850000000 serial_call_wait_wall_us=189.980000000
+TIMING_DYNAMIC repeat=1 frame=53 case=coop_dynamic_N777_1 nnz=65828 event_us=110431.289672852 instrumented_call_wait_wall_us=110535.286000000 serial_call_wait_wall_us=110327.896000000
+TIMING_DYNAMIC repeat=1 frame=54 case=coop_dynamic_N777_2 nnz=0 event_us=16.960000619 instrumented_call_wait_wall_us=41.470000000 serial_call_wait_wall_us=29.120000000
+TIMING_DYNAMIC repeat=1 frame=55 case=coop_dynamic_N777_3 nnz=289 event_us=167.999997735 instrumented_call_wait_wall_us=191.060000000 serial_call_wait_wall_us=184.420000000
+TIMING_DYNAMIC repeat=2 frame=0 case=dynamic_0 nnz=0 event_us=14.240000397 instrumented_call_wait_wall_us=35.230000000 serial_call_wait_wall_us=26.990000000
+TIMING_DYNAMIC repeat=2 frame=1 case=dynamic_1 nnz=2059 event_us=32.639998943 instrumented_call_wait_wall_us=53.710000000 serial_call_wait_wall_us=49.450000000
+TIMING_DYNAMIC repeat=2 frame=2 case=dynamic_2 nnz=5530 event_us=657.280027866 instrumented_call_wait_wall_us=728.111000000 serial_call_wait_wall_us=716.231000000
+TIMING_DYNAMIC repeat=2 frame=3 case=dynamic_3 nnz=1753 event_us=35.679999739 instrumented_call_wait_wall_us=58.480000000 serial_call_wait_wall_us=51.690000000
+TIMING_DYNAMIC repeat=2 frame=4 case=dynamic_4 nnz=0 event_us=13.279999606 instrumented_call_wait_wall_us=34.330000000 serial_call_wait_wall_us=27.640000000
+TIMING_DYNAMIC repeat=2 frame=5 case=dynamic_5 nnz=2176 event_us=34.559998661 instrumented_call_wait_wall_us=55.910000000 serial_call_wait_wall_us=50.370000000
+TIMING_DYNAMIC repeat=2 frame=6 case=dynamic_6 nnz=5506 event_us=657.119989395 instrumented_call_wait_wall_us=725.981000000 serial_call_wait_wall_us=718.381000000
+TIMING_DYNAMIC repeat=2 frame=7 case=dynamic_7 nnz=1816 event_us=36.479998380 instrumented_call_wait_wall_us=58.640000000 serial_call_wait_wall_us=52.350000000
+TIMING_DYNAMIC repeat=2 frame=8 case=dynamic_8 nnz=0 event_us=13.279999606 instrumented_call_wait_wall_us=35.610000000 serial_call_wait_wall_us=27.580000000
+TIMING_DYNAMIC repeat=2 frame=9 case=dynamic_9 nnz=2131 event_us=35.840000957 instrumented_call_wait_wall_us=57.260000000 serial_call_wait_wall_us=54.300000000
+TIMING_DYNAMIC repeat=2 frame=10 case=dynamic_10 nnz=5492 event_us=657.440006733 instrumented_call_wait_wall_us=726.471000000 serial_call_wait_wall_us=720.241000000
+TIMING_DYNAMIC repeat=2 frame=11 case=dynamic_11 nnz=2111 event_us=37.439998239 instrumented_call_wait_wall_us=59.511000000 serial_call_wait_wall_us=52.550000000
+TIMING_DYNAMIC repeat=2 frame=12 case=dynamic_12 nnz=0 event_us=15.200000256 instrumented_call_wait_wall_us=37.790000000 serial_call_wait_wall_us=27.670000000
+TIMING_DYNAMIC repeat=2 frame=13 case=dynamic_13 nnz=1802 event_us=33.119998872 instrumented_call_wait_wall_us=54.351000000 serial_call_wait_wall_us=49.910000000
+TIMING_DYNAMIC repeat=2 frame=14 case=dynamic_14 nnz=5544 event_us=658.719003201 instrumented_call_wait_wall_us=728.381000000 serial_call_wait_wall_us=719.471000000
+TIMING_DYNAMIC repeat=2 frame=15 case=dynamic_15 nnz=2126 event_us=36.800000817 instrumented_call_wait_wall_us=59.430000000 serial_call_wait_wall_us=52.480000000
+TIMING_DYNAMIC repeat=2 frame=16 case=next_wide_dynamic_0 nnz=0 event_us=14.879999682 instrumented_call_wait_wall_us=37.070000000 serial_call_wait_wall_us=28.670000000
+TIMING_DYNAMIC repeat=2 frame=17 case=next_wide_dynamic_1 nnz=2104 event_us=300.000011921 instrumented_call_wait_wall_us=370.141000000 serial_call_wait_wall_us=363.161000000
+TIMING_DYNAMIC repeat=2 frame=18 case=next_wide_dynamic_2 nnz=16782 event_us=31902.223587036 instrumented_call_wait_wall_us=32004.585000000 serial_call_wait_wall_us=31795.176000000
+TIMING_DYNAMIC repeat=2 frame=19 case=next_wide_dynamic_3 nnz=2127 event_us=330.397993326 instrumented_call_wait_wall_us=415.621000000 serial_call_wait_wall_us=379.581000000
+TIMING_DYNAMIC repeat=2 frame=20 case=next_wide_dynamic_4 nnz=0 event_us=26.879999787 instrumented_call_wait_wall_us=51.160000000 serial_call_wait_wall_us=29.080000000
+TIMING_DYNAMIC repeat=2 frame=21 case=next_wide_dynamic_5 nnz=1980 event_us=309.278994799 instrumented_call_wait_wall_us=380.851000000 serial_call_wait_wall_us=360.261000000
+TIMING_DYNAMIC repeat=2 frame=22 case=next_wide_dynamic_6 nnz=16744 event_us=31926.862716675 instrumented_call_wait_wall_us=32023.115000000 serial_call_wait_wall_us=31835.385000000
+TIMING_DYNAMIC repeat=2 frame=23 case=next_wide_dynamic_7 nnz=2432 event_us=303.678005934 instrumented_call_wait_wall_us=377.830000000 serial_call_wait_wall_us=372.000000000
+TIMING_DYNAMIC repeat=2 frame=24 case=next_wide_dynamic_8 nnz=0 event_us=25.439999998 instrumented_call_wait_wall_us=49.590000000 serial_call_wait_wall_us=28.680000000
+TIMING_DYNAMIC repeat=2 frame=25 case=next_wide_dynamic_9 nnz=2400 event_us=301.759988070 instrumented_call_wait_wall_us=372.971000000 serial_call_wait_wall_us=353.930000000
+TIMING_DYNAMIC repeat=2 frame=26 case=next_wide_dynamic_10 nnz=16692 event_us=32025.424957275 instrumented_call_wait_wall_us=32108.535000000 serial_call_wait_wall_us=31600.534000000
+TIMING_DYNAMIC repeat=2 frame=27 case=next_wide_dynamic_11 nnz=2268 event_us=312.478005886 instrumented_call_wait_wall_us=388.260000000 serial_call_wait_wall_us=363.290000000
+TIMING_DYNAMIC repeat=2 frame=28 case=next_wide_dynamic_12 nnz=0 event_us=25.280000642 instrumented_call_wait_wall_us=49.540000000 serial_call_wait_wall_us=28.430000000
+TIMING_DYNAMIC repeat=2 frame=29 case=next_wide_dynamic_13 nnz=1827 event_us=289.279997349 instrumented_call_wait_wall_us=365.331000000 serial_call_wait_wall_us=348.161000000
+TIMING_DYNAMIC repeat=2 frame=30 case=next_wide_dynamic_14 nnz=16729 event_us=32173.099517822 instrumented_call_wait_wall_us=32256.485000000 serial_call_wait_wall_us=31470.404000000
+TIMING_DYNAMIC repeat=2 frame=31 case=next_wide_dynamic_15 nnz=2182 event_us=316.637992859 instrumented_call_wait_wall_us=391.110000000 serial_call_wait_wall_us=376.671000000
+TIMING_DYNAMIC repeat=2 frame=32 case=deep_dynamic_N127_0 nnz=0 event_us=21.120000631 instrumented_call_wait_wall_us=44.870000000 serial_call_wait_wall_us=27.570000000
+TIMING_DYNAMIC repeat=2 frame=33 case=deep_dynamic_N127_1 nnz=384 event_us=31.360000372 instrumented_call_wait_wall_us=53.610000000 serial_call_wait_wall_us=48.680000000
+TIMING_DYNAMIC repeat=2 frame=34 case=deep_dynamic_N127_2 nnz=16486 event_us=2682.238101959 instrumented_call_wait_wall_us=2759.074000000 serial_call_wait_wall_us=2737.204000000
+TIMING_DYNAMIC repeat=2 frame=35 case=deep_dynamic_N127_3 nnz=575 event_us=37.280000746 instrumented_call_wait_wall_us=60.070000000 serial_call_wait_wall_us=52.790000000
+TIMING_DYNAMIC repeat=2 frame=36 case=deep_dynamic_N260_0 nnz=0 event_us=16.319999471 instrumented_call_wait_wall_us=41.720000000 serial_call_wait_wall_us=27.160000000
+TIMING_DYNAMIC repeat=2 frame=37 case=deep_dynamic_N260_1 nnz=341 event_us=61.439998448 instrumented_call_wait_wall_us=84.590000000 serial_call_wait_wall_us=79.551000000
+TIMING_DYNAMIC repeat=2 frame=38 case=deep_dynamic_N260_2 nnz=16505 event_us=6564.956188202 instrumented_call_wait_wall_us=6643.209000000 serial_call_wait_wall_us=6407.109000000
+TIMING_DYNAMIC repeat=2 frame=39 case=deep_dynamic_N260_3 nnz=506 event_us=67.199997604 instrumented_call_wait_wall_us=90.210000000 serial_call_wait_wall_us=81.980000000
+TIMING_DYNAMIC repeat=2 frame=40 case=deep_dynamic_N384_0 nnz=0 event_us=14.080000110 instrumented_call_wait_wall_us=37.030000000 serial_call_wait_wall_us=27.730000000
+TIMING_DYNAMIC repeat=2 frame=41 case=deep_dynamic_N384_1 nnz=461 event_us=74.720002711 instrumented_call_wait_wall_us=97.220000000 serial_call_wait_wall_us=91.220000000
+TIMING_DYNAMIC repeat=2 frame=42 case=deep_dynamic_N384_2 nnz=16465 event_us=6680.636882782 instrumented_call_wait_wall_us=6758.969000000 serial_call_wait_wall_us=6639.090000000
+TIMING_DYNAMIC repeat=2 frame=43 case=deep_dynamic_N384_3 nnz=405 event_us=52.799999714 instrumented_call_wait_wall_us=76.190000000 serial_call_wait_wall_us=69.361000000
+TIMING_DYNAMIC repeat=2 frame=44 case=deep_dynamic_N516_0 nnz=0 event_us=13.919999823 instrumented_call_wait_wall_us=36.270000000 serial_call_wait_wall_us=26.930000000
+TIMING_DYNAMIC repeat=2 frame=45 case=deep_dynamic_N516_1 nnz=478 event_us=71.840003133 instrumented_call_wait_wall_us=94.441000000 serial_call_wait_wall_us=89.810000000
+TIMING_DYNAMIC repeat=2 frame=46 case=deep_dynamic_N516_2 nnz=16497 event_us=6660.158157349 instrumented_call_wait_wall_us=6740.319000000 serial_call_wait_wall_us=6637.770000000
+TIMING_DYNAMIC repeat=2 frame=47 case=deep_dynamic_N516_3 nnz=427 event_us=64.159996808 instrumented_call_wait_wall_us=87.880000000 serial_call_wait_wall_us=82.620000000
+TIMING_DYNAMIC repeat=2 frame=48 case=coop_dynamic_N33_0 nnz=289 event_us=25.119999424 instrumented_call_wait_wall_us=47.610000000 serial_call_wait_wall_us=41.660000000
+TIMING_DYNAMIC repeat=2 frame=49 case=coop_dynamic_N33_1 nnz=65828 event_us=10731.354713440 instrumented_call_wait_wall_us=10807.865000000 serial_call_wait_wall_us=10737.295000000
+TIMING_DYNAMIC repeat=2 frame=50 case=coop_dynamic_N33_2 nnz=0 event_us=17.759999260 instrumented_call_wait_wall_us=41.410000000 serial_call_wait_wall_us=27.260000000
+TIMING_DYNAMIC repeat=2 frame=51 case=coop_dynamic_N33_3 nnz=289 event_us=23.679999635 instrumented_call_wait_wall_us=46.290000000 serial_call_wait_wall_us=41.020000000
+TIMING_DYNAMIC repeat=2 frame=52 case=coop_dynamic_N777_0 nnz=289 event_us=171.039998531 instrumented_call_wait_wall_us=193.740000000 serial_call_wait_wall_us=188.480000000
+TIMING_DYNAMIC repeat=2 frame=53 case=coop_dynamic_N777_1 nnz=65828 event_us=111028.579711914 instrumented_call_wait_wall_us=111117.877000000 serial_call_wait_wall_us=110893.966000000
+TIMING_DYNAMIC repeat=2 frame=54 case=coop_dynamic_N777_2 nnz=0 event_us=17.440000549 instrumented_call_wait_wall_us=42.890000000 serial_call_wait_wall_us=28.000000000
+TIMING_DYNAMIC repeat=2 frame=55 case=coop_dynamic_N777_3 nnz=289 event_us=167.359992862 instrumented_call_wait_wall_us=190.651000000 serial_call_wait_wall_us=183.950000000
+VALIDATION_PASS static_cases=0 dynamic_frames=56 default_suite=0

@@ -1,0 +1,14 @@
+{
+  "decision_utc": "2026-10-03T09:22:54.010115+00:00",
+  "holdout_opened": false,
+  "finalists": [
+    "group64_rows4"
+  ],
+  "rejected": [
+    "regs8_p2",
+    "regs8_p4"
+  ],
+  "rationale": "Group64 public precision screen1.0528x; tuning0.9993x with borderline t18 regression needs200iter confirmation. p2/p4 strongtuning but publicN512 regressions exceed5percent, conservatively reject unguarded wide prefetch. No cross-sample generalized fallback evidence for problematic publicshape; no4th combination. No dispatch modifications. All final3rounds andholdout tobeaccepted asis orreject.",
+  "selection_metric": "Independent public precision primary for5percent threshold; originalroundedpublic reportedseparately; mustpassworstcase/dynamic/holdout gates.",
+  "candidate_sha256": "10fa7d5e77a9a67860a69acecae5d0e5ac4b9afe884e7e9ff20b3eddbeb34289"
+}

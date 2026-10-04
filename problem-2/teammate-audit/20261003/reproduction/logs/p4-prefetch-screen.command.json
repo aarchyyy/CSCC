@@ -1,0 +1,9 @@
+{
+  "command": [
+    "dcu-run",
+    "set -e\ncd /root/private_data/cscc-p2-audit-repro-20261003-01\ncp p4-upload.hip candidates/p4_prefetch.hip\nsha256sum candidates/p4_prefetch.hip\nbash tools/screen.sh p4_prefetch screen 50"
+  ],
+  "started_utc": "2026-10-03T08:08:00.458307+00:00",
+  "exit_code": 0,
+  "finished_utc": "2026-10-03T08:08:40.486246+00:00"
+}

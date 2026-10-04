@@ -1,0 +1,9 @@
+{
+  "command": [
+    "dcu-run",
+    "set -e\ncd /root/private_data/cscc-p2-next-round-20261003-085852\ntar xzf final-tools.tar.gz\nrocm-smi\nfor version in p4_control group64_rows4 regs8_p2 regs8_p4; do bash tools/codegen_v2.sh \"$version\"; done\nfor version in p4_control group64_rows4; do\n  work=\"$PWD/versions/$version/测试代码\"\n  args=()\n  for file in \"$PWD/custom-data/holdout\"/*.bin; do args+=(--dataset \"$file\"); done\n  printf \"FINAL_CORRECTNESS_GATE VERSION=%s\\n\" \"$version\"\n  \"$work/build/validate_next\" \"${args[@]}\"\n  hipcc -O3 -DNDEBUG -std=gnu++17 --offload-arch=gfx906 -I \"$work\" \"$work/solution_template.hip\" \"$PWD/validation/dynamic_bench.hip\" -o \"$work/build/dynamic_bench\"\ndone\nbash tools/acceptance_round.sh p4_control 1\nbash tools/acceptance_round.sh group64_rows4 1\nbash tools/acceptance_round.sh p4_control 2\nbash tools/acceptance_round.sh group64_rows4 2\nbash tools/acceptance_round.sh p4_control 3\nbash tools/acceptance_round.sh group64_rows4 3\npython3 tools/check_manifest.py package source-manifest.json\npython3 tools/check_manifest.py custom-data custom-data/sha256-manifest.json\nrocm-smi\ntar czf verification-artifacts.tar.gz logs codegen codegen-v2"
+  ],
+  "started_utc": "2026-10-03T09:24:32.656771+00:00",
+  "exit_code": 0,
+  "finished_utc": "2026-10-03T09:41:37.169143+00:00"
+}
