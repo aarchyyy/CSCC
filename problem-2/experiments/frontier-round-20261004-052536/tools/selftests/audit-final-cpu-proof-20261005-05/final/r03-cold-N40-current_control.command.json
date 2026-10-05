@@ -1,0 +1,24 @@
+{
+  "id": "r03-cold-N40-current_control",
+  "version": "current_control",
+  "panel": "cold-N40",
+  "kind": "cold",
+  "round": 3,
+  "command": [
+    "/CPU_ONLY_FRONTIER_FIXTURE/versions/current_control/cold-build/probe_cold_call",
+    "/CPU_ONLY_FRONTIER_FIXTURE/package/数据集/misaligned_250x130x40_d30.bin"
+  ],
+  "cwd": "/CPU_ONLY_FRONTIER_FIXTURE",
+  "files": [
+    "/CPU_ONLY_FRONTIER_FIXTURE/package/数据集/misaligned_250x130x40_d30.bin"
+  ],
+  "expected_cases": 1,
+  "exit_code": 0,
+  "log_sha256": "d10e73620e5dd4c7fe175b151bd3b7871a59e300586efa787295d6cccb1d6295",
+  "environment_overrides": {
+    "LC_ALL": "C",
+    "BENCH_ITERS": "200"
+  },
+  "started_utc": "2026-10-04T00:03:09+00:00",
+  "finished_utc": "2026-10-04T00:03:10+00:00"
+}

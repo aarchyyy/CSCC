@@ -1,0 +1,16 @@
+VERSION numeric_long_stage_p8_shortfast PANEL holdout12-gate LABEL final-r0 ITERS 200
+PASS checker_selftest: correct/global-tolerance accepted; wrong/NaN/Inf/unwritten/both-guards rejected
+DEVICE name=Z200SM_80 warpSize=64 seed=1397771597 atol=0.001 rtol=0.0001
+PASS case=fh01_n512_dense.bin M=1697 K=1289 N=512 nnz=317339 max_error=3.33786011e-06 tolerance=0.00156801996
+PASS case=fh02_n1024_short.bin M=1057 K=997 N=1024 nnz=13741 max_error=2.38418579e-07 tolerance=0.00115006425
+PASS case=fh03_n192_dense.bin M=811 K=887 N=192 nnz=164633 max_error=3.09944153e-06 tolerance=0.00151583271
+PASS case=fh04_n256_dense.bin M=1177 K=1297 N=256 nnz=542597 max_error=8.10623169e-06 tolerance=0.0018385664
+PASS case=fh05_n131_multitier.bin M=683 K=919 N=131 nnz=51397 max_error=1.62124634e-05 tolerance=0.00220566025
+PASS case=fh06_n511_dense.bin M=971 K=1187 N=511 nnz=158273 max_error=2.62260437e-06 tolerance=0.00151977482
+PASS case=fh07_n1027_isolated.bin M=163 K=521 N=1027 nnz=33581 max_error=0.000442504883 tolerance=0.00574276199
+PASS case=fh08_n320_shared_r8.bin M=713 K=887 N=320 nnz=103385 max_error=2.38418579e-06 tolerance=0.00146583333
+PASS case=fh09_n768_shared_r8.bin M=901 K=941 N=768 nnz=190111 max_error=3.81469727e-06 tolerance=0.00162882295
+PASS case=fh10_n768_prefix4_negative.bin M=901 K=941 N=768 nnz=190111 max_error=3.81469727e-06 tolerance=0.00163609819
+PASS case=fh11_n512_shared_duplicates.bin M=579 K=641 N=512 nnz=114642 max_error=3.09944153e-06 tolerance=0.0015942255
+PASS case=fh12_n259_empty_short.bin M=131 K=67 N=259 nnz=514 max_error=1.1920929e-07 tolerance=0.00110014009
+VALIDATION_PASS static_cases=12 dynamic_frames=0 default_suite=0

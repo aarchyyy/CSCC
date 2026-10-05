@@ -1,0 +1,9 @@
+{
+  "command": [
+    "dcu-run",
+    "set -euo pipefail\nrocm-smi\nps -eo pid,etime,comm | sed -n \"1,50p\"\nif test -d /root/private_data/cscc-p2-frontier-round-20261004-052536; then find /root/private_data/cscc-p2-frontier-round-20261004-052536 -maxdepth 2 -type d | head -n 30; fi\ncommand -v hipcc\nhipcc --version | head -n 6\nsha256sum /root/private_data/cscc-p2-deep-round-20261003-103108/versions/composite_r2p4_dual4_coop/测试代码/solution_template.hip"
+  ],
+  "started_utc": "2026-10-04T08:31:28.738743+00:00",
+  "exit_code": 0,
+  "finished_utc": "2026-10-04T08:31:29.882051+00:00"
+}

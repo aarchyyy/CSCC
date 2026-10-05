@@ -1,0 +1,55 @@
+--- sharedB_p16_n128.hip
++++ sharedB_p16_min64.hip
+@@ -159,26 +159,32 @@
+     const int participating_rows = remaining_rows < size_t(Rows)
+         ? int(remaining_rows) : Rows;
+ 
+-    int mismatch = participating_rows < 2;
+-    if (valid_row && length != reference_length) mismatch = 1;
+-    // Mismatched lengths cannot issue a speculative read beyond this row.
+-    if (valid_row && length == reference_length && lane < 4 && lane < length) {
+-        if (ci[size_t(begin) + size_t(lane)] !=
+-            ci[size_t(reference_begin) + size_t(lane)]) mismatch = 1;
+-    }
+-    const bool prefix_rejected = __syncthreads_or(mismatch) != 0;
+-    bool exact_match = !prefix_rejected;
+-    if (!prefix_rejected) {
+-        mismatch = 0;
+-        // size_t offsets protect the final stride near the int32 CSR limit.
+-        if (valid_row) {
+-            for (size_t offset = size_t(4 + lane);
+-                 offset < size_t(reference_length); offset += Group) {
+-                if (ci[size_t(begin) + offset] !=
+-                    ci[size_t(reference_begin) + offset]) mismatch = 1;
+-            }
+-        }
+-        exact_match = __syncthreads_or(mismatch) == 0;
++    bool exact_match = false;
++    // Below four complete sparse chunks, skip online comparison and CTA votes.
++    // The reference length is CTA-uniform; it is freshly read each invocation.
++    if (reference_length >= 64 && participating_rows >= 2) {
++        int mismatch = participating_rows < 2;
++        if (valid_row && length != reference_length) mismatch = 1;
++        // Mismatched lengths cannot issue a speculative read beyond this row.
++        if (valid_row && length == reference_length && lane < 4 && lane < length) {
++            if (ci[size_t(begin) + size_t(lane)] !=
++                ci[size_t(reference_begin) + size_t(lane)]) mismatch = 1;
++        }
++        const bool prefix_rejected = __syncthreads_or(mismatch) != 0;
++        exact_match = !prefix_rejected;
++        if (!prefix_rejected) {
++            mismatch = 0;
++            // size_t offsets protect the final stride near the int32 CSR limit.
++            if (valid_row) {
++                for (size_t offset = size_t(4 + lane);
++                     offset < size_t(reference_length); offset += Group) {
++                    if (ci[size_t(begin) + offset] !=
++                        ci[size_t(reference_begin) + offset]) mismatch = 1;
++                }
++            }
++            exact_match = __syncthreads_or(mismatch) == 0;
++        }
++
+     }
+ 
+     // exact_match is uniform across the entire block. The unchanged fallback

@@ -1,0 +1,9 @@
+{
+  "source_sha256": "262ea84f251bd7ca7e02963b6d3145d6ecc3c10c9770c1dc697900e37480b279",
+  "flags": {
+    "HIP_DEFINES": "-D__HIP_ROCclr__=1",
+    "HIP_FLAGS": "-O3 -DNDEBUG -std=gnu++17 --offload-arch=gfx906 --offload-arch=gfx926 --offload-arch=gfx928 --offload-arch=gfx936 -mllvm -amdgpu-early-inline-all=true -mllvm -amdgpu-function-calls=false"
+  },
+  "holdout_untouched": true,
+  "all_success": true
+}

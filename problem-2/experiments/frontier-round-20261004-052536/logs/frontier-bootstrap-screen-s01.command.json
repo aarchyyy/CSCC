@@ -1,0 +1,9 @@
+{
+  "command": [
+    "dcu-run",
+    "set -euo pipefail\nr=/root/private_data/cscc-p2-frontier-round-20261004-052536\ntest ! -e \"$r\"\nmkdir \"$r\"\ntar -xzf /root/private_data/cscc-p2-frontier-bootstrap-052536-v2.tar.gz --strip-components=1 -C \"$r\"\nln -s /root/private_data/cscc-problem2-20261003-113747/package \"$r/package\"\nln -s /root/private_data/cscc-p2-deep-round-20261003-103108/numerics \"$r/numerics\"\npython3 \"$r/tools/check_manifest.py\" \"$r/package\" \"$r/source-manifest.json\"\nsha256sum \"$r/candidates/current_control.hip\" \"$r/validation/frontier_validate.hip\"\npython3 \"$r/tools/frontier_screen.py\" --label s01 current_control fullcols_small fullcols_wide fullcols_fullrows sharedB_p8_n128 sharedB_p16_n128 numeric_long_stage_p4 numeric_long_stage_p8"
+  ],
+  "started_utc": "2026-10-04T09:21:58.583442+00:00",
+  "exit_code": 1,
+  "finished_utc": "2026-10-04T09:25:09.370456+00:00"
+}

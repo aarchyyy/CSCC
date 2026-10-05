@@ -1,0 +1,598 @@
+{
+  "outcome": "FINAL_AUX_CPU_FIXTURE_PASS",
+  "GPU_executed": false,
+  "remote_called": false,
+  "actual_final_or_diagnostic_GPU_run": false,
+  "new_holdout_performance_read": false,
+  "command": [
+    "/opt/homebrew/opt/python@3.14/bin/python3.14",
+    "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/selftests/final_aux_fixture.py",
+    "--name",
+    "final-aux-cpu-proof-20261005-01"
+  ],
+  "exit_code": 0,
+  "source_sha256": {
+    "tools/export_final_evidence.py": "85d8e13a97e19ebe41231583ce9e0a14dd35d46f6cc2db6e3fde582de7baad8b",
+    "tools/paired_barrier_diagnostics.py": "5c962e0d7bf8b9084601e859de97a999d088a4ce4dad8ca9f64ebf9d483ce9f6",
+    "tools/audit_final_independent.py": "1614003cc6e4367f86cd3ed3a880b59fc12b6046f92ba474b6a770da65a956bd",
+    "tools/selftests/final_aux_fixture.py": "8369e237853dd1cfd48c451c385e9803bb9ffa6d5a4a1e51fae935895aa8a005"
+  },
+  "export": {
+    "archive": "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/selftests/final-aux-cpu-proof-20261005-01/complete.tar",
+    "archive_sha256": "4382e2fafb7570cf21671cf3d5e736e5b99a854f192f6f5d34f29e67a42b6626",
+    "bytes": 3143680,
+    "files": 739,
+    "frozen_files": 213,
+    "raw_processes": 173,
+    "manifest_sha256": "b10b4d0c02ee452c2dced372740a5143f073df69815f99b82c6929c20f1680cd"
+  },
+  "auxiliary_result": {
+    "scope": "known exposed barrier4 only; auxiliary; not independent holdout or primary",
+    "plan_sha256": "78ef0ca6f23d771ffc8f3898983e0deb6fc038183af9d3ee285fdcce08d4cbfd",
+    "core_plan_sha256": "0edb190d72ad9ba9105d5a286b1aa8177648dbcd8f91ee537d7141c150f2014e",
+    "independently_recomputed_from_raw": true,
+    "geomean_case_median_paired_ratio": 1.63807251762544,
+    "paired_round_geomeans": [
+      1.63807251762544,
+      1.63807251762544,
+      1.63807251762544,
+      1.63807251762544,
+      1.63807251762544,
+      1.63807251762544
+    ],
+    "cases": [
+      {
+        "case": "bd_empty_n259.bin",
+        "control_us": [
+          100.0,
+          100.0,
+          100.0,
+          100.0,
+          100.0,
+          100.0
+        ],
+        "candidate_us": [
+          50.0,
+          50.0,
+          50.0,
+          50.0,
+          50.0,
+          50.0
+        ],
+        "paired_ratios": [
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0
+        ],
+        "median_paired_ratio": 2.0,
+        "worst_pair_ratio": 2.0,
+        "pairs_over5pct": 0,
+        "persistent_regression": false
+      },
+      {
+        "case": "bd_empty_n513.bin",
+        "control_us": [
+          100.0,
+          100.0,
+          100.0,
+          100.0,
+          100.0,
+          100.0
+        ],
+        "candidate_us": [
+          50.0,
+          50.0,
+          50.0,
+          50.0,
+          50.0,
+          50.0
+        ],
+        "paired_ratios": [
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0
+        ],
+        "median_paired_ratio": 2.0,
+        "worst_pair_ratio": 2.0,
+        "pairs_over5pct": 0,
+        "persistent_regression": false
+      },
+      {
+        "case": "bd_mixed_n259.bin",
+        "control_us": [
+          100.0,
+          100.0,
+          100.0,
+          100.0,
+          100.0,
+          100.0
+        ],
+        "candidate_us": [
+          50.0,
+          50.0,
+          50.0,
+          50.0,
+          50.0,
+          50.0
+        ],
+        "paired_ratios": [
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0
+        ],
+        "median_paired_ratio": 2.0,
+        "worst_pair_ratio": 2.0,
+        "pairs_over5pct": 0,
+        "persistent_regression": false
+      },
+      {
+        "case": "bd_mixed_n513.bin",
+        "control_us": [
+          100.0,
+          100.0,
+          100.0,
+          100.0,
+          100.0,
+          100.0
+        ],
+        "candidate_us": [
+          111.11111111111111,
+          111.11111111111111,
+          111.11111111111111,
+          111.11111111111111,
+          111.11111111111111,
+          111.11111111111111
+        ],
+        "paired_ratios": [
+          0.9,
+          0.9,
+          0.9,
+          0.9,
+          0.9,
+          0.9
+        ],
+        "median_paired_ratio": 0.9,
+        "worst_pair_ratio": 0.9,
+        "pairs_over5pct": 6,
+        "persistent_regression": true
+      }
+    ],
+    "raw": [
+      {
+        "case": "bd_empty_n259.bin",
+        "round": 1,
+        "version": "current_control",
+        "us": 100.0,
+        "line": 2,
+        "log_sha256": "a0deb642ca2043a26a0888809c3ce8e896a698c9d9493605cd76f5656685cc09"
+      },
+      {
+        "case": "bd_empty_n513.bin",
+        "round": 1,
+        "version": "current_control",
+        "us": 100.0,
+        "line": 3,
+        "log_sha256": "a0deb642ca2043a26a0888809c3ce8e896a698c9d9493605cd76f5656685cc09"
+      },
+      {
+        "case": "bd_mixed_n259.bin",
+        "round": 1,
+        "version": "current_control",
+        "us": 100.0,
+        "line": 4,
+        "log_sha256": "a0deb642ca2043a26a0888809c3ce8e896a698c9d9493605cd76f5656685cc09"
+      },
+      {
+        "case": "bd_mixed_n513.bin",
+        "round": 1,
+        "version": "current_control",
+        "us": 100.0,
+        "line": 5,
+        "log_sha256": "a0deb642ca2043a26a0888809c3ce8e896a698c9d9493605cd76f5656685cc09"
+      },
+      {
+        "case": "bd_empty_n259.bin",
+        "round": 1,
+        "version": "CPU_fixture_trial",
+        "us": 50.0,
+        "line": 2,
+        "log_sha256": "4e31386e5e532e1185fa209f17c171dc24603ea1a9f7f3f51701bbb1776040c0"
+      },
+      {
+        "case": "bd_empty_n513.bin",
+        "round": 1,
+        "version": "CPU_fixture_trial",
+        "us": 50.0,
+        "line": 3,
+        "log_sha256": "4e31386e5e532e1185fa209f17c171dc24603ea1a9f7f3f51701bbb1776040c0"
+      },
+      {
+        "case": "bd_mixed_n259.bin",
+        "round": 1,
+        "version": "CPU_fixture_trial",
+        "us": 50.0,
+        "line": 4,
+        "log_sha256": "4e31386e5e532e1185fa209f17c171dc24603ea1a9f7f3f51701bbb1776040c0"
+      },
+      {
+        "case": "bd_mixed_n513.bin",
+        "round": 1,
+        "version": "CPU_fixture_trial",
+        "us": 111.11111111111111,
+        "line": 5,
+        "log_sha256": "4e31386e5e532e1185fa209f17c171dc24603ea1a9f7f3f51701bbb1776040c0"
+      },
+      {
+        "case": "bd_empty_n259.bin",
+        "round": 2,
+        "version": "CPU_fixture_trial",
+        "us": 50.0,
+        "line": 2,
+        "log_sha256": "f2ffc664277ca6ce4779080eca8d5f8987854809527f270ee246149cedf09b9d"
+      },
+      {
+        "case": "bd_empty_n513.bin",
+        "round": 2,
+        "version": "CPU_fixture_trial",
+        "us": 50.0,
+        "line": 3,
+        "log_sha256": "f2ffc664277ca6ce4779080eca8d5f8987854809527f270ee246149cedf09b9d"
+      },
+      {
+        "case": "bd_mixed_n259.bin",
+        "round": 2,
+        "version": "CPU_fixture_trial",
+        "us": 50.0,
+        "line": 4,
+        "log_sha256": "f2ffc664277ca6ce4779080eca8d5f8987854809527f270ee246149cedf09b9d"
+      },
+      {
+        "case": "bd_mixed_n513.bin",
+        "round": 2,
+        "version": "CPU_fixture_trial",
+        "us": 111.11111111111111,
+        "line": 5,
+        "log_sha256": "f2ffc664277ca6ce4779080eca8d5f8987854809527f270ee246149cedf09b9d"
+      },
+      {
+        "case": "bd_empty_n259.bin",
+        "round": 2,
+        "version": "current_control",
+        "us": 100.0,
+        "line": 2,
+        "log_sha256": "1fe5fa95806899d14c88d6224a302b84ec5360e99aa699edf6cfb063e85b3812"
+      },
+      {
+        "case": "bd_empty_n513.bin",
+        "round": 2,
+        "version": "current_control",
+        "us": 100.0,
+        "line": 3,
+        "log_sha256": "1fe5fa95806899d14c88d6224a302b84ec5360e99aa699edf6cfb063e85b3812"
+      },
+      {
+        "case": "bd_mixed_n259.bin",
+        "round": 2,
+        "version": "current_control",
+        "us": 100.0,
+        "line": 4,
+        "log_sha256": "1fe5fa95806899d14c88d6224a302b84ec5360e99aa699edf6cfb063e85b3812"
+      },
+      {
+        "case": "bd_mixed_n513.bin",
+        "round": 2,
+        "version": "current_control",
+        "us": 100.0,
+        "line": 5,
+        "log_sha256": "1fe5fa95806899d14c88d6224a302b84ec5360e99aa699edf6cfb063e85b3812"
+      },
+      {
+        "case": "bd_empty_n259.bin",
+        "round": 3,
+        "version": "current_control",
+        "us": 100.0,
+        "line": 2,
+        "log_sha256": "476d90ae0060886bc0eaa17013757fbcbf2311089a0c3c93f475d2fa82fcd0c2"
+      },
+      {
+        "case": "bd_empty_n513.bin",
+        "round": 3,
+        "version": "current_control",
+        "us": 100.0,
+        "line": 3,
+        "log_sha256": "476d90ae0060886bc0eaa17013757fbcbf2311089a0c3c93f475d2fa82fcd0c2"
+      },
+      {
+        "case": "bd_mixed_n259.bin",
+        "round": 3,
+        "version": "current_control",
+        "us": 100.0,
+        "line": 4,
+        "log_sha256": "476d90ae0060886bc0eaa17013757fbcbf2311089a0c3c93f475d2fa82fcd0c2"
+      },
+      {
+        "case": "bd_mixed_n513.bin",
+        "round": 3,
+        "version": "current_control",
+        "us": 100.0,
+        "line": 5,
+        "log_sha256": "476d90ae0060886bc0eaa17013757fbcbf2311089a0c3c93f475d2fa82fcd0c2"
+      },
+      {
+        "case": "bd_empty_n259.bin",
+        "round": 3,
+        "version": "CPU_fixture_trial",
+        "us": 50.0,
+        "line": 2,
+        "log_sha256": "a5c2333148a910f1471430d20db116fd98535afbc7fabf00259545e128f2161c"
+      },
+      {
+        "case": "bd_empty_n513.bin",
+        "round": 3,
+        "version": "CPU_fixture_trial",
+        "us": 50.0,
+        "line": 3,
+        "log_sha256": "a5c2333148a910f1471430d20db116fd98535afbc7fabf00259545e128f2161c"
+      },
+      {
+        "case": "bd_mixed_n259.bin",
+        "round": 3,
+        "version": "CPU_fixture_trial",
+        "us": 50.0,
+        "line": 4,
+        "log_sha256": "a5c2333148a910f1471430d20db116fd98535afbc7fabf00259545e128f2161c"
+      },
+      {
+        "case": "bd_mixed_n513.bin",
+        "round": 3,
+        "version": "CPU_fixture_trial",
+        "us": 111.11111111111111,
+        "line": 5,
+        "log_sha256": "a5c2333148a910f1471430d20db116fd98535afbc7fabf00259545e128f2161c"
+      },
+      {
+        "case": "bd_empty_n259.bin",
+        "round": 4,
+        "version": "CPU_fixture_trial",
+        "us": 50.0,
+        "line": 2,
+        "log_sha256": "f65c98b7a5466f9c2b222f9a1147a6ded56296995617022ef3a6ff9db5eab5dc"
+      },
+      {
+        "case": "bd_empty_n513.bin",
+        "round": 4,
+        "version": "CPU_fixture_trial",
+        "us": 50.0,
+        "line": 3,
+        "log_sha256": "f65c98b7a5466f9c2b222f9a1147a6ded56296995617022ef3a6ff9db5eab5dc"
+      },
+      {
+        "case": "bd_mixed_n259.bin",
+        "round": 4,
+        "version": "CPU_fixture_trial",
+        "us": 50.0,
+        "line": 4,
+        "log_sha256": "f65c98b7a5466f9c2b222f9a1147a6ded56296995617022ef3a6ff9db5eab5dc"
+      },
+      {
+        "case": "bd_mixed_n513.bin",
+        "round": 4,
+        "version": "CPU_fixture_trial",
+        "us": 111.11111111111111,
+        "line": 5,
+        "log_sha256": "f65c98b7a5466f9c2b222f9a1147a6ded56296995617022ef3a6ff9db5eab5dc"
+      },
+      {
+        "case": "bd_empty_n259.bin",
+        "round": 4,
+        "version": "current_control",
+        "us": 100.0,
+        "line": 2,
+        "log_sha256": "7fa21d1978119fe450dcb1a342a642f97ad2169edb5ff7d45fb2ab1b25f6bd3c"
+      },
+      {
+        "case": "bd_empty_n513.bin",
+        "round": 4,
+        "version": "current_control",
+        "us": 100.0,
+        "line": 3,
+        "log_sha256": "7fa21d1978119fe450dcb1a342a642f97ad2169edb5ff7d45fb2ab1b25f6bd3c"
+      },
+      {
+        "case": "bd_mixed_n259.bin",
+        "round": 4,
+        "version": "current_control",
+        "us": 100.0,
+        "line": 4,
+        "log_sha256": "7fa21d1978119fe450dcb1a342a642f97ad2169edb5ff7d45fb2ab1b25f6bd3c"
+      },
+      {
+        "case": "bd_mixed_n513.bin",
+        "round": 4,
+        "version": "current_control",
+        "us": 100.0,
+        "line": 5,
+        "log_sha256": "7fa21d1978119fe450dcb1a342a642f97ad2169edb5ff7d45fb2ab1b25f6bd3c"
+      },
+      {
+        "case": "bd_empty_n259.bin",
+        "round": 5,
+        "version": "current_control",
+        "us": 100.0,
+        "line": 2,
+        "log_sha256": "7bd33da46043b207f0d928881ca9a1c17be62da24e0fb5521c2730abf8e7180e"
+      },
+      {
+        "case": "bd_empty_n513.bin",
+        "round": 5,
+        "version": "current_control",
+        "us": 100.0,
+        "line": 3,
+        "log_sha256": "7bd33da46043b207f0d928881ca9a1c17be62da24e0fb5521c2730abf8e7180e"
+      },
+      {
+        "case": "bd_mixed_n259.bin",
+        "round": 5,
+        "version": "current_control",
+        "us": 100.0,
+        "line": 4,
+        "log_sha256": "7bd33da46043b207f0d928881ca9a1c17be62da24e0fb5521c2730abf8e7180e"
+      },
+      {
+        "case": "bd_mixed_n513.bin",
+        "round": 5,
+        "version": "current_control",
+        "us": 100.0,
+        "line": 5,
+        "log_sha256": "7bd33da46043b207f0d928881ca9a1c17be62da24e0fb5521c2730abf8e7180e"
+      },
+      {
+        "case": "bd_empty_n259.bin",
+        "round": 5,
+        "version": "CPU_fixture_trial",
+        "us": 50.0,
+        "line": 2,
+        "log_sha256": "61d731b247e6753f553a45e80d88142c4609ed57ff887c9a7df8ea8b8277566c"
+      },
+      {
+        "case": "bd_empty_n513.bin",
+        "round": 5,
+        "version": "CPU_fixture_trial",
+        "us": 50.0,
+        "line": 3,
+        "log_sha256": "61d731b247e6753f553a45e80d88142c4609ed57ff887c9a7df8ea8b8277566c"
+      },
+      {
+        "case": "bd_mixed_n259.bin",
+        "round": 5,
+        "version": "CPU_fixture_trial",
+        "us": 50.0,
+        "line": 4,
+        "log_sha256": "61d731b247e6753f553a45e80d88142c4609ed57ff887c9a7df8ea8b8277566c"
+      },
+      {
+        "case": "bd_mixed_n513.bin",
+        "round": 5,
+        "version": "CPU_fixture_trial",
+        "us": 111.11111111111111,
+        "line": 5,
+        "log_sha256": "61d731b247e6753f553a45e80d88142c4609ed57ff887c9a7df8ea8b8277566c"
+      },
+      {
+        "case": "bd_empty_n259.bin",
+        "round": 6,
+        "version": "CPU_fixture_trial",
+        "us": 50.0,
+        "line": 2,
+        "log_sha256": "e53cde1d1ac6e206be019e88960b324ff123563987fa5a39e0e364cae495cd2c"
+      },
+      {
+        "case": "bd_empty_n513.bin",
+        "round": 6,
+        "version": "CPU_fixture_trial",
+        "us": 50.0,
+        "line": 3,
+        "log_sha256": "e53cde1d1ac6e206be019e88960b324ff123563987fa5a39e0e364cae495cd2c"
+      },
+      {
+        "case": "bd_mixed_n259.bin",
+        "round": 6,
+        "version": "CPU_fixture_trial",
+        "us": 50.0,
+        "line": 4,
+        "log_sha256": "e53cde1d1ac6e206be019e88960b324ff123563987fa5a39e0e364cae495cd2c"
+      },
+      {
+        "case": "bd_mixed_n513.bin",
+        "round": 6,
+        "version": "CPU_fixture_trial",
+        "us": 111.11111111111111,
+        "line": 5,
+        "log_sha256": "e53cde1d1ac6e206be019e88960b324ff123563987fa5a39e0e364cae495cd2c"
+      },
+      {
+        "case": "bd_empty_n259.bin",
+        "round": 6,
+        "version": "current_control",
+        "us": 100.0,
+        "line": 2,
+        "log_sha256": "d468264751de2e0f6d4e8b0ee77473a376aa6eab5c70279809127540526ff6dc"
+      },
+      {
+        "case": "bd_empty_n513.bin",
+        "round": 6,
+        "version": "current_control",
+        "us": 100.0,
+        "line": 3,
+        "log_sha256": "d468264751de2e0f6d4e8b0ee77473a376aa6eab5c70279809127540526ff6dc"
+      },
+      {
+        "case": "bd_mixed_n259.bin",
+        "round": 6,
+        "version": "current_control",
+        "us": 100.0,
+        "line": 4,
+        "log_sha256": "d468264751de2e0f6d4e8b0ee77473a376aa6eab5c70279809127540526ff6dc"
+      },
+      {
+        "case": "bd_mixed_n513.bin",
+        "round": 6,
+        "version": "current_control",
+        "us": 100.0,
+        "line": 5,
+        "log_sha256": "d468264751de2e0f6d4e8b0ee77473a376aa6eab5c70279809127540526ff6dc"
+      }
+    ],
+    "promotion": "not automatic; does not modify or replace main frozen results"
+  },
+  "rejected": [
+    {
+      "label": "aux-duplicate-record",
+      "reason": "r01-known-barrier4-current_control: precision row count differs"
+    },
+    {
+      "label": "aux-iters50",
+      "reason": "r01-known-barrier4-current_control: iters differ"
+    },
+    {
+      "label": "aux-missing-case",
+      "reason": "r01-known-barrier4-current_control: precision row count differs"
+    },
+    {
+      "label": "aux-missing-exit",
+      "reason": "aux missing/extra triplet"
+    },
+    {
+      "label": "aux-binary-SHA",
+      "reason": "missing/mismatched frozen bytes: versions/current_control/precision_bench-build/precision_bench available=['/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/selftests/final-aux-cpu-proof-20261005-01/mirror/versions/current_control/precision_bench-build/precision_bench']"
+    },
+    {
+      "label": "aux-data-SHA",
+      "reason": "aux dataset/provenance SHA differs: barrier-diagnostics/bd_empty_n259.bin"
+    },
+    {
+      "label": "export-missing-raw",
+      "reason": "missing/extra raw queue artifact: .exit"
+    },
+    {
+      "label": "export-binary-SHA",
+      "reason": "missing/mismatched frozen bytes: versions/current_control/precision_bench-build/precision_bench available=['/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/selftests/final-aux-cpu-proof-20261005-01/mirror/versions/current_control/precision_bench-build/precision_bench']"
+    },
+    {
+      "label": "export-output-exclusive",
+      "reason": "refuse existing archive output"
+    }
+  ],
+  "limitations": [
+    "CPU fixture uses nonexecuted fake binaries and synthetic core/timing; no GPU correctness or speed claim."
+  ]
+}

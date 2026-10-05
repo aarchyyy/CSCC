@@ -1,0 +1,251 @@
+{
+  "status": "complete_default_retained",
+  "frozen_utc": "2026-10-05T07:08:19.713344+00:00",
+  "promotion": false,
+  "formal_source_sha256": "55363c42e20443d10f9149dcfa4ae9ca79e28146dcd4e721db1bb4cfdd1b64a0",
+  "formal_CMake_sha256": "16854971592e6722b1649be6b0289bb1d16dc45b116767b82a87d232ab62bd1a",
+  "candidate": "numeric_long_stage_p8_shortfast",
+  "candidate_sha256": "9029ad106390e253887aac1dd1c2ea5b009f6d3a33983e78df267a8eca643d60",
+  "primary": {
+    "panel": "public-fixed",
+    "scope": "precision_event_batch",
+    "cases": 6,
+    "geomean_of_case_median_paired_speedups": 0.9964600538570328,
+    "geomean_of_ratios_of_median_latencies": 0.997574931163883,
+    "paired_round_geomeans": {
+      "raw": [
+        0.9959410769934745,
+        0.9169802369612156,
+        0.9932984062386269,
+        0.9980281897783254,
+        1.000943184570649,
+        1.0003893914602258
+      ],
+      "median": 0.9969846333858999,
+      "minimum": 0.9169802369612156,
+      "maximum": 1.000943184570649,
+      "mean": 0.9842634143337529,
+      "population_stdev": 0.03020142313903543,
+      "coefficient_of_variation": 0.030684289082794722,
+      "relative_range": 0.08421689241516529
+    },
+    "worst_case_median_paired_speedup": 0.9899796079203844,
+    "worst_single_pair_speedup": 0.6021392528133764,
+    "reproducible_regressions": []
+  },
+  "independent_holdout": {
+    "panel": "holdout12",
+    "scope": "precision_event_batch",
+    "cases": 12,
+    "geomean_of_case_median_paired_speedups": 1.0666501977631846,
+    "geomean_of_ratios_of_median_latencies": 1.0665991134202077,
+    "paired_round_geomeans": {
+      "raw": [
+        1.0665938814677223,
+        1.0696249568625564,
+        1.06436505884732,
+        1.06636770503241,
+        1.068777298696092,
+        1.0654781017649282
+      ],
+      "median": 1.0664807932500662,
+      "minimum": 1.06436505884732,
+      "maximum": 1.0696249568625564,
+      "mean": 1.0668678337785047,
+      "population_stdev": 0.0018151308506132128,
+      "coefficient_of_variation": 0.0017013643050654173,
+      "relative_range": 0.004932013823903146
+    },
+    "worst_case_median_paired_speedup": 0.9648683517862544,
+    "worst_single_pair_speedup": 0.9572301258055086,
+    "reproducible_regressions": []
+  },
+  "secondary_shared_holdout": {
+    "panel": "secondary-shared12",
+    "scope": "precision_event_batch",
+    "cases": 12,
+    "geomean_of_case_median_paired_speedups": 1.000318865920729,
+    "geomean_of_ratios_of_median_latencies": 1.0018236373558542,
+    "paired_round_geomeans": {
+      "raw": [
+        1.0041850245751558,
+        0.9939971300475444,
+        1.0021397152913463,
+        0.9989102614951165,
+        0.9975664260791681,
+        1.0056083389921
+      ],
+      "median": 1.0005249883932315,
+      "minimum": 0.9939971300475444,
+      "maximum": 1.0056083389921,
+      "mean": 1.0004011494134053,
+      "population_stdev": 0.0039942669971057485,
+      "coefficient_of_variation": 0.003992665341745983,
+      "relative_range": 0.011605116393147083
+    },
+    "worst_case_median_paired_speedup": 0.9888677634227758,
+    "worst_single_pair_speedup": 0.9565410626481299,
+    "reproducible_regressions": []
+  },
+  "auxiliary_geomean": 0.9548666860375756,
+  "auxiliary_cases": [
+    {
+      "case": "bd_empty_n259.bin",
+      "control_us": [
+        3.27842496336,
+        3.28561989591,
+        3.2696351408999997,
+        3.2816100865599998,
+        3.2776200678199996,
+        3.27602005564
+      ],
+      "candidate_us": [
+        3.4680149983599997,
+        3.47118498757,
+        3.47441993654,
+        3.46163520589,
+        3.47683485597,
+        3.4672149922699997
+      ],
+      "paired_ratios": [
+        0.945331829565427,
+        0.9465412842229695,
+        0.941059284893485,
+        0.9479941967820046,
+        0.9427022575409548,
+        0.9448563365536143
+      ],
+      "median_paired_ratio": 0.9450940830595207,
+      "median_latency_change_percent": 5.809571546859571,
+      "worst_pair_ratio": 0.941059284893485,
+      "pairs_over5pct": 6,
+      "persistent_regression": true
+    },
+    {
+      "case": "bd_empty_n513.bin",
+      "control_us": [
+        3.40643501841,
+        3.3768247813,
+        3.34164500237,
+        3.33841494285,
+        3.3408000599600003,
+        3.3424301073000002
+      ],
+      "candidate_us": [
+        3.52562009357,
+        3.52079002187,
+        8.11845436692,
+        7.75285018608,
+        3.51041997783,
+        3.52319981903
+      ],
+      "paired_ratios": [
+        0.9661945779758377,
+        0.9591099612087813,
+        0.4116109854587705,
+        0.43060485662989073,
+        0.9516810185273468,
+        0.9486916096119212
+      ],
+      "median_paired_ratio": 0.950186314069634,
+      "median_latency_change_percent": 5.242517724446549,
+      "worst_pair_ratio": 0.4116109854587705,
+      "pairs_over5pct": 4,
+      "persistent_regression": true
+    },
+    {
+      "case": "bd_mixed_n259.bin",
+      "control_us": [
+        29.3480101973,
+        29.3632205576,
+        29.0567595512,
+        29.025878757199997,
+        29.131224378899997,
+        29.0047638118
+      ],
+      "candidate_us": [
+        30.006526038100002,
+        30.5111184716,
+        30.4457135499,
+        30.0322007388,
+        30.520990490899997,
+        30.224815011
+      ],
+      "paired_ratios": [
+        0.9780542459342387,
+        0.9623777176484541,
+        0.9543793251413363,
+        0.966491900132384,
+        0.9544652355756814,
+        0.9596341218711851
+      ],
+      "median_paired_ratio": 0.9610059197598196,
+      "median_latency_change_percent": 4.057631637682935,
+      "worst_pair_ratio": 0.9543793251413363,
+      "pairs_over5pct": 0,
+      "persistent_regression": false
+    },
+    {
+      "case": "bd_mixed_n513.bin",
+      "control_us": [
+        27.845613658399998,
+        27.9176253825,
+        27.8343614191,
+        28.006670996500002,
+        27.886264026200003,
+        28.0535593629
+      ],
+      "candidate_us": [
+        28.971331194,
+        28.918974101499998,
+        29.072111472499998,
+        28.9376862347,
+        29.0112048388,
+        28.916776180299998
+      ],
+      "paired_ratios": [
+        0.9611437414435019,
+        0.9653739888736904,
+        0.9574248311970455,
+        0.9678268942910996,
+        0.96122391955623,
+        0.9701482346435258
+      ],
+      "median_paired_ratio": 0.9632989542149601,
+      "median_latency_change_percent": 3.809933107936292,
+      "worst_pair_ratio": 0.9574248311970455,
+      "pairs_over5pct": 0,
+      "persistent_regression": false
+    }
+  ],
+  "reason": [
+    "Public paths are unchanged and no stable public gain was demonstrated.",
+    "Fresh holdout benefit is concentrated in one isolated long-row case; other eleven GM0.992773983331 is a coverage diagnostic, not a replacement primary.",
+    "Known short/empty diagnostics reproduce overhead; both empty cases meet predeclared persistent latency-regression flags.",
+    "Dynamic event/instrumented-wall adverse observations are retained; serial-call metric does not erase them.",
+    "Keep numerically safe raw staging as research source without assuming hidden-data proportions."
+  ],
+  "caveat": "No automatic global5pct veto, no guessed official weights, no claim that hardware optimization ceiling is reached.",
+  "source_protected_files": 20,
+  "formal_changed": false,
+  "guard_retuned_after_holdout": false,
+  "evidence": {
+    "final-paired/q01-shortfast-20261005/plan.json": "31811f6e91d14c6a43a36b8108377c468958d4e8092ad89ab61128bb57f5cefc",
+    "final-paired/q01-shortfast-20261005/paired-results.json": "bd8469c2b0432b4b7b4b1888a404f679908e54ab944f9762b54e5d436faa2692",
+    "independent-final-review-local.json": "82cb6aba37e6156d65275c7443ba9729aea0cfe6e2b251993ebae22081adc8a9",
+    "final-paired/q01-shortfast-20261005/actual-q01-link.json": "434539c8dd323dce45a1a50b94d9a80789a8fecf6f440cda6585c47e381d646e",
+    "paired-barrier-diagnostics/q01-barrier6-20261005/plan.json": "d8fea9af38de209015f7cc8c8c4d022817d9f0d5b4e130dec6b4b62fff7f8d32",
+    "paired-barrier-diagnostics/q01-barrier6-20261005/independent-paired-results.json": "827a79f65984df1a0ba88e0fd196c934cd8361b44fbb175adcbe93fc47bae583",
+    "tools/audit_final_independent.py": "c3300703c0b11921dfdca6e1caa1d1c76e4ffcc869ba51e6deba5dc95f7a30b7",
+    "tools/audit_barrier_completed.py": "aebf1fed3f6e6e0818342f5e55facdfcb20e328f0836546e0ce266dd96aef563",
+    "paired-barrier-diagnostics/q01-barrier6-20261005/independent-paired-results-final.json": "2c4833e298e1ffc13b0d9436f27f819c4116a458861fac0e53e1e8f0558dffae",
+    "acceptance-review-independent.md": "968d95c14dbf4a919035b69f141d622e5442b554fbbcd0e7469563f9871750bd"
+  },
+  "limitations": [
+    "Official hidden distribution and score are unknown.",
+    "Other hardware and optional fused-mask are not validated.",
+    "Empty513 has two strongly adverse raw pairs; their cause is not established.",
+    "Reports must distinguish the older p4-to-formal qualification from formal-to-longstage q01."
+  ],
+  "final_tool_review": "Final adapter adds strict auxiliary completion checks; 52 CPU fault rejections. All48 actual values and case ratios exactly match first CPU recomputation; no GPU/source/guard/raw change. Earlier decision snapshot retained."
+}

@@ -1,0 +1,17 @@
+PASS checker_selftest: correct/global-tolerance accepted; wrong/NaN/Inf/unwritten/both-guards rejected
+DEVICE name=Z200SM_80 warpSize=64 seed=1397771597 atol=0.001 rtol=0.0001
+PASS case=order_loss_n127.bin M=9 K=1 N=127 nnz=16408 max_error=0 tolerance=0.0013
+PASS case=order_loss_n128.bin M=9 K=1 N=128 nnz=16408 max_error=0 tolerance=0.0013
+PASS case=order_loss_n256.bin M=9 K=1 N=256 nnz=16408 max_error=0 tolerance=0.0013
+PASS case=order_loss_n257.bin M=9 K=1 N=257 nnz=16408 max_error=0 tolerance=0.0013
+PASS case=order_loss_n260.bin M=9 K=1 N=260 nnz=16408 max_error=0 tolerance=0.0013
+PASS case=order_loss_n512.bin M=9 K=1 N=512 nnz=16408 max_error=0 tolerance=0.0013
+PASS case=order_loss_n777.bin M=9 K=1 N=777 nnz=16408 max_error=0 tolerance=0.0013
+PASS case=order_overflow_n127.bin M=9 K=1 N=127 nnz=16408 max_error=0 tolerance=0.0013
+PASS case=order_overflow_n128.bin M=9 K=1 N=128 nnz=16408 max_error=0 tolerance=0.0013
+PASS case=order_overflow_n256.bin M=9 K=1 N=256 nnz=16408 max_error=0 tolerance=0.0013
+PASS case=order_overflow_n257.bin M=9 K=1 N=257 nnz=16408 max_error=0 tolerance=0.0013
+PASS case=order_overflow_n260.bin M=9 K=1 N=260 nnz=16408 max_error=0 tolerance=0.0013
+PASS case=order_overflow_n512.bin M=9 K=1 N=512 nnz=16408 max_error=0 tolerance=0.0013
+PASS case=order_overflow_n777.bin M=9 K=1 N=777 nnz=16408 max_error=0 tolerance=0.0013
+VALIDATION_PASS static_cases=14 dynamic_frames=0 default_suite=0

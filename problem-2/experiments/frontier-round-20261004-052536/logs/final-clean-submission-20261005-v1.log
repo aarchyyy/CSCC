@@ -1,0 +1,28 @@
+** WARNING: connection is not using a post-quantum key exchange algorithm.
+** This session may be vulnerable to "store now, decrypt later" attacks.
+** The server may need to be upgraded. See https://openssh.com/pq.html
+[DCU] pod: baseline-858b58dd9b-n9vh7
+WAIT_FINAL_CLEAN_LOCK final-paired.lock
+WAIT_FINAL_CLEAN_LOCK gpu.lock
+
+============================ System Management Interface =============================
+======================================================================================
+DCU[0]		: Average Graphics Package Power (W): 24.0
+======================================================================================
+======================================================================================
+DCU[0]		: Temperature (Sensor edge) (C): 47.0
+DCU[0]		: Temperature (Sensor junction) (C): 48.0
+DCU[0]		: Temperature (Sensor mem) (C): 48.0
+======================================================================================
+======================================================================================
+DCU[0]		: DCU use (%): 0.0
+======================================================================================
+=================================== End of SMI Log ===================================
+
+CLEAN_PUBLIC_START
+PUBLIC PASS 18/18; static bench 6 x 200 iterations
+EVIDENCE /root/private_data/cscc-p2-final-submission-20261005-v1/clean-public
+Traceback (most recent call last):
+  File "<stdin>", line 18, in <module>
+AssertionError: clean compile flags differ
+command terminated with exit code 1

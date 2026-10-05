@@ -1,0 +1,14 @@
+
+[case] uniform_50pct  M=1024 K=1024 N=256 nnz=524430 (密度=50.0135%)
+  正确性: PASS  (max_abs_err=8.106232e-06)
+
+[case] extreme_99pct  M=2048 K=2048 N=512 nnz=41994 (密度=1.0012%)
+  正确性: PASS  (max_abs_err=4.768372e-07)
+
+[case] longtail  M=1024 K=1024 N=256 nnz=51849 (密度=4.9447%)
+  正确性: PASS  (max_abs_err=9.536743e-06)
+
+[case] misaligned  M=250 K=130 N=40 nnz=9741 (密度=29.9723%)
+  正确性: PASS  (max_abs_err=4.768372e-07)
+
+正确性汇总: 4/4 通过

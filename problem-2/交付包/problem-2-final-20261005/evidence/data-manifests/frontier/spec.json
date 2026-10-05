@@ -1,0 +1,540 @@
+{
+  "schema_version": 1,
+  "generator_scripts_sha256": {
+    "generate_frontier_data.py": "0d4fd7ba55dc1e11b9582016e6c0f1380934b8c96776cadc733f399dcb7b249b",
+    "data_common.py": "2357fce7e108e34bab8baedefde94f17287bc47ec0bd51971d8d70fffead7951"
+  },
+  "format": "little endian int32 magic/version; int64 M,K,N,nnz; int32 row_ptr,col_idx; fp32 values,B",
+  "rng": "xorshift64* shifts12,25,27 multiplier2685821657736338717; unbiased bounded integer sampling; explicit partial Fisher-Yates",
+  "baseline_sha256": "55363c42e20443d10f9149dcfa4ae9ca79e28146dcd4e721db1bb4cfdd1b64a0",
+  "prior_holdout_policy": "all previously exposed holdouts are regression only",
+  "holdout_policy": "12 fresh cases; generate only, no GPU/latency access until new candidate+guards+timing plan frozen",
+  "cases": [
+    {
+      "id": "ft01_n256_dense",
+      "panel": "tuning",
+      "M": 1024,
+      "K": 1024,
+      "N": 256,
+      "pattern": "uniform",
+      "seed": 6404045101,
+      "parameters": {
+        "degree": 512
+      },
+      "file": "tuning/ft01_n256_dense.bin",
+      "dense_seed": 5499039492,
+      "values_seed": 4654086170,
+      "columns_seed": 6090010824,
+      "milestone": "frontier-2",
+      "holdout_policy": "generate only; selection/guard/timing protocol frozen before GPU or latency access"
+    },
+    {
+      "id": "ft02_n512_dense",
+      "panel": "tuning",
+      "M": 1024,
+      "K": 2048,
+      "N": 512,
+      "pattern": "uniform",
+      "seed": 6404045102,
+      "parameters": {
+        "degree": 205
+      },
+      "file": "tuning/ft02_n512_dense.bin",
+      "dense_seed": 5499039495,
+      "values_seed": 4654086169,
+      "columns_seed": 6090010827,
+      "milestone": "frontier-2",
+      "holdout_policy": "generate only; selection/guard/timing protocol frozen before GPU or latency access"
+    },
+    {
+      "id": "ft03_n256_short",
+      "panel": "tuning",
+      "M": 769,
+      "K": 513,
+      "N": 256,
+      "pattern": "uniform",
+      "seed": 6404045103,
+      "parameters": {
+        "degree": 5
+      },
+      "file": "tuning/ft03_n256_short.bin",
+      "dense_seed": 5499039494,
+      "values_seed": 4654086168,
+      "columns_seed": 6090010826,
+      "milestone": "frontier-2",
+      "holdout_policy": "generate only; selection/guard/timing protocol frozen before GPU or latency access"
+    },
+    {
+      "id": "ft04_n512_short",
+      "panel": "tuning",
+      "M": 1033,
+      "K": 769,
+      "N": 512,
+      "pattern": "uniform",
+      "seed": 6404045104,
+      "parameters": {
+        "degree": 7
+      },
+      "file": "tuning/ft04_n512_short.bin",
+      "dense_seed": 5499039513,
+      "values_seed": 4654086151,
+      "columns_seed": 6090010837,
+      "milestone": "frontier-2",
+      "holdout_policy": "generate only; selection/guard/timing protocol frozen before GPU or latency access"
+    },
+    {
+      "id": "ft05_n768_dense",
+      "panel": "tuning",
+      "M": 513,
+      "K": 1031,
+      "N": 768,
+      "pattern": "uniform",
+      "seed": 6404045105,
+      "parameters": {
+        "degree": 173
+      },
+      "file": "tuning/ft05_n768_dense.bin",
+      "dense_seed": 5499039512,
+      "values_seed": 4654086150,
+      "columns_seed": 6090010836,
+      "milestone": "frontier-2",
+      "holdout_policy": "generate only; selection/guard/timing protocol frozen before GPU or latency access"
+    },
+    {
+      "id": "ft06_n128_dense",
+      "panel": "tuning",
+      "M": 593,
+      "K": 773,
+      "N": 128,
+      "pattern": "uniform",
+      "seed": 6404045106,
+      "parameters": {
+        "degree": 181
+      },
+      "file": "tuning/ft06_n128_dense.bin",
+      "dense_seed": 5499039515,
+      "values_seed": 4654086149,
+      "columns_seed": 6090010839,
+      "milestone": "frontier-2",
+      "holdout_policy": "generate only; selection/guard/timing protocol frozen before GPU or latency access"
+    },
+    {
+      "id": "ft07_n256_multitier",
+      "panel": "tuning",
+      "M": 617,
+      "K": 769,
+      "N": 256,
+      "pattern": "multitier",
+      "seed": 6404045107,
+      "parameters": {},
+      "file": "tuning/ft07_n256_multitier.bin",
+      "dense_seed": 5499039514,
+      "values_seed": 4654086148,
+      "columns_seed": 6090010838,
+      "milestone": "frontier-2",
+      "holdout_policy": "generate only; selection/guard/timing protocol frozen before GPU or latency access"
+    },
+    {
+      "id": "ft08_n63_dense",
+      "panel": "tuning",
+      "M": 523,
+      "K": 601,
+      "N": 63,
+      "pattern": "uniform",
+      "seed": 6404045108,
+      "parameters": {
+        "degree": 157
+      },
+      "file": "tuning/ft08_n63_dense.bin",
+      "dense_seed": 5499039517,
+      "values_seed": 4654086147,
+      "columns_seed": 6090010833,
+      "milestone": "frontier-2",
+      "holdout_policy": "generate only; selection/guard/timing protocol frozen before GPU or latency access"
+    },
+    {
+      "id": "ft09_n257_multitier",
+      "panel": "tuning",
+      "M": 643,
+      "K": 641,
+      "N": 257,
+      "pattern": "multitier",
+      "seed": 6404045109,
+      "parameters": {},
+      "file": "tuning/ft09_n257_multitier.bin",
+      "dense_seed": 5499039516,
+      "values_seed": 4654086146,
+      "columns_seed": 6090010832,
+      "milestone": "frontier-2",
+      "holdout_policy": "generate only; selection/guard/timing protocol frozen before GPU or latency access"
+    },
+    {
+      "id": "ft10_n513_multitier",
+      "panel": "tuning",
+      "M": 557,
+      "K": 769,
+      "N": 513,
+      "pattern": "multitier",
+      "seed": 6404045110,
+      "parameters": {},
+      "file": "tuning/ft10_n513_multitier.bin",
+      "dense_seed": 5499039519,
+      "values_seed": 4654086145,
+      "columns_seed": 6090010835,
+      "milestone": "frontier-2",
+      "holdout_policy": "generate only; selection/guard/timing protocol frozen before GPU or latency access"
+    },
+    {
+      "id": "ft11_n777_isolated",
+      "panel": "tuning",
+      "M": 145,
+      "K": 389,
+      "N": 777,
+      "pattern": "isolated",
+      "seed": 6404045111,
+      "parameters": {
+        "short_degree": 3,
+        "long_degree": 16387
+      },
+      "file": "tuning/ft11_n777_isolated.bin",
+      "dense_seed": 5499039518,
+      "values_seed": 4654086144,
+      "columns_seed": 6090010834,
+      "milestone": "frontier-2",
+      "holdout_policy": "generate only; selection/guard/timing protocol frozen before GPU or latency access"
+    },
+    {
+      "id": "ft12_n256_shared_r8",
+      "panel": "tuning",
+      "M": 520,
+      "K": 769,
+      "N": 256,
+      "pattern": "shared_r8",
+      "seed": 6404045112,
+      "parameters": {
+        "degree": 96,
+        "mode": "exact"
+      },
+      "file": "tuning/ft12_n256_shared_r8.bin",
+      "dense_seed": 5499039505,
+      "values_seed": 4654086159,
+      "columns_seed": 6090010845,
+      "milestone": "frontier-2",
+      "holdout_policy": "generate only; selection/guard/timing protocol frozen before GPU or latency access"
+    },
+    {
+      "id": "ft13_n512_shared_r8",
+      "panel": "tuning",
+      "M": 776,
+      "K": 1031,
+      "N": 512,
+      "pattern": "shared_r8",
+      "seed": 6404045113,
+      "parameters": {
+        "degree": 173,
+        "mode": "exact"
+      },
+      "file": "tuning/ft13_n512_shared_r8.bin",
+      "dense_seed": 5499039504,
+      "values_seed": 4654086158,
+      "columns_seed": 6090010844,
+      "milestone": "frontier-2",
+      "holdout_policy": "generate only; selection/guard/timing protocol frozen before GPU or latency access",
+      "matched_negative": "ft14_n512_prefix4_negative"
+    },
+    {
+      "id": "ft14_n512_prefix4_negative",
+      "panel": "tuning",
+      "M": 776,
+      "K": 1031,
+      "N": 512,
+      "pattern": "shared_r8",
+      "seed": 6404045114,
+      "parameters": {
+        "degree": 173,
+        "mode": "prefix4_fifth_mismatch"
+      },
+      "file": "tuning/ft14_n512_prefix4_negative.bin",
+      "dense_seed": 5499039504,
+      "values_seed": 4654086158,
+      "columns_seed": 6090010844,
+      "milestone": "frontier-2",
+      "holdout_policy": "generate only; selection/guard/timing protocol frozen before GPU or latency access",
+      "matched_positive": "ft13_n512_shared_r8"
+    },
+    {
+      "id": "ft15_n384_shared_duplicates",
+      "panel": "tuning",
+      "M": 257,
+      "K": 389,
+      "N": 384,
+      "pattern": "shared_r8",
+      "seed": 6404045115,
+      "parameters": {
+        "degree": 160,
+        "mode": "duplicate_unsorted"
+      },
+      "file": "tuning/ft15_n384_shared_duplicates.bin",
+      "dense_seed": 5499039506,
+      "values_seed": 4654086156,
+      "columns_seed": 6090010846,
+      "milestone": "frontier-2",
+      "holdout_policy": "generate only; selection/guard/timing protocol frozen before GPU or latency access"
+    },
+    {
+      "id": "ft16_n260_empty_short",
+      "panel": "tuning",
+      "M": 73,
+      "K": 43,
+      "N": 260,
+      "pattern": "mixed_short_empty",
+      "seed": 6404045116,
+      "parameters": {
+        "degrees": [
+          0,
+          1,
+          2,
+          4,
+          5,
+          7,
+          8
+        ]
+      },
+      "file": "tuning/ft16_n260_empty_short.bin",
+      "dense_seed": 5499039509,
+      "values_seed": 4654086155,
+      "columns_seed": 6090010841,
+      "milestone": "frontier-2",
+      "holdout_policy": "generate only; selection/guard/timing protocol frozen before GPU or latency access"
+    },
+    {
+      "id": "fh01_n512_dense",
+      "panel": "holdout",
+      "M": 1697,
+      "K": 1289,
+      "N": 512,
+      "pattern": "uniform",
+      "seed": 9404048201,
+      "parameters": {
+        "degree": 187
+      },
+      "file": "holdout/fh01_n512_dense.bin",
+      "dense_seed": 8773907808,
+      "values_seed": 10071843454,
+      "columns_seed": 9257724588,
+      "milestone": "frontier-2",
+      "holdout_policy": "generate only; selection/guard/timing protocol frozen before GPU or latency access"
+    },
+    {
+      "id": "fh02_n1024_short",
+      "panel": "holdout",
+      "M": 1057,
+      "K": 997,
+      "N": 1024,
+      "pattern": "uniform",
+      "seed": 9404048202,
+      "parameters": {
+        "degree": 13
+      },
+      "file": "holdout/fh02_n1024_short.bin",
+      "dense_seed": 8773907811,
+      "values_seed": 10071843453,
+      "columns_seed": 9257724591,
+      "milestone": "frontier-2",
+      "holdout_policy": "generate only; selection/guard/timing protocol frozen before GPU or latency access"
+    },
+    {
+      "id": "fh03_n192_dense",
+      "panel": "holdout",
+      "M": 811,
+      "K": 887,
+      "N": 192,
+      "pattern": "uniform",
+      "seed": 9404048203,
+      "parameters": {
+        "degree": 203
+      },
+      "file": "holdout/fh03_n192_dense.bin",
+      "dense_seed": 8773907810,
+      "values_seed": 10071843452,
+      "columns_seed": 9257724590,
+      "milestone": "frontier-2",
+      "holdout_policy": "generate only; selection/guard/timing protocol frozen before GPU or latency access"
+    },
+    {
+      "id": "fh04_n256_dense",
+      "panel": "holdout",
+      "M": 1177,
+      "K": 1297,
+      "N": 256,
+      "pattern": "uniform",
+      "seed": 9404048204,
+      "parameters": {
+        "degree": 461
+      },
+      "file": "holdout/fh04_n256_dense.bin",
+      "dense_seed": 8773907813,
+      "values_seed": 10071843451,
+      "columns_seed": 9257724585,
+      "milestone": "frontier-2",
+      "holdout_policy": "generate only; selection/guard/timing protocol frozen before GPU or latency access"
+    },
+    {
+      "id": "fh05_n131_multitier",
+      "panel": "holdout",
+      "M": 683,
+      "K": 919,
+      "N": 131,
+      "pattern": "multitier",
+      "seed": 9404048205,
+      "parameters": {},
+      "file": "holdout/fh05_n131_multitier.bin",
+      "dense_seed": 8773907812,
+      "values_seed": 10071843450,
+      "columns_seed": 9257724584,
+      "milestone": "frontier-2",
+      "holdout_policy": "generate only; selection/guard/timing protocol frozen before GPU or latency access"
+    },
+    {
+      "id": "fh06_n511_dense",
+      "panel": "holdout",
+      "M": 971,
+      "K": 1187,
+      "N": 511,
+      "pattern": "uniform",
+      "seed": 9404048206,
+      "parameters": {
+        "degree": 163
+      },
+      "file": "holdout/fh06_n511_dense.bin",
+      "dense_seed": 8773907815,
+      "values_seed": 10071843449,
+      "columns_seed": 9257724587,
+      "milestone": "frontier-2",
+      "holdout_policy": "generate only; selection/guard/timing protocol frozen before GPU or latency access"
+    },
+    {
+      "id": "fh07_n1027_isolated",
+      "panel": "holdout",
+      "M": 163,
+      "K": 521,
+      "N": 1027,
+      "pattern": "isolated",
+      "seed": 9404048207,
+      "parameters": {
+        "short_degree": 5,
+        "long_degree": 32771
+      },
+      "file": "holdout/fh07_n1027_isolated.bin",
+      "dense_seed": 8773907814,
+      "values_seed": 10071843448,
+      "columns_seed": 9257724586,
+      "milestone": "frontier-2",
+      "holdout_policy": "generate only; selection/guard/timing protocol frozen before GPU or latency access"
+    },
+    {
+      "id": "fh08_n320_shared_r8",
+      "panel": "holdout",
+      "M": 713,
+      "K": 887,
+      "N": 320,
+      "pattern": "shared_r8",
+      "seed": 9404048208,
+      "parameters": {
+        "degree": 145,
+        "mode": "exact"
+      },
+      "file": "holdout/fh08_n320_shared_r8.bin",
+      "dense_seed": 8773907833,
+      "values_seed": 10071843431,
+      "columns_seed": 9257724597,
+      "milestone": "frontier-2",
+      "holdout_policy": "generate only; selection/guard/timing protocol frozen before GPU or latency access"
+    },
+    {
+      "id": "fh09_n768_shared_r8",
+      "panel": "holdout",
+      "M": 901,
+      "K": 941,
+      "N": 768,
+      "pattern": "shared_r8",
+      "seed": 9404048209,
+      "parameters": {
+        "degree": 211,
+        "mode": "exact"
+      },
+      "file": "holdout/fh09_n768_shared_r8.bin",
+      "dense_seed": 8773907832,
+      "values_seed": 10071843430,
+      "columns_seed": 9257724596,
+      "milestone": "frontier-2",
+      "holdout_policy": "generate only; selection/guard/timing protocol frozen before GPU or latency access",
+      "matched_negative": "fh10_n768_prefix4_negative"
+    },
+    {
+      "id": "fh10_n768_prefix4_negative",
+      "panel": "holdout",
+      "M": 901,
+      "K": 941,
+      "N": 768,
+      "pattern": "shared_r8",
+      "seed": 9404048210,
+      "parameters": {
+        "degree": 211,
+        "mode": "prefix4_fifth_mismatch"
+      },
+      "file": "holdout/fh10_n768_prefix4_negative.bin",
+      "dense_seed": 8773907832,
+      "values_seed": 10071843430,
+      "columns_seed": 9257724596,
+      "milestone": "frontier-2",
+      "holdout_policy": "generate only; selection/guard/timing protocol frozen before GPU or latency access",
+      "matched_positive": "fh09_n768_shared_r8"
+    },
+    {
+      "id": "fh11_n512_shared_duplicates",
+      "panel": "holdout",
+      "M": 579,
+      "K": 641,
+      "N": 512,
+      "pattern": "shared_r8",
+      "seed": 9404048211,
+      "parameters": {
+        "degree": 198,
+        "mode": "duplicate_unsorted"
+      },
+      "file": "holdout/fh11_n512_shared_duplicates.bin",
+      "dense_seed": 8773907834,
+      "values_seed": 10071843428,
+      "columns_seed": 9257724598,
+      "milestone": "frontier-2",
+      "holdout_policy": "generate only; selection/guard/timing protocol frozen before GPU or latency access"
+    },
+    {
+      "id": "fh12_n259_empty_short",
+      "panel": "holdout",
+      "M": 131,
+      "K": 67,
+      "N": 259,
+      "pattern": "mixed_short_empty",
+      "seed": 9404048212,
+      "parameters": {
+        "degrees": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          7,
+          11
+        ]
+      },
+      "file": "holdout/fh12_n259_empty_short.bin",
+      "dense_seed": 8773907837,
+      "values_seed": 10071843427,
+      "columns_seed": 9257724593,
+      "milestone": "frontier-2",
+      "holdout_policy": "generate only; selection/guard/timing protocol frozen before GPU or latency access"
+    }
+  ]
+}

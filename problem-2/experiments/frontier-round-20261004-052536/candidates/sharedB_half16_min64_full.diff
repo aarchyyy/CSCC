@@ -1,0 +1,41 @@
+--- sharedB_p16_min64_full.hip
++++ sharedB_half16_min64_full.hip
+@@ -141,7 +141,8 @@
+     const float* __restrict__ val, const float* __restrict__ B,
+     float* __restrict__ C) {
+     constexpr int SparseChunk = 16;
+-    __shared__ float4 shared_dense[SparseChunk][Group];
++    __shared__ float2 shared_dense[SparseChunk][Group];
++    __shared__ int shared_rows[SparseChunk];
+     const size_t first_row = size_t(blockIdx.x) * Rows;
+     const size_t row = first_row + threadIdx.y;
+     const int lane = int(threadIdx.x);
+@@ -255,7 +256,8 @@
+                 const int input_row = ci[reference_begin + offset + sparse_index];
+                 const size_t b = size_t(input_row) * size_t(N) + dense_column;
+                 shared_dense[sparse_index][vector_column] =
+-                    *reinterpret_cast<const float4*>(B + b);
++                    *reinterpret_cast<const float2*>(B + b);
++                if (vector_column == 0) shared_rows[sparse_index] = input_row;
+             }
+         }
+         __syncthreads();
+@@ -263,11 +265,13 @@
+             // An absent CSR term never performs arithmetic, including 0*Inf.
+             for (int q = 0; q < count; ++q) {
+                 const float weight = val[begin + offset + q];
+-                const float4 dense = shared_dense[q][lane];
+-                acc.x += weight * dense.x;
+-                acc.y += weight * dense.y;
+-                acc.z += weight * dense.z;
+-                acc.w += weight * dense.w;
++                const float2 lower = shared_dense[q][lane];
++                const size_t b = size_t(shared_rows[q]) * size_t(N) + j;
++                const float2 upper = *reinterpret_cast<const float2*>(B + b + 2);
++                acc.x += weight * lower.x;
++                acc.y += weight * lower.y;
++                acc.z += weight * upper.x;
++                acc.w += weight * upper.y;
+             }
+         }
+         // Consumers finish before any producer overwrites the shared tile.

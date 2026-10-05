@@ -1,0 +1,9 @@
+{
+  "command": [
+    "dcu-run",
+    "set -euo pipefail\ncd /root/private_data/cscc-p2-frontier-round-20261004-052536\nfor v in sharedB_p32_n128 sharedB_p16_soa_n128 rows16_contiguous dual4_ntC; do bash tools/extract_actual.sh \"$v\"; done\ntar -czf ../cscc-p2-frontier-codegen-s04.tar.gz codegen-actual/precision_bench-sharedB_p32_n128 codegen-actual/precision_bench-sharedB_p16_soa_n128 codegen-actual/precision_bench-rows16_contiguous codegen-actual/precision_bench-dual4_ntC"
+  ],
+  "started_utc": "2026-10-04T10:37:22.104925+00:00",
+  "exit_code": 0,
+  "finished_utc": "2026-10-04T10:37:28.851430+00:00"
+}

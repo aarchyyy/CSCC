@@ -1,0 +1,9 @@
+{
+  "command": [
+    "dcu-run",
+    "set -euo pipefail\ncd /root/private_data/cscc-p2-frontier-round-20261004-052536\npython3 tools/analyze_screen.py --label s07 --output-label s07 --versions current_control sharedB_half16_min64_full sharedB_p8_min64_full composite_half16_stage8 composite_p8shared_stage8 vector4_dynamicLDS8k\nrocm-smi\nbash tools/extract_actual.sh sharedB_half16_min64_full\nbash tools/extract_actual.sh sharedB_p8_min64_full\nbash tools/extract_actual.sh composite_half16_stage8\nbash tools/extract_actual.sh composite_p8shared_stage8\nbash tools/extract_actual.sh vector4_dynamicLDS8k\nbash tools/extract_actual.sh sharedB_p16_min64_full\nbash tools/extract_actual.sh composite_shared64_stage8\ntar -czf /root/private_data/cscc-p2-frontier-evidence-s07-v1.tar.gz logs/*-s07-* screen-analysis-s07.json codegen-actual/precision_bench-sharedB_half16_min64_full codegen-actual/precision_bench-sharedB_p8_min64_full codegen-actual/precision_bench-composite_half16_stage8 codegen-actual/precision_bench-composite_p8shared_stage8 codegen-actual/precision_bench-vector4_dynamicLDS8k codegen-actual/precision_bench-sharedB_p16_min64_full codegen-actual/precision_bench-composite_shared64_stage8"
+  ],
+  "started_utc": "2026-10-04T14:15:54.921678+00:00",
+  "exit_code": 0,
+  "finished_utc": "2026-10-04T14:16:08.640978+00:00"
+}

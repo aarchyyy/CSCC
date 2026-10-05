@@ -1,0 +1,26 @@
+{
+  "id": "r01-dynamic-public8-CPU_fixture_trial",
+  "version": "CPU_fixture_trial",
+  "panel": "dynamic-public8",
+  "kind": "dynamic",
+  "round": 1,
+  "command": [
+    "/CPU_ONLY_FRONTIER_FIXTURE/versions/CPU_fixture_trial/stage3_validate-build/stage3_validate",
+    "--dynamic-dir",
+    "/CPU_ONLY_FRONTIER_FIXTURE/package/数据集/dynamic",
+    "--timing",
+    "--dynamic-repeats",
+    "3"
+  ],
+  "cwd": "/CPU_ONLY_FRONTIER_FIXTURE",
+  "files": [],
+  "expected_cases": 8,
+  "exit_code": 0,
+  "log_sha256": "a542589f8105ca7d8a84f445f37f363cca15200f2ba9c91f557c4f78c0861e63",
+  "environment_overrides": {
+    "LC_ALL": "C",
+    "BENCH_ITERS": "200"
+  },
+  "started_utc": "2026-10-04T00:01:23+00:00",
+  "finished_utc": "2026-10-04T00:01:24+00:00"
+}

@@ -1,0 +1,40 @@
+PASS checker_selftest: correct/global-tolerance accepted; wrong/NaN/Inf/unwritten/both-guards rejected
+FRONTIER_PARTIAL_SPEC_PASS static_cases=40 static_launches=120 dynamic_suites=12 dynamic_frames=96 total_checked_launches=216 seed=1179799636 original_stage3_separate=1 original_frontier324_separate=1 original_frontier312_separate=1
+DEVICE name=HOST STUB warpSize=64 seed=1179799636 atol=0.001 rtol=0.0001
+PASS case=frontier_partial_exact_distinct_degree64_M10_N128 M=10 K=23 N=128 nnz=640 max_error=4.76837158e-07 tolerance=0.00124290953
+PASS case=frontier_partial_exact_distinct_degree65_M10_N128 M=10 K=23 N=128 nnz=650 max_error=5.96046448e-07 tolerance=0.00121302729
+PASS case=frontier_partial_exact_distinct_degree129_M10_N128 M=10 K=23 N=128 nnz=1290 max_error=1.66893005e-06 tolerance=0.00134663301
+PASS case=frontier_partial_exact_distinct_degree64_M11_N128 M=11 K=23 N=128 nnz=704 max_error=5.96046448e-07 tolerance=0.00126385345
+PASS case=frontier_partial_exact_distinct_degree65_M11_N128 M=11 K=23 N=128 nnz=715 max_error=5.96046448e-07 tolerance=0.00120285404
+PASS case=frontier_partial_exact_distinct_degree129_M11_N128 M=11 K=23 N=128 nnz=1419 max_error=1.1920929e-06 tolerance=0.00130568895
+PASS case=frontier_partial_exact_distinct_degree64_M12_N128 M=12 K=23 N=128 nnz=768 max_error=4.76837158e-07 tolerance=0.00124924262
+PASS case=frontier_partial_exact_distinct_degree65_M12_N128 M=12 K=23 N=128 nnz=780 max_error=5.96046448e-07 tolerance=0.00122141998
+PASS case=frontier_partial_exact_distinct_degree129_M12_N128 M=12 K=23 N=128 nnz=1548 max_error=1.1920929e-06 tolerance=0.00135879204
+PASS case=frontier_partial_exact_distinct_degree64_M13_N128 M=13 K=23 N=128 nnz=832 max_error=7.15255737e-07 tolerance=0.00127159538
+PASS case=frontier_partial_exact_distinct_degree65_M13_N128 M=13 K=23 N=128 nnz=845 max_error=7.15255737e-07 tolerance=0.00123751941
+PASS case=frontier_partial_exact_distinct_degree129_M13_N128 M=13 K=23 N=128 nnz=1677 max_error=1.43051147e-06 tolerance=0.00131401548
+PASS case=frontier_partial_exact_distinct_degree64_M14_N128 M=14 K=23 N=128 nnz=896 max_error=4.76837158e-07 tolerance=0.00121182485
+PASS case=frontier_partial_exact_distinct_degree65_M14_N128 M=14 K=23 N=128 nnz=910 max_error=5.96046448e-07 tolerance=0.00130732102
+PASS case=frontier_partial_exact_distinct_degree129_M14_N128 M=14 K=23 N=128 nnz=1806 max_error=1.1920929e-06 tolerance=0.00137118187
+PASS case=frontier_partial_exact_distinct_degree64_M15_N128 M=15 K=23 N=128 nnz=960 max_error=4.76837158e-07 tolerance=0.00126618788
+PASS case=frontier_partial_exact_distinct_degree65_M15_N128 M=15 K=23 N=128 nnz=975 max_error=7.15255737e-07 tolerance=0.00123406396
+PASS case=frontier_partial_exact_distinct_degree129_M15_N128 M=15 K=23 N=128 nnz=1935 max_error=1.1920929e-06 tolerance=0.00140883665
+PASS case=frontier_partial_exact_distinct_degree64_M10_N256 M=10 K=23 N=256 nnz=640 max_error=7.15255737e-07 tolerance=0.00126235614
+PASS case=frontier_partial_exact_distinct_degree65_M10_N256 M=10 K=23 N=256 nnz=650 max_error=6.55651093e-07 tolerance=0.00121984119
+PASS case=frontier_partial_exact_distinct_degree129_M10_N256 M=10 K=23 N=256 nnz=1290 max_error=1.43051147e-06 tolerance=0.00130617411
+PASS case=frontier_partial_exact_distinct_degree64_M11_N256 M=11 K=23 N=256 nnz=704 max_error=7.15255737e-07 tolerance=0.00128131588
+PASS case=frontier_partial_exact_distinct_degree65_M11_N256 M=11 K=23 N=256 nnz=715 max_error=7.15255737e-07 tolerance=0.00127222569
+PASS case=frontier_partial_exact_distinct_degree129_M11_N256 M=11 K=23 N=256 nnz=1419 max_error=1.43051147e-06 tolerance=0.00137026498
+PASS case=frontier_partial_exact_distinct_degree64_M12_N256 M=12 K=23 N=256 nnz=768 max_error=7.15255737e-07 tolerance=0.0012559958
+PASS case=frontier_partial_exact_distinct_degree65_M12_N256 M=12 K=23 N=256 nnz=780 max_error=5.36441803e-07 tolerance=0.00125244792
+PASS case=frontier_partial_exact_distinct_degree129_M12_N256 M=12 K=23 N=256 nnz=1548 max_error=9.53674316e-07 tolerance=0.00143953567
+PASS case=frontier_partial_exact_distinct_degree64_M13_N256 M=13 K=23 N=256 nnz=832 max_error=7.15255737e-07 tolerance=0.00128256381
+PASS case=frontier_partial_exact_distinct_degree65_M13_N256 M=13 K=23 N=256 nnz=845 max_error=5.96046448e-07 tolerance=0.00124771647
+PASS case=frontier_partial_exact_distinct_degree129_M13_N256 M=13 K=23 N=256 nnz=1677 max_error=1.43051147e-06 tolerance=0.00138040264
+PASS case=frontier_partial_exact_distinct_degree64_M14_N256 M=14 K=23 N=256 nnz=896 max_error=4.76837158e-07 tolerance=0.00120982685
+PASS case=frontier_partial_exact_distinct_degree65_M14_N256 M=14 K=23 N=256 nnz=910 max_error=7.15255737e-07 tolerance=0.00122572365
+PASS case=frontier_partial_exact_distinct_degree129_M14_N256 M=14 K=23 N=256 nnz=1806 max_error=1.90734863e-06 tolerance=0.00142286334
+PASS case=frontier_partial_exact_distinct_degree64_M15_N256 M=15 K=23 N=256 nnz=960 max_error=7.15255737e-07 tolerance=0.00124425406
+PASS case=frontier_partial_exact_distinct_degree65_M15_N256 M=15 K=23 N=256 nnz=975 max_error=9.53674316e-07 tolerance=0.00125568779
+PASS case=frontier_partial_exact_distinct_degree129_M15_N256 M=15 K=23 N=256 nnz=1935 max_error=1.31130219e-06 tolerance=0.00128828621
+PASS case=frontier_partial_order_loss16384_M10_N128 M=10 K=1 N=128 nnz=163840 max_error=0 tolerance=0.002

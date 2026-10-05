@@ -1,0 +1,8 @@
+PASS checker_selftest: correct/global-tolerance accepted; wrong/NaN/Inf/unwritten/both-guards rejected
+DEVICE name=Z200SM_80 warpSize=64 seed=1397771597 atol=0.001 rtol=0.0001
+PASS case=bd_empty_n259.bin M=145 K=43 N=259 nnz=0 max_error=0 tolerance=0.001
+PASS case=bd_empty_n513.bin M=145 K=43 N=513 nnz=0 max_error=0 tolerance=0.001
+PASS case=bd_mixed_n259.bin M=145 K=43 N=259 nnz=591 max_error=1.1920929e-07 tolerance=0.00110697119
+PASS case=bd_mixed_n513.bin M=145 K=43 N=513 nnz=591 max_error=1.1920929e-07 tolerance=0.00110697119
+VALIDATION_PASS static_cases=4 dynamic_frames=0 default_suite=0
+VERSION numeric_long_stage_p8_shortfast PANEL known-barrier4 LABEL final-r0 ITERS 200

@@ -1,0 +1,13 @@
+{
+  "version": "numeric_long_stage_p8_emptyfast",
+  "source_sha256": "627f82448729a37dbc6fe020c47c33fb393a6bb96a9ca45290041a0446b02d61",
+  "basis_source_sha256": "dad2f2ced0c0be8cb19e7cd569dd7237e245602e547137a01cfe05c75115fe90",
+  "before_any_timing": true,
+  "holdout_gpu_accessed": false,
+  "actual_change": "CTA whole-empty guard via fresh equal rp[first_row]/rp[min(first_row+Rows,M)], direct all valid C=+0; otherwise original p8 body byte-identical",
+  "why": "S09 known diagnostic originalp8 empty CSR ~11% latency cost; avoid shared length init/CTA barrier only when exact device bookend proof establishes empty work",
+  "guard_generic": "valid nondecreasing CSR, per-call fresh device loads, no pointer/content cache, no shape identity/host input read",
+  "all_threads": "guard inputs CTA uniform on immutable current input; entire CTA returns or continues, invalid M/N never enter divergent block barrier",
+  "numerical": "empty CSR exact output +0; all nonempty CTA original p accumulation, raw fp32 term staging unchanged",
+  "risk": "fixed peak regs/LDS still inherited; bookend loads/branch add cost to nonempty CTAs; measure rather than assume win"
+}

@@ -1,0 +1,871 @@
+{
+  "schema_version": 1,
+  "role": "secondary_sealed_mechanism_holdout",
+  "case_count": 12,
+  "total_bin_bytes": 16115328,
+  "spec_sha256": "e01f6e5d08a2e394f58c53a1b4294ae25d33eb83f089674652e20d42ab449e51",
+  "holdout_state": "sealed_generated_CPU_only_no_candidate_or_latency_access",
+  "holdout_policy": "Secondary sealed mechanism holdout only: no candidate/guard selection or timing access. Report separately; cannot replace or pool into the original 12-case primary holdout.",
+  "byte_metric_boundary": "logical/ideal accounting only; no HBM traffic measurement",
+  "CPU_actual_bin_validation": "PASS",
+  "negative_pairs_actual_byte_proofs": [
+    {
+      "positive": "fs03",
+      "negative": "fs04",
+      "changed_zero_based_term": 4,
+      "actual_changed_ci_terms": 504,
+      "expected_changed_ci_terms": 504,
+      "actual_rp_values_B_bytes_identical": true,
+      "only_nonleader_requested_term_changes": true,
+      "changed_positions_sha256_int64_LE": "8f141e7b8384e4548f0951e333a36c6c591f24883f181a92c7404af8b62fa611"
+    },
+    {
+      "positive": "fs03",
+      "negative": "fs05",
+      "changed_zero_based_term": 140,
+      "actual_changed_ci_terms": 504,
+      "expected_changed_ci_terms": 504,
+      "actual_rp_values_B_bytes_identical": true,
+      "only_nonleader_requested_term_changes": true,
+      "changed_positions_sha256_int64_LE": "14142bd9c51510b56705a5dafa80e8b30a322decf7df2c91e0e3d73dd40ae10a"
+    }
+  ],
+  "cases": [
+    {
+      "id": "fs01",
+      "panel": "secondary_sealed_shared12",
+      "file": "fs01.bin",
+      "M": 337,
+      "K": 769,
+      "N": 128,
+      "pattern": "shared_r8",
+      "parameters": {
+        "degree": 73,
+        "mode": "exact",
+        "row_group": 8
+      },
+      "seed": 10410048301,
+      "columns_seed": 10657166024,
+      "values_seed": 8668510746,
+      "dense_seed": 10033687812,
+      "holdout_policy": "Secondary sealed mechanism holdout only: no candidate/guard selection or timing access. Report separately; cannot replace or pool into the original 12-case primary holdout.",
+      "nnz": 24601,
+      "bytes": 591928,
+      "sha256": "f5661a390c38af651b25de66ab70b4a1ae5926ef1e76ce927706a2b79a448481",
+      "row_ptr_sha256": "e12f0fe3e0afdefc08bec6f583116ed4512a3474bd2cb057064bc4e7f8ec8061",
+      "col_idx_sha256": "095c25aac4f71320e283f454eeea8848b3d7f711a9371aaccba894fb62d75be4",
+      "values_sha256": "ac4f0fa9453ae798881b76f7a80d76367564de17eb36afe1dc0ccfb3e588d921",
+      "B_sha256": "84006209fdb9cdccc049301baf1a69b5686e4fd955302bcd51a145bb75040057",
+      "complete_R8_groups": 42,
+      "partial_R8_group_rows": 1,
+      "duplicate_column_rows": 0,
+      "unsorted_column_rows": 337,
+      "allocated_B_bytes": 393728,
+      "allocated_C_bytes": 172544,
+      "logical_B_bytes": 12595712,
+      "ideal_distinct_B_row_bytes": 390144,
+      "effective_flops": 6297856,
+      "data_only_double_reference_spots": [
+        {
+          "row": 0,
+          "column": 0,
+          "double_reference": 1.5213395627877766
+        },
+        {
+          "row": 0,
+          "column": 127,
+          "double_reference": 0.6434308569475633
+        },
+        {
+          "row": 7,
+          "column": 0,
+          "double_reference": 0.13165038559164002
+        },
+        {
+          "row": 7,
+          "column": 127,
+          "double_reference": 0.4805436195981446
+        },
+        {
+          "row": 336,
+          "column": 0,
+          "double_reference": -1.739674889251555
+        },
+        {
+          "row": 336,
+          "column": 127,
+          "double_reference": 0.34576828224351186
+        }
+      ],
+      "local_actual_bin_CSR_bounds_finite_length_validation": "PASS",
+      "per_row_weight_vectors_distinct_within_each_group": true
+    },
+    {
+      "id": "fs02",
+      "panel": "secondary_sealed_shared12",
+      "file": "fs02.bin",
+      "M": 769,
+      "K": 1291,
+      "N": 256,
+      "pattern": "shared_r8",
+      "parameters": {
+        "degree": 379,
+        "mode": "exact",
+        "row_group": 8
+      },
+      "seed": 10410048302,
+      "columns_seed": 10657166027,
+      "values_seed": 8668510745,
+      "dense_seed": 10033687815,
+      "holdout_policy": "Secondary sealed mechanism holdout only: no candidate/guard selection or timing access. Report separately; cannot replace or pool into the original 12-case primary holdout.",
+      "nnz": 291451,
+      "bytes": 3656712,
+      "sha256": "1ea638cf8203f68f37c79079342ba87f35e06a4d3da35d50fb88dac32384b89e",
+      "row_ptr_sha256": "c477f426bb4d30265ec13b6e21e38a293bad4cb1d508d4df4585574a70904d9d",
+      "col_idx_sha256": "b150c69e47e6a14f2eea53021c7f19fd32c4ef44a4f8e49fd08bba3a9576d063",
+      "values_sha256": "b605bbd77ceafa1c8fa1eeb6d2f907516aef9071d3c9ac08ef484df79c5036a3",
+      "B_sha256": "2eee4a4828a477f47ecafd589e2724b2ce823846173a4146e30251a15b2cd221",
+      "complete_R8_groups": 96,
+      "partial_R8_group_rows": 1,
+      "duplicate_column_rows": 0,
+      "unsorted_column_rows": 769,
+      "allocated_B_bytes": 1321984,
+      "allocated_C_bytes": 787456,
+      "logical_B_bytes": 298445824,
+      "ideal_distinct_B_row_bytes": 1321984,
+      "effective_flops": 149222912,
+      "data_only_double_reference_spots": [
+        {
+          "row": 0,
+          "column": 0,
+          "double_reference": -2.0787587554081703
+        },
+        {
+          "row": 0,
+          "column": 255,
+          "double_reference": 0.42002293703844124
+        },
+        {
+          "row": 7,
+          "column": 0,
+          "double_reference": 4.068830790150343
+        },
+        {
+          "row": 7,
+          "column": 255,
+          "double_reference": 0.3087416317485541
+        },
+        {
+          "row": 768,
+          "column": 0,
+          "double_reference": -2.6928322070170077
+        },
+        {
+          "row": 768,
+          "column": 255,
+          "double_reference": 3.9899223921194023
+        }
+      ],
+      "local_actual_bin_CSR_bounds_finite_length_validation": "PASS",
+      "per_row_weight_vectors_distinct_within_each_group": true
+    },
+    {
+      "id": "fs03",
+      "panel": "secondary_sealed_shared12",
+      "file": "fs03.bin",
+      "M": 577,
+      "K": 941,
+      "N": 256,
+      "pattern": "shared_r8",
+      "parameters": {
+        "degree": 141,
+        "mode": "exact",
+        "row_group": 8
+      },
+      "seed": 10410048303,
+      "columns_seed": 10657166026,
+      "values_seed": 8668510744,
+      "dense_seed": 10033687814,
+      "holdout_policy": "Secondary sealed mechanism holdout only: no candidate/guard selection or timing access. Report separately; cannot replace or pool into the original 12-case primary holdout.",
+      "matched_negatives": [
+        "fs04",
+        "fs05"
+      ],
+      "nnz": 81357,
+      "bytes": 1616792,
+      "sha256": "899dff881473b788cb36015fa6587b75b0aa8fc49e8e0ba022df3be140c96d6f",
+      "row_ptr_sha256": "8932486aa2c236ae0b8d39804fa4cc9b9f76f4dd794da8468de4940c3107b465",
+      "col_idx_sha256": "16ba2bb8a02392c622c903b2fda60cb8a880ba0b18fc237c0608492061a3f369",
+      "values_sha256": "f5cae99e1323dd77d51fd9530e8a131211c05a00e0ea222d631c5bca84db0a8b",
+      "B_sha256": "5814d5419d112307637bcfde752951ccc59de6e0321f9219e4ff8bb2e409c5bb",
+      "complete_R8_groups": 72,
+      "partial_R8_group_rows": 1,
+      "duplicate_column_rows": 0,
+      "unsorted_column_rows": 577,
+      "allocated_B_bytes": 963584,
+      "allocated_C_bytes": 590848,
+      "logical_B_bytes": 83309568,
+      "ideal_distinct_B_row_bytes": 963584,
+      "effective_flops": 41654784,
+      "data_only_double_reference_spots": [
+        {
+          "row": 0,
+          "column": 0,
+          "double_reference": 0.6829561744039053
+        },
+        {
+          "row": 0,
+          "column": 255,
+          "double_reference": -1.690062965653703
+        },
+        {
+          "row": 7,
+          "column": 0,
+          "double_reference": -1.1756794303635103
+        },
+        {
+          "row": 7,
+          "column": 255,
+          "double_reference": 0.38723655332757606
+        },
+        {
+          "row": 576,
+          "column": 0,
+          "double_reference": 0.2612423974818172
+        },
+        {
+          "row": 576,
+          "column": 255,
+          "double_reference": -1.3333567138800906
+        }
+      ],
+      "local_actual_bin_CSR_bounds_finite_length_validation": "PASS",
+      "per_row_weight_vectors_distinct_within_each_group": true
+    },
+    {
+      "id": "fs04",
+      "panel": "secondary_sealed_shared12",
+      "file": "fs04.bin",
+      "M": 577,
+      "K": 941,
+      "N": 256,
+      "pattern": "shared_r8",
+      "parameters": {
+        "degree": 141,
+        "mode": "fifth_negative",
+        "row_group": 8
+      },
+      "seed": 10410048304,
+      "columns_seed": 10657166026,
+      "values_seed": 8668510744,
+      "dense_seed": 10033687814,
+      "holdout_policy": "Secondary sealed mechanism holdout only: no candidate/guard selection or timing access. Report separately; cannot replace or pool into the original 12-case primary holdout.",
+      "matched_positive": "fs03",
+      "changed_zero_based_term": 4,
+      "nnz": 81357,
+      "bytes": 1616792,
+      "sha256": "ca8d83e2e11826eb95d31643e34c57c8debba069b6a1d4763f7c2c4d7f77f4b4",
+      "row_ptr_sha256": "8932486aa2c236ae0b8d39804fa4cc9b9f76f4dd794da8468de4940c3107b465",
+      "col_idx_sha256": "d24d3ede2a4e93b0f16e096f10a601b6fba42a87ddf767d00497236cd7d5128a",
+      "values_sha256": "f5cae99e1323dd77d51fd9530e8a131211c05a00e0ea222d631c5bca84db0a8b",
+      "B_sha256": "5814d5419d112307637bcfde752951ccc59de6e0321f9219e4ff8bb2e409c5bb",
+      "complete_R8_groups": 72,
+      "partial_R8_group_rows": 1,
+      "duplicate_column_rows": 74,
+      "unsorted_column_rows": 577,
+      "allocated_B_bytes": 963584,
+      "allocated_C_bytes": 590848,
+      "logical_B_bytes": 83309568,
+      "ideal_distinct_B_row_bytes": 963584,
+      "effective_flops": 41654784,
+      "data_only_double_reference_spots": [
+        {
+          "row": 0,
+          "column": 0,
+          "double_reference": 0.6829561744039053
+        },
+        {
+          "row": 0,
+          "column": 255,
+          "double_reference": -1.690062965653703
+        },
+        {
+          "row": 7,
+          "column": 0,
+          "double_reference": -1.0660593828187124
+        },
+        {
+          "row": 7,
+          "column": 255,
+          "double_reference": 0.3556228056167227
+        },
+        {
+          "row": 576,
+          "column": 0,
+          "double_reference": 0.2612423974818172
+        },
+        {
+          "row": 576,
+          "column": 255,
+          "double_reference": -1.3333567138800906
+        }
+      ],
+      "local_actual_bin_CSR_bounds_finite_length_validation": "PASS",
+      "per_row_weight_vectors_distinct_within_each_group": true
+    },
+    {
+      "id": "fs05",
+      "panel": "secondary_sealed_shared12",
+      "file": "fs05.bin",
+      "M": 577,
+      "K": 941,
+      "N": 256,
+      "pattern": "shared_r8",
+      "parameters": {
+        "degree": 141,
+        "mode": "last_negative",
+        "row_group": 8
+      },
+      "seed": 10410048305,
+      "columns_seed": 10657166026,
+      "values_seed": 8668510744,
+      "dense_seed": 10033687814,
+      "holdout_policy": "Secondary sealed mechanism holdout only: no candidate/guard selection or timing access. Report separately; cannot replace or pool into the original 12-case primary holdout.",
+      "matched_positive": "fs03",
+      "changed_zero_based_term": 140,
+      "nnz": 81357,
+      "bytes": 1616792,
+      "sha256": "7b9c613e2172a397d9a8b3941ff037a1a4d483bbcaf4a36b4a5ebf553bc4e3c0",
+      "row_ptr_sha256": "8932486aa2c236ae0b8d39804fa4cc9b9f76f4dd794da8468de4940c3107b465",
+      "col_idx_sha256": "fc0f917431324c54ce1d5720aea80d8550c6d92c0fca7811f37f831aa1725551",
+      "values_sha256": "f5cae99e1323dd77d51fd9530e8a131211c05a00e0ea222d631c5bca84db0a8b",
+      "B_sha256": "5814d5419d112307637bcfde752951ccc59de6e0321f9219e4ff8bb2e409c5bb",
+      "complete_R8_groups": 72,
+      "partial_R8_group_rows": 1,
+      "duplicate_column_rows": 65,
+      "unsorted_column_rows": 577,
+      "allocated_B_bytes": 963584,
+      "allocated_C_bytes": 590848,
+      "logical_B_bytes": 83309568,
+      "ideal_distinct_B_row_bytes": 963584,
+      "effective_flops": 41654784,
+      "data_only_double_reference_spots": [
+        {
+          "row": 0,
+          "column": 0,
+          "double_reference": 0.6829561744039053
+        },
+        {
+          "row": 0,
+          "column": 255,
+          "double_reference": -1.690062965653703
+        },
+        {
+          "row": 7,
+          "column": 0,
+          "double_reference": -1.1294154075697174
+        },
+        {
+          "row": 7,
+          "column": 255,
+          "double_reference": 0.4011390633582021
+        },
+        {
+          "row": 576,
+          "column": 0,
+          "double_reference": 0.2612423974818172
+        },
+        {
+          "row": 576,
+          "column": 255,
+          "double_reference": -1.3333567138800906
+        }
+      ],
+      "local_actual_bin_CSR_bounds_finite_length_validation": "PASS",
+      "per_row_weight_vectors_distinct_within_each_group": true
+    },
+    {
+      "id": "fs06",
+      "panel": "secondary_sealed_shared12",
+      "file": "fs06.bin",
+      "M": 513,
+      "K": 881,
+      "N": 256,
+      "pattern": "shared_r8",
+      "parameters": {
+        "degree": 63,
+        "mode": "exact",
+        "row_group": 8
+      },
+      "seed": 10410048306,
+      "columns_seed": 10657166039,
+      "values_seed": 8668510725,
+      "dense_seed": 10033687835,
+      "holdout_policy": "Secondary sealed mechanism holdout only: no candidate/guard selection or timing access. Report separately; cannot replace or pool into the original 12-case primary holdout.",
+      "nnz": 32319,
+      "bytes": 1162792,
+      "sha256": "41504e49b47cdd6a5005d20fa1aafd8a053207430ee979d3b43849a75a1260c7",
+      "row_ptr_sha256": "311d0ddb4bd4627da2060eaddcf5d9f7bed079016bd18f2b26fb29ce60900025",
+      "col_idx_sha256": "450de00eaf19e9d7ace991c9ff2f586193ce374abaa6a4c5fec05a2e81a5fde7",
+      "values_sha256": "13c05c57ab402720ee9938d8a4788b6e3286717b0a994886cfdfd151f4a3380a",
+      "B_sha256": "fcbab91d66c50c162a49beb78ec15fd6e413c5a1d0138349c5ea2fd667ac6fba",
+      "complete_R8_groups": 64,
+      "partial_R8_group_rows": 1,
+      "duplicate_column_rows": 0,
+      "unsorted_column_rows": 513,
+      "allocated_B_bytes": 902144,
+      "allocated_C_bytes": 525312,
+      "logical_B_bytes": 33094656,
+      "ideal_distinct_B_row_bytes": 892928,
+      "effective_flops": 16547328,
+      "data_only_double_reference_spots": [
+        {
+          "row": 0,
+          "column": 0,
+          "double_reference": -0.6541673077942426
+        },
+        {
+          "row": 0,
+          "column": 255,
+          "double_reference": 0.5723733468290356
+        },
+        {
+          "row": 7,
+          "column": 0,
+          "double_reference": 0.1517304851473986
+        },
+        {
+          "row": 7,
+          "column": 255,
+          "double_reference": 1.0629394404722516
+        },
+        {
+          "row": 512,
+          "column": 0,
+          "double_reference": 0.1907987370659868
+        },
+        {
+          "row": 512,
+          "column": 255,
+          "double_reference": -0.8521905386609533
+        }
+      ],
+      "local_actual_bin_CSR_bounds_finite_length_validation": "PASS",
+      "per_row_weight_vectors_distinct_within_each_group": true
+    },
+    {
+      "id": "fs07",
+      "panel": "secondary_sealed_shared12",
+      "file": "fs07.bin",
+      "M": 515,
+      "K": 887,
+      "N": 128,
+      "pattern": "shared_r8",
+      "parameters": {
+        "degree": 64,
+        "mode": "exact",
+        "row_group": 8
+      },
+      "seed": 10410048307,
+      "columns_seed": 10657166038,
+      "values_seed": 8668510724,
+      "dense_seed": 10033687834,
+      "holdout_policy": "Secondary sealed mechanism holdout only: no candidate/guard selection or timing access. Report separately; cannot replace or pool into the original 12-case primary holdout.",
+      "nnz": 32960,
+      "bytes": 719928,
+      "sha256": "ea3ef1c5cc0408c17f592c0348890c7b3f7bd2a385267e099564b4ffbd326365",
+      "row_ptr_sha256": "a984df816dde2001c07ad90cfabb4332d495998fcd38d5a5ca3a79e480847744",
+      "col_idx_sha256": "9c40636a499fac9c2384d11d30fa5472640a47fd81fcd52995d3c3f833b00be2",
+      "values_sha256": "2f38db9d9782dd7075d84f49bc249c513ffda0e10e8f0c51572ae5efe11d74de",
+      "B_sha256": "1962c00c29fd52e5c1f84e9308505662cde92db81a9503a7fcb929b242d9d5fb",
+      "complete_R8_groups": 64,
+      "partial_R8_group_rows": 3,
+      "duplicate_column_rows": 0,
+      "unsorted_column_rows": 515,
+      "allocated_B_bytes": 454144,
+      "allocated_C_bytes": 263680,
+      "logical_B_bytes": 16875520,
+      "ideal_distinct_B_row_bytes": 451072,
+      "effective_flops": 8437760,
+      "data_only_double_reference_spots": [
+        {
+          "row": 0,
+          "column": 0,
+          "double_reference": 0.3612310774989435
+        },
+        {
+          "row": 0,
+          "column": 127,
+          "double_reference": -0.4223189205260746
+        },
+        {
+          "row": 7,
+          "column": 0,
+          "double_reference": -0.4506425748766668
+        },
+        {
+          "row": 7,
+          "column": 127,
+          "double_reference": 0.791997324819361
+        },
+        {
+          "row": 514,
+          "column": 0,
+          "double_reference": 0.5837721486851984
+        },
+        {
+          "row": 514,
+          "column": 127,
+          "double_reference": 0.08795751173248789
+        }
+      ],
+      "local_actual_bin_CSR_bounds_finite_length_validation": "PASS",
+      "per_row_weight_vectors_distinct_within_each_group": true
+    },
+    {
+      "id": "fs08",
+      "panel": "secondary_sealed_shared12",
+      "file": "fs08.bin",
+      "M": 519,
+      "K": 929,
+      "N": 256,
+      "pattern": "shared_r8",
+      "parameters": {
+        "degree": 65,
+        "mode": "exact",
+        "row_group": 8
+      },
+      "seed": 10410048308,
+      "columns_seed": 10657166033,
+      "values_seed": 8668510723,
+      "dense_seed": 10033687837,
+      "holdout_policy": "Secondary sealed mechanism holdout only: no candidate/guard selection or timing access. Report separately; cannot replace or pool into the original 12-case primary holdout.",
+      "nnz": 33735,
+      "bytes": 1223296,
+      "sha256": "3a55c98ce77d76875c2221cd870dcd7f4c252c6d2b8eaf73acc6d50f06e1cad7",
+      "row_ptr_sha256": "c143a37f839ddb43aecf56a7889d0b0ea2a91d81f4a777b5707d2881f0539137",
+      "col_idx_sha256": "05876940703f27b65ec37107ef34c5fba3664bef3f8b58fc57c75bfdef050a6c",
+      "values_sha256": "1f523e5768c28aeb9e7919d36a43f375011919f430dbcdc57b7e764f89441548",
+      "B_sha256": "02bb42c05321766c03b86ac757f55b2f1ab0a8bca83b7a894bcc48bdb1dee38b",
+      "complete_R8_groups": 64,
+      "partial_R8_group_rows": 7,
+      "duplicate_column_rows": 0,
+      "unsorted_column_rows": 519,
+      "allocated_B_bytes": 951296,
+      "allocated_C_bytes": 531456,
+      "logical_B_bytes": 34544640,
+      "ideal_distinct_B_row_bytes": 949248,
+      "effective_flops": 17272320,
+      "data_only_double_reference_spots": [
+        {
+          "row": 0,
+          "column": 0,
+          "double_reference": -0.9546415454167335
+        },
+        {
+          "row": 0,
+          "column": 255,
+          "double_reference": 1.2709017410792551
+        },
+        {
+          "row": 7,
+          "column": 0,
+          "double_reference": -0.4663262673918106
+        },
+        {
+          "row": 7,
+          "column": 255,
+          "double_reference": -0.39852809701073577
+        },
+        {
+          "row": 518,
+          "column": 0,
+          "double_reference": 0.23437457690487892
+        },
+        {
+          "row": 518,
+          "column": 255,
+          "double_reference": 1.0293976097375106
+        }
+      ],
+      "local_actual_bin_CSR_bounds_finite_length_validation": "PASS",
+      "per_row_weight_vectors_distinct_within_each_group": true
+    },
+    {
+      "id": "fs09",
+      "panel": "secondary_sealed_shared12",
+      "file": "fs09.bin",
+      "M": 261,
+      "K": 839,
+      "N": 132,
+      "pattern": "shared_r8",
+      "parameters": {
+        "degree": 173,
+        "mode": "exact",
+        "row_group": 8
+      },
+      "seed": 10410048309,
+      "columns_seed": 10657166032,
+      "values_seed": 8668510722,
+      "dense_seed": 10033687836,
+      "holdout_policy": "Secondary sealed mechanism holdout only: no candidate/guard selection or timing access. Report separately; cannot replace or pool into the original 12-case primary holdout.",
+      "nnz": 45153,
+      "bytes": 805304,
+      "sha256": "777bc620f2c909c315cb20b4560da458a8de39601d7120ecfc163633e0d972c0",
+      "row_ptr_sha256": "ee209c2118d6195c7e4c68a43b6510ec4a05960d4f3920727d7067299aafaadf",
+      "col_idx_sha256": "2c0be046d9aaf73d503426b1b27c626c5d8407891bf1c786af60425ef1e072b7",
+      "values_sha256": "5afb5bcf078875beffa9725c7799b3aeb52d52c646a3b66ab33352acd824c2a3",
+      "B_sha256": "1e04b11720ef556ba5e67ec93cc2d1566422f4921a41fdfe0e469930628396d6",
+      "complete_R8_groups": 32,
+      "partial_R8_group_rows": 5,
+      "duplicate_column_rows": 0,
+      "unsorted_column_rows": 261,
+      "allocated_B_bytes": 442992,
+      "allocated_C_bytes": 137808,
+      "logical_B_bytes": 23840784,
+      "ideal_distinct_B_row_bytes": 442992,
+      "effective_flops": 11920392,
+      "data_only_double_reference_spots": [
+        {
+          "row": 0,
+          "column": 0,
+          "double_reference": 0.28397168590187305
+        },
+        {
+          "row": 0,
+          "column": 131,
+          "double_reference": -0.15648183700857787
+        },
+        {
+          "row": 7,
+          "column": 0,
+          "double_reference": 1.704513274797449
+        },
+        {
+          "row": 7,
+          "column": 131,
+          "double_reference": 0.6873723440065515
+        },
+        {
+          "row": 260,
+          "column": 0,
+          "double_reference": 0.1976693194007944
+        },
+        {
+          "row": 260,
+          "column": 131,
+          "double_reference": 0.88732536907379
+        }
+      ],
+      "local_actual_bin_CSR_bounds_finite_length_validation": "PASS",
+      "per_row_weight_vectors_distinct_within_each_group": true
+    },
+    {
+      "id": "fs10",
+      "panel": "secondary_sealed_shared12",
+      "file": "fs10.bin",
+      "M": 267,
+      "K": 853,
+      "N": 192,
+      "pattern": "shared_r8",
+      "parameters": {
+        "degree": 181,
+        "mode": "exact",
+        "row_group": 8
+      },
+      "seed": 10410048310,
+      "columns_seed": 10657166035,
+      "values_seed": 8668510721,
+      "dense_seed": 10033687839,
+      "holdout_policy": "Secondary sealed mechanism holdout only: no candidate/guard selection or timing access. Report separately; cannot replace or pool into the original 12-case primary holdout.",
+      "nnz": 48327,
+      "bytes": 1042832,
+      "sha256": "0e52ac0f543dd1fb88f4a870be413de6644d42b49c1abb472f7e8a0702ac6f01",
+      "row_ptr_sha256": "1871f8318c856aab5401112444338fa8a41b0721d2acfa8325ee6255652fc0e5",
+      "col_idx_sha256": "c1535599b4c6190491ac74133cf0243a77bb34c2ad95bcb42e9fe4d00da3ca15",
+      "values_sha256": "1acc7e82c166bd13b04a418db896f3c2c18fc453a06702e12ef1f6d62a10a519",
+      "B_sha256": "e536455dd409cef47f278156250b366a3ef0ba88d6fb0c27dcf779a30dcbd45e",
+      "complete_R8_groups": 33,
+      "partial_R8_group_rows": 3,
+      "duplicate_column_rows": 0,
+      "unsorted_column_rows": 267,
+      "allocated_B_bytes": 655104,
+      "allocated_C_bytes": 205056,
+      "logical_B_bytes": 37115136,
+      "ideal_distinct_B_row_bytes": 655104,
+      "effective_flops": 18557568,
+      "data_only_double_reference_spots": [
+        {
+          "row": 0,
+          "column": 0,
+          "double_reference": -1.0279212546904957
+        },
+        {
+          "row": 0,
+          "column": 191,
+          "double_reference": -0.23393325451873082
+        },
+        {
+          "row": 7,
+          "column": 0,
+          "double_reference": 0.2229679214034559
+        },
+        {
+          "row": 7,
+          "column": 191,
+          "double_reference": 1.0536813693155527
+        },
+        {
+          "row": 266,
+          "column": 0,
+          "double_reference": 1.0440840529073736
+        },
+        {
+          "row": 266,
+          "column": 191,
+          "double_reference": 0.5863958794367892
+        }
+      ],
+      "local_actual_bin_CSR_bounds_finite_length_validation": "PASS",
+      "per_row_weight_vectors_distinct_within_each_group": true
+    },
+    {
+      "id": "fs11",
+      "panel": "secondary_sealed_shared12",
+      "file": "fs11.bin",
+      "M": 269,
+      "K": 877,
+      "N": 256,
+      "pattern": "shared_r8",
+      "parameters": {
+        "degree": 198,
+        "mode": "duplicate_unsorted",
+        "row_group": 8
+      },
+      "seed": 10410048311,
+      "columns_seed": 10657166034,
+      "values_seed": 8668510720,
+      "dense_seed": 10033687838,
+      "holdout_policy": "Secondary sealed mechanism holdout only: no candidate/guard selection or timing access. Report separately; cannot replace or pool into the original 12-case primary holdout.",
+      "nnz": 53262,
+      "bytes": 1325264,
+      "sha256": "116830dc1515e98398aac3d14b1dd93cb695aaa019d5d500ac62de491abc5a6c",
+      "row_ptr_sha256": "eafcd6ede092a0ec1065cbd2f2ad552e8f0dd25c2670529daadd0dfe494db641",
+      "col_idx_sha256": "11acab7996cddd9a541bf0f76a9f6c091ee91246d3b26af2d8fcee95596c9797",
+      "values_sha256": "6d150ed4f4cbe4118dae38d017cc6e125168a8964f2474d7ec50d7fb5d37e2f9",
+      "B_sha256": "a1db39d80483c29467eeefc921e57df902b1f7998bfe7bb9aa19b097f9a7dd03",
+      "complete_R8_groups": 33,
+      "partial_R8_group_rows": 5,
+      "duplicate_column_rows": 269,
+      "unsorted_column_rows": 269,
+      "allocated_B_bytes": 898048,
+      "allocated_C_bytes": 275456,
+      "logical_B_bytes": 54540288,
+      "ideal_distinct_B_row_bytes": 885760,
+      "effective_flops": 27270144,
+      "data_only_double_reference_spots": [
+        {
+          "row": 0,
+          "column": 0,
+          "double_reference": 0.3654541988045261
+        },
+        {
+          "row": 0,
+          "column": 255,
+          "double_reference": 0.6993521096086872
+        },
+        {
+          "row": 7,
+          "column": 0,
+          "double_reference": 0.03764016079826785
+        },
+        {
+          "row": 7,
+          "column": 255,
+          "double_reference": -1.096846940332332
+        },
+        {
+          "row": 268,
+          "column": 0,
+          "double_reference": -0.9723084753076029
+        },
+        {
+          "row": 268,
+          "column": 255,
+          "double_reference": 1.569808237644117
+        }
+      ],
+      "local_actual_bin_CSR_bounds_finite_length_validation": "PASS",
+      "per_row_weight_vectors_distinct_within_each_group": true
+    },
+    {
+      "id": "fs12",
+      "panel": "secondary_sealed_shared12",
+      "file": "fs12.bin",
+      "M": 277,
+      "K": 883,
+      "N": 128,
+      "pattern": "shared_r8",
+      "parameters": {
+        "degree": 128,
+        "mode": "exact",
+        "row_group": 8
+      },
+      "seed": 10410048312,
+      "columns_seed": 10657166045,
+      "values_seed": 8668510735,
+      "dense_seed": 10033687825,
+      "holdout_policy": "Secondary sealed mechanism holdout only: no candidate/guard selection or timing access. Report separately; cannot replace or pool into the original 12-case primary holdout.",
+      "nnz": 35456,
+      "bytes": 736896,
+      "sha256": "866058dff06f00cb804f1142a84c6f0ecb6e2118df1b7340358cb44bb0f41aa9",
+      "row_ptr_sha256": "44a256206c47d92e96849fc0fceb89ec66087c719e0d01313bd87987eaac80eb",
+      "col_idx_sha256": "c6bdf1c65f9cc18824e78ee20684f437a40322699317d684b4b2db09ab29a064",
+      "values_sha256": "53a9e06158a16aa57e7922fb8749feffc5200b85aae6057873cb938d39cd466d",
+      "B_sha256": "f1f219d9d2b6e4d10ab5de1235d3b0dcfcae3a40f0f096d46c1783ca97724a41",
+      "complete_R8_groups": 34,
+      "partial_R8_group_rows": 5,
+      "duplicate_column_rows": 0,
+      "unsorted_column_rows": 277,
+      "allocated_B_bytes": 452096,
+      "allocated_C_bytes": 141824,
+      "logical_B_bytes": 18153472,
+      "ideal_distinct_B_row_bytes": 450560,
+      "effective_flops": 9076736,
+      "data_only_double_reference_spots": [
+        {
+          "row": 0,
+          "column": 0,
+          "double_reference": 0.523536292005165
+        },
+        {
+          "row": 0,
+          "column": 127,
+          "double_reference": 0.9770579096443065
+        },
+        {
+          "row": 7,
+          "column": 0,
+          "double_reference": 0.037277965531327235
+        },
+        {
+          "row": 7,
+          "column": 127,
+          "double_reference": 0.6927936665867038
+        },
+        {
+          "row": 276,
+          "column": 0,
+          "double_reference": -1.1840141463965785
+        },
+        {
+          "row": 276,
+          "column": 127,
+          "double_reference": 0.05651907117792454
+        }
+      ],
+      "local_actual_bin_CSR_bounds_finite_length_validation": "PASS",
+      "per_row_weight_vectors_distinct_within_each_group": true
+    }
+  ]
+}

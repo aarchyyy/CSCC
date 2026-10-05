@@ -1,0 +1,9 @@
+{
+  "command": [
+    "dcu-run",
+    "set -euo pipefail\ncd /root/private_data/cscc-p2-frontier-round-20261004-052536\ntest ! -e logs/current_control-s07-original-configure.command.json\npython3 - <<'PY'\nfrom pathlib import Path\nimport hashlib,json,tarfile\narchives = json.loads('{\"cscc-p2-frontier-diagnostic-lds-v2.tar.gz\": \"3035492cc5194ca09c19b13648a480f9de9b121e07a29e771713a693effe1c8b\", \"cscc-p2-frontier-stage-s07-tools-v2.tar.gz\": \"b01d3e75243e3756b89d7c70fa16df8118ed43c5900c6db5b2655b94ff97cae4\", \"cscc-p2-frontier-stage-s07.tar.gz\": \"f95bfb06d976f7d3931090285275bf9cc5922bbf07049d46cea27b43bc597f22\"}')\nfor name, expected in archives.items():\n    path = Path(\"/root/private_data\") / name\n    assert path.is_file() and hashlib.sha256(path.read_bytes()).hexdigest() == expected, name\n    with tarfile.open(path, \"r:gz\") as archive:\n        for member in archive.getmembers():\n            p = Path(member.name)\n            assert not p.is_absolute() and \"..\" not in p.parts, member.name\n            assert member.isfile() and not p.name.startswith(\"._\"), member.name\nprint(\"S07_UPLOAD_SHA_AND_MEMBERS_VERIFIED\")\nPY\ntar -xzf /root/private_data/cscc-p2-frontier-stage-s07.tar.gz\ntar -xzf /root/private_data/cscc-p2-frontier-diagnostic-lds-v2.tar.gz\ntar -xzf /root/private_data/cscc-p2-frontier-stage-s07-tools-v2.tar.gz\nrocm-smi\nps -eo pid,etime,comm\npython3 tools/frontier_screen.py --label s07 current_control sharedB_half16_min64_full sharedB_p8_min64_full composite_half16_stage8 composite_p8shared_stage8 vector4_dynamicLDS8k\npython3 tools/analyze_screen.py --label s07 --output screen-analysis-s07.json\nrocm-smi"
+  ],
+  "started_utc": "2026-10-04T14:03:16.809358+00:00",
+  "exit_code": 1,
+  "finished_utc": "2026-10-04T14:15:01.121753+00:00"
+}

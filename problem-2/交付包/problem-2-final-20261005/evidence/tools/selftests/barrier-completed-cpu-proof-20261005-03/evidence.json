@@ -1,0 +1,252 @@
+{
+  "outcome": "BARRIER_COMPLETED_CPU_FIXTURE_PASS",
+  "exit_code": 0,
+  "command": [
+    "/opt/homebrew/opt/python@3.14/bin/python3.14",
+    "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/selftests/barrier_completed_fixture.py",
+    "--name",
+    "barrier-completed-cpu-proof-20261005-03"
+  ],
+  "GPU_executed": false,
+  "remote_called": false,
+  "new_holdout_performance_read": false,
+  "actual_final_or_diagnostic_GPU_run": false,
+  "production_or_original_fixture_modified": false,
+  "source_sha256": {
+    "tools/audit_final_independent.py": "c3300703c0b11921dfdca6e1caa1d1c76e4ffcc869ba51e6deba5dc95f7a30b7",
+    "tools/paired_barrier_diagnostics.py": "5c962e0d7bf8b9084601e859de97a999d088a4ce4dad8ca9f64ebf9d483ce9f6",
+    "tools/audit_barrier_completed.py": "aebf1fed3f6e6e0818342f5e55facdfcb20e328f0836546e0ce266dd96aef563",
+    "tools/selftests/audit_final_fixture.py": "22b66f179563c14439dedc285dd0c56538f27fb9525ad649e04a5ab4e5bc408f",
+    "tools/selftests/final_aux_fixture.py": "6a9a2f6866765b9840e124a394a72e79537bd6757dfc9448cb4ba2464857d8f9",
+    "tools/selftests/barrier_completed_fixture.py": "56ac459b378caab5d818ba8d7e134c2d7b1220d52d71c6870912b890a3731028"
+  },
+  "copied_source": "audit-final-cpu-proof-20261005-06",
+  "copied_source_evidence_sha256": "c4f678658cf7048f16f4e87029186d5f3c01b0af2556d746b221620b8436fb07",
+  "core_process_triplets": 173,
+  "auxiliary_process_triplets": 14,
+  "auxiliary_values": 48,
+  "auxiliary_cases": 4,
+  "synthetic_geomean": 1.63807251762544,
+  "synthetic_persistent_regression": "bd_mixed_n513.bin",
+  "portable_core": {
+    "frozen_original_core_plan_file": "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/selftests/barrier-completed-cpu-proof-20261005-03/legacy-core/plan.json",
+    "original_path_absent": true,
+    "provided_core_directory": "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/selftests/barrier-completed-cpu-proof-20261005-03/core",
+    "original_aux_plan_bytes_preserved": true
+  },
+  "result_sha256": "2d3f43f2a2e7db8327b5d2f91e63fb584077555747003161a16cbef4c61cfa52",
+  "rejected": [
+    {
+      "label": "header-duplicate-head-tail",
+      "reason": "r01-known-barrier4-current_control: expected one exact VERSION identity at raw log end"
+    },
+    {
+      "label": "header-duplicate-tail-tail",
+      "reason": "r01-known-barrier4-current_control: expected one exact VERSION identity at raw log end"
+    },
+    {
+      "label": "header-missing",
+      "reason": "r01-known-barrier4-current_control: expected one exact VERSION identity at raw log end"
+    },
+    {
+      "label": "header-at-head",
+      "reason": "r01-known-barrier4-current_control: expected one exact VERSION identity at raw log end"
+    },
+    {
+      "label": "header-wrong-version",
+      "reason": "r01-known-barrier4-current_control: expected one exact VERSION identity at raw log end"
+    },
+    {
+      "label": "header-iters50",
+      "reason": "r01-known-barrier4-current_control: expected one exact VERSION identity at raw log end"
+    },
+    {
+      "label": "precision-iters50",
+      "reason": "r01-known-barrier4-current_control: iters differ"
+    },
+    {
+      "label": "precision-missing-case",
+      "reason": "r01-known-barrier4-current_control: precision row count differs"
+    },
+    {
+      "label": "precision-duplicate-case",
+      "reason": "r01-known-barrier4-current_control: precision row count differs"
+    },
+    {
+      "label": "precision-negative-time",
+      "reason": "r01-known-barrier4-current_control: invalid timing"
+    },
+    {
+      "label": "gate-missing-case",
+      "reason": "aux gate case coverage differs"
+    },
+    {
+      "label": "gate-duplicate-case",
+      "reason": "aux gate case coverage differs"
+    },
+    {
+      "label": "gate-wrong-summary",
+      "reason": "r00-known-barrier4-current_control: validation counts differ"
+    },
+    {
+      "label": "gate-wrong-dimensions",
+      "reason": "aux gate dimensions differ from bytes"
+    },
+    {
+      "label": "metadata-id",
+      "reason": "r01-known-barrier4-current_control: metadata differs: id"
+    },
+    {
+      "label": "metadata-version",
+      "reason": "r01-known-barrier4-current_control: metadata differs: version"
+    },
+    {
+      "label": "metadata-panel",
+      "reason": "r01-known-barrier4-current_control: metadata differs: panel"
+    },
+    {
+      "label": "metadata-kind",
+      "reason": "r01-known-barrier4-current_control: metadata differs: kind"
+    },
+    {
+      "label": "metadata-round",
+      "reason": "r01-known-barrier4-current_control: metadata differs: round"
+    },
+    {
+      "label": "metadata-cwd",
+      "reason": "r01-known-barrier4-current_control: metadata differs: cwd"
+    },
+    {
+      "label": "metadata-files",
+      "reason": "r01-known-barrier4-current_control: metadata differs: files"
+    },
+    {
+      "label": "metadata-expected_cases",
+      "reason": "r01-known-barrier4-current_control: metadata differs: expected_cases"
+    },
+    {
+      "label": "metadata-source_sha256",
+      "reason": "r01-known-barrier4-current_control: source receipt differs"
+    },
+    {
+      "label": "metadata-binary_sha256",
+      "reason": "r01-known-barrier4-current_control: binary receipt differs"
+    },
+    {
+      "label": "metadata-exit_code",
+      "reason": "r01-known-barrier4-current_control: log SHA/exit mismatch"
+    },
+    {
+      "label": "metadata-log_sha256",
+      "reason": "r01-known-barrier4-current_control: log SHA/exit mismatch"
+    },
+    {
+      "label": "metadata-environment_overrides",
+      "reason": "r01-known-barrier4-current_control: environment differs"
+    },
+    {
+      "label": "metadata-argv",
+      "reason": "r01-known-barrier4-current_control: metadata differs: command"
+    },
+    {
+      "label": "metadata-reversed-time",
+      "reason": "r01-known-barrier4-current_control: timestamps invalid"
+    },
+    {
+      "label": "aux-exit-nonzero",
+      "reason": "r01-known-barrier4-current_control: exit missing/failed"
+    },
+    {
+      "label": "aux-log-SHA",
+      "reason": "r01-known-barrier4-current_control: log SHA/exit mismatch"
+    },
+    {
+      "label": "aux-missing-triplet-.log",
+      "reason": "aux missing/extra triplet: .log"
+    },
+    {
+      "label": "aux-extra-triplet-.log",
+      "reason": "aux missing/extra triplet: .log"
+    },
+    {
+      "label": "aux-missing-triplet-.exit",
+      "reason": "aux missing/extra triplet: .exit"
+    },
+    {
+      "label": "aux-extra-triplet-.exit",
+      "reason": "aux missing/extra triplet: .exit"
+    },
+    {
+      "label": "aux-missing-triplet-.command.json",
+      "reason": "aux missing/extra triplet: .command.json"
+    },
+    {
+      "label": "aux-extra-triplet-.command.json",
+      "reason": "aux missing/extra triplet: .command.json"
+    },
+    {
+      "label": "aux-core-plan-SHA",
+      "reason": "provided core plan SHA differs"
+    },
+    {
+      "label": "aux-iters50",
+      "reason": "aux candidate/protocol differs"
+    },
+    {
+      "label": "aux-source-binding",
+      "reason": "aux/core source SHA differs"
+    },
+    {
+      "label": "aux-binary-binding",
+      "reason": "aux target snapshots differ from core"
+    },
+    {
+      "label": "aux-argv",
+      "reason": "aux frozen command/file/ABBA order differs"
+    },
+    {
+      "label": "aux-ABBA-order",
+      "reason": "aux frozen command/file/ABBA order differs"
+    },
+    {
+      "label": "core-plan-byte-SHA",
+      "reason": "provided core plan SHA differs"
+    },
+    {
+      "label": "core-missing-triplet-.log",
+      "reason": "raw triplet missing/extra task artifact: .log"
+    },
+    {
+      "label": "core-missing-triplet-.exit",
+      "reason": "raw triplet missing/extra task artifact: .exit"
+    },
+    {
+      "label": "core-missing-triplet-.command.json",
+      "reason": "raw triplet missing/extra task artifact: .command.json"
+    },
+    {
+      "label": "core-missing-state",
+      "reason": "raw triplet missing/extra task artifact: .exit"
+    },
+    {
+      "label": "core-binary-byte-SHA",
+      "reason": "missing/mismatched frozen bytes: versions/current_control/precision_bench-build/precision_bench available=['/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/selftests/barrier-completed-cpu-proof-20261005-03/mirror/versions/current_control/precision_bench-build/precision_bench']"
+    },
+    {
+      "label": "core-data-byte-SHA",
+      "reason": "missing/mismatched frozen bytes: data/holdout/CPU_holdout12_3.bin available=['/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/selftests/barrier-completed-cpu-proof-20261005-03/mirror/data/holdout/CPU_holdout12_3.bin']"
+    },
+    {
+      "label": "aux-damaged-data-manifest-binding",
+      "reason": "aux dataset SHA manifest binding differs"
+    },
+    {
+      "label": "core-semantic-iters50-refreshed-SHA",
+      "reason": "r01-public-fixed-current_control: iters differ"
+    }
+  ],
+  "limitations": [
+    "Synthetic timing and nonexecuted fake core binaries prove CPU validation only.",
+    "Already exposed barrier input bytes are copied; no sealed GPU performance is read."
+  ]
+}

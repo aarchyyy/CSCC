@@ -1,0 +1,16 @@
+VERSION p4_control PANEL holdout12-gate LABEL final-r0 ITERS 200
+PASS checker_selftest: correct/global-tolerance accepted; wrong/NaN/Inf/unwritten/both-guards rejected
+DEVICE name=Z200SM_80 warpSize=64 seed=1397771597 atol=0.001 rtol=0.0001
+PASS case=mh01_n24_short.bin M=863 K=467 N=24 nnz=4315 max_error=5.96046448e-08 tolerance=0.00107773941
+PASS case=mh02_n63_dense.bin M=677 K=887 N=63 nnz=100873 max_error=1.66893005e-06 tolerance=0.00145338469
+PASS case=mh03_n96_block.bin M=713 K=941 N=96 nnz=113840 max_error=2.86102295e-06 tolerance=0.00148829589
+PASS case=mh04_n131_multitier.bin M=941 K=1187 N=131 nnz=72799 max_error=2.0980835e-05 tolerance=0.00233819036
+PASS case=mh05_n192_dense.bin M=757 K=1291 N=192 nnz=159727 max_error=3.09944153e-06 tolerance=0.001508673
+PASS case=mh06_n259_short.bin M=1709 K=1129 N=259 nnz=29053 max_error=2.38418579e-07 tolerance=0.00117419759
+PASS case=mh07_n320_block.bin M=683 K=769 N=320 nnz=181696 max_error=4.05311584e-06 tolerance=0.00172728152
+PASS case=mh08_n511_dense.bin M=1693 K=601 N=511 nnz=265801 max_error=2.62260437e-06 tolerance=0.00154213862
+PASS case=mh09_n640_multitier.bin M=587 K=521 N=640 nnz=45752 max_error=2.38418579e-05 tolerance=0.00252011023
+PASS case=mh10_n769_block.bin M=557 K=521 N=769 nnz=166976 max_error=6.19888306e-06 tolerance=0.00165890322
+PASS case=mh11_n1152_short.bin M=947 K=521 N=1152 nnz=14205 max_error=2.38418579e-07 tolerance=0.00115927999
+PASS case=mh12_n1027_isolated.bin M=157 K=389 N=1027 nnz=13071 max_error=7.82012939e-05 tolerance=0.00393979836
+VALIDATION_PASS static_cases=12 dynamic_frames=0 default_suite=0

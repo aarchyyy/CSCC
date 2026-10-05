@@ -1,0 +1,17 @@
+** WARNING: connection is not using a post-quantum key exchange algorithm.
+** This session may be vulnerable to "store now, decrypt later" attacks.
+** The server may need to be upgraded. See https://openssh.com/pq.html
+[DCU] pod: baseline-858b58dd9b-n9vh7
+Traceback (most recent call last):
+  File "/root/private_data/cscc-p2-frontier-round-20261004-052536/tools/paired_barrier_diagnostics.py", line 189, in <module>
+    if __name__=='__main__':main()
+  File "/root/private_data/cscc-p2-frontier-round-20261004-052536/tools/paired_barrier_diagnostics.py", line 172, in main
+    freeze(ROOT/'final-paired'/args.core_name,args.name,artifact_roots=args.artifact_root);return
+  File "/root/private_data/cscc-p2-frontier-round-20261004-052536/tools/paired_barrier_diagnostics.py", line 34, in freeze
+    audit.verify_frozen_artifacts(core_directory, core, artifact_roots)
+  File "/root/private_data/cscc-p2-frontier-round-20261004-052536/tools/audit_final_independent.py", line 167, in verify_frozen_artifacts
+    ensure(plan["snapshots"][prefix + "测试代码/CMakeLists.txt"] == public_manifest["测试代码/CMakeLists.txt"],
+  File "/root/private_data/cscc-p2-frontier-round-20261004-052536/tools/audit_final_independent.py", line 48, in ensure
+    raise ValueError(message)
+ValueError: original target CMake differs from protected evaluator CMake
+command terminated with exit code 1

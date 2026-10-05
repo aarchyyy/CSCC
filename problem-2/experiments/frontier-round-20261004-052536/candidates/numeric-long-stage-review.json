@@ -1,0 +1,297 @@
+{
+  "schema_version": 1,
+  "created_utc": "2026-10-04T14:06:32.097488+00:00",
+  "scope": "local read-only source + existing known tuning logs/actual ISA; no GPU/remote/holdout performance",
+  "candidate_sha256": "dad2f2ced0c0be8cb19e7cd569dd7237e245602e547137a01cfe05c75115fe90",
+  "control_sha256": "55363c42e20443d10f9149dcfa4ae9ca79e28146dcd4e721db1bb4cfdd1b64a0",
+  "source_diff_rest_identical_ignoring_whitespace_after_removing_added_helpers_and_launch_change": true,
+  "source_checks": [
+    {
+      "topic": "fresh row lengths and 4x second guard",
+      "lines": "60-76,115-127",
+      "status": "no_source_blocker",
+      "finding": "Each invocation reads current valid-row rp; lane0 writes all8 lengths, invalid rows write0, then block barrier. Deterministic top2 guard maximum>=1024 and int64(maximum)>=4*int64(second); ties reject. No content cache/test identity/host copies."
+    },
+    {
+      "topic": "uniform barrier and partial M/N participation",
+      "lines": "129-181",
+      "status": "no_source_blocker",
+      "finding": "Only !stage CTA-uniform return occurs before staging barriers. Normal neighbors do not return after writing; invalid M groups and N tail lanes still perform producers/shuffles/barriers. Selected owner must be valid because positive length>=1024 cannot originate from invalid0."
+    },
+    {
+      "topic": "producer coverage",
+      "lines": "146-176",
+      "status": "no_source_blocker",
+      "finding": "P8 Items==Rows8 covers each weights[k] and dense[q][k][lane] with one producer group. All lanes execute width32 shuffle; invalid terms/columns receive0 and are never arithmetically consumed. Two barriers separate production/consumption/overwrite."
+    },
+    {
+      "topic": "original p and FP32 bits",
+      "lines": "145-183",
+      "status": "no_source_blocker",
+      "finding": "Contiguous batches base+0..count-1, count<=8; sole owner serially k0..count-1 accumulates raw fp32 val and B, then base+=count. No partial sums/products, sorting, cross-row weights or changed per-output addition order. Actual compiler numerics still need DCU gate."
+    },
+    {
+      "topic": "int32 bounds and size_t addresses",
+      "lines": "85-100,115-119,139-183",
+      "status": "no_source_blocker_under_valid_CSR",
+      "finding": "Monotone 0<=rp<=INT_MAX makes end-begin/end-base safe; base+lane or base+group issued only when <count, hence<=end-1. Increment count keeps base<=end. M/grid/output/B products cast to size_t; guard multiplication int64 avoids second*4 overflow."
+    },
+    {
+      "topic": "stream and empty input",
+      "lines": "386-414",
+      "status": "no_source_blocker",
+      "finding": "Exactly one launch uses caller stream; no host/device synchronization or allocation/cache inside ns_spmm. M<=0 or N<=0 returns. All-empty positive dimensions take nonstage path and overwrite valid outputs with+0; no absent CSR B read."
+    },
+    {
+      "topic": "ft16 source path attribution",
+      "lines": "394-413",
+      "status": "not_numeric_staging_algorithm_tradeoff",
+      "finding": "ft16 N260 is divisible4 and normal evaluator B/C hipMalloc base pointers are aligned; calls unchanged csr_dual4_p1, not numeric stage. Pure numeric host dispatch/source dual4 and saved actual gfx906 dual4 machine words/resources unchanged. Observed ft16 slowdown remains qualification concern but does not prove staging caused it."
+    }
+  ],
+  "source_declared_stage_LDS_bytes": 8256,
+  "actual_numeric_resource_record": {
+    "vgpr_count": 33,
+    "sgpr_count": 54,
+    "group_segment_fixed_size": 8256,
+    "private_segment_fixed_size": 0,
+    "sgpr_spill_count": 0,
+    "vgpr_spill_count": 0,
+    "wavefront_size": 64
+  },
+  "ft16_dataset": {
+    "M": 73,
+    "K": 43,
+    "N": 260,
+    "nnz": 273,
+    "file": "tuning/ft16_n260_empty_short.bin",
+    "sha256": "16c09758db904d8b61957f2e111fae6dcd2ad0916a68170d155d0d9b4093dbae",
+    "row_stats": {
+      "min": 0,
+      "max": 8,
+      "mean": 3.73972602739726,
+      "median": 4,
+      "p90": 8,
+      "p95": 8,
+      "p99": 8,
+      "empty": 11,
+      "population_stdev": 2.8042404156028877,
+      "multiset_sha256": "d7b6b4c25c4069ab69d28cb5a406c06d9914e2b9c64848f03ce711f919bfca0e"
+    }
+  },
+  "unchanged_dual4_machine_words": [
+    {
+      "path": "codegen-actual/precision_bench-current_control/actual-gfx906-0.disassembly.txt",
+      "file_sha256": "5101afc15ad60ce1e97feee12261b330766c2271f2e7a61dac0fdb6afa978282",
+      "word_count": 237,
+      "machine_word_sha256": "bee60c4569886a3155b4c747a6a42c9a175644e26e1413d26910f0ca2f55c389"
+    },
+    {
+      "path": "codegen-actual/precision_bench-numeric_long_stage_p8/actual-gfx906-0.disassembly.txt",
+      "file_sha256": "48cf31f453ff0404b6e65ccd1c28dc88a3b2c21ab49c9870d23a20232572e7ca",
+      "word_count": 237,
+      "machine_word_sha256": "bee60c4569886a3155b4c747a6a42c9a175644e26e1413d26910f0ca2f55c389"
+    }
+  ],
+  "unchanged_dual4_resources": {
+    "vgpr_count": 31,
+    "sgpr_count": 20,
+    "group_segment_fixed_size": 0,
+    "private_segment_fixed_size": 0,
+    "sgpr_spill_count": 0,
+    "vgpr_spill_count": 0,
+    "wavefront_size": 64
+  },
+  "actual_ISA_resource_source_file": "codegen-review-s03.json",
+  "actual_ISA_resource_source_sha256": "5a47e95e119e6245e153c803a087e130bef9cc99ac1251e4a228e986af7da2fe",
+  "screen_cohorts": [
+    {
+      "label": "s03",
+      "candidate_version": "numeric_long_stage_p8",
+      "scope": "single ordered precision50 process pair; not final balanced independent pairs",
+      "receipt_checks": [
+        {
+          "version": "current_control",
+          "log": "logs/current_control-s03-tuning16-precision50.log",
+          "log_sha256": "7c9e14dfff0923d5e491760abb378100148e495f53b1a786688cbd30cbf0f884",
+          "metadata_sha256": "3c0535c7b64f3161b99b494dc605d0b21d68ff900c54fb8e24338054b01383ac",
+          "source_sha256": "55363c42e20443d10f9149dcfa4ae9ca79e28146dcd4e721db1bb4cfdd1b64a0",
+          "binary_sha256": "954932b1d57e59ba31606891d446ac8a1d496b76ceb88c89f6bb779aafffba07",
+          "exit": 0,
+          "started_utc": "2026-10-04T09:39:21.108332+00:00"
+        },
+        {
+          "version": "numeric_long_stage_p8",
+          "log": "logs/numeric_long_stage_p8-s03-tuning16-precision50.log",
+          "log_sha256": "0fbbe9a3b69bf187f161a8a4110c91488603c6bd3640bedafeb90d670a2e347b",
+          "metadata_sha256": "c43e11605f4d1e91cff4ed21dfec38e9bf547be27c8086b9cad8b5497f82d3f9",
+          "source_sha256": "dad2f2ced0c0be8cb19e7cd569dd7237e245602e547137a01cfe05c75115fe90",
+          "binary_sha256": "08f4a58e7bc3592cab3fdae7e4e0dd361f5529336a06b8875b12d9978558e600",
+          "exit": 0,
+          "started_utc": "2026-10-04T09:47:44.657588+00:00"
+        }
+      ],
+      "cases": {
+        "ft16_n260_empty_short.bin": {
+          "path": "/root/private_data/cscc-p2-frontier-round-20261004-052536/data/tuning/ft16_n260_empty_short.bin",
+          "control_ms": 0.00722239958122,
+          "candidate_ms": 0.00794557947665,
+          "paired_screen_speedup": 0.9089833664674504,
+          "latency_change_percent": 10.013014196977466
+        },
+        "ft11_n777_isolated.bin": {
+          "path": "/root/private_data/cscc-p2-frontier-round-20261004-052536/data/tuning/ft11_n777_isolated.bin",
+          "control_ms": 35.780418396,
+          "candidate_ms": 14.1829719543,
+          "paired_screen_speedup": 2.522772978138202,
+          "latency_change_percent": -60.361078516942236
+        }
+      }
+    },
+    {
+      "label": "s04",
+      "candidate_version": "numeric_long_stage_p8",
+      "scope": "single ordered precision50 process pair; not final balanced independent pairs",
+      "receipt_checks": [
+        {
+          "version": "current_control",
+          "log": "logs/current_control-s04-tuning16-precision50.log",
+          "log_sha256": "c024f0aa1e0ca4ad71b3945768a7f0a4a5c7050dde01279e4e214b573f84a66d",
+          "metadata_sha256": "effd7d1f004fd665e96b426eba14788be8a3035abc8457d5a16038a0ab513be8",
+          "source_sha256": "55363c42e20443d10f9149dcfa4ae9ca79e28146dcd4e721db1bb4cfdd1b64a0",
+          "binary_sha256": "954932b1d57e59ba31606891d446ac8a1d496b76ceb88c89f6bb779aafffba07",
+          "exit": 0,
+          "started_utc": "2026-10-04T10:06:28.327475+00:00"
+        },
+        {
+          "version": "numeric_long_stage_p8",
+          "log": "logs/numeric_long_stage_p8-s04-tuning16-precision50.log",
+          "log_sha256": "29aeb999a5e6f7f45bb8e3565d16dae3a73c25d896266ea38bb6804badbeea7d",
+          "metadata_sha256": "ac9bea4ce51b3ecda94ff2e964b43a0810df9d2da6b22d44fb81b70ed0c3a1c3",
+          "source_sha256": "dad2f2ced0c0be8cb19e7cd569dd7237e245602e547137a01cfe05c75115fe90",
+          "binary_sha256": "08f4a58e7bc3592cab3fdae7e4e0dd361f5529336a06b8875b12d9978558e600",
+          "exit": 0,
+          "started_utc": "2026-10-04T10:13:24.296315+00:00"
+        }
+      ],
+      "cases": {
+        "ft16_n260_empty_short.bin": {
+          "path": "/root/private_data/cscc-p2-frontier-round-20261004-052536/data/tuning/ft16_n260_empty_short.bin",
+          "control_ms": 0.00721598044038,
+          "candidate_ms": 0.00734720006585,
+          "paired_screen_speedup": 0.982140186153374,
+          "latency_change_percent": 1.8184587188693868
+        },
+        "ft11_n777_isolated.bin": {
+          "path": "/root/private_data/cscc-p2-frontier-round-20261004-052536/data/tuning/ft11_n777_isolated.bin",
+          "control_ms": 35.7958755493,
+          "candidate_ms": 14.1972560883,
+          "paired_screen_speedup": 2.5213235097449207,
+          "latency_change_percent": -60.338290737582945
+        }
+      }
+    },
+    {
+      "label": "s05",
+      "candidate_version": "composite_shared64_stage8",
+      "scope": "single ordered precision50 process pair; not final balanced independent pairs",
+      "receipt_checks": [
+        {
+          "version": "current_control",
+          "log": "logs/current_control-s05-tuning16-precision50.log",
+          "log_sha256": "d5e6395dcd4abfeec02aecc34e6afae42fa73f91845409c2cc3276b67bd94c1c",
+          "metadata_sha256": "c6f6191ad49c4196dc9545aa264286456752151881844e70ab3dd5639625b3f3",
+          "source_sha256": "55363c42e20443d10f9149dcfa4ae9ca79e28146dcd4e721db1bb4cfdd1b64a0",
+          "binary_sha256": "954932b1d57e59ba31606891d446ac8a1d496b76ceb88c89f6bb779aafffba07",
+          "exit": 0,
+          "started_utc": "2026-10-04T10:53:56.676322+00:00"
+        },
+        {
+          "version": "composite_shared64_stage8",
+          "log": "logs/composite_shared64_stage8-s05-tuning16-precision50.log",
+          "log_sha256": "dc3f9983142c06c563d3772337804446cf8d977b22146431de256fcd788bfbf2",
+          "metadata_sha256": "8adf9c30ffdf8c23d6cb2835e5384e203b70ffaba57b821c8de402ab02d87e05",
+          "source_sha256": "ccded5bf8bbe4ae7cbeeaf9fbad2fed4926a8949be2e5db6678b063439b335f6",
+          "binary_sha256": "8d796096050576c008ab81304b702c69d1e4365ea8bbb332e81a716eb235ac19",
+          "exit": 0,
+          "started_utc": "2026-10-04T10:59:16.849097+00:00"
+        }
+      ],
+      "cases": {
+        "ft16_n260_empty_short.bin": {
+          "path": "/root/private_data/cscc-p2-frontier-round-20261004-052536/data/tuning/ft16_n260_empty_short.bin",
+          "control_ms": 0.00734080001712,
+          "candidate_ms": 0.00742720020935,
+          "paired_screen_speedup": 0.9883670575998164,
+          "latency_change_percent": 1.1769860509549535
+        },
+        "ft11_n777_isolated.bin": {
+          "path": "/root/private_data/cscc-p2-frontier-round-20261004-052536/data/tuning/ft11_n777_isolated.bin",
+          "control_ms": 35.8061141968,
+          "candidate_ms": 14.1958055496,
+          "paired_screen_speedup": 2.522302385144246,
+          "latency_change_percent": -60.353682972756985
+        }
+      }
+    },
+    {
+      "label": "s06",
+      "candidate_version": "composite_shared64_stage8",
+      "scope": "single ordered precision50 process pair; not final balanced independent pairs",
+      "receipt_checks": [
+        {
+          "version": "current_control",
+          "log": "logs/current_control-s06-tuning16-precision50.log",
+          "log_sha256": "bded8a22a11e29c72e97eb1ddeb7745c04a6c307a8edb2212c016b99c2f08183",
+          "metadata_sha256": "9084821577e0037a0449b2b61dfc607385c12da1dba2ed715ca9f43a4c0d7ce3",
+          "source_sha256": "55363c42e20443d10f9149dcfa4ae9ca79e28146dcd4e721db1bb4cfdd1b64a0",
+          "binary_sha256": "954932b1d57e59ba31606891d446ac8a1d496b76ceb88c89f6bb779aafffba07",
+          "exit": 0,
+          "started_utc": "2026-10-04T10:59:48.459511+00:00"
+        },
+        {
+          "version": "composite_shared64_stage8",
+          "log": "logs/composite_shared64_stage8-s06-tuning16-precision50.log",
+          "log_sha256": "cf8c86e56680b7c0bf266222ad0ddfba7b55fde9f23cc2a10560a19235d5250b",
+          "metadata_sha256": "e177c5dab4875854fad67202242a49528c05530a4d46d9e687b891d12c3e176a",
+          "source_sha256": "ccded5bf8bbe4ae7cbeeaf9fbad2fed4926a8949be2e5db6678b063439b335f6",
+          "binary_sha256": "8d796096050576c008ab81304b702c69d1e4365ea8bbb332e81a716eb235ac19",
+          "exit": 0,
+          "started_utc": "2026-10-04T11:00:19.629892+00:00"
+        }
+      ],
+      "cases": {
+        "ft16_n260_empty_short.bin": {
+          "path": "/root/private_data/cscc-p2-frontier-round-20261004-052536/data/tuning/ft16_n260_empty_short.bin",
+          "control_ms": 0.00713599985465,
+          "candidate_ms": 0.00741119962186,
+          "paired_screen_speedup": 0.9628670416057511,
+          "latency_change_percent": 3.856499058512086
+        },
+        "ft11_n777_isolated.bin": {
+          "path": "/root/private_data/cscc-p2-frontier-round-20261004-052536/data/tuning/ft11_n777_isolated.bin",
+          "control_ms": 35.7481384277,
+          "candidate_ms": 14.1522636414,
+          "paired_screen_speedup": 2.5259661163409226,
+          "latency_change_percent": -60.411187088741116
+        }
+      }
+    }
+  ],
+  "recommendation": "eligible_to_enter_final_qualification_not_yet_qualified",
+  "reasons": [
+    "No source-level blocker found under valid CSR/interface assumptions.",
+    "Changed odd-wide isolated case ft11 repeats about2.52x in all four available same-cohort observations; no across-cohort ratios used.",
+    "Single ordered50-iteration screening and unchanged dual4 ft16 fluctuations do not settle final correctness/performance."
+  ],
+  "risks": [
+    "All wide scalar-fallback CTAs now pay fresh lengths/top2/initial barrier and fixed8256-byte LDS even if staging predicate false; compiler resource and normal-row overhead can lower performance.",
+    "Normal neighbor work precedes first staging barrier, which can delay the exceptional owner.",
+    "Pure numeric candidate must satisfy frozen final six balanced200-iteration process pairs, all default/dynamic/nondefault-stream/numerical gates and sealed acceptance; S07/new216 not run after Pod disappeared.",
+    "If ft16 or any unchanged path shows frozen reproducible regression flag, retain/report it and investigate; identical source/ISA is not grounds to waive final regression."
+  ],
+  "formal_baseline_modified": false,
+  "GPU_executed": false,
+  "remote_called": false,
+  "holdout_performance_accessed": false
+}

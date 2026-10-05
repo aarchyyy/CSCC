@@ -1,0 +1,61 @@
+{
+  "version": "numeric_long_stage_p8_shortfast",
+  "source_sha256": "9029ad106390e253887aac1dd1c2ea5b009f6d3a33983e78df267a8eca643d60",
+  "prepared_manifest_sha256": "b8443ba58e19a135288b326b341cf44ca7a55946fffab65feb4b53f86673eab4",
+  "targets": {
+    "test_spmm": [
+      "测试代码",
+      "测试代码/build"
+    ],
+    "precision_bench": [
+      "precision_bench-src",
+      "precision_bench-build"
+    ],
+    "stage3_validate": [
+      "stage3_validate-src",
+      "stage3_validate-build"
+    ],
+    "stage3_dynamic_bench": [
+      "stage3_dynamic_bench-src",
+      "stage3_dynamic_bench-build"
+    ],
+    "frontier_validate": [
+      "frontier_validate-src",
+      "frontier_validate-build"
+    ],
+    "frontier_deep_validate": [
+      "frontier_deep_validate-src",
+      "frontier_deep_validate-build"
+    ],
+    "frontier_partial_validate": [
+      "frontier_partial_validate-src",
+      "frontier_partial_validate-build"
+    ],
+    "probe_cold_call": [
+      "cold-src",
+      "cold-build"
+    ]
+  },
+  "all_target_flags_equal": true,
+  "flags": {
+    "HIP_DEFINES": "-D__HIP_ROCclr__=1",
+    "HIP_FLAGS": "-O3 -DNDEBUG -std=gnu++17 --offload-arch=gfx906 --offload-arch=gfx926 --offload-arch=gfx928 --offload-arch=gfx936 -mllvm -amdgpu-early-inline-all=true -mllvm -amdgpu-function-calls=false"
+  },
+  "architectures": [
+    "gfx906",
+    "gfx926",
+    "gfx928",
+    "gfx936"
+  ],
+  "GPU_executed": false,
+  "snapshots": {
+    "versions/numeric_long_stage_p8_shortfast/测试代码/build/test_spmm": "6d77d6d9342c541871c8d78edba5ee0e186d92819c6d0b55982cbb76d40ba035",
+    "versions/numeric_long_stage_p8_shortfast/precision_bench-build/precision_bench": "99f04c40f6f728691129a2ffaf322117e80f6dd9f1e8d167e4eb3819c1b0c63c",
+    "versions/numeric_long_stage_p8_shortfast/stage3_validate-build/stage3_validate": "e3ae5b94167956a199ce18d5e3cc26ae2536713e00136e13e62cd6a7f8e2a320",
+    "versions/numeric_long_stage_p8_shortfast/stage3_dynamic_bench-build/stage3_dynamic_bench": "c3eecb2769e9c195af6f29d6fcad8312c8557bb67e14f955ee3de033c78de161",
+    "versions/numeric_long_stage_p8_shortfast/frontier_validate-build/frontier_validate": "2c64b8555cd2cbe2014418c3a2cda1df63eb32ebdf8f41cec7ac0836a36ba0f4",
+    "versions/numeric_long_stage_p8_shortfast/frontier_deep_validate-build/frontier_deep_validate": "5ea3ef9b7bf2cbface9ae2a3d559d59e3035c3753e567adcfaa8489849868001",
+    "versions/numeric_long_stage_p8_shortfast/frontier_partial_validate-build/frontier_partial_validate": "f08829da4a2f2ae81c45ff8409bd04d79bf6e94727022d10fca10acc78edc65d",
+    "versions/numeric_long_stage_p8_shortfast/cold-build/probe_cold_call": "1e8b4bad2580b6dc6f247b6c7f491b695e9762bfc3ab94831cb4015c539d7dd0"
+  }
+}

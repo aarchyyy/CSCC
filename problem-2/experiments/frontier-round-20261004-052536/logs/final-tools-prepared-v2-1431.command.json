@@ -1,0 +1,9 @@
+{
+  "command": [
+    "dcu-run",
+    "set -euo pipefail\ncd /root/private_data/cscc-p2-frontier-round-20261004-052536\ntar -xzf /root/private_data/cscc-p2-frontier-qualification-tools-v2.tar.gz\npython3 - <<'PY'\nfrom pathlib import Path\nimport hashlib\nr=Path.cwd();old=Path('/root/private_data/cscc-p2-deep-round-20261003-103108')\nfor name,target in [('regression-data',old/'regression-data'),('previous-deep-data',old/'data')]:\n    link=r/name\n    assert target.is_dir()\n    if link.exists() or link.is_symlink():assert link.is_symlink() and link.resolve()==target.resolve()\n    else:link.symlink_to(target)\np=r/'regression-sha256-manifest.json';data=(old/'regression-sha256-manifest.json').read_bytes()\nif p.exists():assert p.read_bytes()==data\nelse:p.write_bytes(data)\nfor name,sha in {\n    'tools/final_paired.py':'530b8f59de1d6c14eed4b50a011d2c26d254baf2d389f48f574c7a40690473c3',\n    'tools/build_final_targets.py':'3d5e4060b0c7928d2e2b1d948c6eb10753464a5fe09a3927e4edb6f92058f858',\n    'validation/frontier_partial_validate.hip':'3aa86ef255d2675f4b89548c0e2c33bb511be4f18a055ad5299127d2c0f3bd66',\n}.items():assert hashlib.sha256((r/name).read_bytes()).hexdigest()==sha,name\nprint('EIGHT_FINAL_TOOLS_SHARED_HOLDOUT_REGRESSION_PREPARED no_GPU_or_selection_or_holdout_performance')\nPY"
+  ],
+  "started_utc": "2026-10-04T14:23:23.999815+00:00",
+  "exit_code": 0,
+  "finished_utc": "2026-10-04T14:23:25.989640+00:00"
+}

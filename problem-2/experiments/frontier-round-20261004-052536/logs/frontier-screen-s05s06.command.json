@@ -1,0 +1,9 @@
+{
+  "command": [
+    "dcu-run",
+    "set -euo pipefail\ncd /root/private_data/cscc-p2-frontier-round-20261004-052536\ncp tools/frontier_screen.py tools/frontier_screen-s04.py\ntar -xzf ../cscc-p2-frontier-stage-s05.tar.gz -C .\npython3 tools/frontier_screen.py --label s05 current_control sharedB_p16_min64 sharedB_p16_min64_full composite_shared64_stage8\npython3 tools/analyze_screen.py --label s05 --output-label s05 --versions current_control sharedB_p16_min64 sharedB_p16_min64_full composite_shared64_stage8\npython3 tools/frontier_screen.py --label s06 current_control composite_shared64_stage8 sharedB_p16_min64_full\npython3 tools/analyze_screen.py --label s06 --output-label s06 --versions current_control composite_shared64_stage8 sharedB_p16_min64_full\ntar -czf ../cscc-p2-frontier-evidence-s05s06.tar.gz logs screen-analysis-s05.json screen-analysis-s06.json"
+  ],
+  "started_utc": "2026-10-04T10:53:18.566242+00:00",
+  "exit_code": 0,
+  "finished_utc": "2026-10-04T11:01:04.840160+00:00"
+}

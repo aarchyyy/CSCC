@@ -1,0 +1,9 @@
+{
+  "command": [
+    "dcu-run",
+    "cd /root/private_data/cscc-p2-frontier-round-20261004-052536 && date -u && rocm-smi --showproductname --showuse --showtemp --showpower && hipconfig --version && cp -n /root/private_data/cscc-p2-frontier-selection-q01-20261005.json selection-q01-before-holdout.json && sha256sum selection-q01-before-holdout.json tools/final_paired.py tools/build_final_targets.py candidates/current_control.hip candidates/numeric_long_stage_p8_shortfast.hip && python3 tools/final_paired.py freeze --selection selection-q01-before-holdout.json --name q01-shortfast-20261005"
+  ],
+  "started_utc": "2026-10-05T05:28:32.981976+00:00",
+  "exit_code": 0,
+  "finished_utc": "2026-10-05T05:28:43.298305+00:00"
+}

@@ -1,0 +1,13 @@
+{
+  "version": "numeric_long_stage_p8_shortfast",
+  "source_sha256": "9029ad106390e253887aac1dd1c2ea5b009f6d3a33983e78df267a8eca643d60",
+  "basis_sha256": "dad2f2ced0c0be8cb19e7cd569dd7237e245602e547137a01cfe05c75115fe90",
+  "before_timing": true,
+  "holdout_accessed": false,
+  "guard_derived_from_existing_algorithm": "CSR nonnegative row lengths; whole CTA sum<1024 proves maximum<1024 so original stage predicate false; threshold is original absolute stage threshold, not fitted to cases",
+  "change": "fresh two CTA bookend rp reads; proven nonstage runs original cooperative normal-row helper without shared-length init/barrier; otherwise entire old p8 body unchanged",
+  "all_threads": "CTA-uniform total branch; early path no CTA barrier, all output lanes of each valid row participate width32 shuffle; invalid M rows no read/write; original staging stillallCTA loopbarriers",
+  "numerical": "no changed arithmetic; original p order and raw fp32 staging",
+  "performance_risk": "fixed LDS8256 and kernel peak resource stillapply; two bookend reads/branch maycost on nonshort groups; actualresource/perf unknown",
+  "primary_and_panels_unchanged": true
+}

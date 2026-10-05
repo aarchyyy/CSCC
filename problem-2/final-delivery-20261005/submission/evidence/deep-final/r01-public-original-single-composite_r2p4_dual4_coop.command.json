@@ -1,0 +1,29 @@
+{
+  "id": "r01-public-original-single-composite_r2p4_dual4_coop",
+  "version": "composite_r2p4_dual4_coop",
+  "panel": "public-original-single",
+  "kind": "original",
+  "round": 1,
+  "command": [
+    "bash",
+    "/root/private_data/cscc-p2-deep-round-20261003-103108/versions/composite_r2p4_dual4_coop/测试代码/run_all.sh"
+  ],
+  "cwd": "/root/private_data/cscc-p2-deep-round-20261003-103108/versions/composite_r2p4_dual4_coop/测试代码",
+  "files": [
+    "/root/private_data/cscc-p2-deep-round-20261003-103108/package/数据集/block_1024x1024x256_d25.bin",
+    "/root/private_data/cscc-p2-deep-round-20261003-103108/package/数据集/extreme_2048x2048x512_d1pct.bin",
+    "/root/private_data/cscc-p2-deep-round-20261003-103108/package/数据集/longtail_1024x1024x256_d5.bin",
+    "/root/private_data/cscc-p2-deep-round-20261003-103108/package/数据集/misaligned_250x130x40_d30.bin",
+    "/root/private_data/cscc-p2-deep-round-20261003-103108/package/数据集/uniform_1024x1024x256_d50.bin",
+    "/root/private_data/cscc-p2-deep-round-20261003-103108/package/数据集/uniform_2048x2048x512_d10.bin"
+  ],
+  "expected_cases": 6,
+  "started_utc": "2026-10-04T04:06:50.114557+00:00",
+  "environment_overrides": {
+    "LC_ALL": "C",
+    "BENCH_ITERS": "200"
+  },
+  "exit_code": 0,
+  "finished_utc": "2026-10-04T04:06:59.398990+00:00",
+  "log_sha256": "2d534374eaf01ee6eac9139c081e918fd72f6ad26b6968e73e522d84598fcd32"
+}

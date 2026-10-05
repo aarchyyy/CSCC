@@ -1,0 +1,9 @@
+{
+  "command": [
+    "dcu-run",
+    "set -euo pipefail\ncd /root/private_data/cscc-p2-frontier-round-20261004-052536\ntar -xzf /root/private_data/cscc-p2-frontier-stage-s07.tar.gz\ntar -xzf /root/private_data/cscc-p2-frontier-diagnostic-lds-v2.tar.gz\ntar -xzf /root/private_data/cscc-p2-frontier-stage-s07-tools-v2.tar.gz\n/opt/dtk/bin/rocm-smi\nps -eo pid,etime,comm\npython3 tools/frontier_screen.py --label s07 current_control sharedB_half16_min64_full sharedB_p8_min64_full composite_half16_stage8 composite_p8shared_stage8 vector4_dynamicLDS8k\npython3 tools/analyze_screen.py --label s07 --output screen-analysis-s07.json\n/opt/dtk/bin/rocm-smi"
+  ],
+  "started_utc": "2026-10-04T13:53:23.822761+00:00",
+  "exit_code": 1,
+  "finished_utc": "2026-10-04T13:53:24.561545+00:00"
+}

@@ -1,0 +1,64 @@
+{
+  "version": "numeric_long_stage_p8_shortfast",
+  "source_sha256": "9029ad106390e253887aac1dd1c2ea5b009f6d3a33983e78df267a8eca643d60",
+  "transformation": "six test_spmm literal strings renamed only; original Release flags/architecture configuration unchanged",
+  "targets": {
+    "test_spmm": [
+      "测试代码",
+      "测试代码/build"
+    ],
+    "precision_bench": [
+      "precision_bench-src",
+      "precision_bench-build"
+    ],
+    "stage3_validate": [
+      "stage3_validate-src",
+      "stage3_validate-build"
+    ],
+    "stage3_dynamic_bench": [
+      "stage3_dynamic_bench-src",
+      "stage3_dynamic_bench-build"
+    ],
+    "frontier_validate": [
+      "frontier_validate-src",
+      "frontier_validate-build"
+    ],
+    "frontier_deep_validate": [
+      "frontier_deep_validate-src",
+      "frontier_deep_validate-build"
+    ],
+    "frontier_partial_validate": [
+      "frontier_partial_validate-src",
+      "frontier_partial_validate-build"
+    ],
+    "probe_cold_call": [
+      "cold-src",
+      "cold-build"
+    ]
+  },
+  "inputs_sha256": {
+    "versions/numeric_long_stage_p8_shortfast/测试代码/solution_template.hip": "9029ad106390e253887aac1dd1c2ea5b009f6d3a33983e78df267a8eca643d60",
+    "versions/numeric_long_stage_p8_shortfast/测试代码/CMakeLists.txt": "16854971592e6722b1649be6b0289bb1d16dc45b116767b82a87d232ab62bd1a",
+    "versions/numeric_long_stage_p8_shortfast/测试代码/ns_spmm.h": "4408483f08a7f928b860cf7d72c9126ba8e6646aa555944fb514d5774262e51d",
+    "versions/numeric_long_stage_p8_shortfast/测试代码/test_spmm.hip": "55836285e19014db9b88190a81b72cb7b712f8646610637ec6b67e330d94c965",
+    "versions/numeric_long_stage_p8_shortfast/测试代码/run_all.sh": "9f78e1efc05e670a8efa37a3eb37a6c899946dc23a06163fc9d3ee153bd51b7b",
+    "validation/b_rotation_diagnostic.hip": "8233223a1699bedd13e09e7535a6092da06fca42aab832cae762386cffe12f11",
+    "validation/counter_calibrate.hip": "0df04746af68cd50e0c4e18c5e4d71435fe66639ca495b85f88f6d0dc9fdcb68",
+    "validation/deep_dynamic_bench.hip": "12058651a2c53b82efc5f2636dfb394e8ad3c4bdb8bdc32972213013ec56c712",
+    "validation/deep_validate.hip": "99b594c9d549c1962ee669713f8baf719acfdd8d26954aa81bd2f57f95699cd6",
+    "validation/dynamic_bench.hip": "e90a024fe148bc2f0484f185ce18719734f73f296c94f8d9cadf19287713c481",
+    "validation/frontier_deep_validate.hip": "849293ba5b65f8d9ecb1178118316c18d0abfa1e433a7fc1c0e7cb5a27e833c2",
+    "validation/frontier_partial_validate.hip": "3aa86ef255d2675f4b89548c0e2c33bb511be4f18a055ad5299127d2c0f3bd66",
+    "validation/frontier_validate.hip": "0632bb121b5e2f35fb2be610adcd32ca3491083cdc698036f310f75133181ebc",
+    "validation/next_validate.hip": "3e1899ea9db26ef47803e84a37dc182092a24286d09b2e93715948ffce9c19fe",
+    "validation/offset_bench.hip": "bd3d53a5b6769ffc06c8ec1da38c6a4c90d98e6e3884065947efe598d57df85a",
+    "validation/precision_bench.hip": "dad269c64c7b1d49dfd4436dddbb90d818f4feff2edcd9f8b751670285ab2153",
+    "validation/probe_cold_call.hip": "7230b5e91ec9ad42f4c35e9cecec872920dd56ded3373cc31fe340c29fbba6a1",
+    "validation/probe_dynamic_first.hip": "1b68c4c6485bd41fed9210438c17f297718d2e97ae17a7e58a2d8f3b97039089",
+    "validation/stage3_dynamic_bench.hip": "b66c147415549703133374fe03a654d49567106f61c947eab2bba63ebb19614e",
+    "validation/stage3_validate.hip": "e9156bfffe730b79849f0a364e1d506e973415b3ec3484be5b19b8d3286c926a"
+  },
+  "preparation_only": true,
+  "GPU_executed": false,
+  "holdout_opened": false
+}

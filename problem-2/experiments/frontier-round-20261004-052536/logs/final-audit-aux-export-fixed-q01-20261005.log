@@ -1,0 +1,34 @@
+** WARNING: connection is not using a post-quantum key exchange algorithm.
+** This session may be vulnerable to "store now, decrypt later" attacks.
+** The server may need to be upgraded. See https://openssh.com/pq.html
+[DCU] pod: baseline-858b58dd9b-n9vh7
+AUDIT_FIX_READY
+INDEPENDENT_AUDIT_PASS primary 0.9964600538570328 holdout 1.0666501977631846 secondary_shared12 1.000318865920729 raw 13176 output final-paired/q01-shortfast-20261005/independent-final-review.json
+BARRIER_AUX_FROZEN /root/private_data/cscc-p2-frontier-round-20261004-052536/paired-barrier-diagnostics/q01-barrier6-20261005 2gates+12timing; noGPU
+END r00-known-barrier4-current_control exit0
+END r00-known-barrier4-numeric_long_stage_p8_shortfast exit0
+END r01-known-barrier4-current_control exit0
+END r01-known-barrier4-numeric_long_stage_p8_shortfast exit0
+END r02-known-barrier4-numeric_long_stage_p8_shortfast exit0
+END r02-known-barrier4-current_control exit0
+END r03-known-barrier4-current_control exit0
+END r03-known-barrier4-numeric_long_stage_p8_shortfast exit0
+END r04-known-barrier4-numeric_long_stage_p8_shortfast exit0
+END r04-known-barrier4-current_control exit0
+END r05-known-barrier4-current_control exit0
+END r05-known-barrier4-numeric_long_stage_p8_shortfast exit0
+END r06-known-barrier4-numeric_long_stage_p8_shortfast exit0
+END r06-known-barrier4-current_control exit0
+Traceback (most recent call last):
+  File "/root/private_data/cscc-p2-frontier-round-20261004-052536/tools/paired_barrier_diagnostics.py", line 189, in <module>
+    if __name__=='__main__':main()
+  File "/root/private_data/cscc-p2-frontier-round-20261004-052536/tools/paired_barrier_diagnostics.py", line 184, in main
+    result=recalculate(out,artifact_roots=args.artifact_root)
+  File "/root/private_data/cscc-p2-frontier-round-20261004-052536/tools/paired_barrier_diagnostics.py", line 127, in recalculate
+    lines,meta,start,finish=audit.evidence(directory,task)
+  File "/root/private_data/cscc-p2-frontier-round-20261004-052536/tools/audit_final_independent.py", line 364, in evidence
+    ensure(lines and lines[0] == f"VERSION {task['version']} PANEL {task['panel']} LABEL final-r{task['round']} ITERS 200", name + ": identity mismatch")
+  File "/root/private_data/cscc-p2-frontier-round-20261004-052536/tools/audit_final_independent.py", line 53, in ensure
+    raise ValueError(message)
+ValueError: r00-known-barrier4-current_control: identity mismatch
+command terminated with exit code 1

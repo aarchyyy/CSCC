@@ -1,0 +1,449 @@
+{
+  "schema_version": 1,
+  "created_utc": "2026-10-05T06:52:42.712032+00:00",
+  "execution_root": "/root/private_data/cscc-p2-frontier-round-20261004-052536",
+  "core_directory": "/root/private_data/cscc-p2-frontier-round-20261004-052536/final-paired/q01-shortfast-20261005",
+  "core_plan_sha256": "31811f6e91d14c6a43a36b8108377c468958d4e8092ad89ab61128bb57f5cefc",
+  "core_plan_file": "/root/private_data/cscc-p2-frontier-round-20261004-052536/final-paired/q01-shortfast-20261005/plan.json",
+  "core_selection": {
+    "schema_version": 1,
+    "winner_version": "numeric_long_stage_p8_shortfast",
+    "winner_sha256": "9029ad106390e253887aac1dd1c2ea5b009f6d3a33983e78df267a8eca643d60",
+    "control_sha256": "55363c42e20443d10f9149dcfa4ae9ca79e28146dcd4e721db1bb4cfdd1b64a0",
+    "dispatch_frozen": true,
+    "holdout_not_used_for_selection": true,
+    "primary_metric": "geomean_of_per_case_median_paired_speedups_public_fixed_precision",
+    "guard_summary": "Original small vector4/p4, small scalar and aligned wide dual4 dispatch are unchanged. Only wide scalar fallback uses numeric raw-term LDS staging: current CTA maximum row length >=1024 and maximum >=4*second. The CTA-uniform shortcut uses current rp[last]-rp[first]<1024, which proves no row can satisfy the existing absolute staging threshold, then evaluates original width32 cooperative fp32 arithmetic without staging barriers. No host input reads, input-address cache, new allocation, case identity or changed summation order.",
+    "selection_scope": "Candidate for qualification, not a promotion or a claimed final winner. Main 12-case and secondary 12-case holdout GPU execution and timing have not occurred.",
+    "selection_evidence": [
+      "S11 exact-source public6 screen GM 1.000273; tuning16 1.094583; long ft09 1.8020x and ft11 2.3474x, 50 iterations only.",
+      "All recorded screen correctness gates passed. Independent actual ELF audit reports 34 VGPR, 58 SGPR, 8256-byte static LDS; four other kernels identical to control.",
+      "S11 known empty259/empty513 diagnostics improve versus unguarded p8, but remain about 4.9% slower than control; mixed259 about3.8% and mixed513 about7.7% slower. These adverse observations are retained.",
+      "Unguarded p8 has higher long-row screen speed but repeatedly slows empty cases about11-15%. Emptyfast restores empty speed but has mixed-short regressions and slightly lower long-row speed. Fresh removes the first barrier but greatly worsens empty513. Shortfast is the balanced candidate to test, not evidence that these risks have disappeared."
+    ],
+    "acceptance_policy": "Six paired processes per panel with AB/BA order and 200 iterations; per-case median paired ratio then equal-case GM, unchanged from frozen protocol. Public fixed/random/original, tuning, main fresh holdout, known regressions, secondary holdout, dynamic serial/event and cold/steady scopes remain separate. Repeated >5% per-case latency regressions are explicit review flags; no pooling, fastest-round selection or guard changes after holdout. No stable cross-sample benefit with reasonable downside protection means retain formal control.",
+    "known_diagnostic_followup": "After the core final suite, separately measure the four already-exposed barrier diagnostics for six balanced process pairs at200 iterations. This auxiliary panel does not replace any frozen primary/holdout panel or change the core task plan. The purpose is to verify the known mixed513 regression, not to choose a new guard from fresh data.",
+    "formal_source_changed": false
+  },
+  "control": "current_control",
+  "winner": "numeric_long_stage_p8_shortfast",
+  "rounds": 6,
+  "iters": 200,
+  "scope": "known exposed barrier4 only; auxiliary; not independent holdout or primary",
+  "snapshots": {
+    "versions/current_control/测试代码/solution_template.hip": "55363c42e20443d10f9149dcfa4ae9ca79e28146dcd4e721db1bb4cfdd1b64a0",
+    "versions/current_control/测试代码/ns_spmm.h": "4408483f08a7f928b860cf7d72c9126ba8e6646aa555944fb514d5774262e51d",
+    "versions/current_control/测试代码/test_spmm.hip": "55836285e19014db9b88190a81b72cb7b712f8646610637ec6b67e330d94c965",
+    "versions/current_control/测试代码/run_all.sh": "9f78e1efc05e670a8efa37a3eb37a6c899946dc23a06163fc9d3ee153bd51b7b",
+    "versions/current_control/测试代码/CMakeLists.txt": "16854971592e6722b1649be6b0289bb1d16dc45b116767b82a87d232ab62bd1a",
+    "versions/current_control/final-targets-built.json": "0c99615ada8066e681e49b44c3545f2b5b1a0f694d672300ee4d5b0e92c938fe",
+    "versions/current_control/final-targets-prepared.json": "80f1e537f63002bdeb38640153ff00a114442f73934098d746907e88342cf7d9",
+    "versions/current_control/测试代码/build/test_spmm": "ee2fa36d735f5035ed93f967b9cc4a0a147cb835ba311909266caa5c7da68583",
+    "versions/current_control/测试代码/build/CMakeFiles/test_spmm.dir/flags.make": "20bebde42eab5059c5d01dbca2ed88d0094731bfec48cb9972667bdcf14bb102",
+    "versions/current_control/precision_bench-build/precision_bench": "954932b1d57e59ba31606891d446ac8a1d496b76ceb88c89f6bb779aafffba07",
+    "versions/current_control/precision_bench-build/CMakeFiles/precision_bench.dir/flags.make": "01994000738af4ab29cc540f9e23acc10d36994562ef616d473fb55a25d02da7",
+    "versions/current_control/precision_bench-src/CMakeLists.txt": "5932b974957386ba23cbd676deb4a656619c7b3c29c3c724fc5fe755079ce1b6",
+    "versions/current_control/stage3_validate-build/stage3_validate": "53704817913cff937ba9a1562e9003ae0a8488b81c58376f7a5f4ed9ea08a7a7",
+    "versions/current_control/stage3_validate-build/CMakeFiles/stage3_validate.dir/flags.make": "bb05be884e21b625c48ce39d21af31a9ce50583f469fa47544b546c726a7b207",
+    "versions/current_control/stage3_validate-src/CMakeLists.txt": "f5605cf410602e3dbc29f09dd1c1b9ff46f70ec189b2b3d1f79ed67439d5bb80",
+    "versions/current_control/stage3_dynamic_bench-build/stage3_dynamic_bench": "ff3153e3bbb8356bd1ae18cd4f2d81f490c535b842d3f84ccd8d237e174b3862",
+    "versions/current_control/stage3_dynamic_bench-build/CMakeFiles/stage3_dynamic_bench.dir/flags.make": "ea365e8a0bff1f85cb0e4c50509664f7f9b33ca5c8255a4cc1e5129523d32570",
+    "versions/current_control/stage3_dynamic_bench-src/CMakeLists.txt": "cca8919fb2cb88d018405b728546af9d93c866a9578df358b0c16495a0f0bc5c",
+    "versions/current_control/frontier_validate-build/frontier_validate": "45a9725330ed2d62649ef837fa116432367d70f0ad803712375ae34be0501b73",
+    "versions/current_control/frontier_validate-build/CMakeFiles/frontier_validate.dir/flags.make": "1f473e945d42635239736f9bf30f42974af4081322ff959d0979f5ffc84d5ea7",
+    "versions/current_control/frontier_validate-src/CMakeLists.txt": "2a533e905bf34590a1d185f8b2f689262ce076cacd76aaca3c88397afdf8c63f",
+    "versions/current_control/frontier_deep_validate-build/frontier_deep_validate": "de370bf0bd075316e86f0f3b55169db80f88ffda3803f775d22aca947eb388b6",
+    "versions/current_control/frontier_deep_validate-build/CMakeFiles/frontier_deep_validate.dir/flags.make": "db711a087afbd07b19cf788ebae0181e6db4c160d972c7f55efe924ad943f4ea",
+    "versions/current_control/frontier_deep_validate-src/CMakeLists.txt": "c425b281d4b49d9d9724253e8eb00fb4001cf512b046a30b45f0afd570472ff9",
+    "versions/current_control/frontier_partial_validate-build/frontier_partial_validate": "b8dc864d118a63415f2725bb7e694a39241eae51bd55693b098f31ee1151c494",
+    "versions/current_control/frontier_partial_validate-build/CMakeFiles/frontier_partial_validate.dir/flags.make": "8d5b6d50696480d96667bd1c7e2f42b94934f67ac31963e078953807bf8bab99",
+    "versions/current_control/frontier_partial_validate-src/CMakeLists.txt": "e2bb8ef2c6c04ad440dd7c4fab31cb45449c95ba8095e8fc0dd04529dd5d4d19",
+    "versions/current_control/cold-build/probe_cold_call": "46e087ff28a3940a225f28310b8e8c9d9639bf86992cf7bbb14363163bcf2811",
+    "versions/current_control/cold-build/CMakeFiles/probe_cold_call.dir/flags.make": "0b80314722c468d0837abe94cb707b7e41b7011beac2bc0d652bd4140791a837",
+    "versions/current_control/cold-src/CMakeLists.txt": "321d3e17f7ebca40e918448d36c035963bde3cd415a21b4bbb30839042072c37",
+    "versions/numeric_long_stage_p8_shortfast/测试代码/solution_template.hip": "9029ad106390e253887aac1dd1c2ea5b009f6d3a33983e78df267a8eca643d60",
+    "versions/numeric_long_stage_p8_shortfast/测试代码/ns_spmm.h": "4408483f08a7f928b860cf7d72c9126ba8e6646aa555944fb514d5774262e51d",
+    "versions/numeric_long_stage_p8_shortfast/测试代码/test_spmm.hip": "55836285e19014db9b88190a81b72cb7b712f8646610637ec6b67e330d94c965",
+    "versions/numeric_long_stage_p8_shortfast/测试代码/run_all.sh": "9f78e1efc05e670a8efa37a3eb37a6c899946dc23a06163fc9d3ee153bd51b7b",
+    "versions/numeric_long_stage_p8_shortfast/测试代码/CMakeLists.txt": "16854971592e6722b1649be6b0289bb1d16dc45b116767b82a87d232ab62bd1a",
+    "versions/numeric_long_stage_p8_shortfast/final-targets-built.json": "c53132dde58caf3e67875d325d2ada15f53b3df36eef7857cabcee851f902665",
+    "versions/numeric_long_stage_p8_shortfast/final-targets-prepared.json": "b8443ba58e19a135288b326b341cf44ca7a55946fffab65feb4b53f86673eab4",
+    "versions/numeric_long_stage_p8_shortfast/测试代码/build/test_spmm": "6d77d6d9342c541871c8d78edba5ee0e186d92819c6d0b55982cbb76d40ba035",
+    "versions/numeric_long_stage_p8_shortfast/测试代码/build/CMakeFiles/test_spmm.dir/flags.make": "97a1c37ddd43f9887ad0d06e5827f4084134d46a67c515f84330798baac30f3d",
+    "versions/numeric_long_stage_p8_shortfast/precision_bench-build/precision_bench": "99f04c40f6f728691129a2ffaf322117e80f6dd9f1e8d167e4eb3819c1b0c63c",
+    "versions/numeric_long_stage_p8_shortfast/precision_bench-build/CMakeFiles/precision_bench.dir/flags.make": "9b34178b4fef63f4b3cf5bc780b6b2d3978de759a489143fdeb26fdb7ec147db",
+    "versions/numeric_long_stage_p8_shortfast/precision_bench-src/CMakeLists.txt": "5932b974957386ba23cbd676deb4a656619c7b3c29c3c724fc5fe755079ce1b6",
+    "versions/numeric_long_stage_p8_shortfast/stage3_validate-build/stage3_validate": "e3ae5b94167956a199ce18d5e3cc26ae2536713e00136e13e62cd6a7f8e2a320",
+    "versions/numeric_long_stage_p8_shortfast/stage3_validate-build/CMakeFiles/stage3_validate.dir/flags.make": "2b155b9bf0696ddc251e18bad57d8c07be4e8bc238d5f7fde67cb4543b1f9de2",
+    "versions/numeric_long_stage_p8_shortfast/stage3_validate-src/CMakeLists.txt": "f5605cf410602e3dbc29f09dd1c1b9ff46f70ec189b2b3d1f79ed67439d5bb80",
+    "versions/numeric_long_stage_p8_shortfast/stage3_dynamic_bench-build/stage3_dynamic_bench": "c3eecb2769e9c195af6f29d6fcad8312c8557bb67e14f955ee3de033c78de161",
+    "versions/numeric_long_stage_p8_shortfast/stage3_dynamic_bench-build/CMakeFiles/stage3_dynamic_bench.dir/flags.make": "d4cdecd5b959f87b1d382f728dd96037c9a38eb9ef154346595ad0174b3f5392",
+    "versions/numeric_long_stage_p8_shortfast/stage3_dynamic_bench-src/CMakeLists.txt": "cca8919fb2cb88d018405b728546af9d93c866a9578df358b0c16495a0f0bc5c",
+    "versions/numeric_long_stage_p8_shortfast/frontier_validate-build/frontier_validate": "2c64b8555cd2cbe2014418c3a2cda1df63eb32ebdf8f41cec7ac0836a36ba0f4",
+    "versions/numeric_long_stage_p8_shortfast/frontier_validate-build/CMakeFiles/frontier_validate.dir/flags.make": "a5a9a5aa79273656415967d36924a68b8bf1cbb41448b9c47b262334f507f77c",
+    "versions/numeric_long_stage_p8_shortfast/frontier_validate-src/CMakeLists.txt": "2a533e905bf34590a1d185f8b2f689262ce076cacd76aaca3c88397afdf8c63f",
+    "versions/numeric_long_stage_p8_shortfast/frontier_deep_validate-build/frontier_deep_validate": "5ea3ef9b7bf2cbface9ae2a3d559d59e3035c3753e567adcfaa8489849868001",
+    "versions/numeric_long_stage_p8_shortfast/frontier_deep_validate-build/CMakeFiles/frontier_deep_validate.dir/flags.make": "2baf92163de4474d5742f1969a9680c9c14eb8647eae507aef310b093eb70f35",
+    "versions/numeric_long_stage_p8_shortfast/frontier_deep_validate-src/CMakeLists.txt": "c425b281d4b49d9d9724253e8eb00fb4001cf512b046a30b45f0afd570472ff9",
+    "versions/numeric_long_stage_p8_shortfast/frontier_partial_validate-build/frontier_partial_validate": "f08829da4a2f2ae81c45ff8409bd04d79bf6e94727022d10fca10acc78edc65d",
+    "versions/numeric_long_stage_p8_shortfast/frontier_partial_validate-build/CMakeFiles/frontier_partial_validate.dir/flags.make": "9092427a16452d24e1789982a00e90a08d7c7ef8865a800211c26a6cbd0c6823",
+    "versions/numeric_long_stage_p8_shortfast/frontier_partial_validate-src/CMakeLists.txt": "e2bb8ef2c6c04ad440dd7c4fab31cb45449c95ba8095e8fc0dd04529dd5d4d19",
+    "versions/numeric_long_stage_p8_shortfast/cold-build/probe_cold_call": "1e8b4bad2580b6dc6f247b6c7f491b695e9762bfc3ab94831cb4015c539d7dd0",
+    "versions/numeric_long_stage_p8_shortfast/cold-build/CMakeFiles/probe_cold_call.dir/flags.make": "23267fedb2b8e0c0b9a47540eda2568eb1d086c0cb4861bd9c1103b59e107e4d",
+    "versions/numeric_long_stage_p8_shortfast/cold-src/CMakeLists.txt": "321d3e17f7ebca40e918448d36c035963bde3cd415a21b4bbb30839042072c37",
+    "validation/precision_bench.hip": "dad269c64c7b1d49dfd4436dddbb90d818f4feff2edcd9f8b751670285ab2153",
+    "validation/stage3_validate.hip": "e9156bfffe730b79849f0a364e1d506e973415b3ec3484be5b19b8d3286c926a",
+    "validation/stage3_dynamic_bench.hip": "b66c147415549703133374fe03a654d49567106f61c947eab2bba63ebb19614e",
+    "validation/probe_cold_call.hip": "7230b5e91ec9ad42f4c35e9cecec872920dd56ded3373cc31fe340c29fbba6a1",
+    "validation/frontier_validate.hip": "0632bb121b5e2f35fb2be610adcd32ca3491083cdc698036f310f75133181ebc",
+    "validation/frontier_deep_validate.hip": "849293ba5b65f8d9ecb1178118316c18d0abfa1e433a7fc1c0e7cb5a27e833c2",
+    "validation/frontier_partial_validate.hip": "3aa86ef255d2675f4b89548c0e2c33bb511be4f18a055ad5299127d2c0f3bd66",
+    "tools/paired_barrier_diagnostics.py": "5c962e0d7bf8b9084601e859de97a999d088a4ce4dad8ca9f64ebf9d483ce9f6",
+    "tools/audit_final_independent.py": "c3300703c0b11921dfdca6e1caa1d1c76e4ffcc869ba51e6deba5dc95f7a30b7"
+  },
+  "data_sha256": {
+    "barrier-diagnostics/bd_empty_n259.bin": "352d45b87b3877e1ad8bf31d9e046424e428a38e6bb4a542c24df42e0ae3852d",
+    "barrier-diagnostics/bd_empty_n513.bin": "12fcbf3dc90e51a72f110b25467b6fafc6d90d0c95cbc2af65bd412c61200045",
+    "barrier-diagnostics/bd_mixed_n259.bin": "8af6d7553840df3dc60992e38a52d571315a441dab1339ddec55ac3a341feac8",
+    "barrier-diagnostics/bd_mixed_n513.bin": "589f4a7d5d793816f5302d0af693aeea0ea0f6bfffd4ca50ffb0d8d0274b8e22",
+    "barrier-diagnostics/spec.json": "6e79f65561c2dab408a398ef72bbfaacd29d5a43437cafbbca01022ffbc52b3d",
+    "barrier-diagnostics/manifest.json": "59e2045143fe70a9b7bb86ed046e65667fa0c288d1a01a90b090ecc7a2a3d376",
+    "barrier-diagnostics/sha256-manifest.json": "1d5ba238b69b042c549194f791cebb166255c27c1cd96696f863ced9668018b9",
+    "scripts/generate_barrier_diagnostics.py": "3783616b87cf31207c9c48a33954885947a5fa252e2fbba9183d7ba812016b36"
+  },
+  "tasks": [
+    {
+      "id": "r00-known-barrier4-current_control",
+      "version": "current_control",
+      "panel": "known-barrier4",
+      "kind": "gate",
+      "round": 0,
+      "command": [
+        "/root/private_data/cscc-p2-frontier-round-20261004-052536/versions/current_control/stage3_validate-build/stage3_validate",
+        "--dataset",
+        "/root/private_data/cscc-p2-frontier-round-20261004-052536/barrier-diagnostics/bd_empty_n259.bin",
+        "--dataset",
+        "/root/private_data/cscc-p2-frontier-round-20261004-052536/barrier-diagnostics/bd_empty_n513.bin",
+        "--dataset",
+        "/root/private_data/cscc-p2-frontier-round-20261004-052536/barrier-diagnostics/bd_mixed_n259.bin",
+        "--dataset",
+        "/root/private_data/cscc-p2-frontier-round-20261004-052536/barrier-diagnostics/bd_mixed_n513.bin"
+      ],
+      "cwd": "/root/private_data/cscc-p2-frontier-round-20261004-052536",
+      "files": [
+        "/root/private_data/cscc-p2-frontier-round-20261004-052536/barrier-diagnostics/bd_empty_n259.bin",
+        "/root/private_data/cscc-p2-frontier-round-20261004-052536/barrier-diagnostics/bd_empty_n513.bin",
+        "/root/private_data/cscc-p2-frontier-round-20261004-052536/barrier-diagnostics/bd_mixed_n259.bin",
+        "/root/private_data/cscc-p2-frontier-round-20261004-052536/barrier-diagnostics/bd_mixed_n513.bin"
+      ],
+      "expected_cases": 4
+    },
+    {
+      "id": "r00-known-barrier4-numeric_long_stage_p8_shortfast",
+      "version": "numeric_long_stage_p8_shortfast",
+      "panel": "known-barrier4",
+      "kind": "gate",
+      "round": 0,
+      "command": [
+        "/root/private_data/cscc-p2-frontier-round-20261004-052536/versions/numeric_long_stage_p8_shortfast/stage3_validate-build/stage3_validate",
+        "--dataset",
+        "/root/private_data/cscc-p2-frontier-round-20261004-052536/barrier-diagnostics/bd_empty_n259.bin",
+        "--dataset",
+        "/root/private_data/cscc-p2-frontier-round-20261004-052536/barrier-diagnostics/bd_empty_n513.bin",
+        "--dataset",
+        "/root/private_data/cscc-p2-frontier-round-20261004-052536/barrier-diagnostics/bd_mixed_n259.bin",
+        "--dataset",
+        "/root/private_data/cscc-p2-frontier-round-20261004-052536/barrier-diagnostics/bd_mixed_n513.bin"
+      ],
+      "cwd": "/root/private_data/cscc-p2-frontier-round-20261004-052536",
+      "files": [
+        "/root/private_data/cscc-p2-frontier-round-20261004-052536/barrier-diagnostics/bd_empty_n259.bin",
+        "/root/private_data/cscc-p2-frontier-round-20261004-052536/barrier-diagnostics/bd_empty_n513.bin",
+        "/root/private_data/cscc-p2-frontier-round-20261004-052536/barrier-diagnostics/bd_mixed_n259.bin",
+        "/root/private_data/cscc-p2-frontier-round-20261004-052536/barrier-diagnostics/bd_mixed_n513.bin"
+      ],
+      "expected_cases": 4
+    },
+    {
+      "id": "r01-known-barrier4-current_control",
+      "version": "current_control",
+      "panel": "known-barrier4",
+      "kind": "precision",
+      "round": 1,
+      "command": [
+        "/root/private_data/cscc-p2-frontier-round-20261004-052536/versions/current_control/precision_bench-build/precision_bench",
+        "200",
+        "/root/private_data/cscc-p2-frontier-round-20261004-052536/barrier-diagnostics/bd_empty_n259.bin",
+        "/root/private_data/cscc-p2-frontier-round-20261004-052536/barrier-diagnostics/bd_empty_n513.bin",
+        "/root/private_data/cscc-p2-frontier-round-20261004-052536/barrier-diagnostics/bd_mixed_n259.bin",
+        "/root/private_data/cscc-p2-frontier-round-20261004-052536/barrier-diagnostics/bd_mixed_n513.bin"
+      ],
+      "cwd": "/root/private_data/cscc-p2-frontier-round-20261004-052536",
+      "files": [
+        "/root/private_data/cscc-p2-frontier-round-20261004-052536/barrier-diagnostics/bd_empty_n259.bin",
+        "/root/private_data/cscc-p2-frontier-round-20261004-052536/barrier-diagnostics/bd_empty_n513.bin",
+        "/root/private_data/cscc-p2-frontier-round-20261004-052536/barrier-diagnostics/bd_mixed_n259.bin",
+        "/root/private_data/cscc-p2-frontier-round-20261004-052536/barrier-diagnostics/bd_mixed_n513.bin"
+      ],
+      "expected_cases": 4
+    },
+    {
+      "id": "r01-known-barrier4-numeric_long_stage_p8_shortfast",
+      "version": "numeric_long_stage_p8_shortfast",
+      "panel": "known-barrier4",
+      "kind": "precision",
+      "round": 1,
+      "command": [
+        "/root/private_data/cscc-p2-frontier-round-20261004-052536/versions/numeric_long_stage_p8_shortfast/precision_bench-build/precision_bench",
+        "200",
+        "/root/private_data/cscc-p2-frontier-round-20261004-052536/barrier-diagnostics/bd_empty_n259.bin",
+        "/root/private_data/cscc-p2-frontier-round-20261004-052536/barrier-diagnostics/bd_empty_n513.bin",
+        "/root/private_data/cscc-p2-frontier-round-20261004-052536/barrier-diagnostics/bd_mixed_n259.bin",
+        "/root/private_data/cscc-p2-frontier-round-20261004-052536/barrier-diagnostics/bd_mixed_n513.bin"
+      ],
+      "cwd": "/root/private_data/cscc-p2-frontier-round-20261004-052536",
+      "files": [
+        "/root/private_data/cscc-p2-frontier-round-20261004-052536/barrier-diagnostics/bd_empty_n259.bin",
+        "/root/private_data/cscc-p2-frontier-round-20261004-052536/barrier-diagnostics/bd_empty_n513.bin",
+        "/root/private_data/cscc-p2-frontier-round-20261004-052536/barrier-diagnostics/bd_mixed_n259.bin",
+        "/root/private_data/cscc-p2-frontier-round-20261004-052536/barrier-diagnostics/bd_mixed_n513.bin"
+      ],
+      "expected_cases": 4
+    },
+    {
+      "id": "r02-known-barrier4-numeric_long_stage_p8_shortfast",
+      "version": "numeric_long_stage_p8_shortfast",
+      "panel": "known-barrier4",
+      "kind": "precision",
+      "round": 2,
+      "command": [
+        "/root/private_data/cscc-p2-frontier-round-20261004-052536/versions/numeric_long_stage_p8_shortfast/precision_bench-build/precision_bench",
+        "200",
+        "/root/private_data/cscc-p2-frontier-round-20261004-052536/barrier-diagnostics/bd_empty_n259.bin",
+        "/root/private_data/cscc-p2-frontier-round-20261004-052536/barrier-diagnostics/bd_empty_n513.bin",
+        "/root/private_data/cscc-p2-frontier-round-20261004-052536/barrier-diagnostics/bd_mixed_n259.bin",
+        "/root/private_data/cscc-p2-frontier-round-20261004-052536/barrier-diagnostics/bd_mixed_n513.bin"
+      ],
+      "cwd": "/root/private_data/cscc-p2-frontier-round-20261004-052536",
+      "files": [
+        "/root/private_data/cscc-p2-frontier-round-20261004-052536/barrier-diagnostics/bd_empty_n259.bin",
+        "/root/private_data/cscc-p2-frontier-round-20261004-052536/barrier-diagnostics/bd_empty_n513.bin",
+        "/root/private_data/cscc-p2-frontier-round-20261004-052536/barrier-diagnostics/bd_mixed_n259.bin",
+        "/root/private_data/cscc-p2-frontier-round-20261004-052536/barrier-diagnostics/bd_mixed_n513.bin"
+      ],
+      "expected_cases": 4
+    },
+    {
+      "id": "r02-known-barrier4-current_control",
+      "version": "current_control",
+      "panel": "known-barrier4",
+      "kind": "precision",
+      "round": 2,
+      "command": [
+        "/root/private_data/cscc-p2-frontier-round-20261004-052536/versions/current_control/precision_bench-build/precision_bench",
+        "200",
+        "/root/private_data/cscc-p2-frontier-round-20261004-052536/barrier-diagnostics/bd_empty_n259.bin",
+        "/root/private_data/cscc-p2-frontier-round-20261004-052536/barrier-diagnostics/bd_empty_n513.bin",
+        "/root/private_data/cscc-p2-frontier-round-20261004-052536/barrier-diagnostics/bd_mixed_n259.bin",
+        "/root/private_data/cscc-p2-frontier-round-20261004-052536/barrier-diagnostics/bd_mixed_n513.bin"
+      ],
+      "cwd": "/root/private_data/cscc-p2-frontier-round-20261004-052536",
+      "files": [
+        "/root/private_data/cscc-p2-frontier-round-20261004-052536/barrier-diagnostics/bd_empty_n259.bin",
+        "/root/private_data/cscc-p2-frontier-round-20261004-052536/barrier-diagnostics/bd_empty_n513.bin",
+        "/root/private_data/cscc-p2-frontier-round-20261004-052536/barrier-diagnostics/bd_mixed_n259.bin",
+        "/root/private_data/cscc-p2-frontier-round-20261004-052536/barrier-diagnostics/bd_mixed_n513.bin"
+      ],
+      "expected_cases": 4
+    },
+    {
+      "id": "r03-known-barrier4-current_control",
+      "version": "current_control",
+      "panel": "known-barrier4",
+      "kind": "precision",
+      "round": 3,
+      "command": [
+        "/root/private_data/cscc-p2-frontier-round-20261004-052536/versions/current_control/precision_bench-build/precision_bench",
+        "200",
+        "/root/private_data/cscc-p2-frontier-round-20261004-052536/barrier-diagnostics/bd_empty_n259.bin",
+        "/root/private_data/cscc-p2-frontier-round-20261004-052536/barrier-diagnostics/bd_empty_n513.bin",
+        "/root/private_data/cscc-p2-frontier-round-20261004-052536/barrier-diagnostics/bd_mixed_n259.bin",
+        "/root/private_data/cscc-p2-frontier-round-20261004-052536/barrier-diagnostics/bd_mixed_n513.bin"
+      ],
+      "cwd": "/root/private_data/cscc-p2-frontier-round-20261004-052536",
+      "files": [
+        "/root/private_data/cscc-p2-frontier-round-20261004-052536/barrier-diagnostics/bd_empty_n259.bin",
+        "/root/private_data/cscc-p2-frontier-round-20261004-052536/barrier-diagnostics/bd_empty_n513.bin",
+        "/root/private_data/cscc-p2-frontier-round-20261004-052536/barrier-diagnostics/bd_mixed_n259.bin",
+        "/root/private_data/cscc-p2-frontier-round-20261004-052536/barrier-diagnostics/bd_mixed_n513.bin"
+      ],
+      "expected_cases": 4
+    },
+    {
+      "id": "r03-known-barrier4-numeric_long_stage_p8_shortfast",
+      "version": "numeric_long_stage_p8_shortfast",
+      "panel": "known-barrier4",
+      "kind": "precision",
+      "round": 3,
+      "command": [
+        "/root/private_data/cscc-p2-frontier-round-20261004-052536/versions/numeric_long_stage_p8_shortfast/precision_bench-build/precision_bench",
+        "200",
+        "/root/private_data/cscc-p2-frontier-round-20261004-052536/barrier-diagnostics/bd_empty_n259.bin",
+        "/root/private_data/cscc-p2-frontier-round-20261004-052536/barrier-diagnostics/bd_empty_n513.bin",
+        "/root/private_data/cscc-p2-frontier-round-20261004-052536/barrier-diagnostics/bd_mixed_n259.bin",
+        "/root/private_data/cscc-p2-frontier-round-20261004-052536/barrier-diagnostics/bd_mixed_n513.bin"
+      ],
+      "cwd": "/root/private_data/cscc-p2-frontier-round-20261004-052536",
+      "files": [
+        "/root/private_data/cscc-p2-frontier-round-20261004-052536/barrier-diagnostics/bd_empty_n259.bin",
+        "/root/private_data/cscc-p2-frontier-round-20261004-052536/barrier-diagnostics/bd_empty_n513.bin",
+        "/root/private_data/cscc-p2-frontier-round-20261004-052536/barrier-diagnostics/bd_mixed_n259.bin",
+        "/root/private_data/cscc-p2-frontier-round-20261004-052536/barrier-diagnostics/bd_mixed_n513.bin"
+      ],
+      "expected_cases": 4
+    },
+    {
+      "id": "r04-known-barrier4-numeric_long_stage_p8_shortfast",
+      "version": "numeric_long_stage_p8_shortfast",
+      "panel": "known-barrier4",
+      "kind": "precision",
+      "round": 4,
+      "command": [
+        "/root/private_data/cscc-p2-frontier-round-20261004-052536/versions/numeric_long_stage_p8_shortfast/precision_bench-build/precision_bench",
+        "200",
+        "/root/private_data/cscc-p2-frontier-round-20261004-052536/barrier-diagnostics/bd_empty_n259.bin",
+        "/root/private_data/cscc-p2-frontier-round-20261004-052536/barrier-diagnostics/bd_empty_n513.bin",
+        "/root/private_data/cscc-p2-frontier-round-20261004-052536/barrier-diagnostics/bd_mixed_n259.bin",
+        "/root/private_data/cscc-p2-frontier-round-20261004-052536/barrier-diagnostics/bd_mixed_n513.bin"
+      ],
+      "cwd": "/root/private_data/cscc-p2-frontier-round-20261004-052536",
+      "files": [
+        "/root/private_data/cscc-p2-frontier-round-20261004-052536/barrier-diagnostics/bd_empty_n259.bin",
+        "/root/private_data/cscc-p2-frontier-round-20261004-052536/barrier-diagnostics/bd_empty_n513.bin",
+        "/root/private_data/cscc-p2-frontier-round-20261004-052536/barrier-diagnostics/bd_mixed_n259.bin",
+        "/root/private_data/cscc-p2-frontier-round-20261004-052536/barrier-diagnostics/bd_mixed_n513.bin"
+      ],
+      "expected_cases": 4
+    },
+    {
+      "id": "r04-known-barrier4-current_control",
+      "version": "current_control",
+      "panel": "known-barrier4",
+      "kind": "precision",
+      "round": 4,
+      "command": [
+        "/root/private_data/cscc-p2-frontier-round-20261004-052536/versions/current_control/precision_bench-build/precision_bench",
+        "200",
+        "/root/private_data/cscc-p2-frontier-round-20261004-052536/barrier-diagnostics/bd_empty_n259.bin",
+        "/root/private_data/cscc-p2-frontier-round-20261004-052536/barrier-diagnostics/bd_empty_n513.bin",
+        "/root/private_data/cscc-p2-frontier-round-20261004-052536/barrier-diagnostics/bd_mixed_n259.bin",
+        "/root/private_data/cscc-p2-frontier-round-20261004-052536/barrier-diagnostics/bd_mixed_n513.bin"
+      ],
+      "cwd": "/root/private_data/cscc-p2-frontier-round-20261004-052536",
+      "files": [
+        "/root/private_data/cscc-p2-frontier-round-20261004-052536/barrier-diagnostics/bd_empty_n259.bin",
+        "/root/private_data/cscc-p2-frontier-round-20261004-052536/barrier-diagnostics/bd_empty_n513.bin",
+        "/root/private_data/cscc-p2-frontier-round-20261004-052536/barrier-diagnostics/bd_mixed_n259.bin",
+        "/root/private_data/cscc-p2-frontier-round-20261004-052536/barrier-diagnostics/bd_mixed_n513.bin"
+      ],
+      "expected_cases": 4
+    },
+    {
+      "id": "r05-known-barrier4-current_control",
+      "version": "current_control",
+      "panel": "known-barrier4",
+      "kind": "precision",
+      "round": 5,
+      "command": [
+        "/root/private_data/cscc-p2-frontier-round-20261004-052536/versions/current_control/precision_bench-build/precision_bench",
+        "200",
+        "/root/private_data/cscc-p2-frontier-round-20261004-052536/barrier-diagnostics/bd_empty_n259.bin",
+        "/root/private_data/cscc-p2-frontier-round-20261004-052536/barrier-diagnostics/bd_empty_n513.bin",
+        "/root/private_data/cscc-p2-frontier-round-20261004-052536/barrier-diagnostics/bd_mixed_n259.bin",
+        "/root/private_data/cscc-p2-frontier-round-20261004-052536/barrier-diagnostics/bd_mixed_n513.bin"
+      ],
+      "cwd": "/root/private_data/cscc-p2-frontier-round-20261004-052536",
+      "files": [
+        "/root/private_data/cscc-p2-frontier-round-20261004-052536/barrier-diagnostics/bd_empty_n259.bin",
+        "/root/private_data/cscc-p2-frontier-round-20261004-052536/barrier-diagnostics/bd_empty_n513.bin",
+        "/root/private_data/cscc-p2-frontier-round-20261004-052536/barrier-diagnostics/bd_mixed_n259.bin",
+        "/root/private_data/cscc-p2-frontier-round-20261004-052536/barrier-diagnostics/bd_mixed_n513.bin"
+      ],
+      "expected_cases": 4
+    },
+    {
+      "id": "r05-known-barrier4-numeric_long_stage_p8_shortfast",
+      "version": "numeric_long_stage_p8_shortfast",
+      "panel": "known-barrier4",
+      "kind": "precision",
+      "round": 5,
+      "command": [
+        "/root/private_data/cscc-p2-frontier-round-20261004-052536/versions/numeric_long_stage_p8_shortfast/precision_bench-build/precision_bench",
+        "200",
+        "/root/private_data/cscc-p2-frontier-round-20261004-052536/barrier-diagnostics/bd_empty_n259.bin",
+        "/root/private_data/cscc-p2-frontier-round-20261004-052536/barrier-diagnostics/bd_empty_n513.bin",
+        "/root/private_data/cscc-p2-frontier-round-20261004-052536/barrier-diagnostics/bd_mixed_n259.bin",
+        "/root/private_data/cscc-p2-frontier-round-20261004-052536/barrier-diagnostics/bd_mixed_n513.bin"
+      ],
+      "cwd": "/root/private_data/cscc-p2-frontier-round-20261004-052536",
+      "files": [
+        "/root/private_data/cscc-p2-frontier-round-20261004-052536/barrier-diagnostics/bd_empty_n259.bin",
+        "/root/private_data/cscc-p2-frontier-round-20261004-052536/barrier-diagnostics/bd_empty_n513.bin",
+        "/root/private_data/cscc-p2-frontier-round-20261004-052536/barrier-diagnostics/bd_mixed_n259.bin",
+        "/root/private_data/cscc-p2-frontier-round-20261004-052536/barrier-diagnostics/bd_mixed_n513.bin"
+      ],
+      "expected_cases": 4
+    },
+    {
+      "id": "r06-known-barrier4-numeric_long_stage_p8_shortfast",
+      "version": "numeric_long_stage_p8_shortfast",
+      "panel": "known-barrier4",
+      "kind": "precision",
+      "round": 6,
+      "command": [
+        "/root/private_data/cscc-p2-frontier-round-20261004-052536/versions/numeric_long_stage_p8_shortfast/precision_bench-build/precision_bench",
+        "200",
+        "/root/private_data/cscc-p2-frontier-round-20261004-052536/barrier-diagnostics/bd_empty_n259.bin",
+        "/root/private_data/cscc-p2-frontier-round-20261004-052536/barrier-diagnostics/bd_empty_n513.bin",
+        "/root/private_data/cscc-p2-frontier-round-20261004-052536/barrier-diagnostics/bd_mixed_n259.bin",
+        "/root/private_data/cscc-p2-frontier-round-20261004-052536/barrier-diagnostics/bd_mixed_n513.bin"
+      ],
+      "cwd": "/root/private_data/cscc-p2-frontier-round-20261004-052536",
+      "files": [
+        "/root/private_data/cscc-p2-frontier-round-20261004-052536/barrier-diagnostics/bd_empty_n259.bin",
+        "/root/private_data/cscc-p2-frontier-round-20261004-052536/barrier-diagnostics/bd_empty_n513.bin",
+        "/root/private_data/cscc-p2-frontier-round-20261004-052536/barrier-diagnostics/bd_mixed_n259.bin",
+        "/root/private_data/cscc-p2-frontier-round-20261004-052536/barrier-diagnostics/bd_mixed_n513.bin"
+      ],
+      "expected_cases": 4
+    },
+    {
+      "id": "r06-known-barrier4-current_control",
+      "version": "current_control",
+      "panel": "known-barrier4",
+      "kind": "precision",
+      "round": 6,
+      "command": [
+        "/root/private_data/cscc-p2-frontier-round-20261004-052536/versions/current_control/precision_bench-build/precision_bench",
+        "200",
+        "/root/private_data/cscc-p2-frontier-round-20261004-052536/barrier-diagnostics/bd_empty_n259.bin",
+        "/root/private_data/cscc-p2-frontier-round-20261004-052536/barrier-diagnostics/bd_empty_n513.bin",
+        "/root/private_data/cscc-p2-frontier-round-20261004-052536/barrier-diagnostics/bd_mixed_n259.bin",
+        "/root/private_data/cscc-p2-frontier-round-20261004-052536/barrier-diagnostics/bd_mixed_n513.bin"
+      ],
+      "cwd": "/root/private_data/cscc-p2-frontier-round-20261004-052536",
+      "files": [
+        "/root/private_data/cscc-p2-frontier-round-20261004-052536/barrier-diagnostics/bd_empty_n259.bin",
+        "/root/private_data/cscc-p2-frontier-round-20261004-052536/barrier-diagnostics/bd_empty_n513.bin",
+        "/root/private_data/cscc-p2-frontier-round-20261004-052536/barrier-diagnostics/bd_mixed_n259.bin",
+        "/root/private_data/cscc-p2-frontier-round-20261004-052536/barrier-diagnostics/bd_mixed_n513.bin"
+      ],
+      "expected_cases": 4
+    }
+  ],
+  "source_sha256": {
+    "current_control": "55363c42e20443d10f9149dcfa4ae9ca79e28146dcd4e721db1bb4cfdd1b64a0",
+    "numeric_long_stage_p8_shortfast": "9029ad106390e253887aac1dd1c2ea5b009f6d3a33983e78df267a8eca643d60"
+  },
+  "regression_rule": "median6 ratio<1/1.05 and at least4/6 pairs exceed5pct candidate latency regression"
+}

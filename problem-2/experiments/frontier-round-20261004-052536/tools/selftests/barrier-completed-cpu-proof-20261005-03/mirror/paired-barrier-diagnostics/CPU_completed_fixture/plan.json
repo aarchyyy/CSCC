@@ -1,0 +1,438 @@
+{
+  "schema_version": 1,
+  "created_utc": "2026-10-05T07:06:35.419659+00:00",
+  "execution_root": "/CPU_ONLY_FRONTIER_FIXTURE",
+  "core_directory": "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/selftests/barrier-completed-cpu-proof-20261005-03/legacy-core",
+  "core_plan_sha256": "142c5c9a939ca28e6d6640e57f50c66ff9a3692a92c350d9ace28990b47d3e34",
+  "core_plan_file": "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/selftests/barrier-completed-cpu-proof-20261005-03/legacy-core/plan.json",
+  "core_selection": {
+    "winner_version": "CPU_fixture_trial",
+    "dispatch_frozen": true,
+    "holdout_not_used_for_selection": true,
+    "guard_summary": "CPU fixture only; no real winner selection or GPU",
+    "primary_metric": "geomean_of_per_case_median_paired_speedups_public_fixed_precision",
+    "control_sha256": "55363c42e20443d10f9149dcfa4ae9ca79e28146dcd4e721db1bb4cfdd1b64a0",
+    "winner_sha256": "318af48f1db96cacb82c31e1a66a527cbde040761996e4dc4d299a3758914a8d"
+  },
+  "control": "current_control",
+  "winner": "CPU_fixture_trial",
+  "rounds": 6,
+  "iters": 200,
+  "scope": "known exposed barrier4 only; auxiliary; not independent holdout or primary",
+  "snapshots": {
+    "versions/current_control/测试代码/solution_template.hip": "55363c42e20443d10f9149dcfa4ae9ca79e28146dcd4e721db1bb4cfdd1b64a0",
+    "versions/current_control/测试代码/CMakeLists.txt": "16854971592e6722b1649be6b0289bb1d16dc45b116767b82a87d232ab62bd1a",
+    "versions/current_control/测试代码/ns_spmm.h": "4a598dc96ceb89834203ebd98f56f9abc894cc019c54fb03f5bdff4cfe8b43a1",
+    "versions/current_control/测试代码/test_spmm.hip": "32fcadd7d5104ec31f6eb34c8fdbaa4bc75bc11170eb413ca4c5b85a17fef8e4",
+    "versions/current_control/测试代码/run_all.sh": "1e12880073138c7aebef359c4b7435591da17f5dce15f69d29143e584000ef03",
+    "versions/current_control/测试代码/build/test_spmm": "ba06782744c94c7e65ff582c9ba9207d90d05c8dd5180f6c6bd9bdad85c65723",
+    "versions/current_control/测试代码/build/CMakeFiles/test_spmm.dir/flags.make": "9cfe54b73b261fcb8a67e38420ed99f57e0b97ac67745ab1c40fca531c955b04",
+    "versions/current_control/precision_bench-build/precision_bench": "ebb8698c6d6526eb701b956ef62a8471a5f9e5f75de4ec6aa87ce7f4b4fe8ca9",
+    "versions/current_control/precision_bench-build/CMakeFiles/precision_bench.dir/flags.make": "9cfe54b73b261fcb8a67e38420ed99f57e0b97ac67745ab1c40fca531c955b04",
+    "versions/current_control/precision_bench-src/CMakeLists.txt": "5932b974957386ba23cbd676deb4a656619c7b3c29c3c724fc5fe755079ce1b6",
+    "versions/current_control/stage3_validate-build/stage3_validate": "be046ec2aa10212514d965dc1f7696d285e45e3664a3129b51d37b06a28a7bac",
+    "versions/current_control/stage3_validate-build/CMakeFiles/stage3_validate.dir/flags.make": "9cfe54b73b261fcb8a67e38420ed99f57e0b97ac67745ab1c40fca531c955b04",
+    "versions/current_control/stage3_validate-src/CMakeLists.txt": "f5605cf410602e3dbc29f09dd1c1b9ff46f70ec189b2b3d1f79ed67439d5bb80",
+    "versions/current_control/stage3_dynamic_bench-build/stage3_dynamic_bench": "837f1f17a33760f0f5befc41deec0b797137aca80e03caf743d0c3ff0ebbe31b",
+    "versions/current_control/stage3_dynamic_bench-build/CMakeFiles/stage3_dynamic_bench.dir/flags.make": "9cfe54b73b261fcb8a67e38420ed99f57e0b97ac67745ab1c40fca531c955b04",
+    "versions/current_control/stage3_dynamic_bench-src/CMakeLists.txt": "cca8919fb2cb88d018405b728546af9d93c866a9578df358b0c16495a0f0bc5c",
+    "versions/current_control/frontier_validate-build/frontier_validate": "1bd72af10116f4daba9101f9005bd5fe17de05e5ce5ed0fbbf7b11fc7acf7fcf",
+    "versions/current_control/frontier_validate-build/CMakeFiles/frontier_validate.dir/flags.make": "9cfe54b73b261fcb8a67e38420ed99f57e0b97ac67745ab1c40fca531c955b04",
+    "versions/current_control/frontier_validate-src/CMakeLists.txt": "2a533e905bf34590a1d185f8b2f689262ce076cacd76aaca3c88397afdf8c63f",
+    "versions/current_control/frontier_deep_validate-build/frontier_deep_validate": "bd85771efaa13449e82d6ac92256ddc05b83e071e18241bb359fd66da6d88eba",
+    "versions/current_control/frontier_deep_validate-build/CMakeFiles/frontier_deep_validate.dir/flags.make": "9cfe54b73b261fcb8a67e38420ed99f57e0b97ac67745ab1c40fca531c955b04",
+    "versions/current_control/frontier_deep_validate-src/CMakeLists.txt": "c425b281d4b49d9d9724253e8eb00fb4001cf512b046a30b45f0afd570472ff9",
+    "versions/current_control/frontier_partial_validate-build/frontier_partial_validate": "1604a746524887420570504bfd3eefbc9bda005981e0f1281f4123d34f72bc2d",
+    "versions/current_control/frontier_partial_validate-build/CMakeFiles/frontier_partial_validate.dir/flags.make": "9cfe54b73b261fcb8a67e38420ed99f57e0b97ac67745ab1c40fca531c955b04",
+    "versions/current_control/frontier_partial_validate-src/CMakeLists.txt": "e2bb8ef2c6c04ad440dd7c4fab31cb45449c95ba8095e8fc0dd04529dd5d4d19",
+    "versions/current_control/cold-build/probe_cold_call": "8161737c4d92cd1b93ac9e3ca74134bf4e7e0aea74af98570d030e81f5f1b5f3",
+    "versions/current_control/cold-build/CMakeFiles/probe_cold_call.dir/flags.make": "9cfe54b73b261fcb8a67e38420ed99f57e0b97ac67745ab1c40fca531c955b04",
+    "versions/current_control/cold-src/CMakeLists.txt": "321d3e17f7ebca40e918448d36c035963bde3cd415a21b4bbb30839042072c37",
+    "versions/current_control/final-targets-prepared.json": "c5bfb3cbad740944b0cc5339fe9b123795e42e1617c46c1a1eae475334f8614e",
+    "versions/current_control/final-targets-built.json": "7a75365ce24d5e170350d53abf9aa440c4db24ef301bac74249ee227847b7e39",
+    "versions/CPU_fixture_trial/测试代码/solution_template.hip": "318af48f1db96cacb82c31e1a66a527cbde040761996e4dc4d299a3758914a8d",
+    "versions/CPU_fixture_trial/测试代码/CMakeLists.txt": "16854971592e6722b1649be6b0289bb1d16dc45b116767b82a87d232ab62bd1a",
+    "versions/CPU_fixture_trial/测试代码/ns_spmm.h": "4a598dc96ceb89834203ebd98f56f9abc894cc019c54fb03f5bdff4cfe8b43a1",
+    "versions/CPU_fixture_trial/测试代码/test_spmm.hip": "32fcadd7d5104ec31f6eb34c8fdbaa4bc75bc11170eb413ca4c5b85a17fef8e4",
+    "versions/CPU_fixture_trial/测试代码/run_all.sh": "1e12880073138c7aebef359c4b7435591da17f5dce15f69d29143e584000ef03",
+    "versions/CPU_fixture_trial/测试代码/build/test_spmm": "7e5c3fdebbb272b759455404c113594a2f0bb1c429178265ef5c83b42e8d0ec4",
+    "versions/CPU_fixture_trial/测试代码/build/CMakeFiles/test_spmm.dir/flags.make": "9cfe54b73b261fcb8a67e38420ed99f57e0b97ac67745ab1c40fca531c955b04",
+    "versions/CPU_fixture_trial/precision_bench-build/precision_bench": "c993431c7e65e0ca8aefbeaf1c4a7f5f9508f06e5b36d170fdddc69db61a3c0b",
+    "versions/CPU_fixture_trial/precision_bench-build/CMakeFiles/precision_bench.dir/flags.make": "9cfe54b73b261fcb8a67e38420ed99f57e0b97ac67745ab1c40fca531c955b04",
+    "versions/CPU_fixture_trial/precision_bench-src/CMakeLists.txt": "5932b974957386ba23cbd676deb4a656619c7b3c29c3c724fc5fe755079ce1b6",
+    "versions/CPU_fixture_trial/stage3_validate-build/stage3_validate": "ef4020906f0e2f0166925aef271f365eafe38ac23c19b8bc71b1ac9e9006513f",
+    "versions/CPU_fixture_trial/stage3_validate-build/CMakeFiles/stage3_validate.dir/flags.make": "9cfe54b73b261fcb8a67e38420ed99f57e0b97ac67745ab1c40fca531c955b04",
+    "versions/CPU_fixture_trial/stage3_validate-src/CMakeLists.txt": "f5605cf410602e3dbc29f09dd1c1b9ff46f70ec189b2b3d1f79ed67439d5bb80",
+    "versions/CPU_fixture_trial/stage3_dynamic_bench-build/stage3_dynamic_bench": "24786a6cf752027598af918d9c50949f5c1b68575b780e3f2d50a6178049ece8",
+    "versions/CPU_fixture_trial/stage3_dynamic_bench-build/CMakeFiles/stage3_dynamic_bench.dir/flags.make": "9cfe54b73b261fcb8a67e38420ed99f57e0b97ac67745ab1c40fca531c955b04",
+    "versions/CPU_fixture_trial/stage3_dynamic_bench-src/CMakeLists.txt": "cca8919fb2cb88d018405b728546af9d93c866a9578df358b0c16495a0f0bc5c",
+    "versions/CPU_fixture_trial/frontier_validate-build/frontier_validate": "b966bf570e85a5b07a818ceebc494fa0c36324df58359405cba12be2e528a6f7",
+    "versions/CPU_fixture_trial/frontier_validate-build/CMakeFiles/frontier_validate.dir/flags.make": "9cfe54b73b261fcb8a67e38420ed99f57e0b97ac67745ab1c40fca531c955b04",
+    "versions/CPU_fixture_trial/frontier_validate-src/CMakeLists.txt": "2a533e905bf34590a1d185f8b2f689262ce076cacd76aaca3c88397afdf8c63f",
+    "versions/CPU_fixture_trial/frontier_deep_validate-build/frontier_deep_validate": "4f57ddc07b306f9a98a5c567f87f09be17dd4a38226115407ca91405d5dd9871",
+    "versions/CPU_fixture_trial/frontier_deep_validate-build/CMakeFiles/frontier_deep_validate.dir/flags.make": "9cfe54b73b261fcb8a67e38420ed99f57e0b97ac67745ab1c40fca531c955b04",
+    "versions/CPU_fixture_trial/frontier_deep_validate-src/CMakeLists.txt": "c425b281d4b49d9d9724253e8eb00fb4001cf512b046a30b45f0afd570472ff9",
+    "versions/CPU_fixture_trial/frontier_partial_validate-build/frontier_partial_validate": "408cb011d3ff60e32f67d36a3c8ac091e245daadb900639187e99770a9a6b4bd",
+    "versions/CPU_fixture_trial/frontier_partial_validate-build/CMakeFiles/frontier_partial_validate.dir/flags.make": "9cfe54b73b261fcb8a67e38420ed99f57e0b97ac67745ab1c40fca531c955b04",
+    "versions/CPU_fixture_trial/frontier_partial_validate-src/CMakeLists.txt": "e2bb8ef2c6c04ad440dd7c4fab31cb45449c95ba8095e8fc0dd04529dd5d4d19",
+    "versions/CPU_fixture_trial/cold-build/probe_cold_call": "e7e9e090fa3088b78f273072eeb135428aaabd4722e4bc1107665008a05dafa1",
+    "versions/CPU_fixture_trial/cold-build/CMakeFiles/probe_cold_call.dir/flags.make": "9cfe54b73b261fcb8a67e38420ed99f57e0b97ac67745ab1c40fca531c955b04",
+    "versions/CPU_fixture_trial/cold-src/CMakeLists.txt": "321d3e17f7ebca40e918448d36c035963bde3cd415a21b4bbb30839042072c37",
+    "versions/CPU_fixture_trial/final-targets-prepared.json": "e0dd5853c2afa1ebdb356d31bd1ca404f1c03669dd73218870771abfa5b1d035",
+    "versions/CPU_fixture_trial/final-targets-built.json": "2c0d34161d152f909f6a1d8faf95bebd74328b7801d6a7fdf49bb36342257ef3",
+    "validation/precision_bench.hip": "d48c73b5419fc0d425ba28167b49876f1c3d2f906c7eb91d2af58f1eff84a3d8",
+    "validation/stage3_validate.hip": "36315d2dc903a8aab92febb0b17e581af5056508701129990031a49eebbe73f0",
+    "validation/stage3_dynamic_bench.hip": "a0e7f28e84aaee98d1f6ed5b1b4dd958f9a4bef1b84c530c33ca496c338de5ce",
+    "validation/frontier_validate.hip": "10954dfe2b191e95d4322f5eb79a5f871f6474dd06fa7fb99f22df826b6c2dd4",
+    "validation/frontier_deep_validate.hip": "dcab8ce1620938d17ed099c85538e9c281de53abb79d2802d19a6606685b4909",
+    "validation/frontier_partial_validate.hip": "0e43de2ff5d9de1a5bf4c00174a4a5e3f23695afe04272727a229c532908e904",
+    "validation/probe_cold_call.hip": "f8838f2d2b7868318e5b2d7950fdcb2b5dc2996bb64dcb802ac79df66b5fcec1",
+    "tools/paired_barrier_diagnostics.py": "5c962e0d7bf8b9084601e859de97a999d088a4ce4dad8ca9f64ebf9d483ce9f6",
+    "tools/audit_final_independent.py": "c3300703c0b11921dfdca6e1caa1d1c76e4ffcc869ba51e6deba5dc95f7a30b7"
+  },
+  "data_sha256": {
+    "barrier-diagnostics/bd_empty_n259.bin": "352d45b87b3877e1ad8bf31d9e046424e428a38e6bb4a542c24df42e0ae3852d",
+    "barrier-diagnostics/bd_empty_n513.bin": "12fcbf3dc90e51a72f110b25467b6fafc6d90d0c95cbc2af65bd412c61200045",
+    "barrier-diagnostics/bd_mixed_n259.bin": "8af6d7553840df3dc60992e38a52d571315a441dab1339ddec55ac3a341feac8",
+    "barrier-diagnostics/bd_mixed_n513.bin": "589f4a7d5d793816f5302d0af693aeea0ea0f6bfffd4ca50ffb0d8d0274b8e22",
+    "barrier-diagnostics/spec.json": "6e79f65561c2dab408a398ef72bbfaacd29d5a43437cafbbca01022ffbc52b3d",
+    "barrier-diagnostics/manifest.json": "59e2045143fe70a9b7bb86ed046e65667fa0c288d1a01a90b090ecc7a2a3d376",
+    "barrier-diagnostics/sha256-manifest.json": "1d5ba238b69b042c549194f791cebb166255c27c1cd96696f863ced9668018b9",
+    "scripts/generate_barrier_diagnostics.py": "3783616b87cf31207c9c48a33954885947a5fa252e2fbba9183d7ba812016b36"
+  },
+  "tasks": [
+    {
+      "id": "r00-known-barrier4-current_control",
+      "version": "current_control",
+      "panel": "known-barrier4",
+      "kind": "gate",
+      "round": 0,
+      "command": [
+        "/CPU_ONLY_FRONTIER_FIXTURE/versions/current_control/stage3_validate-build/stage3_validate",
+        "--dataset",
+        "/CPU_ONLY_FRONTIER_FIXTURE/barrier-diagnostics/bd_empty_n259.bin",
+        "--dataset",
+        "/CPU_ONLY_FRONTIER_FIXTURE/barrier-diagnostics/bd_empty_n513.bin",
+        "--dataset",
+        "/CPU_ONLY_FRONTIER_FIXTURE/barrier-diagnostics/bd_mixed_n259.bin",
+        "--dataset",
+        "/CPU_ONLY_FRONTIER_FIXTURE/barrier-diagnostics/bd_mixed_n513.bin"
+      ],
+      "cwd": "/CPU_ONLY_FRONTIER_FIXTURE",
+      "files": [
+        "/CPU_ONLY_FRONTIER_FIXTURE/barrier-diagnostics/bd_empty_n259.bin",
+        "/CPU_ONLY_FRONTIER_FIXTURE/barrier-diagnostics/bd_empty_n513.bin",
+        "/CPU_ONLY_FRONTIER_FIXTURE/barrier-diagnostics/bd_mixed_n259.bin",
+        "/CPU_ONLY_FRONTIER_FIXTURE/barrier-diagnostics/bd_mixed_n513.bin"
+      ],
+      "expected_cases": 4
+    },
+    {
+      "id": "r00-known-barrier4-CPU_fixture_trial",
+      "version": "CPU_fixture_trial",
+      "panel": "known-barrier4",
+      "kind": "gate",
+      "round": 0,
+      "command": [
+        "/CPU_ONLY_FRONTIER_FIXTURE/versions/CPU_fixture_trial/stage3_validate-build/stage3_validate",
+        "--dataset",
+        "/CPU_ONLY_FRONTIER_FIXTURE/barrier-diagnostics/bd_empty_n259.bin",
+        "--dataset",
+        "/CPU_ONLY_FRONTIER_FIXTURE/barrier-diagnostics/bd_empty_n513.bin",
+        "--dataset",
+        "/CPU_ONLY_FRONTIER_FIXTURE/barrier-diagnostics/bd_mixed_n259.bin",
+        "--dataset",
+        "/CPU_ONLY_FRONTIER_FIXTURE/barrier-diagnostics/bd_mixed_n513.bin"
+      ],
+      "cwd": "/CPU_ONLY_FRONTIER_FIXTURE",
+      "files": [
+        "/CPU_ONLY_FRONTIER_FIXTURE/barrier-diagnostics/bd_empty_n259.bin",
+        "/CPU_ONLY_FRONTIER_FIXTURE/barrier-diagnostics/bd_empty_n513.bin",
+        "/CPU_ONLY_FRONTIER_FIXTURE/barrier-diagnostics/bd_mixed_n259.bin",
+        "/CPU_ONLY_FRONTIER_FIXTURE/barrier-diagnostics/bd_mixed_n513.bin"
+      ],
+      "expected_cases": 4
+    },
+    {
+      "id": "r01-known-barrier4-current_control",
+      "version": "current_control",
+      "panel": "known-barrier4",
+      "kind": "precision",
+      "round": 1,
+      "command": [
+        "/CPU_ONLY_FRONTIER_FIXTURE/versions/current_control/precision_bench-build/precision_bench",
+        "200",
+        "/CPU_ONLY_FRONTIER_FIXTURE/barrier-diagnostics/bd_empty_n259.bin",
+        "/CPU_ONLY_FRONTIER_FIXTURE/barrier-diagnostics/bd_empty_n513.bin",
+        "/CPU_ONLY_FRONTIER_FIXTURE/barrier-diagnostics/bd_mixed_n259.bin",
+        "/CPU_ONLY_FRONTIER_FIXTURE/barrier-diagnostics/bd_mixed_n513.bin"
+      ],
+      "cwd": "/CPU_ONLY_FRONTIER_FIXTURE",
+      "files": [
+        "/CPU_ONLY_FRONTIER_FIXTURE/barrier-diagnostics/bd_empty_n259.bin",
+        "/CPU_ONLY_FRONTIER_FIXTURE/barrier-diagnostics/bd_empty_n513.bin",
+        "/CPU_ONLY_FRONTIER_FIXTURE/barrier-diagnostics/bd_mixed_n259.bin",
+        "/CPU_ONLY_FRONTIER_FIXTURE/barrier-diagnostics/bd_mixed_n513.bin"
+      ],
+      "expected_cases": 4
+    },
+    {
+      "id": "r01-known-barrier4-CPU_fixture_trial",
+      "version": "CPU_fixture_trial",
+      "panel": "known-barrier4",
+      "kind": "precision",
+      "round": 1,
+      "command": [
+        "/CPU_ONLY_FRONTIER_FIXTURE/versions/CPU_fixture_trial/precision_bench-build/precision_bench",
+        "200",
+        "/CPU_ONLY_FRONTIER_FIXTURE/barrier-diagnostics/bd_empty_n259.bin",
+        "/CPU_ONLY_FRONTIER_FIXTURE/barrier-diagnostics/bd_empty_n513.bin",
+        "/CPU_ONLY_FRONTIER_FIXTURE/barrier-diagnostics/bd_mixed_n259.bin",
+        "/CPU_ONLY_FRONTIER_FIXTURE/barrier-diagnostics/bd_mixed_n513.bin"
+      ],
+      "cwd": "/CPU_ONLY_FRONTIER_FIXTURE",
+      "files": [
+        "/CPU_ONLY_FRONTIER_FIXTURE/barrier-diagnostics/bd_empty_n259.bin",
+        "/CPU_ONLY_FRONTIER_FIXTURE/barrier-diagnostics/bd_empty_n513.bin",
+        "/CPU_ONLY_FRONTIER_FIXTURE/barrier-diagnostics/bd_mixed_n259.bin",
+        "/CPU_ONLY_FRONTIER_FIXTURE/barrier-diagnostics/bd_mixed_n513.bin"
+      ],
+      "expected_cases": 4
+    },
+    {
+      "id": "r02-known-barrier4-CPU_fixture_trial",
+      "version": "CPU_fixture_trial",
+      "panel": "known-barrier4",
+      "kind": "precision",
+      "round": 2,
+      "command": [
+        "/CPU_ONLY_FRONTIER_FIXTURE/versions/CPU_fixture_trial/precision_bench-build/precision_bench",
+        "200",
+        "/CPU_ONLY_FRONTIER_FIXTURE/barrier-diagnostics/bd_empty_n259.bin",
+        "/CPU_ONLY_FRONTIER_FIXTURE/barrier-diagnostics/bd_empty_n513.bin",
+        "/CPU_ONLY_FRONTIER_FIXTURE/barrier-diagnostics/bd_mixed_n259.bin",
+        "/CPU_ONLY_FRONTIER_FIXTURE/barrier-diagnostics/bd_mixed_n513.bin"
+      ],
+      "cwd": "/CPU_ONLY_FRONTIER_FIXTURE",
+      "files": [
+        "/CPU_ONLY_FRONTIER_FIXTURE/barrier-diagnostics/bd_empty_n259.bin",
+        "/CPU_ONLY_FRONTIER_FIXTURE/barrier-diagnostics/bd_empty_n513.bin",
+        "/CPU_ONLY_FRONTIER_FIXTURE/barrier-diagnostics/bd_mixed_n259.bin",
+        "/CPU_ONLY_FRONTIER_FIXTURE/barrier-diagnostics/bd_mixed_n513.bin"
+      ],
+      "expected_cases": 4
+    },
+    {
+      "id": "r02-known-barrier4-current_control",
+      "version": "current_control",
+      "panel": "known-barrier4",
+      "kind": "precision",
+      "round": 2,
+      "command": [
+        "/CPU_ONLY_FRONTIER_FIXTURE/versions/current_control/precision_bench-build/precision_bench",
+        "200",
+        "/CPU_ONLY_FRONTIER_FIXTURE/barrier-diagnostics/bd_empty_n259.bin",
+        "/CPU_ONLY_FRONTIER_FIXTURE/barrier-diagnostics/bd_empty_n513.bin",
+        "/CPU_ONLY_FRONTIER_FIXTURE/barrier-diagnostics/bd_mixed_n259.bin",
+        "/CPU_ONLY_FRONTIER_FIXTURE/barrier-diagnostics/bd_mixed_n513.bin"
+      ],
+      "cwd": "/CPU_ONLY_FRONTIER_FIXTURE",
+      "files": [
+        "/CPU_ONLY_FRONTIER_FIXTURE/barrier-diagnostics/bd_empty_n259.bin",
+        "/CPU_ONLY_FRONTIER_FIXTURE/barrier-diagnostics/bd_empty_n513.bin",
+        "/CPU_ONLY_FRONTIER_FIXTURE/barrier-diagnostics/bd_mixed_n259.bin",
+        "/CPU_ONLY_FRONTIER_FIXTURE/barrier-diagnostics/bd_mixed_n513.bin"
+      ],
+      "expected_cases": 4
+    },
+    {
+      "id": "r03-known-barrier4-current_control",
+      "version": "current_control",
+      "panel": "known-barrier4",
+      "kind": "precision",
+      "round": 3,
+      "command": [
+        "/CPU_ONLY_FRONTIER_FIXTURE/versions/current_control/precision_bench-build/precision_bench",
+        "200",
+        "/CPU_ONLY_FRONTIER_FIXTURE/barrier-diagnostics/bd_empty_n259.bin",
+        "/CPU_ONLY_FRONTIER_FIXTURE/barrier-diagnostics/bd_empty_n513.bin",
+        "/CPU_ONLY_FRONTIER_FIXTURE/barrier-diagnostics/bd_mixed_n259.bin",
+        "/CPU_ONLY_FRONTIER_FIXTURE/barrier-diagnostics/bd_mixed_n513.bin"
+      ],
+      "cwd": "/CPU_ONLY_FRONTIER_FIXTURE",
+      "files": [
+        "/CPU_ONLY_FRONTIER_FIXTURE/barrier-diagnostics/bd_empty_n259.bin",
+        "/CPU_ONLY_FRONTIER_FIXTURE/barrier-diagnostics/bd_empty_n513.bin",
+        "/CPU_ONLY_FRONTIER_FIXTURE/barrier-diagnostics/bd_mixed_n259.bin",
+        "/CPU_ONLY_FRONTIER_FIXTURE/barrier-diagnostics/bd_mixed_n513.bin"
+      ],
+      "expected_cases": 4
+    },
+    {
+      "id": "r03-known-barrier4-CPU_fixture_trial",
+      "version": "CPU_fixture_trial",
+      "panel": "known-barrier4",
+      "kind": "precision",
+      "round": 3,
+      "command": [
+        "/CPU_ONLY_FRONTIER_FIXTURE/versions/CPU_fixture_trial/precision_bench-build/precision_bench",
+        "200",
+        "/CPU_ONLY_FRONTIER_FIXTURE/barrier-diagnostics/bd_empty_n259.bin",
+        "/CPU_ONLY_FRONTIER_FIXTURE/barrier-diagnostics/bd_empty_n513.bin",
+        "/CPU_ONLY_FRONTIER_FIXTURE/barrier-diagnostics/bd_mixed_n259.bin",
+        "/CPU_ONLY_FRONTIER_FIXTURE/barrier-diagnostics/bd_mixed_n513.bin"
+      ],
+      "cwd": "/CPU_ONLY_FRONTIER_FIXTURE",
+      "files": [
+        "/CPU_ONLY_FRONTIER_FIXTURE/barrier-diagnostics/bd_empty_n259.bin",
+        "/CPU_ONLY_FRONTIER_FIXTURE/barrier-diagnostics/bd_empty_n513.bin",
+        "/CPU_ONLY_FRONTIER_FIXTURE/barrier-diagnostics/bd_mixed_n259.bin",
+        "/CPU_ONLY_FRONTIER_FIXTURE/barrier-diagnostics/bd_mixed_n513.bin"
+      ],
+      "expected_cases": 4
+    },
+    {
+      "id": "r04-known-barrier4-CPU_fixture_trial",
+      "version": "CPU_fixture_trial",
+      "panel": "known-barrier4",
+      "kind": "precision",
+      "round": 4,
+      "command": [
+        "/CPU_ONLY_FRONTIER_FIXTURE/versions/CPU_fixture_trial/precision_bench-build/precision_bench",
+        "200",
+        "/CPU_ONLY_FRONTIER_FIXTURE/barrier-diagnostics/bd_empty_n259.bin",
+        "/CPU_ONLY_FRONTIER_FIXTURE/barrier-diagnostics/bd_empty_n513.bin",
+        "/CPU_ONLY_FRONTIER_FIXTURE/barrier-diagnostics/bd_mixed_n259.bin",
+        "/CPU_ONLY_FRONTIER_FIXTURE/barrier-diagnostics/bd_mixed_n513.bin"
+      ],
+      "cwd": "/CPU_ONLY_FRONTIER_FIXTURE",
+      "files": [
+        "/CPU_ONLY_FRONTIER_FIXTURE/barrier-diagnostics/bd_empty_n259.bin",
+        "/CPU_ONLY_FRONTIER_FIXTURE/barrier-diagnostics/bd_empty_n513.bin",
+        "/CPU_ONLY_FRONTIER_FIXTURE/barrier-diagnostics/bd_mixed_n259.bin",
+        "/CPU_ONLY_FRONTIER_FIXTURE/barrier-diagnostics/bd_mixed_n513.bin"
+      ],
+      "expected_cases": 4
+    },
+    {
+      "id": "r04-known-barrier4-current_control",
+      "version": "current_control",
+      "panel": "known-barrier4",
+      "kind": "precision",
+      "round": 4,
+      "command": [
+        "/CPU_ONLY_FRONTIER_FIXTURE/versions/current_control/precision_bench-build/precision_bench",
+        "200",
+        "/CPU_ONLY_FRONTIER_FIXTURE/barrier-diagnostics/bd_empty_n259.bin",
+        "/CPU_ONLY_FRONTIER_FIXTURE/barrier-diagnostics/bd_empty_n513.bin",
+        "/CPU_ONLY_FRONTIER_FIXTURE/barrier-diagnostics/bd_mixed_n259.bin",
+        "/CPU_ONLY_FRONTIER_FIXTURE/barrier-diagnostics/bd_mixed_n513.bin"
+      ],
+      "cwd": "/CPU_ONLY_FRONTIER_FIXTURE",
+      "files": [
+        "/CPU_ONLY_FRONTIER_FIXTURE/barrier-diagnostics/bd_empty_n259.bin",
+        "/CPU_ONLY_FRONTIER_FIXTURE/barrier-diagnostics/bd_empty_n513.bin",
+        "/CPU_ONLY_FRONTIER_FIXTURE/barrier-diagnostics/bd_mixed_n259.bin",
+        "/CPU_ONLY_FRONTIER_FIXTURE/barrier-diagnostics/bd_mixed_n513.bin"
+      ],
+      "expected_cases": 4
+    },
+    {
+      "id": "r05-known-barrier4-current_control",
+      "version": "current_control",
+      "panel": "known-barrier4",
+      "kind": "precision",
+      "round": 5,
+      "command": [
+        "/CPU_ONLY_FRONTIER_FIXTURE/versions/current_control/precision_bench-build/precision_bench",
+        "200",
+        "/CPU_ONLY_FRONTIER_FIXTURE/barrier-diagnostics/bd_empty_n259.bin",
+        "/CPU_ONLY_FRONTIER_FIXTURE/barrier-diagnostics/bd_empty_n513.bin",
+        "/CPU_ONLY_FRONTIER_FIXTURE/barrier-diagnostics/bd_mixed_n259.bin",
+        "/CPU_ONLY_FRONTIER_FIXTURE/barrier-diagnostics/bd_mixed_n513.bin"
+      ],
+      "cwd": "/CPU_ONLY_FRONTIER_FIXTURE",
+      "files": [
+        "/CPU_ONLY_FRONTIER_FIXTURE/barrier-diagnostics/bd_empty_n259.bin",
+        "/CPU_ONLY_FRONTIER_FIXTURE/barrier-diagnostics/bd_empty_n513.bin",
+        "/CPU_ONLY_FRONTIER_FIXTURE/barrier-diagnostics/bd_mixed_n259.bin",
+        "/CPU_ONLY_FRONTIER_FIXTURE/barrier-diagnostics/bd_mixed_n513.bin"
+      ],
+      "expected_cases": 4
+    },
+    {
+      "id": "r05-known-barrier4-CPU_fixture_trial",
+      "version": "CPU_fixture_trial",
+      "panel": "known-barrier4",
+      "kind": "precision",
+      "round": 5,
+      "command": [
+        "/CPU_ONLY_FRONTIER_FIXTURE/versions/CPU_fixture_trial/precision_bench-build/precision_bench",
+        "200",
+        "/CPU_ONLY_FRONTIER_FIXTURE/barrier-diagnostics/bd_empty_n259.bin",
+        "/CPU_ONLY_FRONTIER_FIXTURE/barrier-diagnostics/bd_empty_n513.bin",
+        "/CPU_ONLY_FRONTIER_FIXTURE/barrier-diagnostics/bd_mixed_n259.bin",
+        "/CPU_ONLY_FRONTIER_FIXTURE/barrier-diagnostics/bd_mixed_n513.bin"
+      ],
+      "cwd": "/CPU_ONLY_FRONTIER_FIXTURE",
+      "files": [
+        "/CPU_ONLY_FRONTIER_FIXTURE/barrier-diagnostics/bd_empty_n259.bin",
+        "/CPU_ONLY_FRONTIER_FIXTURE/barrier-diagnostics/bd_empty_n513.bin",
+        "/CPU_ONLY_FRONTIER_FIXTURE/barrier-diagnostics/bd_mixed_n259.bin",
+        "/CPU_ONLY_FRONTIER_FIXTURE/barrier-diagnostics/bd_mixed_n513.bin"
+      ],
+      "expected_cases": 4
+    },
+    {
+      "id": "r06-known-barrier4-CPU_fixture_trial",
+      "version": "CPU_fixture_trial",
+      "panel": "known-barrier4",
+      "kind": "precision",
+      "round": 6,
+      "command": [
+        "/CPU_ONLY_FRONTIER_FIXTURE/versions/CPU_fixture_trial/precision_bench-build/precision_bench",
+        "200",
+        "/CPU_ONLY_FRONTIER_FIXTURE/barrier-diagnostics/bd_empty_n259.bin",
+        "/CPU_ONLY_FRONTIER_FIXTURE/barrier-diagnostics/bd_empty_n513.bin",
+        "/CPU_ONLY_FRONTIER_FIXTURE/barrier-diagnostics/bd_mixed_n259.bin",
+        "/CPU_ONLY_FRONTIER_FIXTURE/barrier-diagnostics/bd_mixed_n513.bin"
+      ],
+      "cwd": "/CPU_ONLY_FRONTIER_FIXTURE",
+      "files": [
+        "/CPU_ONLY_FRONTIER_FIXTURE/barrier-diagnostics/bd_empty_n259.bin",
+        "/CPU_ONLY_FRONTIER_FIXTURE/barrier-diagnostics/bd_empty_n513.bin",
+        "/CPU_ONLY_FRONTIER_FIXTURE/barrier-diagnostics/bd_mixed_n259.bin",
+        "/CPU_ONLY_FRONTIER_FIXTURE/barrier-diagnostics/bd_mixed_n513.bin"
+      ],
+      "expected_cases": 4
+    },
+    {
+      "id": "r06-known-barrier4-current_control",
+      "version": "current_control",
+      "panel": "known-barrier4",
+      "kind": "precision",
+      "round": 6,
+      "command": [
+        "/CPU_ONLY_FRONTIER_FIXTURE/versions/current_control/precision_bench-build/precision_bench",
+        "200",
+        "/CPU_ONLY_FRONTIER_FIXTURE/barrier-diagnostics/bd_empty_n259.bin",
+        "/CPU_ONLY_FRONTIER_FIXTURE/barrier-diagnostics/bd_empty_n513.bin",
+        "/CPU_ONLY_FRONTIER_FIXTURE/barrier-diagnostics/bd_mixed_n259.bin",
+        "/CPU_ONLY_FRONTIER_FIXTURE/barrier-diagnostics/bd_mixed_n513.bin"
+      ],
+      "cwd": "/CPU_ONLY_FRONTIER_FIXTURE",
+      "files": [
+        "/CPU_ONLY_FRONTIER_FIXTURE/barrier-diagnostics/bd_empty_n259.bin",
+        "/CPU_ONLY_FRONTIER_FIXTURE/barrier-diagnostics/bd_empty_n513.bin",
+        "/CPU_ONLY_FRONTIER_FIXTURE/barrier-diagnostics/bd_mixed_n259.bin",
+        "/CPU_ONLY_FRONTIER_FIXTURE/barrier-diagnostics/bd_mixed_n513.bin"
+      ],
+      "expected_cases": 4
+    }
+  ],
+  "source_sha256": {
+    "current_control": "55363c42e20443d10f9149dcfa4ae9ca79e28146dcd4e721db1bb4cfdd1b64a0",
+    "CPU_fixture_trial": "318af48f1db96cacb82c31e1a66a527cbde040761996e4dc4d299a3758914a8d"
+  },
+  "regression_rule": "median6 ratio<1/1.05 and at least4/6 pairs exceed5pct candidate latency regression"
+}

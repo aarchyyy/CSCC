@@ -1,0 +1,253 @@
+{
+  "schema_version": 1,
+  "case_count": 12,
+  "seed_base": 10410048301,
+  "role": "secondary_sealed_mechanism_holdout",
+  "primary_holdout_unchanged": "data/holdout",
+  "holdout_policy": "Secondary sealed mechanism holdout only: no candidate/guard selection or timing access. Report separately; cannot replace or pool into the original 12-case primary holdout.",
+  "holdout_state": "sealed_generated_CPU_only_no_candidate_or_latency_access",
+  "format": "little-endian int32 magic/version; int64 M,K,N,nnz; int32 rp/ci; fp32 val/B",
+  "RNG": "xorshift64* StableRNG; separate columns, weights, B seeded streams; paired negatives explicitly share all three streams",
+  "generator_sha256": "cfd5df8632f4c6dfeb50d457d15fa3b4e52793da2ad986fbf9eb2063248f110e",
+  "reused_data_common_sha256": "2357fce7e108e34bab8baedefde94f17287bc47ec0bd51971d8d70fffead7951",
+  "prior_frontier_spec_sha256": "4b14463e37daddcb0cb3bc52a078c897c2bc51141db60d02d13f171d4e6ca804",
+  "new_all_role_seeds_disjoint_from_prior_frontier_spec": true,
+  "cases": [
+    {
+      "id": "fs01",
+      "panel": "secondary_sealed_shared12",
+      "file": "fs01.bin",
+      "M": 337,
+      "K": 769,
+      "N": 128,
+      "pattern": "shared_r8",
+      "parameters": {
+        "degree": 73,
+        "mode": "exact",
+        "row_group": 8
+      },
+      "seed": 10410048301,
+      "columns_seed": 10657166024,
+      "values_seed": 8668510746,
+      "dense_seed": 10033687812,
+      "holdout_policy": "Secondary sealed mechanism holdout only: no candidate/guard selection or timing access. Report separately; cannot replace or pool into the original 12-case primary holdout."
+    },
+    {
+      "id": "fs02",
+      "panel": "secondary_sealed_shared12",
+      "file": "fs02.bin",
+      "M": 769,
+      "K": 1291,
+      "N": 256,
+      "pattern": "shared_r8",
+      "parameters": {
+        "degree": 379,
+        "mode": "exact",
+        "row_group": 8
+      },
+      "seed": 10410048302,
+      "columns_seed": 10657166027,
+      "values_seed": 8668510745,
+      "dense_seed": 10033687815,
+      "holdout_policy": "Secondary sealed mechanism holdout only: no candidate/guard selection or timing access. Report separately; cannot replace or pool into the original 12-case primary holdout."
+    },
+    {
+      "id": "fs03",
+      "panel": "secondary_sealed_shared12",
+      "file": "fs03.bin",
+      "M": 577,
+      "K": 941,
+      "N": 256,
+      "pattern": "shared_r8",
+      "parameters": {
+        "degree": 141,
+        "mode": "exact",
+        "row_group": 8
+      },
+      "seed": 10410048303,
+      "columns_seed": 10657166026,
+      "values_seed": 8668510744,
+      "dense_seed": 10033687814,
+      "holdout_policy": "Secondary sealed mechanism holdout only: no candidate/guard selection or timing access. Report separately; cannot replace or pool into the original 12-case primary holdout.",
+      "matched_negatives": [
+        "fs04",
+        "fs05"
+      ]
+    },
+    {
+      "id": "fs04",
+      "panel": "secondary_sealed_shared12",
+      "file": "fs04.bin",
+      "M": 577,
+      "K": 941,
+      "N": 256,
+      "pattern": "shared_r8",
+      "parameters": {
+        "degree": 141,
+        "mode": "fifth_negative",
+        "row_group": 8
+      },
+      "seed": 10410048304,
+      "columns_seed": 10657166026,
+      "values_seed": 8668510744,
+      "dense_seed": 10033687814,
+      "holdout_policy": "Secondary sealed mechanism holdout only: no candidate/guard selection or timing access. Report separately; cannot replace or pool into the original 12-case primary holdout.",
+      "matched_positive": "fs03",
+      "changed_zero_based_term": 4
+    },
+    {
+      "id": "fs05",
+      "panel": "secondary_sealed_shared12",
+      "file": "fs05.bin",
+      "M": 577,
+      "K": 941,
+      "N": 256,
+      "pattern": "shared_r8",
+      "parameters": {
+        "degree": 141,
+        "mode": "last_negative",
+        "row_group": 8
+      },
+      "seed": 10410048305,
+      "columns_seed": 10657166026,
+      "values_seed": 8668510744,
+      "dense_seed": 10033687814,
+      "holdout_policy": "Secondary sealed mechanism holdout only: no candidate/guard selection or timing access. Report separately; cannot replace or pool into the original 12-case primary holdout.",
+      "matched_positive": "fs03",
+      "changed_zero_based_term": 140
+    },
+    {
+      "id": "fs06",
+      "panel": "secondary_sealed_shared12",
+      "file": "fs06.bin",
+      "M": 513,
+      "K": 881,
+      "N": 256,
+      "pattern": "shared_r8",
+      "parameters": {
+        "degree": 63,
+        "mode": "exact",
+        "row_group": 8
+      },
+      "seed": 10410048306,
+      "columns_seed": 10657166039,
+      "values_seed": 8668510725,
+      "dense_seed": 10033687835,
+      "holdout_policy": "Secondary sealed mechanism holdout only: no candidate/guard selection or timing access. Report separately; cannot replace or pool into the original 12-case primary holdout."
+    },
+    {
+      "id": "fs07",
+      "panel": "secondary_sealed_shared12",
+      "file": "fs07.bin",
+      "M": 515,
+      "K": 887,
+      "N": 128,
+      "pattern": "shared_r8",
+      "parameters": {
+        "degree": 64,
+        "mode": "exact",
+        "row_group": 8
+      },
+      "seed": 10410048307,
+      "columns_seed": 10657166038,
+      "values_seed": 8668510724,
+      "dense_seed": 10033687834,
+      "holdout_policy": "Secondary sealed mechanism holdout only: no candidate/guard selection or timing access. Report separately; cannot replace or pool into the original 12-case primary holdout."
+    },
+    {
+      "id": "fs08",
+      "panel": "secondary_sealed_shared12",
+      "file": "fs08.bin",
+      "M": 519,
+      "K": 929,
+      "N": 256,
+      "pattern": "shared_r8",
+      "parameters": {
+        "degree": 65,
+        "mode": "exact",
+        "row_group": 8
+      },
+      "seed": 10410048308,
+      "columns_seed": 10657166033,
+      "values_seed": 8668510723,
+      "dense_seed": 10033687837,
+      "holdout_policy": "Secondary sealed mechanism holdout only: no candidate/guard selection or timing access. Report separately; cannot replace or pool into the original 12-case primary holdout."
+    },
+    {
+      "id": "fs09",
+      "panel": "secondary_sealed_shared12",
+      "file": "fs09.bin",
+      "M": 261,
+      "K": 839,
+      "N": 132,
+      "pattern": "shared_r8",
+      "parameters": {
+        "degree": 173,
+        "mode": "exact",
+        "row_group": 8
+      },
+      "seed": 10410048309,
+      "columns_seed": 10657166032,
+      "values_seed": 8668510722,
+      "dense_seed": 10033687836,
+      "holdout_policy": "Secondary sealed mechanism holdout only: no candidate/guard selection or timing access. Report separately; cannot replace or pool into the original 12-case primary holdout."
+    },
+    {
+      "id": "fs10",
+      "panel": "secondary_sealed_shared12",
+      "file": "fs10.bin",
+      "M": 267,
+      "K": 853,
+      "N": 192,
+      "pattern": "shared_r8",
+      "parameters": {
+        "degree": 181,
+        "mode": "exact",
+        "row_group": 8
+      },
+      "seed": 10410048310,
+      "columns_seed": 10657166035,
+      "values_seed": 8668510721,
+      "dense_seed": 10033687839,
+      "holdout_policy": "Secondary sealed mechanism holdout only: no candidate/guard selection or timing access. Report separately; cannot replace or pool into the original 12-case primary holdout."
+    },
+    {
+      "id": "fs11",
+      "panel": "secondary_sealed_shared12",
+      "file": "fs11.bin",
+      "M": 269,
+      "K": 877,
+      "N": 256,
+      "pattern": "shared_r8",
+      "parameters": {
+        "degree": 198,
+        "mode": "duplicate_unsorted",
+        "row_group": 8
+      },
+      "seed": 10410048311,
+      "columns_seed": 10657166034,
+      "values_seed": 8668510720,
+      "dense_seed": 10033687838,
+      "holdout_policy": "Secondary sealed mechanism holdout only: no candidate/guard selection or timing access. Report separately; cannot replace or pool into the original 12-case primary holdout."
+    },
+    {
+      "id": "fs12",
+      "panel": "secondary_sealed_shared12",
+      "file": "fs12.bin",
+      "M": 277,
+      "K": 883,
+      "N": 128,
+      "pattern": "shared_r8",
+      "parameters": {
+        "degree": 128,
+        "mode": "exact",
+        "row_group": 8
+      },
+      "seed": 10410048312,
+      "columns_seed": 10657166045,
+      "values_seed": 8668510735,
+      "dense_seed": 10033687825,
+      "holdout_policy": "Secondary sealed mechanism holdout only: no candidate/guard selection or timing access. Report separately; cannot replace or pool into the original 12-case primary holdout."
+    }
+  ]
+}

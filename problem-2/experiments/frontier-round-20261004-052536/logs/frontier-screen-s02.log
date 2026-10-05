@@ -1,0 +1,33 @@
+** WARNING: connection is not using a post-quantum key exchange algorithm.
+** This session may be vulnerable to "store now, decrypt later" attacks.
+** The server may need to be upgraded. See https://openssh.com/pq.html
+[DCU] pod: baseline-858b58dd9b-t5ccf
+START current_control s02 original-configure
+END current_control s02 original-configure 0
+START current_control s02 original-build
+END current_control s02 original-build 0
+START current_control s02 precision_bench-configure
+END current_control s02 precision_bench-configure 0
+START current_control s02 precision_bench-build
+END current_control s02 precision_bench-build 0
+START current_control s02 stage3_validate-configure
+END current_control s02 stage3_validate-configure 0
+START current_control s02 stage3_validate-build
+END current_control s02 stage3_validate-build 0
+START current_control s02 frontier_validate-configure
+END current_control s02 frontier_validate-configure 0
+START current_control s02 frontier_validate-build
+END current_control s02 frontier_validate-build 0
+START current_control s02 suite111-dynamic56-offset90
+END current_control s02 suite111-dynamic56-offset90 0
+START current_control s02 frontier324
+END current_control s02 frontier324 0
+Traceback (most recent call last):
+  File "/root/private_data/cscc-p2-frontier-round-20261004-052536/tools/frontier_screen.py", line 110, in <module>
+    if __name__=='__main__':main()
+  File "/root/private_data/cscc-p2-frontier-round-20261004-052536/tools/frontier_screen.py", line 105, in main
+    results[v]=run_version(v,a.label)
+  File "/root/private_data/cscc-p2-frontier-round-20261004-052536/tools/frontier_screen.py", line 85, in run_version
+    numerical=sorted((ROOT/'numerics').glob('*.bin'));assert len(numerical)==14
+AssertionError
+command terminated with exit code 1

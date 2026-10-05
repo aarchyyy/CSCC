@@ -1,0 +1,26 @@
+{
+  "entries": [
+    {
+      "version": "sharedB_half16_min64_full",
+      "sha256": "968b38f9a6e5f5fca76ee3c703af143e639e2820fff0f2568bc88a5858cdca9b"
+    },
+    {
+      "version": "sharedB_p8_min64_full",
+      "sha256": "4fcfdb64e20a189ba7db4f84e55a7d5c28292b6ccdd06b06050fbceb228d9def"
+    },
+    {
+      "version": "composite_half16_stage8",
+      "sha256": "5d9758b3c3b20aaabe96bebc2f41bbf5615def928f5d779445037e5bc06ddee3"
+    },
+    {
+      "version": "composite_p8shared_stage8",
+      "sha256": "df94bdb61bdf13420350c2b536f1dcf4e293a4e954593ca7aa4185b1a881feae"
+    }
+  ],
+  "comparison_parent_sha256": "91a4f4ac4e634c46f8f7919d942a2ab0b7769e7cd1d6d0438540f52cc8172b9a",
+  "hypothesis": "half16 reserves lower two components only (4096 bytes plus64 row IDs), upper components use aligned float2 direct loads after reference B cache warming; test rather than assume cache reuse. p8 variant separately reduces LDS and increases barriers.",
+  "guards": "unchanged min64 freshly read reference, complete orderedCI and full128-column small tile, all fallback original p4",
+  "numeric": "raw FP32 bits; own weights, every output original p; float2 addresses base16 and +8byte within validated completefloat4",
+  "risks": "extra consumer global loads/CI addressing may dominate; resource reduction may not speed short fallback",
+  "no_holdout_performance_access": true
+}

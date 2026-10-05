@@ -1,0 +1,33 @@
+# 原始输出：ds_stats.py（对 测试代码/数据集/*.bin 做结构统计）
+# 采集：2026-10-04。
+
+统计口径：
+  - 排序行占比：行内 col_idx 单调不减的行 / 总行数
+  - 重复列占比：行内出现重复列号的非零 / 总非零
+  - 行长 中位数 / 最大 / 变异系数 CV = std/mean
+  - distinct B 行：该用例所有 col_idx 取到的不同行号个数 = min(K, 实际用到的)
+  - B 行平均复用度 = nnz / distinct B 行
+  - k 切片密度：把 K 按 Ks ∈ {16,32,64,128} 分块，每块内的 nnz 占比
+
+关键结果：
+
+  longtail_1024x1024x256_d5.bin
+      行长 CV = 2.53         ← 负载高度不均
+      行长 最大 ≈ 远超均值
+
+  （其余各用例的逐项数值见脚本输出；此处只记录后续分析引用到的项。）
+
+结构性事实（由 generate_dataset.py 读出并已核对）：
+
+  gen_uniform : cols = rng.choice(K, size=per, replace=False)
+                → **不排序**，无重复
+  gen_longtail: cols = rng.integers(0, K, size=per)
+                → **不排序**，**可能有重复列**
+  gen_block   : cols = np.arange(j*block, (j+1)*block)，block=16
+                → **已排序**，连续 16 长游程
+  gen_misaligned = gen_uniform
+
+  → 6 个静态用例中，只有 block 是排序且列连续的；其余都是乱序。
+    这一点决定了「按列号排序 / 分桶」在不同用例上的收益完全不同，
+    且任何排序都必须在 **单次调用内** 完成并计入计时
+    （ns_spmm.h:21：稀疏模式每次调用都可能不同，不得依赖一次性全局预处理）。

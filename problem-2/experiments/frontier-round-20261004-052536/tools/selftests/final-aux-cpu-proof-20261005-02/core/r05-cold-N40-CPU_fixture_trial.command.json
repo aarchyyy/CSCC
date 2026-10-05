@@ -1,0 +1,24 @@
+{
+  "id": "r05-cold-N40-CPU_fixture_trial",
+  "version": "CPU_fixture_trial",
+  "panel": "cold-N40",
+  "kind": "cold",
+  "round": 5,
+  "command": [
+    "/CPU_ONLY_FRONTIER_FIXTURE/versions/CPU_fixture_trial/cold-build/probe_cold_call",
+    "/CPU_ONLY_FRONTIER_FIXTURE/package/数据集/misaligned_250x130x40_d30.bin"
+  ],
+  "cwd": "/CPU_ONLY_FRONTIER_FIXTURE",
+  "files": [
+    "/CPU_ONLY_FRONTIER_FIXTURE/package/数据集/misaligned_250x130x40_d30.bin"
+  ],
+  "expected_cases": 1,
+  "exit_code": 0,
+  "log_sha256": "a20e07dac7f58e6f5964751983f7d5441cb9c1dbf0920d8cd3a85f6ade88ea0c",
+  "environment_overrides": {
+    "LC_ALL": "C",
+    "BENCH_ITERS": "200"
+  },
+  "started_utc": "2026-10-04T00:04:51+00:00",
+  "finished_utc": "2026-10-04T00:04:52+00:00"
+}
