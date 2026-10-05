@@ -1,5 +1,7 @@
 # 第二题当前最佳：安全预载、双 float4 与 CSR 合作读取
 
+2026-10-05已完成最终收敛与提交冻结，正式源码仍55363c42…。新增长行候选在完整六轮和新留出有局部收益，但空行正常路径持续退化，因此未换版。参赛包为 [problem-2-final-20261005.zip](交付包/problem-2-final-20261005.zip)，[复现说明](final-delivery-20261005/submission/README.md)、[最终取舍](experiments/frontier-round-20261004-052536/RESULTS.md)、[模拟答辩](final-delivery-20261005/study/模拟答辩.md)、[学习路径](final-delivery-20261005/study/学习路径.md)已完成。包内report.pdf为14页技术报告。以下记录正式组合相对p4的历史晋升，指标分母与frontier不同。
+
 2026-10-04。正式版本已由 p4 升级为 `composite_r2p4_dual4_coop`。以本轮开始时已经优化的 p4 为控制，六轮独立进程配对×200，公开主指标 **1.04362×**、全新12项留出 **1.61016×**。原公开单文件入口 **1.04437×**，随机文件顺序 **1.04457×**；这些口径分别保存，均不是官方评分。
 
 源码 SHA256：`55363c42e20443d10f9149dcfa4ae9ca79e28146dcd4e721db1bb4cfdd1b64a0`。正式 source、本地 best、冻结候选和真实 DCU 编译 source 完全相同。CMake SHA `16854971592e6722b1649be6b0289bb1d16dc45b116767b82a87d232ab62bd1a`，相对本轮 p4 未变，Release/O3、四架构、双方相同 flags、无 fast-math。header、evaluator、run_all、生成器和14公开bin均冻结，另外19个保护文件未变。
