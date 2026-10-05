@@ -1,0 +1,25 @@
+--- problem-2/experiments/frontier-round-20261004-052536/candidates/numeric_long_stage_p8.hip	2026-10-04 13:34:32
++++ problem-2/experiments/frontier-round-20261004-052536/candidates/numeric_long_stage_p8_emptyfast.hip	2026-10-04 22:44:43
+@@ -114,6 +114,22 @@
+     const int group = int(threadIdx.y);
+     const size_t row = size_t(blockIdx.x) * Rows + size_t(group);
+     const size_t first = size_t(blockIdx.y) * (Group * Regs) + size_t(lane);
++    // Valid CSR row offsets are nondecreasing: equal CTA bookends prove every
++    // owned row is empty. This fresh CTA-uniform guard needs no shared lengths
++    // or synchronization and must cover every valid output, including M/N tails.
++    const size_t first_row = size_t(blockIdx.x) * Rows;
++    const size_t block_end = first_row + Rows < size_t(M)
++        ? first_row + Rows : size_t(M);
++    if (rp[first_row] == rp[block_end]) {
++        if (row < size_t(M)) {
++            #pragma unroll
++            for (int q = 0; q < Regs; ++q) {
++                const size_t j = first + size_t(q) * Group;
++                if (j < size_t(N)) C[row * size_t(N) + j] = 0.f;
++            }
++        }
++        return;
++    }
+     const bool valid_row = row < size_t(M);
+     const int begin = valid_row ? rp[row] : 0;
+     const int end = valid_row ? rp[row + 1] : 0;

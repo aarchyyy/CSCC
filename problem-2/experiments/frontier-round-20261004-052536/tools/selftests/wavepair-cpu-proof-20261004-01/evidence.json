@@ -1,0 +1,198 @@
+{
+  "outcome": "WAVEPAIR_CPU_MODEL_PASS",
+  "GPU_executed": false,
+  "remote_called": false,
+  "candidate_HIP_compiled": false,
+  "source_sha256": {
+    "tools/selftests/wavepair_model.py": "2acc1e5b660be5f2cb073c2815c1a0afb069e4753aa526d3b1ab5aa95abc020d",
+    "candidates/wavepair_exact_min64.hip": "78667e5319d77cda681fbae1a0c97abf7770d8ec1e734ef6ba1678a240ee945d",
+    "candidates/current_control.hip": "55363c42e20443d10f9149dcfa4ae9ca79e28146dcd4e721db1bb4cfdd1b64a0"
+  },
+  "source_rest_exact_control": true,
+  "fallback_exact_old_vector4": true,
+  "source_LDS_or_CTA_barrier": false,
+  "geometry_models": 2304,
+  "matched_models": 975,
+  "incomplete_valid_row_pair_models": 192,
+  "negative_CI_checks": [
+    {
+      "degree": 64,
+      "offset": 0,
+      "kind": "single_CI_mismatch"
+    },
+    {
+      "degree": 64,
+      "offset": 3,
+      "kind": "single_CI_mismatch"
+    },
+    {
+      "degree": 64,
+      "offset": 4,
+      "kind": "single_CI_mismatch"
+    },
+    {
+      "degree": 64,
+      "offset": 63,
+      "kind": "single_CI_mismatch"
+    },
+    {
+      "degree": 65,
+      "offset": 0,
+      "kind": "single_CI_mismatch"
+    },
+    {
+      "degree": 65,
+      "offset": 3,
+      "kind": "single_CI_mismatch"
+    },
+    {
+      "degree": 65,
+      "offset": 4,
+      "kind": "single_CI_mismatch"
+    },
+    {
+      "degree": 65,
+      "offset": 64,
+      "kind": "single_CI_mismatch"
+    },
+    {
+      "degree": 127,
+      "offset": 0,
+      "kind": "single_CI_mismatch"
+    },
+    {
+      "degree": 127,
+      "offset": 3,
+      "kind": "single_CI_mismatch"
+    },
+    {
+      "degree": 127,
+      "offset": 4,
+      "kind": "single_CI_mismatch"
+    },
+    {
+      "degree": 127,
+      "offset": 126,
+      "kind": "single_CI_mismatch"
+    },
+    {
+      "degree": 128,
+      "offset": 0,
+      "kind": "single_CI_mismatch"
+    },
+    {
+      "degree": 128,
+      "offset": 3,
+      "kind": "single_CI_mismatch"
+    },
+    {
+      "degree": 128,
+      "offset": 4,
+      "kind": "single_CI_mismatch"
+    },
+    {
+      "degree": 128,
+      "offset": 127,
+      "kind": "single_CI_mismatch"
+    },
+    {
+      "degree": 129,
+      "offset": 0,
+      "kind": "single_CI_mismatch"
+    },
+    {
+      "degree": 129,
+      "offset": 3,
+      "kind": "single_CI_mismatch"
+    },
+    {
+      "degree": 129,
+      "offset": 4,
+      "kind": "single_CI_mismatch"
+    },
+    {
+      "degree": 129,
+      "offset": 128,
+      "kind": "single_CI_mismatch"
+    },
+    {
+      "degree": 16384,
+      "offset": 0,
+      "kind": "single_CI_mismatch"
+    },
+    {
+      "degree": 16384,
+      "offset": 3,
+      "kind": "single_CI_mismatch"
+    },
+    {
+      "degree": 16384,
+      "offset": 4,
+      "kind": "single_CI_mismatch"
+    },
+    {
+      "degree": 16384,
+      "offset": 16383,
+      "kind": "single_CI_mismatch"
+    }
+  ],
+  "independent_wave_decisions": true,
+  "late_prefix_faults_detected": 2,
+  "same_objects_dynamic_decisions": [
+    true,
+    false,
+    false,
+    true,
+    false,
+    true,
+    false,
+    true
+  ],
+  "p_order_and_own_val_models": 70,
+  "ordered_numeric_models": 20,
+  "syntax_tasks": [
+    {
+      "command": [
+        "/usr/bin/clang++",
+        "-std=c++17",
+        "-fsyntax-only",
+        "-x",
+        "c++",
+        "-DMODEL_WAVE=32",
+        "-I/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/selftests/wavepair-cpu-proof-20261004-01/syntax_stub",
+        "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/candidates/wavepair_exact_min64.hip"
+      ],
+      "cwd": "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536",
+      "exit_code": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "/usr/bin/clang++",
+        "-std=c++17",
+        "-fsyntax-only",
+        "-x",
+        "c++",
+        "-DMODEL_WAVE=64",
+        "-I/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/selftests/wavepair-cpu-proof-20261004-01/syntax_stub",
+        "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/candidates/wavepair_exact_min64.hip"
+      ],
+      "cwd": "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536",
+      "exit_code": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "command": [
+    "/opt/homebrew/opt/python@3.14/bin/python3.14",
+    "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/selftests/wavepair_model.py",
+    "--name",
+    "wavepair-cpu-proof-20261004-01"
+  ],
+  "limitations": [
+    "Pure Python semantic/geometry model; actual candidate GPU source never executed.",
+    "Host syntax uses scalar HIP stubs; proves neither DTK compilation nor physical wave participation.",
+    "Float model uses separately rounded product/add, not actual compiler FMA contraction or performance."
+  ]
+}

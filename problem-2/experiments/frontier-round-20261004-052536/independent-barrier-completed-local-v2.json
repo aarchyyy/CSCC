@@ -1,0 +1,2422 @@
+{
+  "schema_version": 1,
+  "scope": "known exposed barrier4 only; auxiliary; not independent holdout or primary",
+  "adapter_sha256": "aebf1fed3f6e6e0818342f5e55facdfcb20e328f0836546e0ce266dd96aef563",
+  "core_auditor_sha256": "c3300703c0b11921dfdca6e1caa1d1c76e4ffcc869ba51e6deba5dc95f7a30b7",
+  "plan_sha256": "d8fea9af38de209015f7cc8c8c4d022817d9f0d5b4e130dec6b4b62fff7f8d32",
+  "core_plan_sha256": "31811f6e91d14c6a43a36b8108377c468958d4e8092ad89ab61128bb57f5cefc",
+  "independently_recomputed_from_raw": true,
+  "no_commands_executed": true,
+  "raw_logs_unchanged": true,
+  "header_policy": "exact unique VERSION at final raw line; no relocated or synthesized lines",
+  "provided_core_directory": "final-paired/q01-shortfast-20261005",
+  "obsolete_core_plan_file": "/root/private_data/cscc-p2-frontier-round-20261004-052536/final-paired/q01-shortfast-20261005/plan.json",
+  "core_verified": {
+    "processes": 173,
+    "raw_values": 13176,
+    "frozen_artifacts": {
+      "verified": true,
+      "roots": [
+        "final-paired/q01-shortfast-20261005/artifacts",
+        "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536"
+      ],
+      "checked_files": {
+        "versions/current_control/测试代码/solution_template.hip": {
+          "path": "final-paired/q01-shortfast-20261005/artifacts/versions/current_control/测试代码/solution_template.hip",
+          "sha256": "55363c42e20443d10f9149dcfa4ae9ca79e28146dcd4e721db1bb4cfdd1b64a0"
+        },
+        "versions/current_control/测试代码/ns_spmm.h": {
+          "path": "final-paired/q01-shortfast-20261005/artifacts/versions/current_control/测试代码/ns_spmm.h",
+          "sha256": "4408483f08a7f928b860cf7d72c9126ba8e6646aa555944fb514d5774262e51d"
+        },
+        "versions/current_control/测试代码/test_spmm.hip": {
+          "path": "final-paired/q01-shortfast-20261005/artifacts/versions/current_control/测试代码/test_spmm.hip",
+          "sha256": "55836285e19014db9b88190a81b72cb7b712f8646610637ec6b67e330d94c965"
+        },
+        "versions/current_control/测试代码/run_all.sh": {
+          "path": "final-paired/q01-shortfast-20261005/artifacts/versions/current_control/测试代码/run_all.sh",
+          "sha256": "9f78e1efc05e670a8efa37a3eb37a6c899946dc23a06163fc9d3ee153bd51b7b"
+        },
+        "versions/current_control/测试代码/CMakeLists.txt": {
+          "path": "final-paired/q01-shortfast-20261005/artifacts/versions/current_control/测试代码/CMakeLists.txt",
+          "sha256": "16854971592e6722b1649be6b0289bb1d16dc45b116767b82a87d232ab62bd1a"
+        },
+        "versions/current_control/final-targets-built.json": {
+          "path": "final-paired/q01-shortfast-20261005/artifacts/versions/current_control/final-targets-built.json",
+          "sha256": "0c99615ada8066e681e49b44c3545f2b5b1a0f694d672300ee4d5b0e92c938fe"
+        },
+        "versions/current_control/final-targets-prepared.json": {
+          "path": "final-paired/q01-shortfast-20261005/artifacts/versions/current_control/final-targets-prepared.json",
+          "sha256": "80f1e537f63002bdeb38640153ff00a114442f73934098d746907e88342cf7d9"
+        },
+        "versions/current_control/测试代码/build/test_spmm": {
+          "path": "final-paired/q01-shortfast-20261005/artifacts/versions/current_control/测试代码/build/test_spmm",
+          "sha256": "ee2fa36d735f5035ed93f967b9cc4a0a147cb835ba311909266caa5c7da68583"
+        },
+        "versions/current_control/测试代码/build/CMakeFiles/test_spmm.dir/flags.make": {
+          "path": "final-paired/q01-shortfast-20261005/artifacts/versions/current_control/测试代码/build/CMakeFiles/test_spmm.dir/flags.make",
+          "sha256": "20bebde42eab5059c5d01dbca2ed88d0094731bfec48cb9972667bdcf14bb102"
+        },
+        "versions/current_control/precision_bench-build/precision_bench": {
+          "path": "final-paired/q01-shortfast-20261005/artifacts/versions/current_control/precision_bench-build/precision_bench",
+          "sha256": "954932b1d57e59ba31606891d446ac8a1d496b76ceb88c89f6bb779aafffba07"
+        },
+        "versions/current_control/precision_bench-build/CMakeFiles/precision_bench.dir/flags.make": {
+          "path": "final-paired/q01-shortfast-20261005/artifacts/versions/current_control/precision_bench-build/CMakeFiles/precision_bench.dir/flags.make",
+          "sha256": "01994000738af4ab29cc540f9e23acc10d36994562ef616d473fb55a25d02da7"
+        },
+        "versions/current_control/precision_bench-src/CMakeLists.txt": {
+          "path": "final-paired/q01-shortfast-20261005/artifacts/versions/current_control/precision_bench-src/CMakeLists.txt",
+          "sha256": "5932b974957386ba23cbd676deb4a656619c7b3c29c3c724fc5fe755079ce1b6"
+        },
+        "versions/current_control/stage3_validate-build/stage3_validate": {
+          "path": "final-paired/q01-shortfast-20261005/artifacts/versions/current_control/stage3_validate-build/stage3_validate",
+          "sha256": "53704817913cff937ba9a1562e9003ae0a8488b81c58376f7a5f4ed9ea08a7a7"
+        },
+        "versions/current_control/stage3_validate-build/CMakeFiles/stage3_validate.dir/flags.make": {
+          "path": "final-paired/q01-shortfast-20261005/artifacts/versions/current_control/stage3_validate-build/CMakeFiles/stage3_validate.dir/flags.make",
+          "sha256": "bb05be884e21b625c48ce39d21af31a9ce50583f469fa47544b546c726a7b207"
+        },
+        "versions/current_control/stage3_validate-src/CMakeLists.txt": {
+          "path": "final-paired/q01-shortfast-20261005/artifacts/versions/current_control/stage3_validate-src/CMakeLists.txt",
+          "sha256": "f5605cf410602e3dbc29f09dd1c1b9ff46f70ec189b2b3d1f79ed67439d5bb80"
+        },
+        "versions/current_control/stage3_dynamic_bench-build/stage3_dynamic_bench": {
+          "path": "final-paired/q01-shortfast-20261005/artifacts/versions/current_control/stage3_dynamic_bench-build/stage3_dynamic_bench",
+          "sha256": "ff3153e3bbb8356bd1ae18cd4f2d81f490c535b842d3f84ccd8d237e174b3862"
+        },
+        "versions/current_control/stage3_dynamic_bench-build/CMakeFiles/stage3_dynamic_bench.dir/flags.make": {
+          "path": "final-paired/q01-shortfast-20261005/artifacts/versions/current_control/stage3_dynamic_bench-build/CMakeFiles/stage3_dynamic_bench.dir/flags.make",
+          "sha256": "ea365e8a0bff1f85cb0e4c50509664f7f9b33ca5c8255a4cc1e5129523d32570"
+        },
+        "versions/current_control/stage3_dynamic_bench-src/CMakeLists.txt": {
+          "path": "final-paired/q01-shortfast-20261005/artifacts/versions/current_control/stage3_dynamic_bench-src/CMakeLists.txt",
+          "sha256": "cca8919fb2cb88d018405b728546af9d93c866a9578df358b0c16495a0f0bc5c"
+        },
+        "versions/current_control/frontier_validate-build/frontier_validate": {
+          "path": "final-paired/q01-shortfast-20261005/artifacts/versions/current_control/frontier_validate-build/frontier_validate",
+          "sha256": "45a9725330ed2d62649ef837fa116432367d70f0ad803712375ae34be0501b73"
+        },
+        "versions/current_control/frontier_validate-build/CMakeFiles/frontier_validate.dir/flags.make": {
+          "path": "final-paired/q01-shortfast-20261005/artifacts/versions/current_control/frontier_validate-build/CMakeFiles/frontier_validate.dir/flags.make",
+          "sha256": "1f473e945d42635239736f9bf30f42974af4081322ff959d0979f5ffc84d5ea7"
+        },
+        "versions/current_control/frontier_validate-src/CMakeLists.txt": {
+          "path": "final-paired/q01-shortfast-20261005/artifacts/versions/current_control/frontier_validate-src/CMakeLists.txt",
+          "sha256": "2a533e905bf34590a1d185f8b2f689262ce076cacd76aaca3c88397afdf8c63f"
+        },
+        "versions/current_control/frontier_deep_validate-build/frontier_deep_validate": {
+          "path": "final-paired/q01-shortfast-20261005/artifacts/versions/current_control/frontier_deep_validate-build/frontier_deep_validate",
+          "sha256": "de370bf0bd075316e86f0f3b55169db80f88ffda3803f775d22aca947eb388b6"
+        },
+        "versions/current_control/frontier_deep_validate-build/CMakeFiles/frontier_deep_validate.dir/flags.make": {
+          "path": "final-paired/q01-shortfast-20261005/artifacts/versions/current_control/frontier_deep_validate-build/CMakeFiles/frontier_deep_validate.dir/flags.make",
+          "sha256": "db711a087afbd07b19cf788ebae0181e6db4c160d972c7f55efe924ad943f4ea"
+        },
+        "versions/current_control/frontier_deep_validate-src/CMakeLists.txt": {
+          "path": "final-paired/q01-shortfast-20261005/artifacts/versions/current_control/frontier_deep_validate-src/CMakeLists.txt",
+          "sha256": "c425b281d4b49d9d9724253e8eb00fb4001cf512b046a30b45f0afd570472ff9"
+        },
+        "versions/current_control/frontier_partial_validate-build/frontier_partial_validate": {
+          "path": "final-paired/q01-shortfast-20261005/artifacts/versions/current_control/frontier_partial_validate-build/frontier_partial_validate",
+          "sha256": "b8dc864d118a63415f2725bb7e694a39241eae51bd55693b098f31ee1151c494"
+        },
+        "versions/current_control/frontier_partial_validate-build/CMakeFiles/frontier_partial_validate.dir/flags.make": {
+          "path": "final-paired/q01-shortfast-20261005/artifacts/versions/current_control/frontier_partial_validate-build/CMakeFiles/frontier_partial_validate.dir/flags.make",
+          "sha256": "8d5b6d50696480d96667bd1c7e2f42b94934f67ac31963e078953807bf8bab99"
+        },
+        "versions/current_control/frontier_partial_validate-src/CMakeLists.txt": {
+          "path": "final-paired/q01-shortfast-20261005/artifacts/versions/current_control/frontier_partial_validate-src/CMakeLists.txt",
+          "sha256": "e2bb8ef2c6c04ad440dd7c4fab31cb45449c95ba8095e8fc0dd04529dd5d4d19"
+        },
+        "versions/current_control/cold-build/probe_cold_call": {
+          "path": "final-paired/q01-shortfast-20261005/artifacts/versions/current_control/cold-build/probe_cold_call",
+          "sha256": "46e087ff28a3940a225f28310b8e8c9d9639bf86992cf7bbb14363163bcf2811"
+        },
+        "versions/current_control/cold-build/CMakeFiles/probe_cold_call.dir/flags.make": {
+          "path": "final-paired/q01-shortfast-20261005/artifacts/versions/current_control/cold-build/CMakeFiles/probe_cold_call.dir/flags.make",
+          "sha256": "0b80314722c468d0837abe94cb707b7e41b7011beac2bc0d652bd4140791a837"
+        },
+        "versions/current_control/cold-src/CMakeLists.txt": {
+          "path": "final-paired/q01-shortfast-20261005/artifacts/versions/current_control/cold-src/CMakeLists.txt",
+          "sha256": "321d3e17f7ebca40e918448d36c035963bde3cd415a21b4bbb30839042072c37"
+        },
+        "versions/numeric_long_stage_p8_shortfast/测试代码/solution_template.hip": {
+          "path": "final-paired/q01-shortfast-20261005/artifacts/versions/numeric_long_stage_p8_shortfast/测试代码/solution_template.hip",
+          "sha256": "9029ad106390e253887aac1dd1c2ea5b009f6d3a33983e78df267a8eca643d60"
+        },
+        "versions/numeric_long_stage_p8_shortfast/测试代码/ns_spmm.h": {
+          "path": "final-paired/q01-shortfast-20261005/artifacts/versions/numeric_long_stage_p8_shortfast/测试代码/ns_spmm.h",
+          "sha256": "4408483f08a7f928b860cf7d72c9126ba8e6646aa555944fb514d5774262e51d"
+        },
+        "versions/numeric_long_stage_p8_shortfast/测试代码/test_spmm.hip": {
+          "path": "final-paired/q01-shortfast-20261005/artifacts/versions/numeric_long_stage_p8_shortfast/测试代码/test_spmm.hip",
+          "sha256": "55836285e19014db9b88190a81b72cb7b712f8646610637ec6b67e330d94c965"
+        },
+        "versions/numeric_long_stage_p8_shortfast/测试代码/run_all.sh": {
+          "path": "final-paired/q01-shortfast-20261005/artifacts/versions/numeric_long_stage_p8_shortfast/测试代码/run_all.sh",
+          "sha256": "9f78e1efc05e670a8efa37a3eb37a6c899946dc23a06163fc9d3ee153bd51b7b"
+        },
+        "versions/numeric_long_stage_p8_shortfast/测试代码/CMakeLists.txt": {
+          "path": "final-paired/q01-shortfast-20261005/artifacts/versions/numeric_long_stage_p8_shortfast/测试代码/CMakeLists.txt",
+          "sha256": "16854971592e6722b1649be6b0289bb1d16dc45b116767b82a87d232ab62bd1a"
+        },
+        "versions/numeric_long_stage_p8_shortfast/final-targets-built.json": {
+          "path": "final-paired/q01-shortfast-20261005/artifacts/versions/numeric_long_stage_p8_shortfast/final-targets-built.json",
+          "sha256": "c53132dde58caf3e67875d325d2ada15f53b3df36eef7857cabcee851f902665"
+        },
+        "versions/numeric_long_stage_p8_shortfast/final-targets-prepared.json": {
+          "path": "final-paired/q01-shortfast-20261005/artifacts/versions/numeric_long_stage_p8_shortfast/final-targets-prepared.json",
+          "sha256": "b8443ba58e19a135288b326b341cf44ca7a55946fffab65feb4b53f86673eab4"
+        },
+        "versions/numeric_long_stage_p8_shortfast/测试代码/build/test_spmm": {
+          "path": "final-paired/q01-shortfast-20261005/artifacts/versions/numeric_long_stage_p8_shortfast/测试代码/build/test_spmm",
+          "sha256": "6d77d6d9342c541871c8d78edba5ee0e186d92819c6d0b55982cbb76d40ba035"
+        },
+        "versions/numeric_long_stage_p8_shortfast/测试代码/build/CMakeFiles/test_spmm.dir/flags.make": {
+          "path": "final-paired/q01-shortfast-20261005/artifacts/versions/numeric_long_stage_p8_shortfast/测试代码/build/CMakeFiles/test_spmm.dir/flags.make",
+          "sha256": "97a1c37ddd43f9887ad0d06e5827f4084134d46a67c515f84330798baac30f3d"
+        },
+        "versions/numeric_long_stage_p8_shortfast/precision_bench-build/precision_bench": {
+          "path": "final-paired/q01-shortfast-20261005/artifacts/versions/numeric_long_stage_p8_shortfast/precision_bench-build/precision_bench",
+          "sha256": "99f04c40f6f728691129a2ffaf322117e80f6dd9f1e8d167e4eb3819c1b0c63c"
+        },
+        "versions/numeric_long_stage_p8_shortfast/precision_bench-build/CMakeFiles/precision_bench.dir/flags.make": {
+          "path": "final-paired/q01-shortfast-20261005/artifacts/versions/numeric_long_stage_p8_shortfast/precision_bench-build/CMakeFiles/precision_bench.dir/flags.make",
+          "sha256": "9b34178b4fef63f4b3cf5bc780b6b2d3978de759a489143fdeb26fdb7ec147db"
+        },
+        "versions/numeric_long_stage_p8_shortfast/precision_bench-src/CMakeLists.txt": {
+          "path": "final-paired/q01-shortfast-20261005/artifacts/versions/numeric_long_stage_p8_shortfast/precision_bench-src/CMakeLists.txt",
+          "sha256": "5932b974957386ba23cbd676deb4a656619c7b3c29c3c724fc5fe755079ce1b6"
+        },
+        "versions/numeric_long_stage_p8_shortfast/stage3_validate-build/stage3_validate": {
+          "path": "final-paired/q01-shortfast-20261005/artifacts/versions/numeric_long_stage_p8_shortfast/stage3_validate-build/stage3_validate",
+          "sha256": "e3ae5b94167956a199ce18d5e3cc26ae2536713e00136e13e62cd6a7f8e2a320"
+        },
+        "versions/numeric_long_stage_p8_shortfast/stage3_validate-build/CMakeFiles/stage3_validate.dir/flags.make": {
+          "path": "final-paired/q01-shortfast-20261005/artifacts/versions/numeric_long_stage_p8_shortfast/stage3_validate-build/CMakeFiles/stage3_validate.dir/flags.make",
+          "sha256": "2b155b9bf0696ddc251e18bad57d8c07be4e8bc238d5f7fde67cb4543b1f9de2"
+        },
+        "versions/numeric_long_stage_p8_shortfast/stage3_validate-src/CMakeLists.txt": {
+          "path": "final-paired/q01-shortfast-20261005/artifacts/versions/numeric_long_stage_p8_shortfast/stage3_validate-src/CMakeLists.txt",
+          "sha256": "f5605cf410602e3dbc29f09dd1c1b9ff46f70ec189b2b3d1f79ed67439d5bb80"
+        },
+        "versions/numeric_long_stage_p8_shortfast/stage3_dynamic_bench-build/stage3_dynamic_bench": {
+          "path": "final-paired/q01-shortfast-20261005/artifacts/versions/numeric_long_stage_p8_shortfast/stage3_dynamic_bench-build/stage3_dynamic_bench",
+          "sha256": "c3eecb2769e9c195af6f29d6fcad8312c8557bb67e14f955ee3de033c78de161"
+        },
+        "versions/numeric_long_stage_p8_shortfast/stage3_dynamic_bench-build/CMakeFiles/stage3_dynamic_bench.dir/flags.make": {
+          "path": "final-paired/q01-shortfast-20261005/artifacts/versions/numeric_long_stage_p8_shortfast/stage3_dynamic_bench-build/CMakeFiles/stage3_dynamic_bench.dir/flags.make",
+          "sha256": "d4cdecd5b959f87b1d382f728dd96037c9a38eb9ef154346595ad0174b3f5392"
+        },
+        "versions/numeric_long_stage_p8_shortfast/stage3_dynamic_bench-src/CMakeLists.txt": {
+          "path": "final-paired/q01-shortfast-20261005/artifacts/versions/numeric_long_stage_p8_shortfast/stage3_dynamic_bench-src/CMakeLists.txt",
+          "sha256": "cca8919fb2cb88d018405b728546af9d93c866a9578df358b0c16495a0f0bc5c"
+        },
+        "versions/numeric_long_stage_p8_shortfast/frontier_validate-build/frontier_validate": {
+          "path": "final-paired/q01-shortfast-20261005/artifacts/versions/numeric_long_stage_p8_shortfast/frontier_validate-build/frontier_validate",
+          "sha256": "2c64b8555cd2cbe2014418c3a2cda1df63eb32ebdf8f41cec7ac0836a36ba0f4"
+        },
+        "versions/numeric_long_stage_p8_shortfast/frontier_validate-build/CMakeFiles/frontier_validate.dir/flags.make": {
+          "path": "final-paired/q01-shortfast-20261005/artifacts/versions/numeric_long_stage_p8_shortfast/frontier_validate-build/CMakeFiles/frontier_validate.dir/flags.make",
+          "sha256": "a5a9a5aa79273656415967d36924a68b8bf1cbb41448b9c47b262334f507f77c"
+        },
+        "versions/numeric_long_stage_p8_shortfast/frontier_validate-src/CMakeLists.txt": {
+          "path": "final-paired/q01-shortfast-20261005/artifacts/versions/numeric_long_stage_p8_shortfast/frontier_validate-src/CMakeLists.txt",
+          "sha256": "2a533e905bf34590a1d185f8b2f689262ce076cacd76aaca3c88397afdf8c63f"
+        },
+        "versions/numeric_long_stage_p8_shortfast/frontier_deep_validate-build/frontier_deep_validate": {
+          "path": "final-paired/q01-shortfast-20261005/artifacts/versions/numeric_long_stage_p8_shortfast/frontier_deep_validate-build/frontier_deep_validate",
+          "sha256": "5ea3ef9b7bf2cbface9ae2a3d559d59e3035c3753e567adcfaa8489849868001"
+        },
+        "versions/numeric_long_stage_p8_shortfast/frontier_deep_validate-build/CMakeFiles/frontier_deep_validate.dir/flags.make": {
+          "path": "final-paired/q01-shortfast-20261005/artifacts/versions/numeric_long_stage_p8_shortfast/frontier_deep_validate-build/CMakeFiles/frontier_deep_validate.dir/flags.make",
+          "sha256": "2baf92163de4474d5742f1969a9680c9c14eb8647eae507aef310b093eb70f35"
+        },
+        "versions/numeric_long_stage_p8_shortfast/frontier_deep_validate-src/CMakeLists.txt": {
+          "path": "final-paired/q01-shortfast-20261005/artifacts/versions/numeric_long_stage_p8_shortfast/frontier_deep_validate-src/CMakeLists.txt",
+          "sha256": "c425b281d4b49d9d9724253e8eb00fb4001cf512b046a30b45f0afd570472ff9"
+        },
+        "versions/numeric_long_stage_p8_shortfast/frontier_partial_validate-build/frontier_partial_validate": {
+          "path": "final-paired/q01-shortfast-20261005/artifacts/versions/numeric_long_stage_p8_shortfast/frontier_partial_validate-build/frontier_partial_validate",
+          "sha256": "f08829da4a2f2ae81c45ff8409bd04d79bf6e94727022d10fca10acc78edc65d"
+        },
+        "versions/numeric_long_stage_p8_shortfast/frontier_partial_validate-build/CMakeFiles/frontier_partial_validate.dir/flags.make": {
+          "path": "final-paired/q01-shortfast-20261005/artifacts/versions/numeric_long_stage_p8_shortfast/frontier_partial_validate-build/CMakeFiles/frontier_partial_validate.dir/flags.make",
+          "sha256": "9092427a16452d24e1789982a00e90a08d7c7ef8865a800211c26a6cbd0c6823"
+        },
+        "versions/numeric_long_stage_p8_shortfast/frontier_partial_validate-src/CMakeLists.txt": {
+          "path": "final-paired/q01-shortfast-20261005/artifacts/versions/numeric_long_stage_p8_shortfast/frontier_partial_validate-src/CMakeLists.txt",
+          "sha256": "e2bb8ef2c6c04ad440dd7c4fab31cb45449c95ba8095e8fc0dd04529dd5d4d19"
+        },
+        "versions/numeric_long_stage_p8_shortfast/cold-build/probe_cold_call": {
+          "path": "final-paired/q01-shortfast-20261005/artifacts/versions/numeric_long_stage_p8_shortfast/cold-build/probe_cold_call",
+          "sha256": "1e8b4bad2580b6dc6f247b6c7f491b695e9762bfc3ab94831cb4015c539d7dd0"
+        },
+        "versions/numeric_long_stage_p8_shortfast/cold-build/CMakeFiles/probe_cold_call.dir/flags.make": {
+          "path": "final-paired/q01-shortfast-20261005/artifacts/versions/numeric_long_stage_p8_shortfast/cold-build/CMakeFiles/probe_cold_call.dir/flags.make",
+          "sha256": "23267fedb2b8e0c0b9a47540eda2568eb1d086c0cb4861bd9c1103b59e107e4d"
+        },
+        "versions/numeric_long_stage_p8_shortfast/cold-src/CMakeLists.txt": {
+          "path": "final-paired/q01-shortfast-20261005/artifacts/versions/numeric_long_stage_p8_shortfast/cold-src/CMakeLists.txt",
+          "sha256": "321d3e17f7ebca40e918448d36c035963bde3cd415a21b4bbb30839042072c37"
+        },
+        "validation/precision_bench.hip": {
+          "path": "final-paired/q01-shortfast-20261005/artifacts/validation/precision_bench.hip",
+          "sha256": "dad269c64c7b1d49dfd4436dddbb90d818f4feff2edcd9f8b751670285ab2153"
+        },
+        "validation/stage3_validate.hip": {
+          "path": "final-paired/q01-shortfast-20261005/artifacts/validation/stage3_validate.hip",
+          "sha256": "e9156bfffe730b79849f0a364e1d506e973415b3ec3484be5b19b8d3286c926a"
+        },
+        "validation/stage3_dynamic_bench.hip": {
+          "path": "final-paired/q01-shortfast-20261005/artifacts/validation/stage3_dynamic_bench.hip",
+          "sha256": "b66c147415549703133374fe03a654d49567106f61c947eab2bba63ebb19614e"
+        },
+        "validation/probe_cold_call.hip": {
+          "path": "final-paired/q01-shortfast-20261005/artifacts/validation/probe_cold_call.hip",
+          "sha256": "7230b5e91ec9ad42f4c35e9cecec872920dd56ded3373cc31fe340c29fbba6a1"
+        },
+        "validation/frontier_validate.hip": {
+          "path": "final-paired/q01-shortfast-20261005/artifacts/validation/frontier_validate.hip",
+          "sha256": "0632bb121b5e2f35fb2be610adcd32ca3491083cdc698036f310f75133181ebc"
+        },
+        "validation/frontier_deep_validate.hip": {
+          "path": "final-paired/q01-shortfast-20261005/artifacts/validation/frontier_deep_validate.hip",
+          "sha256": "849293ba5b65f8d9ecb1178118316c18d0abfa1e433a7fc1c0e7cb5a27e833c2"
+        },
+        "validation/frontier_partial_validate.hip": {
+          "path": "final-paired/q01-shortfast-20261005/artifacts/validation/frontier_partial_validate.hip",
+          "sha256": "3aa86ef255d2675f4b89548c0e2c33bb511be4f18a055ad5299127d2c0f3bd66"
+        },
+        "protocol.json": {
+          "path": "final-paired/q01-shortfast-20261005/artifacts/protocol.json",
+          "sha256": "9546b01d7085012ded5e4ba44532b6d13883254a2d085c89165628214e7caea0"
+        },
+        "tools/final_paired.py": {
+          "path": "final-paired/q01-shortfast-20261005/artifacts/tools/final_paired.py",
+          "sha256": "530b8f59de1d6c14eed4b50a011d2c26d254baf2d389f48f574c7a40690473c3"
+        },
+        "tools/check_manifest.py": {
+          "path": "final-paired/q01-shortfast-20261005/artifacts/tools/check_manifest.py",
+          "sha256": "a08ef2e5c576a692e28656c46d976b755960430c787f0eec6787ee20879513a8"
+        },
+        "tools/build_final_targets.py": {
+          "path": "final-paired/q01-shortfast-20261005/artifacts/tools/build_final_targets.py",
+          "sha256": "3d5e4060b0c7928d2e2b1d948c6eb10753464a5fe09a3927e4edb6f92058f858"
+        },
+        "tools/frontier_screen.py": {
+          "path": "final-paired/q01-shortfast-20261005/artifacts/tools/frontier_screen.py",
+          "sha256": "045749f95b38764f7c303bba92a14e87a343913eb6926ebaafd2c578b07bbe4b"
+        },
+        "scripts/generate_frontier_data.py": {
+          "path": "final-paired/q01-shortfast-20261005/artifacts/scripts/generate_frontier_data.py",
+          "sha256": "0d4fd7ba55dc1e11b9582016e6c0f1380934b8c96776cadc733f399dcb7b249b"
+        },
+        "scripts/generate_shared_holdout.py": {
+          "path": "final-paired/q01-shortfast-20261005/artifacts/scripts/generate_shared_holdout.py",
+          "sha256": "cfd5df8632f4c6dfeb50d457d15fa3b4e52793da2ad986fbf9eb2063248f110e"
+        },
+        "scripts/data_common.py": {
+          "path": "final-paired/q01-shortfast-20261005/artifacts/scripts/data_common.py",
+          "sha256": "2357fce7e108e34bab8baedefde94f17287bc47ec0bd51971d8d70fffead7951"
+        },
+        "package/数据集/block_1024x1024x256_d25.bin": {
+          "path": "final-paired/q01-shortfast-20261005/artifacts/package/数据集/block_1024x1024x256_d25.bin",
+          "sha256": "526e73762c66c7a8f01eac3eb0b3dfe30663c0f4714556c13f0c50fe164c73fa"
+        },
+        "package/数据集/extreme_2048x2048x512_d1pct.bin": {
+          "path": "final-paired/q01-shortfast-20261005/artifacts/package/数据集/extreme_2048x2048x512_d1pct.bin",
+          "sha256": "543179179c727394c5f71840ff4353010acb01976a77f803f9d0197f663bbaf6"
+        },
+        "package/数据集/longtail_1024x1024x256_d5.bin": {
+          "path": "final-paired/q01-shortfast-20261005/artifacts/package/数据集/longtail_1024x1024x256_d5.bin",
+          "sha256": "ac5f096e011df7e53d60af3a0641880453723b117bbe3d93c44ba95384a268d1"
+        },
+        "package/数据集/misaligned_250x130x40_d30.bin": {
+          "path": "final-paired/q01-shortfast-20261005/artifacts/package/数据集/misaligned_250x130x40_d30.bin",
+          "sha256": "1a58d61d8fbade2f08eac028f06011e233f3c4ff75348174b06092a66f85f09e"
+        },
+        "package/数据集/uniform_1024x1024x256_d50.bin": {
+          "path": "final-paired/q01-shortfast-20261005/artifacts/package/数据集/uniform_1024x1024x256_d50.bin",
+          "sha256": "79b24bf242410d2e4edaa7f1e87b2f4e9756b1e5da226dc18602c0bceca65cf2"
+        },
+        "package/数据集/uniform_2048x2048x512_d10.bin": {
+          "path": "final-paired/q01-shortfast-20261005/artifacts/package/数据集/uniform_2048x2048x512_d10.bin",
+          "sha256": "a84236ee618ecb3de24e9d61df08c7d8d13a7ecc85a84a1b7ed6863628559c41"
+        },
+        "package/数据集/dynamic/frame_00.bin": {
+          "path": "final-paired/q01-shortfast-20261005/artifacts/package/数据集/dynamic/frame_00.bin",
+          "sha256": "b9af4bf3d8fac782d9891136edc7ce0dc9a9b99524149ebc720a38cc4da23d44"
+        },
+        "package/数据集/dynamic/frame_01.bin": {
+          "path": "final-paired/q01-shortfast-20261005/artifacts/package/数据集/dynamic/frame_01.bin",
+          "sha256": "48e4066cf2df1dcda507e017c8e37a16f9d3f120d75940406f925f330be3e672"
+        },
+        "package/数据集/dynamic/frame_02.bin": {
+          "path": "final-paired/q01-shortfast-20261005/artifacts/package/数据集/dynamic/frame_02.bin",
+          "sha256": "b42a5ab65d13a533401dfc8a08b6de4f6645c427bdfcb47a4e97309b4d7b822d"
+        },
+        "package/数据集/dynamic/frame_03.bin": {
+          "path": "final-paired/q01-shortfast-20261005/artifacts/package/数据集/dynamic/frame_03.bin",
+          "sha256": "55d14068e895e59f6c471c3cc8dad529024ceb09bdd03b1b63ab910b3f4226d3"
+        },
+        "package/数据集/dynamic/frame_04.bin": {
+          "path": "final-paired/q01-shortfast-20261005/artifacts/package/数据集/dynamic/frame_04.bin",
+          "sha256": "a78ab9f6e1486ef3b1fe9342e51108c3457ba42bf38d4613d8157528256dfc4a"
+        },
+        "package/数据集/dynamic/frame_05.bin": {
+          "path": "final-paired/q01-shortfast-20261005/artifacts/package/数据集/dynamic/frame_05.bin",
+          "sha256": "c9e6002774443daba7846d21ee9daa4fe514cc25edfa773de95f4c06b8ba0a8f"
+        },
+        "package/数据集/dynamic/frame_06.bin": {
+          "path": "final-paired/q01-shortfast-20261005/artifacts/package/数据集/dynamic/frame_06.bin",
+          "sha256": "788f2bf222cd335f99dc69831f311adc7ce05acba6627eb163b13d19428ef3fb"
+        },
+        "package/数据集/dynamic/frame_07.bin": {
+          "path": "final-paired/q01-shortfast-20261005/artifacts/package/数据集/dynamic/frame_07.bin",
+          "sha256": "65ceb7c15d04b0ed2632489d0c6f8d8f99e3aa72d772b5094254890b92cae74b"
+        },
+        "data/tuning/ft01_n256_dense.bin": {
+          "path": "final-paired/q01-shortfast-20261005/artifacts/data/tuning/ft01_n256_dense.bin",
+          "sha256": "a7516795f0446eda75b4e0b785276275ce76d0a2a780eb0f91069118ba2729a9"
+        },
+        "data/tuning/ft02_n512_dense.bin": {
+          "path": "final-paired/q01-shortfast-20261005/artifacts/data/tuning/ft02_n512_dense.bin",
+          "sha256": "dbdb4950e0da4db3842e8bc5dfe1a5ba7fbb71d0711d04ef7cf1f8ce315d3700"
+        },
+        "data/tuning/ft03_n256_short.bin": {
+          "path": "final-paired/q01-shortfast-20261005/artifacts/data/tuning/ft03_n256_short.bin",
+          "sha256": "4908dac8d27ddfea348d67ed0ff548e885988c8a088c664b090bd43231ff88e7"
+        },
+        "data/tuning/ft04_n512_short.bin": {
+          "path": "final-paired/q01-shortfast-20261005/artifacts/data/tuning/ft04_n512_short.bin",
+          "sha256": "49eae566b1475371585395a67dd883f1aec66baedbe05edc5ee48d620c6f0666"
+        },
+        "data/tuning/ft05_n768_dense.bin": {
+          "path": "final-paired/q01-shortfast-20261005/artifacts/data/tuning/ft05_n768_dense.bin",
+          "sha256": "2ba8064e0a4407c6e7c9707663be0758590bb43987d491a01c895da86c3b5993"
+        },
+        "data/tuning/ft06_n128_dense.bin": {
+          "path": "final-paired/q01-shortfast-20261005/artifacts/data/tuning/ft06_n128_dense.bin",
+          "sha256": "39ec5fea4697244d1cbed82ac5c3612a80ba8c5657fe4aceeb31c4c653d368ed"
+        },
+        "data/tuning/ft07_n256_multitier.bin": {
+          "path": "final-paired/q01-shortfast-20261005/artifacts/data/tuning/ft07_n256_multitier.bin",
+          "sha256": "01b51cf124ed8a20490511a722667724a2be463969213ef2f68b446e0c86b705"
+        },
+        "data/tuning/ft08_n63_dense.bin": {
+          "path": "final-paired/q01-shortfast-20261005/artifacts/data/tuning/ft08_n63_dense.bin",
+          "sha256": "93b5a9647c1c0a03d86c55a1c907defad8512ebe5b744ffd334ebf216547af21"
+        },
+        "data/tuning/ft09_n257_multitier.bin": {
+          "path": "final-paired/q01-shortfast-20261005/artifacts/data/tuning/ft09_n257_multitier.bin",
+          "sha256": "c9fa008aeafbda28450153eb852475cce6249120f4c11321d86673b2bfac4360"
+        },
+        "data/tuning/ft10_n513_multitier.bin": {
+          "path": "final-paired/q01-shortfast-20261005/artifacts/data/tuning/ft10_n513_multitier.bin",
+          "sha256": "1b277a34eb8ba5cd7e90eeb16efa2af5a24265328bac16b97896187d549d5377"
+        },
+        "data/tuning/ft11_n777_isolated.bin": {
+          "path": "final-paired/q01-shortfast-20261005/artifacts/data/tuning/ft11_n777_isolated.bin",
+          "sha256": "7b3898f29330e6334d6cd0ad4f6a748b33e5f933a9e35ba45733b1895be93bd0"
+        },
+        "data/tuning/ft12_n256_shared_r8.bin": {
+          "path": "final-paired/q01-shortfast-20261005/artifacts/data/tuning/ft12_n256_shared_r8.bin",
+          "sha256": "902c356c748647250ab07074afe6677290868d6daff80f6a4285d4460e1923fb"
+        },
+        "data/tuning/ft13_n512_shared_r8.bin": {
+          "path": "final-paired/q01-shortfast-20261005/artifacts/data/tuning/ft13_n512_shared_r8.bin",
+          "sha256": "137b514eade4dd73aecabb1556229373d89f00af98d333036f6ca2c9a227aa21"
+        },
+        "data/tuning/ft14_n512_prefix4_negative.bin": {
+          "path": "final-paired/q01-shortfast-20261005/artifacts/data/tuning/ft14_n512_prefix4_negative.bin",
+          "sha256": "6b51caa0432ce2c8656156f8eda24c7f5ebdd8fccf38d4261c827e48fbe2b756"
+        },
+        "data/tuning/ft15_n384_shared_duplicates.bin": {
+          "path": "final-paired/q01-shortfast-20261005/artifacts/data/tuning/ft15_n384_shared_duplicates.bin",
+          "sha256": "050acf42e9e76363b1525e534272b4b501e2c3cce55a684bc581238457616e15"
+        },
+        "data/tuning/ft16_n260_empty_short.bin": {
+          "path": "final-paired/q01-shortfast-20261005/artifacts/data/tuning/ft16_n260_empty_short.bin",
+          "sha256": "16c09758db904d8b61957f2e111fae6dcd2ad0916a68170d155d0d9b4093dbae"
+        },
+        "data/holdout/fh01_n512_dense.bin": {
+          "path": "final-paired/q01-shortfast-20261005/artifacts/data/holdout/fh01_n512_dense.bin",
+          "sha256": "a9df969e12b353ffa5673100ddfd2afade106c34275a08e6817c8f1973a23a59"
+        },
+        "data/holdout/fh02_n1024_short.bin": {
+          "path": "final-paired/q01-shortfast-20261005/artifacts/data/holdout/fh02_n1024_short.bin",
+          "sha256": "dc141719992290c98b6b6986167c9e15d936a25602bc6a1f6f0e63d174657444"
+        },
+        "data/holdout/fh03_n192_dense.bin": {
+          "path": "final-paired/q01-shortfast-20261005/artifacts/data/holdout/fh03_n192_dense.bin",
+          "sha256": "80bd2f341c2c343f6d9248107aef10caa27bcb22a32db5ec23bfa47f59cd7ee8"
+        },
+        "data/holdout/fh04_n256_dense.bin": {
+          "path": "final-paired/q01-shortfast-20261005/artifacts/data/holdout/fh04_n256_dense.bin",
+          "sha256": "456ad2977af9beb2c5a58783ca3b12ed4a8589dfea067d809064c9b23017ab07"
+        },
+        "data/holdout/fh05_n131_multitier.bin": {
+          "path": "final-paired/q01-shortfast-20261005/artifacts/data/holdout/fh05_n131_multitier.bin",
+          "sha256": "8eacb0947c6740d6e4a739cd7fcc1ea393e343cbd855aa467f57cbe1750c14bc"
+        },
+        "data/holdout/fh06_n511_dense.bin": {
+          "path": "final-paired/q01-shortfast-20261005/artifacts/data/holdout/fh06_n511_dense.bin",
+          "sha256": "1d08dbf6f08bb891d9289b4b1d35d17ff3ac71e510c1e005e6af78334325f0f8"
+        },
+        "data/holdout/fh07_n1027_isolated.bin": {
+          "path": "final-paired/q01-shortfast-20261005/artifacts/data/holdout/fh07_n1027_isolated.bin",
+          "sha256": "8d49f55efff22105aa6e94dd3ef72815eada6eecf7293a5deeb6ce54c7ee854e"
+        },
+        "data/holdout/fh08_n320_shared_r8.bin": {
+          "path": "final-paired/q01-shortfast-20261005/artifacts/data/holdout/fh08_n320_shared_r8.bin",
+          "sha256": "cfed35f29e97b755b91e84d2f802aba7e473985f002cd5882ecae890f5fbbb6f"
+        },
+        "data/holdout/fh09_n768_shared_r8.bin": {
+          "path": "final-paired/q01-shortfast-20261005/artifacts/data/holdout/fh09_n768_shared_r8.bin",
+          "sha256": "33da3645e7153496803d0467bacd7443460740eaa05d6b54ee69a495e5efca65"
+        },
+        "data/holdout/fh10_n768_prefix4_negative.bin": {
+          "path": "final-paired/q01-shortfast-20261005/artifacts/data/holdout/fh10_n768_prefix4_negative.bin",
+          "sha256": "8fd2a569f47f3d892ddf1d9d7961f454e293b62eae6bfd65e5992e0e1ad21f3e"
+        },
+        "data/holdout/fh11_n512_shared_duplicates.bin": {
+          "path": "final-paired/q01-shortfast-20261005/artifacts/data/holdout/fh11_n512_shared_duplicates.bin",
+          "sha256": "43c8449c2e9c021a50c166d168fb096f16278b8bcd3737bded28914017754691"
+        },
+        "data/holdout/fh12_n259_empty_short.bin": {
+          "path": "final-paired/q01-shortfast-20261005/artifacts/data/holdout/fh12_n259_empty_short.bin",
+          "sha256": "df2618a80d4c48a2ffe1be43b6ba97c04a7ef55a969bd82e26803e5e7cc50bdd"
+        },
+        "regression-data/tuning/t01_n31_short.bin": {
+          "path": "final-paired/q01-shortfast-20261005/artifacts/regression-data/tuning/t01_n31_short.bin",
+          "sha256": "4aea40d9b352d78a3f484ed92e17efea6f9b829b27c67b222b19e9ea9b904e44"
+        },
+        "regression-data/tuning/t02_n32_short.bin": {
+          "path": "final-paired/q01-shortfast-20261005/artifacts/regression-data/tuning/t02_n32_short.bin",
+          "sha256": "23ba58ec02fe072c420a08e6bf08577338770f30c30472dbba5121d0424668a0"
+        },
+        "regression-data/tuning/t03_n33_dense.bin": {
+          "path": "final-paired/q01-shortfast-20261005/artifacts/regression-data/tuning/t03_n33_dense.bin",
+          "sha256": "199aea252c1116984a7b20ce705a75201eae8c7835a722d123f4a0a517dad8aa"
+        },
+        "regression-data/tuning/t04_n127_dense.bin": {
+          "path": "final-paired/q01-shortfast-20261005/artifacts/regression-data/tuning/t04_n127_dense.bin",
+          "sha256": "d0813ed77e09df50f0d6b547eed126f460482c5e285c5e81338babf8ff4e1498"
+        },
+        "regression-data/tuning/t05_n128_dense.bin": {
+          "path": "final-paired/q01-shortfast-20261005/artifacts/regression-data/tuning/t05_n128_dense.bin",
+          "sha256": "4fbdbaab3dfde092436d9fa9e3ceb5fd1bfb4039f6932e0034909e03b0a3373c"
+        },
+        "regression-data/tuning/t06_n129_dense.bin": {
+          "path": "final-paired/q01-shortfast-20261005/artifacts/regression-data/tuning/t06_n129_dense.bin",
+          "sha256": "98c7ab4db9b0e8a6e280b4fc01d69a58cb1aaec96d9edb2f0c7032f2e815fbc9"
+        },
+        "regression-data/tuning/t07_n255_multitier.bin": {
+          "path": "final-paired/q01-shortfast-20261005/artifacts/regression-data/tuning/t07_n255_multitier.bin",
+          "sha256": "60a9e89f8ad73b7580212908c13bcf42f0a1e68c024d93920812b0886cd6dea9"
+        },
+        "regression-data/tuning/t08_n256_multitier.bin": {
+          "path": "final-paired/q01-shortfast-20261005/artifacts/regression-data/tuning/t08_n256_multitier.bin",
+          "sha256": "8da42abe102a338dd39a9b1234c0a8b1f6c2390192ff3dd545532e0f8de46167"
+        },
+        "regression-data/tuning/t09_n257_multitier.bin": {
+          "path": "final-paired/q01-shortfast-20261005/artifacts/regression-data/tuning/t09_n257_multitier.bin",
+          "sha256": "725e1d1c5cb5bf88d623b19fa92a33ee13a83faaa0da23aab4cbb197d75a86a9"
+        },
+        "regression-data/tuning/t10_n384_short.bin": {
+          "path": "final-paired/q01-shortfast-20261005/artifacts/regression-data/tuning/t10_n384_short.bin",
+          "sha256": "c146b6d8bad28edd5fd330bde7b3795c1126236683d0b13edd90c5b5f4f3ad8a"
+        },
+        "regression-data/tuning/t11_n384_dense.bin": {
+          "path": "final-paired/q01-shortfast-20261005/artifacts/regression-data/tuning/t11_n384_dense.bin",
+          "sha256": "dd1afddc55b367cd6eb0381ae661d97799f968d139710f7178f0c85ea27f443d"
+        },
+        "regression-data/tuning/t12_n512_dense.bin": {
+          "path": "final-paired/q01-shortfast-20261005/artifacts/regression-data/tuning/t12_n512_dense.bin",
+          "sha256": "3f6e117b8633d34d380957a38a22db786d977c585563525f88dae317212bc700"
+        },
+        "regression-data/tuning/t13_n512_block_complete.bin": {
+          "path": "final-paired/q01-shortfast-20261005/artifacts/regression-data/tuning/t13_n512_block_complete.bin",
+          "sha256": "b14fec9a7f5e8cdf384876ffb003072a23ed878cba52242fd562ded5e9a3af8c"
+        },
+        "regression-data/tuning/t14_n768_multitier.bin": {
+          "path": "final-paired/q01-shortfast-20261005/artifacts/regression-data/tuning/t14_n768_multitier.bin",
+          "sha256": "b6ee4b4e12db70fa452aa69621750c773bb342289dc0619ca5acf6e5a61b1ea7"
+        },
+        "regression-data/tuning/t15_n1024_dense.bin": {
+          "path": "final-paired/q01-shortfast-20261005/artifacts/regression-data/tuning/t15_n1024_dense.bin",
+          "sha256": "a246e03144833b5ed2dfd05a6003f6e9a34740b491589b62e12edf88127f81d1"
+        },
+        "regression-data/tuning/t16_n777_short.bin": {
+          "path": "final-paired/q01-shortfast-20261005/artifacts/regression-data/tuning/t16_n777_short.bin",
+          "sha256": "7d36fb55f29cfa865cd21d5f0601b028791e6a6f41441de2dcdba40b22ebb1ad"
+        },
+        "regression-data/tuning/t17_n385_block_incomplete.bin": {
+          "path": "final-paired/q01-shortfast-20261005/artifacts/regression-data/tuning/t17_n385_block_incomplete.bin",
+          "sha256": "84bdb4a80224a8c6dc90b7894f51b97ab47c2d6f442c3e3c3de6d62e716695b7"
+        },
+        "regression-data/tuning/t18_n256_block_complete.bin": {
+          "path": "final-paired/q01-shortfast-20261005/artifacts/regression-data/tuning/t18_n256_block_complete.bin",
+          "sha256": "f6879a93f1c95387da0bdffc2febb03ae03a4f6231bf074f5f92d72d7e665bbf"
+        },
+        "regression-data/tuning/t19_n128_isolated_long.bin": {
+          "path": "final-paired/q01-shortfast-20261005/artifacts/regression-data/tuning/t19_n128_isolated_long.bin",
+          "sha256": "55950b6edf13d985c072cbf07256ad20a22ee0839acc3e33413fcdb05f3eaa92"
+        },
+        "regression-data/tuning/t20_n513_isolated_long.bin": {
+          "path": "final-paired/q01-shortfast-20261005/artifacts/regression-data/tuning/t20_n513_isolated_long.bin",
+          "sha256": "656f9097f2b37163ec28e437823603e213c5a92e80a6c7d13807f24610b36a60"
+        },
+        "regression-data/holdout/h01_n32_dense_newshape.bin": {
+          "path": "final-paired/q01-shortfast-20261005/artifacts/regression-data/holdout/h01_n32_dense_newshape.bin",
+          "sha256": "9e73fb87dd66b1efd3b2d538355410b5f3c8dfb7dd47ba82a2a120dbc551f99b"
+        },
+        "regression-data/holdout/h02_n128_block_incomplete.bin": {
+          "path": "final-paired/q01-shortfast-20261005/artifacts/regression-data/holdout/h02_n128_block_incomplete.bin",
+          "sha256": "5006b396d6405335fb7f5bdc5aaf6655536a3580679e6fe274ebbe2cf71e4908"
+        },
+        "regression-data/holdout/h03_n256_multitier_newshape.bin": {
+          "path": "final-paired/q01-shortfast-20261005/artifacts/regression-data/holdout/h03_n256_multitier_newshape.bin",
+          "sha256": "f94c19038d416702b2e6bfbe86d9e78279b3751907a8db991da43cced5e4865b"
+        },
+        "regression-data/holdout/h04_n257_dense_newshape.bin": {
+          "path": "final-paired/q01-shortfast-20261005/artifacts/regression-data/holdout/h04_n257_dense_newshape.bin",
+          "sha256": "f5a42af0a5ba0d3769169291c6d4c2d4938640a3e5f1b238de3f205f91f66f27"
+        },
+        "regression-data/holdout/h05_n512_short_newshape.bin": {
+          "path": "final-paired/q01-shortfast-20261005/artifacts/regression-data/holdout/h05_n512_short_newshape.bin",
+          "sha256": "96c74b0ca6773d5a8f2d9269743796b7c3fbd4bf9c15f9cdbe360e21f0e86d15"
+        },
+        "regression-data/holdout/h06_n768_block_incomplete.bin": {
+          "path": "final-paired/q01-shortfast-20261005/artifacts/regression-data/holdout/h06_n768_block_incomplete.bin",
+          "sha256": "e9990a8bcd56d94d1f82006fe13bb0c66e538cabc8d35562bf650bf81fd50d88"
+        },
+        "regression-data/holdout/h07_n1024_isolated_long.bin": {
+          "path": "final-paired/q01-shortfast-20261005/artifacts/regression-data/holdout/h07_n1024_isolated_long.bin",
+          "sha256": "be03e1a665f49842b167bfc324ee97153148e09cca0a917311066d42f4d72df3"
+        },
+        "regression-data/holdout/h08_n1025_multitier_tail.bin": {
+          "path": "final-paired/q01-shortfast-20261005/artifacts/regression-data/holdout/h08_n1025_multitier_tail.bin",
+          "sha256": "05ebfcc1f8cf80916b6d32b36ae1e70461694faca4b51ada65d8b938c6d5e23a"
+        },
+        "previous-deep-data/tuning/mt01_n31_short.bin": {
+          "path": "final-paired/q01-shortfast-20261005/artifacts/previous-deep-data/tuning/mt01_n31_short.bin",
+          "sha256": "d7951025430ad1b727f256602f4d25d5fed03e54c7fb482bf47968f582bbeb7a"
+        },
+        "previous-deep-data/tuning/mt02_n32_dense.bin": {
+          "path": "final-paired/q01-shortfast-20261005/artifacts/previous-deep-data/tuning/mt02_n32_dense.bin",
+          "sha256": "3bfd30eb36b4bc3020526fefe3e68812ed6905bb998e5176dd3b7a94470f230f"
+        },
+        "previous-deep-data/tuning/mt03_n40_block.bin": {
+          "path": "final-paired/q01-shortfast-20261005/artifacts/previous-deep-data/tuning/mt03_n40_block.bin",
+          "sha256": "75683665fd7f082bb0015256d293b302d38dd85daa18e758d08b38e032602153"
+        },
+        "previous-deep-data/tuning/mt04_n65_short.bin": {
+          "path": "final-paired/q01-shortfast-20261005/artifacts/previous-deep-data/tuning/mt04_n65_short.bin",
+          "sha256": "524e4f1e41f4e1fcd6cc7d39730df9540d5c28f8d204f82c0a6f5966660f28e6"
+        },
+        "previous-deep-data/tuning/mt05_n127_dense.bin": {
+          "path": "final-paired/q01-shortfast-20261005/artifacts/previous-deep-data/tuning/mt05_n127_dense.bin",
+          "sha256": "d775a68833391719ddbe4ffb6649ad4465d943931d02a55b310f1890b6b9bd17"
+        },
+        "previous-deep-data/tuning/mt06_n128_multitier.bin": {
+          "path": "final-paired/q01-shortfast-20261005/artifacts/previous-deep-data/tuning/mt06_n128_multitier.bin",
+          "sha256": "ccd370ba2d78e15785db5be32ce6bc60afbf13db5f0d883df5f8f06a722e96e7"
+        },
+        "previous-deep-data/tuning/mt07_n129_block.bin": {
+          "path": "final-paired/q01-shortfast-20261005/artifacts/previous-deep-data/tuning/mt07_n129_block.bin",
+          "sha256": "e6d77bb401a0280fbc3522707d85c85d71f2835c9aad3760ffca5267a9e0ced2"
+        },
+        "previous-deep-data/tuning/mt08_n255_dense.bin": {
+          "path": "final-paired/q01-shortfast-20261005/artifacts/previous-deep-data/tuning/mt08_n255_dense.bin",
+          "sha256": "2b5c75113ac85911c0aa01fe11930531b4be8ccc27005eaaa5ad262fc2aa7b09"
+        },
+        "previous-deep-data/tuning/mt09_n256_short.bin": {
+          "path": "final-paired/q01-shortfast-20261005/artifacts/previous-deep-data/tuning/mt09_n256_short.bin",
+          "sha256": "22c58a7285f51c53b29cd35dfd4ca0ff71729163765773fd7bea5b6b1f8c5497"
+        },
+        "previous-deep-data/tuning/mt10_n257_multitier.bin": {
+          "path": "final-paired/q01-shortfast-20261005/artifacts/previous-deep-data/tuning/mt10_n257_multitier.bin",
+          "sha256": "3778c1a846e14e457115fbb8fec9715cc2296eb01a821ed4ea78762e668db078"
+        },
+        "previous-deep-data/tuning/mt11_n384_dense.bin": {
+          "path": "final-paired/q01-shortfast-20261005/artifacts/previous-deep-data/tuning/mt11_n384_dense.bin",
+          "sha256": "75e3b30c5e9c194cd265151f07bf3dbf09370fc1188a0214802d59113577dbc0"
+        },
+        "previous-deep-data/tuning/mt12_n512_dense.bin": {
+          "path": "final-paired/q01-shortfast-20261005/artifacts/previous-deep-data/tuning/mt12_n512_dense.bin",
+          "sha256": "6ab17533b9074873572bf29fa66cc2f88d5ce430da827edecd91ed17f7826b4f"
+        },
+        "previous-deep-data/tuning/mt13_n513_block.bin": {
+          "path": "final-paired/q01-shortfast-20261005/artifacts/previous-deep-data/tuning/mt13_n513_block.bin",
+          "sha256": "4df906424ba9d43a92b0448b6bc2b48a1f62f77757257959541d4e995afdfcdf"
+        },
+        "previous-deep-data/tuning/mt14_n768_short.bin": {
+          "path": "final-paired/q01-shortfast-20261005/artifacts/previous-deep-data/tuning/mt14_n768_short.bin",
+          "sha256": "ada100e184c58df78c6600c596e265926e54ef600f39d36620ccfddc2838fe14"
+        },
+        "previous-deep-data/tuning/mt15_n1024_multitier.bin": {
+          "path": "final-paired/q01-shortfast-20261005/artifacts/previous-deep-data/tuning/mt15_n1024_multitier.bin",
+          "sha256": "de320d7742608acbf6f7fcea44553d455fdfcb2728b4b55da57543ba2d0c8d60"
+        },
+        "previous-deep-data/tuning/mt16_n777_isolated.bin": {
+          "path": "final-paired/q01-shortfast-20261005/artifacts/previous-deep-data/tuning/mt16_n777_isolated.bin",
+          "sha256": "a58b5d1f30d524f48a89a681bc9b02b7d27a4c2b45214128bb879f0d48487013"
+        },
+        "previous-deep-data/holdout/mh01_n24_short.bin": {
+          "path": "final-paired/q01-shortfast-20261005/artifacts/previous-deep-data/holdout/mh01_n24_short.bin",
+          "sha256": "dbdb4c65a8a240f3f6e9a9915bc123784e51a0873b5a51c17e5b2e330649589b"
+        },
+        "previous-deep-data/holdout/mh02_n63_dense.bin": {
+          "path": "final-paired/q01-shortfast-20261005/artifacts/previous-deep-data/holdout/mh02_n63_dense.bin",
+          "sha256": "55959eacaddf6ce28a4c6f25a23ae639a7a7f650011a4a98bf5f4a6c3b8e9658"
+        },
+        "previous-deep-data/holdout/mh03_n96_block.bin": {
+          "path": "final-paired/q01-shortfast-20261005/artifacts/previous-deep-data/holdout/mh03_n96_block.bin",
+          "sha256": "5523e4ce8a9b0f364a478f00625ab1c0f2672292d2f7cc766dd953c1ddcde8a8"
+        },
+        "previous-deep-data/holdout/mh04_n131_multitier.bin": {
+          "path": "final-paired/q01-shortfast-20261005/artifacts/previous-deep-data/holdout/mh04_n131_multitier.bin",
+          "sha256": "ee1fd1e9373aa1735909901d9f0c53d2a1b1da43de21c4d0d196d0d47b3df863"
+        },
+        "previous-deep-data/holdout/mh05_n192_dense.bin": {
+          "path": "final-paired/q01-shortfast-20261005/artifacts/previous-deep-data/holdout/mh05_n192_dense.bin",
+          "sha256": "0e1de109b2b18a3d3d0a19f013885aa3ea650e0e38e2dcd6d269cee47d96eb26"
+        },
+        "previous-deep-data/holdout/mh06_n259_short.bin": {
+          "path": "final-paired/q01-shortfast-20261005/artifacts/previous-deep-data/holdout/mh06_n259_short.bin",
+          "sha256": "b301fa80eab4b728cf18a2021665b18c4dcba5b64fe20a7eb112abb5382da7df"
+        },
+        "previous-deep-data/holdout/mh07_n320_block.bin": {
+          "path": "final-paired/q01-shortfast-20261005/artifacts/previous-deep-data/holdout/mh07_n320_block.bin",
+          "sha256": "25f4172de2166d0f9c3c3e93d1a04a4321e51570899ef6062f0650239895245c"
+        },
+        "previous-deep-data/holdout/mh08_n511_dense.bin": {
+          "path": "final-paired/q01-shortfast-20261005/artifacts/previous-deep-data/holdout/mh08_n511_dense.bin",
+          "sha256": "754d17c2bfbf675f5b73cf0ddff5714dd576648dd46f36b07a582838a9dd899b"
+        },
+        "previous-deep-data/holdout/mh09_n640_multitier.bin": {
+          "path": "final-paired/q01-shortfast-20261005/artifacts/previous-deep-data/holdout/mh09_n640_multitier.bin",
+          "sha256": "787beee04472dd167d76e1901300b69282f3a2c8a2427f7e0ff4cfc9eefcb75d"
+        },
+        "previous-deep-data/holdout/mh10_n769_block.bin": {
+          "path": "final-paired/q01-shortfast-20261005/artifacts/previous-deep-data/holdout/mh10_n769_block.bin",
+          "sha256": "b7f61c854fc510ce066d3fcb55fc34516d9c5f4ba618f0fd1dabf72a5504dd16"
+        },
+        "previous-deep-data/holdout/mh11_n1152_short.bin": {
+          "path": "final-paired/q01-shortfast-20261005/artifacts/previous-deep-data/holdout/mh11_n1152_short.bin",
+          "sha256": "5b57f72b755b3407ca4b6c556c6bec1ca55bd172d8cd7db5b35b7403ee9f31aa"
+        },
+        "previous-deep-data/holdout/mh12_n1027_isolated.bin": {
+          "path": "final-paired/q01-shortfast-20261005/artifacts/previous-deep-data/holdout/mh12_n1027_isolated.bin",
+          "sha256": "1c1a8d7a3b34d0e9d629b92979019c352380507e643b457e0e3c0cd31fc9f891"
+        },
+        "numerics/order_loss_n127.bin": {
+          "path": "final-paired/q01-shortfast-20261005/artifacts/numerics/order_loss_n127.bin",
+          "sha256": "4cb2d819f1956a4c1eaa02083fd8fd5c648f033b6c3b9199aca1cf737f293517"
+        },
+        "numerics/order_loss_n128.bin": {
+          "path": "final-paired/q01-shortfast-20261005/artifacts/numerics/order_loss_n128.bin",
+          "sha256": "b344b08bb4e418f337ddbfa3b9fc064b0a9800eaea7ea7fe4a157250a639b346"
+        },
+        "numerics/order_loss_n256.bin": {
+          "path": "final-paired/q01-shortfast-20261005/artifacts/numerics/order_loss_n256.bin",
+          "sha256": "90c9c60b23c75aee59a13f3cc87798b513e251b3379206f453ac4028f05b7174"
+        },
+        "numerics/order_loss_n257.bin": {
+          "path": "final-paired/q01-shortfast-20261005/artifacts/numerics/order_loss_n257.bin",
+          "sha256": "1fa1d8967f5ba1d60bd5b610839f982786d97b6bc7c37744d617a6fecafe6d47"
+        },
+        "numerics/order_loss_n260.bin": {
+          "path": "final-paired/q01-shortfast-20261005/artifacts/numerics/order_loss_n260.bin",
+          "sha256": "e056bfdc30cb2f3c62ca2812aa98336bd1ae0518cbdfe9fe50d938562018235b"
+        },
+        "numerics/order_loss_n512.bin": {
+          "path": "final-paired/q01-shortfast-20261005/artifacts/numerics/order_loss_n512.bin",
+          "sha256": "5d5c082357becdce22a36973542982d4a2043d82111ef9c2b712c08623332533"
+        },
+        "numerics/order_loss_n777.bin": {
+          "path": "final-paired/q01-shortfast-20261005/artifacts/numerics/order_loss_n777.bin",
+          "sha256": "f539da43b84f97d5f6eae1f09b21dc4a91c907d58a1358a9c2c341177d0f2eb0"
+        },
+        "numerics/order_overflow_n127.bin": {
+          "path": "final-paired/q01-shortfast-20261005/artifacts/numerics/order_overflow_n127.bin",
+          "sha256": "88242476e3e24e13a06a894b930413babfc9fec2ba3fb5748f6fd6c1f1a04d13"
+        },
+        "numerics/order_overflow_n128.bin": {
+          "path": "final-paired/q01-shortfast-20261005/artifacts/numerics/order_overflow_n128.bin",
+          "sha256": "f3e33f6b3fb867c2c57e5900a2244eaaac7cb9e056a00c138dd8f18f5ad1ac5b"
+        },
+        "numerics/order_overflow_n256.bin": {
+          "path": "final-paired/q01-shortfast-20261005/artifacts/numerics/order_overflow_n256.bin",
+          "sha256": "7b84124012918786419e2be11df03170a7202ee5bbb886f700ef25d45e8be6e7"
+        },
+        "numerics/order_overflow_n257.bin": {
+          "path": "final-paired/q01-shortfast-20261005/artifacts/numerics/order_overflow_n257.bin",
+          "sha256": "62c6a4e9367fdf5400c70bb64725421d1b1847aa234f2d93848904fc672452dd"
+        },
+        "numerics/order_overflow_n260.bin": {
+          "path": "final-paired/q01-shortfast-20261005/artifacts/numerics/order_overflow_n260.bin",
+          "sha256": "9a6a483ad86f261bb1c813785ba61b2bc454d2bcdd34194a5cc8d604db6c4d2a"
+        },
+        "numerics/order_overflow_n512.bin": {
+          "path": "final-paired/q01-shortfast-20261005/artifacts/numerics/order_overflow_n512.bin",
+          "sha256": "81595a3076c1472ec2a0ef0c2ea13ce6054606b80d8f0e3b959d4f1b31ec04b0"
+        },
+        "numerics/order_overflow_n777.bin": {
+          "path": "final-paired/q01-shortfast-20261005/artifacts/numerics/order_overflow_n777.bin",
+          "sha256": "e19c93ff987362ff500f71aee12dc11020596f4d375aca31e563f7969b486359"
+        },
+        "shared-holdout/fs01.bin": {
+          "path": "final-paired/q01-shortfast-20261005/artifacts/shared-holdout/fs01.bin",
+          "sha256": "f5661a390c38af651b25de66ab70b4a1ae5926ef1e76ce927706a2b79a448481"
+        },
+        "shared-holdout/fs02.bin": {
+          "path": "final-paired/q01-shortfast-20261005/artifacts/shared-holdout/fs02.bin",
+          "sha256": "1ea638cf8203f68f37c79079342ba87f35e06a4d3da35d50fb88dac32384b89e"
+        },
+        "shared-holdout/fs03.bin": {
+          "path": "final-paired/q01-shortfast-20261005/artifacts/shared-holdout/fs03.bin",
+          "sha256": "899dff881473b788cb36015fa6587b75b0aa8fc49e8e0ba022df3be140c96d6f"
+        },
+        "shared-holdout/fs04.bin": {
+          "path": "final-paired/q01-shortfast-20261005/artifacts/shared-holdout/fs04.bin",
+          "sha256": "ca8d83e2e11826eb95d31643e34c57c8debba069b6a1d4763f7c2c4d7f77f4b4"
+        },
+        "shared-holdout/fs05.bin": {
+          "path": "final-paired/q01-shortfast-20261005/artifacts/shared-holdout/fs05.bin",
+          "sha256": "7b9c613e2172a397d9a8b3941ff037a1a4d483bbcaf4a36b4a5ebf553bc4e3c0"
+        },
+        "shared-holdout/fs06.bin": {
+          "path": "final-paired/q01-shortfast-20261005/artifacts/shared-holdout/fs06.bin",
+          "sha256": "41504e49b47cdd6a5005d20fa1aafd8a053207430ee979d3b43849a75a1260c7"
+        },
+        "shared-holdout/fs07.bin": {
+          "path": "final-paired/q01-shortfast-20261005/artifacts/shared-holdout/fs07.bin",
+          "sha256": "ea3ef1c5cc0408c17f592c0348890c7b3f7bd2a385267e099564b4ffbd326365"
+        },
+        "shared-holdout/fs08.bin": {
+          "path": "final-paired/q01-shortfast-20261005/artifacts/shared-holdout/fs08.bin",
+          "sha256": "3a55c98ce77d76875c2221cd870dcd7f4c252c6d2b8eaf73acc6d50f06e1cad7"
+        },
+        "shared-holdout/fs09.bin": {
+          "path": "final-paired/q01-shortfast-20261005/artifacts/shared-holdout/fs09.bin",
+          "sha256": "777bc620f2c909c315cb20b4560da458a8de39601d7120ecfc163633e0d972c0"
+        },
+        "shared-holdout/fs10.bin": {
+          "path": "final-paired/q01-shortfast-20261005/artifacts/shared-holdout/fs10.bin",
+          "sha256": "0e52ac0f543dd1fb88f4a870be413de6644d42b49c1abb472f7e8a0702ac6f01"
+        },
+        "shared-holdout/fs11.bin": {
+          "path": "final-paired/q01-shortfast-20261005/artifacts/shared-holdout/fs11.bin",
+          "sha256": "116830dc1515e98398aac3d14b1dd93cb695aaa019d5d500ac62de491abc5a6c"
+        },
+        "shared-holdout/fs12.bin": {
+          "path": "final-paired/q01-shortfast-20261005/artifacts/shared-holdout/fs12.bin",
+          "sha256": "866058dff06f00cb804f1142a84c6f0ecb6e2118df1b7340358cb44bb0f41aa9"
+        },
+        "data/NOTES.md": {
+          "path": "final-paired/q01-shortfast-20261005/artifacts/data/NOTES.md",
+          "sha256": "bb0f05e378d653e98fa39b74af3e3f1dc01c4d136ba25c299e7014969ac19066"
+        },
+        "data/holdout/files.txt": {
+          "path": "final-paired/q01-shortfast-20261005/artifacts/data/holdout/files.txt",
+          "sha256": "3070c3a4ab0c844e01d6e529886636588291d6cf3755072719b212cc690420d5"
+        },
+        "data/holdout/manifest.json": {
+          "path": "final-paired/q01-shortfast-20261005/artifacts/data/holdout/manifest.json",
+          "sha256": "eca7db554c0f8d1863977137d5f5660912810b3fa1a2c20bd5b96c1b2b6a4a65"
+        },
+        "data/invariant-checks.json": {
+          "path": "final-paired/q01-shortfast-20261005/artifacts/data/invariant-checks.json",
+          "sha256": "e7efaca53b7bb8f478c83eb4225b6008227bdeb5043f6017419e69f9e4df543b"
+        },
+        "data/manifest.json": {
+          "path": "final-paired/q01-shortfast-20261005/artifacts/data/manifest.json",
+          "sha256": "07bcb10104f145df24faa10363cb5c962b1cbba4d2fbc06212755c6b57c649a9"
+        },
+        "data/spec.json": {
+          "path": "final-paired/q01-shortfast-20261005/artifacts/data/spec.json",
+          "sha256": "4b14463e37daddcb0cb3bc52a078c897c2bc51141db60d02d13f171d4e6ca804"
+        },
+        "data/tuning/files.txt": {
+          "path": "final-paired/q01-shortfast-20261005/artifacts/data/tuning/files.txt",
+          "sha256": "2bc5433b2af0820aacf8a794e45f715028bc022cef32049b18a81dec7d0f9e80"
+        },
+        "data/tuning/manifest.json": {
+          "path": "final-paired/q01-shortfast-20261005/artifacts/data/tuning/manifest.json",
+          "sha256": "4faa352d3942dfcb6ba356ef8a23e0a8010adc6d75a5e988322cefaf619ae4f0"
+        },
+        "shared-holdout/NOTES.md": {
+          "path": "final-paired/q01-shortfast-20261005/artifacts/shared-holdout/NOTES.md",
+          "sha256": "9be4306cbb3d24a89914e86b395f232dd1e666d6acd720cd86125b7e85fb3aab"
+        },
+        "shared-holdout/files.txt": {
+          "path": "final-paired/q01-shortfast-20261005/artifacts/shared-holdout/files.txt",
+          "sha256": "0d068ce3a5788d12e87aa5467b7c4685eef2b2ca4ac4045a1001ad9799b6f2a5"
+        },
+        "shared-holdout/manifest.json": {
+          "path": "final-paired/q01-shortfast-20261005/artifacts/shared-holdout/manifest.json",
+          "sha256": "640c10b2fe7142896639d39615a965145927b1ca74c93c523162f254998a768a"
+        },
+        "shared-holdout/spec.json": {
+          "path": "final-paired/q01-shortfast-20261005/artifacts/shared-holdout/spec.json",
+          "sha256": "e01f6e5d08a2e394f58c53a1b4294ae25d33eb83f089674652e20d42ab449e51"
+        },
+        "source-manifest.json": {
+          "path": "final-paired/q01-shortfast-20261005/artifacts/source-manifest.json",
+          "sha256": "8781fa02036625b8cdbd4282b5c94e5ec53319d43ba955e8cb008affa2259174"
+        },
+        "data/sha256-manifest.json": {
+          "path": "final-paired/q01-shortfast-20261005/artifacts/data/sha256-manifest.json",
+          "sha256": "d33e5be1073d8041b256a6d946fdf76a49814f1acb939e7c6a20bcb644eaebba"
+        },
+        "regression-sha256-manifest.json": {
+          "path": "final-paired/q01-shortfast-20261005/artifacts/regression-sha256-manifest.json",
+          "sha256": "7912d859a0ef03e3de31e355158be80771f8ee7167891c146dc58a899465c852"
+        },
+        "regression-data/manifest.json": {
+          "path": "final-paired/q01-shortfast-20261005/artifacts/regression-data/manifest.json",
+          "sha256": "24d588198febae764b380e2b35db1cbd17b59d6636209df2fa2f66c35159f2e5"
+        },
+        "previous-deep-data/sha256-manifest.json": {
+          "path": "final-paired/q01-shortfast-20261005/artifacts/previous-deep-data/sha256-manifest.json",
+          "sha256": "430211c577b2ae781e68493f82d74e2c5bfbf32edf49faaa2cbbe79b08d074c0"
+        },
+        "previous-deep-data/manifest.json": {
+          "path": "final-paired/q01-shortfast-20261005/artifacts/previous-deep-data/manifest.json",
+          "sha256": "3f2f2e84eceed1f2671424050130553eab77595a000e50b0e823c57278a68972"
+        },
+        "numerics/manifest.json": {
+          "path": "final-paired/q01-shortfast-20261005/artifacts/numerics/manifest.json",
+          "sha256": "a777755455704a23ea6c539c12a7b78e9dd49ad6bbf5dd32072adc76d756706b"
+        },
+        "shared-holdout/sha256-manifest.json": {
+          "path": "final-paired/q01-shortfast-20261005/artifacts/shared-holdout/sha256-manifest.json",
+          "sha256": "3eae705364f01081b5c93995933301cf3e1b926710a1a9c38e1c4cb14dace504"
+        },
+        "validation/b_rotation_diagnostic.hip": {
+          "path": "final-paired/q01-shortfast-20261005/artifacts/validation/b_rotation_diagnostic.hip",
+          "sha256": "8233223a1699bedd13e09e7535a6092da06fca42aab832cae762386cffe12f11"
+        },
+        "validation/counter_calibrate.hip": {
+          "path": "final-paired/q01-shortfast-20261005/artifacts/validation/counter_calibrate.hip",
+          "sha256": "0df04746af68cd50e0c4e18c5e4d71435fe66639ca495b85f88f6d0dc9fdcb68"
+        },
+        "validation/deep_dynamic_bench.hip": {
+          "path": "final-paired/q01-shortfast-20261005/artifacts/validation/deep_dynamic_bench.hip",
+          "sha256": "12058651a2c53b82efc5f2636dfb394e8ad3c4bdb8bdc32972213013ec56c712"
+        },
+        "validation/deep_validate.hip": {
+          "path": "final-paired/q01-shortfast-20261005/artifacts/validation/deep_validate.hip",
+          "sha256": "99b594c9d549c1962ee669713f8baf719acfdd8d26954aa81bd2f57f95699cd6"
+        },
+        "validation/dynamic_bench.hip": {
+          "path": "final-paired/q01-shortfast-20261005/artifacts/validation/dynamic_bench.hip",
+          "sha256": "e90a024fe148bc2f0484f185ce18719734f73f296c94f8d9cadf19287713c481"
+        },
+        "validation/next_validate.hip": {
+          "path": "final-paired/q01-shortfast-20261005/artifacts/validation/next_validate.hip",
+          "sha256": "3e1899ea9db26ef47803e84a37dc182092a24286d09b2e93715948ffce9c19fe"
+        },
+        "validation/offset_bench.hip": {
+          "path": "final-paired/q01-shortfast-20261005/artifacts/validation/offset_bench.hip",
+          "sha256": "bd3d53a5b6769ffc06c8ec1da38c6a4c90d98e6e3884065947efe598d57df85a"
+        },
+        "validation/probe_dynamic_first.hip": {
+          "path": "final-paired/q01-shortfast-20261005/artifacts/validation/probe_dynamic_first.hip",
+          "sha256": "1b68c4c6485bd41fed9210438c17f297718d2e97ae17a7e58a2d8f3b97039089"
+        },
+        "package/测试代码/ns_spmm.h": {
+          "path": "final-paired/q01-shortfast-20261005/artifacts/package/测试代码/ns_spmm.h",
+          "sha256": "4408483f08a7f928b860cf7d72c9126ba8e6646aa555944fb514d5774262e51d"
+        },
+        "package/测试代码/test_spmm.hip": {
+          "path": "final-paired/q01-shortfast-20261005/artifacts/package/测试代码/test_spmm.hip",
+          "sha256": "55836285e19014db9b88190a81b72cb7b712f8646610637ec6b67e330d94c965"
+        },
+        "package/测试代码/run_all.sh": {
+          "path": "final-paired/q01-shortfast-20261005/artifacts/package/测试代码/run_all.sh",
+          "sha256": "9f78e1efc05e670a8efa37a3eb37a6c899946dc23a06163fc9d3ee153bd51b7b"
+        },
+        "package/测试代码/CMakeLists.txt": {
+          "path": "final-paired/q01-shortfast-20261005/artifacts/package/测试代码/CMakeLists.txt",
+          "sha256": "335096051f3da93799c3d7e5df7f8733629add7ee0befc62a1f1df1374fc861c"
+        },
+        "package/测试代码/solution_template.hip": {
+          "path": "final-paired/q01-shortfast-20261005/artifacts/package/测试代码/solution_template.hip",
+          "sha256": "1225879a6b0e39a132bc5516050121593565bbd75d61d593c054d1b3be53aad7"
+        },
+        "package/数据集/generate_dataset.py": {
+          "path": "final-paired/q01-shortfast-20261005/artifacts/package/数据集/generate_dataset.py",
+          "sha256": "9f3bc49a6b69526bfaa22c37d35621a602f911a7b0e0a8f17c3bd23f9428ba7f"
+        }
+      },
+      "cmake_provenance": {
+        "formal_sha256": "16854971592e6722b1649be6b0289bb1d16dc45b116767b82a87d232ab62bd1a",
+        "public_template_sha256": "335096051f3da93799c3d7e5df7f8733629add7ee0befc62a1f1df1374fc861c",
+        "distinct_sources": true,
+        "public_package_files": 20,
+        "all_target_cmake_renames_and_flags_equal": true
+      },
+      "selection_copy_sha256": "8f94f358ba3c5843b20a24260ce93b15a538af299fb6334115674eabc46c27c6",
+      "selection_original_file_sha256_declared": "8f94f358ba3c5843b20a24260ce93b15a538af299fb6334115674eabc46c27c6",
+      "dimensions": {
+        "/root/private_data/cscc-p2-frontier-round-20261004-052536/package/数据集/block_1024x1024x256_d25.bin": [
+          1024,
+          1024,
+          256,
+          267520
+        ],
+        "/root/private_data/cscc-p2-frontier-round-20261004-052536/package/数据集/extreme_2048x2048x512_d1pct.bin": [
+          2048,
+          2048,
+          512,
+          41943
+        ],
+        "/root/private_data/cscc-p2-frontier-round-20261004-052536/package/数据集/longtail_1024x1024x256_d5.bin": [
+          1024,
+          1024,
+          256,
+          52428
+        ],
+        "/root/private_data/cscc-p2-frontier-round-20261004-052536/package/数据集/misaligned_250x130x40_d30.bin": [
+          250,
+          130,
+          40,
+          9750
+        ],
+        "/root/private_data/cscc-p2-frontier-round-20261004-052536/package/数据集/uniform_1024x1024x256_d50.bin": [
+          1024,
+          1024,
+          256,
+          524288
+        ],
+        "/root/private_data/cscc-p2-frontier-round-20261004-052536/package/数据集/uniform_2048x2048x512_d10.bin": [
+          2048,
+          2048,
+          512,
+          419430
+        ],
+        "/root/private_data/cscc-p2-frontier-round-20261004-052536/package/数据集/dynamic/frame_00.bin": [
+          512,
+          512,
+          128,
+          13107
+        ],
+        "/root/private_data/cscc-p2-frontier-round-20261004-052536/package/数据集/dynamic/frame_01.bin": [
+          512,
+          512,
+          128,
+          13107
+        ],
+        "/root/private_data/cscc-p2-frontier-round-20261004-052536/package/数据集/dynamic/frame_02.bin": [
+          512,
+          512,
+          128,
+          13107
+        ],
+        "/root/private_data/cscc-p2-frontier-round-20261004-052536/package/数据集/dynamic/frame_03.bin": [
+          512,
+          512,
+          128,
+          13107
+        ],
+        "/root/private_data/cscc-p2-frontier-round-20261004-052536/package/数据集/dynamic/frame_04.bin": [
+          512,
+          512,
+          128,
+          13107
+        ],
+        "/root/private_data/cscc-p2-frontier-round-20261004-052536/package/数据集/dynamic/frame_05.bin": [
+          512,
+          512,
+          128,
+          13107
+        ],
+        "/root/private_data/cscc-p2-frontier-round-20261004-052536/package/数据集/dynamic/frame_06.bin": [
+          512,
+          512,
+          128,
+          13107
+        ],
+        "/root/private_data/cscc-p2-frontier-round-20261004-052536/package/数据集/dynamic/frame_07.bin": [
+          512,
+          512,
+          128,
+          13107
+        ],
+        "/root/private_data/cscc-p2-frontier-round-20261004-052536/data/tuning/ft01_n256_dense.bin": [
+          1024,
+          1024,
+          256,
+          524288
+        ],
+        "/root/private_data/cscc-p2-frontier-round-20261004-052536/data/tuning/ft02_n512_dense.bin": [
+          1024,
+          2048,
+          512,
+          209920
+        ],
+        "/root/private_data/cscc-p2-frontier-round-20261004-052536/data/tuning/ft03_n256_short.bin": [
+          769,
+          513,
+          256,
+          3845
+        ],
+        "/root/private_data/cscc-p2-frontier-round-20261004-052536/data/tuning/ft04_n512_short.bin": [
+          1033,
+          769,
+          512,
+          7231
+        ],
+        "/root/private_data/cscc-p2-frontier-round-20261004-052536/data/tuning/ft05_n768_dense.bin": [
+          513,
+          1031,
+          768,
+          88749
+        ],
+        "/root/private_data/cscc-p2-frontier-round-20261004-052536/data/tuning/ft06_n128_dense.bin": [
+          593,
+          773,
+          128,
+          107333
+        ],
+        "/root/private_data/cscc-p2-frontier-round-20261004-052536/data/tuning/ft07_n256_multitier.bin": [
+          617,
+          769,
+          256,
+          48781
+        ],
+        "/root/private_data/cscc-p2-frontier-round-20261004-052536/data/tuning/ft08_n63_dense.bin": [
+          523,
+          601,
+          63,
+          82111
+        ],
+        "/root/private_data/cscc-p2-frontier-round-20261004-052536/data/tuning/ft09_n257_multitier.bin": [
+          643,
+          641,
+          257,
+          49749
+        ],
+        "/root/private_data/cscc-p2-frontier-round-20261004-052536/data/tuning/ft10_n513_multitier.bin": [
+          557,
+          769,
+          513,
+          42723
+        ],
+        "/root/private_data/cscc-p2-frontier-round-20261004-052536/data/tuning/ft11_n777_isolated.bin": [
+          145,
+          389,
+          777,
+          16819
+        ],
+        "/root/private_data/cscc-p2-frontier-round-20261004-052536/data/tuning/ft12_n256_shared_r8.bin": [
+          520,
+          769,
+          256,
+          49920
+        ],
+        "/root/private_data/cscc-p2-frontier-round-20261004-052536/data/tuning/ft13_n512_shared_r8.bin": [
+          776,
+          1031,
+          512,
+          134248
+        ],
+        "/root/private_data/cscc-p2-frontier-round-20261004-052536/data/tuning/ft14_n512_prefix4_negative.bin": [
+          776,
+          1031,
+          512,
+          134248
+        ],
+        "/root/private_data/cscc-p2-frontier-round-20261004-052536/data/tuning/ft15_n384_shared_duplicates.bin": [
+          257,
+          389,
+          384,
+          41120
+        ],
+        "/root/private_data/cscc-p2-frontier-round-20261004-052536/data/tuning/ft16_n260_empty_short.bin": [
+          73,
+          43,
+          260,
+          273
+        ],
+        "/root/private_data/cscc-p2-frontier-round-20261004-052536/data/holdout/fh01_n512_dense.bin": [
+          1697,
+          1289,
+          512,
+          317339
+        ],
+        "/root/private_data/cscc-p2-frontier-round-20261004-052536/data/holdout/fh02_n1024_short.bin": [
+          1057,
+          997,
+          1024,
+          13741
+        ],
+        "/root/private_data/cscc-p2-frontier-round-20261004-052536/data/holdout/fh03_n192_dense.bin": [
+          811,
+          887,
+          192,
+          164633
+        ],
+        "/root/private_data/cscc-p2-frontier-round-20261004-052536/data/holdout/fh04_n256_dense.bin": [
+          1177,
+          1297,
+          256,
+          542597
+        ],
+        "/root/private_data/cscc-p2-frontier-round-20261004-052536/data/holdout/fh05_n131_multitier.bin": [
+          683,
+          919,
+          131,
+          51397
+        ],
+        "/root/private_data/cscc-p2-frontier-round-20261004-052536/data/holdout/fh06_n511_dense.bin": [
+          971,
+          1187,
+          511,
+          158273
+        ],
+        "/root/private_data/cscc-p2-frontier-round-20261004-052536/data/holdout/fh07_n1027_isolated.bin": [
+          163,
+          521,
+          1027,
+          33581
+        ],
+        "/root/private_data/cscc-p2-frontier-round-20261004-052536/data/holdout/fh08_n320_shared_r8.bin": [
+          713,
+          887,
+          320,
+          103385
+        ],
+        "/root/private_data/cscc-p2-frontier-round-20261004-052536/data/holdout/fh09_n768_shared_r8.bin": [
+          901,
+          941,
+          768,
+          190111
+        ],
+        "/root/private_data/cscc-p2-frontier-round-20261004-052536/data/holdout/fh10_n768_prefix4_negative.bin": [
+          901,
+          941,
+          768,
+          190111
+        ],
+        "/root/private_data/cscc-p2-frontier-round-20261004-052536/data/holdout/fh11_n512_shared_duplicates.bin": [
+          579,
+          641,
+          512,
+          114642
+        ],
+        "/root/private_data/cscc-p2-frontier-round-20261004-052536/data/holdout/fh12_n259_empty_short.bin": [
+          131,
+          67,
+          259,
+          514
+        ],
+        "/root/private_data/cscc-p2-frontier-round-20261004-052536/regression-data/tuning/t01_n31_short.bin": [
+          512,
+          257,
+          31,
+          3584
+        ],
+        "/root/private_data/cscc-p2-frontier-round-20261004-052536/regression-data/tuning/t02_n32_short.bin": [
+          512,
+          257,
+          32,
+          3584
+        ],
+        "/root/private_data/cscc-p2-frontier-round-20261004-052536/regression-data/tuning/t03_n33_dense.bin": [
+          385,
+          263,
+          33,
+          49280
+        ],
+        "/root/private_data/cscc-p2-frontier-round-20261004-052536/regression-data/tuning/t04_n127_dense.bin": [
+          512,
+          512,
+          127,
+          98304
+        ],
+        "/root/private_data/cscc-p2-frontier-round-20261004-052536/regression-data/tuning/t05_n128_dense.bin": [
+          512,
+          512,
+          128,
+          98304
+        ],
+        "/root/private_data/cscc-p2-frontier-round-20261004-052536/regression-data/tuning/t06_n129_dense.bin": [
+          513,
+          521,
+          129,
+          98496
+        ],
+        "/root/private_data/cscc-p2-frontier-round-20261004-052536/regression-data/tuning/t07_n255_multitier.bin": [
+          769,
+          1024,
+          255,
+          58615
+        ],
+        "/root/private_data/cscc-p2-frontier-round-20261004-052536/regression-data/tuning/t08_n256_multitier.bin": [
+          769,
+          1024,
+          256,
+          58615
+        ],
+        "/root/private_data/cscc-p2-frontier-round-20261004-052536/regression-data/tuning/t09_n257_multitier.bin": [
+          769,
+          1024,
+          257,
+          58615
+        ],
+        "/root/private_data/cscc-p2-frontier-round-20261004-052536/regression-data/tuning/t10_n384_short.bin": [
+          1024,
+          1024,
+          384,
+          8192
+        ],
+        "/root/private_data/cscc-p2-frontier-round-20261004-052536/regression-data/tuning/t11_n384_dense.bin": [
+          512,
+          768,
+          384,
+          98304
+        ],
+        "/root/private_data/cscc-p2-frontier-round-20261004-052536/regression-data/tuning/t12_n512_dense.bin": [
+          768,
+          1024,
+          512,
+          98304
+        ],
+        "/root/private_data/cscc-p2-frontier-round-20261004-052536/regression-data/tuning/t13_n512_block_complete.bin": [
+          512,
+          512,
+          512,
+          65536
+        ],
+        "/root/private_data/cscc-p2-frontier-round-20261004-052536/regression-data/tuning/t14_n768_multitier.bin": [
+          513,
+          769,
+          768,
+          39014
+        ],
+        "/root/private_data/cscc-p2-frontier-round-20261004-052536/regression-data/tuning/t15_n1024_dense.bin": [
+          384,
+          768,
+          1024,
+          73728
+        ],
+        "/root/private_data/cscc-p2-frontier-round-20261004-052536/regression-data/tuning/t16_n777_short.bin": [
+          769,
+          513,
+          777,
+          6152
+        ],
+        "/root/private_data/cscc-p2-frontier-round-20261004-052536/regression-data/tuning/t17_n385_block_incomplete.bin": [
+          259,
+          389,
+          385,
+          36383
+        ],
+        "/root/private_data/cscc-p2-frontier-round-20261004-052536/regression-data/tuning/t18_n256_block_complete.bin": [
+          512,
+          512,
+          256,
+          65536
+        ],
+        "/root/private_data/cscc-p2-frontier-round-20261004-052536/regression-data/tuning/t19_n128_isolated_long.bin": [
+          129,
+          257,
+          128,
+          16771
+        ],
+        "/root/private_data/cscc-p2-frontier-round-20261004-052536/regression-data/tuning/t20_n513_isolated_long.bin": [
+          131,
+          263,
+          513,
+          16777
+        ],
+        "/root/private_data/cscc-p2-frontier-round-20261004-052536/regression-data/holdout/h01_n32_dense_newshape.bin": [
+          647,
+          389,
+          32,
+          82816
+        ],
+        "/root/private_data/cscc-p2-frontier-round-20261004-052536/regression-data/holdout/h02_n128_block_incomplete.bin": [
+          397,
+          521,
+          128,
+          50032
+        ],
+        "/root/private_data/cscc-p2-frontier-round-20261004-052536/regression-data/holdout/h03_n256_multitier_newshape.bin": [
+          911,
+          641,
+          256,
+          69770
+        ],
+        "/root/private_data/cscc-p2-frontier-round-20261004-052536/regression-data/holdout/h04_n257_dense_newshape.bin": [
+          641,
+          769,
+          257,
+          123072
+        ],
+        "/root/private_data/cscc-p2-frontier-round-20261004-052536/regression-data/holdout/h05_n512_short_newshape.bin": [
+          1009,
+          769,
+          512,
+          9081
+        ],
+        "/root/private_data/cscc-p2-frontier-round-20261004-052536/regression-data/holdout/h06_n768_block_incomplete.bin": [
+          519,
+          1031,
+          768,
+          131712
+        ],
+        "/root/private_data/cscc-p2-frontier-round-20261004-052536/regression-data/holdout/h07_n1024_isolated_long.bin": [
+          139,
+          521,
+          1024,
+          33461
+        ],
+        "/root/private_data/cscc-p2-frontier-round-20261004-052536/regression-data/holdout/h08_n1025_multitier_tail.bin": [
+          777,
+          521,
+          1025,
+          60752
+        ],
+        "/root/private_data/cscc-p2-frontier-round-20261004-052536/previous-deep-data/tuning/mt01_n31_short.bin": [
+          701,
+          383,
+          31,
+          6309
+        ],
+        "/root/private_data/cscc-p2-frontier-round-20261004-052536/previous-deep-data/tuning/mt02_n32_dense.bin": [
+          523,
+          601,
+          32,
+          107215
+        ],
+        "/root/private_data/cscc-p2-frontier-round-20261004-052536/previous-deep-data/tuning/mt03_n40_block.bin": [
+          529,
+          641,
+          40,
+          74496
+        ],
+        "/root/private_data/cscc-p2-frontier-round-20261004-052536/previous-deep-data/tuning/mt04_n65_short.bin": [
+          1033,
+          773,
+          65,
+          7231
+        ],
+        "/root/private_data/cscc-p2-frontier-round-20261004-052536/previous-deep-data/tuning/mt05_n127_dense.bin": [
+          593,
+          769,
+          127,
+          102589
+        ],
+        "/root/private_data/cscc-p2-frontier-round-20261004-052536/previous-deep-data/tuning/mt06_n128_multitier.bin": [
+          811,
+          1031,
+          128,
+          62064
+        ],
+        "/root/private_data/cscc-p2-frontier-round-20261004-052536/previous-deep-data/tuning/mt07_n129_block.bin": [
+          517,
+          521,
+          129,
+          89872
+        ],
+        "/root/private_data/cscc-p2-frontier-round-20261004-052536/previous-deep-data/tuning/mt08_n255_dense.bin": [
+          727,
+          641,
+          255,
+          131587
+        ],
+        "/root/private_data/cscc-p2-frontier-round-20261004-052536/previous-deep-data/tuning/mt09_n256_short.bin": [
+          1537,
+          997,
+          256,
+          16907
+        ],
+        "/root/private_data/cscc-p2-frontier-round-20261004-052536/previous-deep-data/tuning/mt10_n257_multitier.bin": [
+          617,
+          769,
+          257,
+          48781
+        ],
+        "/root/private_data/cscc-p2-frontier-round-20261004-052536/previous-deep-data/tuning/mt11_n384_dense.bin": [
+          897,
+          641,
+          384,
+          155181
+        ],
+        "/root/private_data/cscc-p2-frontier-round-20261004-052536/previous-deep-data/tuning/mt12_n512_dense.bin": [
+          1536,
+          601,
+          512,
+          278016
+        ],
+        "/root/private_data/cscc-p2-frontier-round-20261004-052536/previous-deep-data/tuning/mt13_n513_block.bin": [
+          643,
+          641,
+          513,
+          131344
+        ],
+        "/root/private_data/cscc-p2-frontier-round-20261004-052536/previous-deep-data/tuning/mt14_n768_short.bin": [
+          1153,
+          521,
+          768,
+          14989
+        ],
+        "/root/private_data/cscc-p2-frontier-round-20261004-052536/previous-deep-data/tuning/mt15_n1024_multitier.bin": [
+          419,
+          521,
+          1024,
+          31644
+        ],
+        "/root/private_data/cscc-p2-frontier-round-20261004-052536/previous-deep-data/tuning/mt16_n777_isolated.bin": [
+          137,
+          389,
+          777,
+          8603
+        ],
+        "/root/private_data/cscc-p2-frontier-round-20261004-052536/previous-deep-data/holdout/mh01_n24_short.bin": [
+          863,
+          467,
+          24,
+          4315
+        ],
+        "/root/private_data/cscc-p2-frontier-round-20261004-052536/previous-deep-data/holdout/mh02_n63_dense.bin": [
+          677,
+          887,
+          63,
+          100873
+        ],
+        "/root/private_data/cscc-p2-frontier-round-20261004-052536/previous-deep-data/holdout/mh03_n96_block.bin": [
+          713,
+          941,
+          96,
+          113840
+        ],
+        "/root/private_data/cscc-p2-frontier-round-20261004-052536/previous-deep-data/holdout/mh04_n131_multitier.bin": [
+          941,
+          1187,
+          131,
+          72799
+        ],
+        "/root/private_data/cscc-p2-frontier-round-20261004-052536/previous-deep-data/holdout/mh05_n192_dense.bin": [
+          757,
+          1291,
+          192,
+          159727
+        ],
+        "/root/private_data/cscc-p2-frontier-round-20261004-052536/previous-deep-data/holdout/mh06_n259_short.bin": [
+          1709,
+          1129,
+          259,
+          29053
+        ],
+        "/root/private_data/cscc-p2-frontier-round-20261004-052536/previous-deep-data/holdout/mh07_n320_block.bin": [
+          683,
+          769,
+          320,
+          181696
+        ],
+        "/root/private_data/cscc-p2-frontier-round-20261004-052536/previous-deep-data/holdout/mh08_n511_dense.bin": [
+          1693,
+          601,
+          511,
+          265801
+        ],
+        "/root/private_data/cscc-p2-frontier-round-20261004-052536/previous-deep-data/holdout/mh09_n640_multitier.bin": [
+          587,
+          521,
+          640,
+          45752
+        ],
+        "/root/private_data/cscc-p2-frontier-round-20261004-052536/previous-deep-data/holdout/mh10_n769_block.bin": [
+          557,
+          521,
+          769,
+          166976
+        ],
+        "/root/private_data/cscc-p2-frontier-round-20261004-052536/previous-deep-data/holdout/mh11_n1152_short.bin": [
+          947,
+          521,
+          1152,
+          14205
+        ],
+        "/root/private_data/cscc-p2-frontier-round-20261004-052536/previous-deep-data/holdout/mh12_n1027_isolated.bin": [
+          157,
+          389,
+          1027,
+          13071
+        ],
+        "/root/private_data/cscc-p2-frontier-round-20261004-052536/numerics/order_loss_n127.bin": [
+          9,
+          1,
+          127,
+          16408
+        ],
+        "/root/private_data/cscc-p2-frontier-round-20261004-052536/numerics/order_loss_n128.bin": [
+          9,
+          1,
+          128,
+          16408
+        ],
+        "/root/private_data/cscc-p2-frontier-round-20261004-052536/numerics/order_loss_n256.bin": [
+          9,
+          1,
+          256,
+          16408
+        ],
+        "/root/private_data/cscc-p2-frontier-round-20261004-052536/numerics/order_loss_n257.bin": [
+          9,
+          1,
+          257,
+          16408
+        ],
+        "/root/private_data/cscc-p2-frontier-round-20261004-052536/numerics/order_loss_n260.bin": [
+          9,
+          1,
+          260,
+          16408
+        ],
+        "/root/private_data/cscc-p2-frontier-round-20261004-052536/numerics/order_loss_n512.bin": [
+          9,
+          1,
+          512,
+          16408
+        ],
+        "/root/private_data/cscc-p2-frontier-round-20261004-052536/numerics/order_loss_n777.bin": [
+          9,
+          1,
+          777,
+          16408
+        ],
+        "/root/private_data/cscc-p2-frontier-round-20261004-052536/numerics/order_overflow_n127.bin": [
+          9,
+          1,
+          127,
+          16408
+        ],
+        "/root/private_data/cscc-p2-frontier-round-20261004-052536/numerics/order_overflow_n128.bin": [
+          9,
+          1,
+          128,
+          16408
+        ],
+        "/root/private_data/cscc-p2-frontier-round-20261004-052536/numerics/order_overflow_n256.bin": [
+          9,
+          1,
+          256,
+          16408
+        ],
+        "/root/private_data/cscc-p2-frontier-round-20261004-052536/numerics/order_overflow_n257.bin": [
+          9,
+          1,
+          257,
+          16408
+        ],
+        "/root/private_data/cscc-p2-frontier-round-20261004-052536/numerics/order_overflow_n260.bin": [
+          9,
+          1,
+          260,
+          16408
+        ],
+        "/root/private_data/cscc-p2-frontier-round-20261004-052536/numerics/order_overflow_n512.bin": [
+          9,
+          1,
+          512,
+          16408
+        ],
+        "/root/private_data/cscc-p2-frontier-round-20261004-052536/numerics/order_overflow_n777.bin": [
+          9,
+          1,
+          777,
+          16408
+        ],
+        "/root/private_data/cscc-p2-frontier-round-20261004-052536/shared-holdout/fs01.bin": [
+          337,
+          769,
+          128,
+          24601
+        ],
+        "/root/private_data/cscc-p2-frontier-round-20261004-052536/shared-holdout/fs02.bin": [
+          769,
+          1291,
+          256,
+          291451
+        ],
+        "/root/private_data/cscc-p2-frontier-round-20261004-052536/shared-holdout/fs03.bin": [
+          577,
+          941,
+          256,
+          81357
+        ],
+        "/root/private_data/cscc-p2-frontier-round-20261004-052536/shared-holdout/fs04.bin": [
+          577,
+          941,
+          256,
+          81357
+        ],
+        "/root/private_data/cscc-p2-frontier-round-20261004-052536/shared-holdout/fs05.bin": [
+          577,
+          941,
+          256,
+          81357
+        ],
+        "/root/private_data/cscc-p2-frontier-round-20261004-052536/shared-holdout/fs06.bin": [
+          513,
+          881,
+          256,
+          32319
+        ],
+        "/root/private_data/cscc-p2-frontier-round-20261004-052536/shared-holdout/fs07.bin": [
+          515,
+          887,
+          128,
+          32960
+        ],
+        "/root/private_data/cscc-p2-frontier-round-20261004-052536/shared-holdout/fs08.bin": [
+          519,
+          929,
+          256,
+          33735
+        ],
+        "/root/private_data/cscc-p2-frontier-round-20261004-052536/shared-holdout/fs09.bin": [
+          261,
+          839,
+          132,
+          45153
+        ],
+        "/root/private_data/cscc-p2-frontier-round-20261004-052536/shared-holdout/fs10.bin": [
+          267,
+          853,
+          192,
+          48327
+        ],
+        "/root/private_data/cscc-p2-frontier-round-20261004-052536/shared-holdout/fs11.bin": [
+          269,
+          877,
+          256,
+          53262
+        ],
+        "/root/private_data/cscc-p2-frontier-round-20261004-052536/shared-holdout/fs12.bin": [
+          277,
+          883,
+          128,
+          35456
+        ]
+      }
+    },
+    "primary": {
+      "panel": "public-fixed",
+      "scope": "precision_event_batch",
+      "cases": 6,
+      "geomean_of_case_median_paired_speedups": 0.9964600538570328,
+      "geomean_of_ratios_of_median_latencies": 0.997574931163883,
+      "paired_round_geomeans": {
+        "raw": [
+          0.9959410769934745,
+          0.9169802369612156,
+          0.9932984062386269,
+          0.9980281897783254,
+          1.000943184570649,
+          1.0003893914602258
+        ],
+        "median": 0.9969846333858999,
+        "mean": 0.9842634143337529,
+        "minimum": 0.9169802369612156,
+        "maximum": 1.000943184570649,
+        "population_stdev": 0.03020142313903543,
+        "coefficient_of_variation": 0.030684289082794722,
+        "relative_range": 0.08421689241516529
+      },
+      "worst_case_median_paired_speedup": 0.9899796079203844,
+      "worst_single_pair_speedup": 0.6021392528133764,
+      "reproducible_regressions": []
+    },
+    "independent_holdout": {
+      "panel": "holdout12",
+      "scope": "precision_event_batch",
+      "cases": 12,
+      "geomean_of_case_median_paired_speedups": 1.0666501977631846,
+      "geomean_of_ratios_of_median_latencies": 1.0665991134202077,
+      "paired_round_geomeans": {
+        "raw": [
+          1.0665938814677223,
+          1.0696249568625564,
+          1.06436505884732,
+          1.06636770503241,
+          1.068777298696092,
+          1.0654781017649282
+        ],
+        "median": 1.0664807932500662,
+        "mean": 1.066867833778505,
+        "minimum": 1.06436505884732,
+        "maximum": 1.0696249568625564,
+        "population_stdev": 0.0018151308506132128,
+        "coefficient_of_variation": 0.0017013643050654169,
+        "relative_range": 0.004932013823903146
+      },
+      "worst_case_median_paired_speedup": 0.9648683517862544,
+      "worst_single_pair_speedup": 0.9572301258055086,
+      "reproducible_regressions": []
+    }
+  },
+  "geomean_case_median_paired_ratio": 0.9548666860375756,
+  "paired_round_geomeans": [
+    0.9626092719327946,
+    0.9583238101547237,
+    0.7713161283740912,
+    0.7860861180259082,
+    0.9524949014656721,
+    0.9557815763264652
+  ],
+  "cases": [
+    {
+      "case": "bd_empty_n259.bin",
+      "control_us": [
+        3.27842496336,
+        3.28561989591,
+        3.2696351408999997,
+        3.2816100865599998,
+        3.2776200678199996,
+        3.27602005564
+      ],
+      "candidate_us": [
+        3.4680149983599997,
+        3.47118498757,
+        3.47441993654,
+        3.46163520589,
+        3.47683485597,
+        3.4672149922699997
+      ],
+      "paired_ratios": [
+        0.945331829565427,
+        0.9465412842229695,
+        0.941059284893485,
+        0.9479941967820046,
+        0.9427022575409548,
+        0.9448563365536143
+      ],
+      "median_paired_ratio": 0.9450940830595207,
+      "median_latency_change_percent": 5.809571546859571,
+      "worst_pair_ratio": 0.941059284893485,
+      "pairs_over5pct": 6,
+      "persistent_regression": true
+    },
+    {
+      "case": "bd_empty_n513.bin",
+      "control_us": [
+        3.40643501841,
+        3.3768247813,
+        3.34164500237,
+        3.33841494285,
+        3.3408000599600003,
+        3.3424301073000002
+      ],
+      "candidate_us": [
+        3.52562009357,
+        3.52079002187,
+        8.11845436692,
+        7.75285018608,
+        3.51041997783,
+        3.52319981903
+      ],
+      "paired_ratios": [
+        0.9661945779758377,
+        0.9591099612087813,
+        0.4116109854587705,
+        0.43060485662989073,
+        0.9516810185273468,
+        0.9486916096119212
+      ],
+      "median_paired_ratio": 0.950186314069634,
+      "median_latency_change_percent": 5.242517724446549,
+      "worst_pair_ratio": 0.4116109854587705,
+      "pairs_over5pct": 4,
+      "persistent_regression": true
+    },
+    {
+      "case": "bd_mixed_n259.bin",
+      "control_us": [
+        29.3480101973,
+        29.3632205576,
+        29.0567595512,
+        29.025878757199997,
+        29.131224378899997,
+        29.0047638118
+      ],
+      "candidate_us": [
+        30.006526038100002,
+        30.5111184716,
+        30.4457135499,
+        30.0322007388,
+        30.520990490899997,
+        30.224815011
+      ],
+      "paired_ratios": [
+        0.9780542459342387,
+        0.9623777176484541,
+        0.9543793251413363,
+        0.966491900132384,
+        0.9544652355756814,
+        0.9596341218711851
+      ],
+      "median_paired_ratio": 0.9610059197598196,
+      "median_latency_change_percent": 4.057631637682935,
+      "worst_pair_ratio": 0.9543793251413363,
+      "pairs_over5pct": 0,
+      "persistent_regression": false
+    },
+    {
+      "case": "bd_mixed_n513.bin",
+      "control_us": [
+        27.845613658399998,
+        27.9176253825,
+        27.8343614191,
+        28.006670996500002,
+        27.886264026200003,
+        28.0535593629
+      ],
+      "candidate_us": [
+        28.971331194,
+        28.918974101499998,
+        29.072111472499998,
+        28.9376862347,
+        29.0112048388,
+        28.916776180299998
+      ],
+      "paired_ratios": [
+        0.9611437414435019,
+        0.9653739888736904,
+        0.9574248311970455,
+        0.9678268942910996,
+        0.96122391955623,
+        0.9701482346435258
+      ],
+      "median_paired_ratio": 0.9632989542149601,
+      "median_latency_change_percent": 3.809933107936292,
+      "worst_pair_ratio": 0.9574248311970455,
+      "pairs_over5pct": 0,
+      "persistent_regression": false
+    }
+  ],
+  "raw": [
+    {
+      "case": "bd_empty_n259.bin",
+      "round": 1,
+      "version": "current_control",
+      "us": 3.27842496336,
+      "line": 1,
+      "log_sha256": "072ba7b0c982c7c942b34c83a4f3123ff254d73326841b3d268e7d3488a5fe31"
+    },
+    {
+      "case": "bd_empty_n513.bin",
+      "round": 1,
+      "version": "current_control",
+      "us": 3.40643501841,
+      "line": 2,
+      "log_sha256": "072ba7b0c982c7c942b34c83a4f3123ff254d73326841b3d268e7d3488a5fe31"
+    },
+    {
+      "case": "bd_mixed_n259.bin",
+      "round": 1,
+      "version": "current_control",
+      "us": 29.3480101973,
+      "line": 3,
+      "log_sha256": "072ba7b0c982c7c942b34c83a4f3123ff254d73326841b3d268e7d3488a5fe31"
+    },
+    {
+      "case": "bd_mixed_n513.bin",
+      "round": 1,
+      "version": "current_control",
+      "us": 27.845613658399998,
+      "line": 4,
+      "log_sha256": "072ba7b0c982c7c942b34c83a4f3123ff254d73326841b3d268e7d3488a5fe31"
+    },
+    {
+      "case": "bd_empty_n259.bin",
+      "round": 1,
+      "version": "numeric_long_stage_p8_shortfast",
+      "us": 3.4680149983599997,
+      "line": 1,
+      "log_sha256": "b0246bbfa05000d30db4a51e4061b34b0d3ce34e3dab866c418b5d291df93f80"
+    },
+    {
+      "case": "bd_empty_n513.bin",
+      "round": 1,
+      "version": "numeric_long_stage_p8_shortfast",
+      "us": 3.52562009357,
+      "line": 2,
+      "log_sha256": "b0246bbfa05000d30db4a51e4061b34b0d3ce34e3dab866c418b5d291df93f80"
+    },
+    {
+      "case": "bd_mixed_n259.bin",
+      "round": 1,
+      "version": "numeric_long_stage_p8_shortfast",
+      "us": 30.006526038100002,
+      "line": 3,
+      "log_sha256": "b0246bbfa05000d30db4a51e4061b34b0d3ce34e3dab866c418b5d291df93f80"
+    },
+    {
+      "case": "bd_mixed_n513.bin",
+      "round": 1,
+      "version": "numeric_long_stage_p8_shortfast",
+      "us": 28.971331194,
+      "line": 4,
+      "log_sha256": "b0246bbfa05000d30db4a51e4061b34b0d3ce34e3dab866c418b5d291df93f80"
+    },
+    {
+      "case": "bd_empty_n259.bin",
+      "round": 2,
+      "version": "numeric_long_stage_p8_shortfast",
+      "us": 3.47118498757,
+      "line": 1,
+      "log_sha256": "0f13c5d805a2ff56ace7d42797e22234487857cab80ae66a424039c3b19eaf15"
+    },
+    {
+      "case": "bd_empty_n513.bin",
+      "round": 2,
+      "version": "numeric_long_stage_p8_shortfast",
+      "us": 3.52079002187,
+      "line": 2,
+      "log_sha256": "0f13c5d805a2ff56ace7d42797e22234487857cab80ae66a424039c3b19eaf15"
+    },
+    {
+      "case": "bd_mixed_n259.bin",
+      "round": 2,
+      "version": "numeric_long_stage_p8_shortfast",
+      "us": 30.5111184716,
+      "line": 3,
+      "log_sha256": "0f13c5d805a2ff56ace7d42797e22234487857cab80ae66a424039c3b19eaf15"
+    },
+    {
+      "case": "bd_mixed_n513.bin",
+      "round": 2,
+      "version": "numeric_long_stage_p8_shortfast",
+      "us": 28.918974101499998,
+      "line": 4,
+      "log_sha256": "0f13c5d805a2ff56ace7d42797e22234487857cab80ae66a424039c3b19eaf15"
+    },
+    {
+      "case": "bd_empty_n259.bin",
+      "round": 2,
+      "version": "current_control",
+      "us": 3.28561989591,
+      "line": 1,
+      "log_sha256": "5c735b6c98f9fe2ff20060f619a24ec0c91d542a5195b1183b42959ada65264e"
+    },
+    {
+      "case": "bd_empty_n513.bin",
+      "round": 2,
+      "version": "current_control",
+      "us": 3.3768247813,
+      "line": 2,
+      "log_sha256": "5c735b6c98f9fe2ff20060f619a24ec0c91d542a5195b1183b42959ada65264e"
+    },
+    {
+      "case": "bd_mixed_n259.bin",
+      "round": 2,
+      "version": "current_control",
+      "us": 29.3632205576,
+      "line": 3,
+      "log_sha256": "5c735b6c98f9fe2ff20060f619a24ec0c91d542a5195b1183b42959ada65264e"
+    },
+    {
+      "case": "bd_mixed_n513.bin",
+      "round": 2,
+      "version": "current_control",
+      "us": 27.9176253825,
+      "line": 4,
+      "log_sha256": "5c735b6c98f9fe2ff20060f619a24ec0c91d542a5195b1183b42959ada65264e"
+    },
+    {
+      "case": "bd_empty_n259.bin",
+      "round": 3,
+      "version": "current_control",
+      "us": 3.2696351408999997,
+      "line": 1,
+      "log_sha256": "1ce82f1eb8aee84d663f4c4d5d9b2ac4217c3f0e1563f388c8bf9139614b78e4"
+    },
+    {
+      "case": "bd_empty_n513.bin",
+      "round": 3,
+      "version": "current_control",
+      "us": 3.34164500237,
+      "line": 2,
+      "log_sha256": "1ce82f1eb8aee84d663f4c4d5d9b2ac4217c3f0e1563f388c8bf9139614b78e4"
+    },
+    {
+      "case": "bd_mixed_n259.bin",
+      "round": 3,
+      "version": "current_control",
+      "us": 29.0567595512,
+      "line": 3,
+      "log_sha256": "1ce82f1eb8aee84d663f4c4d5d9b2ac4217c3f0e1563f388c8bf9139614b78e4"
+    },
+    {
+      "case": "bd_mixed_n513.bin",
+      "round": 3,
+      "version": "current_control",
+      "us": 27.8343614191,
+      "line": 4,
+      "log_sha256": "1ce82f1eb8aee84d663f4c4d5d9b2ac4217c3f0e1563f388c8bf9139614b78e4"
+    },
+    {
+      "case": "bd_empty_n259.bin",
+      "round": 3,
+      "version": "numeric_long_stage_p8_shortfast",
+      "us": 3.47441993654,
+      "line": 1,
+      "log_sha256": "77a2e2ce98584c282524618647ab81504188a3eac708d949fbee0fefd8f4fc69"
+    },
+    {
+      "case": "bd_empty_n513.bin",
+      "round": 3,
+      "version": "numeric_long_stage_p8_shortfast",
+      "us": 8.11845436692,
+      "line": 2,
+      "log_sha256": "77a2e2ce98584c282524618647ab81504188a3eac708d949fbee0fefd8f4fc69"
+    },
+    {
+      "case": "bd_mixed_n259.bin",
+      "round": 3,
+      "version": "numeric_long_stage_p8_shortfast",
+      "us": 30.4457135499,
+      "line": 3,
+      "log_sha256": "77a2e2ce98584c282524618647ab81504188a3eac708d949fbee0fefd8f4fc69"
+    },
+    {
+      "case": "bd_mixed_n513.bin",
+      "round": 3,
+      "version": "numeric_long_stage_p8_shortfast",
+      "us": 29.072111472499998,
+      "line": 4,
+      "log_sha256": "77a2e2ce98584c282524618647ab81504188a3eac708d949fbee0fefd8f4fc69"
+    },
+    {
+      "case": "bd_empty_n259.bin",
+      "round": 4,
+      "version": "numeric_long_stage_p8_shortfast",
+      "us": 3.46163520589,
+      "line": 1,
+      "log_sha256": "f5bf4140b8a325a1326dc03f03de417a7c66a9093897387f3ddff38efcad1d11"
+    },
+    {
+      "case": "bd_empty_n513.bin",
+      "round": 4,
+      "version": "numeric_long_stage_p8_shortfast",
+      "us": 7.75285018608,
+      "line": 2,
+      "log_sha256": "f5bf4140b8a325a1326dc03f03de417a7c66a9093897387f3ddff38efcad1d11"
+    },
+    {
+      "case": "bd_mixed_n259.bin",
+      "round": 4,
+      "version": "numeric_long_stage_p8_shortfast",
+      "us": 30.0322007388,
+      "line": 3,
+      "log_sha256": "f5bf4140b8a325a1326dc03f03de417a7c66a9093897387f3ddff38efcad1d11"
+    },
+    {
+      "case": "bd_mixed_n513.bin",
+      "round": 4,
+      "version": "numeric_long_stage_p8_shortfast",
+      "us": 28.9376862347,
+      "line": 4,
+      "log_sha256": "f5bf4140b8a325a1326dc03f03de417a7c66a9093897387f3ddff38efcad1d11"
+    },
+    {
+      "case": "bd_empty_n259.bin",
+      "round": 4,
+      "version": "current_control",
+      "us": 3.2816100865599998,
+      "line": 1,
+      "log_sha256": "748df6f33e214376ca590a6e2983737e41c6b14bc85fd28158746f60977e9cc3"
+    },
+    {
+      "case": "bd_empty_n513.bin",
+      "round": 4,
+      "version": "current_control",
+      "us": 3.33841494285,
+      "line": 2,
+      "log_sha256": "748df6f33e214376ca590a6e2983737e41c6b14bc85fd28158746f60977e9cc3"
+    },
+    {
+      "case": "bd_mixed_n259.bin",
+      "round": 4,
+      "version": "current_control",
+      "us": 29.025878757199997,
+      "line": 3,
+      "log_sha256": "748df6f33e214376ca590a6e2983737e41c6b14bc85fd28158746f60977e9cc3"
+    },
+    {
+      "case": "bd_mixed_n513.bin",
+      "round": 4,
+      "version": "current_control",
+      "us": 28.006670996500002,
+      "line": 4,
+      "log_sha256": "748df6f33e214376ca590a6e2983737e41c6b14bc85fd28158746f60977e9cc3"
+    },
+    {
+      "case": "bd_empty_n259.bin",
+      "round": 5,
+      "version": "current_control",
+      "us": 3.2776200678199996,
+      "line": 1,
+      "log_sha256": "68825fc85d6aa312ba5203bd6ed41b417cfe3f48c8da401a000e3bf00c2d0bc5"
+    },
+    {
+      "case": "bd_empty_n513.bin",
+      "round": 5,
+      "version": "current_control",
+      "us": 3.3408000599600003,
+      "line": 2,
+      "log_sha256": "68825fc85d6aa312ba5203bd6ed41b417cfe3f48c8da401a000e3bf00c2d0bc5"
+    },
+    {
+      "case": "bd_mixed_n259.bin",
+      "round": 5,
+      "version": "current_control",
+      "us": 29.131224378899997,
+      "line": 3,
+      "log_sha256": "68825fc85d6aa312ba5203bd6ed41b417cfe3f48c8da401a000e3bf00c2d0bc5"
+    },
+    {
+      "case": "bd_mixed_n513.bin",
+      "round": 5,
+      "version": "current_control",
+      "us": 27.886264026200003,
+      "line": 4,
+      "log_sha256": "68825fc85d6aa312ba5203bd6ed41b417cfe3f48c8da401a000e3bf00c2d0bc5"
+    },
+    {
+      "case": "bd_empty_n259.bin",
+      "round": 5,
+      "version": "numeric_long_stage_p8_shortfast",
+      "us": 3.47683485597,
+      "line": 1,
+      "log_sha256": "fba0b440460b495fff0adad14cc2490def48fbfb937d4bf5348f2fc2eaf6aec1"
+    },
+    {
+      "case": "bd_empty_n513.bin",
+      "round": 5,
+      "version": "numeric_long_stage_p8_shortfast",
+      "us": 3.51041997783,
+      "line": 2,
+      "log_sha256": "fba0b440460b495fff0adad14cc2490def48fbfb937d4bf5348f2fc2eaf6aec1"
+    },
+    {
+      "case": "bd_mixed_n259.bin",
+      "round": 5,
+      "version": "numeric_long_stage_p8_shortfast",
+      "us": 30.520990490899997,
+      "line": 3,
+      "log_sha256": "fba0b440460b495fff0adad14cc2490def48fbfb937d4bf5348f2fc2eaf6aec1"
+    },
+    {
+      "case": "bd_mixed_n513.bin",
+      "round": 5,
+      "version": "numeric_long_stage_p8_shortfast",
+      "us": 29.0112048388,
+      "line": 4,
+      "log_sha256": "fba0b440460b495fff0adad14cc2490def48fbfb937d4bf5348f2fc2eaf6aec1"
+    },
+    {
+      "case": "bd_empty_n259.bin",
+      "round": 6,
+      "version": "numeric_long_stage_p8_shortfast",
+      "us": 3.4672149922699997,
+      "line": 1,
+      "log_sha256": "988e96bbec52920909a6af754584a3273b348f7c3ce47b2b53d04aca8abe6d39"
+    },
+    {
+      "case": "bd_empty_n513.bin",
+      "round": 6,
+      "version": "numeric_long_stage_p8_shortfast",
+      "us": 3.52319981903,
+      "line": 2,
+      "log_sha256": "988e96bbec52920909a6af754584a3273b348f7c3ce47b2b53d04aca8abe6d39"
+    },
+    {
+      "case": "bd_mixed_n259.bin",
+      "round": 6,
+      "version": "numeric_long_stage_p8_shortfast",
+      "us": 30.224815011,
+      "line": 3,
+      "log_sha256": "988e96bbec52920909a6af754584a3273b348f7c3ce47b2b53d04aca8abe6d39"
+    },
+    {
+      "case": "bd_mixed_n513.bin",
+      "round": 6,
+      "version": "numeric_long_stage_p8_shortfast",
+      "us": 28.916776180299998,
+      "line": 4,
+      "log_sha256": "988e96bbec52920909a6af754584a3273b348f7c3ce47b2b53d04aca8abe6d39"
+    },
+    {
+      "case": "bd_empty_n259.bin",
+      "round": 6,
+      "version": "current_control",
+      "us": 3.27602005564,
+      "line": 1,
+      "log_sha256": "31e3c280a098b0e8c8fee249b8939e27d32d214f3c6fcb4ca9d237c001798cbe"
+    },
+    {
+      "case": "bd_empty_n513.bin",
+      "round": 6,
+      "version": "current_control",
+      "us": 3.3424301073000002,
+      "line": 2,
+      "log_sha256": "31e3c280a098b0e8c8fee249b8939e27d32d214f3c6fcb4ca9d237c001798cbe"
+    },
+    {
+      "case": "bd_mixed_n259.bin",
+      "round": 6,
+      "version": "current_control",
+      "us": 29.0047638118,
+      "line": 3,
+      "log_sha256": "31e3c280a098b0e8c8fee249b8939e27d32d214f3c6fcb4ca9d237c001798cbe"
+    },
+    {
+      "case": "bd_mixed_n513.bin",
+      "round": 6,
+      "version": "current_control",
+      "us": 28.0535593629,
+      "line": 4,
+      "log_sha256": "31e3c280a098b0e8c8fee249b8939e27d32d214f3c6fcb4ca9d237c001798cbe"
+    }
+  ],
+  "task_evidence": [
+    {
+      "id": "r00-known-barrier4-current_control",
+      "log_sha256": "b63218140d3199355915a420ae2b951271b3cc81b4fcfbb94226c534be25eab3",
+      "source_sha256": "55363c42e20443d10f9149dcfa4ae9ca79e28146dcd4e721db1bb4cfdd1b64a0",
+      "binary_sha256": "53704817913cff937ba9a1562e9003ae0a8488b81c58376f7a5f4ed9ea08a7a7",
+      "start": "2026-10-05T06:52:44.828112+00:00",
+      "finish": "2026-10-05T06:52:45.148581+00:00",
+      "raw_header_line": 8
+    },
+    {
+      "id": "r00-known-barrier4-numeric_long_stage_p8_shortfast",
+      "log_sha256": "43bcc38463328c1339e6ad43333f12abb18e5fea01d5bf1704d83ced3eab67fc",
+      "source_sha256": "9029ad106390e253887aac1dd1c2ea5b009f6d3a33983e78df267a8eca643d60",
+      "binary_sha256": "e3ae5b94167956a199ce18d5e3cc26ae2536713e00136e13e62cd6a7f8e2a320",
+      "start": "2026-10-05T06:52:46.116947+00:00",
+      "finish": "2026-10-05T06:52:46.406404+00:00",
+      "raw_header_line": 8
+    },
+    {
+      "id": "r01-known-barrier4-current_control",
+      "log_sha256": "072ba7b0c982c7c942b34c83a4f3123ff254d73326841b3d268e7d3488a5fe31",
+      "source_sha256": "55363c42e20443d10f9149dcfa4ae9ca79e28146dcd4e721db1bb4cfdd1b64a0",
+      "binary_sha256": "954932b1d57e59ba31606891d446ac8a1d496b76ceb88c89f6bb779aafffba07",
+      "start": "2026-10-05T06:52:47.379339+00:00",
+      "finish": "2026-10-05T06:52:47.712554+00:00",
+      "raw_header_line": 5
+    },
+    {
+      "id": "r01-known-barrier4-numeric_long_stage_p8_shortfast",
+      "log_sha256": "b0246bbfa05000d30db4a51e4061b34b0d3ce34e3dab866c418b5d291df93f80",
+      "source_sha256": "9029ad106390e253887aac1dd1c2ea5b009f6d3a33983e78df267a8eca643d60",
+      "binary_sha256": "99f04c40f6f728691129a2ffaf322117e80f6dd9f1e8d167e4eb3819c1b0c63c",
+      "start": "2026-10-05T06:52:48.679184+00:00",
+      "finish": "2026-10-05T06:52:49.022921+00:00",
+      "raw_header_line": 5
+    },
+    {
+      "id": "r02-known-barrier4-numeric_long_stage_p8_shortfast",
+      "log_sha256": "0f13c5d805a2ff56ace7d42797e22234487857cab80ae66a424039c3b19eaf15",
+      "source_sha256": "9029ad106390e253887aac1dd1c2ea5b009f6d3a33983e78df267a8eca643d60",
+      "binary_sha256": "99f04c40f6f728691129a2ffaf322117e80f6dd9f1e8d167e4eb3819c1b0c63c",
+      "start": "2026-10-05T06:52:50.009701+00:00",
+      "finish": "2026-10-05T06:52:50.369537+00:00",
+      "raw_header_line": 5
+    },
+    {
+      "id": "r02-known-barrier4-current_control",
+      "log_sha256": "5c735b6c98f9fe2ff20060f619a24ec0c91d542a5195b1183b42959ada65264e",
+      "source_sha256": "55363c42e20443d10f9149dcfa4ae9ca79e28146dcd4e721db1bb4cfdd1b64a0",
+      "binary_sha256": "954932b1d57e59ba31606891d446ac8a1d496b76ceb88c89f6bb779aafffba07",
+      "start": "2026-10-05T06:52:51.350991+00:00",
+      "finish": "2026-10-05T06:52:51.672557+00:00",
+      "raw_header_line": 5
+    },
+    {
+      "id": "r03-known-barrier4-current_control",
+      "log_sha256": "1ce82f1eb8aee84d663f4c4d5d9b2ac4217c3f0e1563f388c8bf9139614b78e4",
+      "source_sha256": "55363c42e20443d10f9149dcfa4ae9ca79e28146dcd4e721db1bb4cfdd1b64a0",
+      "binary_sha256": "954932b1d57e59ba31606891d446ac8a1d496b76ceb88c89f6bb779aafffba07",
+      "start": "2026-10-05T06:52:52.660488+00:00",
+      "finish": "2026-10-05T06:52:52.971619+00:00",
+      "raw_header_line": 5
+    },
+    {
+      "id": "r03-known-barrier4-numeric_long_stage_p8_shortfast",
+      "log_sha256": "77a2e2ce98584c282524618647ab81504188a3eac708d949fbee0fefd8f4fc69",
+      "source_sha256": "9029ad106390e253887aac1dd1c2ea5b009f6d3a33983e78df267a8eca643d60",
+      "binary_sha256": "99f04c40f6f728691129a2ffaf322117e80f6dd9f1e8d167e4eb3819c1b0c63c",
+      "start": "2026-10-05T06:52:53.955389+00:00",
+      "finish": "2026-10-05T06:52:54.312811+00:00",
+      "raw_header_line": 5
+    },
+    {
+      "id": "r04-known-barrier4-numeric_long_stage_p8_shortfast",
+      "log_sha256": "f5bf4140b8a325a1326dc03f03de417a7c66a9093897387f3ddff38efcad1d11",
+      "source_sha256": "9029ad106390e253887aac1dd1c2ea5b009f6d3a33983e78df267a8eca643d60",
+      "binary_sha256": "99f04c40f6f728691129a2ffaf322117e80f6dd9f1e8d167e4eb3819c1b0c63c",
+      "start": "2026-10-05T06:52:55.288680+00:00",
+      "finish": "2026-10-05T06:52:55.664737+00:00",
+      "raw_header_line": 5
+    },
+    {
+      "id": "r04-known-barrier4-current_control",
+      "log_sha256": "748df6f33e214376ca590a6e2983737e41c6b14bc85fd28158746f60977e9cc3",
+      "source_sha256": "55363c42e20443d10f9149dcfa4ae9ca79e28146dcd4e721db1bb4cfdd1b64a0",
+      "binary_sha256": "954932b1d57e59ba31606891d446ac8a1d496b76ceb88c89f6bb779aafffba07",
+      "start": "2026-10-05T06:52:56.649092+00:00",
+      "finish": "2026-10-05T06:52:56.974935+00:00",
+      "raw_header_line": 5
+    },
+    {
+      "id": "r05-known-barrier4-current_control",
+      "log_sha256": "68825fc85d6aa312ba5203bd6ed41b417cfe3f48c8da401a000e3bf00c2d0bc5",
+      "source_sha256": "55363c42e20443d10f9149dcfa4ae9ca79e28146dcd4e721db1bb4cfdd1b64a0",
+      "binary_sha256": "954932b1d57e59ba31606891d446ac8a1d496b76ceb88c89f6bb779aafffba07",
+      "start": "2026-10-05T06:52:57.943055+00:00",
+      "finish": "2026-10-05T06:52:58.302412+00:00",
+      "raw_header_line": 5
+    },
+    {
+      "id": "r05-known-barrier4-numeric_long_stage_p8_shortfast",
+      "log_sha256": "fba0b440460b495fff0adad14cc2490def48fbfb937d4bf5348f2fc2eaf6aec1",
+      "source_sha256": "9029ad106390e253887aac1dd1c2ea5b009f6d3a33983e78df267a8eca643d60",
+      "binary_sha256": "99f04c40f6f728691129a2ffaf322117e80f6dd9f1e8d167e4eb3819c1b0c63c",
+      "start": "2026-10-05T06:52:59.280007+00:00",
+      "finish": "2026-10-05T06:52:59.635189+00:00",
+      "raw_header_line": 5
+    },
+    {
+      "id": "r06-known-barrier4-numeric_long_stage_p8_shortfast",
+      "log_sha256": "988e96bbec52920909a6af754584a3273b348f7c3ce47b2b53d04aca8abe6d39",
+      "source_sha256": "9029ad106390e253887aac1dd1c2ea5b009f6d3a33983e78df267a8eca643d60",
+      "binary_sha256": "99f04c40f6f728691129a2ffaf322117e80f6dd9f1e8d167e4eb3819c1b0c63c",
+      "start": "2026-10-05T06:53:00.652860+00:00",
+      "finish": "2026-10-05T06:53:00.960417+00:00",
+      "raw_header_line": 5
+    },
+    {
+      "id": "r06-known-barrier4-current_control",
+      "log_sha256": "31e3c280a098b0e8c8fee249b8939e27d32d214f3c6fcb4ca9d237c001798cbe",
+      "source_sha256": "55363c42e20443d10f9149dcfa4ae9ca79e28146dcd4e721db1bb4cfdd1b64a0",
+      "binary_sha256": "954932b1d57e59ba31606891d446ac8a1d496b76ceb88c89f6bb779aafffba07",
+      "start": "2026-10-05T06:53:01.942748+00:00",
+      "finish": "2026-10-05T06:53:02.273197+00:00",
+      "raw_header_line": 5
+    }
+  ],
+  "promotion": "review only; exposed diagnostic never replaces primary or fresh holdout"
+}

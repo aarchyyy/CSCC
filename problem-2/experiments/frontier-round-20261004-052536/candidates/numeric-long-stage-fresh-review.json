@@ -1,0 +1,74 @@
+{
+  "status": "READY_FOR_CONTROLLED_SERIAL_COMPILE_AND_REPRODUCTION_NOT_QUALIFIED",
+  "GPU_executed_by_this_agent": false,
+  "remote_called_by_this_agent": false,
+  "holdout_performance_accessed": false,
+  "source_sha256": {
+    "candidates/numeric_long_stage_p8.hip": "dad2f2ced0c0be8cb19e7cd569dd7237e245602e547137a01cfe05c75115fe90",
+    "candidates/numeric_long_stage_p8_fresh.hip": "59cba00f5db3942dd3307978d7f6238ce493f071106c138bedcb6582af308aa5",
+    "candidates/numeric_long_stage_p8_fresh.diff": "7c3d560604d94ebda8b320128be786ab02fd5f5ca18b79065d10fec009e7d9b4",
+    "tools/selftests/numeric_fresh_model.py": "ec9062395245d734e5bfe160c136e347494d23226f4d5b16cd4167355262ee8e",
+    "tools/selftests/numeric-fresh-cpu-proof-20261004-01/evidence.json": "223528cccb75e3753e31d047bc2f1f8894640f597bb139f1faa1027d2a9ddc5a"
+  },
+  "changes": [
+    "select_numeric_long_row gets current M/CTA first_row/rp rather than shared lengths pointer.",
+    "Every lane reads the same valid eight row lengths directly from current immutable rp; invalid M rows contribute zero.",
+    "Removes only shared int lengths[8], lane0 writes and the initial __syncthreads."
+  ],
+  "unchanged": [
+    "Top2 comparison/tie behavior, first maximum owner and int64_t 4x guard.",
+    "Raw dense[8][8][32] and weights[8], producer addresses/coverage.",
+    "Two __syncthreads in every staging loop iteration.",
+    "Normal path, owner accumulation, original p order/fp32 operations and stream/host dispatch."
+  ],
+  "source_rest_byte_exact_parent": true,
+  "source_LDS_bytes_before": 8256,
+  "source_LDS_bytes_after": 8224,
+  "kernel_barrier_statements_before": 3,
+  "kernel_barrier_statements_after": 2,
+  "decision_condition": "rp immutable throughout one ns_spmm kernel; same stream preceding uploads complete before kernel starts",
+  "concurrency_counterexample": {
+    "supported": false,
+    "input": "two waves read same first-row length on opposite sides of concurrent 1024->1023 write; other lengths zero",
+    "waveA": "reads1024 => stage=true, enters loop barrier",
+    "waveB": "reads1023 => stage=false, returns before loop barrier",
+    "effect": "nonuniform CTA staging/barrier participation; possible deadlock. New direct reads are not a CTA atomic snapshot. Concurrent mutation is already an input race and not authorized by the evaluator protocol."
+  },
+  "CPU_evidence": {
+    "path": "tools/selftests/numeric-fresh-cpu-proof-20261004-01/evidence.json",
+    "exit": 0,
+    "CTA_checks": 55537,
+    "selected": 4802,
+    "partial": 8920,
+    "empty": 28475,
+    "random_cases": 10000,
+    "random_seed": "0x46524553485f5038",
+    "four_wave_results_equal": true,
+    "sanitizers": [
+      "ASan",
+      "UBSan"
+    ],
+    "exact_Mplus1_rp_allocation": true,
+    "INT_MAX_valid_nnz_and_4x_guard_cases": true,
+    "compiled": "actual extracted old/fresh C++ device helper bodies as host CPU functions",
+    "not_compiled": "actual HIP kernel",
+    "limitation": "No device barrier/resource/numerical/performance proof."
+  },
+  "pre_timing_hypotheses": [
+    "Avoid the initial CTA barrier for no-stage wide fallback while retaining exact staged math.",
+    "Direct uniform rp reads may be scalarized/broadcast by DTK, but this is not presumed.",
+    "Isolated exceptional rows should retain the original stage p8 advantage; test against both parent and current control."
+  ],
+  "risks": [
+    "Fixed dense/weights LDS allocation remains; a 32-byte source reduction may not alter allocated LDS granularity or occupancy.",
+    "Replicated direct rp reads/top2 work can be slower if not scalarized; register/SGPR scheduling may change.",
+    "Other normal rows still delay staged-loop first barrier; two staging barriers remain unchanged.",
+    "Source byte equivalence does not waive new artifact correctness gates or fair paired regression checks."
+  ],
+  "required_checks": [
+    "Actual same-flags four-architecture DTK compile and selected ISA: initial s_barrier removed, raw loop barriers retained, LDS/SGPR/VGPR/scratch recorded.",
+    "Existing correctness gates including original public18, stage3 111/56/90, numerics14, frontend324/312/partial216 and same-address dirtyC/finite/guards.",
+    "Screen known data only with current control+original numeric p8+fresh p8 same cohort. Prioritize affected N>256 scalar fallback no-stage short/empty/partial/tied lengths and exceptional ft11; aligned divisible4 benchmark paths are code unchanged.",
+    "No frozen holdout access/selection or baseline promotion here; final qualification requires existing frozen paired protocol."
+  ]
+}

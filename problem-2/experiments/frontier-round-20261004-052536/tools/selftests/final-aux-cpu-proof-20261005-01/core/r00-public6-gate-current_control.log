@@ -1,0 +1,8 @@
+VERSION current_control PANEL public6-gate LABEL final-r0 ITERS 200
+PASS case=block_1024x1024x256_d25.bin M=9 K=23 N=256 nnz=9 max_error=0 tolerance=0.001
+PASS case=extreme_2048x2048x512_d1pct.bin M=9 K=23 N=512 nnz=9 max_error=0 tolerance=0.001
+PASS case=longtail_1024x1024x256_d5.bin M=9 K=23 N=256 nnz=9 max_error=0 tolerance=0.001
+PASS case=misaligned_250x130x40_d30.bin M=9 K=23 N=40 nnz=9 max_error=0 tolerance=0.001
+PASS case=uniform_1024x1024x256_d50.bin M=9 K=23 N=256 nnz=9 max_error=0 tolerance=0.001
+PASS case=uniform_2048x2048x512_d10.bin M=9 K=23 N=512 nnz=9 max_error=0 tolerance=0.001
+VALIDATION_PASS static_cases=6 dynamic_frames=0 default_suite=0

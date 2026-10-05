@@ -1,0 +1,29 @@
+{
+  "id": "r01-public-original-single-current_control",
+  "version": "current_control",
+  "panel": "public-original-single",
+  "kind": "original",
+  "round": 1,
+  "command": [
+    "bash",
+    "/CPU_ONLY_FRONTIER_FIXTURE/versions/current_control/测试代码/run_all.sh"
+  ],
+  "cwd": "/CPU_ONLY_FRONTIER_FIXTURE/versions/current_control/测试代码",
+  "files": [
+    "/CPU_ONLY_FRONTIER_FIXTURE/package/数据集/block_1024x1024x256_d25.bin",
+    "/CPU_ONLY_FRONTIER_FIXTURE/package/数据集/extreme_2048x2048x512_d1pct.bin",
+    "/CPU_ONLY_FRONTIER_FIXTURE/package/数据集/longtail_1024x1024x256_d5.bin",
+    "/CPU_ONLY_FRONTIER_FIXTURE/package/数据集/misaligned_250x130x40_d30.bin",
+    "/CPU_ONLY_FRONTIER_FIXTURE/package/数据集/uniform_1024x1024x256_d50.bin",
+    "/CPU_ONLY_FRONTIER_FIXTURE/package/数据集/uniform_2048x2048x512_d10.bin"
+  ],
+  "expected_cases": 6,
+  "exit_code": 0,
+  "log_sha256": "10e0f8675b5e64bee9c79819beefd7f2b2608b6974dd2c8475defaa8a51c2600",
+  "environment_overrides": {
+    "LC_ALL": "C",
+    "BENCH_ITERS": "200"
+  },
+  "started_utc": "2026-10-04T00:01:17+00:00",
+  "finished_utc": "2026-10-04T00:01:18+00:00"
+}

@@ -1,0 +1,9 @@
+{
+  "command": [
+    "dcu-run",
+    "set -euo pipefail\nr=/root/private_data/cscc-p2-frontier-round-20261004-052536\ncd \"$r\"\ncp tools/analyze_screen.py tools/analyze_screen-s03-stats-missing.py\ntar -xzf ../cscc-p2-frontier-stage-s04.tar.gz -C .\npython3 tools/analyze_screen.py --label s03 --versions current_control fullcols_small fullcols_wide fullcols_fullrows sharedB_p8_n128 sharedB_p16_n128 numeric_long_stage_p4 numeric_long_stage_p8 rows4_contiguous rows2_contiguous\nfor v in current_control fullcols_wide sharedB_p8_n128 sharedB_p16_n128 numeric_long_stage_p4 numeric_long_stage_p8 rows4_contiguous rows2_contiguous; do bash tools/extract_actual.sh \"$v\"; done\ntar -czf ../cscc-p2-frontier-evidence-s03.tar.gz logs screen-analysis.json codegen-actual\npython3 tools/frontier_screen.py --label s04 current_control sharedB_p16_n128 sharedB_p32_n128 sharedB_p16_soa_n128 rows16_contiguous dual4_ntC numeric_long_stage_p8\npython3 tools/analyze_screen.py --label s04 --output-label s04 --versions current_control sharedB_p16_n128 sharedB_p32_n128 sharedB_p16_soa_n128 rows16_contiguous dual4_ntC numeric_long_stage_p8"
+  ],
+  "started_utc": "2026-10-04T10:05:54.837796+00:00",
+  "exit_code": 0,
+  "finished_utc": "2026-10-04T10:13:36.526598+00:00"
+}

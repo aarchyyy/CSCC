@@ -1,0 +1,11 @@
+--- current_control.hip
++++ rows2_contiguous.hip
+@@ -12,7 +12,7 @@
+ 
+ namespace {
+ constexpr int Group = 32;
+-constexpr int Rows = 8;
++constexpr int Rows = 2;
+ 
+ template<int Regs>
+ __global__ void csr_coop_wide8(

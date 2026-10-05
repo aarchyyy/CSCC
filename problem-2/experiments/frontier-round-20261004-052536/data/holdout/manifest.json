@@ -1,0 +1,1103 @@
+{
+  "case_count": 12,
+  "cases": [
+    {
+      "id": "fh01_n512_dense",
+      "panel": "holdout",
+      "M": 1697,
+      "K": 1289,
+      "N": 512,
+      "pattern": "uniform",
+      "seed": 9404048201,
+      "parameters": {
+        "degree": 187
+      },
+      "file": "holdout/fh01_n512_dense.bin",
+      "dense_seed": 8773907808,
+      "values_seed": 10071843454,
+      "columns_seed": 9257724588,
+      "milestone": "frontier-2",
+      "holdout_policy": "generate only; selection/guard/timing protocol frozen before GPU or latency access",
+      "nnz": 317339,
+      "bytes": 5185416,
+      "sha256": "a9df969e12b353ffa5673100ddfd2afade106c34275a08e6817c8f1973a23a59",
+      "row_ptr_sha256": "a3ef448bbf6dd1bb2a4c9b9a7d620ced63aea6b6497ba3d902a7d9cf5d85dd12",
+      "col_idx_sha256": "e5f5b39e69c52f5af0e06260474e8c6fb2d8a607164a764cc8113129c1e957b6",
+      "values_sha256": "5c3dc504445ee72290c8f34e806054bb615e1d19bba10d49335421d1ae38f4b8",
+      "B_sha256": "9fe82a12054cf2c72d13e0471ab07e470c58b5bc942715241d67062566ae9d7c",
+      "allocated_B_bytes": 2639872,
+      "allocated_C_bytes": 3475456,
+      "logical_B_bytes": 649910272,
+      "ideal_distinct_B_row_bytes": 2639872,
+      "effective_flops": 324955136,
+      "row_stats": {
+        "min": 187,
+        "max": 187,
+        "mean": 187,
+        "median": 187,
+        "p90": 187,
+        "p95": 187,
+        "p99": 187,
+        "empty": 0,
+        "population_stdev": 0.0,
+        "multiset_sha256": "bad18e03a59864b69622b7b40359ed7a7f447c169134f5aeeb7d937c91b0fade"
+      },
+      "pattern_details": {
+        "duplicate_column_rows": 0,
+        "unsorted_column_rows": 1697
+      },
+      "data_only_double_reference_spots": [
+        {
+          "row": 0,
+          "column": 0,
+          "double_reference": 1.0600054225037303
+        },
+        {
+          "row": 0,
+          "column": 511,
+          "double_reference": 0.6011554733371127
+        },
+        {
+          "row": 7,
+          "column": 0,
+          "double_reference": -1.507566984077834
+        },
+        {
+          "row": 7,
+          "column": 511,
+          "double_reference": -0.8613900771017612
+        },
+        {
+          "row": 1696,
+          "column": 0,
+          "double_reference": -0.38795752916717774
+        },
+        {
+          "row": 1696,
+          "column": 511,
+          "double_reference": 2.625847197639381
+        }
+      ],
+      "local_CSR_format_and_finite_validation": "PASS"
+    },
+    {
+      "id": "fh02_n1024_short",
+      "panel": "holdout",
+      "M": 1057,
+      "K": 997,
+      "N": 1024,
+      "pattern": "uniform",
+      "seed": 9404048202,
+      "parameters": {
+        "degree": 13
+      },
+      "file": "holdout/fh02_n1024_short.bin",
+      "dense_seed": 8773907811,
+      "values_seed": 10071843453,
+      "columns_seed": 9257724591,
+      "milestone": "frontier-2",
+      "holdout_policy": "generate only; selection/guard/timing protocol frozen before GPU or latency access",
+      "nnz": 13741,
+      "bytes": 4197912,
+      "sha256": "dc141719992290c98b6b6986167c9e15d936a25602bc6a1f6f0e63d174657444",
+      "row_ptr_sha256": "4a62d8e850666cb1f83884029f7e8e35f6584e807684404cf1a7ea9ffdc5ecca",
+      "col_idx_sha256": "b78e2a3df697b53b1472747532d119b64d3c4d18ee70deba88bcb273102fbdf8",
+      "values_sha256": "206712ce0635dcc848ad4e71520d314a18f12c60c91f2822f28dd738c765a9c0",
+      "B_sha256": "65cd628251a047c96d4e363362857c68740452e9c5eb6c4d9c2b9855088e23aa",
+      "allocated_B_bytes": 4083712,
+      "allocated_C_bytes": 4329472,
+      "logical_B_bytes": 56283136,
+      "ideal_distinct_B_row_bytes": 4083712,
+      "effective_flops": 28141568,
+      "row_stats": {
+        "min": 13,
+        "max": 13,
+        "mean": 13,
+        "median": 13,
+        "p90": 13,
+        "p95": 13,
+        "p99": 13,
+        "empty": 0,
+        "population_stdev": 0.0,
+        "multiset_sha256": "ac98c51cd0581a5ad01a54e490b595db01f5dc38edb0279a4df3cbd9fa6bb582"
+      },
+      "pattern_details": {
+        "duplicate_column_rows": 0,
+        "unsorted_column_rows": 1057
+      },
+      "data_only_double_reference_spots": [
+        {
+          "row": 0,
+          "column": 0,
+          "double_reference": 0.37253209437929735
+        },
+        {
+          "row": 0,
+          "column": 1023,
+          "double_reference": 0.3178847773140143
+        },
+        {
+          "row": 7,
+          "column": 0,
+          "double_reference": -0.3859890012686606
+        },
+        {
+          "row": 7,
+          "column": 1023,
+          "double_reference": -0.014861008812053517
+        },
+        {
+          "row": 1056,
+          "column": 0,
+          "double_reference": -0.3754527479694317
+        },
+        {
+          "row": 1056,
+          "column": 1023,
+          "double_reference": -0.10273351324378042
+        }
+      ],
+      "local_CSR_format_and_finite_validation": "PASS"
+    },
+    {
+      "id": "fh03_n192_dense",
+      "panel": "holdout",
+      "M": 811,
+      "K": 887,
+      "N": 192,
+      "pattern": "uniform",
+      "seed": 9404048203,
+      "parameters": {
+        "degree": 203
+      },
+      "file": "holdout/fh03_n192_dense.bin",
+      "dense_seed": 8773907810,
+      "values_seed": 10071843452,
+      "columns_seed": 9257724590,
+      "milestone": "frontier-2",
+      "holdout_policy": "generate only; selection/guard/timing protocol frozen before GPU or latency access",
+      "nnz": 164633,
+      "bytes": 2001568,
+      "sha256": "80bd2f341c2c343f6d9248107aef10caa27bcb22a32db5ec23bfa47f59cd7ee8",
+      "row_ptr_sha256": "f714c71807311adcd0d0fcce4540842da1f1d521e4307d57b71033b26973e05e",
+      "col_idx_sha256": "b6a693e93e4802e65878230dbbed237ea0608e0ab18029b6ce92d6911de53ef0",
+      "values_sha256": "7e62c634ed57adf842b9c42f6c1f084cce7eff740c9c36279f9ab28b5fc07fa4",
+      "B_sha256": "3ede5d433b5c0600e61738f128fd14748c732977e3147f6537bf9dbb980fcaa9",
+      "allocated_B_bytes": 681216,
+      "allocated_C_bytes": 622848,
+      "logical_B_bytes": 126438144,
+      "ideal_distinct_B_row_bytes": 681216,
+      "effective_flops": 63219072,
+      "row_stats": {
+        "min": 203,
+        "max": 203,
+        "mean": 203,
+        "median": 203,
+        "p90": 203,
+        "p95": 203,
+        "p99": 203,
+        "empty": 0,
+        "population_stdev": 0.0,
+        "multiset_sha256": "13b3922d17128170afea0c272335246fd3d7e972ef982d6f4400e31da1585e2e"
+      },
+      "pattern_details": {
+        "duplicate_column_rows": 0,
+        "unsorted_column_rows": 811
+      },
+      "data_only_double_reference_spots": [
+        {
+          "row": 0,
+          "column": 0,
+          "double_reference": 0.8294392648777925
+        },
+        {
+          "row": 0,
+          "column": 191,
+          "double_reference": 1.056040817843736
+        },
+        {
+          "row": 7,
+          "column": 0,
+          "double_reference": -0.5134119753446383
+        },
+        {
+          "row": 7,
+          "column": 191,
+          "double_reference": 0.07681937836434832
+        },
+        {
+          "row": 810,
+          "column": 0,
+          "double_reference": 0.9229905459930176
+        },
+        {
+          "row": 810,
+          "column": 191,
+          "double_reference": 1.220966617374765
+        }
+      ],
+      "local_CSR_format_and_finite_validation": "PASS"
+    },
+    {
+      "id": "fh04_n256_dense",
+      "panel": "holdout",
+      "M": 1177,
+      "K": 1297,
+      "N": 256,
+      "pattern": "uniform",
+      "seed": 9404048204,
+      "parameters": {
+        "degree": 461
+      },
+      "file": "holdout/fh04_n256_dense.bin",
+      "dense_seed": 8773907813,
+      "values_seed": 10071843451,
+      "columns_seed": 9257724585,
+      "milestone": "frontier-2",
+      "holdout_policy": "generate only; selection/guard/timing protocol frozen before GPU or latency access",
+      "nnz": 542597,
+      "bytes": 5673656,
+      "sha256": "456ad2977af9beb2c5a58783ca3b12ed4a8589dfea067d809064c9b23017ab07",
+      "row_ptr_sha256": "6c00ccfc8a3b1f0b7cf32cf4ee5d43821567921b735bda4b8d0c9b8b82e8bb75",
+      "col_idx_sha256": "f7c866df316046028ba5ebf0f6f7959139dca49c7c1031d1f3008e20d0734731",
+      "values_sha256": "8040444fc952460acaa5e51dd8c0c7450e345e1f3cfb119c3bf5c4cd082ce436",
+      "B_sha256": "92770a9f663433c8db5f2985bec228d9b11ab79f3d085c334a5aa7110386d908",
+      "allocated_B_bytes": 1328128,
+      "allocated_C_bytes": 1205248,
+      "logical_B_bytes": 555619328,
+      "ideal_distinct_B_row_bytes": 1328128,
+      "effective_flops": 277809664,
+      "row_stats": {
+        "min": 461,
+        "max": 461,
+        "mean": 461,
+        "median": 461,
+        "p90": 461,
+        "p95": 461,
+        "p99": 461,
+        "empty": 0,
+        "population_stdev": 0.0,
+        "multiset_sha256": "50a62adda64f922e398294ee0f0d789c445f428ac141225becc6ee5066bd8593"
+      },
+      "pattern_details": {
+        "duplicate_column_rows": 0,
+        "unsorted_column_rows": 1177
+      },
+      "data_only_double_reference_spots": [
+        {
+          "row": 0,
+          "column": 0,
+          "double_reference": -0.4044451106244021
+        },
+        {
+          "row": 0,
+          "column": 255,
+          "double_reference": 3.3429410604253484
+        },
+        {
+          "row": 7,
+          "column": 0,
+          "double_reference": -0.9328941312251969
+        },
+        {
+          "row": 7,
+          "column": 255,
+          "double_reference": -1.229617708183897
+        },
+        {
+          "row": 1176,
+          "column": 0,
+          "double_reference": -0.316059084446957
+        },
+        {
+          "row": 1176,
+          "column": 255,
+          "double_reference": 1.8263343278283444
+        }
+      ],
+      "local_CSR_format_and_finite_validation": "PASS"
+    },
+    {
+      "id": "fh05_n131_multitier",
+      "panel": "holdout",
+      "M": 683,
+      "K": 919,
+      "N": 131,
+      "pattern": "multitier",
+      "seed": 9404048205,
+      "parameters": {},
+      "file": "holdout/fh05_n131_multitier.bin",
+      "dense_seed": 8773907812,
+      "values_seed": 10071843450,
+      "columns_seed": 9257724584,
+      "milestone": "frontier-2",
+      "holdout_policy": "generate only; selection/guard/timing protocol frozen before GPU or latency access",
+      "nnz": 51397,
+      "bytes": 895508,
+      "sha256": "8eacb0947c6740d6e4a739cd7fcc1ea393e343cbd855aa467f57cbe1750c14bc",
+      "row_ptr_sha256": "7d644fd22991ace423b526941d73934552722fbb69dd7869b8581a722ee9f000",
+      "col_idx_sha256": "2c22acff0ac1a6c260c0cab506d5da47b0ab8d1230705637cfc0ea98a5190970",
+      "values_sha256": "93d8889ccbd47993ec381797296649fa85383c75eeaf1dd3f762b5b04214b5c3",
+      "B_sha256": "241ee294ddc86aa06441409b270410e6915aae170e82d6a7e2b458f9b67ec4b0",
+      "allocated_B_bytes": 481556,
+      "allocated_C_bytes": 357892,
+      "logical_B_bytes": 26932028,
+      "ideal_distinct_B_row_bytes": 481556,
+      "effective_flops": 13466014,
+      "row_stats": {
+        "min": 4,
+        "max": 2049,
+        "mean": 75.25183016105417,
+        "median": 4,
+        "p90": 64,
+        "p95": 256,
+        "p99": 2049,
+        "empty": 0,
+        "population_stdev": 283.4755398208783,
+        "multiset_sha256": "d55022ffe4ebecf5967efe6ac874403462fec827075664d1812b9396df7914fe"
+      },
+      "pattern_details": {
+        "tier_degrees": [
+          4,
+          64,
+          256,
+          2049
+        ],
+        "tier_counts": [
+          478,
+          137,
+          55,
+          13
+        ],
+        "heavy_rows": [
+          6,
+          15,
+          18,
+          24,
+          30,
+          37,
+          39,
+          51,
+          52,
+          58,
+          62,
+          68,
+          70,
+          79,
+          81,
+          83,
+          131,
+          133,
+          140,
+          149,
+          150,
+          155,
+          167,
+          193,
+          208,
+          229,
+          234,
+          236,
+          256,
+          264,
+          269,
+          273,
+          289,
+          308,
+          323,
+          327,
+          339,
+          342,
+          356,
+          357,
+          381,
+          385,
+          396,
+          398,
+          400,
+          406,
+          415,
+          417,
+          429,
+          455,
+          473,
+          507,
+          531,
+          545,
+          557,
+          558,
+          568,
+          574,
+          591,
+          595,
+          596,
+          607,
+          621,
+          623,
+          640,
+          643,
+          668,
+          676
+        ],
+        "duplicate_column_rows": 13,
+        "unsorted_column_rows": 662
+      },
+      "data_only_double_reference_spots": [
+        {
+          "row": 0,
+          "column": 0,
+          "double_reference": -0.05270365153072154
+        },
+        {
+          "row": 0,
+          "column": 130,
+          "double_reference": 0.30602587215041144
+        },
+        {
+          "row": 6,
+          "column": 0,
+          "double_reference": 0.5491092320982275
+        },
+        {
+          "row": 6,
+          "column": 130,
+          "double_reference": -6.86448167881167
+        },
+        {
+          "row": 7,
+          "column": 0,
+          "double_reference": -0.2681829303812545
+        },
+        {
+          "row": 7,
+          "column": 130,
+          "double_reference": 0.016564702164415163
+        },
+        {
+          "row": 682,
+          "column": 0,
+          "double_reference": -0.3850403183417883
+        },
+        {
+          "row": 682,
+          "column": 130,
+          "double_reference": -0.16492627163665852
+        }
+      ],
+      "local_CSR_format_and_finite_validation": "PASS"
+    },
+    {
+      "id": "fh06_n511_dense",
+      "panel": "holdout",
+      "M": 971,
+      "K": 1187,
+      "N": 511,
+      "pattern": "uniform",
+      "seed": 9404048206,
+      "parameters": {
+        "degree": 163
+      },
+      "file": "holdout/fh06_n511_dense.bin",
+      "dense_seed": 8773907815,
+      "values_seed": 10071843449,
+      "columns_seed": 9257724587,
+      "milestone": "frontier-2",
+      "holdout_policy": "generate only; selection/guard/timing protocol frozen before GPU or latency access",
+      "nnz": 158273,
+      "bytes": 3696340,
+      "sha256": "1d08dbf6f08bb891d9289b4b1d35d17ff3ac71e510c1e005e6af78334325f0f8",
+      "row_ptr_sha256": "9bccfb790f82eef9bb9fd62a107ca3ea1ec3ba2212b64c9815c23684cae2642e",
+      "col_idx_sha256": "fbcd45ba211661e45578c56eefe2b3dd6bd5e9fd3bc93a613f10520e6c2911cf",
+      "values_sha256": "826729cc12f1a393e31fa1b9907b99a5b87f250ba5542881e939142ed4f037bf",
+      "B_sha256": "ed4b2825b9bd8d9b77d3653fc0274816a03e5e9b9007bd362ffa2a5ce6c4b3be",
+      "allocated_B_bytes": 2426228,
+      "allocated_C_bytes": 1984724,
+      "logical_B_bytes": 323510012,
+      "ideal_distinct_B_row_bytes": 2426228,
+      "effective_flops": 161755006,
+      "row_stats": {
+        "min": 163,
+        "max": 163,
+        "mean": 163,
+        "median": 163,
+        "p90": 163,
+        "p95": 163,
+        "p99": 163,
+        "empty": 0,
+        "population_stdev": 0.0,
+        "multiset_sha256": "c8978a4695e4439e43c3be3f1f4348aac2e40eb2c47d91fdc262b3ba506b69f8"
+      },
+      "pattern_details": {
+        "duplicate_column_rows": 0,
+        "unsorted_column_rows": 971
+      },
+      "data_only_double_reference_spots": [
+        {
+          "row": 0,
+          "column": 0,
+          "double_reference": -1.5674532602760642
+        },
+        {
+          "row": 0,
+          "column": 510,
+          "double_reference": -1.1956663239212124
+        },
+        {
+          "row": 7,
+          "column": 0,
+          "double_reference": 1.6379620015584881
+        },
+        {
+          "row": 7,
+          "column": 510,
+          "double_reference": -0.352065175518334
+        },
+        {
+          "row": 970,
+          "column": 0,
+          "double_reference": -0.9609544536402392
+        },
+        {
+          "row": 970,
+          "column": 510,
+          "double_reference": -0.3486477280793664
+        }
+      ],
+      "local_CSR_format_and_finite_validation": "PASS"
+    },
+    {
+      "id": "fh07_n1027_isolated",
+      "panel": "holdout",
+      "M": 163,
+      "K": 521,
+      "N": 1027,
+      "pattern": "isolated",
+      "seed": 9404048207,
+      "parameters": {
+        "short_degree": 5,
+        "long_degree": 32771
+      },
+      "file": "holdout/fh07_n1027_isolated.bin",
+      "dense_seed": 8773907814,
+      "values_seed": 10071843448,
+      "columns_seed": 9257724586,
+      "milestone": "frontier-2",
+      "holdout_policy": "generate only; selection/guard/timing protocol frozen before GPU or latency access",
+      "nnz": 33581,
+      "bytes": 2409612,
+      "sha256": "8d49f55efff22105aa6e94dd3ef72815eada6eecf7293a5deeb6ce54c7ee854e",
+      "row_ptr_sha256": "08d086c0a3d16ebd7cf11f807a7e9f42aeff8d516655cfc8f4d1dcb9d748e502",
+      "col_idx_sha256": "7d3674be137466ad6a9cd338c9bd59b9f34f4d544fe675371c904cee64de0ea5",
+      "values_sha256": "8f4abb65d5bddbad466fc86daf27cc02d800ea4e3ae1d994c8ff8ce07161649a",
+      "B_sha256": "f85d74d50691398bbf88241ebebd192156a5149dedef968268e0f38214ac8dee",
+      "allocated_B_bytes": 2140268,
+      "allocated_C_bytes": 669604,
+      "logical_B_bytes": 137950748,
+      "ideal_distinct_B_row_bytes": 2140268,
+      "effective_flops": 68975374,
+      "row_stats": {
+        "min": 5,
+        "max": 32771,
+        "mean": 206.01840490797545,
+        "median": 5,
+        "p90": 5,
+        "p95": 5,
+        "p99": 5,
+        "empty": 0,
+        "population_stdev": 2558.546590567187,
+        "multiset_sha256": "fccc03c51607ce9389e34610c7b1211b8d23033b92cafcab8e27aae9f6f62a71"
+      },
+      "pattern_details": {
+        "isolated_long_row": 47,
+        "duplicate_column_rows": 1,
+        "unsorted_column_rows": 162
+      },
+      "data_only_double_reference_spots": [
+        {
+          "row": 0,
+          "column": 0,
+          "double_reference": -0.30136336101506567
+        },
+        {
+          "row": 0,
+          "column": 1026,
+          "double_reference": -0.2533468286839312
+        },
+        {
+          "row": 7,
+          "column": 0,
+          "double_reference": 0.09840090977250404
+        },
+        {
+          "row": 7,
+          "column": 1026,
+          "double_reference": 0.07953495273222178
+        },
+        {
+          "row": 47,
+          "column": 0,
+          "double_reference": 8.783804003314419
+        },
+        {
+          "row": 47,
+          "column": 1026,
+          "double_reference": -5.607357902710278
+        },
+        {
+          "row": 162,
+          "column": 0,
+          "double_reference": -0.06561058861966695
+        },
+        {
+          "row": 162,
+          "column": 1026,
+          "double_reference": -0.06801038761157707
+        }
+      ],
+      "local_CSR_format_and_finite_validation": "PASS"
+    },
+    {
+      "id": "fh08_n320_shared_r8",
+      "panel": "holdout",
+      "M": 713,
+      "K": 887,
+      "N": 320,
+      "pattern": "shared_r8",
+      "seed": 9404048208,
+      "parameters": {
+        "degree": 145,
+        "mode": "exact"
+      },
+      "file": "holdout/fh08_n320_shared_r8.bin",
+      "dense_seed": 8773907833,
+      "values_seed": 10071843431,
+      "columns_seed": 9257724597,
+      "milestone": "frontier-2",
+      "holdout_policy": "generate only; selection/guard/timing protocol frozen before GPU or latency access",
+      "nnz": 103385,
+      "bytes": 1965336,
+      "sha256": "cfed35f29e97b755b91e84d2f802aba7e473985f002cd5882ecae890f5fbbb6f",
+      "row_ptr_sha256": "e0e3ad936408b6c78a2fd11f7eb5d612f8200d69cc8265d88d2195a141d8b18a",
+      "col_idx_sha256": "41f530029956bd37319eb2b1c9a9acd6736dc82f7e42974439526137272829ae",
+      "values_sha256": "4721cd53a9ef74121315f6d8d2540b47d792761f21d3cf62a0e0103fe6e6f03d",
+      "B_sha256": "27198a5cac50cdbbb8b2320ecfce7cd68d311c25a200d32c151d2fb1de5d6c10",
+      "allocated_B_bytes": 1135360,
+      "allocated_C_bytes": 912640,
+      "logical_B_bytes": 132332800,
+      "ideal_distinct_B_row_bytes": 1135360,
+      "effective_flops": 66166400,
+      "row_stats": {
+        "min": 145,
+        "max": 145,
+        "mean": 145,
+        "median": 145,
+        "p90": 145,
+        "p95": 145,
+        "p99": 145,
+        "empty": 0,
+        "population_stdev": 0.0,
+        "multiset_sha256": "0101d77b91fcbe6c6be6b4bb33563cd8ec916225df6d42f6bc1d9fc33e1b0906"
+      },
+      "pattern_details": {
+        "duplicate_column_rows": 0,
+        "unsorted_column_rows": 713,
+        "row_group": 8,
+        "full_shared_column_groups": 90,
+        "mismatched_column_groups": 0,
+        "per_row_weights_differ": true,
+        "CSR_order_preserved": true,
+        "first4_match_but_fifth_differs": false
+      },
+      "data_only_double_reference_spots": [
+        {
+          "row": 0,
+          "column": 0,
+          "double_reference": -0.8129897888415498
+        },
+        {
+          "row": 0,
+          "column": 319,
+          "double_reference": -0.5863598196712735
+        },
+        {
+          "row": 7,
+          "column": 0,
+          "double_reference": 0.4935527888309721
+        },
+        {
+          "row": 7,
+          "column": 319,
+          "double_reference": 1.7459411550478665
+        },
+        {
+          "row": 712,
+          "column": 0,
+          "double_reference": -0.7052830478255349
+        },
+        {
+          "row": 712,
+          "column": 319,
+          "double_reference": -1.4107284380895164
+        }
+      ],
+      "local_CSR_format_and_finite_validation": "PASS"
+    },
+    {
+      "id": "fh09_n768_shared_r8",
+      "panel": "holdout",
+      "M": 901,
+      "K": 941,
+      "N": 768,
+      "pattern": "shared_r8",
+      "seed": 9404048209,
+      "parameters": {
+        "degree": 211,
+        "mode": "exact"
+      },
+      "file": "holdout/fh09_n768_shared_r8.bin",
+      "dense_seed": 8773907832,
+      "values_seed": 10071843430,
+      "columns_seed": 9257724596,
+      "milestone": "frontier-2",
+      "holdout_policy": "generate only; selection/guard/timing protocol frozen before GPU or latency access",
+      "matched_negative": "fh10_n768_prefix4_negative",
+      "nnz": 190111,
+      "bytes": 4415288,
+      "sha256": "33da3645e7153496803d0467bacd7443460740eaa05d6b54ee69a495e5efca65",
+      "row_ptr_sha256": "daebe98dafb694ab12e4422761280e1b442e1fab177f19d895ffb4292e978caf",
+      "col_idx_sha256": "980e3ca2022336025398732d6c1f4d4dad724ff5570bf540f29e662078506c89",
+      "values_sha256": "a1ea56330e138829f93720fe2c332f536b537472baca27252bc310ebef089e25",
+      "B_sha256": "0392c60a74aefd8eeb3f8349a04e347f497189a1d7e7c9b3d8542f6b0945f3b3",
+      "allocated_B_bytes": 2890752,
+      "allocated_C_bytes": 2767872,
+      "logical_B_bytes": 584020992,
+      "ideal_distinct_B_row_bytes": 2890752,
+      "effective_flops": 292010496,
+      "row_stats": {
+        "min": 211,
+        "max": 211,
+        "mean": 211,
+        "median": 211,
+        "p90": 211,
+        "p95": 211,
+        "p99": 211,
+        "empty": 0,
+        "population_stdev": 0.0,
+        "multiset_sha256": "197a28c11d1b879b7def005aa4b9456a8f25c00d32c50afc998753369e145084"
+      },
+      "pattern_details": {
+        "duplicate_column_rows": 0,
+        "unsorted_column_rows": 901,
+        "row_group": 8,
+        "full_shared_column_groups": 113,
+        "mismatched_column_groups": 0,
+        "per_row_weights_differ": true,
+        "CSR_order_preserved": true,
+        "first4_match_but_fifth_differs": false
+      },
+      "data_only_double_reference_spots": [
+        {
+          "row": 0,
+          "column": 0,
+          "double_reference": -0.7641951682014925
+        },
+        {
+          "row": 0,
+          "column": 767,
+          "double_reference": 0.08531959813641536
+        },
+        {
+          "row": 7,
+          "column": 0,
+          "double_reference": 0.9607010573588023
+        },
+        {
+          "row": 7,
+          "column": 767,
+          "double_reference": 2.3964244331595492
+        },
+        {
+          "row": 900,
+          "column": 0,
+          "double_reference": 0.3448220323583825
+        },
+        {
+          "row": 900,
+          "column": 767,
+          "double_reference": -0.2286680775791984
+        }
+      ],
+      "local_CSR_format_and_finite_validation": "PASS"
+    },
+    {
+      "id": "fh10_n768_prefix4_negative",
+      "panel": "holdout",
+      "M": 901,
+      "K": 941,
+      "N": 768,
+      "pattern": "shared_r8",
+      "seed": 9404048210,
+      "parameters": {
+        "degree": 211,
+        "mode": "prefix4_fifth_mismatch"
+      },
+      "file": "holdout/fh10_n768_prefix4_negative.bin",
+      "dense_seed": 8773907832,
+      "values_seed": 10071843430,
+      "columns_seed": 9257724596,
+      "milestone": "frontier-2",
+      "holdout_policy": "generate only; selection/guard/timing protocol frozen before GPU or latency access",
+      "matched_positive": "fh09_n768_shared_r8",
+      "nnz": 190111,
+      "bytes": 4415288,
+      "sha256": "8fd2a569f47f3d892ddf1d9d7961f454e293b62eae6bfd65e5992e0e1ad21f3e",
+      "row_ptr_sha256": "daebe98dafb694ab12e4422761280e1b442e1fab177f19d895ffb4292e978caf",
+      "col_idx_sha256": "a3d7b2902cfca911277c6aef7dd71cd61f1a929653c9c13471537edadda0a769",
+      "values_sha256": "a1ea56330e138829f93720fe2c332f536b537472baca27252bc310ebef089e25",
+      "B_sha256": "0392c60a74aefd8eeb3f8349a04e347f497189a1d7e7c9b3d8542f6b0945f3b3",
+      "allocated_B_bytes": 2890752,
+      "allocated_C_bytes": 2767872,
+      "logical_B_bytes": 584020992,
+      "ideal_distinct_B_row_bytes": 2890752,
+      "effective_flops": 292010496,
+      "row_stats": {
+        "min": 211,
+        "max": 211,
+        "mean": 211,
+        "median": 211,
+        "p90": 211,
+        "p95": 211,
+        "p99": 211,
+        "empty": 0,
+        "population_stdev": 0.0,
+        "multiset_sha256": "197a28c11d1b879b7def005aa4b9456a8f25c00d32c50afc998753369e145084"
+      },
+      "pattern_details": {
+        "duplicate_column_rows": 176,
+        "unsorted_column_rows": 901,
+        "row_group": 8,
+        "full_shared_column_groups": 0,
+        "mismatched_column_groups": 113,
+        "per_row_weights_differ": true,
+        "CSR_order_preserved": true,
+        "first4_match_but_fifth_differs": true
+      },
+      "data_only_double_reference_spots": [
+        {
+          "row": 0,
+          "column": 0,
+          "double_reference": -0.7641951682014925
+        },
+        {
+          "row": 0,
+          "column": 767,
+          "double_reference": 0.08531959813641536
+        },
+        {
+          "row": 7,
+          "column": 0,
+          "double_reference": 0.9463709068808798
+        },
+        {
+          "row": 7,
+          "column": 767,
+          "double_reference": 2.405120941025989
+        },
+        {
+          "row": 900,
+          "column": 0,
+          "double_reference": 0.3236459091278824
+        },
+        {
+          "row": 900,
+          "column": 767,
+          "double_reference": -0.21557594785319492
+        }
+      ],
+      "local_CSR_format_and_finite_validation": "PASS"
+    },
+    {
+      "id": "fh11_n512_shared_duplicates",
+      "panel": "holdout",
+      "M": 579,
+      "K": 641,
+      "N": 512,
+      "pattern": "shared_r8",
+      "seed": 9404048211,
+      "parameters": {
+        "degree": 198,
+        "mode": "duplicate_unsorted"
+      },
+      "file": "holdout/fh11_n512_shared_duplicates.bin",
+      "dense_seed": 8773907834,
+      "values_seed": 10071843428,
+      "columns_seed": 9257724598,
+      "milestone": "frontier-2",
+      "holdout_policy": "generate only; selection/guard/timing protocol frozen before GPU or latency access",
+      "nnz": 114642,
+      "bytes": 2232264,
+      "sha256": "43c8449c2e9c021a50c166d168fb096f16278b8bcd3737bded28914017754691",
+      "row_ptr_sha256": "880b8925e5afe748a00652efc872ab5c1ceda086b7d3bc559b11bc94f84c4de5",
+      "col_idx_sha256": "74d9d87c6ed419d35cdceda88010d0fb820efa5bc62a14af14c4ecaf135237a5",
+      "values_sha256": "fcb4c06389e208bd00c1793752e53450dfdcb3cce9a628a76d6683c19a2c8598",
+      "B_sha256": "bb769426d1d26ca43559126786ed75f2dd0a9a7533403b7e54a93d02a9b027a9",
+      "allocated_B_bytes": 1312768,
+      "allocated_C_bytes": 1185792,
+      "logical_B_bytes": 234786816,
+      "ideal_distinct_B_row_bytes": 1312768,
+      "effective_flops": 117393408,
+      "row_stats": {
+        "min": 198,
+        "max": 198,
+        "mean": 198,
+        "median": 198,
+        "p90": 198,
+        "p95": 198,
+        "p99": 198,
+        "empty": 0,
+        "population_stdev": 0.0,
+        "multiset_sha256": "be418b4aaf9bfea2ede6515d4ab69692dce3e3c212f1a4411459688cdbb7b345"
+      },
+      "pattern_details": {
+        "duplicate_column_rows": 579,
+        "unsorted_column_rows": 579,
+        "row_group": 8,
+        "full_shared_column_groups": 73,
+        "mismatched_column_groups": 0,
+        "per_row_weights_differ": true,
+        "CSR_order_preserved": true,
+        "first4_match_but_fifth_differs": false
+      },
+      "data_only_double_reference_spots": [
+        {
+          "row": 0,
+          "column": 0,
+          "double_reference": -0.2455224381126287
+        },
+        {
+          "row": 0,
+          "column": 511,
+          "double_reference": -0.2853505037489402
+        },
+        {
+          "row": 7,
+          "column": 0,
+          "double_reference": 1.15934681370043
+        },
+        {
+          "row": 7,
+          "column": 511,
+          "double_reference": 1.1871614621054585
+        },
+        {
+          "row": 578,
+          "column": 0,
+          "double_reference": -1.5797132607219002
+        },
+        {
+          "row": 578,
+          "column": 511,
+          "double_reference": -0.4232228279588944
+        }
+      ],
+      "local_CSR_format_and_finite_validation": "PASS"
+    },
+    {
+      "id": "fh12_n259_empty_short",
+      "panel": "holdout",
+      "M": 131,
+      "K": 67,
+      "N": 259,
+      "pattern": "mixed_short_empty",
+      "seed": 9404048212,
+      "parameters": {
+        "degrees": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          7,
+          11
+        ]
+      },
+      "file": "holdout/fh12_n259_empty_short.bin",
+      "dense_seed": 8773907837,
+      "values_seed": 10071843427,
+      "columns_seed": 9257724593,
+      "milestone": "frontier-2",
+      "holdout_policy": "generate only; selection/guard/timing protocol frozen before GPU or latency access",
+      "nnz": 514,
+      "bytes": 74092,
+      "sha256": "df2618a80d4c48a2ffe1be43b6ba97c04a7ef55a969bd82e26803e5e7cc50bdd",
+      "row_ptr_sha256": "25c8ed4af25e1d38687259cb1b130badbfef87eb69f2464a0c08d796ecde10ed",
+      "col_idx_sha256": "cf1b3e4178a05b1b71617ceeb88c52d7ce6626a1d5d08e14a1a3c550ba04064b",
+      "values_sha256": "10e52202e2943a44563d6274cc0c9f5fcdbe845d82f72b6ebe6914bed74dc793",
+      "B_sha256": "0d153805c20046946221f874774aeb387aa45a08c4d1c5916b19be3c38ec8e17",
+      "allocated_B_bytes": 69412,
+      "allocated_C_bytes": 135716,
+      "logical_B_bytes": 532504,
+      "ideal_distinct_B_row_bytes": 69412,
+      "effective_flops": 266252,
+      "row_stats": {
+        "min": 0,
+        "max": 11,
+        "mean": 3.9236641221374047,
+        "median": 3,
+        "p90": 11,
+        "p95": 11,
+        "p99": 11,
+        "empty": 19,
+        "population_stdev": 3.5092425850564744,
+        "multiset_sha256": "780ec2038afa0f6b555488782defa84029adfc5d5ca34353504d1d855496fbdd"
+      },
+      "pattern_details": {
+        "duplicate_column_rows": 0,
+        "unsorted_column_rows": 81
+      },
+      "data_only_double_reference_spots": [
+        {
+          "row": 0,
+          "column": 0,
+          "double_reference": 0
+        },
+        {
+          "row": 0,
+          "column": 258,
+          "double_reference": 0
+        },
+        {
+          "row": 6,
+          "column": 0,
+          "double_reference": 0.24423718115273604
+        },
+        {
+          "row": 6,
+          "column": 258,
+          "double_reference": 0.2866411644751419
+        },
+        {
+          "row": 7,
+          "column": 0,
+          "double_reference": 0
+        },
+        {
+          "row": 7,
+          "column": 258,
+          "double_reference": 0
+        },
+        {
+          "row": 130,
+          "column": 0,
+          "double_reference": 0.09364113014125852
+        },
+        {
+          "row": 130,
+          "column": 258,
+          "double_reference": -0.11994202859001879
+        }
+      ],
+      "local_CSR_format_and_finite_validation": "PASS"
+    }
+  ]
+}

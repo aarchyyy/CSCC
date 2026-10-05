@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "tool_sha256": {
+    "extract_actual.sh": "ad7b4fac5aaaeb4940f1129b8da4de49221f6a89e423967f5bcdcf03ccdbc959",
+    "split_actual_bundle.py": "ffa8a5f99f0f07e87bdd10198b5638f75ba64ae5726b29f2a48ca141cd0096f5",
+    "summarize_actual.py": "b8b9e7970de9475c78a0a9daa8d85712ef3fb9fd23ce48f55a4201d60e80e3ca"
+  },
+  "parent_deep_tools_unchanged_sha256": {
+    "extract_actual.sh": "5fd7e1227a8533545099b46597c13d3e4aa6925be0c3bbe3b04fd71896f3748c",
+    "split_actual_bundle.py": "ffa8a5f99f0f07e87bdd10198b5638f75ba64ae5726b29f2a48ca141cd0096f5",
+    "summarize_actual.py": "f84b1edf8881270ca57d21838b2338deb4c53e26ce5f2619cc8b9eb0986c2136"
+  },
+  "local_checks": {
+    "bash_n": "PASS",
+    "two_python_modules_AST": "PASS",
+    "both_shell_python_heredocs_AST": "PASS",
+    "GPU_or_remote_calls": 0,
+    "actual_extraction_executed": false
+  },
+  "default_target": "precision_bench",
+  "invocation": "bash tools/extract_actual.sh VERSION [EXE_OVERRIDE] [UNIQUE_SUFFIX]",
+  "default_executable": "versions/VERSION/precision_bench-build/precision_bench",
+  "unique_output": "codegen-actual/precision_bench-VERSION[-UNIQUE_SUFFIX]",
+  "source_and_build_provenance": [
+    "precision_bench-src/CMakeLists.txt copied exactly",
+    "precision_bench-build/CMakeFiles/precision_bench.dir flags.make/link.txt/build.make copied into text and hashed before/after",
+    "optional precision_bench-build/CMakeCache.txt snapshot",
+    "actual precision-src inputs and original tests source/header/CMake SHA checked before/after",
+    "EXE override must equal current precision_bench-build binary SHA",
+    "at least one successful frontier_screen precision50 receipt must match exact EXE and solution SHA; metadata/exit hashes preserved and rechecked"
+  ],
+  "readonly_guards": [
+    "refuse pre-existing OUT; atomic mkdir rejects same-name concurrent work",
+    "never invoke compiler/linker/executable",
+    "objcopy input is saved precision_bench.actual and distinct OUTPUT is objcopy-copy-output.tmp",
+    "original EXE, frozen copy, source and build files SHA checked",
+    "linked .hip_fatbin captured then bounded multiple CLANG bundle parse; only gfx906 unbundled",
+    "retain raw extraction logs and failures; no original evidence overwrites"
+  ],
+  "parser_fail_closed": [
+    "require one or more extracted gfx906 ELF objects",
+    "require nonempty parsed kernel metadata across objects",
+    "each declared kernel must have matching nonempty static ISA counts"
+  ],
+  "interpretation": "ELF resources and static ISA only; counts are not dynamic instruction counts, HBM traffic, cache hits, wait cycles, or measured occupancy. Missing spill fields remain unknown."
+}

@@ -1,0 +1,87 @@
+{
+  "outcome": "NUMERIC_FRESH_CPU_MODEL_PASS",
+  "GPU_executed": false,
+  "remote_called": false,
+  "candidate_HIP_compiled": false,
+  "source_sha256": {
+    "tools/selftests/numeric_fresh_model.py": "ec9062395245d734e5bfe160c136e347494d23226f4d5b16cd4167355262ee8e",
+    "candidates/numeric_long_stage_p8.hip": "dad2f2ced0c0be8cb19e7cd569dd7237e245602e547137a01cfe05c75115fe90",
+    "candidates/numeric_long_stage_p8_fresh.hip": "59cba00f5db3942dd3307978d7f6238ce493f071106c138bedcb6582af308aa5"
+  },
+  "restored_source_byte_exact_parent": true,
+  "barriers_before": 3,
+  "barriers_after": 2,
+  "helper_fixture_sha256": "65171176c8371ab05969b62b5f4cb1bce7f8bd1a24e94778ffb30485ebb545f6",
+  "helper_binary_sha256": "9ee54ee6442694a36b9b16cdb2b5d7ccb9739ea82493562a9ee38db4386ff408",
+  "helper_checks": {
+    "CTA_checks": 55537,
+    "selected": 4802,
+    "partial": 8920,
+    "empty": 28475
+  },
+  "random_cases": 10000,
+  "random_seed": "0x46524553485f5038",
+  "physical_wave_repeats": 4,
+  "oracle": "independent first maximum owner and sorted second maximum, int64 guard",
+  "exact_rp_storage": true,
+  "sanitizers": [
+    "ASan",
+    "UBSan"
+  ],
+  "compile_flags": [
+    "-std=c++17",
+    "-O1",
+    "-g",
+    "-fsanitize=address,undefined",
+    "-fno-omit-frame-pointer"
+  ],
+  "tasks": [
+    {
+      "command": [
+        "/usr/bin/clang++",
+        "--version"
+      ],
+      "cwd": "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536",
+      "exit_code": 0,
+      "stdout_sha256": "55f7662ee66d47566d9f08f35a12158ac9588e4852f788eed57fa3bf625c9a5d",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "/usr/bin/clang++",
+        "-std=c++17",
+        "-O1",
+        "-g",
+        "-fsanitize=address,undefined",
+        "-fno-omit-frame-pointer",
+        "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/selftests/numeric-fresh-cpu-proof-20261004-01/extracted_helpers.cpp",
+        "-o",
+        "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/selftests/numeric-fresh-cpu-proof-20261004-01/extracted_helpers"
+      ],
+      "cwd": "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536",
+      "exit_code": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/selftests/numeric-fresh-cpu-proof-20261004-01/extracted_helpers"
+      ],
+      "cwd": "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536",
+      "exit_code": 0,
+      "stdout_sha256": "2a13033985d14677151adce09a9c33d38fd04285fddf1a2a4daaa7fdd8a293be",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "command": [
+    "/opt/homebrew/opt/python@3.14/bin/python3.14",
+    "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/selftests/numeric_fresh_model.py",
+    "--name",
+    "numeric-fresh-cpu-proof-20261004-01"
+  ],
+  "limitations": [
+    "Only actual extracted helpers are compiled for the host CPU; no HIP/GPU candidate kernel executes.",
+    "Identical wave decisions require immutable rp for the whole call; this is not an atomic CTA snapshot under concurrent input mutation.",
+    "Does not establish DTK resources, barrier behavior, device numerical correctness or performance."
+  ]
+}

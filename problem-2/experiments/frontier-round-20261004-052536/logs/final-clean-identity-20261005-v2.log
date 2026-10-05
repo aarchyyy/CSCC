@@ -1,0 +1,6 @@
+** WARNING: connection is not using a post-quantum key exchange algorithm.
+** This session may be vulnerable to "store now, decrypt later" attacks.
+** The server may need to be upgraded. See https://openssh.com/pq.html
+[DCU] pod: baseline-858b58dd9b-n9vh7
+CLEAN_FLAGS {"actual": {"HIP_DEFINES": "-D__HIP_ROCclr__=1", "HIP_FLAGS": "-O3 -DNDEBUG -std=gnu++17 --offload-arch=gfx906 --offload-arch=gfx926 --offload-arch=gfx928 --offload-arch=gfx936 -mllvm -amdgpu-early-inline-all=true -mllvm -amdgpu-function-calls=false"}, "frozen": {"HIP_DEFINES": "-D__HIP_ROCclr__=1", "HIP_FLAGS": "-O3 -DNDEBUG -std=gnu++17 --offload-arch=gfx906 --offload-arch=gfx926 --offload-arch=gfx928 --offload-arch=gfx936 -mllvm -amdgpu-early-inline-all=true -mllvm -amdgpu-function-calls=false"}}
+CLEAN_SUBMISSION_PASS {"source_sha256": "55363c42e20443d10f9149dcfa4ae9ca79e28146dcd4e721db1bb4cfdd1b64a0", "correctness": 18, "flags_exact": true, "binary_exact": true, "archive": "/root/private_data/cscc-p2-final-clean-evidence-20261005-v1.tar.gz"}

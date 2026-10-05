@@ -1,0 +1,35 @@
+{
+  "id": "r01-public-random-current_control",
+  "version": "current_control",
+  "panel": "public-random",
+  "kind": "precision",
+  "round": 1,
+  "command": [
+    "/CPU_ONLY_FRONTIER_FIXTURE/versions/current_control/precision_bench-build/precision_bench",
+    "200",
+    "/CPU_ONLY_FRONTIER_FIXTURE/package/数据集/extreme_2048x2048x512_d1pct.bin",
+    "/CPU_ONLY_FRONTIER_FIXTURE/package/数据集/longtail_1024x1024x256_d5.bin",
+    "/CPU_ONLY_FRONTIER_FIXTURE/package/数据集/misaligned_250x130x40_d30.bin",
+    "/CPU_ONLY_FRONTIER_FIXTURE/package/数据集/uniform_1024x1024x256_d50.bin",
+    "/CPU_ONLY_FRONTIER_FIXTURE/package/数据集/uniform_2048x2048x512_d10.bin",
+    "/CPU_ONLY_FRONTIER_FIXTURE/package/数据集/block_1024x1024x256_d25.bin"
+  ],
+  "cwd": "/CPU_ONLY_FRONTIER_FIXTURE",
+  "files": [
+    "/CPU_ONLY_FRONTIER_FIXTURE/package/数据集/extreme_2048x2048x512_d1pct.bin",
+    "/CPU_ONLY_FRONTIER_FIXTURE/package/数据集/longtail_1024x1024x256_d5.bin",
+    "/CPU_ONLY_FRONTIER_FIXTURE/package/数据集/misaligned_250x130x40_d30.bin",
+    "/CPU_ONLY_FRONTIER_FIXTURE/package/数据集/uniform_1024x1024x256_d50.bin",
+    "/CPU_ONLY_FRONTIER_FIXTURE/package/数据集/uniform_2048x2048x512_d10.bin",
+    "/CPU_ONLY_FRONTIER_FIXTURE/package/数据集/block_1024x1024x256_d25.bin"
+  ],
+  "expected_cases": 6,
+  "exit_code": 0,
+  "log_sha256": "dcb0c00a4331d91d0b71d470684bd9cec4892ade21b645cfb484abb3ec7e2f3f",
+  "environment_overrides": {
+    "LC_ALL": "C",
+    "BENCH_ITERS": "200"
+  },
+  "started_utc": "2026-10-04T00:00:53+00:00",
+  "finished_utc": "2026-10-04T00:00:54+00:00"
+}

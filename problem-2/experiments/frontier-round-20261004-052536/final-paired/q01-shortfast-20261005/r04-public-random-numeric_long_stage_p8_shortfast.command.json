@@ -1,0 +1,35 @@
+{
+  "id": "r04-public-random-numeric_long_stage_p8_shortfast",
+  "version": "numeric_long_stage_p8_shortfast",
+  "panel": "public-random",
+  "kind": "precision",
+  "round": 4,
+  "command": [
+    "/root/private_data/cscc-p2-frontier-round-20261004-052536/versions/numeric_long_stage_p8_shortfast/precision_bench-build/precision_bench",
+    "200",
+    "/root/private_data/cscc-p2-frontier-round-20261004-052536/package/数据集/uniform_2048x2048x512_d10.bin",
+    "/root/private_data/cscc-p2-frontier-round-20261004-052536/package/数据集/misaligned_250x130x40_d30.bin",
+    "/root/private_data/cscc-p2-frontier-round-20261004-052536/package/数据集/longtail_1024x1024x256_d5.bin",
+    "/root/private_data/cscc-p2-frontier-round-20261004-052536/package/数据集/uniform_1024x1024x256_d50.bin",
+    "/root/private_data/cscc-p2-frontier-round-20261004-052536/package/数据集/extreme_2048x2048x512_d1pct.bin",
+    "/root/private_data/cscc-p2-frontier-round-20261004-052536/package/数据集/block_1024x1024x256_d25.bin"
+  ],
+  "cwd": "/root/private_data/cscc-p2-frontier-round-20261004-052536",
+  "files": [
+    "/root/private_data/cscc-p2-frontier-round-20261004-052536/package/数据集/uniform_2048x2048x512_d10.bin",
+    "/root/private_data/cscc-p2-frontier-round-20261004-052536/package/数据集/misaligned_250x130x40_d30.bin",
+    "/root/private_data/cscc-p2-frontier-round-20261004-052536/package/数据集/longtail_1024x1024x256_d5.bin",
+    "/root/private_data/cscc-p2-frontier-round-20261004-052536/package/数据集/uniform_1024x1024x256_d50.bin",
+    "/root/private_data/cscc-p2-frontier-round-20261004-052536/package/数据集/extreme_2048x2048x512_d1pct.bin",
+    "/root/private_data/cscc-p2-frontier-round-20261004-052536/package/数据集/block_1024x1024x256_d25.bin"
+  ],
+  "expected_cases": 6,
+  "started_utc": "2026-10-05T06:05:37.219324+00:00",
+  "environment_overrides": {
+    "LC_ALL": "C",
+    "BENCH_ITERS": "200"
+  },
+  "exit_code": 0,
+  "finished_utc": "2026-10-05T06:05:40.412660+00:00",
+  "log_sha256": "5f0c399183fb32fbac15fcc36def22b8729e4c4b6667d039140c3e38ba6c73a7"
+}

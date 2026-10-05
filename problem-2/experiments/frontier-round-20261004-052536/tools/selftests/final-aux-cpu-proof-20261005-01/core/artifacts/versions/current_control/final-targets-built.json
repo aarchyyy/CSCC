@@ -1,0 +1,59 @@
+{
+  "targets": {
+    "test_spmm": [
+      "测试代码/build",
+      "测试代码"
+    ],
+    "precision_bench": [
+      "precision_bench-build",
+      "precision_bench-src"
+    ],
+    "stage3_validate": [
+      "stage3_validate-build",
+      "stage3_validate-src"
+    ],
+    "stage3_dynamic_bench": [
+      "stage3_dynamic_bench-build",
+      "stage3_dynamic_bench-src"
+    ],
+    "frontier_validate": [
+      "frontier_validate-build",
+      "frontier_validate-src"
+    ],
+    "frontier_deep_validate": [
+      "frontier_deep_validate-build",
+      "frontier_deep_validate-src"
+    ],
+    "frontier_partial_validate": [
+      "frontier_partial_validate-build",
+      "frontier_partial_validate-src"
+    ],
+    "probe_cold_call": [
+      "cold-build",
+      "cold-src"
+    ]
+  },
+  "source_sha256": "55363c42e20443d10f9149dcfa4ae9ca79e28146dcd4e721db1bb4cfdd1b64a0",
+  "all_target_flags_equal": true,
+  "architectures": [
+    "gfx906",
+    "gfx926",
+    "gfx928",
+    "gfx936"
+  ],
+  "flags": {
+    "HIP_DEFINES": "",
+    "HIP_FLAGS": "-O3 -DNDEBUG --offload-arch=gfx906 --offload-arch=gfx926 --offload-arch=gfx928 --offload-arch=gfx936"
+  },
+  "prepared_manifest_sha256": "c5bfb3cbad740944b0cc5339fe9b123795e42e1617c46c1a1eae475334f8614e",
+  "snapshots": {
+    "versions/current_control/测试代码/build/test_spmm": "ba06782744c94c7e65ff582c9ba9207d90d05c8dd5180f6c6bd9bdad85c65723",
+    "versions/current_control/precision_bench-build/precision_bench": "ebb8698c6d6526eb701b956ef62a8471a5f9e5f75de4ec6aa87ce7f4b4fe8ca9",
+    "versions/current_control/stage3_validate-build/stage3_validate": "be046ec2aa10212514d965dc1f7696d285e45e3664a3129b51d37b06a28a7bac",
+    "versions/current_control/stage3_dynamic_bench-build/stage3_dynamic_bench": "837f1f17a33760f0f5befc41deec0b797137aca80e03caf743d0c3ff0ebbe31b",
+    "versions/current_control/frontier_validate-build/frontier_validate": "1bd72af10116f4daba9101f9005bd5fe17de05e5ce5ed0fbbf7b11fc7acf7fcf",
+    "versions/current_control/frontier_deep_validate-build/frontier_deep_validate": "bd85771efaa13449e82d6ac92256ddc05b83e071e18241bb359fd66da6d88eba",
+    "versions/current_control/frontier_partial_validate-build/frontier_partial_validate": "1604a746524887420570504bfd3eefbc9bda005981e0f1281f4123d34f72bc2d",
+    "versions/current_control/cold-build/probe_cold_call": "8161737c4d92cd1b93ac9e3ca74134bf4e7e0aea74af98570d030e81f5f1b5f3"
+  }
+}

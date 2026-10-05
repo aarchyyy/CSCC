@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "winner_version": "numeric_long_stage_p8_shortfast",
+  "winner_sha256": "9029ad106390e253887aac1dd1c2ea5b009f6d3a33983e78df267a8eca643d60",
+  "control_sha256": "55363c42e20443d10f9149dcfa4ae9ca79e28146dcd4e721db1bb4cfdd1b64a0",
+  "dispatch_frozen": true,
+  "holdout_not_used_for_selection": true,
+  "primary_metric": "geomean_of_per_case_median_paired_speedups_public_fixed_precision",
+  "guard_summary": "Original small vector4/p4, small scalar and aligned wide dual4 dispatch are unchanged. Only wide scalar fallback uses numeric raw-term LDS staging: current CTA maximum row length >=1024 and maximum >=4*second. The CTA-uniform shortcut uses current rp[last]-rp[first]<1024, which proves no row can satisfy the existing absolute staging threshold, then evaluates original width32 cooperative fp32 arithmetic without staging barriers. No host input reads, input-address cache, new allocation, case identity or changed summation order.",
+  "selection_scope": "Candidate for qualification, not a promotion or a claimed final winner. Main 12-case and secondary 12-case holdout GPU execution and timing have not occurred.",
+  "selection_evidence": [
+    "S11 exact-source public6 screen GM 1.000273; tuning16 1.094583; long ft09 1.8020x and ft11 2.3474x, 50 iterations only.",
+    "All recorded screen correctness gates passed. Independent actual ELF audit reports 34 VGPR, 58 SGPR, 8256-byte static LDS; four other kernels identical to control.",
+    "S11 known empty259/empty513 diagnostics improve versus unguarded p8, but remain about 4.9% slower than control; mixed259 about3.8% and mixed513 about7.7% slower. These adverse observations are retained.",
+    "Unguarded p8 has higher long-row screen speed but repeatedly slows empty cases about11-15%. Emptyfast restores empty speed but has mixed-short regressions and slightly lower long-row speed. Fresh removes the first barrier but greatly worsens empty513. Shortfast is the balanced candidate to test, not evidence that these risks have disappeared."
+  ],
+  "acceptance_policy": "Six paired processes per panel with AB/BA order and 200 iterations; per-case median paired ratio then equal-case GM, unchanged from frozen protocol. Public fixed/random/original, tuning, main fresh holdout, known regressions, secondary holdout, dynamic serial/event and cold/steady scopes remain separate. Repeated >5% per-case latency regressions are explicit review flags; no pooling, fastest-round selection or guard changes after holdout. No stable cross-sample benefit with reasonable downside protection means retain formal control.",
+  "known_diagnostic_followup": "After the core final suite, separately measure the four already-exposed barrier diagnostics for six balanced process pairs at200 iterations. This auxiliary panel does not replace any frozen primary/holdout panel or change the core task plan. The purpose is to verify the known mixed513 regression, not to choose a new guard from fresh data.",
+  "formal_source_changed": false
+}

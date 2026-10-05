@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "experiment": "contiguous_rows_per_CTA_OFAT",
+  "control_file": "current_control.hip",
+  "control_sha256": "55363c42e20443d10f9149dcfa4ae9ca79e28146dcd4e721db1bb4cfdd1b64a0",
+  "single_change": "replace constexpr int Rows = 8 with Rows = 4 or Rows = 2 only; all other bytes identical",
+  "scope": "Rows is shared by all four kernels and all four launch locations; this is an unconditional rows-per-CTA experiment across existing paths, not vector4-only",
+  "protected_formal_unchanged": true,
+  "GPU_run": false,
+  "status": "source_prepared_static_review_only",
+  "unchanged": [
+    "Group=32",
+    "vector4 column tile128 and dual4/coop column tile256",
+    "Regs2/Regs8 counts",
+    "N/alignment/positive dimension guards",
+    "CSR preload depths and per-output original p addition order",
+    "passed stream and one-kernel API",
+    "no allocation/preprocess/cross-call state"
+  ],
+  "dependency_review": {
+    "row_mapping_lines": [
+      23,
+      62,
+      138,
+      194
+    ],
+    "row_grid_lines": [
+      233,
+      242,
+      251,
+      263
+    ],
+    "block_dimension_lines": [
+      235,
+      244,
+      253,
+      265
+    ],
+    "literal_8_remaining": "Regs==8 / Regs8 / Group*8 describe eight output registers or two float4 column coverage, not eight rows; retain unchanged",
+    "no_fixed_rows_array_LDS_or_block_barrier": true,
+    "warp_group_reason": "Each row remains32 x threads; 32x2=64 and32x4=128 are complete gfx906 wave64 block sizes, each32lane shuffle group stays within one row. All coop output-tail lanes still participate.",
+    "wave_pairing": "Rows8/4/2 are even: on gfx906 each physical wave still combines the same adjacent two 32-lane rows; changing Rows groups these waves into different-sized CTAs"
+  },
+  "hypothesis": "More smaller contiguous-row CTAs can distribute clustered hot rows among more scheduling units while keeping adjacent row grouping and arithmetic intact; response experiment, not an occupancy or bandwidth proof",
+  "risks": [
+    "More CTAs increase CTA scheduling cost; physical cache transactions may change despite invariant logical per-row CSR work",
+    "Smaller same-CTA row groups may reduce within-CTA/CU locality, especially structured block columns",
+    "Rows change affects aligned wide dual4 and both scalar fallback paths as well as vector4; all must be gated",
+    "Tail M changes invalid-row distribution; width32 participation and finite/guard/stream checks require real DCU validation",
+    "Compiler resource and ISA changes are not established by a source diff; extract actual timed executable after build",
+    "Performance/correctness status is unmeasured; do not promote or compose from static checks alone"
+  ],
+  "validation_needed": [
+    "Same frozen control/candidate source/hash/flags and full correctness harness",
+    "Public6 allcases including block/uniform/longtail/N40 plus wide public2",
+    "Original CSR numerical loss/overflow/cancellation, offsets and row/column tails",
+    "Same-address dynamic/first updated call and nondefault/default/two-stream gates",
+    "Paired complete timing with all raw retained, then frozen independent holdout"
+  ],
+  "candidates": [
+    {
+      "version": "rows4_contiguous",
+      "source": "rows4_contiguous.hip",
+      "sha256": "6bcabe90747336db52c65c733ef63a22f6e4b61d6f32a5958c4a45c47ad46bca",
+      "diff": "rows4_contiguous.diff",
+      "diff_sha256": "69ba6d7f826e633c66810813454c91f24db7371842f784fd0d14cf088b300d2c",
+      "changed_line": 15,
+      "Rows": 4,
+      "threads_per_CTA": 128,
+      "waves64_per_full_CTA": 2,
+      "row_grid": "ceil(M/Rows)",
+      "column_grid_unchanged": true
+    },
+    {
+      "version": "rows2_contiguous",
+      "source": "rows2_contiguous.hip",
+      "sha256": "b940c8998751f93ab48360988f72487102f5ac1f2d3a81f1c0ace7055372e8f9",
+      "diff": "rows2_contiguous.diff",
+      "diff_sha256": "a192f9972fde137db02de8acf54d34f3f0d46ae764a95c7d52bb4e3ed2ab0e45",
+      "changed_line": 15,
+      "Rows": 2,
+      "threads_per_CTA": 64,
+      "waves64_per_full_CTA": 1,
+      "row_grid": "ceil(M/Rows)",
+      "column_grid_unchanged": true
+    }
+  ],
+  "independent_read_only_static_review": "Passed source review by a separate child agent; no fixed eight-row dependency, full32lane groups, unique contiguous rows; no compilation or GPU call"
+}

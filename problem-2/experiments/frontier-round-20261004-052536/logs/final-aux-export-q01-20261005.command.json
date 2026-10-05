@@ -1,0 +1,9 @@
+{
+  "command": [
+    "dcu-run",
+    "set -e\ncd /root/private_data/cscc-p2-frontier-round-20261004-052536\npython3 tools/paired_barrier_diagnostics.py freeze --name q01-barrier6-20261005 --core-name q01-shortfast-20261005\npython3 tools/paired_barrier_diagnostics.py run --name q01-barrier6-20261005\npython3 tools/export_final_evidence.py --name q01-shortfast-20261005 --output /root/private_data/cscc-p2-frontier-final-q01-full-v1.tar.gz\ntar -czf /root/private_data/cscc-p2-frontier-final-q01-extra-v1.tar.gz paired-barrier-diagnostics/q01-barrier6-20261005\nrocm-smi --showuse --showtemp --showpower"
+  ],
+  "started_utc": "2026-10-05T06:44:22.285939+00:00",
+  "exit_code": 1,
+  "finished_utc": "2026-10-05T06:44:23.910924+00:00"
+}

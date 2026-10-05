@@ -1,0 +1,9 @@
+{
+  "command": [
+    "dcu-run",
+    "set -euo pipefail\nr=/root/private_data/cscc-p2-frontier-round-20261004-052536\ncp \"$r/tools/frontier_screen.py\" \"$r/tools/frontier_screen-s02-failed.py\"\ntar -xzf /root/private_data/cscc-p2-frontier-tools-s03.tar.gz -C \"$r\"\npython3 \"$r/tools/frontier_screen.py\" --label s03 current_control fullcols_small fullcols_wide fullcols_fullrows sharedB_p8_n128 sharedB_p16_n128 numeric_long_stage_p4 numeric_long_stage_p8 rows4_contiguous rows2_contiguous\npython3 \"$r/tools/analyze_screen.py\" --label s03 --versions current_control fullcols_small fullcols_wide fullcols_fullrows sharedB_p8_n128 sharedB_p16_n128 numeric_long_stage_p4 numeric_long_stage_p8 rows4_contiguous rows2_contiguous"
+  ],
+  "started_utc": "2026-10-04T09:38:59.690925+00:00",
+  "exit_code": 1,
+  "finished_utc": "2026-10-04T09:50:54.086163+00:00"
+}

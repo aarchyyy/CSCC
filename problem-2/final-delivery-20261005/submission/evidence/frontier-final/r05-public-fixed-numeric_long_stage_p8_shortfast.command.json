@@ -1,0 +1,35 @@
+{
+  "id": "r05-public-fixed-numeric_long_stage_p8_shortfast",
+  "version": "numeric_long_stage_p8_shortfast",
+  "panel": "public-fixed",
+  "kind": "precision",
+  "round": 5,
+  "command": [
+    "/root/private_data/cscc-p2-frontier-round-20261004-052536/versions/numeric_long_stage_p8_shortfast/precision_bench-build/precision_bench",
+    "200",
+    "/root/private_data/cscc-p2-frontier-round-20261004-052536/package/数据集/block_1024x1024x256_d25.bin",
+    "/root/private_data/cscc-p2-frontier-round-20261004-052536/package/数据集/extreme_2048x2048x512_d1pct.bin",
+    "/root/private_data/cscc-p2-frontier-round-20261004-052536/package/数据集/longtail_1024x1024x256_d5.bin",
+    "/root/private_data/cscc-p2-frontier-round-20261004-052536/package/数据集/misaligned_250x130x40_d30.bin",
+    "/root/private_data/cscc-p2-frontier-round-20261004-052536/package/数据集/uniform_1024x1024x256_d50.bin",
+    "/root/private_data/cscc-p2-frontier-round-20261004-052536/package/数据集/uniform_2048x2048x512_d10.bin"
+  ],
+  "cwd": "/root/private_data/cscc-p2-frontier-round-20261004-052536",
+  "files": [
+    "/root/private_data/cscc-p2-frontier-round-20261004-052536/package/数据集/block_1024x1024x256_d25.bin",
+    "/root/private_data/cscc-p2-frontier-round-20261004-052536/package/数据集/extreme_2048x2048x512_d1pct.bin",
+    "/root/private_data/cscc-p2-frontier-round-20261004-052536/package/数据集/longtail_1024x1024x256_d5.bin",
+    "/root/private_data/cscc-p2-frontier-round-20261004-052536/package/数据集/misaligned_250x130x40_d30.bin",
+    "/root/private_data/cscc-p2-frontier-round-20261004-052536/package/数据集/uniform_1024x1024x256_d50.bin",
+    "/root/private_data/cscc-p2-frontier-round-20261004-052536/package/数据集/uniform_2048x2048x512_d10.bin"
+  ],
+  "expected_cases": 6,
+  "started_utc": "2026-10-05T06:17:25.609052+00:00",
+  "environment_overrides": {
+    "LC_ALL": "C",
+    "BENCH_ITERS": "200"
+  },
+  "exit_code": 0,
+  "finished_utc": "2026-10-05T06:17:28.848685+00:00",
+  "log_sha256": "540baeb8a59e19cf779b74187a7eed4e11695f045d76bfabcc50e3ff96bc34e5"
+}

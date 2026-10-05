@@ -1,0 +1,99 @@
+[ 66%] Building HIP object CMakeFiles/test_spmm.dir/solution_template.hip.o
+[ 66%] Building HIP object CMakeFiles/test_spmm.dir/test_spmm.hip.o
+/root/private_data/cscc-p2-frontier-round-20261004-052536/versions/composite_half16_stage8/测试代码/solution_template.hip:535:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/cscc-p2-frontier-round-20261004-052536/versions/composite_half16_stage8/测试代码/solution_template.hip:544:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/cscc-p2-frontier-round-20261004-052536/versions/composite_half16_stage8/测试代码/solution_template.hip:578:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/cscc-p2-frontier-round-20261004-052536/versions/composite_half16_stage8/测试代码/solution_template.hip:535:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/cscc-p2-frontier-round-20261004-052536/versions/composite_half16_stage8/测试代码/solution_template.hip:544:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/cscc-p2-frontier-round-20261004-052536/versions/composite_half16_stage8/测试代码/solution_template.hip:578:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/cscc-p2-frontier-round-20261004-052536/versions/composite_half16_stage8/测试代码/solution_template.hip:535:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/cscc-p2-frontier-round-20261004-052536/versions/composite_half16_stage8/测试代码/solution_template.hip:544:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/cscc-p2-frontier-round-20261004-052536/versions/composite_half16_stage8/测试代码/solution_template.hip:578:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/cscc-p2-frontier-round-20261004-052536/versions/composite_half16_stage8/测试代码/solution_template.hip:102:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/cscc-p2-frontier-round-20261004-052536/versions/composite_half16_stage8/测试代码/solution_template.hip:130:9: note: in instantiation of function template specialization '(anonymous namespace)::accumulate_numeric_normal_row<8>' requested here
+/root/private_data/cscc-p2-frontier-round-20261004-052536/versions/composite_half16_stage8/测试代码/solution_template.hip        accumulate_numeric_normal_row<Regs>(N, begin, end, lane, first, ci, val, B, acc);:
+102        ^:
+1:/root/private_data/cscc-p2-frontier-round-20261004-052536/versions/composite_half16_stage8/测试代码/solution_template.hip :warning: 542void function is missing a return statement [-Wreturn-type]:
+25: }note: 
+in instantiation of function template specialization '(anonymous namespace)::csr_numeric_long_stage<8, 8>' requested here^
+
+    hipLaunchKernelGGL((csr_numeric_long_stage<8, 8>), grid, block, 0, stream,
+                        ^
+/root/private_data/cscc-p2-frontier-round-20261004-052536/versions/composite_half16_stage8/测试代码/solution_template.hip:130:9: note: in instantiation of function template specialization '(anonymous namespace)::accumulate_numeric_normal_row<8>' requested here
+        accumulate_numeric_normal_row<Regs>(N, begin, end, lane, first, ci, val, B, acc);
+        ^
+/root/private_data/cscc-p2-frontier-round-20261004-052536/versions/composite_half16_stage8/测试代码/solution_template.hip:542:25: note: in instantiation of function template specialization '(anonymous namespace)::csr_numeric_long_stage<8, 8>' requested here
+    hipLaunchKernelGGL((csr_numeric_long_stage<8, 8>), grid, block, 0, stream,
+                        ^
+/root/private_data/cscc-p2-frontier-round-20261004-052536/versions/composite_half16_stage8/测试代码/solution_template.hip:102:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/cscc-p2-frontier-round-20261004-052536/versions/composite_half16_stage8/测试代码/solution_template.hip:130:9: note: in instantiation of function template specialization '(anonymous namespace)::accumulate_numeric_normal_row<8>' requested here
+        accumulate_numeric_normal_row<Regs>(N, begin, end, lane, first, ci, val, B, acc);
+        ^
+/root/private_data/cscc-p2-frontier-round-20261004-052536/versions/composite_half16_stage8/测试代码/solution_template.hip:542:25: note: in instantiation of function template specialization '(anonymous namespace)::csr_numeric_long_stage<8, 8>' requested here
+    hipLaunchKernelGGL((csr_numeric_long_stage<8, 8>), grid, block, 0, stream,
+                        ^
+4 warnings generated when compiling for gfx906.
+4 warnings generated when compiling for gfx928.
+4 warnings generated when compiling for gfx926.
+/root/private_data/cscc-p2-frontier-round-20261004-052536/versions/composite_half16_stage8/测试代码/solution_template.hip:535:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/cscc-p2-frontier-round-20261004-052536/versions/composite_half16_stage8/测试代码/solution_template.hip:544:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/cscc-p2-frontier-round-20261004-052536/versions/composite_half16_stage8/测试代码/solution_template.hip:578:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/cscc-p2-frontier-round-20261004-052536/versions/composite_half16_stage8/测试代码/solution_template.hip:102:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/cscc-p2-frontier-round-20261004-052536/versions/composite_half16_stage8/测试代码/solution_template.hip:130:9: note: in instantiation of function template specialization '(anonymous namespace)::accumulate_numeric_normal_row<8>' requested here
+        accumulate_numeric_normal_row<Regs>(N, begin, end, lane, first, ci, val, B, acc);
+        ^
+/root/private_data/cscc-p2-frontier-round-20261004-052536/versions/composite_half16_stage8/测试代码/solution_template.hip:542:25: note: in instantiation of function template specialization '(anonymous namespace)::csr_numeric_long_stage<8, 8>' requested here
+    hipLaunchKernelGGL((csr_numeric_long_stage<8, 8>), grid, block, 0, stream,
+                        ^
+4 warnings generated when compiling for gfx936.
+/root/private_data/cscc-p2-frontier-round-20261004-052536/versions/composite_half16_stage8/测试代码/solution_template.hip:535:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/cscc-p2-frontier-round-20261004-052536/versions/composite_half16_stage8/测试代码/solution_template.hip:544:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/cscc-p2-frontier-round-20261004-052536/versions/composite_half16_stage8/测试代码/solution_template.hip:578:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/cscc-p2-frontier-round-20261004-052536/versions/composite_half16_stage8/测试代码/solution_template.hip:102:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/cscc-p2-frontier-round-20261004-052536/versions/composite_half16_stage8/测试代码/solution_template.hip:130:9: note: in instantiation of function template specialization '(anonymous namespace)::accumulate_numeric_normal_row<8>' requested here
+        accumulate_numeric_normal_row<Regs>(N, begin, end, lane, first, ci, val, B, acc);
+        ^
+/root/private_data/cscc-p2-frontier-round-20261004-052536/versions/composite_half16_stage8/测试代码/solution_template.hip:542:25: note: in instantiation of function template specialization '(anonymous namespace)::csr_numeric_long_stage<8, 8>' requested here
+    hipLaunchKernelGGL((csr_numeric_long_stage<8, 8>), grid, block, 0, stream,
+                        ^
+4 warnings generated when compiling for host.
+[100%] Linking HIP executable test_spmm
+[100%] Built target test_spmm

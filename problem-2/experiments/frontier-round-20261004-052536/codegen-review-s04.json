@@ -1,0 +1,4718 @@
+{
+  "schema_version": 1,
+  "audit": "frontier_s04_actual_precision_ELF_static_review",
+  "created_UTC": "2026-10-04T13:40:08.945625+00:00",
+  "method": "Independent ELF64 section/note and bounded MsgPack parsing; every disassembled machine word matched against actual ELF .text; actual fatbin/bundle/executable/source/receipt/raw-log SHA consistency. No recompilation.",
+  "audit_script_sha256": "6f73379b2bffff782f87e9f96f1d405b9c727b1359d278a9b65a83e25f5b46c9",
+  "scope": {
+    "local_only": true,
+    "GPU_or_remote_calls": 0,
+    "LLVM_tools_invoked": false,
+    "latency_values_parsed": false,
+    "holdout_access": false,
+    "all_input_artifacts_and_sources_unchanged": true
+  },
+  "reference_versions": [
+    "current_control (s03 actual)",
+    "sharedB_p16_n128 (s03 actual)"
+  ],
+  "new_versions": [
+    "sharedB_p32_n128",
+    "sharedB_p16_soa_n128",
+    "rows16_contiguous",
+    "dual4_ntC"
+  ],
+  "versions": [
+    {
+      "version": "current_control",
+      "source_sha256": "55363c42e20443d10f9149dcfa4ae9ca79e28146dcd4e721db1bb4cfdd1b64a0",
+      "binary_sha256": "954932b1d57e59ba31606891d446ac8a1d496b76ceb88c89f6bb779aafffba07",
+      "source_file": "candidates/current_control.hip",
+      "extraction_directory": "codegen-actual/precision_bench-current_control",
+      "extract_exit": 0,
+      "successful_matching_receipts": [
+        {
+          "metadata_file": "logs/current_control-s03-public6-precision50.command.json",
+          "metadata_sha256": "ba171d73550db781c81d4fcd9077aa8b4338e445a7317bca35abbbf8b04885bc",
+          "phase": "public6-precision50",
+          "raw_log_sha256": "5870fe1676736fcd000826f4b92a32654a5024489f017eb83db0f3f6fa37949c",
+          "binary_source_and_raw_log_sha_match": true
+        },
+        {
+          "metadata_file": "logs/current_control-s03-tuning16-precision50.command.json",
+          "metadata_sha256": "3c0535c7b64f3161b99b494dc605d0b21d68ff900c54fb8e24338054b01383ac",
+          "phase": "tuning16-precision50",
+          "raw_log_sha256": "7c9e14dfff0923d5e491760abb378100148e495f53b1a786688cbd30cbf0f884",
+          "binary_source_and_raw_log_sha_match": true
+        }
+      ],
+      "actual_source_and_binary_receipt_SHA_match": true,
+      "original_executable_before_after": {
+        "input_SHA": "954932b1d57e59ba31606891d446ac8a1d496b76ceb88c89f6bb779aafffba07",
+        "saved_copy_SHA": "954932b1d57e59ba31606891d446ac8a1d496b76ceb88c89f6bb779aafffba07",
+        "frozen_SHA": "954932b1d57e59ba31606891d446ac8a1d496b76ceb88c89f6bb779aafffba07",
+        "remote_end_input_and_frozen_hashchecks_in_exit0_log": "PASS",
+        "local_original_remote_EXE_available": false,
+        "boundary": "Original remote EXE recheck is evidenced by retained exit0 extraction log; saved actual copy was independently rehashed locally."
+      },
+      "actual_host_ELF_fatbin_matches_raw_bytes": true,
+      "actual_bundle_payloads_equal_saved_code_objects": true,
+      "CMake_snapshot_equals_exact_original_target_rename": true,
+      "actual_precision_build_flags": {
+        "HIP_DEFINES": "-D__HIP_ROCclr__=1",
+        "HIP_FLAGS": "-O3 -DNDEBUG -std=gnu++17 --offload-arch=gfx906 --offload-arch=gfx926 --offload-arch=gfx928 --offload-arch=gfx936 -mllvm -amdgpu-early-inline-all=true -mllvm -amdgpu-function-calls=false"
+      },
+      "build_files_snapshot_SHA_matches_remote_checks": true,
+      "output_file_SHA_checks": [
+        {
+          "file": "actual-gfx906-0.co",
+          "sha256": "8dc6de4491144d6a06712c71eeb0f0b74e807cf46fab046d8f4e558785d80b41"
+        },
+        {
+          "file": "actual-gfx906-1.co",
+          "sha256": "3e3bd74a15d200c19e973fa10ec14859002f84a25dfdfebffab3bed92f986233"
+        },
+        {
+          "file": "precision_bench.actual",
+          "sha256": "954932b1d57e59ba31606891d446ac8a1d496b76ceb88c89f6bb779aafffba07"
+        },
+        {
+          "file": "hip-fatbin.raw",
+          "sha256": "03278908fc64a0edc8f448119ede860bbcdf4b3e255c36e075eb1ffe0dbcda34"
+        },
+        {
+          "file": "precision_bench.CMakeLists.txt",
+          "sha256": "5932b974957386ba23cbd676deb4a656619c7b3c29c3c724fc5fe755079ce1b6"
+        }
+      ],
+      "resources": [
+        {
+          "name": "_ZN12_GLOBAL__N_116csr_vector4_tileEiiPKiS1_PKfS3_Pf",
+          "vgpr_count": 33,
+          "sgpr_count": 22,
+          "group_segment_fixed_size": 0,
+          "private_segment_fixed_size": 0,
+          "sgpr_spill_count": 0,
+          "vgpr_spill_count": 0,
+          "max_flat_workgroup_size": 256,
+          "wavefront_size": 64,
+          "kernarg_segment_size": 48,
+          "kernarg_segment_align": 8,
+          "object": "actual-gfx906-0.co",
+          "object_sha256": "8dc6de4491144d6a06712c71eeb0f0b74e807cf46fab046d8f4e558785d80b41",
+          "metadata_independently_decoded_from_actual_ELF_MsgPack": true,
+          "all_disassembled_instruction_bytes_match_actual_ELF_text": true,
+          "static_instruction_count": 170,
+          "static_opcode_stream_sha256": "6895dd4c30242db5e7051cfd7650640b7b052d3e07a203f389fd39d0077fce64",
+          "instruction_machine_byte_stream_sha256": "e25f412f51eb0f199897d2f605925c44c3e628652fa0a02948cf050fa5ad5168",
+          "static_opcode_counts": {
+            "global_load_dword": 2,
+            "global_load_dwordx2": 1,
+            "global_load_dwordx4": 7,
+            "global_store_dwordx4": 1,
+            "s_add_u32": 2,
+            "s_addc_u32": 2,
+            "s_and_b64": 1,
+            "s_and_saveexec_b64": 3,
+            "s_andn2_b64": 2,
+            "s_ashr_i32": 2,
+            "s_cbranch_execnz": 2,
+            "s_cbranch_execz": 4,
+            "s_endpgm": 1,
+            "s_load_dwordx2": 6,
+            "s_lshl_b64": 2,
+            "s_mov_b32": 5,
+            "s_mov_b64": 4,
+            "s_or_b64": 6,
+            "s_waitcnt": 11,
+            "v_add3_u32": 1,
+            "v_add_co_u32_e32": 15,
+            "v_add_co_u32_e64": 1,
+            "v_add_u32_e32": 3,
+            "v_addc_co_u32_e32": 15,
+            "v_addc_co_u32_e64": 1,
+            "v_ashrrev_i32_e32": 2,
+            "v_cmp_ge_i32_e32": 1,
+            "v_cmp_gt_i32_e32": 1,
+            "v_cmp_gt_u64_e32": 2,
+            "v_cmp_lt_i32_e32": 2,
+            "v_fmac_f32_e32": 20,
+            "v_lshlrev_b32_e32": 1,
+            "v_lshlrev_b64": 10,
+            "v_mad_i64_i32": 5,
+            "v_mad_u64_u32": 1,
+            "v_mov_b32_e32": 20,
+            "v_mul_lo_u32": 2,
+            "v_sub_u32_e32": 3
+          },
+          "static_global_load_dwordx4": 7,
+          "static_waitcnt": 11,
+          "static_s_barrier": 0,
+          "static_ds_or_b32": 0,
+          "static_ds_instructions": {},
+          "static_FMA_MAD": 20
+        },
+        {
+          "name": "_ZN12_GLOBAL__N_112csr_dual4_p1EiiPKiS1_PKfS3_Pf",
+          "vgpr_count": 31,
+          "sgpr_count": 20,
+          "group_segment_fixed_size": 0,
+          "private_segment_fixed_size": 0,
+          "sgpr_spill_count": 0,
+          "vgpr_spill_count": 0,
+          "max_flat_workgroup_size": 256,
+          "wavefront_size": 64,
+          "kernarg_segment_size": 48,
+          "kernarg_segment_align": 8,
+          "object": "actual-gfx906-0.co",
+          "object_sha256": "8dc6de4491144d6a06712c71eeb0f0b74e807cf46fab046d8f4e558785d80b41",
+          "metadata_independently_decoded_from_actual_ELF_MsgPack": true,
+          "all_disassembled_instruction_bytes_match_actual_ELF_text": true,
+          "static_instruction_count": 173,
+          "static_opcode_stream_sha256": "94caa6e0aafe54ee595d985c011355f04ccd650fd2c5c282a93ae321b34e6017",
+          "instruction_machine_byte_stream_sha256": "bee60c4569886a3155b4c747a6a42c9a175644e26e1413d26910f0ca2f55c389",
+          "static_opcode_counts": {
+            "global_load_dword": 4,
+            "global_load_dwordx2": 1,
+            "global_load_dwordx4": 3,
+            "global_store_dwordx4": 2,
+            "s_and_b64": 2,
+            "s_and_saveexec_b64": 3,
+            "s_andn2_b64": 2,
+            "s_ashr_i32": 2,
+            "s_cbranch_execnz": 2,
+            "s_cbranch_execz": 6,
+            "s_endpgm": 1,
+            "s_load_dwordx2": 6,
+            "s_lshl_b64": 2,
+            "s_mov_b32": 5,
+            "s_mov_b64": 2,
+            "s_or_b64": 6,
+            "s_or_saveexec_b64": 1,
+            "s_waitcnt": 10,
+            "s_xor_b64": 2,
+            "v_add3_u32": 1,
+            "v_add_co_u32_e32": 4,
+            "v_add_co_u32_e64": 14,
+            "v_add_u32_e32": 2,
+            "v_addc_co_u32_e32": 4,
+            "v_addc_co_u32_e64": 14,
+            "v_ashrrev_i32_e32": 2,
+            "v_cmp_ge_i32_e64": 2,
+            "v_cmp_gt_u64_e32": 3,
+            "v_cmp_le_u64_e64": 1,
+            "v_cmp_lt_i32_e64": 1,
+            "v_fmac_f32_e32": 12,
+            "v_lshlrev_b32_e32": 1,
+            "v_lshlrev_b64": 9,
+            "v_mad_i64_i32": 2,
+            "v_mad_u64_u32": 1,
+            "v_mov_b32_e32": 36,
+            "v_mul_lo_u32": 2
+          },
+          "static_global_load_dwordx4": 3,
+          "static_waitcnt": 10,
+          "static_s_barrier": 0,
+          "static_ds_or_b32": 0,
+          "static_ds_instructions": {},
+          "static_FMA_MAD": 12
+        },
+        {
+          "name": "_ZN12_GLOBAL__N_114csr_coop_wide8ILi8EEEviiPKiS2_PKfS4_Pf",
+          "vgpr_count": 26,
+          "sgpr_count": 44,
+          "group_segment_fixed_size": 0,
+          "private_segment_fixed_size": 0,
+          "sgpr_spill_count": 0,
+          "vgpr_spill_count": 0,
+          "max_flat_workgroup_size": 256,
+          "wavefront_size": 64,
+          "kernarg_segment_size": 48,
+          "kernarg_segment_align": 8,
+          "object": "actual-gfx906-0.co",
+          "object_sha256": "8dc6de4491144d6a06712c71eeb0f0b74e807cf46fab046d8f4e558785d80b41",
+          "metadata_independently_decoded_from_actual_ELF_MsgPack": true,
+          "all_disassembled_instruction_bytes_match_actual_ELF_text": true,
+          "static_instruction_count": 374,
+          "static_opcode_stream_sha256": "d5a85bfaad50707e4e8d965b04edbc9b9b6bc27848960d749890a6de07f031c9",
+          "instruction_machine_byte_stream_sha256": "572cf92832f9adedb20974732f4002cee3b92736e460688da05a358da80d389c",
+          "static_opcode_counts": {
+            "ds_bpermute_b32": 2,
+            "global_load_dword": 10,
+            "global_load_dwordx2": 1,
+            "global_store_dword": 8,
+            "s_add_i32": 1,
+            "s_and_b64": 1,
+            "s_and_saveexec_b64": 27,
+            "s_andn2_b64": 2,
+            "s_ashr_i32": 3,
+            "s_branch": 4,
+            "s_cbranch_execnz": 7,
+            "s_cbranch_execz": 23,
+            "s_endpgm": 1,
+            "s_load_dwordx2": 6,
+            "s_lshl_b64": 2,
+            "s_mov_b32": 7,
+            "s_mov_b64": 2,
+            "s_movk_i32": 5,
+            "s_nop": 1,
+            "s_or_b64": 30,
+            "s_waitcnt": 25,
+            "v_add3_u32": 1,
+            "v_add_co_u32_e32": 32,
+            "v_add_co_u32_e64": 18,
+            "v_add_u32_e32": 2,
+            "v_addc_co_u32_e32": 32,
+            "v_addc_co_u32_e64": 18,
+            "v_and_b32_e32": 1,
+            "v_ashrrev_i32_e32": 1,
+            "v_cmp_eq_u32_e64": 1,
+            "v_cmp_gt_i32_e32": 1,
+            "v_cmp_gt_u64_e32": 9,
+            "v_cmp_gt_u64_e64": 8,
+            "v_cmp_le_i32_e64": 1,
+            "v_cmp_lt_i32_e64": 2,
+            "v_fmac_f32_e32": 8,
+            "v_lshlrev_b32_e32": 1,
+            "v_lshlrev_b64": 18,
+            "v_mad_i64_i32": 1,
+            "v_mad_u64_u32": 1,
+            "v_max_i32_e32": 1,
+            "v_mbcnt_hi_u32_b32": 1,
+            "v_mbcnt_lo_u32_b32": 1,
+            "v_min_i32_e32": 1,
+            "v_mov_b32_e32": 41,
+            "v_mul_lo_u32": 2,
+            "v_or_b32_e32": 2,
+            "v_sub_u32_e32": 1
+          },
+          "static_global_load_dwordx4": 0,
+          "static_waitcnt": 25,
+          "static_s_barrier": 0,
+          "static_ds_or_b32": 0,
+          "static_ds_instructions": {
+            "ds_bpermute_b32": 2
+          },
+          "static_FMA_MAD": 8
+        },
+        {
+          "name": "_ZN12_GLOBAL__N_117csr_register_tileILi2EEEviiPKiS2_PKfS4_Pf",
+          "vgpr_count": 34,
+          "sgpr_count": 26,
+          "group_segment_fixed_size": 0,
+          "private_segment_fixed_size": 0,
+          "sgpr_spill_count": 0,
+          "vgpr_spill_count": 0,
+          "max_flat_workgroup_size": 256,
+          "wavefront_size": 64,
+          "kernarg_segment_size": 48,
+          "kernarg_segment_align": 8,
+          "object": "actual-gfx906-0.co",
+          "object_sha256": "8dc6de4491144d6a06712c71eeb0f0b74e807cf46fab046d8f4e558785d80b41",
+          "metadata_independently_decoded_from_actual_ELF_MsgPack": true,
+          "all_disassembled_instruction_bytes_match_actual_ELF_text": true,
+          "static_instruction_count": 256,
+          "static_opcode_stream_sha256": "9c22f4db73ed80a347f6818783f05a1bbea8ca7fbea579bc1fe6b26fd98e8595",
+          "instruction_machine_byte_stream_sha256": "2db1543725695b50c83eee146c54c3d3bacf83903b23d8b69473a20303d43165",
+          "static_opcode_counts": {
+            "global_load_dword": 12,
+            "global_load_dwordx2": 1,
+            "global_load_dwordx4": 2,
+            "global_store_dword": 2,
+            "s_add_u32": 2,
+            "s_addc_u32": 2,
+            "s_and_b64": 1,
+            "s_and_saveexec_b64": 8,
+            "s_andn2_b64": 2,
+            "s_ashr_i32": 3,
+            "s_branch": 4,
+            "s_cbranch_execz": 11,
+            "s_endpgm": 1,
+            "s_load_dwordx2": 6,
+            "s_lshl_b64": 2,
+            "s_mov_b32": 6,
+            "s_mov_b64": 4,
+            "s_or_b64": 11,
+            "s_or_saveexec_b64": 1,
+            "s_waitcnt": 11,
+            "s_xor_b64": 2,
+            "v_add3_u32": 2,
+            "v_add_co_u32_e32": 8,
+            "v_add_co_u32_e64": 28,
+            "v_add_u32_e32": 3,
+            "v_addc_co_u32_e32": 8,
+            "v_addc_co_u32_e64": 28,
+            "v_ashrrev_i32_e32": 3,
+            "v_cmp_ge_i32_e64": 1,
+            "v_cmp_gt_i32_e32": 1,
+            "v_cmp_gt_i32_e64": 1,
+            "v_cmp_gt_u64_e32": 2,
+            "v_cmp_gt_u64_e64": 1,
+            "v_cmp_lt_i32_e32": 1,
+            "v_cmp_lt_u64_e32": 3,
+            "v_cmp_lt_u64_e64": 1,
+            "v_cndmask_b32_e32": 1,
+            "v_cndmask_b32_e64": 1,
+            "v_fma_f32": 2,
+            "v_fmac_f32_e32": 8,
+            "v_lshlrev_b64": 15,
+            "v_mad_i64_i32": 4,
+            "v_mad_u64_u32": 2,
+            "v_mov_b32_e32": 31,
+            "v_mul_lo_u32": 4,
+            "v_sub_u32_e32": 3
+          },
+          "static_global_load_dwordx4": 2,
+          "static_waitcnt": 11,
+          "static_s_barrier": 0,
+          "static_ds_or_b32": 0,
+          "static_ds_instructions": {},
+          "static_FMA_MAD": 10
+        },
+        {
+          "name": "_Z21baseline_naive_kerneliiPKiS0_PKfS2_Pf",
+          "vgpr_count": 18,
+          "sgpr_count": 16,
+          "group_segment_fixed_size": 0,
+          "private_segment_fixed_size": 0,
+          "sgpr_spill_count": 0,
+          "vgpr_spill_count": 0,
+          "max_flat_workgroup_size": 256,
+          "wavefront_size": 64,
+          "kernarg_segment_size": 48,
+          "kernarg_segment_align": 8,
+          "object": "actual-gfx906-1.co",
+          "object_sha256": "3e3bd74a15d200c19e973fa10ec14859002f84a25dfdfebffab3bed92f986233",
+          "metadata_independently_decoded_from_actual_ELF_MsgPack": true,
+          "all_disassembled_instruction_bytes_match_actual_ELF_text": true,
+          "static_instruction_count": 86,
+          "static_opcode_stream_sha256": "3c111e7faad8fb7de2ec8cfbeb0087aae94840e9269e82ade4f56c5d9efc6844",
+          "instruction_machine_byte_stream_sha256": "5d12f365172cdced5f17bb65ae5dce6d0e0c66fa3ecccf7bb50398a6eb10bcf4",
+          "static_opcode_counts": {
+            "global_load_dword": 3,
+            "global_load_dwordx2": 1,
+            "global_store_dword": 1,
+            "s_and_b64": 1,
+            "s_and_saveexec_b64": 2,
+            "s_andn2_b64": 2,
+            "s_branch": 2,
+            "s_cbranch_execnz": 1,
+            "s_cbranch_execz": 4,
+            "s_endpgm": 1,
+            "s_load_dword": 1,
+            "s_load_dwordx2": 6,
+            "s_lshr_b32": 1,
+            "s_mov_b64": 2,
+            "s_mul_i32": 1,
+            "s_or_b64": 4,
+            "s_waitcnt": 6,
+            "v_add_co_u32_e32": 1,
+            "v_add_co_u32_e64": 6,
+            "v_add_u32_e32": 4,
+            "v_addc_co_u32_e32": 1,
+            "v_addc_co_u32_e64": 6,
+            "v_ashrrev_i32_e32": 4,
+            "v_cmp_ge_i32_e64": 1,
+            "v_cmp_gt_i32_e32": 2,
+            "v_cmp_le_i32_e64": 1,
+            "v_cmp_lt_i32_e32": 1,
+            "v_fmac_f32_e32": 1,
+            "v_lshlrev_b64": 4,
+            "v_mad_u64_u32": 1,
+            "v_mov_b32_e32": 13,
+            "v_mul_lo_u32": 1
+          },
+          "static_global_load_dwordx4": 0,
+          "static_waitcnt": 6,
+          "static_s_barrier": 0,
+          "static_ds_or_b32": 0,
+          "static_ds_instructions": {},
+          "static_FMA_MAD": 1
+        }
+      ]
+    },
+    {
+      "version": "sharedB_p16_n128",
+      "source_sha256": "3d584638968b15415589df63fca111b4791c65f5cb2faa2e406f6c2b342c2f51",
+      "binary_sha256": "6aa2993a2bf8df793325e39ac9383eda0ae065c4aae42f8765f51184c03b509c",
+      "source_file": "candidates/sharedB_p16_n128.hip",
+      "extraction_directory": "codegen-actual/precision_bench-sharedB_p16_n128",
+      "extract_exit": 0,
+      "successful_matching_receipts": [
+        {
+          "metadata_file": "logs/sharedB_p16_n128-s03-public6-precision50.command.json",
+          "metadata_sha256": "632def340a9fbee0b938e9171124fef17034683cd649557effb7c7f2001782f3",
+          "phase": "public6-precision50",
+          "raw_log_sha256": "55ff676c443620ab8136d7bf91a6019496b51ce5fa324085b8b07a0d8316e6c6",
+          "binary_source_and_raw_log_sha_match": true
+        },
+        {
+          "metadata_file": "logs/sharedB_p16_n128-s03-tuning16-precision50.command.json",
+          "metadata_sha256": "5591024c51725db9e972117191c2722d30554d5cffa52dc0cd41bb25446fe243",
+          "phase": "tuning16-precision50",
+          "raw_log_sha256": "a6c2de9ccb2bd4447571794b681afd7cde8c64e649e974a09baecd0fbdf6c772",
+          "binary_source_and_raw_log_sha_match": true
+        }
+      ],
+      "actual_source_and_binary_receipt_SHA_match": true,
+      "original_executable_before_after": {
+        "input_SHA": "6aa2993a2bf8df793325e39ac9383eda0ae065c4aae42f8765f51184c03b509c",
+        "saved_copy_SHA": "6aa2993a2bf8df793325e39ac9383eda0ae065c4aae42f8765f51184c03b509c",
+        "frozen_SHA": "6aa2993a2bf8df793325e39ac9383eda0ae065c4aae42f8765f51184c03b509c",
+        "remote_end_input_and_frozen_hashchecks_in_exit0_log": "PASS",
+        "local_original_remote_EXE_available": false,
+        "boundary": "Original remote EXE recheck is evidenced by retained exit0 extraction log; saved actual copy was independently rehashed locally."
+      },
+      "actual_host_ELF_fatbin_matches_raw_bytes": true,
+      "actual_bundle_payloads_equal_saved_code_objects": true,
+      "CMake_snapshot_equals_exact_original_target_rename": true,
+      "actual_precision_build_flags": {
+        "HIP_DEFINES": "-D__HIP_ROCclr__=1",
+        "HIP_FLAGS": "-O3 -DNDEBUG -std=gnu++17 --offload-arch=gfx906 --offload-arch=gfx926 --offload-arch=gfx928 --offload-arch=gfx936 -mllvm -amdgpu-early-inline-all=true -mllvm -amdgpu-function-calls=false"
+      },
+      "build_files_snapshot_SHA_matches_remote_checks": true,
+      "output_file_SHA_checks": [
+        {
+          "file": "actual-gfx906-0.co",
+          "sha256": "6d8f5ea1f2b8d7a34ed9e490f78a5b1d6f4efb58f692e3e81f66a0581d414eed"
+        },
+        {
+          "file": "actual-gfx906-1.co",
+          "sha256": "3e3bd74a15d200c19e973fa10ec14859002f84a25dfdfebffab3bed92f986233"
+        },
+        {
+          "file": "precision_bench.actual",
+          "sha256": "6aa2993a2bf8df793325e39ac9383eda0ae065c4aae42f8765f51184c03b509c"
+        },
+        {
+          "file": "hip-fatbin.raw",
+          "sha256": "8aaea3f8eafab629fe809006778e393d5750f6a0cdba8cc486e2e6350830b471"
+        },
+        {
+          "file": "precision_bench.CMakeLists.txt",
+          "sha256": "5932b974957386ba23cbd676deb4a656619c7b3c29c3c724fc5fe755079ce1b6"
+        }
+      ],
+      "resources": [
+        {
+          "name": "_ZN12_GLOBAL__N_118csr_sharedB_exact8EiiPKiS1_PKfS3_Pf",
+          "vgpr_count": 46,
+          "sgpr_count": 40,
+          "group_segment_fixed_size": 8448,
+          "private_segment_fixed_size": 0,
+          "sgpr_spill_count": 0,
+          "vgpr_spill_count": 0,
+          "max_flat_workgroup_size": 256,
+          "wavefront_size": 64,
+          "kernarg_segment_size": 48,
+          "kernarg_segment_align": 8,
+          "object": "actual-gfx906-0.co",
+          "object_sha256": "6d8f5ea1f2b8d7a34ed9e490f78a5b1d6f4efb58f692e3e81f66a0581d414eed",
+          "metadata_independently_decoded_from_actual_ELF_MsgPack": true,
+          "all_disassembled_instruction_bytes_match_actual_ELF_text": true,
+          "static_instruction_count": 637,
+          "static_opcode_stream_sha256": "a3180b8b9cc84a9717d9da1b9731ee8328f3262bcd09432e1053cc43d5907019",
+          "instruction_machine_byte_stream_sha256": "e6d83e47288e35910ef3c13d817d266045c83c10fc2c2720a6378684f2dda468",
+          "static_opcode_counts": {
+            "ds_or_b32": 2,
+            "ds_read_b128": 9,
+            "ds_read_b32": 2,
+            "ds_write_b128": 1,
+            "ds_write_b32": 2,
+            "global_load_dword": 10,
+            "global_load_dwordx2": 1,
+            "global_load_dwordx4": 10,
+            "global_store_dword": 2,
+            "global_store_dwordx3": 1,
+            "s_add_i32": 6,
+            "s_add_u32": 3,
+            "s_addc_u32": 3,
+            "s_addk_i32": 1,
+            "s_and_b32": 8,
+            "s_and_b64": 18,
+            "s_and_saveexec_b64": 19,
+            "s_andn2_b64": 7,
+            "s_ashr_i32": 6,
+            "s_barrier": 8,
+            "s_bfe_i32": 2,
+            "s_branch": 7,
+            "s_cbranch_execnz": 4,
+            "s_cbranch_execz": 19,
+            "s_cbranch_scc0": 1,
+            "s_cbranch_scc1": 7,
+            "s_cbranch_vccnz": 4,
+            "s_cbranch_vccz": 3,
+            "s_cmp_eq_u32": 3,
+            "s_cmp_gt_i32": 1,
+            "s_cmp_le_i32": 1,
+            "s_cmp_lg_u32": 4,
+            "s_cmp_lt_i32": 1,
+            "s_cmp_lt_u32": 1,
+            "s_cselect_b32": 2,
+            "s_cselect_b64": 3,
+            "s_endpgm": 2,
+            "s_load_dword": 2,
+            "s_load_dwordx2": 7,
+            "s_lshl_b32": 1,
+            "s_lshl_b64": 3,
+            "s_lshr_b32": 1,
+            "s_max_i32": 1,
+            "s_min_i32": 1,
+            "s_mov_b32": 9,
+            "s_mov_b64": 15,
+            "s_movk_i32": 1,
+            "s_mul_i32": 2,
+            "s_nop": 5,
+            "s_or_b32": 2,
+            "s_or_b64": 31,
+            "s_sub_i32": 2,
+            "s_sub_u32": 1,
+            "s_subb_u32": 1,
+            "s_waitcnt": 41,
+            "s_xor_b64": 1,
+            "v_add3_u32": 2,
+            "v_add_co_u32_e32": 38,
+            "v_add_u32_e32": 14,
+            "v_addc_co_u32_e32": 37,
+            "v_and_b32_e32": 1,
+            "v_ashrrev_i32_e32": 7,
+            "v_cmp_eq_u32_e32": 6,
+            "v_cmp_ge_i32_e32": 1,
+            "v_cmp_gt_i32_e32": 2,
+            "v_cmp_gt_u32_e32": 1,
+            "v_cmp_gt_u32_e64": 2,
+            "v_cmp_gt_u64_e32": 2,
+            "v_cmp_gt_u64_e64": 2,
+            "v_cmp_le_u64_e64": 1,
+            "v_cmp_lt_i32_e32": 3,
+            "v_cmp_lt_u32_e64": 2,
+            "v_cmp_lt_u64_e64": 2,
+            "v_cmp_ne_u32_e32": 3,
+            "v_cmp_ne_u32_e64": 1,
+            "v_cndmask_b32_e32": 1,
+            "v_cndmask_b32_e64": 2,
+            "v_fmac_f32_e32": 56,
+            "v_lshl_add_u32": 2,
+            "v_lshl_or_b32": 2,
+            "v_lshlrev_b32_e32": 2,
+            "v_lshlrev_b64": 23,
+            "v_lshrrev_b32_e32": 3,
+            "v_mad_i64_i32": 6,
+            "v_mad_u32_u24": 2,
+            "v_mad_u64_u32": 4,
+            "v_mbcnt_hi_u32_b32": 2,
+            "v_mbcnt_lo_u32_b32": 2,
+            "v_mov_b32_dpp": 2,
+            "v_mov_b32_e32": 65,
+            "v_mul_lo_u32": 4,
+            "v_or_b32_dpp": 10,
+            "v_or_b32_e32": 2,
+            "v_readfirstlane_b32": 1,
+            "v_readlane_b32": 4,
+            "v_sub_u32_e32": 4
+          },
+          "static_global_load_dwordx4": 10,
+          "static_waitcnt": 41,
+          "static_s_barrier": 8,
+          "static_ds_or_b32": 2,
+          "static_ds_instructions": {
+            "ds_or_b32": 2,
+            "ds_read_b128": 9,
+            "ds_read_b32": 2,
+            "ds_write_b128": 1,
+            "ds_write_b32": 2
+          },
+          "static_FMA_MAD": 56
+        },
+        {
+          "name": "_ZN12_GLOBAL__N_117csr_vector4_savedEiiPKiS1_PKfS3_Pf",
+          "vgpr_count": 33,
+          "sgpr_count": 22,
+          "group_segment_fixed_size": 0,
+          "private_segment_fixed_size": 0,
+          "sgpr_spill_count": 0,
+          "vgpr_spill_count": 0,
+          "max_flat_workgroup_size": 256,
+          "wavefront_size": 64,
+          "kernarg_segment_size": 48,
+          "kernarg_segment_align": 8,
+          "object": "actual-gfx906-0.co",
+          "object_sha256": "6d8f5ea1f2b8d7a34ed9e490f78a5b1d6f4efb58f692e3e81f66a0581d414eed",
+          "metadata_independently_decoded_from_actual_ELF_MsgPack": true,
+          "all_disassembled_instruction_bytes_match_actual_ELF_text": true,
+          "static_instruction_count": 170,
+          "static_opcode_stream_sha256": "6895dd4c30242db5e7051cfd7650640b7b052d3e07a203f389fd39d0077fce64",
+          "instruction_machine_byte_stream_sha256": "e25f412f51eb0f199897d2f605925c44c3e628652fa0a02948cf050fa5ad5168",
+          "static_opcode_counts": {
+            "global_load_dword": 2,
+            "global_load_dwordx2": 1,
+            "global_load_dwordx4": 7,
+            "global_store_dwordx4": 1,
+            "s_add_u32": 2,
+            "s_addc_u32": 2,
+            "s_and_b64": 1,
+            "s_and_saveexec_b64": 3,
+            "s_andn2_b64": 2,
+            "s_ashr_i32": 2,
+            "s_cbranch_execnz": 2,
+            "s_cbranch_execz": 4,
+            "s_endpgm": 1,
+            "s_load_dwordx2": 6,
+            "s_lshl_b64": 2,
+            "s_mov_b32": 5,
+            "s_mov_b64": 4,
+            "s_or_b64": 6,
+            "s_waitcnt": 11,
+            "v_add3_u32": 1,
+            "v_add_co_u32_e32": 15,
+            "v_add_co_u32_e64": 1,
+            "v_add_u32_e32": 3,
+            "v_addc_co_u32_e32": 15,
+            "v_addc_co_u32_e64": 1,
+            "v_ashrrev_i32_e32": 2,
+            "v_cmp_ge_i32_e32": 1,
+            "v_cmp_gt_i32_e32": 1,
+            "v_cmp_gt_u64_e32": 2,
+            "v_cmp_lt_i32_e32": 2,
+            "v_fmac_f32_e32": 20,
+            "v_lshlrev_b32_e32": 1,
+            "v_lshlrev_b64": 10,
+            "v_mad_i64_i32": 5,
+            "v_mad_u64_u32": 1,
+            "v_mov_b32_e32": 20,
+            "v_mul_lo_u32": 2,
+            "v_sub_u32_e32": 3
+          },
+          "static_global_load_dwordx4": 7,
+          "static_waitcnt": 11,
+          "static_s_barrier": 0,
+          "static_ds_or_b32": 0,
+          "static_ds_instructions": {},
+          "static_FMA_MAD": 20
+        },
+        {
+          "name": "_ZN12_GLOBAL__N_112csr_dual4_p1EiiPKiS1_PKfS3_Pf",
+          "vgpr_count": 31,
+          "sgpr_count": 20,
+          "group_segment_fixed_size": 0,
+          "private_segment_fixed_size": 0,
+          "sgpr_spill_count": 0,
+          "vgpr_spill_count": 0,
+          "max_flat_workgroup_size": 256,
+          "wavefront_size": 64,
+          "kernarg_segment_size": 48,
+          "kernarg_segment_align": 8,
+          "object": "actual-gfx906-0.co",
+          "object_sha256": "6d8f5ea1f2b8d7a34ed9e490f78a5b1d6f4efb58f692e3e81f66a0581d414eed",
+          "metadata_independently_decoded_from_actual_ELF_MsgPack": true,
+          "all_disassembled_instruction_bytes_match_actual_ELF_text": true,
+          "static_instruction_count": 173,
+          "static_opcode_stream_sha256": "94caa6e0aafe54ee595d985c011355f04ccd650fd2c5c282a93ae321b34e6017",
+          "instruction_machine_byte_stream_sha256": "bee60c4569886a3155b4c747a6a42c9a175644e26e1413d26910f0ca2f55c389",
+          "static_opcode_counts": {
+            "global_load_dword": 4,
+            "global_load_dwordx2": 1,
+            "global_load_dwordx4": 3,
+            "global_store_dwordx4": 2,
+            "s_and_b64": 2,
+            "s_and_saveexec_b64": 3,
+            "s_andn2_b64": 2,
+            "s_ashr_i32": 2,
+            "s_cbranch_execnz": 2,
+            "s_cbranch_execz": 6,
+            "s_endpgm": 1,
+            "s_load_dwordx2": 6,
+            "s_lshl_b64": 2,
+            "s_mov_b32": 5,
+            "s_mov_b64": 2,
+            "s_or_b64": 6,
+            "s_or_saveexec_b64": 1,
+            "s_waitcnt": 10,
+            "s_xor_b64": 2,
+            "v_add3_u32": 1,
+            "v_add_co_u32_e32": 4,
+            "v_add_co_u32_e64": 14,
+            "v_add_u32_e32": 2,
+            "v_addc_co_u32_e32": 4,
+            "v_addc_co_u32_e64": 14,
+            "v_ashrrev_i32_e32": 2,
+            "v_cmp_ge_i32_e64": 2,
+            "v_cmp_gt_u64_e32": 3,
+            "v_cmp_le_u64_e64": 1,
+            "v_cmp_lt_i32_e64": 1,
+            "v_fmac_f32_e32": 12,
+            "v_lshlrev_b32_e32": 1,
+            "v_lshlrev_b64": 9,
+            "v_mad_i64_i32": 2,
+            "v_mad_u64_u32": 1,
+            "v_mov_b32_e32": 36,
+            "v_mul_lo_u32": 2
+          },
+          "static_global_load_dwordx4": 3,
+          "static_waitcnt": 10,
+          "static_s_barrier": 0,
+          "static_ds_or_b32": 0,
+          "static_ds_instructions": {},
+          "static_FMA_MAD": 12
+        },
+        {
+          "name": "_ZN12_GLOBAL__N_114csr_coop_wide8ILi8EEEviiPKiS2_PKfS4_Pf",
+          "vgpr_count": 26,
+          "sgpr_count": 44,
+          "group_segment_fixed_size": 0,
+          "private_segment_fixed_size": 0,
+          "sgpr_spill_count": 0,
+          "vgpr_spill_count": 0,
+          "max_flat_workgroup_size": 256,
+          "wavefront_size": 64,
+          "kernarg_segment_size": 48,
+          "kernarg_segment_align": 8,
+          "object": "actual-gfx906-0.co",
+          "object_sha256": "6d8f5ea1f2b8d7a34ed9e490f78a5b1d6f4efb58f692e3e81f66a0581d414eed",
+          "metadata_independently_decoded_from_actual_ELF_MsgPack": true,
+          "all_disassembled_instruction_bytes_match_actual_ELF_text": true,
+          "static_instruction_count": 374,
+          "static_opcode_stream_sha256": "d5a85bfaad50707e4e8d965b04edbc9b9b6bc27848960d749890a6de07f031c9",
+          "instruction_machine_byte_stream_sha256": "572cf92832f9adedb20974732f4002cee3b92736e460688da05a358da80d389c",
+          "static_opcode_counts": {
+            "ds_bpermute_b32": 2,
+            "global_load_dword": 10,
+            "global_load_dwordx2": 1,
+            "global_store_dword": 8,
+            "s_add_i32": 1,
+            "s_and_b64": 1,
+            "s_and_saveexec_b64": 27,
+            "s_andn2_b64": 2,
+            "s_ashr_i32": 3,
+            "s_branch": 4,
+            "s_cbranch_execnz": 7,
+            "s_cbranch_execz": 23,
+            "s_endpgm": 1,
+            "s_load_dwordx2": 6,
+            "s_lshl_b64": 2,
+            "s_mov_b32": 7,
+            "s_mov_b64": 2,
+            "s_movk_i32": 5,
+            "s_nop": 1,
+            "s_or_b64": 30,
+            "s_waitcnt": 25,
+            "v_add3_u32": 1,
+            "v_add_co_u32_e32": 32,
+            "v_add_co_u32_e64": 18,
+            "v_add_u32_e32": 2,
+            "v_addc_co_u32_e32": 32,
+            "v_addc_co_u32_e64": 18,
+            "v_and_b32_e32": 1,
+            "v_ashrrev_i32_e32": 1,
+            "v_cmp_eq_u32_e64": 1,
+            "v_cmp_gt_i32_e32": 1,
+            "v_cmp_gt_u64_e32": 9,
+            "v_cmp_gt_u64_e64": 8,
+            "v_cmp_le_i32_e64": 1,
+            "v_cmp_lt_i32_e64": 2,
+            "v_fmac_f32_e32": 8,
+            "v_lshlrev_b32_e32": 1,
+            "v_lshlrev_b64": 18,
+            "v_mad_i64_i32": 1,
+            "v_mad_u64_u32": 1,
+            "v_max_i32_e32": 1,
+            "v_mbcnt_hi_u32_b32": 1,
+            "v_mbcnt_lo_u32_b32": 1,
+            "v_min_i32_e32": 1,
+            "v_mov_b32_e32": 41,
+            "v_mul_lo_u32": 2,
+            "v_or_b32_e32": 2,
+            "v_sub_u32_e32": 1
+          },
+          "static_global_load_dwordx4": 0,
+          "static_waitcnt": 25,
+          "static_s_barrier": 0,
+          "static_ds_or_b32": 0,
+          "static_ds_instructions": {
+            "ds_bpermute_b32": 2
+          },
+          "static_FMA_MAD": 8
+        },
+        {
+          "name": "_ZN12_GLOBAL__N_117csr_register_tileILi2EEEviiPKiS2_PKfS4_Pf",
+          "vgpr_count": 34,
+          "sgpr_count": 26,
+          "group_segment_fixed_size": 0,
+          "private_segment_fixed_size": 0,
+          "sgpr_spill_count": 0,
+          "vgpr_spill_count": 0,
+          "max_flat_workgroup_size": 256,
+          "wavefront_size": 64,
+          "kernarg_segment_size": 48,
+          "kernarg_segment_align": 8,
+          "object": "actual-gfx906-0.co",
+          "object_sha256": "6d8f5ea1f2b8d7a34ed9e490f78a5b1d6f4efb58f692e3e81f66a0581d414eed",
+          "metadata_independently_decoded_from_actual_ELF_MsgPack": true,
+          "all_disassembled_instruction_bytes_match_actual_ELF_text": true,
+          "static_instruction_count": 256,
+          "static_opcode_stream_sha256": "9c22f4db73ed80a347f6818783f05a1bbea8ca7fbea579bc1fe6b26fd98e8595",
+          "instruction_machine_byte_stream_sha256": "2db1543725695b50c83eee146c54c3d3bacf83903b23d8b69473a20303d43165",
+          "static_opcode_counts": {
+            "global_load_dword": 12,
+            "global_load_dwordx2": 1,
+            "global_load_dwordx4": 2,
+            "global_store_dword": 2,
+            "s_add_u32": 2,
+            "s_addc_u32": 2,
+            "s_and_b64": 1,
+            "s_and_saveexec_b64": 8,
+            "s_andn2_b64": 2,
+            "s_ashr_i32": 3,
+            "s_branch": 4,
+            "s_cbranch_execz": 11,
+            "s_endpgm": 1,
+            "s_load_dwordx2": 6,
+            "s_lshl_b64": 2,
+            "s_mov_b32": 6,
+            "s_mov_b64": 4,
+            "s_or_b64": 11,
+            "s_or_saveexec_b64": 1,
+            "s_waitcnt": 11,
+            "s_xor_b64": 2,
+            "v_add3_u32": 2,
+            "v_add_co_u32_e32": 8,
+            "v_add_co_u32_e64": 28,
+            "v_add_u32_e32": 3,
+            "v_addc_co_u32_e32": 8,
+            "v_addc_co_u32_e64": 28,
+            "v_ashrrev_i32_e32": 3,
+            "v_cmp_ge_i32_e64": 1,
+            "v_cmp_gt_i32_e32": 1,
+            "v_cmp_gt_i32_e64": 1,
+            "v_cmp_gt_u64_e32": 2,
+            "v_cmp_gt_u64_e64": 1,
+            "v_cmp_lt_i32_e32": 1,
+            "v_cmp_lt_u64_e32": 3,
+            "v_cmp_lt_u64_e64": 1,
+            "v_cndmask_b32_e32": 1,
+            "v_cndmask_b32_e64": 1,
+            "v_fma_f32": 2,
+            "v_fmac_f32_e32": 8,
+            "v_lshlrev_b64": 15,
+            "v_mad_i64_i32": 4,
+            "v_mad_u64_u32": 2,
+            "v_mov_b32_e32": 31,
+            "v_mul_lo_u32": 4,
+            "v_sub_u32_e32": 3
+          },
+          "static_global_load_dwordx4": 2,
+          "static_waitcnt": 11,
+          "static_s_barrier": 0,
+          "static_ds_or_b32": 0,
+          "static_ds_instructions": {},
+          "static_FMA_MAD": 10
+        },
+        {
+          "name": "_Z21baseline_naive_kerneliiPKiS0_PKfS2_Pf",
+          "vgpr_count": 18,
+          "sgpr_count": 16,
+          "group_segment_fixed_size": 0,
+          "private_segment_fixed_size": 0,
+          "sgpr_spill_count": 0,
+          "vgpr_spill_count": 0,
+          "max_flat_workgroup_size": 256,
+          "wavefront_size": 64,
+          "kernarg_segment_size": 48,
+          "kernarg_segment_align": 8,
+          "object": "actual-gfx906-1.co",
+          "object_sha256": "3e3bd74a15d200c19e973fa10ec14859002f84a25dfdfebffab3bed92f986233",
+          "metadata_independently_decoded_from_actual_ELF_MsgPack": true,
+          "all_disassembled_instruction_bytes_match_actual_ELF_text": true,
+          "static_instruction_count": 86,
+          "static_opcode_stream_sha256": "3c111e7faad8fb7de2ec8cfbeb0087aae94840e9269e82ade4f56c5d9efc6844",
+          "instruction_machine_byte_stream_sha256": "5d12f365172cdced5f17bb65ae5dce6d0e0c66fa3ecccf7bb50398a6eb10bcf4",
+          "static_opcode_counts": {
+            "global_load_dword": 3,
+            "global_load_dwordx2": 1,
+            "global_store_dword": 1,
+            "s_and_b64": 1,
+            "s_and_saveexec_b64": 2,
+            "s_andn2_b64": 2,
+            "s_branch": 2,
+            "s_cbranch_execnz": 1,
+            "s_cbranch_execz": 4,
+            "s_endpgm": 1,
+            "s_load_dword": 1,
+            "s_load_dwordx2": 6,
+            "s_lshr_b32": 1,
+            "s_mov_b64": 2,
+            "s_mul_i32": 1,
+            "s_or_b64": 4,
+            "s_waitcnt": 6,
+            "v_add_co_u32_e32": 1,
+            "v_add_co_u32_e64": 6,
+            "v_add_u32_e32": 4,
+            "v_addc_co_u32_e32": 1,
+            "v_addc_co_u32_e64": 6,
+            "v_ashrrev_i32_e32": 4,
+            "v_cmp_ge_i32_e64": 1,
+            "v_cmp_gt_i32_e32": 2,
+            "v_cmp_le_i32_e64": 1,
+            "v_cmp_lt_i32_e32": 1,
+            "v_fmac_f32_e32": 1,
+            "v_lshlrev_b64": 4,
+            "v_mad_u64_u32": 1,
+            "v_mov_b32_e32": 13,
+            "v_mul_lo_u32": 1
+          },
+          "static_global_load_dwordx4": 0,
+          "static_waitcnt": 6,
+          "static_s_barrier": 0,
+          "static_ds_or_b32": 0,
+          "static_ds_instructions": {},
+          "static_FMA_MAD": 1
+        }
+      ]
+    },
+    {
+      "version": "sharedB_p32_n128",
+      "source_sha256": "03b146193b1b76627469a3faef5be5ffd40bef5e1f6d6de5a2e714af2ffa7c85",
+      "binary_sha256": "385fe8a16bf1ceb5c245ab1a65bf9e4499de92fbfbf9a282c2560702a1ef3a04",
+      "source_file": "candidates/sharedB_p32_n128.hip",
+      "extraction_directory": "codegen-actual/precision_bench-sharedB_p32_n128",
+      "extract_exit": 0,
+      "successful_matching_receipts": [
+        {
+          "metadata_file": "logs/sharedB_p32_n128-s04-public6-precision50.command.json",
+          "metadata_sha256": "50a90448b2305d2431b19a3e67ded7cbc4e82642a2e7d4891c8ef35432042875",
+          "phase": "public6-precision50",
+          "raw_log_sha256": "d2bda8089e12a49420578652bbcb57f91b1b3b01782f2280ee2cf91fa867fa14",
+          "binary_source_and_raw_log_sha_match": true
+        },
+        {
+          "metadata_file": "logs/sharedB_p32_n128-s04-tuning16-precision50.command.json",
+          "metadata_sha256": "9ffb5a964a8ddeaf374eb43d7644d6dcc3bc1f63eca383b1b62ee4bedf11927d",
+          "phase": "tuning16-precision50",
+          "raw_log_sha256": "79fea7f9aea252ff8ca5b5820a11873d35099b2fd28483fa351575f50f5c50f5",
+          "binary_source_and_raw_log_sha_match": true
+        }
+      ],
+      "actual_source_and_binary_receipt_SHA_match": true,
+      "original_executable_before_after": {
+        "input_SHA": "385fe8a16bf1ceb5c245ab1a65bf9e4499de92fbfbf9a282c2560702a1ef3a04",
+        "saved_copy_SHA": "385fe8a16bf1ceb5c245ab1a65bf9e4499de92fbfbf9a282c2560702a1ef3a04",
+        "frozen_SHA": "385fe8a16bf1ceb5c245ab1a65bf9e4499de92fbfbf9a282c2560702a1ef3a04",
+        "remote_end_input_and_frozen_hashchecks_in_exit0_log": "PASS",
+        "local_original_remote_EXE_available": false,
+        "boundary": "Original remote EXE recheck is evidenced by retained exit0 extraction log; saved actual copy was independently rehashed locally."
+      },
+      "actual_host_ELF_fatbin_matches_raw_bytes": true,
+      "actual_bundle_payloads_equal_saved_code_objects": true,
+      "CMake_snapshot_equals_exact_original_target_rename": true,
+      "actual_precision_build_flags": {
+        "HIP_DEFINES": "-D__HIP_ROCclr__=1",
+        "HIP_FLAGS": "-O3 -DNDEBUG -std=gnu++17 --offload-arch=gfx906 --offload-arch=gfx926 --offload-arch=gfx928 --offload-arch=gfx936 -mllvm -amdgpu-early-inline-all=true -mllvm -amdgpu-function-calls=false"
+      },
+      "build_files_snapshot_SHA_matches_remote_checks": true,
+      "output_file_SHA_checks": [
+        {
+          "file": "actual-gfx906-0.co",
+          "sha256": "78b28970cdaec5570d5ab9c1442c27b249da0a6d0d4ed8f485ad70cba05a8138"
+        },
+        {
+          "file": "actual-gfx906-1.co",
+          "sha256": "3e3bd74a15d200c19e973fa10ec14859002f84a25dfdfebffab3bed92f986233"
+        },
+        {
+          "file": "precision_bench.actual",
+          "sha256": "385fe8a16bf1ceb5c245ab1a65bf9e4499de92fbfbf9a282c2560702a1ef3a04"
+        },
+        {
+          "file": "hip-fatbin.raw",
+          "sha256": "b7ce698baa50976bebbf9ef2a10254010a07dbe35f8e7caacf82d2a8639aa641"
+        },
+        {
+          "file": "precision_bench.CMakeLists.txt",
+          "sha256": "5932b974957386ba23cbd676deb4a656619c7b3c29c3c724fc5fe755079ce1b6"
+        }
+      ],
+      "resources": [
+        {
+          "name": "_ZN12_GLOBAL__N_118csr_sharedB_exact8EiiPKiS1_PKfS3_Pf",
+          "vgpr_count": 46,
+          "sgpr_count": 40,
+          "group_segment_fixed_size": 16640,
+          "private_segment_fixed_size": 0,
+          "sgpr_spill_count": 0,
+          "vgpr_spill_count": 0,
+          "max_flat_workgroup_size": 256,
+          "wavefront_size": 64,
+          "kernarg_segment_size": 48,
+          "kernarg_segment_align": 8,
+          "object": "actual-gfx906-0.co",
+          "object_sha256": "78b28970cdaec5570d5ab9c1442c27b249da0a6d0d4ed8f485ad70cba05a8138",
+          "metadata_independently_decoded_from_actual_ELF_MsgPack": true,
+          "all_disassembled_instruction_bytes_match_actual_ELF_text": true,
+          "static_instruction_count": 637,
+          "static_opcode_stream_sha256": "9ea1fd63b82c5f003577a02cad7fbbbe79e4fa12bfb066de3a6f67db18c91cbc",
+          "instruction_machine_byte_stream_sha256": "80c5172c375dc3555500b66cc959be1cc7fef5a27cf39a12fd4c6c98189168e2",
+          "static_opcode_counts": {
+            "ds_or_b32": 2,
+            "ds_read_b128": 9,
+            "ds_read_b32": 2,
+            "ds_write_b128": 1,
+            "ds_write_b32": 2,
+            "global_load_dword": 10,
+            "global_load_dwordx2": 1,
+            "global_load_dwordx4": 10,
+            "global_store_dword": 2,
+            "global_store_dwordx3": 1,
+            "s_add_i32": 6,
+            "s_add_u32": 3,
+            "s_addc_u32": 3,
+            "s_addk_i32": 1,
+            "s_and_b32": 8,
+            "s_and_b64": 17,
+            "s_and_saveexec_b64": 19,
+            "s_andn2_b64": 7,
+            "s_ashr_i32": 6,
+            "s_barrier": 8,
+            "s_bfe_i32": 2,
+            "s_branch": 7,
+            "s_cbranch_execnz": 4,
+            "s_cbranch_execz": 19,
+            "s_cbranch_scc0": 1,
+            "s_cbranch_scc1": 7,
+            "s_cbranch_vccnz": 4,
+            "s_cbranch_vccz": 3,
+            "s_cmp_eq_u32": 3,
+            "s_cmp_gt_i32": 1,
+            "s_cmp_le_i32": 1,
+            "s_cmp_lg_u32": 4,
+            "s_cmp_lt_i32": 1,
+            "s_cmp_lt_u32": 1,
+            "s_cselect_b32": 2,
+            "s_cselect_b64": 3,
+            "s_endpgm": 2,
+            "s_load_dword": 2,
+            "s_load_dwordx2": 7,
+            "s_lshl_b32": 1,
+            "s_lshl_b64": 3,
+            "s_lshr_b32": 1,
+            "s_max_i32": 1,
+            "s_min_i32": 1,
+            "s_mov_b32": 9,
+            "s_mov_b64": 15,
+            "s_movk_i32": 2,
+            "s_mul_i32": 2,
+            "s_nop": 5,
+            "s_or_b32": 2,
+            "s_or_b64": 31,
+            "s_sub_i32": 2,
+            "s_sub_u32": 1,
+            "s_subb_u32": 1,
+            "s_waitcnt": 41,
+            "v_add3_u32": 2,
+            "v_add_co_u32_e32": 33,
+            "v_add_co_u32_e64": 4,
+            "v_add_u32_e32": 15,
+            "v_addc_co_u32_e32": 33,
+            "v_addc_co_u32_e64": 4,
+            "v_and_b32_e32": 1,
+            "v_ashrrev_i32_e32": 7,
+            "v_cmp_eq_u32_e32": 6,
+            "v_cmp_ge_i32_e32": 1,
+            "v_cmp_gt_i32_e32": 1,
+            "v_cmp_gt_i32_e64": 1,
+            "v_cmp_gt_u32_e32": 2,
+            "v_cmp_gt_u32_e64": 1,
+            "v_cmp_gt_u64_e32": 2,
+            "v_cmp_gt_u64_e64": 2,
+            "v_cmp_le_u64_e64": 1,
+            "v_cmp_lt_i32_e32": 3,
+            "v_cmp_lt_u32_e64": 3,
+            "v_cmp_lt_u64_e64": 2,
+            "v_cmp_ne_u32_e32": 3,
+            "v_cmp_ne_u32_e64": 1,
+            "v_cndmask_b32_e32": 1,
+            "v_cndmask_b32_e64": 2,
+            "v_fmac_f32_e32": 56,
+            "v_lshl_add_u32": 2,
+            "v_lshl_or_b32": 2,
+            "v_lshlrev_b32_e32": 2,
+            "v_lshlrev_b64": 23,
+            "v_lshrrev_b32_e32": 3,
+            "v_mad_i64_i32": 6,
+            "v_mad_u32_u24": 2,
+            "v_mad_u64_u32": 4,
+            "v_mbcnt_hi_u32_b32": 2,
+            "v_mbcnt_lo_u32_b32": 2,
+            "v_mov_b32_dpp": 2,
+            "v_mov_b32_e32": 65,
+            "v_mul_lo_u32": 4,
+            "v_or_b32_dpp": 10,
+            "v_or_b32_e32": 2,
+            "v_readfirstlane_b32": 1,
+            "v_readlane_b32": 4,
+            "v_sub_u32_e32": 4
+          },
+          "static_global_load_dwordx4": 10,
+          "static_waitcnt": 41,
+          "static_s_barrier": 8,
+          "static_ds_or_b32": 2,
+          "static_ds_instructions": {
+            "ds_or_b32": 2,
+            "ds_read_b128": 9,
+            "ds_read_b32": 2,
+            "ds_write_b128": 1,
+            "ds_write_b32": 2
+          },
+          "static_FMA_MAD": 56
+        },
+        {
+          "name": "_ZN12_GLOBAL__N_117csr_vector4_savedEiiPKiS1_PKfS3_Pf",
+          "vgpr_count": 33,
+          "sgpr_count": 22,
+          "group_segment_fixed_size": 0,
+          "private_segment_fixed_size": 0,
+          "sgpr_spill_count": 0,
+          "vgpr_spill_count": 0,
+          "max_flat_workgroup_size": 256,
+          "wavefront_size": 64,
+          "kernarg_segment_size": 48,
+          "kernarg_segment_align": 8,
+          "object": "actual-gfx906-0.co",
+          "object_sha256": "78b28970cdaec5570d5ab9c1442c27b249da0a6d0d4ed8f485ad70cba05a8138",
+          "metadata_independently_decoded_from_actual_ELF_MsgPack": true,
+          "all_disassembled_instruction_bytes_match_actual_ELF_text": true,
+          "static_instruction_count": 170,
+          "static_opcode_stream_sha256": "6895dd4c30242db5e7051cfd7650640b7b052d3e07a203f389fd39d0077fce64",
+          "instruction_machine_byte_stream_sha256": "e25f412f51eb0f199897d2f605925c44c3e628652fa0a02948cf050fa5ad5168",
+          "static_opcode_counts": {
+            "global_load_dword": 2,
+            "global_load_dwordx2": 1,
+            "global_load_dwordx4": 7,
+            "global_store_dwordx4": 1,
+            "s_add_u32": 2,
+            "s_addc_u32": 2,
+            "s_and_b64": 1,
+            "s_and_saveexec_b64": 3,
+            "s_andn2_b64": 2,
+            "s_ashr_i32": 2,
+            "s_cbranch_execnz": 2,
+            "s_cbranch_execz": 4,
+            "s_endpgm": 1,
+            "s_load_dwordx2": 6,
+            "s_lshl_b64": 2,
+            "s_mov_b32": 5,
+            "s_mov_b64": 4,
+            "s_or_b64": 6,
+            "s_waitcnt": 11,
+            "v_add3_u32": 1,
+            "v_add_co_u32_e32": 15,
+            "v_add_co_u32_e64": 1,
+            "v_add_u32_e32": 3,
+            "v_addc_co_u32_e32": 15,
+            "v_addc_co_u32_e64": 1,
+            "v_ashrrev_i32_e32": 2,
+            "v_cmp_ge_i32_e32": 1,
+            "v_cmp_gt_i32_e32": 1,
+            "v_cmp_gt_u64_e32": 2,
+            "v_cmp_lt_i32_e32": 2,
+            "v_fmac_f32_e32": 20,
+            "v_lshlrev_b32_e32": 1,
+            "v_lshlrev_b64": 10,
+            "v_mad_i64_i32": 5,
+            "v_mad_u64_u32": 1,
+            "v_mov_b32_e32": 20,
+            "v_mul_lo_u32": 2,
+            "v_sub_u32_e32": 3
+          },
+          "static_global_load_dwordx4": 7,
+          "static_waitcnt": 11,
+          "static_s_barrier": 0,
+          "static_ds_or_b32": 0,
+          "static_ds_instructions": {},
+          "static_FMA_MAD": 20
+        },
+        {
+          "name": "_ZN12_GLOBAL__N_112csr_dual4_p1EiiPKiS1_PKfS3_Pf",
+          "vgpr_count": 31,
+          "sgpr_count": 20,
+          "group_segment_fixed_size": 0,
+          "private_segment_fixed_size": 0,
+          "sgpr_spill_count": 0,
+          "vgpr_spill_count": 0,
+          "max_flat_workgroup_size": 256,
+          "wavefront_size": 64,
+          "kernarg_segment_size": 48,
+          "kernarg_segment_align": 8,
+          "object": "actual-gfx906-0.co",
+          "object_sha256": "78b28970cdaec5570d5ab9c1442c27b249da0a6d0d4ed8f485ad70cba05a8138",
+          "metadata_independently_decoded_from_actual_ELF_MsgPack": true,
+          "all_disassembled_instruction_bytes_match_actual_ELF_text": true,
+          "static_instruction_count": 173,
+          "static_opcode_stream_sha256": "94caa6e0aafe54ee595d985c011355f04ccd650fd2c5c282a93ae321b34e6017",
+          "instruction_machine_byte_stream_sha256": "bee60c4569886a3155b4c747a6a42c9a175644e26e1413d26910f0ca2f55c389",
+          "static_opcode_counts": {
+            "global_load_dword": 4,
+            "global_load_dwordx2": 1,
+            "global_load_dwordx4": 3,
+            "global_store_dwordx4": 2,
+            "s_and_b64": 2,
+            "s_and_saveexec_b64": 3,
+            "s_andn2_b64": 2,
+            "s_ashr_i32": 2,
+            "s_cbranch_execnz": 2,
+            "s_cbranch_execz": 6,
+            "s_endpgm": 1,
+            "s_load_dwordx2": 6,
+            "s_lshl_b64": 2,
+            "s_mov_b32": 5,
+            "s_mov_b64": 2,
+            "s_or_b64": 6,
+            "s_or_saveexec_b64": 1,
+            "s_waitcnt": 10,
+            "s_xor_b64": 2,
+            "v_add3_u32": 1,
+            "v_add_co_u32_e32": 4,
+            "v_add_co_u32_e64": 14,
+            "v_add_u32_e32": 2,
+            "v_addc_co_u32_e32": 4,
+            "v_addc_co_u32_e64": 14,
+            "v_ashrrev_i32_e32": 2,
+            "v_cmp_ge_i32_e64": 2,
+            "v_cmp_gt_u64_e32": 3,
+            "v_cmp_le_u64_e64": 1,
+            "v_cmp_lt_i32_e64": 1,
+            "v_fmac_f32_e32": 12,
+            "v_lshlrev_b32_e32": 1,
+            "v_lshlrev_b64": 9,
+            "v_mad_i64_i32": 2,
+            "v_mad_u64_u32": 1,
+            "v_mov_b32_e32": 36,
+            "v_mul_lo_u32": 2
+          },
+          "static_global_load_dwordx4": 3,
+          "static_waitcnt": 10,
+          "static_s_barrier": 0,
+          "static_ds_or_b32": 0,
+          "static_ds_instructions": {},
+          "static_FMA_MAD": 12
+        },
+        {
+          "name": "_ZN12_GLOBAL__N_114csr_coop_wide8ILi8EEEviiPKiS2_PKfS4_Pf",
+          "vgpr_count": 26,
+          "sgpr_count": 44,
+          "group_segment_fixed_size": 0,
+          "private_segment_fixed_size": 0,
+          "sgpr_spill_count": 0,
+          "vgpr_spill_count": 0,
+          "max_flat_workgroup_size": 256,
+          "wavefront_size": 64,
+          "kernarg_segment_size": 48,
+          "kernarg_segment_align": 8,
+          "object": "actual-gfx906-0.co",
+          "object_sha256": "78b28970cdaec5570d5ab9c1442c27b249da0a6d0d4ed8f485ad70cba05a8138",
+          "metadata_independently_decoded_from_actual_ELF_MsgPack": true,
+          "all_disassembled_instruction_bytes_match_actual_ELF_text": true,
+          "static_instruction_count": 374,
+          "static_opcode_stream_sha256": "d5a85bfaad50707e4e8d965b04edbc9b9b6bc27848960d749890a6de07f031c9",
+          "instruction_machine_byte_stream_sha256": "572cf92832f9adedb20974732f4002cee3b92736e460688da05a358da80d389c",
+          "static_opcode_counts": {
+            "ds_bpermute_b32": 2,
+            "global_load_dword": 10,
+            "global_load_dwordx2": 1,
+            "global_store_dword": 8,
+            "s_add_i32": 1,
+            "s_and_b64": 1,
+            "s_and_saveexec_b64": 27,
+            "s_andn2_b64": 2,
+            "s_ashr_i32": 3,
+            "s_branch": 4,
+            "s_cbranch_execnz": 7,
+            "s_cbranch_execz": 23,
+            "s_endpgm": 1,
+            "s_load_dwordx2": 6,
+            "s_lshl_b64": 2,
+            "s_mov_b32": 7,
+            "s_mov_b64": 2,
+            "s_movk_i32": 5,
+            "s_nop": 1,
+            "s_or_b64": 30,
+            "s_waitcnt": 25,
+            "v_add3_u32": 1,
+            "v_add_co_u32_e32": 32,
+            "v_add_co_u32_e64": 18,
+            "v_add_u32_e32": 2,
+            "v_addc_co_u32_e32": 32,
+            "v_addc_co_u32_e64": 18,
+            "v_and_b32_e32": 1,
+            "v_ashrrev_i32_e32": 1,
+            "v_cmp_eq_u32_e64": 1,
+            "v_cmp_gt_i32_e32": 1,
+            "v_cmp_gt_u64_e32": 9,
+            "v_cmp_gt_u64_e64": 8,
+            "v_cmp_le_i32_e64": 1,
+            "v_cmp_lt_i32_e64": 2,
+            "v_fmac_f32_e32": 8,
+            "v_lshlrev_b32_e32": 1,
+            "v_lshlrev_b64": 18,
+            "v_mad_i64_i32": 1,
+            "v_mad_u64_u32": 1,
+            "v_max_i32_e32": 1,
+            "v_mbcnt_hi_u32_b32": 1,
+            "v_mbcnt_lo_u32_b32": 1,
+            "v_min_i32_e32": 1,
+            "v_mov_b32_e32": 41,
+            "v_mul_lo_u32": 2,
+            "v_or_b32_e32": 2,
+            "v_sub_u32_e32": 1
+          },
+          "static_global_load_dwordx4": 0,
+          "static_waitcnt": 25,
+          "static_s_barrier": 0,
+          "static_ds_or_b32": 0,
+          "static_ds_instructions": {
+            "ds_bpermute_b32": 2
+          },
+          "static_FMA_MAD": 8
+        },
+        {
+          "name": "_ZN12_GLOBAL__N_117csr_register_tileILi2EEEviiPKiS2_PKfS4_Pf",
+          "vgpr_count": 34,
+          "sgpr_count": 26,
+          "group_segment_fixed_size": 0,
+          "private_segment_fixed_size": 0,
+          "sgpr_spill_count": 0,
+          "vgpr_spill_count": 0,
+          "max_flat_workgroup_size": 256,
+          "wavefront_size": 64,
+          "kernarg_segment_size": 48,
+          "kernarg_segment_align": 8,
+          "object": "actual-gfx906-0.co",
+          "object_sha256": "78b28970cdaec5570d5ab9c1442c27b249da0a6d0d4ed8f485ad70cba05a8138",
+          "metadata_independently_decoded_from_actual_ELF_MsgPack": true,
+          "all_disassembled_instruction_bytes_match_actual_ELF_text": true,
+          "static_instruction_count": 256,
+          "static_opcode_stream_sha256": "9c22f4db73ed80a347f6818783f05a1bbea8ca7fbea579bc1fe6b26fd98e8595",
+          "instruction_machine_byte_stream_sha256": "2db1543725695b50c83eee146c54c3d3bacf83903b23d8b69473a20303d43165",
+          "static_opcode_counts": {
+            "global_load_dword": 12,
+            "global_load_dwordx2": 1,
+            "global_load_dwordx4": 2,
+            "global_store_dword": 2,
+            "s_add_u32": 2,
+            "s_addc_u32": 2,
+            "s_and_b64": 1,
+            "s_and_saveexec_b64": 8,
+            "s_andn2_b64": 2,
+            "s_ashr_i32": 3,
+            "s_branch": 4,
+            "s_cbranch_execz": 11,
+            "s_endpgm": 1,
+            "s_load_dwordx2": 6,
+            "s_lshl_b64": 2,
+            "s_mov_b32": 6,
+            "s_mov_b64": 4,
+            "s_or_b64": 11,
+            "s_or_saveexec_b64": 1,
+            "s_waitcnt": 11,
+            "s_xor_b64": 2,
+            "v_add3_u32": 2,
+            "v_add_co_u32_e32": 8,
+            "v_add_co_u32_e64": 28,
+            "v_add_u32_e32": 3,
+            "v_addc_co_u32_e32": 8,
+            "v_addc_co_u32_e64": 28,
+            "v_ashrrev_i32_e32": 3,
+            "v_cmp_ge_i32_e64": 1,
+            "v_cmp_gt_i32_e32": 1,
+            "v_cmp_gt_i32_e64": 1,
+            "v_cmp_gt_u64_e32": 2,
+            "v_cmp_gt_u64_e64": 1,
+            "v_cmp_lt_i32_e32": 1,
+            "v_cmp_lt_u64_e32": 3,
+            "v_cmp_lt_u64_e64": 1,
+            "v_cndmask_b32_e32": 1,
+            "v_cndmask_b32_e64": 1,
+            "v_fma_f32": 2,
+            "v_fmac_f32_e32": 8,
+            "v_lshlrev_b64": 15,
+            "v_mad_i64_i32": 4,
+            "v_mad_u64_u32": 2,
+            "v_mov_b32_e32": 31,
+            "v_mul_lo_u32": 4,
+            "v_sub_u32_e32": 3
+          },
+          "static_global_load_dwordx4": 2,
+          "static_waitcnt": 11,
+          "static_s_barrier": 0,
+          "static_ds_or_b32": 0,
+          "static_ds_instructions": {},
+          "static_FMA_MAD": 10
+        },
+        {
+          "name": "_Z21baseline_naive_kerneliiPKiS0_PKfS2_Pf",
+          "vgpr_count": 18,
+          "sgpr_count": 16,
+          "group_segment_fixed_size": 0,
+          "private_segment_fixed_size": 0,
+          "sgpr_spill_count": 0,
+          "vgpr_spill_count": 0,
+          "max_flat_workgroup_size": 256,
+          "wavefront_size": 64,
+          "kernarg_segment_size": 48,
+          "kernarg_segment_align": 8,
+          "object": "actual-gfx906-1.co",
+          "object_sha256": "3e3bd74a15d200c19e973fa10ec14859002f84a25dfdfebffab3bed92f986233",
+          "metadata_independently_decoded_from_actual_ELF_MsgPack": true,
+          "all_disassembled_instruction_bytes_match_actual_ELF_text": true,
+          "static_instruction_count": 86,
+          "static_opcode_stream_sha256": "3c111e7faad8fb7de2ec8cfbeb0087aae94840e9269e82ade4f56c5d9efc6844",
+          "instruction_machine_byte_stream_sha256": "5d12f365172cdced5f17bb65ae5dce6d0e0c66fa3ecccf7bb50398a6eb10bcf4",
+          "static_opcode_counts": {
+            "global_load_dword": 3,
+            "global_load_dwordx2": 1,
+            "global_store_dword": 1,
+            "s_and_b64": 1,
+            "s_and_saveexec_b64": 2,
+            "s_andn2_b64": 2,
+            "s_branch": 2,
+            "s_cbranch_execnz": 1,
+            "s_cbranch_execz": 4,
+            "s_endpgm": 1,
+            "s_load_dword": 1,
+            "s_load_dwordx2": 6,
+            "s_lshr_b32": 1,
+            "s_mov_b64": 2,
+            "s_mul_i32": 1,
+            "s_or_b64": 4,
+            "s_waitcnt": 6,
+            "v_add_co_u32_e32": 1,
+            "v_add_co_u32_e64": 6,
+            "v_add_u32_e32": 4,
+            "v_addc_co_u32_e32": 1,
+            "v_addc_co_u32_e64": 6,
+            "v_ashrrev_i32_e32": 4,
+            "v_cmp_ge_i32_e64": 1,
+            "v_cmp_gt_i32_e32": 2,
+            "v_cmp_le_i32_e64": 1,
+            "v_cmp_lt_i32_e32": 1,
+            "v_fmac_f32_e32": 1,
+            "v_lshlrev_b64": 4,
+            "v_mad_u64_u32": 1,
+            "v_mov_b32_e32": 13,
+            "v_mul_lo_u32": 1
+          },
+          "static_global_load_dwordx4": 0,
+          "static_waitcnt": 6,
+          "static_s_barrier": 0,
+          "static_ds_or_b32": 0,
+          "static_ds_instructions": {},
+          "static_FMA_MAD": 1
+        }
+      ]
+    },
+    {
+      "version": "sharedB_p16_soa_n128",
+      "source_sha256": "10f98541015d6280c9a8bd3cdef17f3a18a6be5eb2661b8bc99f3a0fbdbadc65",
+      "binary_sha256": "ec63d353a0871959f131dc84bc65dc820a51afe82d2a92ed51733efd14fd9a1c",
+      "source_file": "candidates/sharedB_p16_soa_n128.hip",
+      "extraction_directory": "codegen-actual/precision_bench-sharedB_p16_soa_n128",
+      "extract_exit": 0,
+      "successful_matching_receipts": [
+        {
+          "metadata_file": "logs/sharedB_p16_soa_n128-s04-public6-precision50.command.json",
+          "metadata_sha256": "8ad85cecf1e4be58f5aa423c7ae09ffbddcce980b85de2b08624e12a6714f6a8",
+          "phase": "public6-precision50",
+          "raw_log_sha256": "aab1a892b070b9644646435e548a867ac2921cdeb2b5ad44bdb46703921fec2d",
+          "binary_source_and_raw_log_sha_match": true
+        },
+        {
+          "metadata_file": "logs/sharedB_p16_soa_n128-s04-tuning16-precision50.command.json",
+          "metadata_sha256": "9c6ca1c85bfb83186b7df88422c2e3e6818eea59939e88208828d43641efaa36",
+          "phase": "tuning16-precision50",
+          "raw_log_sha256": "532cb147dbf0ebc35d2854ed052ba4012ec6bfc72572d77eee146a089ba7d9e6",
+          "binary_source_and_raw_log_sha_match": true
+        }
+      ],
+      "actual_source_and_binary_receipt_SHA_match": true,
+      "original_executable_before_after": {
+        "input_SHA": "ec63d353a0871959f131dc84bc65dc820a51afe82d2a92ed51733efd14fd9a1c",
+        "saved_copy_SHA": "ec63d353a0871959f131dc84bc65dc820a51afe82d2a92ed51733efd14fd9a1c",
+        "frozen_SHA": "ec63d353a0871959f131dc84bc65dc820a51afe82d2a92ed51733efd14fd9a1c",
+        "remote_end_input_and_frozen_hashchecks_in_exit0_log": "PASS",
+        "local_original_remote_EXE_available": false,
+        "boundary": "Original remote EXE recheck is evidenced by retained exit0 extraction log; saved actual copy was independently rehashed locally."
+      },
+      "actual_host_ELF_fatbin_matches_raw_bytes": true,
+      "actual_bundle_payloads_equal_saved_code_objects": true,
+      "CMake_snapshot_equals_exact_original_target_rename": true,
+      "actual_precision_build_flags": {
+        "HIP_DEFINES": "-D__HIP_ROCclr__=1",
+        "HIP_FLAGS": "-O3 -DNDEBUG -std=gnu++17 --offload-arch=gfx906 --offload-arch=gfx926 --offload-arch=gfx928 --offload-arch=gfx936 -mllvm -amdgpu-early-inline-all=true -mllvm -amdgpu-function-calls=false"
+      },
+      "build_files_snapshot_SHA_matches_remote_checks": true,
+      "output_file_SHA_checks": [
+        {
+          "file": "actual-gfx906-0.co",
+          "sha256": "0470c595f54f64e206a80598e81e3ca64f2e30cf519d77e149bd005b499e21c0"
+        },
+        {
+          "file": "actual-gfx906-1.co",
+          "sha256": "3e3bd74a15d200c19e973fa10ec14859002f84a25dfdfebffab3bed92f986233"
+        },
+        {
+          "file": "precision_bench.actual",
+          "sha256": "ec63d353a0871959f131dc84bc65dc820a51afe82d2a92ed51733efd14fd9a1c"
+        },
+        {
+          "file": "hip-fatbin.raw",
+          "sha256": "5cb6c346392cd13ce9a92c7589cb61f1994ec29a20495f7883d3e98c86e984b5"
+        },
+        {
+          "file": "precision_bench.CMakeLists.txt",
+          "sha256": "5932b974957386ba23cbd676deb4a656619c7b3c29c3c724fc5fe755079ce1b6"
+        }
+      ],
+      "resources": [
+        {
+          "name": "_ZN12_GLOBAL__N_118csr_sharedB_exact8EiiPKiS1_PKfS3_Pf",
+          "vgpr_count": 46,
+          "sgpr_count": 40,
+          "group_segment_fixed_size": 8448,
+          "private_segment_fixed_size": 0,
+          "sgpr_spill_count": 0,
+          "vgpr_spill_count": 0,
+          "max_flat_workgroup_size": 256,
+          "wavefront_size": 64,
+          "kernarg_segment_size": 48,
+          "kernarg_segment_align": 8,
+          "object": "actual-gfx906-0.co",
+          "object_sha256": "0470c595f54f64e206a80598e81e3ca64f2e30cf519d77e149bd005b499e21c0",
+          "metadata_independently_decoded_from_actual_ELF_MsgPack": true,
+          "all_disassembled_instruction_bytes_match_actual_ELF_text": true,
+          "static_instruction_count": 657,
+          "static_opcode_stream_sha256": "adc0ac19e3c7526b6f6c50c6fc9bb2ec86bfaf76c68a00de0f1222cbd89fa6c8",
+          "instruction_machine_byte_stream_sha256": "17713be6c38b9cb35394594f02e094bb658a95fd4beecd5a1c6523b701249aca",
+          "static_opcode_counts": {
+            "ds_or_b32": 2,
+            "ds_read2_b32": 16,
+            "ds_read2st64_b32": 2,
+            "ds_read_b32": 2,
+            "ds_write2st64_b32": 2,
+            "ds_write_b32": 2,
+            "global_load_dword": 10,
+            "global_load_dwordx2": 1,
+            "global_load_dwordx4": 10,
+            "global_store_dword": 2,
+            "global_store_dwordx3": 1,
+            "s_add_i32": 6,
+            "s_add_u32": 3,
+            "s_addc_u32": 3,
+            "s_addk_i32": 1,
+            "s_and_b32": 8,
+            "s_and_b64": 18,
+            "s_and_saveexec_b64": 19,
+            "s_andn2_b64": 7,
+            "s_ashr_i32": 6,
+            "s_barrier": 8,
+            "s_bfe_i32": 2,
+            "s_branch": 7,
+            "s_cbranch_execnz": 4,
+            "s_cbranch_execz": 19,
+            "s_cbranch_scc0": 1,
+            "s_cbranch_scc1": 7,
+            "s_cbranch_vccnz": 4,
+            "s_cbranch_vccz": 3,
+            "s_cmp_eq_u32": 3,
+            "s_cmp_gt_i32": 1,
+            "s_cmp_le_i32": 1,
+            "s_cmp_lg_u32": 4,
+            "s_cmp_lt_i32": 1,
+            "s_cmp_lt_u32": 1,
+            "s_cselect_b32": 2,
+            "s_cselect_b64": 3,
+            "s_endpgm": 2,
+            "s_load_dword": 2,
+            "s_load_dwordx2": 7,
+            "s_lshl_b32": 1,
+            "s_lshl_b64": 3,
+            "s_lshr_b32": 1,
+            "s_max_i32": 1,
+            "s_min_i32": 1,
+            "s_mov_b32": 9,
+            "s_mov_b64": 15,
+            "s_movk_i32": 1,
+            "s_mul_i32": 2,
+            "s_nop": 5,
+            "s_or_b32": 2,
+            "s_or_b64": 31,
+            "s_sub_i32": 2,
+            "s_sub_u32": 1,
+            "s_subb_u32": 1,
+            "s_waitcnt": 48,
+            "s_xor_b64": 1,
+            "v_add3_u32": 2,
+            "v_add_co_u32_e32": 38,
+            "v_add_u32_e32": 17,
+            "v_addc_co_u32_e32": 37,
+            "v_and_b32_e32": 1,
+            "v_ashrrev_i32_e32": 7,
+            "v_cmp_eq_u32_e32": 6,
+            "v_cmp_ge_i32_e32": 1,
+            "v_cmp_gt_i32_e32": 2,
+            "v_cmp_gt_u32_e32": 1,
+            "v_cmp_gt_u32_e64": 2,
+            "v_cmp_gt_u64_e32": 2,
+            "v_cmp_gt_u64_e64": 2,
+            "v_cmp_le_u64_e64": 1,
+            "v_cmp_lt_i32_e32": 3,
+            "v_cmp_lt_u32_e64": 2,
+            "v_cmp_lt_u64_e64": 2,
+            "v_cmp_ne_u32_e32": 3,
+            "v_cmp_ne_u32_e64": 1,
+            "v_cndmask_b32_e32": 1,
+            "v_cndmask_b32_e64": 2,
+            "v_fmac_f32_e32": 56,
+            "v_lshl_add_u32": 2,
+            "v_lshl_or_b32": 1,
+            "v_lshlrev_b32_e32": 2,
+            "v_lshlrev_b64": 23,
+            "v_lshrrev_b32_e32": 3,
+            "v_mad_i64_i32": 6,
+            "v_mad_u32_u24": 2,
+            "v_mad_u64_u32": 4,
+            "v_mbcnt_hi_u32_b32": 2,
+            "v_mbcnt_lo_u32_b32": 2,
+            "v_mov_b32_dpp": 2,
+            "v_mov_b32_e32": 65,
+            "v_mul_lo_u32": 4,
+            "v_or_b32_dpp": 10,
+            "v_or_b32_e32": 3,
+            "v_readfirstlane_b32": 1,
+            "v_readlane_b32": 4,
+            "v_sub_u32_e32": 4
+          },
+          "static_global_load_dwordx4": 10,
+          "static_waitcnt": 48,
+          "static_s_barrier": 8,
+          "static_ds_or_b32": 2,
+          "static_ds_instructions": {
+            "ds_or_b32": 2,
+            "ds_read2_b32": 16,
+            "ds_read2st64_b32": 2,
+            "ds_read_b32": 2,
+            "ds_write2st64_b32": 2,
+            "ds_write_b32": 2
+          },
+          "static_FMA_MAD": 56
+        },
+        {
+          "name": "_ZN12_GLOBAL__N_117csr_vector4_savedEiiPKiS1_PKfS3_Pf",
+          "vgpr_count": 33,
+          "sgpr_count": 22,
+          "group_segment_fixed_size": 0,
+          "private_segment_fixed_size": 0,
+          "sgpr_spill_count": 0,
+          "vgpr_spill_count": 0,
+          "max_flat_workgroup_size": 256,
+          "wavefront_size": 64,
+          "kernarg_segment_size": 48,
+          "kernarg_segment_align": 8,
+          "object": "actual-gfx906-0.co",
+          "object_sha256": "0470c595f54f64e206a80598e81e3ca64f2e30cf519d77e149bd005b499e21c0",
+          "metadata_independently_decoded_from_actual_ELF_MsgPack": true,
+          "all_disassembled_instruction_bytes_match_actual_ELF_text": true,
+          "static_instruction_count": 170,
+          "static_opcode_stream_sha256": "6895dd4c30242db5e7051cfd7650640b7b052d3e07a203f389fd39d0077fce64",
+          "instruction_machine_byte_stream_sha256": "e25f412f51eb0f199897d2f605925c44c3e628652fa0a02948cf050fa5ad5168",
+          "static_opcode_counts": {
+            "global_load_dword": 2,
+            "global_load_dwordx2": 1,
+            "global_load_dwordx4": 7,
+            "global_store_dwordx4": 1,
+            "s_add_u32": 2,
+            "s_addc_u32": 2,
+            "s_and_b64": 1,
+            "s_and_saveexec_b64": 3,
+            "s_andn2_b64": 2,
+            "s_ashr_i32": 2,
+            "s_cbranch_execnz": 2,
+            "s_cbranch_execz": 4,
+            "s_endpgm": 1,
+            "s_load_dwordx2": 6,
+            "s_lshl_b64": 2,
+            "s_mov_b32": 5,
+            "s_mov_b64": 4,
+            "s_or_b64": 6,
+            "s_waitcnt": 11,
+            "v_add3_u32": 1,
+            "v_add_co_u32_e32": 15,
+            "v_add_co_u32_e64": 1,
+            "v_add_u32_e32": 3,
+            "v_addc_co_u32_e32": 15,
+            "v_addc_co_u32_e64": 1,
+            "v_ashrrev_i32_e32": 2,
+            "v_cmp_ge_i32_e32": 1,
+            "v_cmp_gt_i32_e32": 1,
+            "v_cmp_gt_u64_e32": 2,
+            "v_cmp_lt_i32_e32": 2,
+            "v_fmac_f32_e32": 20,
+            "v_lshlrev_b32_e32": 1,
+            "v_lshlrev_b64": 10,
+            "v_mad_i64_i32": 5,
+            "v_mad_u64_u32": 1,
+            "v_mov_b32_e32": 20,
+            "v_mul_lo_u32": 2,
+            "v_sub_u32_e32": 3
+          },
+          "static_global_load_dwordx4": 7,
+          "static_waitcnt": 11,
+          "static_s_barrier": 0,
+          "static_ds_or_b32": 0,
+          "static_ds_instructions": {},
+          "static_FMA_MAD": 20
+        },
+        {
+          "name": "_ZN12_GLOBAL__N_112csr_dual4_p1EiiPKiS1_PKfS3_Pf",
+          "vgpr_count": 31,
+          "sgpr_count": 20,
+          "group_segment_fixed_size": 0,
+          "private_segment_fixed_size": 0,
+          "sgpr_spill_count": 0,
+          "vgpr_spill_count": 0,
+          "max_flat_workgroup_size": 256,
+          "wavefront_size": 64,
+          "kernarg_segment_size": 48,
+          "kernarg_segment_align": 8,
+          "object": "actual-gfx906-0.co",
+          "object_sha256": "0470c595f54f64e206a80598e81e3ca64f2e30cf519d77e149bd005b499e21c0",
+          "metadata_independently_decoded_from_actual_ELF_MsgPack": true,
+          "all_disassembled_instruction_bytes_match_actual_ELF_text": true,
+          "static_instruction_count": 173,
+          "static_opcode_stream_sha256": "94caa6e0aafe54ee595d985c011355f04ccd650fd2c5c282a93ae321b34e6017",
+          "instruction_machine_byte_stream_sha256": "bee60c4569886a3155b4c747a6a42c9a175644e26e1413d26910f0ca2f55c389",
+          "static_opcode_counts": {
+            "global_load_dword": 4,
+            "global_load_dwordx2": 1,
+            "global_load_dwordx4": 3,
+            "global_store_dwordx4": 2,
+            "s_and_b64": 2,
+            "s_and_saveexec_b64": 3,
+            "s_andn2_b64": 2,
+            "s_ashr_i32": 2,
+            "s_cbranch_execnz": 2,
+            "s_cbranch_execz": 6,
+            "s_endpgm": 1,
+            "s_load_dwordx2": 6,
+            "s_lshl_b64": 2,
+            "s_mov_b32": 5,
+            "s_mov_b64": 2,
+            "s_or_b64": 6,
+            "s_or_saveexec_b64": 1,
+            "s_waitcnt": 10,
+            "s_xor_b64": 2,
+            "v_add3_u32": 1,
+            "v_add_co_u32_e32": 4,
+            "v_add_co_u32_e64": 14,
+            "v_add_u32_e32": 2,
+            "v_addc_co_u32_e32": 4,
+            "v_addc_co_u32_e64": 14,
+            "v_ashrrev_i32_e32": 2,
+            "v_cmp_ge_i32_e64": 2,
+            "v_cmp_gt_u64_e32": 3,
+            "v_cmp_le_u64_e64": 1,
+            "v_cmp_lt_i32_e64": 1,
+            "v_fmac_f32_e32": 12,
+            "v_lshlrev_b32_e32": 1,
+            "v_lshlrev_b64": 9,
+            "v_mad_i64_i32": 2,
+            "v_mad_u64_u32": 1,
+            "v_mov_b32_e32": 36,
+            "v_mul_lo_u32": 2
+          },
+          "static_global_load_dwordx4": 3,
+          "static_waitcnt": 10,
+          "static_s_barrier": 0,
+          "static_ds_or_b32": 0,
+          "static_ds_instructions": {},
+          "static_FMA_MAD": 12
+        },
+        {
+          "name": "_ZN12_GLOBAL__N_114csr_coop_wide8ILi8EEEviiPKiS2_PKfS4_Pf",
+          "vgpr_count": 26,
+          "sgpr_count": 44,
+          "group_segment_fixed_size": 0,
+          "private_segment_fixed_size": 0,
+          "sgpr_spill_count": 0,
+          "vgpr_spill_count": 0,
+          "max_flat_workgroup_size": 256,
+          "wavefront_size": 64,
+          "kernarg_segment_size": 48,
+          "kernarg_segment_align": 8,
+          "object": "actual-gfx906-0.co",
+          "object_sha256": "0470c595f54f64e206a80598e81e3ca64f2e30cf519d77e149bd005b499e21c0",
+          "metadata_independently_decoded_from_actual_ELF_MsgPack": true,
+          "all_disassembled_instruction_bytes_match_actual_ELF_text": true,
+          "static_instruction_count": 374,
+          "static_opcode_stream_sha256": "d5a85bfaad50707e4e8d965b04edbc9b9b6bc27848960d749890a6de07f031c9",
+          "instruction_machine_byte_stream_sha256": "572cf92832f9adedb20974732f4002cee3b92736e460688da05a358da80d389c",
+          "static_opcode_counts": {
+            "ds_bpermute_b32": 2,
+            "global_load_dword": 10,
+            "global_load_dwordx2": 1,
+            "global_store_dword": 8,
+            "s_add_i32": 1,
+            "s_and_b64": 1,
+            "s_and_saveexec_b64": 27,
+            "s_andn2_b64": 2,
+            "s_ashr_i32": 3,
+            "s_branch": 4,
+            "s_cbranch_execnz": 7,
+            "s_cbranch_execz": 23,
+            "s_endpgm": 1,
+            "s_load_dwordx2": 6,
+            "s_lshl_b64": 2,
+            "s_mov_b32": 7,
+            "s_mov_b64": 2,
+            "s_movk_i32": 5,
+            "s_nop": 1,
+            "s_or_b64": 30,
+            "s_waitcnt": 25,
+            "v_add3_u32": 1,
+            "v_add_co_u32_e32": 32,
+            "v_add_co_u32_e64": 18,
+            "v_add_u32_e32": 2,
+            "v_addc_co_u32_e32": 32,
+            "v_addc_co_u32_e64": 18,
+            "v_and_b32_e32": 1,
+            "v_ashrrev_i32_e32": 1,
+            "v_cmp_eq_u32_e64": 1,
+            "v_cmp_gt_i32_e32": 1,
+            "v_cmp_gt_u64_e32": 9,
+            "v_cmp_gt_u64_e64": 8,
+            "v_cmp_le_i32_e64": 1,
+            "v_cmp_lt_i32_e64": 2,
+            "v_fmac_f32_e32": 8,
+            "v_lshlrev_b32_e32": 1,
+            "v_lshlrev_b64": 18,
+            "v_mad_i64_i32": 1,
+            "v_mad_u64_u32": 1,
+            "v_max_i32_e32": 1,
+            "v_mbcnt_hi_u32_b32": 1,
+            "v_mbcnt_lo_u32_b32": 1,
+            "v_min_i32_e32": 1,
+            "v_mov_b32_e32": 41,
+            "v_mul_lo_u32": 2,
+            "v_or_b32_e32": 2,
+            "v_sub_u32_e32": 1
+          },
+          "static_global_load_dwordx4": 0,
+          "static_waitcnt": 25,
+          "static_s_barrier": 0,
+          "static_ds_or_b32": 0,
+          "static_ds_instructions": {
+            "ds_bpermute_b32": 2
+          },
+          "static_FMA_MAD": 8
+        },
+        {
+          "name": "_ZN12_GLOBAL__N_117csr_register_tileILi2EEEviiPKiS2_PKfS4_Pf",
+          "vgpr_count": 34,
+          "sgpr_count": 26,
+          "group_segment_fixed_size": 0,
+          "private_segment_fixed_size": 0,
+          "sgpr_spill_count": 0,
+          "vgpr_spill_count": 0,
+          "max_flat_workgroup_size": 256,
+          "wavefront_size": 64,
+          "kernarg_segment_size": 48,
+          "kernarg_segment_align": 8,
+          "object": "actual-gfx906-0.co",
+          "object_sha256": "0470c595f54f64e206a80598e81e3ca64f2e30cf519d77e149bd005b499e21c0",
+          "metadata_independently_decoded_from_actual_ELF_MsgPack": true,
+          "all_disassembled_instruction_bytes_match_actual_ELF_text": true,
+          "static_instruction_count": 256,
+          "static_opcode_stream_sha256": "9c22f4db73ed80a347f6818783f05a1bbea8ca7fbea579bc1fe6b26fd98e8595",
+          "instruction_machine_byte_stream_sha256": "2db1543725695b50c83eee146c54c3d3bacf83903b23d8b69473a20303d43165",
+          "static_opcode_counts": {
+            "global_load_dword": 12,
+            "global_load_dwordx2": 1,
+            "global_load_dwordx4": 2,
+            "global_store_dword": 2,
+            "s_add_u32": 2,
+            "s_addc_u32": 2,
+            "s_and_b64": 1,
+            "s_and_saveexec_b64": 8,
+            "s_andn2_b64": 2,
+            "s_ashr_i32": 3,
+            "s_branch": 4,
+            "s_cbranch_execz": 11,
+            "s_endpgm": 1,
+            "s_load_dwordx2": 6,
+            "s_lshl_b64": 2,
+            "s_mov_b32": 6,
+            "s_mov_b64": 4,
+            "s_or_b64": 11,
+            "s_or_saveexec_b64": 1,
+            "s_waitcnt": 11,
+            "s_xor_b64": 2,
+            "v_add3_u32": 2,
+            "v_add_co_u32_e32": 8,
+            "v_add_co_u32_e64": 28,
+            "v_add_u32_e32": 3,
+            "v_addc_co_u32_e32": 8,
+            "v_addc_co_u32_e64": 28,
+            "v_ashrrev_i32_e32": 3,
+            "v_cmp_ge_i32_e64": 1,
+            "v_cmp_gt_i32_e32": 1,
+            "v_cmp_gt_i32_e64": 1,
+            "v_cmp_gt_u64_e32": 2,
+            "v_cmp_gt_u64_e64": 1,
+            "v_cmp_lt_i32_e32": 1,
+            "v_cmp_lt_u64_e32": 3,
+            "v_cmp_lt_u64_e64": 1,
+            "v_cndmask_b32_e32": 1,
+            "v_cndmask_b32_e64": 1,
+            "v_fma_f32": 2,
+            "v_fmac_f32_e32": 8,
+            "v_lshlrev_b64": 15,
+            "v_mad_i64_i32": 4,
+            "v_mad_u64_u32": 2,
+            "v_mov_b32_e32": 31,
+            "v_mul_lo_u32": 4,
+            "v_sub_u32_e32": 3
+          },
+          "static_global_load_dwordx4": 2,
+          "static_waitcnt": 11,
+          "static_s_barrier": 0,
+          "static_ds_or_b32": 0,
+          "static_ds_instructions": {},
+          "static_FMA_MAD": 10
+        },
+        {
+          "name": "_Z21baseline_naive_kerneliiPKiS0_PKfS2_Pf",
+          "vgpr_count": 18,
+          "sgpr_count": 16,
+          "group_segment_fixed_size": 0,
+          "private_segment_fixed_size": 0,
+          "sgpr_spill_count": 0,
+          "vgpr_spill_count": 0,
+          "max_flat_workgroup_size": 256,
+          "wavefront_size": 64,
+          "kernarg_segment_size": 48,
+          "kernarg_segment_align": 8,
+          "object": "actual-gfx906-1.co",
+          "object_sha256": "3e3bd74a15d200c19e973fa10ec14859002f84a25dfdfebffab3bed92f986233",
+          "metadata_independently_decoded_from_actual_ELF_MsgPack": true,
+          "all_disassembled_instruction_bytes_match_actual_ELF_text": true,
+          "static_instruction_count": 86,
+          "static_opcode_stream_sha256": "3c111e7faad8fb7de2ec8cfbeb0087aae94840e9269e82ade4f56c5d9efc6844",
+          "instruction_machine_byte_stream_sha256": "5d12f365172cdced5f17bb65ae5dce6d0e0c66fa3ecccf7bb50398a6eb10bcf4",
+          "static_opcode_counts": {
+            "global_load_dword": 3,
+            "global_load_dwordx2": 1,
+            "global_store_dword": 1,
+            "s_and_b64": 1,
+            "s_and_saveexec_b64": 2,
+            "s_andn2_b64": 2,
+            "s_branch": 2,
+            "s_cbranch_execnz": 1,
+            "s_cbranch_execz": 4,
+            "s_endpgm": 1,
+            "s_load_dword": 1,
+            "s_load_dwordx2": 6,
+            "s_lshr_b32": 1,
+            "s_mov_b64": 2,
+            "s_mul_i32": 1,
+            "s_or_b64": 4,
+            "s_waitcnt": 6,
+            "v_add_co_u32_e32": 1,
+            "v_add_co_u32_e64": 6,
+            "v_add_u32_e32": 4,
+            "v_addc_co_u32_e32": 1,
+            "v_addc_co_u32_e64": 6,
+            "v_ashrrev_i32_e32": 4,
+            "v_cmp_ge_i32_e64": 1,
+            "v_cmp_gt_i32_e32": 2,
+            "v_cmp_le_i32_e64": 1,
+            "v_cmp_lt_i32_e32": 1,
+            "v_fmac_f32_e32": 1,
+            "v_lshlrev_b64": 4,
+            "v_mad_u64_u32": 1,
+            "v_mov_b32_e32": 13,
+            "v_mul_lo_u32": 1
+          },
+          "static_global_load_dwordx4": 0,
+          "static_waitcnt": 6,
+          "static_s_barrier": 0,
+          "static_ds_or_b32": 0,
+          "static_ds_instructions": {},
+          "static_FMA_MAD": 1
+        }
+      ]
+    },
+    {
+      "version": "rows16_contiguous",
+      "source_sha256": "279f3d9c0549b044f7c1bd29d788f4c5228fc766e4527c644d255320baac727b",
+      "binary_sha256": "44105241c6a7828f480a9251510a2b1639ff2e117f011f64648248045279bab5",
+      "source_file": "candidates/rows16_contiguous.hip",
+      "extraction_directory": "codegen-actual/precision_bench-rows16_contiguous",
+      "extract_exit": 0,
+      "successful_matching_receipts": [
+        {
+          "metadata_file": "logs/rows16_contiguous-s04-public6-precision50.command.json",
+          "metadata_sha256": "8a3c9ab790c1e2bc9e08f22aafb953ddf62ff71c85ec877e15487e5d5bfd2372",
+          "phase": "public6-precision50",
+          "raw_log_sha256": "6a611730a5c373406f37fa1a5aca2cabc5c25de9a17617d02a7567d1f92fcf9b",
+          "binary_source_and_raw_log_sha_match": true
+        },
+        {
+          "metadata_file": "logs/rows16_contiguous-s04-tuning16-precision50.command.json",
+          "metadata_sha256": "f58584c3373601e51f3b4cc9eaab626ba408cd938e05cd45ee2204e83cc334fc",
+          "phase": "tuning16-precision50",
+          "raw_log_sha256": "cdd94102bdeb8d4c3992a73e0956b17336de8840fd3bb4cf25874174873869a9",
+          "binary_source_and_raw_log_sha_match": true
+        }
+      ],
+      "actual_source_and_binary_receipt_SHA_match": true,
+      "original_executable_before_after": {
+        "input_SHA": "44105241c6a7828f480a9251510a2b1639ff2e117f011f64648248045279bab5",
+        "saved_copy_SHA": "44105241c6a7828f480a9251510a2b1639ff2e117f011f64648248045279bab5",
+        "frozen_SHA": "44105241c6a7828f480a9251510a2b1639ff2e117f011f64648248045279bab5",
+        "remote_end_input_and_frozen_hashchecks_in_exit0_log": "PASS",
+        "local_original_remote_EXE_available": false,
+        "boundary": "Original remote EXE recheck is evidenced by retained exit0 extraction log; saved actual copy was independently rehashed locally."
+      },
+      "actual_host_ELF_fatbin_matches_raw_bytes": true,
+      "actual_bundle_payloads_equal_saved_code_objects": true,
+      "CMake_snapshot_equals_exact_original_target_rename": true,
+      "actual_precision_build_flags": {
+        "HIP_DEFINES": "-D__HIP_ROCclr__=1",
+        "HIP_FLAGS": "-O3 -DNDEBUG -std=gnu++17 --offload-arch=gfx906 --offload-arch=gfx926 --offload-arch=gfx928 --offload-arch=gfx936 -mllvm -amdgpu-early-inline-all=true -mllvm -amdgpu-function-calls=false"
+      },
+      "build_files_snapshot_SHA_matches_remote_checks": true,
+      "output_file_SHA_checks": [
+        {
+          "file": "actual-gfx906-0.co",
+          "sha256": "bfa9d4e50ebbc755cb24f37d00cbac9514f0bea62634c50663bf3944907aec91"
+        },
+        {
+          "file": "actual-gfx906-1.co",
+          "sha256": "3e3bd74a15d200c19e973fa10ec14859002f84a25dfdfebffab3bed92f986233"
+        },
+        {
+          "file": "precision_bench.actual",
+          "sha256": "44105241c6a7828f480a9251510a2b1639ff2e117f011f64648248045279bab5"
+        },
+        {
+          "file": "hip-fatbin.raw",
+          "sha256": "234287c1cb05ffc624a9d7883d9797236fcf5b2982ed51149c424d74f778ba58"
+        },
+        {
+          "file": "precision_bench.CMakeLists.txt",
+          "sha256": "5932b974957386ba23cbd676deb4a656619c7b3c29c3c724fc5fe755079ce1b6"
+        }
+      ],
+      "resources": [
+        {
+          "name": "_ZN12_GLOBAL__N_116csr_vector4_tileEiiPKiS1_PKfS3_Pf",
+          "vgpr_count": 33,
+          "sgpr_count": 22,
+          "group_segment_fixed_size": 0,
+          "private_segment_fixed_size": 0,
+          "sgpr_spill_count": 0,
+          "vgpr_spill_count": 0,
+          "max_flat_workgroup_size": 256,
+          "wavefront_size": 64,
+          "kernarg_segment_size": 48,
+          "kernarg_segment_align": 8,
+          "object": "actual-gfx906-0.co",
+          "object_sha256": "bfa9d4e50ebbc755cb24f37d00cbac9514f0bea62634c50663bf3944907aec91",
+          "metadata_independently_decoded_from_actual_ELF_MsgPack": true,
+          "all_disassembled_instruction_bytes_match_actual_ELF_text": true,
+          "static_instruction_count": 170,
+          "static_opcode_stream_sha256": "6895dd4c30242db5e7051cfd7650640b7b052d3e07a203f389fd39d0077fce64",
+          "instruction_machine_byte_stream_sha256": "e33ea6d852947bd42de2267826e3e36d4e6aa65db60f25e4549d1ee0ccf26649",
+          "static_opcode_counts": {
+            "global_load_dword": 2,
+            "global_load_dwordx2": 1,
+            "global_load_dwordx4": 7,
+            "global_store_dwordx4": 1,
+            "s_add_u32": 2,
+            "s_addc_u32": 2,
+            "s_and_b64": 1,
+            "s_and_saveexec_b64": 3,
+            "s_andn2_b64": 2,
+            "s_ashr_i32": 2,
+            "s_cbranch_execnz": 2,
+            "s_cbranch_execz": 4,
+            "s_endpgm": 1,
+            "s_load_dwordx2": 6,
+            "s_lshl_b64": 2,
+            "s_mov_b32": 5,
+            "s_mov_b64": 4,
+            "s_or_b64": 6,
+            "s_waitcnt": 11,
+            "v_add3_u32": 1,
+            "v_add_co_u32_e32": 15,
+            "v_add_co_u32_e64": 1,
+            "v_add_u32_e32": 3,
+            "v_addc_co_u32_e32": 15,
+            "v_addc_co_u32_e64": 1,
+            "v_ashrrev_i32_e32": 2,
+            "v_cmp_ge_i32_e32": 1,
+            "v_cmp_gt_i32_e32": 1,
+            "v_cmp_gt_u64_e32": 2,
+            "v_cmp_lt_i32_e32": 2,
+            "v_fmac_f32_e32": 20,
+            "v_lshlrev_b32_e32": 1,
+            "v_lshlrev_b64": 10,
+            "v_mad_i64_i32": 5,
+            "v_mad_u64_u32": 1,
+            "v_mov_b32_e32": 20,
+            "v_mul_lo_u32": 2,
+            "v_sub_u32_e32": 3
+          },
+          "static_global_load_dwordx4": 7,
+          "static_waitcnt": 11,
+          "static_s_barrier": 0,
+          "static_ds_or_b32": 0,
+          "static_ds_instructions": {},
+          "static_FMA_MAD": 20
+        },
+        {
+          "name": "_ZN12_GLOBAL__N_112csr_dual4_p1EiiPKiS1_PKfS3_Pf",
+          "vgpr_count": 31,
+          "sgpr_count": 20,
+          "group_segment_fixed_size": 0,
+          "private_segment_fixed_size": 0,
+          "sgpr_spill_count": 0,
+          "vgpr_spill_count": 0,
+          "max_flat_workgroup_size": 256,
+          "wavefront_size": 64,
+          "kernarg_segment_size": 48,
+          "kernarg_segment_align": 8,
+          "object": "actual-gfx906-0.co",
+          "object_sha256": "bfa9d4e50ebbc755cb24f37d00cbac9514f0bea62634c50663bf3944907aec91",
+          "metadata_independently_decoded_from_actual_ELF_MsgPack": true,
+          "all_disassembled_instruction_bytes_match_actual_ELF_text": true,
+          "static_instruction_count": 173,
+          "static_opcode_stream_sha256": "94caa6e0aafe54ee595d985c011355f04ccd650fd2c5c282a93ae321b34e6017",
+          "instruction_machine_byte_stream_sha256": "2fa3229604d3d9e560c13d1809fa3f0486936cde2638362021ce455d6e2a3f3b",
+          "static_opcode_counts": {
+            "global_load_dword": 4,
+            "global_load_dwordx2": 1,
+            "global_load_dwordx4": 3,
+            "global_store_dwordx4": 2,
+            "s_and_b64": 2,
+            "s_and_saveexec_b64": 3,
+            "s_andn2_b64": 2,
+            "s_ashr_i32": 2,
+            "s_cbranch_execnz": 2,
+            "s_cbranch_execz": 6,
+            "s_endpgm": 1,
+            "s_load_dwordx2": 6,
+            "s_lshl_b64": 2,
+            "s_mov_b32": 5,
+            "s_mov_b64": 2,
+            "s_or_b64": 6,
+            "s_or_saveexec_b64": 1,
+            "s_waitcnt": 10,
+            "s_xor_b64": 2,
+            "v_add3_u32": 1,
+            "v_add_co_u32_e32": 4,
+            "v_add_co_u32_e64": 14,
+            "v_add_u32_e32": 2,
+            "v_addc_co_u32_e32": 4,
+            "v_addc_co_u32_e64": 14,
+            "v_ashrrev_i32_e32": 2,
+            "v_cmp_ge_i32_e64": 2,
+            "v_cmp_gt_u64_e32": 3,
+            "v_cmp_le_u64_e64": 1,
+            "v_cmp_lt_i32_e64": 1,
+            "v_fmac_f32_e32": 12,
+            "v_lshlrev_b32_e32": 1,
+            "v_lshlrev_b64": 9,
+            "v_mad_i64_i32": 2,
+            "v_mad_u64_u32": 1,
+            "v_mov_b32_e32": 36,
+            "v_mul_lo_u32": 2
+          },
+          "static_global_load_dwordx4": 3,
+          "static_waitcnt": 10,
+          "static_s_barrier": 0,
+          "static_ds_or_b32": 0,
+          "static_ds_instructions": {},
+          "static_FMA_MAD": 12
+        },
+        {
+          "name": "_ZN12_GLOBAL__N_114csr_coop_wide8ILi8EEEviiPKiS2_PKfS4_Pf",
+          "vgpr_count": 26,
+          "sgpr_count": 44,
+          "group_segment_fixed_size": 0,
+          "private_segment_fixed_size": 0,
+          "sgpr_spill_count": 0,
+          "vgpr_spill_count": 0,
+          "max_flat_workgroup_size": 256,
+          "wavefront_size": 64,
+          "kernarg_segment_size": 48,
+          "kernarg_segment_align": 8,
+          "object": "actual-gfx906-0.co",
+          "object_sha256": "bfa9d4e50ebbc755cb24f37d00cbac9514f0bea62634c50663bf3944907aec91",
+          "metadata_independently_decoded_from_actual_ELF_MsgPack": true,
+          "all_disassembled_instruction_bytes_match_actual_ELF_text": true,
+          "static_instruction_count": 374,
+          "static_opcode_stream_sha256": "d5a85bfaad50707e4e8d965b04edbc9b9b6bc27848960d749890a6de07f031c9",
+          "instruction_machine_byte_stream_sha256": "3bfd87190102b9f3b91acda6225a1a3eb1e432d51ed8439d425b3044bf4da46b",
+          "static_opcode_counts": {
+            "ds_bpermute_b32": 2,
+            "global_load_dword": 10,
+            "global_load_dwordx2": 1,
+            "global_store_dword": 8,
+            "s_add_i32": 1,
+            "s_and_b64": 1,
+            "s_and_saveexec_b64": 27,
+            "s_andn2_b64": 2,
+            "s_ashr_i32": 3,
+            "s_branch": 4,
+            "s_cbranch_execnz": 7,
+            "s_cbranch_execz": 23,
+            "s_endpgm": 1,
+            "s_load_dwordx2": 6,
+            "s_lshl_b64": 2,
+            "s_mov_b32": 7,
+            "s_mov_b64": 2,
+            "s_movk_i32": 5,
+            "s_nop": 1,
+            "s_or_b64": 30,
+            "s_waitcnt": 25,
+            "v_add3_u32": 1,
+            "v_add_co_u32_e32": 32,
+            "v_add_co_u32_e64": 18,
+            "v_add_u32_e32": 2,
+            "v_addc_co_u32_e32": 32,
+            "v_addc_co_u32_e64": 18,
+            "v_and_b32_e32": 1,
+            "v_ashrrev_i32_e32": 1,
+            "v_cmp_eq_u32_e64": 1,
+            "v_cmp_gt_i32_e32": 1,
+            "v_cmp_gt_u64_e32": 9,
+            "v_cmp_gt_u64_e64": 8,
+            "v_cmp_le_i32_e64": 1,
+            "v_cmp_lt_i32_e64": 2,
+            "v_fmac_f32_e32": 8,
+            "v_lshlrev_b32_e32": 1,
+            "v_lshlrev_b64": 18,
+            "v_mad_i64_i32": 1,
+            "v_mad_u64_u32": 1,
+            "v_max_i32_e32": 1,
+            "v_mbcnt_hi_u32_b32": 1,
+            "v_mbcnt_lo_u32_b32": 1,
+            "v_min_i32_e32": 1,
+            "v_mov_b32_e32": 41,
+            "v_mul_lo_u32": 2,
+            "v_or_b32_e32": 2,
+            "v_sub_u32_e32": 1
+          },
+          "static_global_load_dwordx4": 0,
+          "static_waitcnt": 25,
+          "static_s_barrier": 0,
+          "static_ds_or_b32": 0,
+          "static_ds_instructions": {
+            "ds_bpermute_b32": 2
+          },
+          "static_FMA_MAD": 8
+        },
+        {
+          "name": "_ZN12_GLOBAL__N_117csr_register_tileILi2EEEviiPKiS2_PKfS4_Pf",
+          "vgpr_count": 34,
+          "sgpr_count": 26,
+          "group_segment_fixed_size": 0,
+          "private_segment_fixed_size": 0,
+          "sgpr_spill_count": 0,
+          "vgpr_spill_count": 0,
+          "max_flat_workgroup_size": 256,
+          "wavefront_size": 64,
+          "kernarg_segment_size": 48,
+          "kernarg_segment_align": 8,
+          "object": "actual-gfx906-0.co",
+          "object_sha256": "bfa9d4e50ebbc755cb24f37d00cbac9514f0bea62634c50663bf3944907aec91",
+          "metadata_independently_decoded_from_actual_ELF_MsgPack": true,
+          "all_disassembled_instruction_bytes_match_actual_ELF_text": true,
+          "static_instruction_count": 256,
+          "static_opcode_stream_sha256": "9c22f4db73ed80a347f6818783f05a1bbea8ca7fbea579bc1fe6b26fd98e8595",
+          "instruction_machine_byte_stream_sha256": "bca07a010e3731fa7108a4b3bf7d0beedb9dc82e8265341305e4d3bad4ba6fac",
+          "static_opcode_counts": {
+            "global_load_dword": 12,
+            "global_load_dwordx2": 1,
+            "global_load_dwordx4": 2,
+            "global_store_dword": 2,
+            "s_add_u32": 2,
+            "s_addc_u32": 2,
+            "s_and_b64": 1,
+            "s_and_saveexec_b64": 8,
+            "s_andn2_b64": 2,
+            "s_ashr_i32": 3,
+            "s_branch": 4,
+            "s_cbranch_execz": 11,
+            "s_endpgm": 1,
+            "s_load_dwordx2": 6,
+            "s_lshl_b64": 2,
+            "s_mov_b32": 6,
+            "s_mov_b64": 4,
+            "s_or_b64": 11,
+            "s_or_saveexec_b64": 1,
+            "s_waitcnt": 11,
+            "s_xor_b64": 2,
+            "v_add3_u32": 2,
+            "v_add_co_u32_e32": 8,
+            "v_add_co_u32_e64": 28,
+            "v_add_u32_e32": 3,
+            "v_addc_co_u32_e32": 8,
+            "v_addc_co_u32_e64": 28,
+            "v_ashrrev_i32_e32": 3,
+            "v_cmp_ge_i32_e64": 1,
+            "v_cmp_gt_i32_e32": 1,
+            "v_cmp_gt_i32_e64": 1,
+            "v_cmp_gt_u64_e32": 2,
+            "v_cmp_gt_u64_e64": 1,
+            "v_cmp_lt_i32_e32": 1,
+            "v_cmp_lt_u64_e32": 3,
+            "v_cmp_lt_u64_e64": 1,
+            "v_cndmask_b32_e32": 1,
+            "v_cndmask_b32_e64": 1,
+            "v_fma_f32": 2,
+            "v_fmac_f32_e32": 8,
+            "v_lshlrev_b64": 15,
+            "v_mad_i64_i32": 4,
+            "v_mad_u64_u32": 2,
+            "v_mov_b32_e32": 31,
+            "v_mul_lo_u32": 4,
+            "v_sub_u32_e32": 3
+          },
+          "static_global_load_dwordx4": 2,
+          "static_waitcnt": 11,
+          "static_s_barrier": 0,
+          "static_ds_or_b32": 0,
+          "static_ds_instructions": {},
+          "static_FMA_MAD": 10
+        },
+        {
+          "name": "_Z21baseline_naive_kerneliiPKiS0_PKfS2_Pf",
+          "vgpr_count": 18,
+          "sgpr_count": 16,
+          "group_segment_fixed_size": 0,
+          "private_segment_fixed_size": 0,
+          "sgpr_spill_count": 0,
+          "vgpr_spill_count": 0,
+          "max_flat_workgroup_size": 256,
+          "wavefront_size": 64,
+          "kernarg_segment_size": 48,
+          "kernarg_segment_align": 8,
+          "object": "actual-gfx906-1.co",
+          "object_sha256": "3e3bd74a15d200c19e973fa10ec14859002f84a25dfdfebffab3bed92f986233",
+          "metadata_independently_decoded_from_actual_ELF_MsgPack": true,
+          "all_disassembled_instruction_bytes_match_actual_ELF_text": true,
+          "static_instruction_count": 86,
+          "static_opcode_stream_sha256": "3c111e7faad8fb7de2ec8cfbeb0087aae94840e9269e82ade4f56c5d9efc6844",
+          "instruction_machine_byte_stream_sha256": "5d12f365172cdced5f17bb65ae5dce6d0e0c66fa3ecccf7bb50398a6eb10bcf4",
+          "static_opcode_counts": {
+            "global_load_dword": 3,
+            "global_load_dwordx2": 1,
+            "global_store_dword": 1,
+            "s_and_b64": 1,
+            "s_and_saveexec_b64": 2,
+            "s_andn2_b64": 2,
+            "s_branch": 2,
+            "s_cbranch_execnz": 1,
+            "s_cbranch_execz": 4,
+            "s_endpgm": 1,
+            "s_load_dword": 1,
+            "s_load_dwordx2": 6,
+            "s_lshr_b32": 1,
+            "s_mov_b64": 2,
+            "s_mul_i32": 1,
+            "s_or_b64": 4,
+            "s_waitcnt": 6,
+            "v_add_co_u32_e32": 1,
+            "v_add_co_u32_e64": 6,
+            "v_add_u32_e32": 4,
+            "v_addc_co_u32_e32": 1,
+            "v_addc_co_u32_e64": 6,
+            "v_ashrrev_i32_e32": 4,
+            "v_cmp_ge_i32_e64": 1,
+            "v_cmp_gt_i32_e32": 2,
+            "v_cmp_le_i32_e64": 1,
+            "v_cmp_lt_i32_e32": 1,
+            "v_fmac_f32_e32": 1,
+            "v_lshlrev_b64": 4,
+            "v_mad_u64_u32": 1,
+            "v_mov_b32_e32": 13,
+            "v_mul_lo_u32": 1
+          },
+          "static_global_load_dwordx4": 0,
+          "static_waitcnt": 6,
+          "static_s_barrier": 0,
+          "static_ds_or_b32": 0,
+          "static_ds_instructions": {},
+          "static_FMA_MAD": 1
+        }
+      ]
+    },
+    {
+      "version": "dual4_ntC",
+      "source_sha256": "262ea84f251bd7ca7e02963b6d3145d6ecc3c10c9770c1dc697900e37480b279",
+      "binary_sha256": "5376405d3ec10cf9082f44b4a23719ffc154c18057d844041a7cc2779a86508a",
+      "source_file": "candidates/dual4_ntC.hip",
+      "extraction_directory": "codegen-actual/precision_bench-dual4_ntC",
+      "extract_exit": 0,
+      "successful_matching_receipts": [
+        {
+          "metadata_file": "logs/dual4_ntC-s04-public6-precision50.command.json",
+          "metadata_sha256": "c13c7388816ec36fc95fa5310c57441ea6ab3b910428ab185e6f1e56059f1bed",
+          "phase": "public6-precision50",
+          "raw_log_sha256": "53b484e710f2e08de54a5617e67fc420431fd66ea5d9636a9c51cc83c9b687c7",
+          "binary_source_and_raw_log_sha_match": true
+        },
+        {
+          "metadata_file": "logs/dual4_ntC-s04-tuning16-precision50.command.json",
+          "metadata_sha256": "815090fc8aacd307d01f2eda5ef37992e35f75797e6b52e838838bd22d84081b",
+          "phase": "tuning16-precision50",
+          "raw_log_sha256": "298e37ce570d51430096a55dd42b5009dedbbc808fed296fa871583e54a2eec9",
+          "binary_source_and_raw_log_sha_match": true
+        }
+      ],
+      "actual_source_and_binary_receipt_SHA_match": true,
+      "original_executable_before_after": {
+        "input_SHA": "5376405d3ec10cf9082f44b4a23719ffc154c18057d844041a7cc2779a86508a",
+        "saved_copy_SHA": "5376405d3ec10cf9082f44b4a23719ffc154c18057d844041a7cc2779a86508a",
+        "frozen_SHA": "5376405d3ec10cf9082f44b4a23719ffc154c18057d844041a7cc2779a86508a",
+        "remote_end_input_and_frozen_hashchecks_in_exit0_log": "PASS",
+        "local_original_remote_EXE_available": false,
+        "boundary": "Original remote EXE recheck is evidenced by retained exit0 extraction log; saved actual copy was independently rehashed locally."
+      },
+      "actual_host_ELF_fatbin_matches_raw_bytes": true,
+      "actual_bundle_payloads_equal_saved_code_objects": true,
+      "CMake_snapshot_equals_exact_original_target_rename": true,
+      "actual_precision_build_flags": {
+        "HIP_DEFINES": "-D__HIP_ROCclr__=1",
+        "HIP_FLAGS": "-O3 -DNDEBUG -std=gnu++17 --offload-arch=gfx906 --offload-arch=gfx926 --offload-arch=gfx928 --offload-arch=gfx936 -mllvm -amdgpu-early-inline-all=true -mllvm -amdgpu-function-calls=false"
+      },
+      "build_files_snapshot_SHA_matches_remote_checks": true,
+      "output_file_SHA_checks": [
+        {
+          "file": "actual-gfx906-0.co",
+          "sha256": "066c011d68230d8dea7b0ab598c081afe744518a800a151497391c17680b5db5"
+        },
+        {
+          "file": "actual-gfx906-1.co",
+          "sha256": "3e3bd74a15d200c19e973fa10ec14859002f84a25dfdfebffab3bed92f986233"
+        },
+        {
+          "file": "precision_bench.actual",
+          "sha256": "5376405d3ec10cf9082f44b4a23719ffc154c18057d844041a7cc2779a86508a"
+        },
+        {
+          "file": "hip-fatbin.raw",
+          "sha256": "16a535b43f3b0b4ad9b39ba0f6418e1ef7c260bb6dce1748e4f5cf08a89dd8ca"
+        },
+        {
+          "file": "precision_bench.CMakeLists.txt",
+          "sha256": "5932b974957386ba23cbd676deb4a656619c7b3c29c3c724fc5fe755079ce1b6"
+        }
+      ],
+      "resources": [
+        {
+          "name": "_ZN12_GLOBAL__N_116csr_vector4_tileEiiPKiS1_PKfS3_Pf",
+          "vgpr_count": 33,
+          "sgpr_count": 22,
+          "group_segment_fixed_size": 0,
+          "private_segment_fixed_size": 0,
+          "sgpr_spill_count": 0,
+          "vgpr_spill_count": 0,
+          "max_flat_workgroup_size": 256,
+          "wavefront_size": 64,
+          "kernarg_segment_size": 48,
+          "kernarg_segment_align": 8,
+          "object": "actual-gfx906-0.co",
+          "object_sha256": "066c011d68230d8dea7b0ab598c081afe744518a800a151497391c17680b5db5",
+          "metadata_independently_decoded_from_actual_ELF_MsgPack": true,
+          "all_disassembled_instruction_bytes_match_actual_ELF_text": true,
+          "static_instruction_count": 170,
+          "static_opcode_stream_sha256": "6895dd4c30242db5e7051cfd7650640b7b052d3e07a203f389fd39d0077fce64",
+          "instruction_machine_byte_stream_sha256": "e25f412f51eb0f199897d2f605925c44c3e628652fa0a02948cf050fa5ad5168",
+          "static_opcode_counts": {
+            "global_load_dword": 2,
+            "global_load_dwordx2": 1,
+            "global_load_dwordx4": 7,
+            "global_store_dwordx4": 1,
+            "s_add_u32": 2,
+            "s_addc_u32": 2,
+            "s_and_b64": 1,
+            "s_and_saveexec_b64": 3,
+            "s_andn2_b64": 2,
+            "s_ashr_i32": 2,
+            "s_cbranch_execnz": 2,
+            "s_cbranch_execz": 4,
+            "s_endpgm": 1,
+            "s_load_dwordx2": 6,
+            "s_lshl_b64": 2,
+            "s_mov_b32": 5,
+            "s_mov_b64": 4,
+            "s_or_b64": 6,
+            "s_waitcnt": 11,
+            "v_add3_u32": 1,
+            "v_add_co_u32_e32": 15,
+            "v_add_co_u32_e64": 1,
+            "v_add_u32_e32": 3,
+            "v_addc_co_u32_e32": 15,
+            "v_addc_co_u32_e64": 1,
+            "v_ashrrev_i32_e32": 2,
+            "v_cmp_ge_i32_e32": 1,
+            "v_cmp_gt_i32_e32": 1,
+            "v_cmp_gt_u64_e32": 2,
+            "v_cmp_lt_i32_e32": 2,
+            "v_fmac_f32_e32": 20,
+            "v_lshlrev_b32_e32": 1,
+            "v_lshlrev_b64": 10,
+            "v_mad_i64_i32": 5,
+            "v_mad_u64_u32": 1,
+            "v_mov_b32_e32": 20,
+            "v_mul_lo_u32": 2,
+            "v_sub_u32_e32": 3
+          },
+          "static_global_load_dwordx4": 7,
+          "static_waitcnt": 11,
+          "static_s_barrier": 0,
+          "static_ds_or_b32": 0,
+          "static_ds_instructions": {},
+          "static_FMA_MAD": 20
+        },
+        {
+          "name": "_ZN12_GLOBAL__N_112csr_dual4_p1EiiPKiS1_PKfS3_Pf",
+          "vgpr_count": 31,
+          "sgpr_count": 20,
+          "group_segment_fixed_size": 0,
+          "private_segment_fixed_size": 0,
+          "sgpr_spill_count": 0,
+          "vgpr_spill_count": 0,
+          "max_flat_workgroup_size": 256,
+          "wavefront_size": 64,
+          "kernarg_segment_size": 48,
+          "kernarg_segment_align": 8,
+          "object": "actual-gfx906-0.co",
+          "object_sha256": "066c011d68230d8dea7b0ab598c081afe744518a800a151497391c17680b5db5",
+          "metadata_independently_decoded_from_actual_ELF_MsgPack": true,
+          "all_disassembled_instruction_bytes_match_actual_ELF_text": true,
+          "static_instruction_count": 173,
+          "static_opcode_stream_sha256": "94caa6e0aafe54ee595d985c011355f04ccd650fd2c5c282a93ae321b34e6017",
+          "instruction_machine_byte_stream_sha256": "1af89814b0fa88018717529a525fb5dc7827b825f699efebc521faf4c37bcfc0",
+          "static_opcode_counts": {
+            "global_load_dword": 4,
+            "global_load_dwordx2": 1,
+            "global_load_dwordx4": 3,
+            "global_store_dwordx4": 2,
+            "s_and_b64": 2,
+            "s_and_saveexec_b64": 3,
+            "s_andn2_b64": 2,
+            "s_ashr_i32": 2,
+            "s_cbranch_execnz": 2,
+            "s_cbranch_execz": 6,
+            "s_endpgm": 1,
+            "s_load_dwordx2": 6,
+            "s_lshl_b64": 2,
+            "s_mov_b32": 5,
+            "s_mov_b64": 2,
+            "s_or_b64": 6,
+            "s_or_saveexec_b64": 1,
+            "s_waitcnt": 10,
+            "s_xor_b64": 2,
+            "v_add3_u32": 1,
+            "v_add_co_u32_e32": 4,
+            "v_add_co_u32_e64": 14,
+            "v_add_u32_e32": 2,
+            "v_addc_co_u32_e32": 4,
+            "v_addc_co_u32_e64": 14,
+            "v_ashrrev_i32_e32": 2,
+            "v_cmp_ge_i32_e64": 2,
+            "v_cmp_gt_u64_e32": 3,
+            "v_cmp_le_u64_e64": 1,
+            "v_cmp_lt_i32_e64": 1,
+            "v_fmac_f32_e32": 12,
+            "v_lshlrev_b32_e32": 1,
+            "v_lshlrev_b64": 9,
+            "v_mad_i64_i32": 2,
+            "v_mad_u64_u32": 1,
+            "v_mov_b32_e32": 36,
+            "v_mul_lo_u32": 2
+          },
+          "static_global_load_dwordx4": 3,
+          "static_waitcnt": 10,
+          "static_s_barrier": 0,
+          "static_ds_or_b32": 0,
+          "static_ds_instructions": {},
+          "static_FMA_MAD": 12
+        },
+        {
+          "name": "_ZN12_GLOBAL__N_114csr_coop_wide8ILi8EEEviiPKiS2_PKfS4_Pf",
+          "vgpr_count": 26,
+          "sgpr_count": 44,
+          "group_segment_fixed_size": 0,
+          "private_segment_fixed_size": 0,
+          "sgpr_spill_count": 0,
+          "vgpr_spill_count": 0,
+          "max_flat_workgroup_size": 256,
+          "wavefront_size": 64,
+          "kernarg_segment_size": 48,
+          "kernarg_segment_align": 8,
+          "object": "actual-gfx906-0.co",
+          "object_sha256": "066c011d68230d8dea7b0ab598c081afe744518a800a151497391c17680b5db5",
+          "metadata_independently_decoded_from_actual_ELF_MsgPack": true,
+          "all_disassembled_instruction_bytes_match_actual_ELF_text": true,
+          "static_instruction_count": 374,
+          "static_opcode_stream_sha256": "d5a85bfaad50707e4e8d965b04edbc9b9b6bc27848960d749890a6de07f031c9",
+          "instruction_machine_byte_stream_sha256": "572cf92832f9adedb20974732f4002cee3b92736e460688da05a358da80d389c",
+          "static_opcode_counts": {
+            "ds_bpermute_b32": 2,
+            "global_load_dword": 10,
+            "global_load_dwordx2": 1,
+            "global_store_dword": 8,
+            "s_add_i32": 1,
+            "s_and_b64": 1,
+            "s_and_saveexec_b64": 27,
+            "s_andn2_b64": 2,
+            "s_ashr_i32": 3,
+            "s_branch": 4,
+            "s_cbranch_execnz": 7,
+            "s_cbranch_execz": 23,
+            "s_endpgm": 1,
+            "s_load_dwordx2": 6,
+            "s_lshl_b64": 2,
+            "s_mov_b32": 7,
+            "s_mov_b64": 2,
+            "s_movk_i32": 5,
+            "s_nop": 1,
+            "s_or_b64": 30,
+            "s_waitcnt": 25,
+            "v_add3_u32": 1,
+            "v_add_co_u32_e32": 32,
+            "v_add_co_u32_e64": 18,
+            "v_add_u32_e32": 2,
+            "v_addc_co_u32_e32": 32,
+            "v_addc_co_u32_e64": 18,
+            "v_and_b32_e32": 1,
+            "v_ashrrev_i32_e32": 1,
+            "v_cmp_eq_u32_e64": 1,
+            "v_cmp_gt_i32_e32": 1,
+            "v_cmp_gt_u64_e32": 9,
+            "v_cmp_gt_u64_e64": 8,
+            "v_cmp_le_i32_e64": 1,
+            "v_cmp_lt_i32_e64": 2,
+            "v_fmac_f32_e32": 8,
+            "v_lshlrev_b32_e32": 1,
+            "v_lshlrev_b64": 18,
+            "v_mad_i64_i32": 1,
+            "v_mad_u64_u32": 1,
+            "v_max_i32_e32": 1,
+            "v_mbcnt_hi_u32_b32": 1,
+            "v_mbcnt_lo_u32_b32": 1,
+            "v_min_i32_e32": 1,
+            "v_mov_b32_e32": 41,
+            "v_mul_lo_u32": 2,
+            "v_or_b32_e32": 2,
+            "v_sub_u32_e32": 1
+          },
+          "static_global_load_dwordx4": 0,
+          "static_waitcnt": 25,
+          "static_s_barrier": 0,
+          "static_ds_or_b32": 0,
+          "static_ds_instructions": {
+            "ds_bpermute_b32": 2
+          },
+          "static_FMA_MAD": 8
+        },
+        {
+          "name": "_ZN12_GLOBAL__N_117csr_register_tileILi2EEEviiPKiS2_PKfS4_Pf",
+          "vgpr_count": 34,
+          "sgpr_count": 26,
+          "group_segment_fixed_size": 0,
+          "private_segment_fixed_size": 0,
+          "sgpr_spill_count": 0,
+          "vgpr_spill_count": 0,
+          "max_flat_workgroup_size": 256,
+          "wavefront_size": 64,
+          "kernarg_segment_size": 48,
+          "kernarg_segment_align": 8,
+          "object": "actual-gfx906-0.co",
+          "object_sha256": "066c011d68230d8dea7b0ab598c081afe744518a800a151497391c17680b5db5",
+          "metadata_independently_decoded_from_actual_ELF_MsgPack": true,
+          "all_disassembled_instruction_bytes_match_actual_ELF_text": true,
+          "static_instruction_count": 256,
+          "static_opcode_stream_sha256": "9c22f4db73ed80a347f6818783f05a1bbea8ca7fbea579bc1fe6b26fd98e8595",
+          "instruction_machine_byte_stream_sha256": "2db1543725695b50c83eee146c54c3d3bacf83903b23d8b69473a20303d43165",
+          "static_opcode_counts": {
+            "global_load_dword": 12,
+            "global_load_dwordx2": 1,
+            "global_load_dwordx4": 2,
+            "global_store_dword": 2,
+            "s_add_u32": 2,
+            "s_addc_u32": 2,
+            "s_and_b64": 1,
+            "s_and_saveexec_b64": 8,
+            "s_andn2_b64": 2,
+            "s_ashr_i32": 3,
+            "s_branch": 4,
+            "s_cbranch_execz": 11,
+            "s_endpgm": 1,
+            "s_load_dwordx2": 6,
+            "s_lshl_b64": 2,
+            "s_mov_b32": 6,
+            "s_mov_b64": 4,
+            "s_or_b64": 11,
+            "s_or_saveexec_b64": 1,
+            "s_waitcnt": 11,
+            "s_xor_b64": 2,
+            "v_add3_u32": 2,
+            "v_add_co_u32_e32": 8,
+            "v_add_co_u32_e64": 28,
+            "v_add_u32_e32": 3,
+            "v_addc_co_u32_e32": 8,
+            "v_addc_co_u32_e64": 28,
+            "v_ashrrev_i32_e32": 3,
+            "v_cmp_ge_i32_e64": 1,
+            "v_cmp_gt_i32_e32": 1,
+            "v_cmp_gt_i32_e64": 1,
+            "v_cmp_gt_u64_e32": 2,
+            "v_cmp_gt_u64_e64": 1,
+            "v_cmp_lt_i32_e32": 1,
+            "v_cmp_lt_u64_e32": 3,
+            "v_cmp_lt_u64_e64": 1,
+            "v_cndmask_b32_e32": 1,
+            "v_cndmask_b32_e64": 1,
+            "v_fma_f32": 2,
+            "v_fmac_f32_e32": 8,
+            "v_lshlrev_b64": 15,
+            "v_mad_i64_i32": 4,
+            "v_mad_u64_u32": 2,
+            "v_mov_b32_e32": 31,
+            "v_mul_lo_u32": 4,
+            "v_sub_u32_e32": 3
+          },
+          "static_global_load_dwordx4": 2,
+          "static_waitcnt": 11,
+          "static_s_barrier": 0,
+          "static_ds_or_b32": 0,
+          "static_ds_instructions": {},
+          "static_FMA_MAD": 10
+        },
+        {
+          "name": "_Z21baseline_naive_kerneliiPKiS0_PKfS2_Pf",
+          "vgpr_count": 18,
+          "sgpr_count": 16,
+          "group_segment_fixed_size": 0,
+          "private_segment_fixed_size": 0,
+          "sgpr_spill_count": 0,
+          "vgpr_spill_count": 0,
+          "max_flat_workgroup_size": 256,
+          "wavefront_size": 64,
+          "kernarg_segment_size": 48,
+          "kernarg_segment_align": 8,
+          "object": "actual-gfx906-1.co",
+          "object_sha256": "3e3bd74a15d200c19e973fa10ec14859002f84a25dfdfebffab3bed92f986233",
+          "metadata_independently_decoded_from_actual_ELF_MsgPack": true,
+          "all_disassembled_instruction_bytes_match_actual_ELF_text": true,
+          "static_instruction_count": 86,
+          "static_opcode_stream_sha256": "3c111e7faad8fb7de2ec8cfbeb0087aae94840e9269e82ade4f56c5d9efc6844",
+          "instruction_machine_byte_stream_sha256": "5d12f365172cdced5f17bb65ae5dce6d0e0c66fa3ecccf7bb50398a6eb10bcf4",
+          "static_opcode_counts": {
+            "global_load_dword": 3,
+            "global_load_dwordx2": 1,
+            "global_store_dword": 1,
+            "s_and_b64": 1,
+            "s_and_saveexec_b64": 2,
+            "s_andn2_b64": 2,
+            "s_branch": 2,
+            "s_cbranch_execnz": 1,
+            "s_cbranch_execz": 4,
+            "s_endpgm": 1,
+            "s_load_dword": 1,
+            "s_load_dwordx2": 6,
+            "s_lshr_b32": 1,
+            "s_mov_b64": 2,
+            "s_mul_i32": 1,
+            "s_or_b64": 4,
+            "s_waitcnt": 6,
+            "v_add_co_u32_e32": 1,
+            "v_add_co_u32_e64": 6,
+            "v_add_u32_e32": 4,
+            "v_addc_co_u32_e32": 1,
+            "v_addc_co_u32_e64": 6,
+            "v_ashrrev_i32_e32": 4,
+            "v_cmp_ge_i32_e64": 1,
+            "v_cmp_gt_i32_e32": 2,
+            "v_cmp_le_i32_e64": 1,
+            "v_cmp_lt_i32_e32": 1,
+            "v_fmac_f32_e32": 1,
+            "v_lshlrev_b64": 4,
+            "v_mad_u64_u32": 1,
+            "v_mov_b32_e32": 13,
+            "v_mul_lo_u32": 1
+          },
+          "static_global_load_dwordx4": 0,
+          "static_waitcnt": 6,
+          "static_s_barrier": 0,
+          "static_ds_or_b32": 0,
+          "static_ds_instructions": {},
+          "static_FMA_MAD": 1
+        }
+      ]
+    }
+  ],
+  "ISA_comparisons": [
+    {
+      "candidate": "sharedB_p32_n128",
+      "reference": "current_control",
+      "kernel_comparisons": [
+        {
+          "kernel": "_ZN12_GLOBAL__N_118csr_sharedB_exact8EiiPKiS1_PKfS3_Pf",
+          "reference_kernel": null,
+          "status": "new_kernel"
+        },
+        {
+          "kernel": "_ZN12_GLOBAL__N_117csr_vector4_savedEiiPKiS1_PKfS3_Pf",
+          "reference_kernel": "_ZN12_GLOBAL__N_116csr_vector4_tileEiiPKiS1_PKfS3_Pf",
+          "opcode_stream_equal": true,
+          "machine_byte_stream_equal_ignoring_PC": true,
+          "reference_instruction_count": 170,
+          "candidate_instruction_count": 170,
+          "difference_count": 0,
+          "differences": []
+        },
+        {
+          "kernel": "_ZN12_GLOBAL__N_112csr_dual4_p1EiiPKiS1_PKfS3_Pf",
+          "reference_kernel": "_ZN12_GLOBAL__N_112csr_dual4_p1EiiPKiS1_PKfS3_Pf",
+          "opcode_stream_equal": true,
+          "machine_byte_stream_equal_ignoring_PC": true,
+          "reference_instruction_count": 173,
+          "candidate_instruction_count": 173,
+          "difference_count": 0,
+          "differences": []
+        },
+        {
+          "kernel": "_ZN12_GLOBAL__N_114csr_coop_wide8ILi8EEEviiPKiS2_PKfS4_Pf",
+          "reference_kernel": "_ZN12_GLOBAL__N_114csr_coop_wide8ILi8EEEviiPKiS2_PKfS4_Pf",
+          "opcode_stream_equal": true,
+          "machine_byte_stream_equal_ignoring_PC": true,
+          "reference_instruction_count": 374,
+          "candidate_instruction_count": 374,
+          "difference_count": 0,
+          "differences": []
+        },
+        {
+          "kernel": "_ZN12_GLOBAL__N_117csr_register_tileILi2EEEviiPKiS2_PKfS4_Pf",
+          "reference_kernel": "_ZN12_GLOBAL__N_117csr_register_tileILi2EEEviiPKiS2_PKfS4_Pf",
+          "opcode_stream_equal": true,
+          "machine_byte_stream_equal_ignoring_PC": true,
+          "reference_instruction_count": 256,
+          "candidate_instruction_count": 256,
+          "difference_count": 0,
+          "differences": []
+        },
+        {
+          "kernel": "_Z21baseline_naive_kerneliiPKiS0_PKfS2_Pf",
+          "reference_kernel": "_Z21baseline_naive_kerneliiPKiS0_PKfS2_Pf",
+          "opcode_stream_equal": true,
+          "machine_byte_stream_equal_ignoring_PC": true,
+          "reference_instruction_count": 86,
+          "candidate_instruction_count": 86,
+          "difference_count": 0,
+          "differences": []
+        }
+      ]
+    },
+    {
+      "candidate": "sharedB_p16_soa_n128",
+      "reference": "current_control",
+      "kernel_comparisons": [
+        {
+          "kernel": "_ZN12_GLOBAL__N_118csr_sharedB_exact8EiiPKiS1_PKfS3_Pf",
+          "reference_kernel": null,
+          "status": "new_kernel"
+        },
+        {
+          "kernel": "_ZN12_GLOBAL__N_117csr_vector4_savedEiiPKiS1_PKfS3_Pf",
+          "reference_kernel": "_ZN12_GLOBAL__N_116csr_vector4_tileEiiPKiS1_PKfS3_Pf",
+          "opcode_stream_equal": true,
+          "machine_byte_stream_equal_ignoring_PC": true,
+          "reference_instruction_count": 170,
+          "candidate_instruction_count": 170,
+          "difference_count": 0,
+          "differences": []
+        },
+        {
+          "kernel": "_ZN12_GLOBAL__N_112csr_dual4_p1EiiPKiS1_PKfS3_Pf",
+          "reference_kernel": "_ZN12_GLOBAL__N_112csr_dual4_p1EiiPKiS1_PKfS3_Pf",
+          "opcode_stream_equal": true,
+          "machine_byte_stream_equal_ignoring_PC": true,
+          "reference_instruction_count": 173,
+          "candidate_instruction_count": 173,
+          "difference_count": 0,
+          "differences": []
+        },
+        {
+          "kernel": "_ZN12_GLOBAL__N_114csr_coop_wide8ILi8EEEviiPKiS2_PKfS4_Pf",
+          "reference_kernel": "_ZN12_GLOBAL__N_114csr_coop_wide8ILi8EEEviiPKiS2_PKfS4_Pf",
+          "opcode_stream_equal": true,
+          "machine_byte_stream_equal_ignoring_PC": true,
+          "reference_instruction_count": 374,
+          "candidate_instruction_count": 374,
+          "difference_count": 0,
+          "differences": []
+        },
+        {
+          "kernel": "_ZN12_GLOBAL__N_117csr_register_tileILi2EEEviiPKiS2_PKfS4_Pf",
+          "reference_kernel": "_ZN12_GLOBAL__N_117csr_register_tileILi2EEEviiPKiS2_PKfS4_Pf",
+          "opcode_stream_equal": true,
+          "machine_byte_stream_equal_ignoring_PC": true,
+          "reference_instruction_count": 256,
+          "candidate_instruction_count": 256,
+          "difference_count": 0,
+          "differences": []
+        },
+        {
+          "kernel": "_Z21baseline_naive_kerneliiPKiS0_PKfS2_Pf",
+          "reference_kernel": "_Z21baseline_naive_kerneliiPKiS0_PKfS2_Pf",
+          "opcode_stream_equal": true,
+          "machine_byte_stream_equal_ignoring_PC": true,
+          "reference_instruction_count": 86,
+          "candidate_instruction_count": 86,
+          "difference_count": 0,
+          "differences": []
+        }
+      ]
+    },
+    {
+      "candidate": "rows16_contiguous",
+      "reference": "current_control",
+      "kernel_comparisons": [
+        {
+          "kernel": "_ZN12_GLOBAL__N_116csr_vector4_tileEiiPKiS1_PKfS3_Pf",
+          "reference_kernel": "_ZN12_GLOBAL__N_116csr_vector4_tileEiiPKiS1_PKfS3_Pf",
+          "opcode_stream_equal": true,
+          "machine_byte_stream_equal_ignoring_PC": false,
+          "reference_instruction_count": 170,
+          "candidate_instruction_count": 170,
+          "difference_count": 1,
+          "differences": [
+            {
+              "instruction_index": 4,
+              "reference": {
+                "opcode": "s_lshl_b64",
+                "operands": "s[6:7], s[6:7], 3",
+                "words": [
+                  "8E868306"
+                ]
+              },
+              "candidate": {
+                "opcode": "s_lshl_b64",
+                "operands": "s[6:7], s[6:7], 4",
+                "words": [
+                  "8E868406"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "kernel": "_ZN12_GLOBAL__N_112csr_dual4_p1EiiPKiS1_PKfS3_Pf",
+          "reference_kernel": "_ZN12_GLOBAL__N_112csr_dual4_p1EiiPKiS1_PKfS3_Pf",
+          "opcode_stream_equal": true,
+          "machine_byte_stream_equal_ignoring_PC": false,
+          "reference_instruction_count": 173,
+          "candidate_instruction_count": 173,
+          "difference_count": 1,
+          "differences": [
+            {
+              "instruction_index": 4,
+              "reference": {
+                "opcode": "s_lshl_b64",
+                "operands": "s[6:7], s[6:7], 3",
+                "words": [
+                  "8E868306"
+                ]
+              },
+              "candidate": {
+                "opcode": "s_lshl_b64",
+                "operands": "s[6:7], s[6:7], 4",
+                "words": [
+                  "8E868406"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "kernel": "_ZN12_GLOBAL__N_114csr_coop_wide8ILi8EEEviiPKiS2_PKfS4_Pf",
+          "reference_kernel": "_ZN12_GLOBAL__N_114csr_coop_wide8ILi8EEEviiPKiS2_PKfS4_Pf",
+          "opcode_stream_equal": true,
+          "machine_byte_stream_equal_ignoring_PC": false,
+          "reference_instruction_count": 374,
+          "candidate_instruction_count": 374,
+          "difference_count": 1,
+          "differences": [
+            {
+              "instruction_index": 4,
+              "reference": {
+                "opcode": "s_lshl_b64",
+                "operands": "s[0:1], s[6:7], 3",
+                "words": [
+                  "8E808306"
+                ]
+              },
+              "candidate": {
+                "opcode": "s_lshl_b64",
+                "operands": "s[0:1], s[6:7], 4",
+                "words": [
+                  "8E808406"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "kernel": "_ZN12_GLOBAL__N_117csr_register_tileILi2EEEviiPKiS2_PKfS4_Pf",
+          "reference_kernel": "_ZN12_GLOBAL__N_117csr_register_tileILi2EEEviiPKiS2_PKfS4_Pf",
+          "opcode_stream_equal": true,
+          "machine_byte_stream_equal_ignoring_PC": false,
+          "reference_instruction_count": 256,
+          "candidate_instruction_count": 256,
+          "difference_count": 1,
+          "differences": [
+            {
+              "instruction_index": 4,
+              "reference": {
+                "opcode": "s_lshl_b64",
+                "operands": "s[6:7], s[6:7], 3",
+                "words": [
+                  "8E868306"
+                ]
+              },
+              "candidate": {
+                "opcode": "s_lshl_b64",
+                "operands": "s[6:7], s[6:7], 4",
+                "words": [
+                  "8E868406"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "kernel": "_Z21baseline_naive_kerneliiPKiS0_PKfS2_Pf",
+          "reference_kernel": "_Z21baseline_naive_kerneliiPKiS0_PKfS2_Pf",
+          "opcode_stream_equal": true,
+          "machine_byte_stream_equal_ignoring_PC": true,
+          "reference_instruction_count": 86,
+          "candidate_instruction_count": 86,
+          "difference_count": 0,
+          "differences": []
+        }
+      ]
+    },
+    {
+      "candidate": "dual4_ntC",
+      "reference": "current_control",
+      "kernel_comparisons": [
+        {
+          "kernel": "_ZN12_GLOBAL__N_116csr_vector4_tileEiiPKiS1_PKfS3_Pf",
+          "reference_kernel": "_ZN12_GLOBAL__N_116csr_vector4_tileEiiPKiS1_PKfS3_Pf",
+          "opcode_stream_equal": true,
+          "machine_byte_stream_equal_ignoring_PC": true,
+          "reference_instruction_count": 170,
+          "candidate_instruction_count": 170,
+          "difference_count": 0,
+          "differences": []
+        },
+        {
+          "kernel": "_ZN12_GLOBAL__N_112csr_dual4_p1EiiPKiS1_PKfS3_Pf",
+          "reference_kernel": "_ZN12_GLOBAL__N_112csr_dual4_p1EiiPKiS1_PKfS3_Pf",
+          "opcode_stream_equal": true,
+          "machine_byte_stream_equal_ignoring_PC": false,
+          "reference_instruction_count": 173,
+          "candidate_instruction_count": 173,
+          "difference_count": 2,
+          "differences": [
+            {
+              "instruction_index": 168,
+              "reference": {
+                "opcode": "global_store_dwordx4",
+                "operands": "v[8:9], v[0:3], off",
+                "words": [
+                  "DC7C8000",
+                  "007F0008"
+                ]
+              },
+              "candidate": {
+                "opcode": "global_store_dwordx4",
+                "operands": "v[8:9], v[0:3], off glc slc",
+                "words": [
+                  "DC7F8000",
+                  "007F0008"
+                ]
+              }
+            },
+            {
+              "instruction_index": 171,
+              "reference": {
+                "opcode": "global_store_dwordx4",
+                "operands": "v[8:9], v[4:7], off offset:512",
+                "words": [
+                  "DC7C8200",
+                  "007F0408"
+                ]
+              },
+              "candidate": {
+                "opcode": "global_store_dwordx4",
+                "operands": "v[8:9], v[4:7], off offset:512 glc slc",
+                "words": [
+                  "DC7F8200",
+                  "007F0408"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "kernel": "_ZN12_GLOBAL__N_114csr_coop_wide8ILi8EEEviiPKiS2_PKfS4_Pf",
+          "reference_kernel": "_ZN12_GLOBAL__N_114csr_coop_wide8ILi8EEEviiPKiS2_PKfS4_Pf",
+          "opcode_stream_equal": true,
+          "machine_byte_stream_equal_ignoring_PC": true,
+          "reference_instruction_count": 374,
+          "candidate_instruction_count": 374,
+          "difference_count": 0,
+          "differences": []
+        },
+        {
+          "kernel": "_ZN12_GLOBAL__N_117csr_register_tileILi2EEEviiPKiS2_PKfS4_Pf",
+          "reference_kernel": "_ZN12_GLOBAL__N_117csr_register_tileILi2EEEviiPKiS2_PKfS4_Pf",
+          "opcode_stream_equal": true,
+          "machine_byte_stream_equal_ignoring_PC": true,
+          "reference_instruction_count": 256,
+          "candidate_instruction_count": 256,
+          "difference_count": 0,
+          "differences": []
+        },
+        {
+          "kernel": "_Z21baseline_naive_kerneliiPKiS0_PKfS2_Pf",
+          "reference_kernel": "_Z21baseline_naive_kerneliiPKiS0_PKfS2_Pf",
+          "opcode_stream_equal": true,
+          "machine_byte_stream_equal_ignoring_PC": true,
+          "reference_instruction_count": 86,
+          "candidate_instruction_count": 86,
+          "difference_count": 0,
+          "differences": []
+        }
+      ]
+    },
+    {
+      "candidate": "sharedB_p32_n128",
+      "reference": "sharedB_p16_n128",
+      "kernel_comparisons": [
+        {
+          "kernel": "_ZN12_GLOBAL__N_118csr_sharedB_exact8EiiPKiS1_PKfS3_Pf",
+          "reference_kernel": "_ZN12_GLOBAL__N_118csr_sharedB_exact8EiiPKiS1_PKfS3_Pf",
+          "opcode_stream_equal": false,
+          "machine_byte_stream_equal_ignoring_PC": false,
+          "reference_instruction_count": 637,
+          "candidate_instruction_count": 637,
+          "difference_count": 77,
+          "differences": [
+            {
+              "instruction_index": 131,
+              "reference": {
+                "opcode": "ds_write_b32",
+                "operands": "v9, v10 offset:8192",
+                "words": [
+                  "D81A2000",
+                  "00000A09"
+                ]
+              },
+              "candidate": {
+                "opcode": "ds_write_b32",
+                "operands": "v9, v10 offset:16384",
+                "words": [
+                  "D81A4000",
+                  "00000A09"
+                ]
+              }
+            },
+            {
+              "instruction_index": 143,
+              "reference": {
+                "opcode": "ds_or_b32",
+                "operands": "v5, v6 offset:8192",
+                "words": [
+                  "D8142000",
+                  "00000605"
+                ]
+              },
+              "candidate": {
+                "opcode": "ds_or_b32",
+                "operands": "v5, v6 offset:16384",
+                "words": [
+                  "D8144000",
+                  "00000605"
+                ]
+              }
+            },
+            {
+              "instruction_index": 149,
+              "reference": {
+                "opcode": "ds_read_b32",
+                "operands": "v5, v5 offset:8192",
+                "words": [
+                  "D86C2000",
+                  "05000005"
+                ]
+              },
+              "candidate": {
+                "opcode": "ds_read_b32",
+                "operands": "v5, v5 offset:16384",
+                "words": [
+                  "D86C4000",
+                  "05000005"
+                ]
+              }
+            },
+            {
+              "instruction_index": 320,
+              "reference": {
+                "opcode": "s_branch",
+                "operands": "375",
+                "words": [
+                  "BF820177"
+                ]
+              },
+              "candidate": {
+                "opcode": "s_branch",
+                "operands": "384",
+                "words": [
+                  "BF820180"
+                ]
+              }
+            },
+            {
+              "instruction_index": 400,
+              "reference": {
+                "opcode": "ds_write_b32",
+                "operands": "v5, v6 offset:8192",
+                "words": [
+                  "D81A2000",
+                  "00000605"
+                ]
+              },
+              "candidate": {
+                "opcode": "ds_write_b32",
+                "operands": "v5, v6 offset:16384",
+                "words": [
+                  "D81A4000",
+                  "00000605"
+                ]
+              }
+            },
+            {
+              "instruction_index": 412,
+              "reference": {
+                "opcode": "ds_or_b32",
+                "operands": "v1, v2 offset:8192",
+                "words": [
+                  "D8142000",
+                  "00000201"
+                ]
+              },
+              "candidate": {
+                "opcode": "ds_or_b32",
+                "operands": "v1, v2 offset:16384",
+                "words": [
+                  "D8144000",
+                  "00000201"
+                ]
+              }
+            },
+            {
+              "instruction_index": 418,
+              "reference": {
+                "opcode": "ds_read_b32",
+                "operands": "v1, v1 offset:8192",
+                "words": [
+                  "D86C2000",
+                  "01000001"
+                ]
+              },
+              "candidate": {
+                "opcode": "ds_read_b32",
+                "operands": "v1, v1 offset:16384",
+                "words": [
+                  "D86C4000",
+                  "01000001"
+                ]
+              }
+            },
+            {
+              "instruction_index": 430,
+              "reference": {
+                "opcode": "s_branch",
+                "operands": "240",
+                "words": [
+                  "BF8200F0"
+                ]
+              },
+              "candidate": {
+                "opcode": "s_branch",
+                "operands": "249",
+                "words": [
+                  "BF8200F9"
+                ]
+              }
+            },
+            {
+              "instruction_index": 433,
+              "reference": {
+                "opcode": "s_cbranch_vccz",
+                "operands": "237",
+                "words": [
+                  "BF8600ED"
+                ]
+              },
+              "candidate": {
+                "opcode": "s_cbranch_vccz",
+                "operands": "246",
+                "words": [
+                  "BF8600F6"
+                ]
+              }
+            },
+            {
+              "instruction_index": 444,
+              "reference": {
+                "opcode": "s_cbranch_scc1",
+                "operands": "203",
+                "words": [
+                  "BF8500CB"
+                ]
+              },
+              "candidate": {
+                "opcode": "s_cbranch_scc1",
+                "operands": "212",
+                "words": [
+                  "BF8500D4"
+                ]
+              }
+            },
+            {
+              "instruction_index": 447,
+              "reference": {
+                "opcode": "s_movk_i32",
+                "operands": "s0, 0x200",
+                "words": [
+                  "B0000200"
+                ]
+              },
+              "candidate": {
+                "opcode": "s_movk_i32",
+                "operands": "s0, 0x400",
+                "words": [
+                  "B0000400"
+                ]
+              }
+            },
+            {
+              "instruction_index": 450,
+              "reference": {
+                "opcode": "v_cmp_gt_u32_e64",
+                "operands": "s[0:1], s0, v4",
+                "words": [
+                  "D0CC0000",
+                  "00020800"
+                ]
+              },
+              "candidate": {
+                "opcode": "v_cmp_gt_u32_e32",
+                "operands": "vcc, s0, v4",
+                "words": [
+                  "7D980800"
+                ]
+              }
+            },
+            {
+              "instruction_index": 451,
+              "reference": {
+                "opcode": "v_cmp_gt_u64_e64",
+                "operands": "s[2:3], s[22:23], v[1:2]",
+                "words": [
+                  "D0EC0002",
+                  "00020216"
+                ]
+              },
+              "candidate": {
+                "opcode": "v_cmp_gt_u64_e64",
+                "operands": "s[0:1], s[22:23], v[1:2]",
+                "words": [
+                  "D0EC0000",
+                  "00020216"
+                ]
+              }
+            },
+            {
+              "instruction_index": 458,
+              "reference": {
+                "opcode": "v_mov_b32_e32",
+                "operands": "v4, 0",
+                "words": [
+                  "7E080280"
+                ]
+              },
+              "candidate": {
+                "opcode": "s_movk_i32",
+                "operands": "s13, 0x2ff",
+                "words": [
+                  "B00D02FF"
+                ]
+              }
+            },
+            {
+              "instruction_index": 459,
+              "reference": {
+                "opcode": "v_mov_b32_e32",
+                "operands": "v5, 0",
+                "words": [
+                  "7E0A0280"
+                ]
+              },
+              "candidate": {
+                "opcode": "v_mov_b32_e32",
+                "operands": "v4, 0",
+                "words": [
+                  "7E080280"
+                ]
+              }
+            },
+            {
+              "instruction_index": 460,
+              "reference": {
+                "opcode": "v_mov_b32_e32",
+                "operands": "v6, 0",
+                "words": [
+                  "7E0C0280"
+                ]
+              },
+              "candidate": {
+                "opcode": "v_mov_b32_e32",
+                "operands": "v5, 0",
+                "words": [
+                  "7E0A0280"
+                ]
+              }
+            },
+            {
+              "instruction_index": 461,
+              "reference": {
+                "opcode": "s_branch",
+                "operands": "7",
+                "words": [
+                  "BF820007"
+                ]
+              },
+              "candidate": {
+                "opcode": "v_mov_b32_e32",
+                "operands": "v6, 0",
+                "words": [
+                  "7E0C0280"
+                ]
+              }
+            },
+            {
+              "instruction_index": 462,
+              "reference": {
+                "opcode": "s_or_b64",
+                "operands": "exec, exec, s[6:7]",
+                "words": [
+                  "87FE067E"
+                ]
+              },
+              "candidate": {
+                "opcode": "s_branch",
+                "operands": "7",
+                "words": [
+                  "BF820007"
+                ]
+              }
+            },
+            {
+              "instruction_index": 463,
+              "reference": {
+                "opcode": "s_add_i32",
+                "operands": "s9, s13, s9",
+                "words": [
+                  "8109090D"
+                ]
+              },
+              "candidate": {
+                "opcode": "s_or_b64",
+                "operands": "exec, exec, s[6:7]",
+                "words": [
+                  "87FE067E"
+                ]
+              }
+            },
+            {
+              "instruction_index": 464,
+              "reference": {
+                "opcode": "s_cmp_le_i32",
+                "operands": "s12, s9",
+                "words": [
+                  "BF05090C"
+                ]
+              },
+              "candidate": {
+                "opcode": "s_add_i32",
+                "operands": "s9, s28, s9",
+                "words": [
+                  "8109091C"
+                ]
+              }
+            },
+            {
+              "instruction_index": 465,
+              "reference": {
+                "opcode": "s_waitcnt",
+                "operands": "lgkmcnt(0)",
+                "words": [
+                  "BF8CC07F"
+                ]
+              },
+              "candidate": {
+                "opcode": "s_cmp_le_i32",
+                "operands": "s12, s9",
+                "words": [
+                  "BF05090C"
+                ]
+              }
+            },
+            {
+              "instruction_index": 466,
+              "reference": {
+                "opcode": "s_barrier",
+                "operands": "",
+                "words": [
+                  "BF8A0000"
+                ]
+              },
+              "candidate": {
+                "opcode": "s_waitcnt",
+                "operands": "lgkmcnt(0)",
+                "words": [
+                  "BF8CC07F"
+                ]
+              }
+            },
+            {
+              "instruction_index": 467,
+              "reference": {
+                "opcode": "s_waitcnt",
+                "operands": "lgkmcnt(0)",
+                "words": [
+                  "BF8CC07F"
+                ]
+              },
+              "candidate": {
+                "opcode": "s_barrier",
+                "operands": "",
+                "words": [
+                  "BF8A0000"
+                ]
+              }
+            },
+            {
+              "instruction_index": 468,
+              "reference": {
+                "opcode": "s_cbranch_scc1",
+                "operands": "173",
+                "words": [
+                  "BF8500AD"
+                ]
+              },
+              "candidate": {
+                "opcode": "s_waitcnt",
+                "operands": "lgkmcnt(0)",
+                "words": [
+                  "BF8CC07F"
+                ]
+              }
+            },
+            {
+              "instruction_index": 469,
+              "reference": {
+                "opcode": "s_sub_i32",
+                "operands": "s28, s12, s9",
+                "words": [
+                  "819C090C"
+                ]
+              },
+              "candidate": {
+                "opcode": "s_cbranch_scc1",
+                "operands": "182",
+                "words": [
+                  "BF8500B6"
+                ]
+              }
+            },
+            {
+              "instruction_index": 470,
+              "reference": {
+                "opcode": "s_min_i32",
+                "operands": "s13, s28, 16",
+                "words": [
+                  "830D901C"
+                ]
+              },
+              "candidate": {
+                "opcode": "s_sub_i32",
+                "operands": "s29, s12, s9",
+                "words": [
+                  "819D090C"
+                ]
+              }
+            },
+            {
+              "instruction_index": 471,
+              "reference": {
+                "opcode": "s_and_saveexec_b64",
+                "operands": "s[6:7], s[0:1]",
+                "words": [
+                  "BE862000"
+                ]
+              },
+              "candidate": {
+                "opcode": "s_min_i32",
+                "operands": "s28, s29, 32",
+                "words": [
+                  "831CA01D"
+                ]
+              }
+            },
+            {
+              "instruction_index": 472,
+              "reference": {
+                "opcode": "s_cbranch_execz",
+                "operands": "44",
+                "words": [
+                  "BF88002C"
+                ]
+              },
+              "candidate": {
+                "opcode": "s_and_saveexec_b64",
+                "operands": "s[6:7], vcc",
+                "words": [
+                  "BE86206A"
+                ]
+              }
+            },
+            {
+              "instruction_index": 473,
+              "reference": {
+                "opcode": "s_add_i32",
+                "operands": "s29, s9, s8",
+                "words": [
+                  "811D0809"
+                ]
+              },
+              "candidate": {
+                "opcode": "s_cbranch_execz",
+                "operands": "49",
+                "words": [
+                  "BF880031"
+                ]
+              }
+            },
+            {
+              "instruction_index": 474,
+              "reference": {
+                "opcode": "s_mov_b64",
+                "operands": "s[24:25], 0",
+                "words": [
+                  "BE980180"
+                ]
+              },
+              "candidate": {
+                "opcode": "s_add_i32",
+                "operands": "s30, s9, s8",
+                "words": [
+                  "811E0809"
+                ]
+              }
+            },
+            {
+              "instruction_index": 475,
+              "reference": {
+                "opcode": "v_mov_b32_e32",
+                "operands": "v11, v14",
+                "words": [
+                  "7E16030E"
+                ]
+              },
+              "candidate": {
+                "opcode": "s_mov_b64",
+                "operands": "s[24:25], 0",
+                "words": [
+                  "BE980180"
+                ]
+              }
+            },
+            {
+              "instruction_index": 476,
+              "reference": {
+                "opcode": "v_mov_b32_e32",
+                "operands": "v12, v15",
+                "words": [
+                  "7E18030F"
+                ]
+              },
+              "candidate": {
+                "opcode": "v_mov_b32_e32",
+                "operands": "v11, v14",
+                "words": [
+                  "7E16030E"
+                ]
+              }
+            },
+            {
+              "instruction_index": 477,
+              "reference": {
+                "opcode": "v_mov_b32_e32",
+                "operands": "v16, v3",
+                "words": [
+                  "7E200303"
+                ]
+              },
+              "candidate": {
+                "opcode": "v_mov_b32_e32",
+                "operands": "v12, v15",
+                "words": [
+                  "7E18030F"
+                ]
+              }
+            },
+            {
+              "instruction_index": 478,
+              "reference": {
+                "opcode": "s_branch",
+                "operands": "11",
+                "words": [
+                  "BF82000B"
+                ]
+              },
+              "candidate": {
+                "opcode": "v_mov_b32_e32",
+                "operands": "v16, v3",
+                "words": [
+                  "7E200303"
+                ]
+              }
+            },
+            {
+              "instruction_index": 479,
+              "reference": {
+                "opcode": "s_or_b64",
+                "operands": "exec, exec, s[26:27]",
+                "words": [
+                  "87FE1A7E"
+                ]
+              },
+              "candidate": {
+                "opcode": "s_branch",
+                "operands": "11",
+                "words": [
+                  "BF82000B"
+                ]
+              }
+            },
+            {
+              "instruction_index": 480,
+              "reference": {
+                "opcode": "v_add_co_u32_e32",
+                "operands": "v16, vcc, 0x100, v16",
+                "words": [
+                  "322020FF",
+                  "00000100"
+                ]
+              },
+              "candidate": {
+                "opcode": "s_or_b64",
+                "operands": "exec, exec, s[26:27]",
+                "words": [
+                  "87FE1A7E"
+                ]
+              }
+            },
+            {
+              "instruction_index": 481,
+              "reference": {
+                "opcode": "s_xor_b64",
+                "operands": "s[26:27], vcc, -1",
+                "words": [
+                  "889AC16A"
+                ]
+              },
+              "candidate": {
+                "opcode": "v_add_u32_e32",
+                "operands": "v16, 0x100, v16",
+                "words": [
+                  "682020FF",
+                  "00000100"
+                ]
+              }
+            },
+            {
+              "instruction_index": 482,
+              "reference": {
+                "opcode": "s_and_b64",
+                "operands": "s[26:27], exec, s[26:27]",
+                "words": [
+                  "869A1A7E"
+                ]
+              },
+              "candidate": {
+                "opcode": "v_cmp_lt_u32_e64",
+                "operands": "s[2:3], s13, v16",
+                "words": [
+                  "D0C90002",
+                  "0002200D"
+                ]
+              }
+            },
+            {
+              "instruction_index": 484,
+              "reference": {
+                "opcode": "s_or_b64",
+                "operands": "s[24:25], s[26:27], s[24:25]",
+                "words": [
+                  "8798181A"
+                ]
+              },
+              "candidate": {
+                "opcode": "s_or_b64",
+                "operands": "s[24:25], s[2:3], s[24:25]",
+                "words": [
+                  "87981802"
+                ]
+              }
+            },
+            {
+              "instruction_index": 487,
+              "reference": {
+                "opcode": "s_cbranch_execz",
+                "operands": "27",
+                "words": [
+                  "BF88001B"
+                ]
+              },
+              "candidate": {
+                "opcode": "s_cbranch_execz",
+                "operands": "32",
+                "words": [
+                  "BF880020"
+                ]
+              }
+            },
+            {
+              "instruction_index": 488,
+              "reference": {
+                "opcode": "v_cmp_gt_i32_e32",
+                "operands": "vcc, s13, v11",
+                "words": [
+                  "7D88160D"
+                ]
+              },
+              "candidate": {
+                "opcode": "v_cmp_gt_i32_e64",
+                "operands": "s[2:3], s28, v11",
+                "words": [
+                  "D0C40002",
+                  "0002161C"
+                ]
+              }
+            },
+            {
+              "instruction_index": 489,
+              "reference": {
+                "opcode": "s_and_b64",
+                "operands": "s[30:31], vcc, s[2:3]",
+                "words": [
+                  "869E026A"
+                ]
+              },
+              "candidate": {
+                "opcode": "s_and_b64",
+                "operands": "s[2:3], s[2:3], s[0:1]",
+                "words": [
+                  "86820002"
+                ]
+              }
+            },
+            {
+              "instruction_index": 490,
+              "reference": {
+                "opcode": "s_and_saveexec_b64",
+                "operands": "s[26:27], s[30:31]",
+                "words": [
+                  "BE9A201E"
+                ]
+              },
+              "candidate": {
+                "opcode": "s_and_saveexec_b64",
+                "operands": "s[26:27], s[2:3]",
+                "words": [
+                  "BE9A2002"
+                ]
+              }
+            },
+            {
+              "instruction_index": 491,
+              "reference": {
+                "opcode": "s_cbranch_execz",
+                "operands": "65521",
+                "words": [
+                  "BF88FFF1"
+                ]
+              },
+              "candidate": {
+                "opcode": "s_cbranch_execz",
+                "operands": "65520",
+                "words": [
+                  "BF88FFF0"
+                ]
+              }
+            },
+            {
+              "instruction_index": 492,
+              "reference": {
+                "opcode": "v_add_u32_e32",
+                "operands": "v18, s29, v11",
+                "words": [
+                  "6824161D"
+                ]
+              },
+              "candidate": {
+                "opcode": "v_add_u32_e32",
+                "operands": "v18, s30, v11",
+                "words": [
+                  "6824161E"
+                ]
+              }
+            },
+            {
+              "instruction_index": 496,
+              "reference": {
+                "opcode": "v_add_co_u32_e32",
+                "operands": "v18, vcc, s10, v18",
+                "words": [
+                  "3224240A"
+                ]
+              },
+              "candidate": {
+                "opcode": "v_add_co_u32_e64",
+                "operands": "v18, s[2:3], s10, v18",
+                "words": [
+                  "D1190212",
+                  "0002240A"
+                ]
+              }
+            },
+            {
+              "instruction_index": 497,
+              "reference": {
+                "opcode": "v_addc_co_u32_e32",
+                "operands": "v19, vcc, v20, v19, vcc",
+                "words": [
+                  "38262714"
+                ]
+              },
+              "candidate": {
+                "opcode": "v_addc_co_u32_e64",
+                "operands": "v19, s[2:3], v20, v19, s[2:3]",
+                "words": [
+                  "D11C0213",
+                  "000A2714"
+                ]
+              }
+            },
+            {
+              "instruction_index": 501,
+              "reference": {
+                "opcode": "v_mad_i64_i32",
+                "operands": "v[18:19], s[30:31], v18, s22, v[1:2]",
+                "words": [
+                  "D1E91E12",
+                  "04042D12"
+                ]
+              },
+              "candidate": {
+                "opcode": "v_mad_i64_i32",
+                "operands": "v[18:19], s[2:3], v18, s22, v[1:2]",
+                "words": [
+                  "D1E90212",
+                  "04042D12"
+                ]
+              }
+            },
+            {
+              "instruction_index": 503,
+              "reference": {
+                "opcode": "v_add_co_u32_e32",
+                "operands": "v18, vcc, s18, v18",
+                "words": [
+                  "32242412"
+                ]
+              },
+              "candidate": {
+                "opcode": "v_add_co_u32_e64",
+                "operands": "v18, s[2:3], s18, v18",
+                "words": [
+                  "D1190212",
+                  "00022412"
+                ]
+              }
+            },
+            {
+              "instruction_index": 504,
+              "reference": {
+                "opcode": "v_addc_co_u32_e32",
+                "operands": "v19, vcc, v20, v19, vcc",
+                "words": [
+                  "38262714"
+                ]
+              },
+              "candidate": {
+                "opcode": "v_addc_co_u32_e64",
+                "operands": "v19, s[2:3], v20, v19, s[2:3]",
+                "words": [
+                  "D11C0213",
+                  "000A2714"
+                ]
+              }
+            },
+            {
+              "instruction_index": 508,
+              "reference": {
+                "opcode": "s_branch",
+                "operands": "65498",
+                "words": [
+                  "BF82FFDA"
+                ]
+              },
+              "candidate": {
+                "opcode": "s_branch",
+                "operands": "65493",
+                "words": [
+                  "BF82FFD5"
+                ]
+              }
+            },
+            {
+              "instruction_index": 510,
+              "reference": {
+                "opcode": "s_cmp_gt_i32",
+                "operands": "s28, 0",
+                "words": [
+                  "BF02801C"
+                ]
+              },
+              "candidate": {
+                "opcode": "s_cmp_gt_i32",
+                "operands": "s29, 0",
+                "words": [
+                  "BF02801D"
+                ]
+              }
+            },
+            {
+              "instruction_index": 511,
+              "reference": {
+                "opcode": "s_cselect_b64",
+                "operands": "s[6:7], -1, 0",
+                "words": [
+                  "858680C1"
+                ]
+              },
+              "candidate": {
+                "opcode": "s_cselect_b64",
+                "operands": "s[2:3], -1, 0",
+                "words": [
+                  "858280C1"
+                ]
+              }
+            },
+            {
+              "instruction_index": 512,
+              "reference": {
+                "opcode": "s_and_b64",
+                "operands": "s[24:25], s[20:21], s[6:7]",
+                "words": [
+                  "86980614"
+                ]
+              },
+              "candidate": {
+                "opcode": "s_and_b64",
+                "operands": "s[2:3], s[20:21], s[2:3]",
+                "words": [
+                  "86820214"
+                ]
+              }
+            },
+            {
+              "instruction_index": 516,
+              "reference": {
+                "opcode": "s_and_saveexec_b64",
+                "operands": "s[6:7], s[24:25]",
+                "words": [
+                  "BE862018"
+                ]
+              },
+              "candidate": {
+                "opcode": "s_and_saveexec_b64",
+                "operands": "s[6:7], s[2:3]",
+                "words": [
+                  "BE862002"
+                ]
+              }
+            },
+            {
+              "instruction_index": 517,
+              "reference": {
+                "opcode": "s_cbranch_execz",
+                "operands": "65472",
+                "words": [
+                  "BF88FFC0"
+                ]
+              },
+              "candidate": {
+                "opcode": "s_cbranch_execz",
+                "operands": "65467",
+                "words": [
+                  "BF88FFBB"
+                ]
+              }
+            },
+            {
+              "instruction_index": 518,
+              "reference": {
+                "opcode": "s_max_i32",
+                "operands": "s25, s13, 1",
+                "words": [
+                  "8419810D"
+                ]
+              },
+              "candidate": {
+                "opcode": "s_max_i32",
+                "operands": "s25, s28, 1",
+                "words": [
+                  "8419811C"
+                ]
+              }
+            },
+            {
+              "instruction_index": 519,
+              "reference": {
+                "opcode": "s_add_i32",
+                "operands": "s24, s25, -1",
+                "words": [
+                  "8118C119"
+                ]
+              },
+              "candidate": {
+                "opcode": "s_add_i32",
+                "operands": "s2, s25, -1",
+                "words": [
+                  "8102C119"
+                ]
+              }
+            },
+            {
+              "instruction_index": 520,
+              "reference": {
+                "opcode": "s_cmp_lt_u32",
+                "operands": "s24, 7",
+                "words": [
+                  "BF0A8718"
+                ]
+              },
+              "candidate": {
+                "opcode": "s_cmp_lt_u32",
+                "operands": "s2, 7",
+                "words": [
+                  "BF0A8702"
+                ]
+              }
+            },
+            {
+              "instruction_index": 521,
+              "reference": {
+                "opcode": "s_cbranch_scc1",
+                "operands": "81",
+                "words": [
+                  "BF850051"
+                ]
+              },
+              "candidate": {
+                "opcode": "s_cbranch_scc1",
+                "operands": "83",
+                "words": [
+                  "BF850053"
+                ]
+              }
+            },
+            {
+              "instruction_index": 530,
+              "reference": {
+                "opcode": "v_add_co_u32_e32",
+                "operands": "v26, vcc, s16, v18",
+                "words": [
+                  "32342410"
+                ]
+              },
+              "candidate": {
+                "opcode": "v_add_co_u32_e64",
+                "operands": "v26, s[2:3], s16, v18",
+                "words": [
+                  "D119021A",
+                  "00022410"
+                ]
+              }
+            },
+            {
+              "instruction_index": 531,
+              "reference": {
+                "opcode": "v_addc_co_u32_e32",
+                "operands": "v27, vcc, v16, v19, vcc",
+                "words": [
+                  "38362710"
+                ]
+              },
+              "candidate": {
+                "opcode": "v_addc_co_u32_e64",
+                "operands": "v27, s[2:3], v16, v19, s[2:3]",
+                "words": [
+                  "D11C021B",
+                  "000A2710"
+                ]
+              }
+            },
+            {
+              "instruction_index": 585,
+              "reference": {
+                "opcode": "s_cbranch_scc1",
+                "operands": "65464",
+                "words": [
+                  "BF85FFB8"
+                ]
+              },
+              "candidate": {
+                "opcode": "s_cbranch_scc1",
+                "operands": "65462",
+                "words": [
+                  "BF85FFB6"
+                ]
+              }
+            },
+            {
+              "instruction_index": 586,
+              "reference": {
+                "opcode": "s_and_b32",
+                "operands": "s25, s25, 7",
+                "words": [
+                  "86198719"
+                ]
+              },
+              "candidate": {
+                "opcode": "s_and_b32",
+                "operands": "s2, s25, 7",
+                "words": [
+                  "86028719"
+                ]
+              }
+            },
+            {
+              "instruction_index": 587,
+              "reference": {
+                "opcode": "s_cmp_eq_u32",
+                "operands": "s25, 0",
+                "words": [
+                  "BF068019"
+                ]
+              },
+              "candidate": {
+                "opcode": "s_cmp_eq_u32",
+                "operands": "s2, 0",
+                "words": [
+                  "BF068002"
+                ]
+              }
+            },
+            {
+              "instruction_index": 589,
+              "reference": {
+                "opcode": "s_branch",
+                "operands": "65387",
+                "words": [
+                  "BF82FF6B"
+                ]
+              },
+              "candidate": {
+                "opcode": "s_branch",
+                "operands": "65380",
+                "words": [
+                  "BF82FF64"
+                ]
+              }
+            },
+            {
+              "instruction_index": 591,
+              "reference": {
+                "opcode": "s_and_b32",
+                "operands": "s25, s25, 7",
+                "words": [
+                  "86198719"
+                ]
+              },
+              "candidate": {
+                "opcode": "s_and_b32",
+                "operands": "s2, s25, 7",
+                "words": [
+                  "86028719"
+                ]
+              }
+            },
+            {
+              "instruction_index": 592,
+              "reference": {
+                "opcode": "s_cmp_eq_u32",
+                "operands": "s25, 0",
+                "words": [
+                  "BF068019"
+                ]
+              },
+              "candidate": {
+                "opcode": "s_cmp_eq_u32",
+                "operands": "s2, 0",
+                "words": [
+                  "BF068002"
+                ]
+              }
+            },
+            {
+              "instruction_index": 593,
+              "reference": {
+                "opcode": "s_cbranch_scc1",
+                "operands": "65383",
+                "words": [
+                  "BF85FF67"
+                ]
+              },
+              "candidate": {
+                "opcode": "s_cbranch_scc1",
+                "operands": "65376",
+                "words": [
+                  "BF85FF60"
+                ]
+              }
+            },
+            {
+              "instruction_index": 594,
+              "reference": {
+                "opcode": "v_lshl_add_u32",
+                "operands": "v16, s24, 9, v0",
+                "words": [
+                  "D1FD0010",
+                  "04011218"
+                ]
+              },
+              "candidate": {
+                "opcode": "s_add_i32",
+                "operands": "s3, s9, s24",
+                "words": [
+                  "81031809"
+                ]
+              }
+            },
+            {
+              "instruction_index": 595,
+              "reference": {
+                "opcode": "s_add_i32",
+                "operands": "s24, s9, s24",
+                "words": [
+                  "81181809"
+                ]
+              },
+              "candidate": {
+                "opcode": "v_lshl_add_u32",
+                "operands": "v16, s24, 9, v0",
+                "words": [
+                  "D1FD0010",
+                  "04011218"
+                ]
+              }
+            },
+            {
+              "instruction_index": 596,
+              "reference": {
+                "opcode": "v_add_u32_e32",
+                "operands": "v11, s24, v17",
+                "words": [
+                  "68162218"
+                ]
+              },
+              "candidate": {
+                "opcode": "v_add_u32_e32",
+                "operands": "v11, s3, v17",
+                "words": [
+                  "68162203"
+                ]
+              }
+            },
+            {
+              "instruction_index": 597,
+              "reference": {
+                "opcode": "s_lshl_b32",
+                "operands": "s24, s25, 9",
+                "words": [
+                  "8E188919"
+                ]
+              },
+              "candidate": {
+                "opcode": "s_lshl_b32",
+                "operands": "s24, s2, 9",
+                "words": [
+                  "8E188902"
+                ]
+              }
+            },
+            {
+              "instruction_index": 601,
+              "reference": {
+                "opcode": "v_add_co_u32_e32",
+                "operands": "v18, vcc, s16, v18",
+                "words": [
+                  "32242410"
+                ]
+              },
+              "candidate": {
+                "opcode": "v_add_co_u32_e64",
+                "operands": "v18, s[2:3], s16, v18",
+                "words": [
+                  "D1190212",
+                  "00022410"
+                ]
+              }
+            },
+            {
+              "instruction_index": 602,
+              "reference": {
+                "opcode": "v_addc_co_u32_e32",
+                "operands": "v19, vcc, v20, v19, vcc",
+                "words": [
+                  "38262714"
+                ]
+              },
+              "candidate": {
+                "opcode": "v_addc_co_u32_e64",
+                "operands": "v19, s[2:3], v20, v19, s[2:3]",
+                "words": [
+                  "D11C0213",
+                  "000A2714"
+                ]
+              }
+            },
+            {
+              "instruction_index": 614,
+              "reference": {
+                "opcode": "s_cbranch_scc1",
+                "operands": "65515",
+                "words": [
+                  "BF85FFEB"
+                ]
+              },
+              "candidate": {
+                "opcode": "s_cbranch_scc1",
+                "operands": "65513",
+                "words": [
+                  "BF85FFE9"
+                ]
+              }
+            },
+            {
+              "instruction_index": 615,
+              "reference": {
+                "opcode": "s_branch",
+                "operands": "65356",
+                "words": [
+                  "BF82FF4C"
+                ]
+              },
+              "candidate": {
+                "opcode": "s_branch",
+                "operands": "65347",
+                "words": [
+                  "BF82FF43"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "kernel": "_ZN12_GLOBAL__N_117csr_vector4_savedEiiPKiS1_PKfS3_Pf",
+          "reference_kernel": "_ZN12_GLOBAL__N_117csr_vector4_savedEiiPKiS1_PKfS3_Pf",
+          "opcode_stream_equal": true,
+          "machine_byte_stream_equal_ignoring_PC": true,
+          "reference_instruction_count": 170,
+          "candidate_instruction_count": 170,
+          "difference_count": 0,
+          "differences": []
+        },
+        {
+          "kernel": "_ZN12_GLOBAL__N_112csr_dual4_p1EiiPKiS1_PKfS3_Pf",
+          "reference_kernel": "_ZN12_GLOBAL__N_112csr_dual4_p1EiiPKiS1_PKfS3_Pf",
+          "opcode_stream_equal": true,
+          "machine_byte_stream_equal_ignoring_PC": true,
+          "reference_instruction_count": 173,
+          "candidate_instruction_count": 173,
+          "difference_count": 0,
+          "differences": []
+        },
+        {
+          "kernel": "_ZN12_GLOBAL__N_114csr_coop_wide8ILi8EEEviiPKiS2_PKfS4_Pf",
+          "reference_kernel": "_ZN12_GLOBAL__N_114csr_coop_wide8ILi8EEEviiPKiS2_PKfS4_Pf",
+          "opcode_stream_equal": true,
+          "machine_byte_stream_equal_ignoring_PC": true,
+          "reference_instruction_count": 374,
+          "candidate_instruction_count": 374,
+          "difference_count": 0,
+          "differences": []
+        },
+        {
+          "kernel": "_ZN12_GLOBAL__N_117csr_register_tileILi2EEEviiPKiS2_PKfS4_Pf",
+          "reference_kernel": "_ZN12_GLOBAL__N_117csr_register_tileILi2EEEviiPKiS2_PKfS4_Pf",
+          "opcode_stream_equal": true,
+          "machine_byte_stream_equal_ignoring_PC": true,
+          "reference_instruction_count": 256,
+          "candidate_instruction_count": 256,
+          "difference_count": 0,
+          "differences": []
+        },
+        {
+          "kernel": "_Z21baseline_naive_kerneliiPKiS0_PKfS2_Pf",
+          "reference_kernel": "_Z21baseline_naive_kerneliiPKiS0_PKfS2_Pf",
+          "opcode_stream_equal": true,
+          "machine_byte_stream_equal_ignoring_PC": true,
+          "reference_instruction_count": 86,
+          "candidate_instruction_count": 86,
+          "difference_count": 0,
+          "differences": []
+        }
+      ]
+    },
+    {
+      "candidate": "sharedB_p16_soa_n128",
+      "reference": "sharedB_p16_n128",
+      "kernel_comparisons": [
+        {
+          "kernel": "_ZN12_GLOBAL__N_118csr_sharedB_exact8EiiPKiS1_PKfS3_Pf",
+          "reference_kernel": "_ZN12_GLOBAL__N_118csr_sharedB_exact8EiiPKiS1_PKfS3_Pf",
+          "opcode_stream_equal": false,
+          "machine_byte_stream_equal_ignoring_PC": false,
+          "reference_instruction_count": 637,
+          "candidate_instruction_count": 657,
+          "difference_count": null,
+          "differences": []
+        },
+        {
+          "kernel": "_ZN12_GLOBAL__N_117csr_vector4_savedEiiPKiS1_PKfS3_Pf",
+          "reference_kernel": "_ZN12_GLOBAL__N_117csr_vector4_savedEiiPKiS1_PKfS3_Pf",
+          "opcode_stream_equal": true,
+          "machine_byte_stream_equal_ignoring_PC": true,
+          "reference_instruction_count": 170,
+          "candidate_instruction_count": 170,
+          "difference_count": 0,
+          "differences": []
+        },
+        {
+          "kernel": "_ZN12_GLOBAL__N_112csr_dual4_p1EiiPKiS1_PKfS3_Pf",
+          "reference_kernel": "_ZN12_GLOBAL__N_112csr_dual4_p1EiiPKiS1_PKfS3_Pf",
+          "opcode_stream_equal": true,
+          "machine_byte_stream_equal_ignoring_PC": true,
+          "reference_instruction_count": 173,
+          "candidate_instruction_count": 173,
+          "difference_count": 0,
+          "differences": []
+        },
+        {
+          "kernel": "_ZN12_GLOBAL__N_114csr_coop_wide8ILi8EEEviiPKiS2_PKfS4_Pf",
+          "reference_kernel": "_ZN12_GLOBAL__N_114csr_coop_wide8ILi8EEEviiPKiS2_PKfS4_Pf",
+          "opcode_stream_equal": true,
+          "machine_byte_stream_equal_ignoring_PC": true,
+          "reference_instruction_count": 374,
+          "candidate_instruction_count": 374,
+          "difference_count": 0,
+          "differences": []
+        },
+        {
+          "kernel": "_ZN12_GLOBAL__N_117csr_register_tileILi2EEEviiPKiS2_PKfS4_Pf",
+          "reference_kernel": "_ZN12_GLOBAL__N_117csr_register_tileILi2EEEviiPKiS2_PKfS4_Pf",
+          "opcode_stream_equal": true,
+          "machine_byte_stream_equal_ignoring_PC": true,
+          "reference_instruction_count": 256,
+          "candidate_instruction_count": 256,
+          "difference_count": 0,
+          "differences": []
+        },
+        {
+          "kernel": "_Z21baseline_naive_kerneliiPKiS0_PKfS2_Pf",
+          "reference_kernel": "_Z21baseline_naive_kerneliiPKiS0_PKfS2_Pf",
+          "opcode_stream_equal": true,
+          "machine_byte_stream_equal_ignoring_PC": true,
+          "reference_instruction_count": 86,
+          "candidate_instruction_count": 86,
+          "difference_count": 0,
+          "differences": []
+        }
+      ]
+    }
+  ],
+  "all_actual_private_segment_and_SGPR_VGPR_spill_fields_zero": true,
+  "findings": [
+    {
+      "version": "sharedB_p32_n128",
+      "fact": "Source chunk32 requests16KiB dense tile. Actual ELF LDS16640=16384+256, VGPR46/SGPR40,637 instructions,41 static waits. P16 baseline has LDS8448 and the same637 opcode sequence/resources; machine constants differ. All5 retained original paths are byte-identical to control.",
+      "boundary": "Different loop/barrier frequency, working set and total LDS travel together with chunk32. No occupancy/cache/traffic attribution from static counts."
+    },
+    {
+      "version": "sharedB_p16_soa_n128",
+      "fact": "Actual LDS8448 and VGPR46/SGPR40 match AoS P16, but657 instructions/48 waits vs637/41. AoS ds_read_b1289 and ds_write_b1281 become ds_read2_b32 16,ds_read2st64_b32 2,ds_write2st64_b32 2. Guard ds_or2/barrier8 remain; all5 retained original paths are byte-identical.",
+      "boundary": "Layout change affects generated LDS instruction forms/counts; this is not a pure bank-conflict isolator. Source bank-address model does not prove dynamic conflict penalty."
+    },
+    {
+      "version": "rows16_contiguous",
+      "fact": "Own actual ELF max_flat_workgroup_size is256 for each solution kernel, while host source launches32x16=512. Kernel ISA differs from control only by the row-map shift3->4 once per kernel; all other words and resource fields are equal.",
+      "current_execution": "s04 completed record/all child exit0 is retained; parent reports full correctness/stream/API gates passed. This local static audit does not re-execute those gates.",
+      "boundary": "Observed current DTK/runtime success does not establish portable512-thread launch compatibility with compiler-declared256 bound. Parent rejects this version for measured performance; this audit does not parse latency or attribute that outcome to the bound."
+    },
+    {
+      "version": "dual4_ntC",
+      "fact": "Exactly two global_store_dwordx4 machine words/operands add glc slc; every other instruction word and kernel resource field is unchanged. The second store retains valid1 exec-mask protection.",
+      "boundary": "Confirms requested policy is emitted for this actual gfx906 binary; does not prove cache bypass ratio, HBM write volume, required execution of both stores for every lane, or performance benefit."
+    }
+  ],
+  "interpretation_limits": [
+    "Static instruction counts include both branches and loop bodies once; no executed operation,barrier,cache,HBM or occupancy quantities follow.",
+    "Compile-time private/spill0 is a metadata fact, not a full dynamic resource measurement.",
+    "Only exact retrieved actual binaries and flags are covered; no portability conclusion or promotion decision is made."
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "id": "r03-cold-uniformN512-current_control",
+  "version": "current_control",
+  "panel": "cold-uniformN512",
+  "kind": "cold",
+  "round": 3,
+  "command": [
+    "/CPU_ONLY_FRONTIER_FIXTURE/versions/current_control/cold-build/probe_cold_call",
+    "/CPU_ONLY_FRONTIER_FIXTURE/package/数据集/uniform_2048x2048x512_d10.bin"
+  ],
+  "cwd": "/CPU_ONLY_FRONTIER_FIXTURE",
+  "files": [
+    "/CPU_ONLY_FRONTIER_FIXTURE/package/数据集/uniform_2048x2048x512_d10.bin"
+  ],
+  "expected_cases": 1,
+  "exit_code": 0,
+  "log_sha256": "27a3f83f8832cd9d082d1bc69da52d265663be2bfcacc22ce83a68aaa9d701bd",
+  "environment_overrides": {
+    "LC_ALL": "C",
+    "BENCH_ITERS": "200"
+  },
+  "started_utc": "2026-10-04T00:03:13+00:00",
+  "finished_utc": "2026-10-04T00:03:14+00:00"
+}

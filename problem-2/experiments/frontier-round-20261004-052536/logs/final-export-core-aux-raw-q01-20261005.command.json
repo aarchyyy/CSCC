@@ -1,0 +1,9 @@
+{
+  "command": [
+    "dcu-run",
+    "set -e\ncd /root/private_data/cscc-p2-frontier-round-20261004-052536\npython3 - <<'PY'\nimport hashlib,json\nfrom pathlib import Path\nr=Path.cwd();d=r/'final-paired/q01-shortfast-20261005';p=json.loads((d/'plan.json').read_text());rows=[]\nfor v in (p['control'],p['winner']):\n    actual=r/'codegen-actual'/('precision_bench-'+v)/'precision_bench.actual'\n    exe=r/'versions'/v/'precision_bench-build/precision_bench'\n    h=hashlib.sha256(exe.read_bytes()).hexdigest();assert h==p['snapshots'][str(exe.relative_to(r))]\n    ah=hashlib.sha256(actual.read_bytes()).hexdigest() if actual.exists() else None\n    rows.append(dict(version=v,q01_full_exe_sha256=h,screen_actual_sha256=ah,screen_actual_exact_q01_binary=ah==h))\nwith (d/'actual-q01-link.json').open('x') as f:json.dump(rows,f,indent=2)\nprint('ACTUAL_Q01_LINK',json.dumps(rows),flush=True)\na=r/'paired-barrier-diagnostics/q01-barrier6-20261005'\nfor v in (p['control'],p['winner']):\n    print('AUX_LABEL_BYTES',v,repr((a/('r00-known-barrier4-'+v+'.log')).read_bytes()[:180]),flush=True)\nPY\npython3 tools/export_final_evidence.py --name q01-shortfast-20261005 --output /root/private_data/cscc-p2-frontier-final-q01-full-v1.tar.gz\ntar -czf /root/private_data/cscc-p2-frontier-final-q01-extra-v1.tar.gz paired-barrier-diagnostics/q01-barrier6-20261005"
+  ],
+  "started_utc": "2026-10-05T06:55:58.837469+00:00",
+  "exit_code": 0,
+  "finished_utc": "2026-10-05T06:56:51.455036+00:00"
+}

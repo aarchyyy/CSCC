@@ -1,0 +1,321 @@
+{
+  "schema_version": 1,
+  "created_utc": "2026-10-04T14:03:04.928516+00:00",
+  "outcome": "CPU_SELFTEST_PASS",
+  "GPU_executed": false,
+  "remote_called": false,
+  "actual_final_selection_or_run": false,
+  "holdout_performance_accessed": false,
+  "test_scope": "Host C++ with local HIP API stub and CPU ns_spmm; candidate GPU source is not compiled or run.",
+  "limitations": [
+    "Cannot establish real HIP stream semantics, GPU barrier behavior, candidate correctness, numerical equivalence of DTK compilation, or performance.",
+    "Parser freeze/snapshot fixtures use synthetic temporary roots, fake executable bytes and synthetic metrics; no actual freeze or acceptance result."
+  ],
+  "source_sha256": {
+    "tools/selftests/README.md": "cc5867a1cec62294499de062f9ebb748da316c9e07dab9c7de6c42ca98869ce3",
+    "tools/selftests/host_stub/hip/hip_runtime.h": "6651d56e9d6742cbe0dc7f7d095f77431a07f22d62d2f6652c8023b10120aee1",
+    "tools/selftests/host_stub/ns_spmm.h": "4408483f08a7f928b860cf7d72c9126ba8e6646aa555944fb514d5774262e51d",
+    "tools/selftests/host_stub/ns_stub.cpp": "a172b157cd87454b52d3992e54ccc948e69b94c83a228bda917f3ec130512a41",
+    "tools/selftests/host_stub/partial_order_fault.cpp": "23bacd6f569c877cba6b3d00ebf626b2c2ddb757e5684e2ba9c18987b28f1f8e",
+    "tools/selftests/host_stub/prefix128_bug.cpp": "27b2b8a59ee89dd996dae47437ea9729be50e3fa0eba2bcd47ba06c4b144a968",
+    "tools/selftests/host_stub/prefix4_bug.cpp": "5a055deebf023cad70e5926233df894ccf2999c56446b82fe2eaf0a574818ded",
+    "tools/selftests/parser_adapter_fixture.py": "b70768dfaaac61673324c416d4c87f699778337d3c01aef968cb6b0281549e30",
+    "tools/selftests/run_cpu_checks.py": "e2286eb8a1618daa2e3b394ebd7c85f66db17dcb7aea606a91f4819641a12328",
+    "tools/selftests/snapshot_adapter_fixture.py": "3b3d1ebcb9cafb314c8ad8978f5ee8481a6a44302090b922bc693caf5b3234c1",
+    "validation/stage3_validate.hip": "e9156bfffe730b79849f0a364e1d506e973415b3ec3484be5b19b8d3286c926a",
+    "validation/frontier_validate.hip": "0632bb121b5e2f35fb2be610adcd32ca3491083cdc698036f310f75133181ebc",
+    "validation/frontier_deep_validate.hip": "849293ba5b65f8d9ecb1178118316c18d0abfa1e433a7fc1c0e7cb5a27e833c2",
+    "validation/frontier_partial_validate.hip": "3aa86ef255d2675f4b89548c0e2c33bb511be4f18a055ad5299127d2c0f3bd66",
+    "tools/final_paired.py": "530b8f59de1d6c14eed4b50a011d2c26d254baf2d389f48f574c7a40690473c3",
+    "tools/build_final_targets.py": "3d5e4060b0c7928d2e2b1d948c6eb10753464a5fe09a3927e4edb6f92058f858",
+    "tools/frontier_screen.py": "045749f95b38764f7c303bba92a14e87a343913eb6926ebaafd2c578b07bbe4b"
+  },
+  "host_compile_flags": [
+    "-std=c++17",
+    "-O2",
+    "-x",
+    "c++",
+    "-I/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/selftests/host_stub"
+  ],
+  "tasks": [
+    {
+      "label": "compiler-version",
+      "command": [
+        "/usr/bin/clang++",
+        "--version"
+      ],
+      "cwd": "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536",
+      "exit_code": 0,
+      "expected_exit": 0,
+      "stdout_sha256": "55f7662ee66d47566d9f08f35a12158ac9588e4852f788eed57fa3bf625c9a5d",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "deep-compile",
+      "command": [
+        "/usr/bin/clang++",
+        "-std=c++17",
+        "-O2",
+        "-x",
+        "c++",
+        "-I/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/selftests/host_stub",
+        "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/validation/frontier_deep_validate.hip",
+        "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/selftests/host_stub/ns_stub.cpp",
+        "-o",
+        "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/selftests/cpu-proof-20261004-01/deep"
+      ],
+      "cwd": "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536",
+      "exit_code": 0,
+      "expected_exit": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "partial-compile",
+      "command": [
+        "/usr/bin/clang++",
+        "-std=c++17",
+        "-O2",
+        "-x",
+        "c++",
+        "-I/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/selftests/host_stub",
+        "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/validation/frontier_partial_validate.hip",
+        "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/selftests/host_stub/ns_stub.cpp",
+        "-o",
+        "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/selftests/cpu-proof-20261004-01/partial"
+      ],
+      "cwd": "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536",
+      "exit_code": 0,
+      "expected_exit": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "prefix4-bad-compile",
+      "command": [
+        "/usr/bin/clang++",
+        "-std=c++17",
+        "-O2",
+        "-x",
+        "c++",
+        "-I/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/selftests/host_stub",
+        "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/validation/frontier_deep_validate.hip",
+        "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/selftests/host_stub/prefix4_bug.cpp",
+        "-o",
+        "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/selftests/cpu-proof-20261004-01/prefix4-bad"
+      ],
+      "cwd": "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536",
+      "exit_code": 0,
+      "expected_exit": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "prefix128-bad-compile",
+      "command": [
+        "/usr/bin/clang++",
+        "-std=c++17",
+        "-O2",
+        "-x",
+        "c++",
+        "-I/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/selftests/host_stub",
+        "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/validation/frontier_deep_validate.hip",
+        "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/selftests/host_stub/prefix128_bug.cpp",
+        "-o",
+        "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/selftests/cpu-proof-20261004-01/prefix128-bad"
+      ],
+      "cwd": "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536",
+      "exit_code": 0,
+      "expected_exit": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "loss-bad-compile",
+      "command": [
+        "/usr/bin/clang++",
+        "-std=c++17",
+        "-O2",
+        "-x",
+        "c++",
+        "-I/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/selftests/host_stub",
+        "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/validation/frontier_partial_validate.hip",
+        "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/selftests/host_stub/partial_order_fault.cpp",
+        "-o",
+        "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/selftests/cpu-proof-20261004-01/loss-bad"
+      ],
+      "cwd": "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536",
+      "exit_code": 0,
+      "expected_exit": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "overflow-bad-compile",
+      "command": [
+        "/usr/bin/clang++",
+        "-std=c++17",
+        "-O2",
+        "-x",
+        "c++",
+        "-I/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/selftests/host_stub",
+        "-DONLY_OVERFLOW",
+        "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/validation/frontier_partial_validate.hip",
+        "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/selftests/host_stub/partial_order_fault.cpp",
+        "-o",
+        "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/selftests/cpu-proof-20261004-01/overflow-bad"
+      ],
+      "cwd": "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536",
+      "exit_code": 0,
+      "expected_exit": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "deep-spec",
+      "command": [
+        "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/selftests/cpu-proof-20261004-01/deep",
+        "--host-spec-only"
+      ],
+      "cwd": "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536",
+      "exit_code": 0,
+      "expected_exit": 0,
+      "stdout_sha256": "22faecfab2f7aab14dea7111d395a9522b12dd5b019db20272790a82d9511c2f",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "deep-default",
+      "command": [
+        "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/selftests/cpu-proof-20261004-01/deep"
+      ],
+      "cwd": "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536",
+      "exit_code": 0,
+      "expected_exit": 0,
+      "stdout_sha256": "75f9f6f20ac94a71b4bea393d5b975204842700979707a4d45bb9aba7ac9faa8",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "partial-spec",
+      "command": [
+        "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/selftests/cpu-proof-20261004-01/partial",
+        "--host-spec-only"
+      ],
+      "cwd": "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536",
+      "exit_code": 0,
+      "expected_exit": 0,
+      "stdout_sha256": "32c209162b350e34fb12816b8f732d8ea400f9491c58e9632f7161d246459675",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "partial-default",
+      "command": [
+        "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/selftests/cpu-proof-20261004-01/partial"
+      ],
+      "cwd": "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536",
+      "exit_code": 0,
+      "expected_exit": 0,
+      "stdout_sha256": "a9b5a7831f5f234473242573ee4a3ae6233a4354fe88aad80f8de020a5f75a09",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "prefix4-fault",
+      "command": [
+        "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/selftests/cpu-proof-20261004-01/prefix4-bad"
+      ],
+      "cwd": "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536",
+      "exit_code": 1,
+      "expected_exit": 1,
+      "stdout_sha256": "e20891a35a656790faf297d86c00dfb333b9cea22454a8efdb8ff9ba701cb46b",
+      "stderr_sha256": "fda7866125162c3796b75e11faff673c1acf496db5e5bb9a4eedb194b48b82a5"
+    },
+    {
+      "label": "prefix128-fault",
+      "command": [
+        "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/selftests/cpu-proof-20261004-01/prefix128-bad"
+      ],
+      "cwd": "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536",
+      "exit_code": 1,
+      "expected_exit": 1,
+      "stdout_sha256": "71dbd2f8efd499fdf915eaa6f69dd7de20eb7a4ad21e5da670cef65b39d5ca43",
+      "stderr_sha256": "ae70860de32f1f2c2c72135c50e461d5f29b5088bd3d2fcfe5fc5fa2d64d4b47"
+    },
+    {
+      "label": "loss-fault",
+      "command": [
+        "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/selftests/cpu-proof-20261004-01/loss-bad"
+      ],
+      "cwd": "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536",
+      "exit_code": 1,
+      "expected_exit": 1,
+      "stdout_sha256": "404fefc8c2d9c76e35af7f9737197ad940caac521c56de9c7ba2fb71ef697da7",
+      "stderr_sha256": "698c53b6b21d716622bfb893c8a9be02c5760d528b9e960957aa5cc91190d8cf"
+    },
+    {
+      "label": "overflow-fault",
+      "command": [
+        "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/selftests/cpu-proof-20261004-01/overflow-bad"
+      ],
+      "cwd": "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536",
+      "exit_code": 1,
+      "expected_exit": 1,
+      "stdout_sha256": "c18fb319b1ba7a225a5ef57426b6ec14fd8c64acc297e54876ab425d542ea791",
+      "stderr_sha256": "d141f6d5f6565e94c177abdef782a337d40957cc9c5ee299941a67ab0d883968"
+    },
+    {
+      "label": "parser-adapter",
+      "command": [
+        "/opt/homebrew/opt/python@3.14/bin/python3.14",
+        "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/selftests/parser_adapter_fixture.py",
+        "--evidence",
+        "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/selftests/cpu-proof-20261004-01"
+      ],
+      "cwd": "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536",
+      "exit_code": 0,
+      "expected_exit": 0,
+      "stdout_sha256": "8c24fe65e38708862b20f118c202d24951de31ed459b1ab342fb419c3c74620b",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "snapshot-adapter",
+      "command": [
+        "/opt/homebrew/opt/python@3.14/bin/python3.14",
+        "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/selftests/snapshot_adapter_fixture.py"
+      ],
+      "cwd": "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536",
+      "exit_code": 0,
+      "expected_exit": 0,
+      "stdout_sha256": "796dea400b23259ecae65290eb5ed8ea008c266849cf02c9452072d0427ea82a",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "build-adapter",
+      "command": [
+        "/opt/homebrew/opt/python@3.14/bin/python3.14",
+        "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/build_final_targets.py",
+        "--selftest"
+      ],
+      "cwd": "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536",
+      "exit_code": 0,
+      "expected_exit": 0,
+      "stdout_sha256": "02fe936b4233b8771c7d44f97b044ce085eecfda2d934d4d2aee888e4113e99a",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "host_binaries_sha256": {
+    "deep": "6c5b2b3827b5c2fbc8d5d12da03dd845e87e33dd7ec15b25231f9533f5625f0a",
+    "partial": "c8801b9b2f85ff9e557ad243800c90d8d4787622b1fe0c34f0b576948af6e773",
+    "prefix4-bad": "cd1b5656c1d1580dc0b7dfde2e6d1f664459b372a763233537e903bbeabc52d0",
+    "prefix128-bad": "2e74cbe10a6e6d32190d27caa80df107792c713ad1e56c0594e6f37f46b14309",
+    "loss-bad": "283a0286f765da6ab9566f3b2a244e3e4f4ef103bca25290dcd2f9cdfa5428ed",
+    "overflow-bad": "0fe5878b4b091f9386c56d145ac212f96e0ad2cd492cb82e9eb57a053fdad715"
+  },
+  "geometry": {
+    "models": 504,
+    "models_with_invalid_M_producer": 270,
+    "unique_dense_writers": true,
+    "unique_half_row_id_writer": true,
+    "float2_alignment_and_complete_vectors": true,
+    "original_p_order": true,
+    "limitation": "Source geometry model only; no compiled candidate/barrier execution."
+  }
+}

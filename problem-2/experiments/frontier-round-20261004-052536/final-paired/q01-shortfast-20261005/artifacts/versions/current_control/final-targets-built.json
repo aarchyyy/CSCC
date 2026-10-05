@@ -1,0 +1,61 @@
+{
+  "version": "current_control",
+  "source_sha256": "55363c42e20443d10f9149dcfa4ae9ca79e28146dcd4e721db1bb4cfdd1b64a0",
+  "prepared_manifest_sha256": "80f1e537f63002bdeb38640153ff00a114442f73934098d746907e88342cf7d9",
+  "targets": {
+    "test_spmm": [
+      "测试代码",
+      "测试代码/build"
+    ],
+    "precision_bench": [
+      "precision_bench-src",
+      "precision_bench-build"
+    ],
+    "stage3_validate": [
+      "stage3_validate-src",
+      "stage3_validate-build"
+    ],
+    "stage3_dynamic_bench": [
+      "stage3_dynamic_bench-src",
+      "stage3_dynamic_bench-build"
+    ],
+    "frontier_validate": [
+      "frontier_validate-src",
+      "frontier_validate-build"
+    ],
+    "frontier_deep_validate": [
+      "frontier_deep_validate-src",
+      "frontier_deep_validate-build"
+    ],
+    "frontier_partial_validate": [
+      "frontier_partial_validate-src",
+      "frontier_partial_validate-build"
+    ],
+    "probe_cold_call": [
+      "cold-src",
+      "cold-build"
+    ]
+  },
+  "all_target_flags_equal": true,
+  "flags": {
+    "HIP_DEFINES": "-D__HIP_ROCclr__=1",
+    "HIP_FLAGS": "-O3 -DNDEBUG -std=gnu++17 --offload-arch=gfx906 --offload-arch=gfx926 --offload-arch=gfx928 --offload-arch=gfx936 -mllvm -amdgpu-early-inline-all=true -mllvm -amdgpu-function-calls=false"
+  },
+  "architectures": [
+    "gfx906",
+    "gfx926",
+    "gfx928",
+    "gfx936"
+  ],
+  "GPU_executed": false,
+  "snapshots": {
+    "versions/current_control/测试代码/build/test_spmm": "ee2fa36d735f5035ed93f967b9cc4a0a147cb835ba311909266caa5c7da68583",
+    "versions/current_control/precision_bench-build/precision_bench": "954932b1d57e59ba31606891d446ac8a1d496b76ceb88c89f6bb779aafffba07",
+    "versions/current_control/stage3_validate-build/stage3_validate": "53704817913cff937ba9a1562e9003ae0a8488b81c58376f7a5f4ed9ea08a7a7",
+    "versions/current_control/stage3_dynamic_bench-build/stage3_dynamic_bench": "ff3153e3bbb8356bd1ae18cd4f2d81f490c535b842d3f84ccd8d237e174b3862",
+    "versions/current_control/frontier_validate-build/frontier_validate": "45a9725330ed2d62649ef837fa116432367d70f0ad803712375ae34be0501b73",
+    "versions/current_control/frontier_deep_validate-build/frontier_deep_validate": "de370bf0bd075316e86f0f3b55169db80f88ffda3803f775d22aca947eb388b6",
+    "versions/current_control/frontier_partial_validate-build/frontier_partial_validate": "b8dc864d118a63415f2725bb7e694a39241eae51bd55693b098f31ee1151c494",
+    "versions/current_control/cold-build/probe_cold_call": "46e087ff28a3940a225f28310b8e8c9d9639bf86992cf7bbb14363163bcf2811"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "parent_sha256": "3d584638968b15415589df63fca111b4791c65f5cb2faa2e406f6c2b342c2f51",
+  "sha256": "10f98541015d6280c9a8bd3cdef17f3a18a6be5eb2661b8bc99f3a0fbdbadc65",
+  "only_change": "LDS float4 AoS -> four component planes SoA; B retains aligned float4 loads, output FMA original p, same exactCI detection, guards/16 sparsechunk/8192 bytes unchanged",
+  "hypothesis": "different LDS lane/component layout may change instructions or bank behavior; no proven bank-stall/traffic effect without real observations",
+  "risks": "four LDS scalar accesses versus one vector access; more instructions/address arithmetic; fallback resource coupling"
+}

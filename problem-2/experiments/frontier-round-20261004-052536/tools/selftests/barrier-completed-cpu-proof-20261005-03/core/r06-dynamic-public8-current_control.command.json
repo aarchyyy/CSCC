@@ -1,0 +1,26 @@
+{
+  "id": "r06-dynamic-public8-current_control",
+  "version": "current_control",
+  "panel": "dynamic-public8",
+  "kind": "dynamic",
+  "round": 6,
+  "command": [
+    "/CPU_ONLY_FRONTIER_FIXTURE/versions/current_control/stage3_validate-build/stage3_validate",
+    "--dynamic-dir",
+    "/CPU_ONLY_FRONTIER_FIXTURE/package/数据集/dynamic",
+    "--timing",
+    "--dynamic-repeats",
+    "3"
+  ],
+  "cwd": "/CPU_ONLY_FRONTIER_FIXTURE",
+  "files": [],
+  "expected_cases": 8,
+  "exit_code": 0,
+  "log_sha256": "58999699f3dfdcb6ca1087b308c561670658e574f1f3dc09e9b9d19a98a52718",
+  "environment_overrides": {
+    "LC_ALL": "C",
+    "BENCH_ITERS": "200"
+  },
+  "started_utc": "2026-10-04T00:05:33+00:00",
+  "finished_utc": "2026-10-04T00:05:34+00:00"
+}

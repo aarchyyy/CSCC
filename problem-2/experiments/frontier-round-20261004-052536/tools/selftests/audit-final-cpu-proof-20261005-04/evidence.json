@@ -1,0 +1,172 @@
+{
+  "outcome": "INDEPENDENT_FINAL_CPU_FIXTURE_PASS",
+  "GPU_executed": false,
+  "remote_called": false,
+  "real_holdout_performance_accessed": false,
+  "actual_selection_or_final_run": false,
+  "auditor_sha256": "1614003cc6e4367f86cd3ed3a880b59fc12b6046f92ba474b6a770da65a956bd",
+  "fixture_sha256": "fd10708b8acc8a5eae6c4967d199eb25c760cbb2d52bfe94b77931cb90bdc479",
+  "command": [
+    "/opt/homebrew/opt/python@3.14/bin/python3.14",
+    "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/selftests/audit_final_fixture.py",
+    "--name",
+    "audit-final-cpu-proof-20261005-04"
+  ],
+  "exit_code": 0,
+  "core_tasks": 166,
+  "gates": 22,
+  "timing": 144,
+  "state": 7,
+  "raw_values": 13176,
+  "cases": 316,
+  "scopes": 24,
+  "synthetic_primary": 1.25,
+  "synthetic_main_holdout": 2,
+  "synthetic_shared_holdout": 3,
+  "rejected": [
+    {
+      "label": "frontier324-missing-static",
+      "reason": "CPU-format-frontier324: frontier static records missing/duplicate"
+    },
+    {
+      "label": "frontier324-duplicate-static",
+      "reason": "CPU-format-frontier324: frontier static records missing/duplicate"
+    },
+    {
+      "label": "frontier324-nonfinite-error",
+      "reason": "CPU-format-frontier324: malformed correctness record: PASS case=frontier_exact_distinct_M9_N128 M=9 K=23 N=128 nnz=333 max_error=nan#3.57627869e-07 tolerance=0.00115541658"
+    },
+    {
+      "label": "frontier324-spec-is-not-gpu-pass",
+      "reason": "CPU-format-frontier324: frontier exact PASS marker/counts missing/duplicate"
+    },
+    {
+      "label": "frontier324-wrong-count",
+      "reason": "CPU-format-frontier324: frontier exact PASS marker/counts missing/duplicate"
+    },
+    {
+      "label": "frontier324-duplicate-frame",
+      "reason": "CPU-format-frontier324: frontier dynamic IDs/shapes missing/duplicate/drifted"
+    },
+    {
+      "label": "frontier-deep312-missing-static",
+      "reason": "CPU-format-frontier-deep312: frontier static records missing/duplicate"
+    },
+    {
+      "label": "frontier-deep312-duplicate-static",
+      "reason": "CPU-format-frontier-deep312: frontier static records missing/duplicate"
+    },
+    {
+      "label": "frontier-deep312-nonfinite-error",
+      "reason": "CPU-format-frontier-deep312: malformed correctness record: PASS case=frontier_deep_exact_distinct_degree63_M9_N128 M=9 K=23 N=128 nnz=567 max_error=nan#5.96046448e-07 tolerance=0.00124943831"
+    },
+    {
+      "label": "frontier-deep312-spec-is-not-gpu-pass",
+      "reason": "CPU-format-frontier-deep312: frontier exact PASS marker/counts missing/duplicate"
+    },
+    {
+      "label": "frontier-deep312-wrong-count",
+      "reason": "CPU-format-frontier-deep312: frontier exact PASS marker/counts missing/duplicate"
+    },
+    {
+      "label": "frontier-deep312-duplicate-frame",
+      "reason": "CPU-format-frontier-deep312: frontier dynamic IDs/shapes missing/duplicate/drifted"
+    },
+    {
+      "label": "frontier-partial216-missing-static",
+      "reason": "CPU-format-frontier-partial216: frontier static records missing/duplicate"
+    },
+    {
+      "label": "frontier-partial216-duplicate-static",
+      "reason": "CPU-format-frontier-partial216: frontier static records missing/duplicate"
+    },
+    {
+      "label": "frontier-partial216-nonfinite-error",
+      "reason": "CPU-format-frontier-partial216: malformed correctness record: PASS case=frontier_partial_exact_distinct_degree64_M10_N128 M=10 K=23 N=128 nnz=640 max_error=nan#4.76837158e-07 tolerance=0.00124290953"
+    },
+    {
+      "label": "frontier-partial216-spec-is-not-gpu-pass",
+      "reason": "CPU-format-frontier-partial216: frontier exact PASS marker/counts missing/duplicate"
+    },
+    {
+      "label": "frontier-partial216-wrong-count",
+      "reason": "CPU-format-frontier-partial216: frontier exact PASS marker/counts missing/duplicate"
+    },
+    {
+      "label": "frontier-partial216-duplicate-frame",
+      "reason": "CPU-format-frontier-partial216: frontier dynamic IDs/shapes missing/duplicate/drifted"
+    },
+    {
+      "label": "suite111-dynamic56-offset90-missing-static",
+      "reason": "CPU-format-suite111-dynamic56-offset90: static correctness records incomplete"
+    },
+    {
+      "label": "suite111-dynamic56-offset90-duplicate-static",
+      "reason": "CPU-format-suite111-dynamic56-offset90: complete static/offset/stream correctness count differs"
+    },
+    {
+      "label": "suite111-dynamic56-offset90-nonfinite-error",
+      "reason": "CPU-format-suite111-dynamic56-offset90: malformed correctness record: PASS case=zero_M M=0 K=7 N=33 nnz=0 max_error=nan#0 tolerance=0.001"
+    },
+    {
+      "label": "wrong-summary-primary",
+      "reason": "frozen summary disagrees: primary/geomean_of_case_median_paired_speedups: 1.25 != 999.0; panels/18/geomean_of_case_median_paired_speedups: 1.25 != 999.0"
+    },
+    {
+      "label": "log-SHA-mismatch",
+      "reason": "r01-public-fixed-current_control: log SHA/exit mismatch"
+    },
+    {
+      "label": "exit-metadata-failed",
+      "reason": "r01-public-fixed-current_control: log SHA/exit mismatch"
+    },
+    {
+      "label": "duplicate-precision-record",
+      "reason": "r01-public-fixed-current_control: precision row count differs"
+    },
+    {
+      "label": "flags-byte-SHA",
+      "reason": "missing/mismatched frozen bytes: versions/current_control/precision_bench-build/CMakeFiles/precision_bench.dir/flags.make available=['/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/selftests/audit-final-cpu-proof-20261005-04/mirror/versions/current_control/precision_bench-build/CMakeFiles/precision_bench.dir/flags.make']"
+    },
+    {
+      "label": "binary-byte-SHA",
+      "reason": "missing/mismatched frozen bytes: versions/current_control/precision_bench-build/precision_bench available=['/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/selftests/audit-final-cpu-proof-20261005-04/mirror/versions/current_control/precision_bench-build/precision_bench']"
+    },
+    {
+      "label": "data-byte-SHA",
+      "reason": "missing/mismatched frozen bytes: data/holdout/CPU_holdout12_0.bin available=['/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/selftests/audit-final-cpu-proof-20261005-04/mirror/data/holdout/CPU_holdout12_0.bin']"
+    },
+    {
+      "label": "missing-exit-artifact",
+      "reason": "raw triplet missing/extra task artifact: .exit"
+    },
+    {
+      "label": "duplicate-dynamic-timing-ID",
+      "reason": "r01-dynamic-public8-current_control: duplicate dynamic repeat/frame"
+    },
+    {
+      "label": "missing-dynamic-finite-guard-check",
+      "reason": "r01-dynamic-public8-current_control: dynamic correctness records incomplete"
+    },
+    {
+      "label": "duplicate-cold-iteration",
+      "reason": "r01-cold-N40-current_control: cold IDs incomplete/repeated"
+    },
+    {
+      "label": "cold-guard-failed",
+      "reason": "r01-cold-N40-current_control: finite/guard/error verification missing"
+    },
+    {
+      "label": "missing-original18-success",
+      "reason": "r01-public-original-single-current_control: original18/18 checks missing"
+    },
+    {
+      "label": "forged-ABBA-order",
+      "reason": "unbalanced/missing pair: r1/public-fixed"
+    }
+  ],
+  "limitations": [
+    "Synthetic artifacts include fake nonexecuted binaries and dataset headers; they are not GPU correctness/performance evidence.",
+    "Known s09 correctness logs test real output format; no newly sealed performance is read."
+  ]
+}

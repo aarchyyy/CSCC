@@ -1,0 +1,9 @@
+{
+  "command": [
+    "dcu-run",
+    "set -euo pipefail\ncd /root/private_data/cscc-p2-frontier-round-20261004-052536\ntar -xzf /root/private_data/cscc-p2-frontier-stage-s09-v1.tar.gz\nrocm-smi\npython3 tools/frontier_screen.py --label s09 current_control numeric_long_stage_p8 numeric_long_stage_p8_fresh\npython3 tools/analyze_screen.py --label s09 --output-label s09 --versions current_control numeric_long_stage_p8 numeric_long_stage_p8_fresh\npython3 tools/screen_barrier_diagnostics.py --label s09 current_control numeric_long_stage_p8 numeric_long_stage_p8_fresh\nrocm-smi\nbash tools/extract_actual.sh numeric_long_stage_p8_fresh\ntar -czf /root/private_data/cscc-p2-frontier-evidence-s09-v1.tar.gz logs/*-s09-* screen-analysis-s09.json barrier-analysis-s09.json codegen-actual/precision_bench-numeric_long_stage_p8_fresh"
+  ],
+  "started_utc": "2026-10-04T14:35:54.101748+00:00",
+  "exit_code": 0,
+  "finished_utc": "2026-10-04T14:39:15.248418+00:00"
+}

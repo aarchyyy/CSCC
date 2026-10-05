@@ -1,0 +1,551 @@
+** WARNING: connection is not using a post-quantum key exchange algorithm.
+** This session may be vulnerable to "store now, decrypt later" attacks.
+** The server may need to be upgraded. See https://openssh.com/pq.html
+[DCU] pod: baseline-858b58dd9b-t5ccf
+SCREEN_ANALYSIS /root/private_data/cscc-p2-frontier-round-20261004-052536/screen-analysis.json complete=True holdout_read=False
+Sun Oct  4 10:05:56 AM UTC 2026
+ACTUAL_PRECISION_TIMED_BINARY VERSION current_control TARGET precision_bench EXE /root/private_data/cscc-p2-frontier-round-20261004-052536/versions/current_control/precision_bench-build/precision_bench
+954932b1d57e59ba31606891d446ac8a1d496b76ceb88c89f6bb779aafffba07  /root/private_data/cscc-p2-frontier-round-20261004-052536/versions/current_control/precision_bench-build/precision_bench
+55363c42e20443d10f9149dcfa4ae9ca79e28146dcd4e721db1bb4cfdd1b64a0  /root/private_data/cscc-p2-frontier-round-20261004-052536/versions/current_control/测试代码/solution_template.hip
+4408483f08a7f928b860cf7d72c9126ba8e6646aa555944fb514d5774262e51d  /root/private_data/cscc-p2-frontier-round-20261004-052536/versions/current_control/测试代码/ns_spmm.h
+55836285e19014db9b88190a81b72cb7b712f8646610637ec6b67e330d94c965  /root/private_data/cscc-p2-frontier-round-20261004-052536/versions/current_control/测试代码/test_spmm.hip
+16854971592e6722b1649be6b0289bb1d16dc45b116767b82a87d232ab62bd1a  /root/private_data/cscc-p2-frontier-round-20261004-052536/versions/current_control/测试代码/CMakeLists.txt
+5932b974957386ba23cbd676deb4a656619c7b3c29c3c724fc5fe755079ce1b6  /root/private_data/cscc-p2-frontier-round-20261004-052536/versions/current_control/precision_bench-src/CMakeLists.txt
+dad269c64c7b1d49dfd4436dddbb90d818f4feff2edcd9f8b751670285ab2153  /root/private_data/cscc-p2-frontier-round-20261004-052536/versions/current_control/precision_bench-src/precision_bench.hip
+55363c42e20443d10f9149dcfa4ae9ca79e28146dcd4e721db1bb4cfdd1b64a0  /root/private_data/cscc-p2-frontier-round-20261004-052536/versions/current_control/precision_bench-src/solution_template.hip
+4408483f08a7f928b860cf7d72c9126ba8e6646aa555944fb514d5774262e51d  /root/private_data/cscc-p2-frontier-round-20261004-052536/versions/current_control/precision_bench-src/ns_spmm.h
+55836285e19014db9b88190a81b72cb7b712f8646610637ec6b67e330d94c965  /root/private_data/cscc-p2-frontier-round-20261004-052536/versions/current_control/precision_bench-src/test_spmm.hip
+3e1899ea9db26ef47803e84a37dc182092a24286d09b2e93715948ffce9c19fe  /root/private_data/cscc-p2-frontier-round-20261004-052536/versions/current_control/precision_bench-src/next_validate.hip
+99b594c9d549c1962ee669713f8baf719acfdd8d26954aa81bd2f57f95699cd6  /root/private_data/cscc-p2-frontier-round-20261004-052536/versions/current_control/precision_bench-src/deep_validate.hip
+954932b1d57e59ba31606891d446ac8a1d496b76ceb88c89f6bb779aafffba07  /root/private_data/cscc-p2-frontier-round-20261004-052536/versions/current_control/precision_bench-build/precision_bench
+COMMAND /opt/dtk/llvm/bin/llvm-objcopy --dump-section .hip_fatbin=/root/private_data/cscc-p2-frontier-round-20261004-052536/codegen-actual/precision_bench-current_control/hip-fatbin.raw /root/private_data/cscc-p2-frontier-round-20261004-052536/codegen-actual/precision_bench-current_control/precision_bench.actual /root/private_data/cscc-p2-frontier-round-20261004-052536/codegen-actual/precision_bench-current_control/objcopy-copy-output.tmp
+/root/private_data/cscc-p2-frontier-round-20261004-052536/codegen-actual/precision_bench-current_control/precision_bench.actual: OK
+/root/private_data/cscc-p2-frontier-round-20261004-052536/versions/current_control/precision_bench-build/precision_bench: OK
+/root/private_data/cscc-p2-frontier-round-20261004-052536/versions/current_control/测试代码/solution_template.hip: OK
+/root/private_data/cscc-p2-frontier-round-20261004-052536/versions/current_control/测试代码/ns_spmm.h: OK
+/root/private_data/cscc-p2-frontier-round-20261004-052536/versions/current_control/测试代码/test_spmm.hip: OK
+/root/private_data/cscc-p2-frontier-round-20261004-052536/versions/current_control/测试代码/CMakeLists.txt: OK
+/root/private_data/cscc-p2-frontier-round-20261004-052536/versions/current_control/precision_bench-src/CMakeLists.txt: OK
+/root/private_data/cscc-p2-frontier-round-20261004-052536/versions/current_control/precision_bench-src/precision_bench.hip: OK
+/root/private_data/cscc-p2-frontier-round-20261004-052536/versions/current_control/precision_bench-src/solution_template.hip: OK
+/root/private_data/cscc-p2-frontier-round-20261004-052536/versions/current_control/precision_bench-src/ns_spmm.h: OK
+/root/private_data/cscc-p2-frontier-round-20261004-052536/versions/current_control/precision_bench-src/test_spmm.hip: OK
+/root/private_data/cscc-p2-frontier-round-20261004-052536/versions/current_control/precision_bench-src/next_validate.hip: OK
+/root/private_data/cscc-p2-frontier-round-20261004-052536/versions/current_control/precision_bench-src/deep_validate.hip: OK
+/root/private_data/cscc-p2-frontier-round-20261004-052536/versions/current_control/precision_bench-build/precision_bench: OK
+/root/private_data/cscc-p2-frontier-round-20261004-052536/versions/current_control/precision_bench-build/CMakeFiles/precision_bench.dir/flags.make: OK
+/root/private_data/cscc-p2-frontier-round-20261004-052536/versions/current_control/precision_bench-build/CMakeFiles/precision_bench.dir/link.txt: OK
+/root/private_data/cscc-p2-frontier-round-20261004-052536/versions/current_control/precision_bench-build/CMakeFiles/precision_bench.dir/build.make: OK
+/root/private_data/cscc-p2-frontier-round-20261004-052536/versions/current_control/precision_bench-build/CMakeCache.txt: OK
+/root/private_data/cscc-p2-frontier-round-20261004-052536/logs/current_control-s03-public6-precision50.command.json: OK
+/root/private_data/cscc-p2-frontier-round-20261004-052536/logs/current_control-s03-public6-precision50.exit: OK
+/root/private_data/cscc-p2-frontier-round-20261004-052536/logs/current_control-s03-tuning16-precision50.command.json: OK
+/root/private_data/cscc-p2-frontier-round-20261004-052536/logs/current_control-s03-tuning16-precision50.exit: OK
+/root/private_data/cscc-p2-frontier-round-20261004-052536/codegen-actual/precision_bench-current_control/precision_bench.actual: OK
+ACTUAL_PRECISION_EXTRACTION_COMPLETE current_control gfx906_objects 2
+Sun Oct  4 10:05:58 AM UTC 2026
+ACTUAL_PRECISION_TIMED_BINARY VERSION fullcols_wide TARGET precision_bench EXE /root/private_data/cscc-p2-frontier-round-20261004-052536/versions/fullcols_wide/precision_bench-build/precision_bench
+5a3e42acb694dd9d3b02baa958641ecb0d3b1e077b975d7acdd5fbe3cb5ddd51  /root/private_data/cscc-p2-frontier-round-20261004-052536/versions/fullcols_wide/precision_bench-build/precision_bench
+ff2c2946d37d4dddcf912ce8f8d4a89640ef8728d58343d1e23a144757094ec5  /root/private_data/cscc-p2-frontier-round-20261004-052536/versions/fullcols_wide/测试代码/solution_template.hip
+4408483f08a7f928b860cf7d72c9126ba8e6646aa555944fb514d5774262e51d  /root/private_data/cscc-p2-frontier-round-20261004-052536/versions/fullcols_wide/测试代码/ns_spmm.h
+55836285e19014db9b88190a81b72cb7b712f8646610637ec6b67e330d94c965  /root/private_data/cscc-p2-frontier-round-20261004-052536/versions/fullcols_wide/测试代码/test_spmm.hip
+16854971592e6722b1649be6b0289bb1d16dc45b116767b82a87d232ab62bd1a  /root/private_data/cscc-p2-frontier-round-20261004-052536/versions/fullcols_wide/测试代码/CMakeLists.txt
+5932b974957386ba23cbd676deb4a656619c7b3c29c3c724fc5fe755079ce1b6  /root/private_data/cscc-p2-frontier-round-20261004-052536/versions/fullcols_wide/precision_bench-src/CMakeLists.txt
+dad269c64c7b1d49dfd4436dddbb90d818f4feff2edcd9f8b751670285ab2153  /root/private_data/cscc-p2-frontier-round-20261004-052536/versions/fullcols_wide/precision_bench-src/precision_bench.hip
+ff2c2946d37d4dddcf912ce8f8d4a89640ef8728d58343d1e23a144757094ec5  /root/private_data/cscc-p2-frontier-round-20261004-052536/versions/fullcols_wide/precision_bench-src/solution_template.hip
+4408483f08a7f928b860cf7d72c9126ba8e6646aa555944fb514d5774262e51d  /root/private_data/cscc-p2-frontier-round-20261004-052536/versions/fullcols_wide/precision_bench-src/ns_spmm.h
+55836285e19014db9b88190a81b72cb7b712f8646610637ec6b67e330d94c965  /root/private_data/cscc-p2-frontier-round-20261004-052536/versions/fullcols_wide/precision_bench-src/test_spmm.hip
+3e1899ea9db26ef47803e84a37dc182092a24286d09b2e93715948ffce9c19fe  /root/private_data/cscc-p2-frontier-round-20261004-052536/versions/fullcols_wide/precision_bench-src/next_validate.hip
+99b594c9d549c1962ee669713f8baf719acfdd8d26954aa81bd2f57f95699cd6  /root/private_data/cscc-p2-frontier-round-20261004-052536/versions/fullcols_wide/precision_bench-src/deep_validate.hip
+5a3e42acb694dd9d3b02baa958641ecb0d3b1e077b975d7acdd5fbe3cb5ddd51  /root/private_data/cscc-p2-frontier-round-20261004-052536/versions/fullcols_wide/precision_bench-build/precision_bench
+COMMAND /opt/dtk/llvm/bin/llvm-objcopy --dump-section .hip_fatbin=/root/private_data/cscc-p2-frontier-round-20261004-052536/codegen-actual/precision_bench-fullcols_wide/hip-fatbin.raw /root/private_data/cscc-p2-frontier-round-20261004-052536/codegen-actual/precision_bench-fullcols_wide/precision_bench.actual /root/private_data/cscc-p2-frontier-round-20261004-052536/codegen-actual/precision_bench-fullcols_wide/objcopy-copy-output.tmp
+/root/private_data/cscc-p2-frontier-round-20261004-052536/codegen-actual/precision_bench-fullcols_wide/precision_bench.actual: OK
+/root/private_data/cscc-p2-frontier-round-20261004-052536/versions/fullcols_wide/precision_bench-build/precision_bench: OK
+/root/private_data/cscc-p2-frontier-round-20261004-052536/versions/fullcols_wide/测试代码/solution_template.hip: OK
+/root/private_data/cscc-p2-frontier-round-20261004-052536/versions/fullcols_wide/测试代码/ns_spmm.h: OK
+/root/private_data/cscc-p2-frontier-round-20261004-052536/versions/fullcols_wide/测试代码/test_spmm.hip: OK
+/root/private_data/cscc-p2-frontier-round-20261004-052536/versions/fullcols_wide/测试代码/CMakeLists.txt: OK
+/root/private_data/cscc-p2-frontier-round-20261004-052536/versions/fullcols_wide/precision_bench-src/CMakeLists.txt: OK
+/root/private_data/cscc-p2-frontier-round-20261004-052536/versions/fullcols_wide/precision_bench-src/precision_bench.hip: OK
+/root/private_data/cscc-p2-frontier-round-20261004-052536/versions/fullcols_wide/precision_bench-src/solution_template.hip: OK
+/root/private_data/cscc-p2-frontier-round-20261004-052536/versions/fullcols_wide/precision_bench-src/ns_spmm.h: OK
+/root/private_data/cscc-p2-frontier-round-20261004-052536/versions/fullcols_wide/precision_bench-src/test_spmm.hip: OK
+/root/private_data/cscc-p2-frontier-round-20261004-052536/versions/fullcols_wide/precision_bench-src/next_validate.hip: OK
+/root/private_data/cscc-p2-frontier-round-20261004-052536/versions/fullcols_wide/precision_bench-src/deep_validate.hip: OK
+/root/private_data/cscc-p2-frontier-round-20261004-052536/versions/fullcols_wide/precision_bench-build/precision_bench: OK
+/root/private_data/cscc-p2-frontier-round-20261004-052536/versions/fullcols_wide/precision_bench-build/CMakeFiles/precision_bench.dir/flags.make: OK
+/root/private_data/cscc-p2-frontier-round-20261004-052536/versions/fullcols_wide/precision_bench-build/CMakeFiles/precision_bench.dir/link.txt: OK
+/root/private_data/cscc-p2-frontier-round-20261004-052536/versions/fullcols_wide/precision_bench-build/CMakeFiles/precision_bench.dir/build.make: OK
+/root/private_data/cscc-p2-frontier-round-20261004-052536/versions/fullcols_wide/precision_bench-build/CMakeCache.txt: OK
+/root/private_data/cscc-p2-frontier-round-20261004-052536/logs/fullcols_wide-s03-public6-precision50.command.json: OK
+/root/private_data/cscc-p2-frontier-round-20261004-052536/logs/fullcols_wide-s03-public6-precision50.exit: OK
+/root/private_data/cscc-p2-frontier-round-20261004-052536/logs/fullcols_wide-s03-tuning16-precision50.command.json: OK
+/root/private_data/cscc-p2-frontier-round-20261004-052536/logs/fullcols_wide-s03-tuning16-precision50.exit: OK
+/root/private_data/cscc-p2-frontier-round-20261004-052536/codegen-actual/precision_bench-fullcols_wide/precision_bench.actual: OK
+ACTUAL_PRECISION_EXTRACTION_COMPLETE fullcols_wide gfx906_objects 2
+Sun Oct  4 10:05:59 AM UTC 2026
+ACTUAL_PRECISION_TIMED_BINARY VERSION sharedB_p8_n128 TARGET precision_bench EXE /root/private_data/cscc-p2-frontier-round-20261004-052536/versions/sharedB_p8_n128/precision_bench-build/precision_bench
+4581b6a36f019a7ac9a9393d1a28aaf98ffb8c12c384aa2bb048aa62b882562d  /root/private_data/cscc-p2-frontier-round-20261004-052536/versions/sharedB_p8_n128/precision_bench-build/precision_bench
+3b28155a316afbe946401bede660e120a36e593ae2d622699b6dc5dbca9692bc  /root/private_data/cscc-p2-frontier-round-20261004-052536/versions/sharedB_p8_n128/测试代码/solution_template.hip
+4408483f08a7f928b860cf7d72c9126ba8e6646aa555944fb514d5774262e51d  /root/private_data/cscc-p2-frontier-round-20261004-052536/versions/sharedB_p8_n128/测试代码/ns_spmm.h
+55836285e19014db9b88190a81b72cb7b712f8646610637ec6b67e330d94c965  /root/private_data/cscc-p2-frontier-round-20261004-052536/versions/sharedB_p8_n128/测试代码/test_spmm.hip
+16854971592e6722b1649be6b0289bb1d16dc45b116767b82a87d232ab62bd1a  /root/private_data/cscc-p2-frontier-round-20261004-052536/versions/sharedB_p8_n128/测试代码/CMakeLists.txt
+5932b974957386ba23cbd676deb4a656619c7b3c29c3c724fc5fe755079ce1b6  /root/private_data/cscc-p2-frontier-round-20261004-052536/versions/sharedB_p8_n128/precision_bench-src/CMakeLists.txt
+dad269c64c7b1d49dfd4436dddbb90d818f4feff2edcd9f8b751670285ab2153  /root/private_data/cscc-p2-frontier-round-20261004-052536/versions/sharedB_p8_n128/precision_bench-src/precision_bench.hip
+3b28155a316afbe946401bede660e120a36e593ae2d622699b6dc5dbca9692bc  /root/private_data/cscc-p2-frontier-round-20261004-052536/versions/sharedB_p8_n128/precision_bench-src/solution_template.hip
+4408483f08a7f928b860cf7d72c9126ba8e6646aa555944fb514d5774262e51d  /root/private_data/cscc-p2-frontier-round-20261004-052536/versions/sharedB_p8_n128/precision_bench-src/ns_spmm.h
+55836285e19014db9b88190a81b72cb7b712f8646610637ec6b67e330d94c965  /root/private_data/cscc-p2-frontier-round-20261004-052536/versions/sharedB_p8_n128/precision_bench-src/test_spmm.hip
+3e1899ea9db26ef47803e84a37dc182092a24286d09b2e93715948ffce9c19fe  /root/private_data/cscc-p2-frontier-round-20261004-052536/versions/sharedB_p8_n128/precision_bench-src/next_validate.hip
+99b594c9d549c1962ee669713f8baf719acfdd8d26954aa81bd2f57f95699cd6  /root/private_data/cscc-p2-frontier-round-20261004-052536/versions/sharedB_p8_n128/precision_bench-src/deep_validate.hip
+4581b6a36f019a7ac9a9393d1a28aaf98ffb8c12c384aa2bb048aa62b882562d  /root/private_data/cscc-p2-frontier-round-20261004-052536/versions/sharedB_p8_n128/precision_bench-build/precision_bench
+COMMAND /opt/dtk/llvm/bin/llvm-objcopy --dump-section .hip_fatbin=/root/private_data/cscc-p2-frontier-round-20261004-052536/codegen-actual/precision_bench-sharedB_p8_n128/hip-fatbin.raw /root/private_data/cscc-p2-frontier-round-20261004-052536/codegen-actual/precision_bench-sharedB_p8_n128/precision_bench.actual /root/private_data/cscc-p2-frontier-round-20261004-052536/codegen-actual/precision_bench-sharedB_p8_n128/objcopy-copy-output.tmp
+/root/private_data/cscc-p2-frontier-round-20261004-052536/codegen-actual/precision_bench-sharedB_p8_n128/precision_bench.actual: OK
+/root/private_data/cscc-p2-frontier-round-20261004-052536/versions/sharedB_p8_n128/precision_bench-build/precision_bench: OK
+/root/private_data/cscc-p2-frontier-round-20261004-052536/versions/sharedB_p8_n128/测试代码/solution_template.hip: OK
+/root/private_data/cscc-p2-frontier-round-20261004-052536/versions/sharedB_p8_n128/测试代码/ns_spmm.h: OK
+/root/private_data/cscc-p2-frontier-round-20261004-052536/versions/sharedB_p8_n128/测试代码/test_spmm.hip: OK
+/root/private_data/cscc-p2-frontier-round-20261004-052536/versions/sharedB_p8_n128/测试代码/CMakeLists.txt: OK
+/root/private_data/cscc-p2-frontier-round-20261004-052536/versions/sharedB_p8_n128/precision_bench-src/CMakeLists.txt: OK
+/root/private_data/cscc-p2-frontier-round-20261004-052536/versions/sharedB_p8_n128/precision_bench-src/precision_bench.hip: OK
+/root/private_data/cscc-p2-frontier-round-20261004-052536/versions/sharedB_p8_n128/precision_bench-src/solution_template.hip: OK
+/root/private_data/cscc-p2-frontier-round-20261004-052536/versions/sharedB_p8_n128/precision_bench-src/ns_spmm.h: OK
+/root/private_data/cscc-p2-frontier-round-20261004-052536/versions/sharedB_p8_n128/precision_bench-src/test_spmm.hip: OK
+/root/private_data/cscc-p2-frontier-round-20261004-052536/versions/sharedB_p8_n128/precision_bench-src/next_validate.hip: OK
+/root/private_data/cscc-p2-frontier-round-20261004-052536/versions/sharedB_p8_n128/precision_bench-src/deep_validate.hip: OK
+/root/private_data/cscc-p2-frontier-round-20261004-052536/versions/sharedB_p8_n128/precision_bench-build/precision_bench: OK
+/root/private_data/cscc-p2-frontier-round-20261004-052536/versions/sharedB_p8_n128/precision_bench-build/CMakeFiles/precision_bench.dir/flags.make: OK
+/root/private_data/cscc-p2-frontier-round-20261004-052536/versions/sharedB_p8_n128/precision_bench-build/CMakeFiles/precision_bench.dir/link.txt: OK
+/root/private_data/cscc-p2-frontier-round-20261004-052536/versions/sharedB_p8_n128/precision_bench-build/CMakeFiles/precision_bench.dir/build.make: OK
+/root/private_data/cscc-p2-frontier-round-20261004-052536/versions/sharedB_p8_n128/precision_bench-build/CMakeCache.txt: OK
+/root/private_data/cscc-p2-frontier-round-20261004-052536/logs/sharedB_p8_n128-s03-public6-precision50.command.json: OK
+/root/private_data/cscc-p2-frontier-round-20261004-052536/logs/sharedB_p8_n128-s03-public6-precision50.exit: OK
+/root/private_data/cscc-p2-frontier-round-20261004-052536/logs/sharedB_p8_n128-s03-tuning16-precision50.command.json: OK
+/root/private_data/cscc-p2-frontier-round-20261004-052536/logs/sharedB_p8_n128-s03-tuning16-precision50.exit: OK
+/root/private_data/cscc-p2-frontier-round-20261004-052536/codegen-actual/precision_bench-sharedB_p8_n128/precision_bench.actual: OK
+ACTUAL_PRECISION_EXTRACTION_COMPLETE sharedB_p8_n128 gfx906_objects 2
+Sun Oct  4 10:06:00 AM UTC 2026
+ACTUAL_PRECISION_TIMED_BINARY VERSION sharedB_p16_n128 TARGET precision_bench EXE /root/private_data/cscc-p2-frontier-round-20261004-052536/versions/sharedB_p16_n128/precision_bench-build/precision_bench
+6aa2993a2bf8df793325e39ac9383eda0ae065c4aae42f8765f51184c03b509c  /root/private_data/cscc-p2-frontier-round-20261004-052536/versions/sharedB_p16_n128/precision_bench-build/precision_bench
+3d584638968b15415589df63fca111b4791c65f5cb2faa2e406f6c2b342c2f51  /root/private_data/cscc-p2-frontier-round-20261004-052536/versions/sharedB_p16_n128/测试代码/solution_template.hip
+4408483f08a7f928b860cf7d72c9126ba8e6646aa555944fb514d5774262e51d  /root/private_data/cscc-p2-frontier-round-20261004-052536/versions/sharedB_p16_n128/测试代码/ns_spmm.h
+55836285e19014db9b88190a81b72cb7b712f8646610637ec6b67e330d94c965  /root/private_data/cscc-p2-frontier-round-20261004-052536/versions/sharedB_p16_n128/测试代码/test_spmm.hip
+16854971592e6722b1649be6b0289bb1d16dc45b116767b82a87d232ab62bd1a  /root/private_data/cscc-p2-frontier-round-20261004-052536/versions/sharedB_p16_n128/测试代码/CMakeLists.txt
+5932b974957386ba23cbd676deb4a656619c7b3c29c3c724fc5fe755079ce1b6  /root/private_data/cscc-p2-frontier-round-20261004-052536/versions/sharedB_p16_n128/precision_bench-src/CMakeLists.txt
+dad269c64c7b1d49dfd4436dddbb90d818f4feff2edcd9f8b751670285ab2153  /root/private_data/cscc-p2-frontier-round-20261004-052536/versions/sharedB_p16_n128/precision_bench-src/precision_bench.hip
+3d584638968b15415589df63fca111b4791c65f5cb2faa2e406f6c2b342c2f51  /root/private_data/cscc-p2-frontier-round-20261004-052536/versions/sharedB_p16_n128/precision_bench-src/solution_template.hip
+4408483f08a7f928b860cf7d72c9126ba8e6646aa555944fb514d5774262e51d  /root/private_data/cscc-p2-frontier-round-20261004-052536/versions/sharedB_p16_n128/precision_bench-src/ns_spmm.h
+55836285e19014db9b88190a81b72cb7b712f8646610637ec6b67e330d94c965  /root/private_data/cscc-p2-frontier-round-20261004-052536/versions/sharedB_p16_n128/precision_bench-src/test_spmm.hip
+3e1899ea9db26ef47803e84a37dc182092a24286d09b2e93715948ffce9c19fe  /root/private_data/cscc-p2-frontier-round-20261004-052536/versions/sharedB_p16_n128/precision_bench-src/next_validate.hip
+99b594c9d549c1962ee669713f8baf719acfdd8d26954aa81bd2f57f95699cd6  /root/private_data/cscc-p2-frontier-round-20261004-052536/versions/sharedB_p16_n128/precision_bench-src/deep_validate.hip
+6aa2993a2bf8df793325e39ac9383eda0ae065c4aae42f8765f51184c03b509c  /root/private_data/cscc-p2-frontier-round-20261004-052536/versions/sharedB_p16_n128/precision_bench-build/precision_bench
+COMMAND /opt/dtk/llvm/bin/llvm-objcopy --dump-section .hip_fatbin=/root/private_data/cscc-p2-frontier-round-20261004-052536/codegen-actual/precision_bench-sharedB_p16_n128/hip-fatbin.raw /root/private_data/cscc-p2-frontier-round-20261004-052536/codegen-actual/precision_bench-sharedB_p16_n128/precision_bench.actual /root/private_data/cscc-p2-frontier-round-20261004-052536/codegen-actual/precision_bench-sharedB_p16_n128/objcopy-copy-output.tmp
+/root/private_data/cscc-p2-frontier-round-20261004-052536/codegen-actual/precision_bench-sharedB_p16_n128/precision_bench.actual: OK
+/root/private_data/cscc-p2-frontier-round-20261004-052536/versions/sharedB_p16_n128/precision_bench-build/precision_bench: OK
+/root/private_data/cscc-p2-frontier-round-20261004-052536/versions/sharedB_p16_n128/测试代码/solution_template.hip: OK
+/root/private_data/cscc-p2-frontier-round-20261004-052536/versions/sharedB_p16_n128/测试代码/ns_spmm.h: OK
+/root/private_data/cscc-p2-frontier-round-20261004-052536/versions/sharedB_p16_n128/测试代码/test_spmm.hip: OK
+/root/private_data/cscc-p2-frontier-round-20261004-052536/versions/sharedB_p16_n128/测试代码/CMakeLists.txt: OK
+/root/private_data/cscc-p2-frontier-round-20261004-052536/versions/sharedB_p16_n128/precision_bench-src/CMakeLists.txt: OK
+/root/private_data/cscc-p2-frontier-round-20261004-052536/versions/sharedB_p16_n128/precision_bench-src/precision_bench.hip: OK
+/root/private_data/cscc-p2-frontier-round-20261004-052536/versions/sharedB_p16_n128/precision_bench-src/solution_template.hip: OK
+/root/private_data/cscc-p2-frontier-round-20261004-052536/versions/sharedB_p16_n128/precision_bench-src/ns_spmm.h: OK
+/root/private_data/cscc-p2-frontier-round-20261004-052536/versions/sharedB_p16_n128/precision_bench-src/test_spmm.hip: OK
+/root/private_data/cscc-p2-frontier-round-20261004-052536/versions/sharedB_p16_n128/precision_bench-src/next_validate.hip: OK
+/root/private_data/cscc-p2-frontier-round-20261004-052536/versions/sharedB_p16_n128/precision_bench-src/deep_validate.hip: OK
+/root/private_data/cscc-p2-frontier-round-20261004-052536/versions/sharedB_p16_n128/precision_bench-build/precision_bench: OK
+/root/private_data/cscc-p2-frontier-round-20261004-052536/versions/sharedB_p16_n128/precision_bench-build/CMakeFiles/precision_bench.dir/flags.make: OK
+/root/private_data/cscc-p2-frontier-round-20261004-052536/versions/sharedB_p16_n128/precision_bench-build/CMakeFiles/precision_bench.dir/link.txt: OK
+/root/private_data/cscc-p2-frontier-round-20261004-052536/versions/sharedB_p16_n128/precision_bench-build/CMakeFiles/precision_bench.dir/build.make: OK
+/root/private_data/cscc-p2-frontier-round-20261004-052536/versions/sharedB_p16_n128/precision_bench-build/CMakeCache.txt: OK
+/root/private_data/cscc-p2-frontier-round-20261004-052536/logs/sharedB_p16_n128-s03-public6-precision50.command.json: OK
+/root/private_data/cscc-p2-frontier-round-20261004-052536/logs/sharedB_p16_n128-s03-public6-precision50.exit: OK
+/root/private_data/cscc-p2-frontier-round-20261004-052536/logs/sharedB_p16_n128-s03-tuning16-precision50.command.json: OK
+/root/private_data/cscc-p2-frontier-round-20261004-052536/logs/sharedB_p16_n128-s03-tuning16-precision50.exit: OK
+/root/private_data/cscc-p2-frontier-round-20261004-052536/codegen-actual/precision_bench-sharedB_p16_n128/precision_bench.actual: OK
+ACTUAL_PRECISION_EXTRACTION_COMPLETE sharedB_p16_n128 gfx906_objects 2
+Sun Oct  4 10:06:02 AM UTC 2026
+ACTUAL_PRECISION_TIMED_BINARY VERSION numeric_long_stage_p4 TARGET precision_bench EXE /root/private_data/cscc-p2-frontier-round-20261004-052536/versions/numeric_long_stage_p4/precision_bench-build/precision_bench
+2c13a8449d16400047336e36d066907c7a56f3418525bd13dbe3712e6784a006  /root/private_data/cscc-p2-frontier-round-20261004-052536/versions/numeric_long_stage_p4/precision_bench-build/precision_bench
+316e02ce5d914332704a727fffd07a961842b4bafa2d232c7ab162bc6001a555  /root/private_data/cscc-p2-frontier-round-20261004-052536/versions/numeric_long_stage_p4/测试代码/solution_template.hip
+4408483f08a7f928b860cf7d72c9126ba8e6646aa555944fb514d5774262e51d  /root/private_data/cscc-p2-frontier-round-20261004-052536/versions/numeric_long_stage_p4/测试代码/ns_spmm.h
+55836285e19014db9b88190a81b72cb7b712f8646610637ec6b67e330d94c965  /root/private_data/cscc-p2-frontier-round-20261004-052536/versions/numeric_long_stage_p4/测试代码/test_spmm.hip
+16854971592e6722b1649be6b0289bb1d16dc45b116767b82a87d232ab62bd1a  /root/private_data/cscc-p2-frontier-round-20261004-052536/versions/numeric_long_stage_p4/测试代码/CMakeLists.txt
+5932b974957386ba23cbd676deb4a656619c7b3c29c3c724fc5fe755079ce1b6  /root/private_data/cscc-p2-frontier-round-20261004-052536/versions/numeric_long_stage_p4/precision_bench-src/CMakeLists.txt
+dad269c64c7b1d49dfd4436dddbb90d818f4feff2edcd9f8b751670285ab2153  /root/private_data/cscc-p2-frontier-round-20261004-052536/versions/numeric_long_stage_p4/precision_bench-src/precision_bench.hip
+316e02ce5d914332704a727fffd07a961842b4bafa2d232c7ab162bc6001a555  /root/private_data/cscc-p2-frontier-round-20261004-052536/versions/numeric_long_stage_p4/precision_bench-src/solution_template.hip
+4408483f08a7f928b860cf7d72c9126ba8e6646aa555944fb514d5774262e51d  /root/private_data/cscc-p2-frontier-round-20261004-052536/versions/numeric_long_stage_p4/precision_bench-src/ns_spmm.h
+55836285e19014db9b88190a81b72cb7b712f8646610637ec6b67e330d94c965  /root/private_data/cscc-p2-frontier-round-20261004-052536/versions/numeric_long_stage_p4/precision_bench-src/test_spmm.hip
+3e1899ea9db26ef47803e84a37dc182092a24286d09b2e93715948ffce9c19fe  /root/private_data/cscc-p2-frontier-round-20261004-052536/versions/numeric_long_stage_p4/precision_bench-src/next_validate.hip
+99b594c9d549c1962ee669713f8baf719acfdd8d26954aa81bd2f57f95699cd6  /root/private_data/cscc-p2-frontier-round-20261004-052536/versions/numeric_long_stage_p4/precision_bench-src/deep_validate.hip
+2c13a8449d16400047336e36d066907c7a56f3418525bd13dbe3712e6784a006  /root/private_data/cscc-p2-frontier-round-20261004-052536/versions/numeric_long_stage_p4/precision_bench-build/precision_bench
+COMMAND /opt/dtk/llvm/bin/llvm-objcopy --dump-section .hip_fatbin=/root/private_data/cscc-p2-frontier-round-20261004-052536/codegen-actual/precision_bench-numeric_long_stage_p4/hip-fatbin.raw /root/private_data/cscc-p2-frontier-round-20261004-052536/codegen-actual/precision_bench-numeric_long_stage_p4/precision_bench.actual /root/private_data/cscc-p2-frontier-round-20261004-052536/codegen-actual/precision_bench-numeric_long_stage_p4/objcopy-copy-output.tmp
+/root/private_data/cscc-p2-frontier-round-20261004-052536/codegen-actual/precision_bench-numeric_long_stage_p4/precision_bench.actual: OK
+/root/private_data/cscc-p2-frontier-round-20261004-052536/versions/numeric_long_stage_p4/precision_bench-build/precision_bench: OK
+/root/private_data/cscc-p2-frontier-round-20261004-052536/versions/numeric_long_stage_p4/测试代码/solution_template.hip: OK
+/root/private_data/cscc-p2-frontier-round-20261004-052536/versions/numeric_long_stage_p4/测试代码/ns_spmm.h: OK
+/root/private_data/cscc-p2-frontier-round-20261004-052536/versions/numeric_long_stage_p4/测试代码/test_spmm.hip: OK
+/root/private_data/cscc-p2-frontier-round-20261004-052536/versions/numeric_long_stage_p4/测试代码/CMakeLists.txt: OK
+/root/private_data/cscc-p2-frontier-round-20261004-052536/versions/numeric_long_stage_p4/precision_bench-src/CMakeLists.txt: OK
+/root/private_data/cscc-p2-frontier-round-20261004-052536/versions/numeric_long_stage_p4/precision_bench-src/precision_bench.hip: OK
+/root/private_data/cscc-p2-frontier-round-20261004-052536/versions/numeric_long_stage_p4/precision_bench-src/solution_template.hip: OK
+/root/private_data/cscc-p2-frontier-round-20261004-052536/versions/numeric_long_stage_p4/precision_bench-src/ns_spmm.h: OK
+/root/private_data/cscc-p2-frontier-round-20261004-052536/versions/numeric_long_stage_p4/precision_bench-src/test_spmm.hip: OK
+/root/private_data/cscc-p2-frontier-round-20261004-052536/versions/numeric_long_stage_p4/precision_bench-src/next_validate.hip: OK
+/root/private_data/cscc-p2-frontier-round-20261004-052536/versions/numeric_long_stage_p4/precision_bench-src/deep_validate.hip: OK
+/root/private_data/cscc-p2-frontier-round-20261004-052536/versions/numeric_long_stage_p4/precision_bench-build/precision_bench: OK
+/root/private_data/cscc-p2-frontier-round-20261004-052536/versions/numeric_long_stage_p4/precision_bench-build/CMakeFiles/precision_bench.dir/flags.make: OK
+/root/private_data/cscc-p2-frontier-round-20261004-052536/versions/numeric_long_stage_p4/precision_bench-build/CMakeFiles/precision_bench.dir/link.txt: OK
+/root/private_data/cscc-p2-frontier-round-20261004-052536/versions/numeric_long_stage_p4/precision_bench-build/CMakeFiles/precision_bench.dir/build.make: OK
+/root/private_data/cscc-p2-frontier-round-20261004-052536/versions/numeric_long_stage_p4/precision_bench-build/CMakeCache.txt: OK
+/root/private_data/cscc-p2-frontier-round-20261004-052536/logs/numeric_long_stage_p4-s03-public6-precision50.command.json: OK
+/root/private_data/cscc-p2-frontier-round-20261004-052536/logs/numeric_long_stage_p4-s03-public6-precision50.exit: OK
+/root/private_data/cscc-p2-frontier-round-20261004-052536/logs/numeric_long_stage_p4-s03-tuning16-precision50.command.json: OK
+/root/private_data/cscc-p2-frontier-round-20261004-052536/logs/numeric_long_stage_p4-s03-tuning16-precision50.exit: OK
+/root/private_data/cscc-p2-frontier-round-20261004-052536/codegen-actual/precision_bench-numeric_long_stage_p4/precision_bench.actual: OK
+ACTUAL_PRECISION_EXTRACTION_COMPLETE numeric_long_stage_p4 gfx906_objects 2
+Sun Oct  4 10:06:03 AM UTC 2026
+ACTUAL_PRECISION_TIMED_BINARY VERSION numeric_long_stage_p8 TARGET precision_bench EXE /root/private_data/cscc-p2-frontier-round-20261004-052536/versions/numeric_long_stage_p8/precision_bench-build/precision_bench
+08f4a58e7bc3592cab3fdae7e4e0dd361f5529336a06b8875b12d9978558e600  /root/private_data/cscc-p2-frontier-round-20261004-052536/versions/numeric_long_stage_p8/precision_bench-build/precision_bench
+dad2f2ced0c0be8cb19e7cd569dd7237e245602e547137a01cfe05c75115fe90  /root/private_data/cscc-p2-frontier-round-20261004-052536/versions/numeric_long_stage_p8/测试代码/solution_template.hip
+4408483f08a7f928b860cf7d72c9126ba8e6646aa555944fb514d5774262e51d  /root/private_data/cscc-p2-frontier-round-20261004-052536/versions/numeric_long_stage_p8/测试代码/ns_spmm.h
+55836285e19014db9b88190a81b72cb7b712f8646610637ec6b67e330d94c965  /root/private_data/cscc-p2-frontier-round-20261004-052536/versions/numeric_long_stage_p8/测试代码/test_spmm.hip
+16854971592e6722b1649be6b0289bb1d16dc45b116767b82a87d232ab62bd1a  /root/private_data/cscc-p2-frontier-round-20261004-052536/versions/numeric_long_stage_p8/测试代码/CMakeLists.txt
+5932b974957386ba23cbd676deb4a656619c7b3c29c3c724fc5fe755079ce1b6  /root/private_data/cscc-p2-frontier-round-20261004-052536/versions/numeric_long_stage_p8/precision_bench-src/CMakeLists.txt
+dad269c64c7b1d49dfd4436dddbb90d818f4feff2edcd9f8b751670285ab2153  /root/private_data/cscc-p2-frontier-round-20261004-052536/versions/numeric_long_stage_p8/precision_bench-src/precision_bench.hip
+dad2f2ced0c0be8cb19e7cd569dd7237e245602e547137a01cfe05c75115fe90  /root/private_data/cscc-p2-frontier-round-20261004-052536/versions/numeric_long_stage_p8/precision_bench-src/solution_template.hip
+4408483f08a7f928b860cf7d72c9126ba8e6646aa555944fb514d5774262e51d  /root/private_data/cscc-p2-frontier-round-20261004-052536/versions/numeric_long_stage_p8/precision_bench-src/ns_spmm.h
+55836285e19014db9b88190a81b72cb7b712f8646610637ec6b67e330d94c965  /root/private_data/cscc-p2-frontier-round-20261004-052536/versions/numeric_long_stage_p8/precision_bench-src/test_spmm.hip
+3e1899ea9db26ef47803e84a37dc182092a24286d09b2e93715948ffce9c19fe  /root/private_data/cscc-p2-frontier-round-20261004-052536/versions/numeric_long_stage_p8/precision_bench-src/next_validate.hip
+99b594c9d549c1962ee669713f8baf719acfdd8d26954aa81bd2f57f95699cd6  /root/private_data/cscc-p2-frontier-round-20261004-052536/versions/numeric_long_stage_p8/precision_bench-src/deep_validate.hip
+08f4a58e7bc3592cab3fdae7e4e0dd361f5529336a06b8875b12d9978558e600  /root/private_data/cscc-p2-frontier-round-20261004-052536/versions/numeric_long_stage_p8/precision_bench-build/precision_bench
+COMMAND /opt/dtk/llvm/bin/llvm-objcopy --dump-section .hip_fatbin=/root/private_data/cscc-p2-frontier-round-20261004-052536/codegen-actual/precision_bench-numeric_long_stage_p8/hip-fatbin.raw /root/private_data/cscc-p2-frontier-round-20261004-052536/codegen-actual/precision_bench-numeric_long_stage_p8/precision_bench.actual /root/private_data/cscc-p2-frontier-round-20261004-052536/codegen-actual/precision_bench-numeric_long_stage_p8/objcopy-copy-output.tmp
+/root/private_data/cscc-p2-frontier-round-20261004-052536/codegen-actual/precision_bench-numeric_long_stage_p8/precision_bench.actual: OK
+/root/private_data/cscc-p2-frontier-round-20261004-052536/versions/numeric_long_stage_p8/precision_bench-build/precision_bench: OK
+/root/private_data/cscc-p2-frontier-round-20261004-052536/versions/numeric_long_stage_p8/测试代码/solution_template.hip: OK
+/root/private_data/cscc-p2-frontier-round-20261004-052536/versions/numeric_long_stage_p8/测试代码/ns_spmm.h: OK
+/root/private_data/cscc-p2-frontier-round-20261004-052536/versions/numeric_long_stage_p8/测试代码/test_spmm.hip: OK
+/root/private_data/cscc-p2-frontier-round-20261004-052536/versions/numeric_long_stage_p8/测试代码/CMakeLists.txt: OK
+/root/private_data/cscc-p2-frontier-round-20261004-052536/versions/numeric_long_stage_p8/precision_bench-src/CMakeLists.txt: OK
+/root/private_data/cscc-p2-frontier-round-20261004-052536/versions/numeric_long_stage_p8/precision_bench-src/precision_bench.hip: OK
+/root/private_data/cscc-p2-frontier-round-20261004-052536/versions/numeric_long_stage_p8/precision_bench-src/solution_template.hip: OK
+/root/private_data/cscc-p2-frontier-round-20261004-052536/versions/numeric_long_stage_p8/precision_bench-src/ns_spmm.h: OK
+/root/private_data/cscc-p2-frontier-round-20261004-052536/versions/numeric_long_stage_p8/precision_bench-src/test_spmm.hip: OK
+/root/private_data/cscc-p2-frontier-round-20261004-052536/versions/numeric_long_stage_p8/precision_bench-src/next_validate.hip: OK
+/root/private_data/cscc-p2-frontier-round-20261004-052536/versions/numeric_long_stage_p8/precision_bench-src/deep_validate.hip: OK
+/root/private_data/cscc-p2-frontier-round-20261004-052536/versions/numeric_long_stage_p8/precision_bench-build/precision_bench: OK
+/root/private_data/cscc-p2-frontier-round-20261004-052536/versions/numeric_long_stage_p8/precision_bench-build/CMakeFiles/precision_bench.dir/flags.make: OK
+/root/private_data/cscc-p2-frontier-round-20261004-052536/versions/numeric_long_stage_p8/precision_bench-build/CMakeFiles/precision_bench.dir/link.txt: OK
+/root/private_data/cscc-p2-frontier-round-20261004-052536/versions/numeric_long_stage_p8/precision_bench-build/CMakeFiles/precision_bench.dir/build.make: OK
+/root/private_data/cscc-p2-frontier-round-20261004-052536/versions/numeric_long_stage_p8/precision_bench-build/CMakeCache.txt: OK
+/root/private_data/cscc-p2-frontier-round-20261004-052536/logs/numeric_long_stage_p8-s03-public6-precision50.command.json: OK
+/root/private_data/cscc-p2-frontier-round-20261004-052536/logs/numeric_long_stage_p8-s03-public6-precision50.exit: OK
+/root/private_data/cscc-p2-frontier-round-20261004-052536/logs/numeric_long_stage_p8-s03-tuning16-precision50.command.json: OK
+/root/private_data/cscc-p2-frontier-round-20261004-052536/logs/numeric_long_stage_p8-s03-tuning16-precision50.exit: OK
+/root/private_data/cscc-p2-frontier-round-20261004-052536/codegen-actual/precision_bench-numeric_long_stage_p8/precision_bench.actual: OK
+ACTUAL_PRECISION_EXTRACTION_COMPLETE numeric_long_stage_p8 gfx906_objects 2
+Sun Oct  4 10:06:05 AM UTC 2026
+ACTUAL_PRECISION_TIMED_BINARY VERSION rows4_contiguous TARGET precision_bench EXE /root/private_data/cscc-p2-frontier-round-20261004-052536/versions/rows4_contiguous/precision_bench-build/precision_bench
+0fd4906144b02c086d1fa164d02b7002b4bb01b3cb8159b296a776a0c122c6df  /root/private_data/cscc-p2-frontier-round-20261004-052536/versions/rows4_contiguous/precision_bench-build/precision_bench
+6bcabe90747336db52c65c733ef63a22f6e4b61d6f32a5958c4a45c47ad46bca  /root/private_data/cscc-p2-frontier-round-20261004-052536/versions/rows4_contiguous/测试代码/solution_template.hip
+4408483f08a7f928b860cf7d72c9126ba8e6646aa555944fb514d5774262e51d  /root/private_data/cscc-p2-frontier-round-20261004-052536/versions/rows4_contiguous/测试代码/ns_spmm.h
+55836285e19014db9b88190a81b72cb7b712f8646610637ec6b67e330d94c965  /root/private_data/cscc-p2-frontier-round-20261004-052536/versions/rows4_contiguous/测试代码/test_spmm.hip
+16854971592e6722b1649be6b0289bb1d16dc45b116767b82a87d232ab62bd1a  /root/private_data/cscc-p2-frontier-round-20261004-052536/versions/rows4_contiguous/测试代码/CMakeLists.txt
+5932b974957386ba23cbd676deb4a656619c7b3c29c3c724fc5fe755079ce1b6  /root/private_data/cscc-p2-frontier-round-20261004-052536/versions/rows4_contiguous/precision_bench-src/CMakeLists.txt
+dad269c64c7b1d49dfd4436dddbb90d818f4feff2edcd9f8b751670285ab2153  /root/private_data/cscc-p2-frontier-round-20261004-052536/versions/rows4_contiguous/precision_bench-src/precision_bench.hip
+6bcabe90747336db52c65c733ef63a22f6e4b61d6f32a5958c4a45c47ad46bca  /root/private_data/cscc-p2-frontier-round-20261004-052536/versions/rows4_contiguous/precision_bench-src/solution_template.hip
+4408483f08a7f928b860cf7d72c9126ba8e6646aa555944fb514d5774262e51d  /root/private_data/cscc-p2-frontier-round-20261004-052536/versions/rows4_contiguous/precision_bench-src/ns_spmm.h
+55836285e19014db9b88190a81b72cb7b712f8646610637ec6b67e330d94c965  /root/private_data/cscc-p2-frontier-round-20261004-052536/versions/rows4_contiguous/precision_bench-src/test_spmm.hip
+3e1899ea9db26ef47803e84a37dc182092a24286d09b2e93715948ffce9c19fe  /root/private_data/cscc-p2-frontier-round-20261004-052536/versions/rows4_contiguous/precision_bench-src/next_validate.hip
+99b594c9d549c1962ee669713f8baf719acfdd8d26954aa81bd2f57f95699cd6  /root/private_data/cscc-p2-frontier-round-20261004-052536/versions/rows4_contiguous/precision_bench-src/deep_validate.hip
+0fd4906144b02c086d1fa164d02b7002b4bb01b3cb8159b296a776a0c122c6df  /root/private_data/cscc-p2-frontier-round-20261004-052536/versions/rows4_contiguous/precision_bench-build/precision_bench
+COMMAND /opt/dtk/llvm/bin/llvm-objcopy --dump-section .hip_fatbin=/root/private_data/cscc-p2-frontier-round-20261004-052536/codegen-actual/precision_bench-rows4_contiguous/hip-fatbin.raw /root/private_data/cscc-p2-frontier-round-20261004-052536/codegen-actual/precision_bench-rows4_contiguous/precision_bench.actual /root/private_data/cscc-p2-frontier-round-20261004-052536/codegen-actual/precision_bench-rows4_contiguous/objcopy-copy-output.tmp
+/root/private_data/cscc-p2-frontier-round-20261004-052536/codegen-actual/precision_bench-rows4_contiguous/precision_bench.actual: OK
+/root/private_data/cscc-p2-frontier-round-20261004-052536/versions/rows4_contiguous/precision_bench-build/precision_bench: OK
+/root/private_data/cscc-p2-frontier-round-20261004-052536/versions/rows4_contiguous/测试代码/solution_template.hip: OK
+/root/private_data/cscc-p2-frontier-round-20261004-052536/versions/rows4_contiguous/测试代码/ns_spmm.h: OK
+/root/private_data/cscc-p2-frontier-round-20261004-052536/versions/rows4_contiguous/测试代码/test_spmm.hip: OK
+/root/private_data/cscc-p2-frontier-round-20261004-052536/versions/rows4_contiguous/测试代码/CMakeLists.txt: OK
+/root/private_data/cscc-p2-frontier-round-20261004-052536/versions/rows4_contiguous/precision_bench-src/CMakeLists.txt: OK
+/root/private_data/cscc-p2-frontier-round-20261004-052536/versions/rows4_contiguous/precision_bench-src/precision_bench.hip: OK
+/root/private_data/cscc-p2-frontier-round-20261004-052536/versions/rows4_contiguous/precision_bench-src/solution_template.hip: OK
+/root/private_data/cscc-p2-frontier-round-20261004-052536/versions/rows4_contiguous/precision_bench-src/ns_spmm.h: OK
+/root/private_data/cscc-p2-frontier-round-20261004-052536/versions/rows4_contiguous/precision_bench-src/test_spmm.hip: OK
+/root/private_data/cscc-p2-frontier-round-20261004-052536/versions/rows4_contiguous/precision_bench-src/next_validate.hip: OK
+/root/private_data/cscc-p2-frontier-round-20261004-052536/versions/rows4_contiguous/precision_bench-src/deep_validate.hip: OK
+/root/private_data/cscc-p2-frontier-round-20261004-052536/versions/rows4_contiguous/precision_bench-build/precision_bench: OK
+/root/private_data/cscc-p2-frontier-round-20261004-052536/versions/rows4_contiguous/precision_bench-build/CMakeFiles/precision_bench.dir/flags.make: OK
+/root/private_data/cscc-p2-frontier-round-20261004-052536/versions/rows4_contiguous/precision_bench-build/CMakeFiles/precision_bench.dir/link.txt: OK
+/root/private_data/cscc-p2-frontier-round-20261004-052536/versions/rows4_contiguous/precision_bench-build/CMakeFiles/precision_bench.dir/build.make: OK
+/root/private_data/cscc-p2-frontier-round-20261004-052536/versions/rows4_contiguous/precision_bench-build/CMakeCache.txt: OK
+/root/private_data/cscc-p2-frontier-round-20261004-052536/logs/rows4_contiguous-s03-public6-precision50.command.json: OK
+/root/private_data/cscc-p2-frontier-round-20261004-052536/logs/rows4_contiguous-s03-public6-precision50.exit: OK
+/root/private_data/cscc-p2-frontier-round-20261004-052536/logs/rows4_contiguous-s03-tuning16-precision50.command.json: OK
+/root/private_data/cscc-p2-frontier-round-20261004-052536/logs/rows4_contiguous-s03-tuning16-precision50.exit: OK
+/root/private_data/cscc-p2-frontier-round-20261004-052536/codegen-actual/precision_bench-rows4_contiguous/precision_bench.actual: OK
+ACTUAL_PRECISION_EXTRACTION_COMPLETE rows4_contiguous gfx906_objects 2
+Sun Oct  4 10:06:06 AM UTC 2026
+ACTUAL_PRECISION_TIMED_BINARY VERSION rows2_contiguous TARGET precision_bench EXE /root/private_data/cscc-p2-frontier-round-20261004-052536/versions/rows2_contiguous/precision_bench-build/precision_bench
+1379819fcea3ad6b4f12fc57c3e5b6c90a9c50d777a022bc21f28df0fc9c1415  /root/private_data/cscc-p2-frontier-round-20261004-052536/versions/rows2_contiguous/precision_bench-build/precision_bench
+b940c8998751f93ab48360988f72487102f5ac1f2d3a81f1c0ace7055372e8f9  /root/private_data/cscc-p2-frontier-round-20261004-052536/versions/rows2_contiguous/测试代码/solution_template.hip
+4408483f08a7f928b860cf7d72c9126ba8e6646aa555944fb514d5774262e51d  /root/private_data/cscc-p2-frontier-round-20261004-052536/versions/rows2_contiguous/测试代码/ns_spmm.h
+55836285e19014db9b88190a81b72cb7b712f8646610637ec6b67e330d94c965  /root/private_data/cscc-p2-frontier-round-20261004-052536/versions/rows2_contiguous/测试代码/test_spmm.hip
+16854971592e6722b1649be6b0289bb1d16dc45b116767b82a87d232ab62bd1a  /root/private_data/cscc-p2-frontier-round-20261004-052536/versions/rows2_contiguous/测试代码/CMakeLists.txt
+5932b974957386ba23cbd676deb4a656619c7b3c29c3c724fc5fe755079ce1b6  /root/private_data/cscc-p2-frontier-round-20261004-052536/versions/rows2_contiguous/precision_bench-src/CMakeLists.txt
+dad269c64c7b1d49dfd4436dddbb90d818f4feff2edcd9f8b751670285ab2153  /root/private_data/cscc-p2-frontier-round-20261004-052536/versions/rows2_contiguous/precision_bench-src/precision_bench.hip
+b940c8998751f93ab48360988f72487102f5ac1f2d3a81f1c0ace7055372e8f9  /root/private_data/cscc-p2-frontier-round-20261004-052536/versions/rows2_contiguous/precision_bench-src/solution_template.hip
+4408483f08a7f928b860cf7d72c9126ba8e6646aa555944fb514d5774262e51d  /root/private_data/cscc-p2-frontier-round-20261004-052536/versions/rows2_contiguous/precision_bench-src/ns_spmm.h
+55836285e19014db9b88190a81b72cb7b712f8646610637ec6b67e330d94c965  /root/private_data/cscc-p2-frontier-round-20261004-052536/versions/rows2_contiguous/precision_bench-src/test_spmm.hip
+3e1899ea9db26ef47803e84a37dc182092a24286d09b2e93715948ffce9c19fe  /root/private_data/cscc-p2-frontier-round-20261004-052536/versions/rows2_contiguous/precision_bench-src/next_validate.hip
+99b594c9d549c1962ee669713f8baf719acfdd8d26954aa81bd2f57f95699cd6  /root/private_data/cscc-p2-frontier-round-20261004-052536/versions/rows2_contiguous/precision_bench-src/deep_validate.hip
+1379819fcea3ad6b4f12fc57c3e5b6c90a9c50d777a022bc21f28df0fc9c1415  /root/private_data/cscc-p2-frontier-round-20261004-052536/versions/rows2_contiguous/precision_bench-build/precision_bench
+COMMAND /opt/dtk/llvm/bin/llvm-objcopy --dump-section .hip_fatbin=/root/private_data/cscc-p2-frontier-round-20261004-052536/codegen-actual/precision_bench-rows2_contiguous/hip-fatbin.raw /root/private_data/cscc-p2-frontier-round-20261004-052536/codegen-actual/precision_bench-rows2_contiguous/precision_bench.actual /root/private_data/cscc-p2-frontier-round-20261004-052536/codegen-actual/precision_bench-rows2_contiguous/objcopy-copy-output.tmp
+/root/private_data/cscc-p2-frontier-round-20261004-052536/codegen-actual/precision_bench-rows2_contiguous/precision_bench.actual: OK
+/root/private_data/cscc-p2-frontier-round-20261004-052536/versions/rows2_contiguous/precision_bench-build/precision_bench: OK
+/root/private_data/cscc-p2-frontier-round-20261004-052536/versions/rows2_contiguous/测试代码/solution_template.hip: OK
+/root/private_data/cscc-p2-frontier-round-20261004-052536/versions/rows2_contiguous/测试代码/ns_spmm.h: OK
+/root/private_data/cscc-p2-frontier-round-20261004-052536/versions/rows2_contiguous/测试代码/test_spmm.hip: OK
+/root/private_data/cscc-p2-frontier-round-20261004-052536/versions/rows2_contiguous/测试代码/CMakeLists.txt: OK
+/root/private_data/cscc-p2-frontier-round-20261004-052536/versions/rows2_contiguous/precision_bench-src/CMakeLists.txt: OK
+/root/private_data/cscc-p2-frontier-round-20261004-052536/versions/rows2_contiguous/precision_bench-src/precision_bench.hip: OK
+/root/private_data/cscc-p2-frontier-round-20261004-052536/versions/rows2_contiguous/precision_bench-src/solution_template.hip: OK
+/root/private_data/cscc-p2-frontier-round-20261004-052536/versions/rows2_contiguous/precision_bench-src/ns_spmm.h: OK
+/root/private_data/cscc-p2-frontier-round-20261004-052536/versions/rows2_contiguous/precision_bench-src/test_spmm.hip: OK
+/root/private_data/cscc-p2-frontier-round-20261004-052536/versions/rows2_contiguous/precision_bench-src/next_validate.hip: OK
+/root/private_data/cscc-p2-frontier-round-20261004-052536/versions/rows2_contiguous/precision_bench-src/deep_validate.hip: OK
+/root/private_data/cscc-p2-frontier-round-20261004-052536/versions/rows2_contiguous/precision_bench-build/precision_bench: OK
+/root/private_data/cscc-p2-frontier-round-20261004-052536/versions/rows2_contiguous/precision_bench-build/CMakeFiles/precision_bench.dir/flags.make: OK
+/root/private_data/cscc-p2-frontier-round-20261004-052536/versions/rows2_contiguous/precision_bench-build/CMakeFiles/precision_bench.dir/link.txt: OK
+/root/private_data/cscc-p2-frontier-round-20261004-052536/versions/rows2_contiguous/precision_bench-build/CMakeFiles/precision_bench.dir/build.make: OK
+/root/private_data/cscc-p2-frontier-round-20261004-052536/versions/rows2_contiguous/precision_bench-build/CMakeCache.txt: OK
+/root/private_data/cscc-p2-frontier-round-20261004-052536/logs/rows2_contiguous-s03-public6-precision50.command.json: OK
+/root/private_data/cscc-p2-frontier-round-20261004-052536/logs/rows2_contiguous-s03-public6-precision50.exit: OK
+/root/private_data/cscc-p2-frontier-round-20261004-052536/logs/rows2_contiguous-s03-tuning16-precision50.command.json: OK
+/root/private_data/cscc-p2-frontier-round-20261004-052536/logs/rows2_contiguous-s03-tuning16-precision50.exit: OK
+/root/private_data/cscc-p2-frontier-round-20261004-052536/codegen-actual/precision_bench-rows2_contiguous/precision_bench.actual: OK
+ACTUAL_PRECISION_EXTRACTION_COMPLETE rows2_contiguous gfx906_objects 2
+START current_control s04 original-configure
+END current_control s04 original-configure 0
+START current_control s04 original-build
+END current_control s04 original-build 0
+START current_control s04 precision_bench-configure
+END current_control s04 precision_bench-configure 0
+START current_control s04 precision_bench-build
+END current_control s04 precision_bench-build 0
+START current_control s04 stage3_validate-configure
+END current_control s04 stage3_validate-configure 0
+START current_control s04 stage3_validate-build
+END current_control s04 stage3_validate-build 0
+START current_control s04 frontier_validate-configure
+END current_control s04 frontier_validate-configure 0
+START current_control s04 frontier_validate-build
+END current_control s04 frontier_validate-build 0
+START current_control s04 suite111-dynamic56-offset90
+END current_control s04 suite111-dynamic56-offset90 0
+START current_control s04 frontier324
+END current_control s04 frontier324 0
+START current_control s04 numerical14
+END current_control s04 numerical14 0
+START current_control s04 public18-original
+END current_control s04 public18-original 0
+START current_control s04 public6-gate
+END current_control s04 public6-gate 0
+START current_control s04 public6-precision50
+END current_control s04 public6-precision50 0
+START current_control s04 tuning16-gate
+END current_control s04 tuning16-gate 0
+START current_control s04 tuning16-precision50
+END current_control s04 tuning16-precision50 0
+START sharedB_p16_n128 s04 original-configure
+END sharedB_p16_n128 s04 original-configure 0
+START sharedB_p16_n128 s04 original-build
+END sharedB_p16_n128 s04 original-build 0
+START sharedB_p16_n128 s04 precision_bench-configure
+END sharedB_p16_n128 s04 precision_bench-configure 0
+START sharedB_p16_n128 s04 precision_bench-build
+END sharedB_p16_n128 s04 precision_bench-build 0
+START sharedB_p16_n128 s04 stage3_validate-configure
+END sharedB_p16_n128 s04 stage3_validate-configure 0
+START sharedB_p16_n128 s04 stage3_validate-build
+END sharedB_p16_n128 s04 stage3_validate-build 0
+START sharedB_p16_n128 s04 frontier_validate-configure
+END sharedB_p16_n128 s04 frontier_validate-configure 0
+START sharedB_p16_n128 s04 frontier_validate-build
+END sharedB_p16_n128 s04 frontier_validate-build 0
+START sharedB_p16_n128 s04 suite111-dynamic56-offset90
+END sharedB_p16_n128 s04 suite111-dynamic56-offset90 0
+START sharedB_p16_n128 s04 frontier324
+END sharedB_p16_n128 s04 frontier324 0
+START sharedB_p16_n128 s04 numerical14
+END sharedB_p16_n128 s04 numerical14 0
+START sharedB_p16_n128 s04 public18-original
+END sharedB_p16_n128 s04 public18-original 0
+START sharedB_p16_n128 s04 public6-gate
+END sharedB_p16_n128 s04 public6-gate 0
+START sharedB_p16_n128 s04 public6-precision50
+END sharedB_p16_n128 s04 public6-precision50 0
+START sharedB_p16_n128 s04 tuning16-gate
+END sharedB_p16_n128 s04 tuning16-gate 0
+START sharedB_p16_n128 s04 tuning16-precision50
+END sharedB_p16_n128 s04 tuning16-precision50 0
+START sharedB_p32_n128 s04 original-configure
+END sharedB_p32_n128 s04 original-configure 0
+START sharedB_p32_n128 s04 original-build
+END sharedB_p32_n128 s04 original-build 0
+START sharedB_p32_n128 s04 precision_bench-configure
+END sharedB_p32_n128 s04 precision_bench-configure 0
+START sharedB_p32_n128 s04 precision_bench-build
+END sharedB_p32_n128 s04 precision_bench-build 0
+START sharedB_p32_n128 s04 stage3_validate-configure
+END sharedB_p32_n128 s04 stage3_validate-configure 0
+START sharedB_p32_n128 s04 stage3_validate-build
+END sharedB_p32_n128 s04 stage3_validate-build 0
+START sharedB_p32_n128 s04 frontier_validate-configure
+END sharedB_p32_n128 s04 frontier_validate-configure 0
+START sharedB_p32_n128 s04 frontier_validate-build
+END sharedB_p32_n128 s04 frontier_validate-build 0
+START sharedB_p32_n128 s04 suite111-dynamic56-offset90
+END sharedB_p32_n128 s04 suite111-dynamic56-offset90 0
+START sharedB_p32_n128 s04 frontier324
+END sharedB_p32_n128 s04 frontier324 0
+START sharedB_p32_n128 s04 numerical14
+END sharedB_p32_n128 s04 numerical14 0
+START sharedB_p32_n128 s04 public18-original
+END sharedB_p32_n128 s04 public18-original 0
+START sharedB_p32_n128 s04 public6-gate
+END sharedB_p32_n128 s04 public6-gate 0
+START sharedB_p32_n128 s04 public6-precision50
+END sharedB_p32_n128 s04 public6-precision50 0
+START sharedB_p32_n128 s04 tuning16-gate
+END sharedB_p32_n128 s04 tuning16-gate 0
+START sharedB_p32_n128 s04 tuning16-precision50
+END sharedB_p32_n128 s04 tuning16-precision50 0
+START sharedB_p16_soa_n128 s04 original-configure
+END sharedB_p16_soa_n128 s04 original-configure 0
+START sharedB_p16_soa_n128 s04 original-build
+END sharedB_p16_soa_n128 s04 original-build 0
+START sharedB_p16_soa_n128 s04 precision_bench-configure
+END sharedB_p16_soa_n128 s04 precision_bench-configure 0
+START sharedB_p16_soa_n128 s04 precision_bench-build
+END sharedB_p16_soa_n128 s04 precision_bench-build 0
+START sharedB_p16_soa_n128 s04 stage3_validate-configure
+END sharedB_p16_soa_n128 s04 stage3_validate-configure 0
+START sharedB_p16_soa_n128 s04 stage3_validate-build
+END sharedB_p16_soa_n128 s04 stage3_validate-build 0
+START sharedB_p16_soa_n128 s04 frontier_validate-configure
+END sharedB_p16_soa_n128 s04 frontier_validate-configure 0
+START sharedB_p16_soa_n128 s04 frontier_validate-build
+END sharedB_p16_soa_n128 s04 frontier_validate-build 0
+START sharedB_p16_soa_n128 s04 suite111-dynamic56-offset90
+END sharedB_p16_soa_n128 s04 suite111-dynamic56-offset90 0
+START sharedB_p16_soa_n128 s04 frontier324
+END sharedB_p16_soa_n128 s04 frontier324 0
+START sharedB_p16_soa_n128 s04 numerical14
+END sharedB_p16_soa_n128 s04 numerical14 0
+START sharedB_p16_soa_n128 s04 public18-original
+END sharedB_p16_soa_n128 s04 public18-original 0
+START sharedB_p16_soa_n128 s04 public6-gate
+END sharedB_p16_soa_n128 s04 public6-gate 0
+START sharedB_p16_soa_n128 s04 public6-precision50
+END sharedB_p16_soa_n128 s04 public6-precision50 0
+START sharedB_p16_soa_n128 s04 tuning16-gate
+END sharedB_p16_soa_n128 s04 tuning16-gate 0
+START sharedB_p16_soa_n128 s04 tuning16-precision50
+END sharedB_p16_soa_n128 s04 tuning16-precision50 0
+START rows16_contiguous s04 original-configure
+END rows16_contiguous s04 original-configure 0
+START rows16_contiguous s04 original-build
+END rows16_contiguous s04 original-build 0
+START rows16_contiguous s04 precision_bench-configure
+END rows16_contiguous s04 precision_bench-configure 0
+START rows16_contiguous s04 precision_bench-build
+END rows16_contiguous s04 precision_bench-build 0
+START rows16_contiguous s04 stage3_validate-configure
+END rows16_contiguous s04 stage3_validate-configure 0
+START rows16_contiguous s04 stage3_validate-build
+END rows16_contiguous s04 stage3_validate-build 0
+START rows16_contiguous s04 frontier_validate-configure
+END rows16_contiguous s04 frontier_validate-configure 0
+START rows16_contiguous s04 frontier_validate-build
+END rows16_contiguous s04 frontier_validate-build 0
+START rows16_contiguous s04 suite111-dynamic56-offset90
+END rows16_contiguous s04 suite111-dynamic56-offset90 0
+START rows16_contiguous s04 frontier324
+END rows16_contiguous s04 frontier324 0
+START rows16_contiguous s04 numerical14
+END rows16_contiguous s04 numerical14 0
+START rows16_contiguous s04 public18-original
+END rows16_contiguous s04 public18-original 0
+START rows16_contiguous s04 public6-gate
+END rows16_contiguous s04 public6-gate 0
+START rows16_contiguous s04 public6-precision50
+END rows16_contiguous s04 public6-precision50 0
+START rows16_contiguous s04 tuning16-gate
+END rows16_contiguous s04 tuning16-gate 0
+START rows16_contiguous s04 tuning16-precision50
+END rows16_contiguous s04 tuning16-precision50 0
+START dual4_ntC s04 original-configure
+END dual4_ntC s04 original-configure 0
+START dual4_ntC s04 original-build
+END dual4_ntC s04 original-build 0
+START dual4_ntC s04 precision_bench-configure
+END dual4_ntC s04 precision_bench-configure 0
+START dual4_ntC s04 precision_bench-build
+END dual4_ntC s04 precision_bench-build 0
+START dual4_ntC s04 stage3_validate-configure
+END dual4_ntC s04 stage3_validate-configure 0
+START dual4_ntC s04 stage3_validate-build
+END dual4_ntC s04 stage3_validate-build 0
+START dual4_ntC s04 frontier_validate-configure
+END dual4_ntC s04 frontier_validate-configure 0
+START dual4_ntC s04 frontier_validate-build
+END dual4_ntC s04 frontier_validate-build 0
+START dual4_ntC s04 suite111-dynamic56-offset90
+END dual4_ntC s04 suite111-dynamic56-offset90 0
+START dual4_ntC s04 frontier324
+END dual4_ntC s04 frontier324 0
+START dual4_ntC s04 numerical14
+END dual4_ntC s04 numerical14 0
+START dual4_ntC s04 public18-original
+END dual4_ntC s04 public18-original 0
+START dual4_ntC s04 public6-gate
+END dual4_ntC s04 public6-gate 0
+START dual4_ntC s04 public6-precision50
+END dual4_ntC s04 public6-precision50 0
+START dual4_ntC s04 tuning16-gate
+END dual4_ntC s04 tuning16-gate 0
+START dual4_ntC s04 tuning16-precision50
+END dual4_ntC s04 tuning16-precision50 0
+START numeric_long_stage_p8 s04 original-configure
+END numeric_long_stage_p8 s04 original-configure 0
+START numeric_long_stage_p8 s04 original-build
+END numeric_long_stage_p8 s04 original-build 0
+START numeric_long_stage_p8 s04 precision_bench-configure
+END numeric_long_stage_p8 s04 precision_bench-configure 0
+START numeric_long_stage_p8 s04 precision_bench-build
+END numeric_long_stage_p8 s04 precision_bench-build 0
+START numeric_long_stage_p8 s04 stage3_validate-configure
+END numeric_long_stage_p8 s04 stage3_validate-configure 0
+START numeric_long_stage_p8 s04 stage3_validate-build
+END numeric_long_stage_p8 s04 stage3_validate-build 0
+START numeric_long_stage_p8 s04 frontier_validate-configure
+END numeric_long_stage_p8 s04 frontier_validate-configure 0
+START numeric_long_stage_p8 s04 frontier_validate-build
+END numeric_long_stage_p8 s04 frontier_validate-build 0
+START numeric_long_stage_p8 s04 suite111-dynamic56-offset90
+END numeric_long_stage_p8 s04 suite111-dynamic56-offset90 0
+START numeric_long_stage_p8 s04 frontier324
+END numeric_long_stage_p8 s04 frontier324 0
+START numeric_long_stage_p8 s04 numerical14
+END numeric_long_stage_p8 s04 numerical14 0
+START numeric_long_stage_p8 s04 public18-original
+END numeric_long_stage_p8 s04 public18-original 0
+START numeric_long_stage_p8 s04 public6-gate
+END numeric_long_stage_p8 s04 public6-gate 0
+START numeric_long_stage_p8 s04 public6-precision50
+END numeric_long_stage_p8 s04 public6-precision50 0
+START numeric_long_stage_p8 s04 tuning16-gate
+END numeric_long_stage_p8 s04 tuning16-gate 0
+START numeric_long_stage_p8 s04 tuning16-precision50
+END numeric_long_stage_p8 s04 tuning16-precision50 0
+SCREEN_COMPLETED {"current_control": true, "sharedB_p16_n128": true, "sharedB_p32_n128": true, "sharedB_p16_soa_n128": true, "rows16_contiguous": true, "dual4_ntC": true, "numeric_long_stage_p8": true}
+SCREEN_ANALYSIS /root/private_data/cscc-p2-frontier-round-20261004-052536/screen-analysis-s04.json complete=True holdout_read=False

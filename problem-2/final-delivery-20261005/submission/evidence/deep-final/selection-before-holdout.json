@@ -1,0 +1,29 @@
+{
+  "created_utc": "2026-10-04T03:49:06.585416+00:00",
+  "winner_version": "composite_r2p4_dual4_coop",
+  "winner_sha256": "55363c42e20443d10f9149dcfa4ae9ca79e28146dcd4e721db1bb4cfdd1b64a0",
+  "control_sha256": "9ce92a56bc4fe9202508806f60088de052849bd2d506d3fa1f5125014d956f38",
+  "CMake_sha256": "16854971592e6722b1649be6b0289bb1d16dc45b116767b82a87d232ab62bd1a",
+  "dispatch_frozen": true,
+  "holdout_not_used_for_selection": true,
+  "primary_metric": "geomean_of_per_case_median_paired_speedups_public_fixed_precision",
+  "guard_summary": "M,N positive; original aligned B/C16 && N%4==0 small vector4+p4 for N<=256; aligned wide twofloat4 p1 for N>256; original strided Regs2+p4 for small fallback; width32 cooperative CSR original-p-order Regs8 for wide fallback. No case IDs, pointers/content cache, row split, allocation, preprocess or extra kernel.",
+  "selection_evidence": "composition-fresh-screen.json; 111 static/56 same-address frames/90 offsets +14 independent magnitude/cancellation tests. Three mechanisms screened independently before composition. All considered before new holdout performance.",
+  "screen_iters": 50,
+  "final_iters": 200,
+  "independent_paired_process_rounds": 6,
+  "balanced_order": "AB BA AB BA AB BA within each panel",
+  "secondary_groups_fixed_before_holdout": [
+    "public changed N512 two cases",
+    "public unchanged N<=256 four cases",
+    "N40 separate"
+  ],
+  "rejected": [
+    "adj4 unconditional severe dense fallback regressions",
+    "wide scalar p2/p4 public persistent 12-22% regression",
+    "wide dual4 rollp2 public uniform regression",
+    "LDS cooperative needs stronger marginal/noise proof than shuffle",
+    "fp32 row split loses 1 in cross-segment cancellation and NaN/Inf on finite original-order input; top2 scheduling cannot repair this arithmetic issue"
+  ],
+  "promotion_rules": "Correctness is mandatory. Default must sustain positive paired public and independent holdout outcomes, reviewed per-case/worst-scope/dynamic. No previous global5% veto, no weighted official score. If unresolved persistent regression, keep original; no retuning this holdout."
+}

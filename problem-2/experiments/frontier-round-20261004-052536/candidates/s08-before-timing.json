@@ -1,0 +1,18 @@
+{
+  "label": "s08",
+  "screen_iters": 50,
+  "versions_sha256": {
+    "current_control": "55363c42e20443d10f9149dcfa4ae9ca79e28146dcd4e721db1bb4cfdd1b64a0",
+    "wavepair_exact_min64": "78667e5319d77cda681fbae1a0c97abf7770d8ec1e734ef6ba1678a240ee945d",
+    "numeric_long_stage_p8": "dad2f2ced0c0be8cb19e7cd569dd7237e245602e547137a01cfe05c75115fe90",
+    "vector4_dynamicLDS8k": "8bfe466171b55108860954633932aa845ed5d878d6001a13cdd06cde62af7f7c"
+  },
+  "created_before_s08_timing": true,
+  "holdout_accessed": false,
+  "hypothesis": "exact paired ordered CSR permits two logical rows within physical wave64 to shuffle raw B; avoids CTA LDS/barrier, preserves own weights and original p4; wave32/short/incomplete/mismatch use original vector4 fallback",
+  "shape_guard": "aligned B/C16, N>=128,N<=256,N%128==0; within kernel pair length>=64 and equal then prefix rejects and full ordered CI proof each call",
+  "numerical": "raw float bits only; original p sequence and own values",
+  "diagnostic": "retest original vector4 exact kernels with host dynamicLDS reservation8448 only; no final default candidate claim",
+  "gates": "original111/56/90,frontier324,deep312,partial216,numeric14,public18,public6,tuning16",
+  "final_qualification_pending": true
+}

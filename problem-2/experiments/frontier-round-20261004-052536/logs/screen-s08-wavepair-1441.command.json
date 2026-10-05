@@ -1,0 +1,9 @@
+{
+  "command": [
+    "dcu-run",
+    "set -euo pipefail\ncd /root/private_data/cscc-p2-frontier-round-20261004-052536\ntar -xzf /root/private_data/cscc-p2-frontier-stage-s08-v1.tar.gz\nrocm-smi\npython3 tools/frontier_screen.py --label s08 current_control wavepair_exact_min64 numeric_long_stage_p8 vector4_dynamicLDS8k\npython3 tools/analyze_screen.py --label s08 --output-label s08 --versions current_control wavepair_exact_min64 numeric_long_stage_p8 vector4_dynamicLDS8k\nrocm-smi\nbash tools/extract_actual.sh wavepair_exact_min64\ntar -czf /root/private_data/cscc-p2-frontier-evidence-s08-v1.tar.gz logs/*-s08-* screen-analysis-s08.json codegen-actual/precision_bench-wavepair_exact_min64"
+  ],
+  "started_utc": "2026-10-04T14:25:27.673322+00:00",
+  "exit_code": 0,
+  "finished_utc": "2026-10-04T14:30:07.871194+00:00"
+}

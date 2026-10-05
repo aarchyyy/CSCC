@@ -1,0 +1,23 @@
+{
+  "entries": [
+    {
+      "version": "sharedB_p16_min64",
+      "sha256": "a388303cb52ab4ac6a0779c8646e99893e0ad25cad870b4b0a69e66b30b94006"
+    },
+    {
+      "version": "sharedB_p16_min64_full",
+      "sha256": "91a4f4ac4e634c46f8f7919d942a2ab0b7769e7cd1d6d0438540f52cc8172b9a"
+    },
+    {
+      "version": "composite_shared64_stage8",
+      "sha256": "ccded5bf8bbe4ae7cbeeaf9fbad2fed4926a8949be2e5db6678b063439b335f6"
+    }
+  ],
+  "parent_shared_sha256": "3d584638968b15415589df63fca111b4791c65f5cb2faa2e406f6c2b342c2f51",
+  "parent_stage_sha256": "dad2f2ced0c0be8cb19e7cd569dd7237e245602e547137a01cfe05c75115fe90",
+  "short_gate": "current CTA reference row length >=64 (four p16 chunks) and >=2 live rows; shorter entries use identical p4 fallback with no CTA votes/barrier",
+  "columns_gate": "only entire 128-column tiles in small aligned family; original vector4_saved used for partial column tiles",
+  "stage_guard": "fresh lengths max>=1024 &&max>=4*second; p8 raw B/value preloads only, owner original p accumulation",
+  "no_holdout_performance_used": true,
+  "no_globalRows_change": true
+}

@@ -1,0 +1,193 @@
+{
+  "target": "precision_bench",
+  "version": "composite_shared64_stage8",
+  "exe_sha256": "8d796096050576c008ab81304b702c69d1e4365ea8bbb332e81a716eb235ac19",
+  "solution_sha256": "ccded5bf8bbe4ae7cbeeaf9fbad2fed4926a8949be2e5db6678b063439b335f6",
+  "successful_matching_screen_receipts": [
+    {
+      "file": "/root/private_data/cscc-p2-frontier-round-20261004-052536/logs/composite_shared64_stage8-s05-public6-precision50.command.json",
+      "sha256": "17cfb28650ff4e1d258acd94f4393becd28d3c16d9fff59e0e3cb438cdb10eaa",
+      "exit_file": "/root/private_data/cscc-p2-frontier-round-20261004-052536/logs/composite_shared64_stage8-s05-public6-precision50.exit",
+      "exit_file_sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "record": {
+        "version": "composite_shared64_stage8",
+        "label": "s05",
+        "phase": "public6-precision50",
+        "command": [
+          "/root/private_data/cscc-p2-frontier-round-20261004-052536/versions/composite_shared64_stage8/precision_bench-build/precision_bench",
+          "50",
+          "/root/private_data/cscc-p2-frontier-round-20261004-052536/package/\u6570\u636e\u96c6/block_1024x1024x256_d25.bin",
+          "/root/private_data/cscc-p2-frontier-round-20261004-052536/package/\u6570\u636e\u96c6/extreme_2048x2048x512_d1pct.bin",
+          "/root/private_data/cscc-p2-frontier-round-20261004-052536/package/\u6570\u636e\u96c6/longtail_1024x1024x256_d5.bin",
+          "/root/private_data/cscc-p2-frontier-round-20261004-052536/package/\u6570\u636e\u96c6/misaligned_250x130x40_d30.bin",
+          "/root/private_data/cscc-p2-frontier-round-20261004-052536/package/\u6570\u636e\u96c6/uniform_1024x1024x256_d50.bin",
+          "/root/private_data/cscc-p2-frontier-round-20261004-052536/package/\u6570\u636e\u96c6/uniform_2048x2048x512_d10.bin"
+        ],
+        "cwd": "/root/private_data/cscc-p2-frontier-round-20261004-052536",
+        "started_utc": "2026-10-04T10:59:14.756410+00:00",
+        "source_sha256": "ccded5bf8bbe4ae7cbeeaf9fbad2fed4926a8949be2e5db6678b063439b335f6",
+        "binary_sha256": "8d796096050576c008ab81304b702c69d1e4365ea8bbb332e81a716eb235ac19",
+        "files": [
+          "/root/private_data/cscc-p2-frontier-round-20261004-052536/package/\u6570\u636e\u96c6/block_1024x1024x256_d25.bin",
+          "/root/private_data/cscc-p2-frontier-round-20261004-052536/package/\u6570\u636e\u96c6/extreme_2048x2048x512_d1pct.bin",
+          "/root/private_data/cscc-p2-frontier-round-20261004-052536/package/\u6570\u636e\u96c6/longtail_1024x1024x256_d5.bin",
+          "/root/private_data/cscc-p2-frontier-round-20261004-052536/package/\u6570\u636e\u96c6/misaligned_250x130x40_d30.bin",
+          "/root/private_data/cscc-p2-frontier-round-20261004-052536/package/\u6570\u636e\u96c6/uniform_1024x1024x256_d50.bin",
+          "/root/private_data/cscc-p2-frontier-round-20261004-052536/package/\u6570\u636e\u96c6/uniform_2048x2048x512_d10.bin"
+        ],
+        "exit_code": 0,
+        "finished_utc": "2026-10-04T10:59:16.070907+00:00",
+        "log_sha256": "823683e1154898ba0046f22d4b458c137bc77152cc1f9d08bcf1845725708a74"
+      }
+    },
+    {
+      "file": "/root/private_data/cscc-p2-frontier-round-20261004-052536/logs/composite_shared64_stage8-s05-tuning16-precision50.command.json",
+      "sha256": "8adf9c30ffdf8c23d6cb2835e5384e203b70ffaba57b821c8de402ab02d87e05",
+      "exit_file": "/root/private_data/cscc-p2-frontier-round-20261004-052536/logs/composite_shared64_stage8-s05-tuning16-precision50.exit",
+      "exit_file_sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "record": {
+        "version": "composite_shared64_stage8",
+        "label": "s05",
+        "phase": "tuning16-precision50",
+        "command": [
+          "/root/private_data/cscc-p2-frontier-round-20261004-052536/versions/composite_shared64_stage8/precision_bench-build/precision_bench",
+          "50",
+          "/root/private_data/cscc-p2-frontier-round-20261004-052536/data/tuning/ft01_n256_dense.bin",
+          "/root/private_data/cscc-p2-frontier-round-20261004-052536/data/tuning/ft02_n512_dense.bin",
+          "/root/private_data/cscc-p2-frontier-round-20261004-052536/data/tuning/ft03_n256_short.bin",
+          "/root/private_data/cscc-p2-frontier-round-20261004-052536/data/tuning/ft04_n512_short.bin",
+          "/root/private_data/cscc-p2-frontier-round-20261004-052536/data/tuning/ft05_n768_dense.bin",
+          "/root/private_data/cscc-p2-frontier-round-20261004-052536/data/tuning/ft06_n128_dense.bin",
+          "/root/private_data/cscc-p2-frontier-round-20261004-052536/data/tuning/ft07_n256_multitier.bin",
+          "/root/private_data/cscc-p2-frontier-round-20261004-052536/data/tuning/ft08_n63_dense.bin",
+          "/root/private_data/cscc-p2-frontier-round-20261004-052536/data/tuning/ft09_n257_multitier.bin",
+          "/root/private_data/cscc-p2-frontier-round-20261004-052536/data/tuning/ft10_n513_multitier.bin",
+          "/root/private_data/cscc-p2-frontier-round-20261004-052536/data/tuning/ft11_n777_isolated.bin",
+          "/root/private_data/cscc-p2-frontier-round-20261004-052536/data/tuning/ft12_n256_shared_r8.bin",
+          "/root/private_data/cscc-p2-frontier-round-20261004-052536/data/tuning/ft13_n512_shared_r8.bin",
+          "/root/private_data/cscc-p2-frontier-round-20261004-052536/data/tuning/ft14_n512_prefix4_negative.bin",
+          "/root/private_data/cscc-p2-frontier-round-20261004-052536/data/tuning/ft15_n384_shared_duplicates.bin",
+          "/root/private_data/cscc-p2-frontier-round-20261004-052536/data/tuning/ft16_n260_empty_short.bin"
+        ],
+        "cwd": "/root/private_data/cscc-p2-frontier-round-20261004-052536",
+        "started_utc": "2026-10-04T10:59:16.849097+00:00",
+        "source_sha256": "ccded5bf8bbe4ae7cbeeaf9fbad2fed4926a8949be2e5db6678b063439b335f6",
+        "binary_sha256": "8d796096050576c008ab81304b702c69d1e4365ea8bbb332e81a716eb235ac19",
+        "files": [
+          "/root/private_data/cscc-p2-frontier-round-20261004-052536/data/tuning/ft01_n256_dense.bin",
+          "/root/private_data/cscc-p2-frontier-round-20261004-052536/data/tuning/ft02_n512_dense.bin",
+          "/root/private_data/cscc-p2-frontier-round-20261004-052536/data/tuning/ft03_n256_short.bin",
+          "/root/private_data/cscc-p2-frontier-round-20261004-052536/data/tuning/ft04_n512_short.bin",
+          "/root/private_data/cscc-p2-frontier-round-20261004-052536/data/tuning/ft05_n768_dense.bin",
+          "/root/private_data/cscc-p2-frontier-round-20261004-052536/data/tuning/ft06_n128_dense.bin",
+          "/root/private_data/cscc-p2-frontier-round-20261004-052536/data/tuning/ft07_n256_multitier.bin",
+          "/root/private_data/cscc-p2-frontier-round-20261004-052536/data/tuning/ft08_n63_dense.bin",
+          "/root/private_data/cscc-p2-frontier-round-20261004-052536/data/tuning/ft09_n257_multitier.bin",
+          "/root/private_data/cscc-p2-frontier-round-20261004-052536/data/tuning/ft10_n513_multitier.bin",
+          "/root/private_data/cscc-p2-frontier-round-20261004-052536/data/tuning/ft11_n777_isolated.bin",
+          "/root/private_data/cscc-p2-frontier-round-20261004-052536/data/tuning/ft12_n256_shared_r8.bin",
+          "/root/private_data/cscc-p2-frontier-round-20261004-052536/data/tuning/ft13_n512_shared_r8.bin",
+          "/root/private_data/cscc-p2-frontier-round-20261004-052536/data/tuning/ft14_n512_prefix4_negative.bin",
+          "/root/private_data/cscc-p2-frontier-round-20261004-052536/data/tuning/ft15_n384_shared_duplicates.bin",
+          "/root/private_data/cscc-p2-frontier-round-20261004-052536/data/tuning/ft16_n260_empty_short.bin"
+        ],
+        "exit_code": 0,
+        "finished_utc": "2026-10-04T10:59:28.686961+00:00",
+        "log_sha256": "dc3f9983142c06c563d3772337804446cf8d977b22146431de256fcd788bfbf2"
+      }
+    },
+    {
+      "file": "/root/private_data/cscc-p2-frontier-round-20261004-052536/logs/composite_shared64_stage8-s06-public6-precision50.command.json",
+      "sha256": "87ab206a7b8ae3a1a521aa117e1bad06767d96b9468e71fe5ae3cb914ec90df3",
+      "exit_file": "/root/private_data/cscc-p2-frontier-round-20261004-052536/logs/composite_shared64_stage8-s06-public6-precision50.exit",
+      "exit_file_sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "record": {
+        "version": "composite_shared64_stage8",
+        "label": "s06",
+        "phase": "public6-precision50",
+        "command": [
+          "/root/private_data/cscc-p2-frontier-round-20261004-052536/versions/composite_shared64_stage8/precision_bench-build/precision_bench",
+          "50",
+          "/root/private_data/cscc-p2-frontier-round-20261004-052536/package/\u6570\u636e\u96c6/block_1024x1024x256_d25.bin",
+          "/root/private_data/cscc-p2-frontier-round-20261004-052536/package/\u6570\u636e\u96c6/extreme_2048x2048x512_d1pct.bin",
+          "/root/private_data/cscc-p2-frontier-round-20261004-052536/package/\u6570\u636e\u96c6/longtail_1024x1024x256_d5.bin",
+          "/root/private_data/cscc-p2-frontier-round-20261004-052536/package/\u6570\u636e\u96c6/misaligned_250x130x40_d30.bin",
+          "/root/private_data/cscc-p2-frontier-round-20261004-052536/package/\u6570\u636e\u96c6/uniform_1024x1024x256_d50.bin",
+          "/root/private_data/cscc-p2-frontier-round-20261004-052536/package/\u6570\u636e\u96c6/uniform_2048x2048x512_d10.bin"
+        ],
+        "cwd": "/root/private_data/cscc-p2-frontier-round-20261004-052536",
+        "started_utc": "2026-10-04T11:00:17.557314+00:00",
+        "source_sha256": "ccded5bf8bbe4ae7cbeeaf9fbad2fed4926a8949be2e5db6678b063439b335f6",
+        "binary_sha256": "8d796096050576c008ab81304b702c69d1e4365ea8bbb332e81a716eb235ac19",
+        "files": [
+          "/root/private_data/cscc-p2-frontier-round-20261004-052536/package/\u6570\u636e\u96c6/block_1024x1024x256_d25.bin",
+          "/root/private_data/cscc-p2-frontier-round-20261004-052536/package/\u6570\u636e\u96c6/extreme_2048x2048x512_d1pct.bin",
+          "/root/private_data/cscc-p2-frontier-round-20261004-052536/package/\u6570\u636e\u96c6/longtail_1024x1024x256_d5.bin",
+          "/root/private_data/cscc-p2-frontier-round-20261004-052536/package/\u6570\u636e\u96c6/misaligned_250x130x40_d30.bin",
+          "/root/private_data/cscc-p2-frontier-round-20261004-052536/package/\u6570\u636e\u96c6/uniform_1024x1024x256_d50.bin",
+          "/root/private_data/cscc-p2-frontier-round-20261004-052536/package/\u6570\u636e\u96c6/uniform_2048x2048x512_d10.bin"
+        ],
+        "exit_code": 0,
+        "finished_utc": "2026-10-04T11:00:18.860578+00:00",
+        "log_sha256": "361124f761bee0892fe8547d0e46f6b297e02618e50275056624031cdfce0dee"
+      }
+    },
+    {
+      "file": "/root/private_data/cscc-p2-frontier-round-20261004-052536/logs/composite_shared64_stage8-s06-tuning16-precision50.command.json",
+      "sha256": "e177c5dab4875854fad67202242a49528c05530a4d46d9e687b891d12c3e176a",
+      "exit_file": "/root/private_data/cscc-p2-frontier-round-20261004-052536/logs/composite_shared64_stage8-s06-tuning16-precision50.exit",
+      "exit_file_sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "record": {
+        "version": "composite_shared64_stage8",
+        "label": "s06",
+        "phase": "tuning16-precision50",
+        "command": [
+          "/root/private_data/cscc-p2-frontier-round-20261004-052536/versions/composite_shared64_stage8/precision_bench-build/precision_bench",
+          "50",
+          "/root/private_data/cscc-p2-frontier-round-20261004-052536/data/tuning/ft01_n256_dense.bin",
+          "/root/private_data/cscc-p2-frontier-round-20261004-052536/data/tuning/ft02_n512_dense.bin",
+          "/root/private_data/cscc-p2-frontier-round-20261004-052536/data/tuning/ft03_n256_short.bin",
+          "/root/private_data/cscc-p2-frontier-round-20261004-052536/data/tuning/ft04_n512_short.bin",
+          "/root/private_data/cscc-p2-frontier-round-20261004-052536/data/tuning/ft05_n768_dense.bin",
+          "/root/private_data/cscc-p2-frontier-round-20261004-052536/data/tuning/ft06_n128_dense.bin",
+          "/root/private_data/cscc-p2-frontier-round-20261004-052536/data/tuning/ft07_n256_multitier.bin",
+          "/root/private_data/cscc-p2-frontier-round-20261004-052536/data/tuning/ft08_n63_dense.bin",
+          "/root/private_data/cscc-p2-frontier-round-20261004-052536/data/tuning/ft09_n257_multitier.bin",
+          "/root/private_data/cscc-p2-frontier-round-20261004-052536/data/tuning/ft10_n513_multitier.bin",
+          "/root/private_data/cscc-p2-frontier-round-20261004-052536/data/tuning/ft11_n777_isolated.bin",
+          "/root/private_data/cscc-p2-frontier-round-20261004-052536/data/tuning/ft12_n256_shared_r8.bin",
+          "/root/private_data/cscc-p2-frontier-round-20261004-052536/data/tuning/ft13_n512_shared_r8.bin",
+          "/root/private_data/cscc-p2-frontier-round-20261004-052536/data/tuning/ft14_n512_prefix4_negative.bin",
+          "/root/private_data/cscc-p2-frontier-round-20261004-052536/data/tuning/ft15_n384_shared_duplicates.bin",
+          "/root/private_data/cscc-p2-frontier-round-20261004-052536/data/tuning/ft16_n260_empty_short.bin"
+        ],
+        "cwd": "/root/private_data/cscc-p2-frontier-round-20261004-052536",
+        "started_utc": "2026-10-04T11:00:19.629892+00:00",
+        "source_sha256": "ccded5bf8bbe4ae7cbeeaf9fbad2fed4926a8949be2e5db6678b063439b335f6",
+        "binary_sha256": "8d796096050576c008ab81304b702c69d1e4365ea8bbb332e81a716eb235ac19",
+        "files": [
+          "/root/private_data/cscc-p2-frontier-round-20261004-052536/data/tuning/ft01_n256_dense.bin",
+          "/root/private_data/cscc-p2-frontier-round-20261004-052536/data/tuning/ft02_n512_dense.bin",
+          "/root/private_data/cscc-p2-frontier-round-20261004-052536/data/tuning/ft03_n256_short.bin",
+          "/root/private_data/cscc-p2-frontier-round-20261004-052536/data/tuning/ft04_n512_short.bin",
+          "/root/private_data/cscc-p2-frontier-round-20261004-052536/data/tuning/ft05_n768_dense.bin",
+          "/root/private_data/cscc-p2-frontier-round-20261004-052536/data/tuning/ft06_n128_dense.bin",
+          "/root/private_data/cscc-p2-frontier-round-20261004-052536/data/tuning/ft07_n256_multitier.bin",
+          "/root/private_data/cscc-p2-frontier-round-20261004-052536/data/tuning/ft08_n63_dense.bin",
+          "/root/private_data/cscc-p2-frontier-round-20261004-052536/data/tuning/ft09_n257_multitier.bin",
+          "/root/private_data/cscc-p2-frontier-round-20261004-052536/data/tuning/ft10_n513_multitier.bin",
+          "/root/private_data/cscc-p2-frontier-round-20261004-052536/data/tuning/ft11_n777_isolated.bin",
+          "/root/private_data/cscc-p2-frontier-round-20261004-052536/data/tuning/ft12_n256_shared_r8.bin",
+          "/root/private_data/cscc-p2-frontier-round-20261004-052536/data/tuning/ft13_n512_shared_r8.bin",
+          "/root/private_data/cscc-p2-frontier-round-20261004-052536/data/tuning/ft14_n512_prefix4_negative.bin",
+          "/root/private_data/cscc-p2-frontier-round-20261004-052536/data/tuning/ft15_n384_shared_duplicates.bin",
+          "/root/private_data/cscc-p2-frontier-round-20261004-052536/data/tuning/ft16_n260_empty_short.bin"
+        ],
+        "exit_code": 0,
+        "finished_utc": "2026-10-04T11:00:31.466933+00:00",
+        "log_sha256": "cf8c86e56680b7c0bf266222ad0ddfba7b55fde9f23cc2a10560a19235d5250b"
+      }
+    }
+  ],
+  "boundary": "Matched recorded executable/source SHA and current exact target build metadata; no rebuild or measured latency parsing."
+}

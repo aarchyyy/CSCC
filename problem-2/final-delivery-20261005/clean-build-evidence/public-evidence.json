@@ -1,0 +1,739 @@
+{
+  "schema_version": 1,
+  "source_sha256": {
+    "测试代码/CMakeLists.txt": "16854971592e6722b1649be6b0289bb1d16dc45b116767b82a87d232ab62bd1a",
+    "测试代码/ns_spmm.h": "4408483f08a7f928b860cf7d72c9126ba8e6646aa555944fb514d5774262e51d",
+    "测试代码/run_all.sh": "9f78e1efc05e670a8efa37a3eb37a6c899946dc23a06163fc9d3ee153bd51b7b",
+    "测试代码/solution_template.hip": "55363c42e20443d10f9149dcfa4ae9ca79e28146dcd4e721db1bb4cfdd1b64a0",
+    "测试代码/test_spmm.hip": "55836285e19014db9b88190a81b72cb7b712f8646610637ec6b67e330d94c965",
+    "references/p4_control.hip": "9ce92a56bc4fe9202508806f60088de052849bd2d506d3fa1f5125014d956f38",
+    "references/numeric_long_stage_p8_shortfast.hip": "9029ad106390e253887aac1dd1c2ea5b009f6d3a33983e78df267a8eca643d60",
+    "scripts/data_common.py": "2357fce7e108e34bab8baedefde94f17287bc47ec0bd51971d8d70fffead7951",
+    "scripts/generate_frontier_data.py": "0d4fd7ba55dc1e11b9582016e6c0f1380934b8c96776cadc733f399dcb7b249b",
+    "scripts/generate_matched_data.py": "b6b94974ca377f7c16c07d43ca656536fca7f901cabf214bef2b4acb5500f674",
+    "scripts/repro_common.py": "2bc78c7d9bc2d0868c3e067b4033762bbe3fa92a7f3c6fd877de731e5e6ae4bc",
+    "scripts/reproduce_pairs.py": "fe516cff9d3160ee2879eb6c1b85540fccfcb5fe4dbb4a4a728da50c555358cd",
+    "scripts/verify_public.py": "a2d682f974a43492db2afb17260adc56dd4340aa47a19d61cde3047953a08e84",
+    "validation/precision_bench.hip": "dad269c64c7b1d49dfd4436dddbb90d818f4feff2edcd9f8b751670285ab2153",
+    "validation/test_spmm.hip": "55836285e19014db9b88190a81b72cb7b712f8646610637ec6b67e330d94c965",
+    "build.sh": "88cce3d79775b1d384fd0b5baa87b96ed4fbb62bbfa1a7bb55608fdce410ebca"
+  },
+  "data_dir": "/root/private_data/cscc-problem2-20261003-113747/package/数据集",
+  "data": {
+    "block_1024x1024x256_d25.bin": {
+      "sha256": "526e73762c66c7a8f01eac3eb0b3dfe30663c0f4714556c13f0c50fe164c73fa",
+      "bytes": 3192876
+    },
+    "extreme_2048x2048x512_d1pct.bin": {
+      "sha256": "543179179c727394c5f71840ff4353010acb01976a77f803f9d0197f663bbaf6",
+      "bytes": 4538084
+    },
+    "longtail_1024x1024x256_d5.bin": {
+      "sha256": "ac5f096e011df7e53d60af3a0641880453723b117bbe3d93c44ba95384a268d1",
+      "bytes": 1472140
+    },
+    "misaligned_250x130x40_d30.bin": {
+      "sha256": "1a58d61d8fbade2f08eac028f06011e233f3c4ff75348174b06092a66f85f09e",
+      "bytes": 99844
+    },
+    "uniform_1024x1024x256_d50.bin": {
+      "sha256": "79b24bf242410d2e4edaa7f1e87b2f4e9756b1e5da226dc18602c0bceca65cf2",
+      "bytes": 5247020
+    },
+    "uniform_2048x2048x512_d10.bin": {
+      "sha256": "a84236ee618ecb3de24e9d61df08c7d8d13a7ecc85a84a1b7ed6863628559c41",
+      "bytes": 7557980
+    },
+    "dynamic/frame_00.bin": {
+      "sha256": "b9af4bf3d8fac782d9891136edc7ce0dc9a9b99524149ebc720a38cc4da23d44",
+      "bytes": 369092
+    },
+    "dynamic/frame_01.bin": {
+      "sha256": "48e4066cf2df1dcda507e017c8e37a16f9d3f120d75940406f925f330be3e672",
+      "bytes": 369092
+    },
+    "dynamic/frame_02.bin": {
+      "sha256": "b42a5ab65d13a533401dfc8a08b6de4f6645c427bdfcb47a4e97309b4d7b822d",
+      "bytes": 369092
+    },
+    "dynamic/frame_03.bin": {
+      "sha256": "55d14068e895e59f6c471c3cc8dad529024ceb09bdd03b1b63ab910b3f4226d3",
+      "bytes": 369092
+    },
+    "dynamic/frame_04.bin": {
+      "sha256": "a78ab9f6e1486ef3b1fe9342e51108c3457ba42bf38d4613d8157528256dfc4a",
+      "bytes": 369092
+    },
+    "dynamic/frame_05.bin": {
+      "sha256": "c9e6002774443daba7846d21ee9daa4fe514cc25edfa773de95f4c06b8ba0a8f",
+      "bytes": 369092
+    },
+    "dynamic/frame_06.bin": {
+      "sha256": "788f2bf222cd335f99dc69831f311adc7ce05acba6627eb163b13d19428ef3fb",
+      "bytes": 369092
+    },
+    "dynamic/frame_07.bin": {
+      "sha256": "65ceb7c15d04b0ed2632489d0c6f8d8f99e3aa72d772b5094254890b92cae74b",
+      "bytes": 369092
+    }
+  },
+  "expected_correctness": {
+    "builtins": 4,
+    "static": 6,
+    "dynamic": 8,
+    "total": 18
+  },
+  "benchmark_iters": 200,
+  "build": {
+    "version": "final",
+    "target": "test_spmm",
+    "source_sha256": "55363c42e20443d10f9149dcfa4ae9ca79e28146dcd4e721db1bb4cfdd1b64a0",
+    "source_dir": "builds/final/source",
+    "executable": "builds/final/build/test_spmm",
+    "executable_sha256": "ee2fa36d735f5035ed93f967b9cc4a0a147cb835ba311909266caa5c7da68583",
+    "flags": {
+      "values": {
+        "HIP_DEFINES": "-D__HIP_ROCclr__=1",
+        "HIP_FLAGS": "-O3 -DNDEBUG -std=gnu++17 --offload-arch=gfx906 --offload-arch=gfx926 --offload-arch=gfx928 --offload-arch=gfx936 -mllvm -amdgpu-early-inline-all=true -mllvm -amdgpu-function-calls=false"
+      },
+      "flags_sha256": "5958093b4293eedb83d3263fb00e3630db188e4e7e2dc0ae1cc27244ff221832",
+      "flags_path": "/root/private_data/cscc-p2-final-submission-20261005-v1/clean-public/builds/final/build/CMakeFiles/test_spmm.dir/flags.make"
+    },
+    "cmake_sha256": "16854971592e6722b1649be6b0289bb1d16dc45b116767b82a87d232ab62bd1a",
+    "cmake_transformation": "none",
+    "build_input_sha256": {
+      "builds/final/source/CMakeLists.txt": "16854971592e6722b1649be6b0289bb1d16dc45b116767b82a87d232ab62bd1a",
+      "builds/final/source/ns_spmm.h": "4408483f08a7f928b860cf7d72c9126ba8e6646aa555944fb514d5774262e51d",
+      "builds/final/source/run_all.sh": "9f78e1efc05e670a8efa37a3eb37a6c899946dc23a06163fc9d3ee153bd51b7b",
+      "builds/final/source/solution_template.hip": "55363c42e20443d10f9149dcfa4ae9ca79e28146dcd4e721db1bb4cfdd1b64a0",
+      "builds/final/source/test_spmm.hip": "55836285e19014db9b88190a81b72cb7b712f8646610637ec6b67e330d94c965"
+    },
+    "build_configuration_sha256": {
+      "builds/final/build/CMakeCache.txt": "a9511fe84f9d9a48722904ca7877a68813a792b653546b9d73b17884207356d7",
+      "builds/final/build/CMakeFiles/test_spmm.dir/flags.make": "5958093b4293eedb83d3263fb00e3630db188e4e7e2dc0ae1cc27244ff221832",
+      "builds/final/build/compile_commands.json": "b17d888724f3002511480b7aac96c02117c16684c74d6cef435bba548db4c05d"
+    }
+  },
+  "correctness_passed": 18,
+  "status": "PASS",
+  "static_benchmark_processes": 6,
+  "commands": [
+    {
+      "stem": "environment-hipcc",
+      "argv": [
+        "hipcc",
+        "--version"
+      ],
+      "cwd": "/root/private_data/cscc-p2-final-submission-20261005-v1/clean-public",
+      "returncode": 0,
+      "artifacts": {
+        "command": {
+          "path": "commands/environment-hipcc.command.json",
+          "sha256": "4e0cfcd0a5494f5148c58b6d8d846ee984cb02695e94095e0540d27d0f3b06d9"
+        },
+        "log": {
+          "path": "commands/environment-hipcc.log",
+          "sha256": "0ab28c420fa6c6b5eda53225d76c95fabf8f7af7ffd34be086785b861485a00d"
+        },
+        "exit": {
+          "path": "commands/environment-hipcc.exit",
+          "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+        }
+      }
+    },
+    {
+      "stem": "environment-cmake",
+      "argv": [
+        "cmake",
+        "--version"
+      ],
+      "cwd": "/root/private_data/cscc-p2-final-submission-20261005-v1/clean-public",
+      "returncode": 0,
+      "artifacts": {
+        "command": {
+          "path": "commands/environment-cmake.command.json",
+          "sha256": "6fc1d1946266701eed004e180e8c2d2bb09d317f9740cb331a55728bf3779faf"
+        },
+        "log": {
+          "path": "commands/environment-cmake.log",
+          "sha256": "b356f3fc8026b3a70ceb2abcb457dc26aa938125c6b7d85ba2cbe12189dfc5d8"
+        },
+        "exit": {
+          "path": "commands/environment-cmake.exit",
+          "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+        }
+      }
+    },
+    {
+      "stem": "final-configure",
+      "argv": [
+        "cmake",
+        "-S",
+        "/root/private_data/cscc-p2-final-submission-20261005-v1/clean-public/builds/final/source",
+        "-B",
+        "/root/private_data/cscc-p2-final-submission-20261005-v1/clean-public/builds/final/build",
+        "-G",
+        "Unix Makefiles",
+        "-DCMAKE_BUILD_TYPE=Release",
+        "-DCMAKE_EXPORT_COMPILE_COMMANDS=ON"
+      ],
+      "cwd": "/root/private_data/cscc-p2-final-submission-20261005-v1/clean-public",
+      "returncode": 0,
+      "artifacts": {
+        "command": {
+          "path": "commands/final-configure.command.json",
+          "sha256": "c3c964d68e73f146778b6e8f145f88dbd06c0f5bda9ee3b073550d818a037098"
+        },
+        "log": {
+          "path": "commands/final-configure.log",
+          "sha256": "be88d467bf63988b20cdb02541c6589287402100749fe58c256b9232b1bdd03c"
+        },
+        "exit": {
+          "path": "commands/final-configure.exit",
+          "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+        }
+      }
+    },
+    {
+      "stem": "final-build",
+      "argv": [
+        "cmake",
+        "--build",
+        "/root/private_data/cscc-p2-final-submission-20261005-v1/clean-public/builds/final/build",
+        "-j",
+        "2"
+      ],
+      "cwd": "/root/private_data/cscc-p2-final-submission-20261005-v1/clean-public",
+      "returncode": 0,
+      "artifacts": {
+        "command": {
+          "path": "commands/final-build.command.json",
+          "sha256": "e7f109c0b178ae35e1c25b6ef8057e0a9d5a248fc41c57287571aa9b3eef73d0"
+        },
+        "log": {
+          "path": "commands/final-build.log",
+          "sha256": "c1a89f729617ce37df50ceba27ffbcea375448ad77a193cfc9f300c3264fb788"
+        },
+        "exit": {
+          "path": "commands/final-build.exit",
+          "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+        }
+      }
+    },
+    {
+      "stem": "correct-builtins",
+      "argv": [
+        "/root/private_data/cscc-p2-final-submission-20261005-v1/clean-public/builds/final/build/test_spmm",
+        "--correctness-only"
+      ],
+      "cwd": "/root/private_data/cscc-p2-final-submission-20261005-v1/clean-public",
+      "returncode": 0,
+      "artifacts": {
+        "command": {
+          "path": "commands/correct-builtins.command.json",
+          "sha256": "5a82ebacdc16d886343445d99223da3a16fa5936a41629fd0add68d6b6c935c2"
+        },
+        "log": {
+          "path": "commands/correct-builtins.log",
+          "sha256": "5387b206e61300c69dbf3e6a60e197bb41644e6f1382fb042924d63cfb480ea2"
+        },
+        "exit": {
+          "path": "commands/correct-builtins.exit",
+          "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+        }
+      }
+    },
+    {
+      "stem": "correct-file-00",
+      "argv": [
+        "/root/private_data/cscc-p2-final-submission-20261005-v1/clean-public/builds/final/build/test_spmm",
+        "--correctness-only",
+        "/root/private_data/cscc-problem2-20261003-113747/package/数据集/block_1024x1024x256_d25.bin"
+      ],
+      "cwd": "/root/private_data/cscc-p2-final-submission-20261005-v1/clean-public",
+      "returncode": 0,
+      "artifacts": {
+        "command": {
+          "path": "commands/correct-file-00.command.json",
+          "sha256": "691c197f1c9e615e9e7deb2ab33e9de4bfe6c18351c7f4f71b86df0462a8b970"
+        },
+        "log": {
+          "path": "commands/correct-file-00.log",
+          "sha256": "0d857ee4da7c74c37ec93bf046b216aa75d58960eb476a617b9c58328af4615b"
+        },
+        "exit": {
+          "path": "commands/correct-file-00.exit",
+          "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+        }
+      }
+    },
+    {
+      "stem": "correct-file-01",
+      "argv": [
+        "/root/private_data/cscc-p2-final-submission-20261005-v1/clean-public/builds/final/build/test_spmm",
+        "--correctness-only",
+        "/root/private_data/cscc-problem2-20261003-113747/package/数据集/extreme_2048x2048x512_d1pct.bin"
+      ],
+      "cwd": "/root/private_data/cscc-p2-final-submission-20261005-v1/clean-public",
+      "returncode": 0,
+      "artifacts": {
+        "command": {
+          "path": "commands/correct-file-01.command.json",
+          "sha256": "729002c263eab1159cc376fc0d7215e3af79f8272e2fd7677367fa8c05b84e18"
+        },
+        "log": {
+          "path": "commands/correct-file-01.log",
+          "sha256": "697fd00e26f4cb6f0bf1f96b0202e005ee9aa9e497a84d0436994d3e5e78a8b7"
+        },
+        "exit": {
+          "path": "commands/correct-file-01.exit",
+          "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+        }
+      }
+    },
+    {
+      "stem": "correct-file-02",
+      "argv": [
+        "/root/private_data/cscc-p2-final-submission-20261005-v1/clean-public/builds/final/build/test_spmm",
+        "--correctness-only",
+        "/root/private_data/cscc-problem2-20261003-113747/package/数据集/longtail_1024x1024x256_d5.bin"
+      ],
+      "cwd": "/root/private_data/cscc-p2-final-submission-20261005-v1/clean-public",
+      "returncode": 0,
+      "artifacts": {
+        "command": {
+          "path": "commands/correct-file-02.command.json",
+          "sha256": "4b4118b3b3fd83acd6573ddf847273d211023b3da6f253155b3a35d9748d5790"
+        },
+        "log": {
+          "path": "commands/correct-file-02.log",
+          "sha256": "36444cc587c90c7ea7f66d822efaf38b6cde8061148beb63a4df4ba0e2f362c4"
+        },
+        "exit": {
+          "path": "commands/correct-file-02.exit",
+          "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+        }
+      }
+    },
+    {
+      "stem": "correct-file-03",
+      "argv": [
+        "/root/private_data/cscc-p2-final-submission-20261005-v1/clean-public/builds/final/build/test_spmm",
+        "--correctness-only",
+        "/root/private_data/cscc-problem2-20261003-113747/package/数据集/misaligned_250x130x40_d30.bin"
+      ],
+      "cwd": "/root/private_data/cscc-p2-final-submission-20261005-v1/clean-public",
+      "returncode": 0,
+      "artifacts": {
+        "command": {
+          "path": "commands/correct-file-03.command.json",
+          "sha256": "0912b1837238c9e908685ef50bbaad8dd38c1112ec8ddd992ecbd2d8ce0fd676"
+        },
+        "log": {
+          "path": "commands/correct-file-03.log",
+          "sha256": "acec4cfedea2ef9393a22bd0e6d206c50348726c71e07721efdb8ac07c6fd848"
+        },
+        "exit": {
+          "path": "commands/correct-file-03.exit",
+          "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+        }
+      }
+    },
+    {
+      "stem": "correct-file-04",
+      "argv": [
+        "/root/private_data/cscc-p2-final-submission-20261005-v1/clean-public/builds/final/build/test_spmm",
+        "--correctness-only",
+        "/root/private_data/cscc-problem2-20261003-113747/package/数据集/uniform_1024x1024x256_d50.bin"
+      ],
+      "cwd": "/root/private_data/cscc-p2-final-submission-20261005-v1/clean-public",
+      "returncode": 0,
+      "artifacts": {
+        "command": {
+          "path": "commands/correct-file-04.command.json",
+          "sha256": "c201cd2b838993ee97ffc71b8a579d1b2fa2770706b7d7e8d81f2cfac07e4801"
+        },
+        "log": {
+          "path": "commands/correct-file-04.log",
+          "sha256": "7230489e35ed925c1546292748ada203798b2be1884d771a02e6ab7865e25666"
+        },
+        "exit": {
+          "path": "commands/correct-file-04.exit",
+          "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+        }
+      }
+    },
+    {
+      "stem": "correct-file-05",
+      "argv": [
+        "/root/private_data/cscc-p2-final-submission-20261005-v1/clean-public/builds/final/build/test_spmm",
+        "--correctness-only",
+        "/root/private_data/cscc-problem2-20261003-113747/package/数据集/uniform_2048x2048x512_d10.bin"
+      ],
+      "cwd": "/root/private_data/cscc-p2-final-submission-20261005-v1/clean-public",
+      "returncode": 0,
+      "artifacts": {
+        "command": {
+          "path": "commands/correct-file-05.command.json",
+          "sha256": "a222f6430fc508a965eb16ed5c23a939007605619a4c6a62d6c5f730ae66337b"
+        },
+        "log": {
+          "path": "commands/correct-file-05.log",
+          "sha256": "f72c230b72c7aa610b8e439ac5186e835b28dd4ba9194926f8a2b8e4a618c2fc"
+        },
+        "exit": {
+          "path": "commands/correct-file-05.exit",
+          "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+        }
+      }
+    },
+    {
+      "stem": "correct-file-06",
+      "argv": [
+        "/root/private_data/cscc-p2-final-submission-20261005-v1/clean-public/builds/final/build/test_spmm",
+        "--correctness-only",
+        "/root/private_data/cscc-problem2-20261003-113747/package/数据集/dynamic/frame_00.bin"
+      ],
+      "cwd": "/root/private_data/cscc-p2-final-submission-20261005-v1/clean-public",
+      "returncode": 0,
+      "artifacts": {
+        "command": {
+          "path": "commands/correct-file-06.command.json",
+          "sha256": "93e15675308d6fa2450711f926e8d6ba3b9c51324487e2bcbd67a5363119d76b"
+        },
+        "log": {
+          "path": "commands/correct-file-06.log",
+          "sha256": "93f983ebb7898e6b3af124f11387985eb6a97ac4d9fec95bf16b5b57cfbaf456"
+        },
+        "exit": {
+          "path": "commands/correct-file-06.exit",
+          "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+        }
+      }
+    },
+    {
+      "stem": "correct-file-07",
+      "argv": [
+        "/root/private_data/cscc-p2-final-submission-20261005-v1/clean-public/builds/final/build/test_spmm",
+        "--correctness-only",
+        "/root/private_data/cscc-problem2-20261003-113747/package/数据集/dynamic/frame_01.bin"
+      ],
+      "cwd": "/root/private_data/cscc-p2-final-submission-20261005-v1/clean-public",
+      "returncode": 0,
+      "artifacts": {
+        "command": {
+          "path": "commands/correct-file-07.command.json",
+          "sha256": "a08bf0f9274402ab3efcf1e38fff89c03c5132c843b318a30eedde25fa99715a"
+        },
+        "log": {
+          "path": "commands/correct-file-07.log",
+          "sha256": "ecbf9a1c0c1d32a181d05ac55fa9462d2ccd15405cde6b6c284a58b64f640404"
+        },
+        "exit": {
+          "path": "commands/correct-file-07.exit",
+          "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+        }
+      }
+    },
+    {
+      "stem": "correct-file-08",
+      "argv": [
+        "/root/private_data/cscc-p2-final-submission-20261005-v1/clean-public/builds/final/build/test_spmm",
+        "--correctness-only",
+        "/root/private_data/cscc-problem2-20261003-113747/package/数据集/dynamic/frame_02.bin"
+      ],
+      "cwd": "/root/private_data/cscc-p2-final-submission-20261005-v1/clean-public",
+      "returncode": 0,
+      "artifacts": {
+        "command": {
+          "path": "commands/correct-file-08.command.json",
+          "sha256": "4dbe095a2f398cf11721cd95974243329035519e1d05875fb32d2ece524ba6fc"
+        },
+        "log": {
+          "path": "commands/correct-file-08.log",
+          "sha256": "9f857f1c65cc7c1495a02ee3a9ef062e638f8f38fd9b80745021bd297932629d"
+        },
+        "exit": {
+          "path": "commands/correct-file-08.exit",
+          "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+        }
+      }
+    },
+    {
+      "stem": "correct-file-09",
+      "argv": [
+        "/root/private_data/cscc-p2-final-submission-20261005-v1/clean-public/builds/final/build/test_spmm",
+        "--correctness-only",
+        "/root/private_data/cscc-problem2-20261003-113747/package/数据集/dynamic/frame_03.bin"
+      ],
+      "cwd": "/root/private_data/cscc-p2-final-submission-20261005-v1/clean-public",
+      "returncode": 0,
+      "artifacts": {
+        "command": {
+          "path": "commands/correct-file-09.command.json",
+          "sha256": "9952e25566bd279bd494c4629b34a97753d043510ffab936eae90bdf502408e0"
+        },
+        "log": {
+          "path": "commands/correct-file-09.log",
+          "sha256": "7875688aa49d27a3359d0a1e32d8d1a3040882157f0a7555468fb83037c22d0c"
+        },
+        "exit": {
+          "path": "commands/correct-file-09.exit",
+          "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+        }
+      }
+    },
+    {
+      "stem": "correct-file-10",
+      "argv": [
+        "/root/private_data/cscc-p2-final-submission-20261005-v1/clean-public/builds/final/build/test_spmm",
+        "--correctness-only",
+        "/root/private_data/cscc-problem2-20261003-113747/package/数据集/dynamic/frame_04.bin"
+      ],
+      "cwd": "/root/private_data/cscc-p2-final-submission-20261005-v1/clean-public",
+      "returncode": 0,
+      "artifacts": {
+        "command": {
+          "path": "commands/correct-file-10.command.json",
+          "sha256": "e28fb6bfa4222b6e58ba55babe494598ab890c121ac6e691b7f560f626c5415e"
+        },
+        "log": {
+          "path": "commands/correct-file-10.log",
+          "sha256": "29e1b02271d490c4c35c3a418a1d64b099091fe813b3d7a3403e736d44523a6d"
+        },
+        "exit": {
+          "path": "commands/correct-file-10.exit",
+          "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+        }
+      }
+    },
+    {
+      "stem": "correct-file-11",
+      "argv": [
+        "/root/private_data/cscc-p2-final-submission-20261005-v1/clean-public/builds/final/build/test_spmm",
+        "--correctness-only",
+        "/root/private_data/cscc-problem2-20261003-113747/package/数据集/dynamic/frame_05.bin"
+      ],
+      "cwd": "/root/private_data/cscc-p2-final-submission-20261005-v1/clean-public",
+      "returncode": 0,
+      "artifacts": {
+        "command": {
+          "path": "commands/correct-file-11.command.json",
+          "sha256": "1e46ae0f9348f631a4badc222887d2a69673c87d22c4077a72a1f1d389596d49"
+        },
+        "log": {
+          "path": "commands/correct-file-11.log",
+          "sha256": "c12cb523ff289bb91016583a49bae8731449915833e5f2d6b14e834ab7e0627b"
+        },
+        "exit": {
+          "path": "commands/correct-file-11.exit",
+          "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+        }
+      }
+    },
+    {
+      "stem": "correct-file-12",
+      "argv": [
+        "/root/private_data/cscc-p2-final-submission-20261005-v1/clean-public/builds/final/build/test_spmm",
+        "--correctness-only",
+        "/root/private_data/cscc-problem2-20261003-113747/package/数据集/dynamic/frame_06.bin"
+      ],
+      "cwd": "/root/private_data/cscc-p2-final-submission-20261005-v1/clean-public",
+      "returncode": 0,
+      "artifacts": {
+        "command": {
+          "path": "commands/correct-file-12.command.json",
+          "sha256": "4bf30f063ebaeaeaaa83e8dd887530e9c0c5522e139c927a1d36f4a41ef50420"
+        },
+        "log": {
+          "path": "commands/correct-file-12.log",
+          "sha256": "2b333c7a42e2b067283702ac6ac7f013240d685eacb5d28e073cb59f6bb42817"
+        },
+        "exit": {
+          "path": "commands/correct-file-12.exit",
+          "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+        }
+      }
+    },
+    {
+      "stem": "correct-file-13",
+      "argv": [
+        "/root/private_data/cscc-p2-final-submission-20261005-v1/clean-public/builds/final/build/test_spmm",
+        "--correctness-only",
+        "/root/private_data/cscc-problem2-20261003-113747/package/数据集/dynamic/frame_07.bin"
+      ],
+      "cwd": "/root/private_data/cscc-p2-final-submission-20261005-v1/clean-public",
+      "returncode": 0,
+      "artifacts": {
+        "command": {
+          "path": "commands/correct-file-13.command.json",
+          "sha256": "0f811ed0844ed9cb10e71d9ea27a970b5790c20b32cc232f485b3992533e2bce"
+        },
+        "log": {
+          "path": "commands/correct-file-13.log",
+          "sha256": "f9957cd825a1a1c1498be12f4cf1d99bc445480b7eaf357df296548f4b467bce"
+        },
+        "exit": {
+          "path": "commands/correct-file-13.exit",
+          "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+        }
+      }
+    },
+    {
+      "stem": "bench-static-00",
+      "argv": [
+        "/root/private_data/cscc-p2-final-submission-20261005-v1/clean-public/builds/final/build/test_spmm",
+        "--bench",
+        "/root/private_data/cscc-problem2-20261003-113747/package/数据集/block_1024x1024x256_d25.bin",
+        "--iters",
+        "200"
+      ],
+      "cwd": "/root/private_data/cscc-p2-final-submission-20261005-v1/clean-public",
+      "returncode": 0,
+      "artifacts": {
+        "command": {
+          "path": "commands/bench-static-00.command.json",
+          "sha256": "99ed9eac3b3a13f1bc1769aa6e1f6b1a9db8cb13dfd25f0fa98d80717ea97906"
+        },
+        "log": {
+          "path": "commands/bench-static-00.log",
+          "sha256": "14b24179ddce681dc706200d5ac42fdfd11d1084deb553eaa9a657370cd33179"
+        },
+        "exit": {
+          "path": "commands/bench-static-00.exit",
+          "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+        }
+      }
+    },
+    {
+      "stem": "bench-static-01",
+      "argv": [
+        "/root/private_data/cscc-p2-final-submission-20261005-v1/clean-public/builds/final/build/test_spmm",
+        "--bench",
+        "/root/private_data/cscc-problem2-20261003-113747/package/数据集/extreme_2048x2048x512_d1pct.bin",
+        "--iters",
+        "200"
+      ],
+      "cwd": "/root/private_data/cscc-p2-final-submission-20261005-v1/clean-public",
+      "returncode": 0,
+      "artifacts": {
+        "command": {
+          "path": "commands/bench-static-01.command.json",
+          "sha256": "ddc03cffbad12ce1f09660ba2e7457228346a0807e4f69d59779f94cd47005be"
+        },
+        "log": {
+          "path": "commands/bench-static-01.log",
+          "sha256": "b65e42c5abff8ea25bb954738a8b20b22451ecd77250f8f16257a7a3f3ba82b9"
+        },
+        "exit": {
+          "path": "commands/bench-static-01.exit",
+          "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+        }
+      }
+    },
+    {
+      "stem": "bench-static-02",
+      "argv": [
+        "/root/private_data/cscc-p2-final-submission-20261005-v1/clean-public/builds/final/build/test_spmm",
+        "--bench",
+        "/root/private_data/cscc-problem2-20261003-113747/package/数据集/longtail_1024x1024x256_d5.bin",
+        "--iters",
+        "200"
+      ],
+      "cwd": "/root/private_data/cscc-p2-final-submission-20261005-v1/clean-public",
+      "returncode": 0,
+      "artifacts": {
+        "command": {
+          "path": "commands/bench-static-02.command.json",
+          "sha256": "e8e65a75faf1e2ec788c7d72b1de95d80756a95dcb09c8f26969bc3c68a826c3"
+        },
+        "log": {
+          "path": "commands/bench-static-02.log",
+          "sha256": "e224358cfe2e6e89b915b5a86ee6e2523bf08fc44d6427602c2538a7ac5d4f65"
+        },
+        "exit": {
+          "path": "commands/bench-static-02.exit",
+          "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+        }
+      }
+    },
+    {
+      "stem": "bench-static-03",
+      "argv": [
+        "/root/private_data/cscc-p2-final-submission-20261005-v1/clean-public/builds/final/build/test_spmm",
+        "--bench",
+        "/root/private_data/cscc-problem2-20261003-113747/package/数据集/misaligned_250x130x40_d30.bin",
+        "--iters",
+        "200"
+      ],
+      "cwd": "/root/private_data/cscc-p2-final-submission-20261005-v1/clean-public",
+      "returncode": 0,
+      "artifacts": {
+        "command": {
+          "path": "commands/bench-static-03.command.json",
+          "sha256": "296443a065dbea89fcca9517fb108b82f9456f5c5e9903390a22dbd75718b51a"
+        },
+        "log": {
+          "path": "commands/bench-static-03.log",
+          "sha256": "1b8a86a76024d5cfacbde87823702d243942e6cf0b15660a5e53639c5e3b97a0"
+        },
+        "exit": {
+          "path": "commands/bench-static-03.exit",
+          "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+        }
+      }
+    },
+    {
+      "stem": "bench-static-04",
+      "argv": [
+        "/root/private_data/cscc-p2-final-submission-20261005-v1/clean-public/builds/final/build/test_spmm",
+        "--bench",
+        "/root/private_data/cscc-problem2-20261003-113747/package/数据集/uniform_1024x1024x256_d50.bin",
+        "--iters",
+        "200"
+      ],
+      "cwd": "/root/private_data/cscc-p2-final-submission-20261005-v1/clean-public",
+      "returncode": 0,
+      "artifacts": {
+        "command": {
+          "path": "commands/bench-static-04.command.json",
+          "sha256": "abe12c608b0a71d543f86acc6ec7d2dcabe7489b9af4954f4ec92d000b0fbefc"
+        },
+        "log": {
+          "path": "commands/bench-static-04.log",
+          "sha256": "91a80f1c0d6180fd12a52631f38743253d6c09f0377f904449dae75f91279c1d"
+        },
+        "exit": {
+          "path": "commands/bench-static-04.exit",
+          "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+        }
+      }
+    },
+    {
+      "stem": "bench-static-05",
+      "argv": [
+        "/root/private_data/cscc-p2-final-submission-20261005-v1/clean-public/builds/final/build/test_spmm",
+        "--bench",
+        "/root/private_data/cscc-problem2-20261003-113747/package/数据集/uniform_2048x2048x512_d10.bin",
+        "--iters",
+        "200"
+      ],
+      "cwd": "/root/private_data/cscc-p2-final-submission-20261005-v1/clean-public",
+      "returncode": 0,
+      "artifacts": {
+        "command": {
+          "path": "commands/bench-static-05.command.json",
+          "sha256": "f9549cb3ece2adf12f9a1415a7949d9f854b2062df1faf966806d0f3f5e3192c"
+        },
+        "log": {
+          "path": "commands/bench-static-05.log",
+          "sha256": "1265c2b39157b4ee89e2542216526694169d47050bcd88f139cf3e470bbd2e6e"
+        },
+        "exit": {
+          "path": "commands/bench-static-05.exit",
+          "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+        }
+      }
+    }
+  ]
+}

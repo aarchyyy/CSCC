@@ -1,0 +1,20 @@
+VERSION current_control PANEL tuning16-gate LABEL final-r0 ITERS 200
+PASS checker_selftest: correct/global-tolerance accepted; wrong/NaN/Inf/unwritten/both-guards rejected
+DEVICE name=Z200SM_80 warpSize=64 seed=1397771597 atol=0.001 rtol=0.0001
+PASS case=ft01_n256_dense.bin M=1024 K=1024 N=256 nnz=524288 max_error=7.62939453e-06 tolerance=0.00195325708
+PASS case=ft02_n512_dense.bin M=1024 K=2048 N=512 nnz=209920 max_error=3.09944153e-06 tolerance=0.00154887528
+PASS case=ft03_n256_short.bin M=769 K=513 N=256 nnz=3845 max_error=1.1920929e-07 tolerance=0.00109046605
+PASS case=ft04_n512_short.bin M=1033 K=769 N=512 nnz=7231 max_error=1.1920929e-07 tolerance=0.00110869869
+PASS case=ft05_n768_dense.bin M=513 K=1031 N=768 nnz=88749 max_error=2.86102295e-06 tolerance=0.0015006928
+PASS case=ft06_n128_dense.bin M=593 K=773 N=128 nnz=107333 max_error=2.86102295e-06 tolerance=0.00148275099
+PASS case=ft07_n256_multitier.bin M=617 K=769 N=256 nnz=48781 max_error=1.90734863e-05 tolerance=0.00250123138
+PASS case=ft08_n63_dense.bin M=523 K=601 N=63 nnz=82111 max_error=1.66893005e-06 tolerance=0.00143867745
+PASS case=ft09_n257_multitier.bin M=643 K=641 N=257 nnz=49749 max_error=2.95639038e-05 tolerance=0.00239774628
+PASS case=ft10_n513_multitier.bin M=557 K=769 N=513 nnz=42723 max_error=2.19345093e-05 tolerance=0.00242022734
+PASS case=ft11_n777_isolated.bin M=145 K=389 N=777 nnz=16819 max_error=0.000123977661 tolerance=0.00392115936
+PASS case=ft12_n256_shared_r8.bin M=520 K=769 N=256 nnz=49920 max_error=1.66893005e-06 tolerance=0.00138013074
+PASS case=ft13_n512_shared_r8.bin M=776 K=1031 N=512 nnz=134248 max_error=3.81469727e-06 tolerance=0.00156985497
+PASS case=ft14_n512_prefix4_negative.bin M=776 K=1031 N=512 nnz=134248 max_error=3.81469727e-06 tolerance=0.00157022824
+PASS case=ft15_n384_shared_duplicates.bin M=257 K=389 N=384 nnz=41120 max_error=2.14576721e-06 tolerance=0.0014698626
+PASS case=ft16_n260_empty_short.bin M=73 K=43 N=260 nnz=273 max_error=5.96046448e-08 tolerance=0.00109026191
+VALIDATION_PASS static_cases=16 dynamic_frames=0 default_suite=0

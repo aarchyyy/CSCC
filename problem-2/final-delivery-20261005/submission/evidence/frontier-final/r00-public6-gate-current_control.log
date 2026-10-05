@@ -1,0 +1,10 @@
+VERSION current_control PANEL public6-gate LABEL final-r0 ITERS 200
+PASS checker_selftest: correct/global-tolerance accepted; wrong/NaN/Inf/unwritten/both-guards rejected
+DEVICE name=Z200SM_80 warpSize=64 seed=1397771597 atol=0.001 rtol=0.0001
+PASS case=block_1024x1024x256_d25.bin M=1024 K=1024 N=256 nnz=267520 max_error=4.76837158e-06 tolerance=0.00165421371
+PASS case=extreme_2048x2048x512_d1pct.bin M=2048 K=2048 N=512 nnz=41943 max_error=3.57627869e-07 tolerance=0.0012000401
+PASS case=longtail_1024x1024x256_d5.bin M=1024 K=1024 N=256 nnz=52428 max_error=8.10623169e-06 tolerance=0.00181499367
+PASS case=misaligned_250x130x40_d30.bin M=250 K=130 N=40 nnz=9750 max_error=4.76837158e-07 tolerance=0.00120781116
+PASS case=uniform_1024x1024x256_d50.bin M=1024 K=1024 N=256 nnz=524288 max_error=7.62939453e-06 tolerance=0.00187414761
+PASS case=uniform_2048x2048x512_d10.bin M=2048 K=2048 N=512 nnz=419430 max_error=3.81469727e-06 tolerance=0.00158835769
+VALIDATION_PASS static_cases=6 dynamic_frames=0 default_suite=0

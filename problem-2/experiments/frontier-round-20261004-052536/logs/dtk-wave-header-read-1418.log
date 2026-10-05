@@ -1,0 +1,208 @@
+** WARNING: connection is not using a post-quantum key exchange algorithm.
+** This session may be vulnerable to "store now, decrypt later" attacks.
+** The server may need to be upgraded. See https://openssh.com/pq.html
+[DCU] pod: baseline-858b58dd9b-vl4dj
+HEADER /opt/dtk-25.04/include/hip/amd_detail/amd_warp_functions.h SHA256 c181b96b9c016486c5bdc3b8161ac22cea677601a2d14f253c3eb06fb68b0418
+28:__device__
+29:inline
+30:int __all(int predicate) {
+31:    return __ockl_wfall_i32(predicate);
+32:}
+33:
+34:__device__
+35:inline
+36:int __any(int predicate) {
+37:    return __ockl_wfany_i32(predicate);
+129:}
+130:
+131:static constexpr int warpSize = __AMDGCN_WAVEFRONT_SIZE;
+132:
+133:__device__
+134:inline
+135:int __shfl(int var, int src_lane, int width = warpSize) {
+136:    int self = __lane_id();
+137:    int index = (src_lane & (width - 1)) + (self & ~(width-1));
+138:    return __builtin_amdgcn_ds_bpermute(index<<2, var);
+133:__device__
+134:inline
+135:int __shfl(int var, int src_lane, int width = warpSize) {
+136:    int self = __lane_id();
+137:    int index = (src_lane & (width - 1)) + (self & ~(width-1));
+138:    return __builtin_amdgcn_ds_bpermute(index<<2, var);
+139:}
+140:__device__
+141:inline
+142:short __shfl(short var, int src_lane, int width = warpSize) {
+140:__device__
+141:inline
+142:short __shfl(short var, int src_lane, int width = warpSize) {
+143:    int i = __shfl(static_cast<int>(var), src_lane, width);
+144:    return static_cast<short>(i);
+145:}
+146:__device__
+147:inline
+148:unsigned short __shfl(unsigned short var, int src_lane, int width = warpSize) {
+149:    union { short s; unsigned short us; } tmp;
+141:inline
+142:short __shfl(short var, int src_lane, int width = warpSize) {
+143:    int i = __shfl(static_cast<int>(var), src_lane, width);
+144:    return static_cast<short>(i);
+145:}
+146:__device__
+147:inline
+148:unsigned short __shfl(unsigned short var, int src_lane, int width = warpSize) {
+149:    union { short s; unsigned short us; } tmp;
+150:    tmp.us = var;
+146:__device__
+147:inline
+148:unsigned short __shfl(unsigned short var, int src_lane, int width = warpSize) {
+149:    union { short s; unsigned short us; } tmp;
+150:    tmp.us = var;
+151:    tmp.s = __shfl(tmp.s, src_lane, width);
+152:    return tmp.us;
+153:}
+154:__device__
+155:inline
+149:    union { short s; unsigned short us; } tmp;
+150:    tmp.us = var;
+151:    tmp.s = __shfl(tmp.s, src_lane, width);
+152:    return tmp.us;
+153:}
+154:__device__
+155:inline
+156:unsigned int __shfl(unsigned int var, int src_lane, int width = warpSize) {
+157:     union { int i; unsigned u; float f; } tmp; tmp.u = var;
+158:    tmp.i = __shfl(tmp.i, src_lane, width);
+154:__device__
+155:inline
+156:unsigned int __shfl(unsigned int var, int src_lane, int width = warpSize) {
+157:     union { int i; unsigned u; float f; } tmp; tmp.u = var;
+158:    tmp.i = __shfl(tmp.i, src_lane, width);
+159:    return tmp.u;
+160:}
+161:__device__
+162:inline
+163:float __shfl(float var, int src_lane, int width = warpSize) {
+156:unsigned int __shfl(unsigned int var, int src_lane, int width = warpSize) {
+157:     union { int i; unsigned u; float f; } tmp; tmp.u = var;
+158:    tmp.i = __shfl(tmp.i, src_lane, width);
+159:    return tmp.u;
+160:}
+161:__device__
+162:inline
+163:float __shfl(float var, int src_lane, int width = warpSize) {
+164:    union { int i; unsigned u; float f; } tmp; tmp.f = var;
+165:    tmp.i = __shfl(tmp.i, src_lane, width);
+161:__device__
+162:inline
+163:float __shfl(float var, int src_lane, int width = warpSize) {
+164:    union { int i; unsigned u; float f; } tmp; tmp.f = var;
+165:    tmp.i = __shfl(tmp.i, src_lane, width);
+166:    return tmp.f;
+167:}
+168:__device__
+169:inline
+170:double __shfl(double var, int src_lane, int width = warpSize) {
+163:float __shfl(float var, int src_lane, int width = warpSize) {
+164:    union { int i; unsigned u; float f; } tmp; tmp.f = var;
+165:    tmp.i = __shfl(tmp.i, src_lane, width);
+166:    return tmp.f;
+167:}
+168:__device__
+169:inline
+170:double __shfl(double var, int src_lane, int width = warpSize) {
+171:    static_assert(sizeof(double) == 2 * sizeof(int), "");
+172:    static_assert(sizeof(double) == sizeof(uint64_t), "");
+168:__device__
+169:inline
+170:double __shfl(double var, int src_lane, int width = warpSize) {
+171:    static_assert(sizeof(double) == 2 * sizeof(int), "");
+172:    static_assert(sizeof(double) == sizeof(uint64_t), "");
+173:
+174:    int tmp[2]; __builtin_memcpy(tmp, &var, sizeof(tmp));
+175:    tmp[0] = __shfl(tmp[0], src_lane, width);
+176:    tmp[1] = __shfl(tmp[1], src_lane, width);
+177:
+HEADER /opt/dtk-25.04/include/hip/amd_detail/amd_warp_sync_functions.h SHA256 863dcd2aa100a4cdc469f9011faa548ee133218b6ca4ddd17a9b2ae7a4cd5d8f
+194:      "long long, float or double.");
+195:  T first = __hip_readfirstlane(value);
+196:  if (__all(first == value)) {
+197:    *pred = true;
+198:    return __activemask();
+199:  } else {
+200:    *pred = false;
+201:    return 0;
+202:  }
+203:}
+220:__device__ inline
+221:T __shfl_sync(MaskT mask, T var, int srcLane,
+222:              int width = __AMDGCN_WAVEFRONT_SIZE) {
+223:  static_assert(
+224:      __hip_internal::is_integral<MaskT>::value && sizeof(MaskT) == 8,
+225:      "The mask must be a 64-bit integer. "
+226:      "Implicitly promoting a smaller integer is almost always an error.");
+227:  __hip_check_mask(mask);
+228:  return __shfl(var, srcLane, width);
+229:}
+226:      "Implicitly promoting a smaller integer is almost always an error.");
+227:  __hip_check_mask(mask);
+228:  return __shfl(var, srcLane, width);
+229:}
+230:
+231:template <typename MaskT, typename T>
+232:__device__ inline
+233:T __shfl_up_sync(MaskT mask, T var, unsigned int delta,
+234:                                   int width = __AMDGCN_WAVEFRONT_SIZE) {
+235:  static_assert(
+232:__device__ inline
+233:T __shfl_up_sync(MaskT mask, T var, unsigned int delta,
+234:                                   int width = __AMDGCN_WAVEFRONT_SIZE) {
+235:  static_assert(
+236:      __hip_internal::is_integral<MaskT>::value && sizeof(MaskT) == 8,
+237:      "The mask must be a 64-bit integer. "
+238:      "Implicitly promoting a smaller integer is almost always an error.");
+239:  __hip_check_mask(mask);
+240:  return __shfl_up(var, delta, width);
+241:}
+244:__device__ inline
+245:T __shfl_down_sync(MaskT mask, T var, unsigned int delta,
+246:                                     int width = __AMDGCN_WAVEFRONT_SIZE) {
+247:  static_assert(
+248:      __hip_internal::is_integral<MaskT>::value && sizeof(MaskT) == 8,
+249:      "The mask must be a 64-bit integer. "
+250:      "Implicitly promoting a smaller integer is almost always an error.");
+251:  __hip_check_mask(mask);
+252:  return __shfl_down(var, delta, width);
+253:}
+256:__device__ inline
+257:T __shfl_xor_sync(MaskT mask, T var, int laneMask,
+258:                                    int width = __AMDGCN_WAVEFRONT_SIZE) {
+259:  static_assert(
+260:      __hip_internal::is_integral<MaskT>::value && sizeof(MaskT) == 8,
+261:      "The mask must be a 64-bit integer. "
+262:      "Implicitly promoting a smaller integer is almost always an error.");
+263:  __hip_check_mask(mask);
+264:  return __shfl_xor(var, laneMask, width);
+265:}
+HEADER /opt/dtk-25.04/include/hip/hip_runtime.h SHA256 49118193a937e79ae4cafa618d8bbe191c2f12bab940b9202a49491ac39fab8a
+38:#define HIP_INCLUDE_HIP_HIP_RUNTIME_H
+39:
+40:#if __HIP_DEVICE_COMPILE__ && !__GFX7__ && !__GFX8__ && !__GFX9__ && __AMDGCN_WAVEFRONT_SIZE == 64
+41:#error HIP is not supported on the specified GPU ARCH with wavefront size 64
+42:#endif
+43:
+44:#if !defined(__HIPCC_RTC__)
+45:// Some standard header files, these are included by hc.hpp and so want to make them avail on both
+46:// paths to provide a consistent include env and avoid "missing symbol" errors that only appears
+47:// on NVCC path:
+HEADER /opt/dtk-25.04/include/hip/nvidia_detail/nvidia_hip_runtime_api.h SHA256 2ccf4bc97cdccdb3a97bae86f8d3bf94b6ca30adc2672d929014ec7ab8adbe76
+553:
+554:#if CUDA_VERSION >= CUDA_9000
+555:#define __shfl(...)      __shfl_sync(0xffffffff, __VA_ARGS__)
+556:#define __shfl_up(...)   __shfl_up_sync(0xffffffff, __VA_ARGS__)
+557:#define __shfl_down(...) __shfl_down_sync(0xffffffff, __VA_ARGS__)
+558:#define __shfl_xor(...)  __shfl_xor_sync(0xffffffff, __VA_ARGS__)
+559:#endif // CUDA_VERSION >= CUDA_9000
+560:
+561:inline static hipError_t hipCUDAErrorTohipError(cudaError_t cuError) {
+562:    switch (cuError) {

@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "experiment": "contiguous_rows_per_CTA_OFAT_rows16_supplement",
+  "parent_manifest": "rows-contiguous-manifest.json",
+  "parent_manifest_sha256": "5eabd1e6bcab7e789295bf92a1935a7f35be70078a6167b7b6995fd98e7e2270",
+  "control_file": "current_control.hip",
+  "control_sha256": "55363c42e20443d10f9149dcfa4ae9ca79e28146dcd4e721db1bb4cfdd1b64a0",
+  "single_change": "Exactly one source line: constexpr int Rows = 8 becomes Rows = 16; replacing it back recovers byte-for-byte current_control.",
+  "scope": "Global Rows affects all four existing kernel paths and all four launch locations.",
+  "candidate": {
+    "version": "rows16_contiguous",
+    "source": "rows16_contiguous.hip",
+    "sha256": "279f3d9c0549b044f7c1bd29d788f4c5228fc766e4527c644d255320baac727b",
+    "diff": "rows16_contiguous.diff",
+    "diff_sha256": "dd6434e80d80a941b0e7573e71a41776191e044bc01e02699e6dc2f7db11d5d8",
+    "changed_line": 15,
+    "Rows": 16,
+    "threads_per_CTA": 512,
+    "nominal_waves64_per_full_CTA": 8,
+    "row_grid": "ceil(M/16)",
+    "column_grid_unchanged": true
+  },
+  "protected_source_and_protocol_SHA256_unchanged": {
+    "problem-2/experiments/frontier-round-20261004-052536/candidates/current_control.hip": "55363c42e20443d10f9149dcfa4ae9ca79e28146dcd4e721db1bb4cfdd1b64a0",
+    "problem-2/experiments/frontier-round-20261004-052536/candidates/rows-contiguous-manifest.json": "5eabd1e6bcab7e789295bf92a1935a7f35be70078a6167b7b6995fd98e7e2270",
+    "problem-2/第二题/测试代码/solution_template.hip": "55363c42e20443d10f9149dcfa4ae9ca79e28146dcd4e721db1bb4cfdd1b64a0",
+    "problem-2/experiments/frontier-round-20261004-052536/protocol.json": "9546b01d7085012ded5e4ba44532b6d13883254a2d085c89165628214e7caea0"
+  },
+  "GPU_run": false,
+  "status": "source_prepared_static_review_only_uncompiled_unmeasured",
+  "dependency_review": {
+    "row_mapping_lines": [
+      23,
+      62,
+      138,
+      194
+    ],
+    "row_grid_lines": [
+      233,
+      242,
+      251,
+      263
+    ],
+    "block_dimension_lines": [
+      235,
+      244,
+      253,
+      265
+    ],
+    "no_fixed_eight_row_array_LDS_or_block_barrier": true,
+    "literal_8_remaining": "Regs8 and Group*8 refer to column/register coverage; untouched.",
+    "width32_shuffle_groups": "Each row remains a full 32-lane x group, including cooperative output tails. Row validity preserves begin=end=0 for padded cooperative rows.",
+    "wave_pairing": "Rows16 remains even: each physical wave64 still pairs the same adjacent two logical 32-lane rows; eight such waves are grouped into one CTA rather than four.",
+    "row_partition_enumeration": "For every M=1..1029, block.x*16+threadIdx.y covers each valid row exactly once. No GPU used.",
+    "launch_resource_boundary": "512 threads is the requested block geometry; actual kernel launch limits, compiler resources and execution have not yet been checked.",
+    "unchanged": [
+      "Group=32",
+      "column tile128 vector4 and tile256 dual4/coop",
+      "Regs2/Regs8 counts",
+      "dispatch/alignment/N and row guards",
+      "CSR preload depths and original per-output p accumulation order",
+      "no sorting/allocation/LDS/cross-call state",
+      "single kernel and caller stream"
+    ]
+  },
+  "hypothesis": "A response point for larger contiguous-row CTA aggregation: halves row-block count when M is a multiple of16 and schedules16 adjacent rows together. It may change CTA scheduling cost/locality; no dynamic occupancy or bandwidth improvement is inferred.",
+  "risks": [
+    "Small M has fewer independent CTAs and can lose device parallelism; final row CTA may contain more inactive rows.",
+    "Long or skewed rows can retain a larger CTA and resources while neighboring rows finish, potentially worsening tails.",
+    "A 512-thread CTA needs more aggregate resources per block; register allocation/residency can restrict launch or performance even though source arithmetic is unchanged.",
+    "Different scheduling/cache locality can affect uniform/block/dense patterns differently; same logical B requests do not prove physical traffic reduction.",
+    "Global Rows16 changes narrow vector4, Regs2 and wide scalar cooperative paths as well as wide aligned dual4; no unconditional composition from one favorable panel."
+  ],
+  "validation_needed": [
+    "Exact original CMake flags and source SHA for control/candidate, all numerical/finite/guard/offset/stream/dynamic gates",
+    "Public and tuning paired screening with small M, N40, isolated/multitier long rows and structured shared groups retained",
+    "Extract actual timed precision_bench ELF for resources/static ISA; do not treat static counts as dynamic measurements",
+    "Only after candidate+guards+timing plan freeze, independent holdout per the existing protocol; no holdout tuning"
+  ],
+  "note": "Rows4/2/16 are candidates only. This supplement does not edit the existing Rows4/2 manifest or frozen protocol."
+}

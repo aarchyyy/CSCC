@@ -1,4 +1,8 @@
-# 第二题交接：深度轮已换版，保留p4回滚
+# 第二题交接：最终冻结正式组合
+
+2026-10-05最终结论：正式source仍55363c42…，不晋升frontier长行候选。q01六pair×200公开0.996460054×、新留出1.066650198×，收益集中于孤立长行2.349146×；补充六轮两empty持续退化+5.81%/+5.24%。全部正确性通过，233冻结文件/173triplet/13176原值独立核验。最终提交副本在原DCU干净构建18/18，实际test_spmm ELF和flags与冻结正式control相同。此次未改正式source或另外19保护文件。
+
+交付入口 `final-delivery-20261005/submission/README.md`、`submission/report.pdf`、`study/模拟答辩.md`、`study/学习路径.md`；可提交ZIP在 `交付包/problem-2-final-20261005.zip`。最终研究判断见 `experiments/frontier-round-20261004-052536/RESULTS.md`、`decision.json`、`acceptance-review-independent.md`。当前已冻结，不继续调已暴露留出；若另开研究，使用新副本与新留出。下文是之前正式晋升的历史完整交接，仍用于解释正式实现和p4回滚。
 
 2026-10-04。当前正式 `第二题/测试代码/solution_template.hip` 已原样替换为 `composite_r2p4_dual4_coop`，SHA **55363c42e20443d10f9149dcfa4ae9ca79e28146dcd4e721db1bb4cfdd1b64a0**。本地best、冻结候选和真实DCU编译source相同。CMake SHA **16854971592e6722b1649be6b0289bb1d16dc45b116767b82a87d232ab62bd1a** 未改，另外19个保护文件不变。没有切分支、cherry-pick或合并vllm-test。
 

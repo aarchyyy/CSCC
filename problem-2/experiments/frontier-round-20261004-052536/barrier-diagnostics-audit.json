@@ -1,0 +1,394 @@
+{
+  "schema_version": 1,
+  "audit": "barrier_diagnostics_actual_binary_independent_audit",
+  "created_UTC": "2026-10-04T14:35:28.809857+00:00",
+  "audit_script_sha256": "a513cddeb710931d44faa99a40556a084efdf5e21311d5f42ff9dd89ddc22d07",
+  "scope": {
+    "local_only": true,
+    "known_diagnostic_not_holdout": true,
+    "GPU_remote_calls": 0,
+    "performance_log_access": false,
+    "generator_import_or_execution": false,
+    "all_original_inputs_unchanged": true
+  },
+  "input_sha256": {
+    "barrier-diagnostics/bd_empty_n259.bin": "352d45b87b3877e1ad8bf31d9e046424e428a38e6bb4a542c24df42e0ae3852d",
+    "barrier-diagnostics/bd_empty_n513.bin": "12fcbf3dc90e51a72f110b25467b6fafc6d90d0c95cbc2af65bd412c61200045",
+    "barrier-diagnostics/bd_mixed_n259.bin": "8af6d7553840df3dc60992e38a52d571315a441dab1339ddec55ac3a341feac8",
+    "barrier-diagnostics/bd_mixed_n513.bin": "589f4a7d5d793816f5302d0af693aeea0ea0f6bfffd4ca50ffb0d8d0274b8e22",
+    "barrier-diagnostics/manifest.json": "59e2045143fe70a9b7bb86ed046e65667fa0c288d1a01a90b090ecc7a2a3d376",
+    "barrier-diagnostics/sha256-manifest.json": "1d5ba238b69b042c549194f791cebb166255c27c1cd96696f863ced9668018b9",
+    "barrier-diagnostics/spec.json": "6e79f65561c2dab408a398ef72bbfaacd29d5a43437cafbbca01022ffbc52b3d",
+    "scripts/generate_barrier_diagnostics.py": "3783616b87cf31207c9c48a33954885947a5fa252e2fbba9183d7ba812016b36",
+    "scripts/generate_frontier_data.py": "0d4fd7ba55dc1e11b9582016e6c0f1380934b8c96776cadc733f399dcb7b249b",
+    "scripts/data_common.py": "2357fce7e108e34bab8baedefde94f17287bc47ec0bd51971d8d70fffead7951"
+  },
+  "cases": [
+    {
+      "id": "bd_mixed_n259",
+      "file": "barrier-diagnostics/bd_mixed_n259.bin",
+      "sha256": "8af6d7553840df3dc60992e38a52d571315a441dab1339ddec55ac3a341feac8",
+      "bytes": 49900,
+      "shape": [
+        145,
+        43,
+        259
+      ],
+      "nnz": 591,
+      "actual_CSR_bounds_length_finite": "PASS",
+      "component_sha256": {
+        "rp": "60f7b11adfb6ef5a871282440a02ea968467f4bdcfeada706f4d2025bd52f599",
+        "ci": "14825a81f8c32ac2e7fe0a9aeb7804e74577a9d51a9486f79ecd2919489fb57a",
+        "val": "5df4d46bb1893fe45b02f6580315cbe0ed4c56451e1028f36f25a015dd792368",
+        "B": "a7193691b9b16e11f73d8c6e3a2aed510203c6d28aa6584198861eccb4635ace"
+      },
+      "row_degree_counts": {
+        "0": 21,
+        "1": 21,
+        "2": 21,
+        "3": 21,
+        "5": 21,
+        "7": 20,
+        "11": 20
+      },
+      "max_degree": 11,
+      "empty_rows": 21,
+      "duplicate_column_rows": 0,
+      "unsorted_column_rows": 92,
+      "distinct_nonempty_weight_sequences": 124,
+      "nonempty_row_count": 124,
+      "all_nonempty_weights_finite_and_nonzero": true,
+      "all_B_finite": true,
+      "manifest_reference_spots_recomputed": [
+        {
+          "row": 0,
+          "column": 0,
+          "independent_double_reference": 0,
+          "matches_manifest": true
+        },
+        {
+          "row": 0,
+          "column": 258,
+          "independent_double_reference": 0,
+          "matches_manifest": true
+        },
+        {
+          "row": 6,
+          "column": 0,
+          "independent_double_reference": -0.14961463989891885,
+          "matches_manifest": true
+        },
+        {
+          "row": 6,
+          "column": 258,
+          "independent_double_reference": 0.5341537907912169,
+          "matches_manifest": true
+        },
+        {
+          "row": 7,
+          "column": 0,
+          "independent_double_reference": 0,
+          "matches_manifest": true
+        },
+        {
+          "row": 7,
+          "column": 258,
+          "independent_double_reference": 0,
+          "matches_manifest": true
+        },
+        {
+          "row": 144,
+          "column": 0,
+          "independent_double_reference": 0.08012817866972602,
+          "matches_manifest": true
+        },
+        {
+          "row": 144,
+          "column": 258,
+          "independent_double_reference": -0.10853991672699675,
+          "matches_manifest": true
+        }
+      ],
+      "logical_read_bytes_not_HBM": 612276,
+      "ideal_distinct_B_row_bytes_not_HBM": 44548,
+      "effective_flops": 306138,
+      "known_diagnostic_not_holdout": true
+    },
+    {
+      "id": "bd_mixed_n513",
+      "file": "barrier-diagnostics/bd_mixed_n513.bin",
+      "sha256": "589f4a7d5d793816f5302d0af693aeea0ea0f6bfffd4ca50ffb0d8d0274b8e22",
+      "bytes": 93588,
+      "shape": [
+        145,
+        43,
+        513
+      ],
+      "nnz": 591,
+      "actual_CSR_bounds_length_finite": "PASS",
+      "component_sha256": {
+        "rp": "60f7b11adfb6ef5a871282440a02ea968467f4bdcfeada706f4d2025bd52f599",
+        "ci": "14825a81f8c32ac2e7fe0a9aeb7804e74577a9d51a9486f79ecd2919489fb57a",
+        "val": "5df4d46bb1893fe45b02f6580315cbe0ed4c56451e1028f36f25a015dd792368",
+        "B": "cc87b61673b0837cba399a78f1e59124b2edd781f2f3cf0141baf54ba795f1e7"
+      },
+      "row_degree_counts": {
+        "0": 21,
+        "1": 21,
+        "2": 21,
+        "3": 21,
+        "5": 21,
+        "7": 20,
+        "11": 20
+      },
+      "max_degree": 11,
+      "empty_rows": 21,
+      "duplicate_column_rows": 0,
+      "unsorted_column_rows": 92,
+      "distinct_nonempty_weight_sequences": 124,
+      "nonempty_row_count": 124,
+      "all_nonempty_weights_finite_and_nonzero": true,
+      "all_B_finite": true,
+      "manifest_reference_spots_recomputed": [
+        {
+          "row": 0,
+          "column": 0,
+          "independent_double_reference": 0,
+          "matches_manifest": true
+        },
+        {
+          "row": 0,
+          "column": 512,
+          "independent_double_reference": 0,
+          "matches_manifest": true
+        },
+        {
+          "row": 6,
+          "column": 0,
+          "independent_double_reference": -0.14961463989891885,
+          "matches_manifest": true
+        },
+        {
+          "row": 6,
+          "column": 512,
+          "independent_double_reference": -0.04023444419611588,
+          "matches_manifest": true
+        },
+        {
+          "row": 7,
+          "column": 0,
+          "independent_double_reference": 0,
+          "matches_manifest": true
+        },
+        {
+          "row": 7,
+          "column": 512,
+          "independent_double_reference": 0,
+          "matches_manifest": true
+        },
+        {
+          "row": 144,
+          "column": 0,
+          "independent_double_reference": 0.08012817866972602,
+          "matches_manifest": true
+        },
+        {
+          "row": 144,
+          "column": 512,
+          "independent_double_reference": -0.06033259774388336,
+          "matches_manifest": true
+        }
+      ],
+      "logical_read_bytes_not_HBM": 1212732,
+      "ideal_distinct_B_row_bytes_not_HBM": 88236,
+      "effective_flops": 606366,
+      "known_diagnostic_not_holdout": true
+    },
+    {
+      "id": "bd_empty_n259",
+      "file": "barrier-diagnostics/bd_empty_n259.bin",
+      "sha256": "352d45b87b3877e1ad8bf31d9e046424e428a38e6bb4a542c24df42e0ae3852d",
+      "bytes": 45172,
+      "shape": [
+        145,
+        43,
+        259
+      ],
+      "nnz": 0,
+      "actual_CSR_bounds_length_finite": "PASS",
+      "component_sha256": {
+        "rp": "62ec1707572ac5078d31a687a5d23de0c6d2a58d3462efb7039957548a7986cc",
+        "ci": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "val": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "B": "bf05ea51acaeb26629e1fd8ee417868a12a3c339f1d082f59f518e440fa37256"
+      },
+      "row_degree_counts": {
+        "0": 145
+      },
+      "max_degree": 0,
+      "empty_rows": 145,
+      "duplicate_column_rows": 0,
+      "unsorted_column_rows": 0,
+      "distinct_nonempty_weight_sequences": 0,
+      "nonempty_row_count": 0,
+      "all_nonempty_weights_finite_and_nonzero": true,
+      "all_B_finite": true,
+      "manifest_reference_spots_recomputed": [
+        {
+          "row": 0,
+          "column": 0,
+          "independent_double_reference": 0,
+          "matches_manifest": true
+        },
+        {
+          "row": 0,
+          "column": 258,
+          "independent_double_reference": 0,
+          "matches_manifest": true
+        },
+        {
+          "row": 7,
+          "column": 0,
+          "independent_double_reference": 0,
+          "matches_manifest": true
+        },
+        {
+          "row": 7,
+          "column": 258,
+          "independent_double_reference": 0,
+          "matches_manifest": true
+        },
+        {
+          "row": 144,
+          "column": 0,
+          "independent_double_reference": 0,
+          "matches_manifest": true
+        },
+        {
+          "row": 144,
+          "column": 258,
+          "independent_double_reference": 0,
+          "matches_manifest": true
+        }
+      ],
+      "logical_read_bytes_not_HBM": 0,
+      "ideal_distinct_B_row_bytes_not_HBM": 0,
+      "effective_flops": 0,
+      "known_diagnostic_not_holdout": true
+    },
+    {
+      "id": "bd_empty_n513",
+      "file": "barrier-diagnostics/bd_empty_n513.bin",
+      "sha256": "12fcbf3dc90e51a72f110b25467b6fafc6d90d0c95cbc2af65bd412c61200045",
+      "bytes": 88860,
+      "shape": [
+        145,
+        43,
+        513
+      ],
+      "nnz": 0,
+      "actual_CSR_bounds_length_finite": "PASS",
+      "component_sha256": {
+        "rp": "62ec1707572ac5078d31a687a5d23de0c6d2a58d3462efb7039957548a7986cc",
+        "ci": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "val": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "B": "8e63042d045a12a3e3ab3ac30ac1ddd93f7fdfa7ab290db6e4526e1b088df412"
+      },
+      "row_degree_counts": {
+        "0": 145
+      },
+      "max_degree": 0,
+      "empty_rows": 145,
+      "duplicate_column_rows": 0,
+      "unsorted_column_rows": 0,
+      "distinct_nonempty_weight_sequences": 0,
+      "nonempty_row_count": 0,
+      "all_nonempty_weights_finite_and_nonzero": true,
+      "all_B_finite": true,
+      "manifest_reference_spots_recomputed": [
+        {
+          "row": 0,
+          "column": 0,
+          "independent_double_reference": 0,
+          "matches_manifest": true
+        },
+        {
+          "row": 0,
+          "column": 512,
+          "independent_double_reference": 0,
+          "matches_manifest": true
+        },
+        {
+          "row": 7,
+          "column": 0,
+          "independent_double_reference": 0,
+          "matches_manifest": true
+        },
+        {
+          "row": 7,
+          "column": 512,
+          "independent_double_reference": 0,
+          "matches_manifest": true
+        },
+        {
+          "row": 144,
+          "column": 0,
+          "independent_double_reference": 0,
+          "matches_manifest": true
+        },
+        {
+          "row": 144,
+          "column": 512,
+          "independent_double_reference": 0,
+          "matches_manifest": true
+        }
+      ],
+      "logical_read_bytes_not_HBM": 0,
+      "ideal_distinct_B_row_bytes_not_HBM": 0,
+      "effective_flops": 0,
+      "known_diagnostic_not_holdout": true
+    }
+  ],
+  "matched_pairs": [
+    {
+      "pattern": "mixed",
+      "ids": [
+        "bd_mixed_n259",
+        "bd_mixed_n513"
+      ],
+      "rp_bytes_equal": true,
+      "ci_bytes_equal": true,
+      "weight_bytes_equal": true,
+      "B_common_columns_per_actual_row_byte_equal": true,
+      "B_rows_checked": 43,
+      "B_prefix_columns": 259,
+      "boundary": "Row-major common columns must be compared per K row, not as a single flat-prefix buffer; row strides differ259 vs513."
+    },
+    {
+      "pattern": "empty",
+      "ids": [
+        "bd_empty_n259",
+        "bd_empty_n513"
+      ],
+      "rp_bytes_equal": true,
+      "ci_bytes_equal": true,
+      "weight_bytes_equal": true,
+      "B_common_columns_per_actual_row_byte_equal": true,
+      "B_rows_checked": 43,
+      "B_prefix_columns": 259,
+      "boundary": "Row-major common columns must be compared per K row, not as a single flat-prefix buffer; row strides differ259 vs513."
+    }
+  ],
+  "generator_review": {
+    "spec_seed_bases": "mixed1104046301,empty1104046302",
+    "dense_common_wide_generated_once_then_rowwise_column_prefix": "Verified actual bytes; source uses43x513 StableRNG(dense_seed) array then per-row subset forN259.",
+    "uniform_role_seeds_boundary": "Generic generate_csr uses main seed interleaving columns/weights; uniform degree0 produces no CI/weight items, so separate columns_seed/values_seed fields are not effective inputs for empty CSR.",
+    "platform_boundary": "write_case little_endian_bytes mutates arrays on a big-endian host; actual supplied data parsed little-endian and pairs verified here. No big-endian reproduction claim."
+  },
+  "interpretation_limits": [
+    "Known diagnostic rows have degree0 or<=11 and cannot enter numeric long staging threshold1024. This is data/safety evidence only, no GPU correctness or timing claim.",
+    "N259 vs513 changes output size, grid/column tiles and B row stride. Equal CSR and per-row B prefix do not isolate CTA barrier cost alone.",
+    "These four cases are exposed diagnostic data and must not be called an independent holdout or used to replace frozen primary/secondary qualification.",
+    "All bytes labelled logical or ideal distinct-row quantities are mathematical counts, not measured HBM traffic."
+  ]
+}

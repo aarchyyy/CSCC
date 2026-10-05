@@ -1,0 +1,33 @@
+{
+  "id": "r06-known-barrier4-current_control",
+  "version": "current_control",
+  "panel": "known-barrier4",
+  "kind": "precision",
+  "round": 6,
+  "command": [
+    "/CPU_ONLY_FRONTIER_FIXTURE/versions/current_control/precision_bench-build/precision_bench",
+    "200",
+    "/CPU_ONLY_FRONTIER_FIXTURE/barrier-diagnostics/bd_empty_n259.bin",
+    "/CPU_ONLY_FRONTIER_FIXTURE/barrier-diagnostics/bd_empty_n513.bin",
+    "/CPU_ONLY_FRONTIER_FIXTURE/barrier-diagnostics/bd_mixed_n259.bin",
+    "/CPU_ONLY_FRONTIER_FIXTURE/barrier-diagnostics/bd_mixed_n513.bin"
+  ],
+  "cwd": "/CPU_ONLY_FRONTIER_FIXTURE",
+  "files": [
+    "/CPU_ONLY_FRONTIER_FIXTURE/barrier-diagnostics/bd_empty_n259.bin",
+    "/CPU_ONLY_FRONTIER_FIXTURE/barrier-diagnostics/bd_empty_n513.bin",
+    "/CPU_ONLY_FRONTIER_FIXTURE/barrier-diagnostics/bd_mixed_n259.bin",
+    "/CPU_ONLY_FRONTIER_FIXTURE/barrier-diagnostics/bd_mixed_n513.bin"
+  ],
+  "expected_cases": 4,
+  "exit_code": 0,
+  "log_sha256": "d468264751de2e0f6d4e8b0ee77473a376aa6eab5c70279809127540526ff6dc",
+  "started_utc": "2026-10-05T05:51:03.345823+00:00",
+  "finished_utc": "2026-10-05T05:51:04.345823+00:00",
+  "source_sha256": "55363c42e20443d10f9149dcfa4ae9ca79e28146dcd4e721db1bb4cfdd1b64a0",
+  "binary_sha256": "ebb8698c6d6526eb701b956ef62a8471a5f9e5f75de4ec6aa87ce7f4b4fe8ca9",
+  "environment_overrides": {
+    "LC_ALL": "C",
+    "BENCH_ITERS": "200"
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "experiment": "vector4_requested_dynamic_LDS_reservation_OFAT",
+  "role": "diagnostic_ablation_only_not_default_candidate",
+  "control_sha256": "55363c42e20443d10f9149dcfa4ae9ca79e28146dcd4e721db1bb4cfdd1b64a0",
+  "source": "vector4_dynamicLDS8k.hip",
+  "source_sha256": "8bfe466171b55108860954633932aa845ed5d878d6001a13cdd06cde62af7f7c",
+  "diff": "vector4_dynamicLDS8k.diff",
+  "diff_sha256": "a86c649410a676cda3583df3ff266394aa46475318a415c21b2e247a9b9cce10",
+  "changed_line": 266,
+  "single_change": "small aligned vector4 hipLaunchKernelGGL sharedMemBytes argument0->8448; all other source bytes identical",
+  "affected_dispatch": "N<=256 && N%4==0 && B/C16byte aligned, exactly as current_control",
+  "requested_dynamic_LDS_bytes": 8448,
+  "reason": "Matches actual sharedB_p16_n128 ELF total group_segment_fixed_size8192+256. Reserve LDS without introducing shared kernel loads/stores, identity checks or barriers.",
+  "unchanged": [
+    "All four GPU kernel source bodies",
+    "All guards,grid/block geometry and tile sizes",
+    "CSR iteration order,preload depth,loads/stores and output arithmetic",
+    "Wide dual4 and scalar fallback launch arguments",
+    "Caller stream,one kernel per call,no allocation/preprocessing/cross-call state"
+  ],
+  "static_review": "Only a launch argument changes; byte-for-byte reverse replacement recovers control. Uncompiled/unmeasured.",
+  "GPU_run": false,
+  "actual_ELF_extracted": false,
+  "hypothesis": "If actual kernel ISA/resources remain identical, this diagnostic tests response to the runtime-requested per-CTA LDS amount. No predicted performance or occupancy increase is asserted.",
+  "interpretation_limits": [
+    "Dynamic launch reservation differs from shared kernel static LDS allocation and compiler-generated reduction/barrier/access ISA; equal total requested bytes does not reproduce those mechanisms.",
+    "The unmodified vector4 kernel has no LDS references. This source change requests runtime dynamic LDS; actual allocation/residency must not be inferred from static fixed-LDS metadata alone.",
+    "Compiler/resource and normalized machine ISA equality remains to be checked against actual timed binaries after build.",
+    "A speed change can support LDS reservation/resource pressure as a factor under matched timing; it cannot quantify occupancy, bank conflict,cache traffic or prove all shared-kernel performance is caused by LDS.",
+    "No effect would only show this reservation has no measurable effect in tested scope, not that static LDS/barriers or accesses are free.",
+    "All affected small aligned shapes,including partial rows/columns and N40,need gates and complete matched observations; no holdout-driven guard selection."
+  ],
+  "protected_original_SHA256_unchanged": {
+    "problem-2/experiments/frontier-round-20261004-052536/candidates/current_control.hip": "55363c42e20443d10f9149dcfa4ae9ca79e28146dcd4e721db1bb4cfdd1b64a0",
+    "problem-2/experiments/frontier-round-20261004-052536/protocol.json": "9546b01d7085012ded5e4ba44532b6d13883254a2d085c89165628214e7caea0",
+    "problem-2/第二题/测试代码/solution_template.hip": "55363c42e20443d10f9149dcfa4ae9ca79e28146dcd4e721db1bb4cfdd1b64a0"
+  }
+}

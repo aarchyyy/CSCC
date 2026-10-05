@@ -1,0 +1,14 @@
+{
+  "sharedB_p8_n128": {
+    "sha256": "3b28155a316afbe946401bede660e120a36e593ae2d622699b6dc5dbca9692bc",
+    "guard": "128<=N<=256 && N%4==0 && B/C16 aligned; original vector4 forsmallerN",
+    "source_parent": "sharedB_p8.hip",
+    "porder": "unchanged; no sorting/partial reductions"
+  },
+  "sharedB_p16_n128": {
+    "sha256": "3d584638968b15415589df63fca111b4791c65f5cb2faa2e406f6c2b342c2f51",
+    "guard": "128<=N<=256 && N%4==0 && B/C16 aligned; original vector4 forsmallerN",
+    "source_parent": "sharedB_p16.hip",
+    "porder": "unchanged; no sorting/partial reductions"
+  }
+}
