@@ -1,0 +1,35 @@
+{
+  "id": "r02-public-fixed-current_control",
+  "version": "current_control",
+  "panel": "public-fixed",
+  "kind": "precision",
+  "round": 2,
+  "command": [
+    "/root/private_data/cscc-p2-frontier-round-20261004-052536/versions/current_control/precision_bench-build/precision_bench",
+    "200",
+    "/root/private_data/cscc-p2-frontier-round-20261004-052536/package/数据集/block_1024x1024x256_d25.bin",
+    "/root/private_data/cscc-p2-frontier-round-20261004-052536/package/数据集/extreme_2048x2048x512_d1pct.bin",
+    "/root/private_data/cscc-p2-frontier-round-20261004-052536/package/数据集/longtail_1024x1024x256_d5.bin",
+    "/root/private_data/cscc-p2-frontier-round-20261004-052536/package/数据集/misaligned_250x130x40_d30.bin",
+    "/root/private_data/cscc-p2-frontier-round-20261004-052536/package/数据集/uniform_1024x1024x256_d50.bin",
+    "/root/private_data/cscc-p2-frontier-round-20261004-052536/package/数据集/uniform_2048x2048x512_d10.bin"
+  ],
+  "cwd": "/root/private_data/cscc-p2-frontier-round-20261004-052536",
+  "files": [
+    "/root/private_data/cscc-p2-frontier-round-20261004-052536/package/数据集/block_1024x1024x256_d25.bin",
+    "/root/private_data/cscc-p2-frontier-round-20261004-052536/package/数据集/extreme_2048x2048x512_d1pct.bin",
+    "/root/private_data/cscc-p2-frontier-round-20261004-052536/package/数据集/longtail_1024x1024x256_d5.bin",
+    "/root/private_data/cscc-p2-frontier-round-20261004-052536/package/数据集/misaligned_250x130x40_d30.bin",
+    "/root/private_data/cscc-p2-frontier-round-20261004-052536/package/数据集/uniform_1024x1024x256_d50.bin",
+    "/root/private_data/cscc-p2-frontier-round-20261004-052536/package/数据集/uniform_2048x2048x512_d10.bin"
+  ],
+  "expected_cases": 6,
+  "started_utc": "2026-10-05T05:41:50.829238+00:00",
+  "environment_overrides": {
+    "LC_ALL": "C",
+    "BENCH_ITERS": "200"
+  },
+  "exit_code": 0,
+  "finished_utc": "2026-10-05T05:41:54.051766+00:00",
+  "log_sha256": "90386273167f5db7028f118f3c60d80bd39866080da5220ad3eb96cab08af340"
+}

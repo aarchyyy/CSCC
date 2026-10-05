@@ -1,0 +1,2343 @@
+{
+  "schema_version": 1,
+  "scope": "known exposed barrier4 only; auxiliary; not independent holdout or primary",
+  "adapter_sha256": "aebf1fed3f6e6e0818342f5e55facdfcb20e328f0836546e0ce266dd96aef563",
+  "core_auditor_sha256": "c3300703c0b11921dfdca6e1caa1d1c76e4ffcc869ba51e6deba5dc95f7a30b7",
+  "plan_sha256": "1a2a8d52f6e24d4186437b450bc06f6b19874265486f53031c28a0835bfcfa56",
+  "core_plan_sha256": "142c5c9a939ca28e6d6640e57f50c66ff9a3692a92c350d9ace28990b47d3e34",
+  "independently_recomputed_from_raw": true,
+  "no_commands_executed": true,
+  "raw_logs_unchanged": true,
+  "header_policy": "exact unique VERSION at final raw line; no relocated or synthesized lines",
+  "provided_core_directory": "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/selftests/barrier-completed-cpu-proof-20261005-03/core",
+  "obsolete_core_plan_file": "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/selftests/barrier-completed-cpu-proof-20261005-03/legacy-core/plan.json",
+  "core_verified": {
+    "processes": 173,
+    "raw_values": 13176,
+    "frozen_artifacts": {
+      "verified": true,
+      "roots": [
+        "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/selftests/barrier-completed-cpu-proof-20261005-03/mirror",
+        "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/selftests/barrier-completed-cpu-proof-20261005-03/core/artifacts",
+        "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536"
+      ],
+      "checked_files": {
+        "versions/current_control/测试代码/solution_template.hip": {
+          "path": "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/selftests/barrier-completed-cpu-proof-20261005-03/mirror/versions/current_control/测试代码/solution_template.hip",
+          "sha256": "55363c42e20443d10f9149dcfa4ae9ca79e28146dcd4e721db1bb4cfdd1b64a0"
+        },
+        "versions/current_control/测试代码/CMakeLists.txt": {
+          "path": "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/selftests/barrier-completed-cpu-proof-20261005-03/mirror/versions/current_control/测试代码/CMakeLists.txt",
+          "sha256": "16854971592e6722b1649be6b0289bb1d16dc45b116767b82a87d232ab62bd1a"
+        },
+        "versions/current_control/测试代码/ns_spmm.h": {
+          "path": "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/selftests/barrier-completed-cpu-proof-20261005-03/mirror/versions/current_control/测试代码/ns_spmm.h",
+          "sha256": "4a598dc96ceb89834203ebd98f56f9abc894cc019c54fb03f5bdff4cfe8b43a1"
+        },
+        "versions/current_control/测试代码/test_spmm.hip": {
+          "path": "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/selftests/barrier-completed-cpu-proof-20261005-03/mirror/versions/current_control/测试代码/test_spmm.hip",
+          "sha256": "32fcadd7d5104ec31f6eb34c8fdbaa4bc75bc11170eb413ca4c5b85a17fef8e4"
+        },
+        "versions/current_control/测试代码/run_all.sh": {
+          "path": "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/selftests/barrier-completed-cpu-proof-20261005-03/mirror/versions/current_control/测试代码/run_all.sh",
+          "sha256": "1e12880073138c7aebef359c4b7435591da17f5dce15f69d29143e584000ef03"
+        },
+        "versions/current_control/测试代码/build/test_spmm": {
+          "path": "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/selftests/barrier-completed-cpu-proof-20261005-03/mirror/versions/current_control/测试代码/build/test_spmm",
+          "sha256": "ba06782744c94c7e65ff582c9ba9207d90d05c8dd5180f6c6bd9bdad85c65723"
+        },
+        "versions/current_control/测试代码/build/CMakeFiles/test_spmm.dir/flags.make": {
+          "path": "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/selftests/barrier-completed-cpu-proof-20261005-03/mirror/versions/current_control/测试代码/build/CMakeFiles/test_spmm.dir/flags.make",
+          "sha256": "9cfe54b73b261fcb8a67e38420ed99f57e0b97ac67745ab1c40fca531c955b04"
+        },
+        "versions/current_control/precision_bench-build/precision_bench": {
+          "path": "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/selftests/barrier-completed-cpu-proof-20261005-03/mirror/versions/current_control/precision_bench-build/precision_bench",
+          "sha256": "ebb8698c6d6526eb701b956ef62a8471a5f9e5f75de4ec6aa87ce7f4b4fe8ca9"
+        },
+        "versions/current_control/precision_bench-build/CMakeFiles/precision_bench.dir/flags.make": {
+          "path": "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/selftests/barrier-completed-cpu-proof-20261005-03/mirror/versions/current_control/precision_bench-build/CMakeFiles/precision_bench.dir/flags.make",
+          "sha256": "9cfe54b73b261fcb8a67e38420ed99f57e0b97ac67745ab1c40fca531c955b04"
+        },
+        "versions/current_control/precision_bench-src/CMakeLists.txt": {
+          "path": "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/selftests/barrier-completed-cpu-proof-20261005-03/mirror/versions/current_control/precision_bench-src/CMakeLists.txt",
+          "sha256": "5932b974957386ba23cbd676deb4a656619c7b3c29c3c724fc5fe755079ce1b6"
+        },
+        "versions/current_control/stage3_validate-build/stage3_validate": {
+          "path": "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/selftests/barrier-completed-cpu-proof-20261005-03/mirror/versions/current_control/stage3_validate-build/stage3_validate",
+          "sha256": "be046ec2aa10212514d965dc1f7696d285e45e3664a3129b51d37b06a28a7bac"
+        },
+        "versions/current_control/stage3_validate-build/CMakeFiles/stage3_validate.dir/flags.make": {
+          "path": "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/selftests/barrier-completed-cpu-proof-20261005-03/mirror/versions/current_control/stage3_validate-build/CMakeFiles/stage3_validate.dir/flags.make",
+          "sha256": "9cfe54b73b261fcb8a67e38420ed99f57e0b97ac67745ab1c40fca531c955b04"
+        },
+        "versions/current_control/stage3_validate-src/CMakeLists.txt": {
+          "path": "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/selftests/barrier-completed-cpu-proof-20261005-03/mirror/versions/current_control/stage3_validate-src/CMakeLists.txt",
+          "sha256": "f5605cf410602e3dbc29f09dd1c1b9ff46f70ec189b2b3d1f79ed67439d5bb80"
+        },
+        "versions/current_control/stage3_dynamic_bench-build/stage3_dynamic_bench": {
+          "path": "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/selftests/barrier-completed-cpu-proof-20261005-03/mirror/versions/current_control/stage3_dynamic_bench-build/stage3_dynamic_bench",
+          "sha256": "837f1f17a33760f0f5befc41deec0b797137aca80e03caf743d0c3ff0ebbe31b"
+        },
+        "versions/current_control/stage3_dynamic_bench-build/CMakeFiles/stage3_dynamic_bench.dir/flags.make": {
+          "path": "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/selftests/barrier-completed-cpu-proof-20261005-03/mirror/versions/current_control/stage3_dynamic_bench-build/CMakeFiles/stage3_dynamic_bench.dir/flags.make",
+          "sha256": "9cfe54b73b261fcb8a67e38420ed99f57e0b97ac67745ab1c40fca531c955b04"
+        },
+        "versions/current_control/stage3_dynamic_bench-src/CMakeLists.txt": {
+          "path": "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/selftests/barrier-completed-cpu-proof-20261005-03/mirror/versions/current_control/stage3_dynamic_bench-src/CMakeLists.txt",
+          "sha256": "cca8919fb2cb88d018405b728546af9d93c866a9578df358b0c16495a0f0bc5c"
+        },
+        "versions/current_control/frontier_validate-build/frontier_validate": {
+          "path": "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/selftests/barrier-completed-cpu-proof-20261005-03/mirror/versions/current_control/frontier_validate-build/frontier_validate",
+          "sha256": "1bd72af10116f4daba9101f9005bd5fe17de05e5ce5ed0fbbf7b11fc7acf7fcf"
+        },
+        "versions/current_control/frontier_validate-build/CMakeFiles/frontier_validate.dir/flags.make": {
+          "path": "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/selftests/barrier-completed-cpu-proof-20261005-03/mirror/versions/current_control/frontier_validate-build/CMakeFiles/frontier_validate.dir/flags.make",
+          "sha256": "9cfe54b73b261fcb8a67e38420ed99f57e0b97ac67745ab1c40fca531c955b04"
+        },
+        "versions/current_control/frontier_validate-src/CMakeLists.txt": {
+          "path": "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/selftests/barrier-completed-cpu-proof-20261005-03/mirror/versions/current_control/frontier_validate-src/CMakeLists.txt",
+          "sha256": "2a533e905bf34590a1d185f8b2f689262ce076cacd76aaca3c88397afdf8c63f"
+        },
+        "versions/current_control/frontier_deep_validate-build/frontier_deep_validate": {
+          "path": "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/selftests/barrier-completed-cpu-proof-20261005-03/mirror/versions/current_control/frontier_deep_validate-build/frontier_deep_validate",
+          "sha256": "bd85771efaa13449e82d6ac92256ddc05b83e071e18241bb359fd66da6d88eba"
+        },
+        "versions/current_control/frontier_deep_validate-build/CMakeFiles/frontier_deep_validate.dir/flags.make": {
+          "path": "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/selftests/barrier-completed-cpu-proof-20261005-03/mirror/versions/current_control/frontier_deep_validate-build/CMakeFiles/frontier_deep_validate.dir/flags.make",
+          "sha256": "9cfe54b73b261fcb8a67e38420ed99f57e0b97ac67745ab1c40fca531c955b04"
+        },
+        "versions/current_control/frontier_deep_validate-src/CMakeLists.txt": {
+          "path": "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/selftests/barrier-completed-cpu-proof-20261005-03/mirror/versions/current_control/frontier_deep_validate-src/CMakeLists.txt",
+          "sha256": "c425b281d4b49d9d9724253e8eb00fb4001cf512b046a30b45f0afd570472ff9"
+        },
+        "versions/current_control/frontier_partial_validate-build/frontier_partial_validate": {
+          "path": "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/selftests/barrier-completed-cpu-proof-20261005-03/mirror/versions/current_control/frontier_partial_validate-build/frontier_partial_validate",
+          "sha256": "1604a746524887420570504bfd3eefbc9bda005981e0f1281f4123d34f72bc2d"
+        },
+        "versions/current_control/frontier_partial_validate-build/CMakeFiles/frontier_partial_validate.dir/flags.make": {
+          "path": "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/selftests/barrier-completed-cpu-proof-20261005-03/mirror/versions/current_control/frontier_partial_validate-build/CMakeFiles/frontier_partial_validate.dir/flags.make",
+          "sha256": "9cfe54b73b261fcb8a67e38420ed99f57e0b97ac67745ab1c40fca531c955b04"
+        },
+        "versions/current_control/frontier_partial_validate-src/CMakeLists.txt": {
+          "path": "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/selftests/barrier-completed-cpu-proof-20261005-03/mirror/versions/current_control/frontier_partial_validate-src/CMakeLists.txt",
+          "sha256": "e2bb8ef2c6c04ad440dd7c4fab31cb45449c95ba8095e8fc0dd04529dd5d4d19"
+        },
+        "versions/current_control/cold-build/probe_cold_call": {
+          "path": "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/selftests/barrier-completed-cpu-proof-20261005-03/mirror/versions/current_control/cold-build/probe_cold_call",
+          "sha256": "8161737c4d92cd1b93ac9e3ca74134bf4e7e0aea74af98570d030e81f5f1b5f3"
+        },
+        "versions/current_control/cold-build/CMakeFiles/probe_cold_call.dir/flags.make": {
+          "path": "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/selftests/barrier-completed-cpu-proof-20261005-03/mirror/versions/current_control/cold-build/CMakeFiles/probe_cold_call.dir/flags.make",
+          "sha256": "9cfe54b73b261fcb8a67e38420ed99f57e0b97ac67745ab1c40fca531c955b04"
+        },
+        "versions/current_control/cold-src/CMakeLists.txt": {
+          "path": "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/selftests/barrier-completed-cpu-proof-20261005-03/mirror/versions/current_control/cold-src/CMakeLists.txt",
+          "sha256": "321d3e17f7ebca40e918448d36c035963bde3cd415a21b4bbb30839042072c37"
+        },
+        "versions/current_control/final-targets-prepared.json": {
+          "path": "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/selftests/barrier-completed-cpu-proof-20261005-03/mirror/versions/current_control/final-targets-prepared.json",
+          "sha256": "c5bfb3cbad740944b0cc5339fe9b123795e42e1617c46c1a1eae475334f8614e"
+        },
+        "versions/current_control/final-targets-built.json": {
+          "path": "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/selftests/barrier-completed-cpu-proof-20261005-03/mirror/versions/current_control/final-targets-built.json",
+          "sha256": "7a75365ce24d5e170350d53abf9aa440c4db24ef301bac74249ee227847b7e39"
+        },
+        "versions/CPU_fixture_trial/测试代码/solution_template.hip": {
+          "path": "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/selftests/barrier-completed-cpu-proof-20261005-03/mirror/versions/CPU_fixture_trial/测试代码/solution_template.hip",
+          "sha256": "318af48f1db96cacb82c31e1a66a527cbde040761996e4dc4d299a3758914a8d"
+        },
+        "versions/CPU_fixture_trial/测试代码/CMakeLists.txt": {
+          "path": "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/selftests/barrier-completed-cpu-proof-20261005-03/mirror/versions/CPU_fixture_trial/测试代码/CMakeLists.txt",
+          "sha256": "16854971592e6722b1649be6b0289bb1d16dc45b116767b82a87d232ab62bd1a"
+        },
+        "versions/CPU_fixture_trial/测试代码/ns_spmm.h": {
+          "path": "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/selftests/barrier-completed-cpu-proof-20261005-03/mirror/versions/CPU_fixture_trial/测试代码/ns_spmm.h",
+          "sha256": "4a598dc96ceb89834203ebd98f56f9abc894cc019c54fb03f5bdff4cfe8b43a1"
+        },
+        "versions/CPU_fixture_trial/测试代码/test_spmm.hip": {
+          "path": "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/selftests/barrier-completed-cpu-proof-20261005-03/mirror/versions/CPU_fixture_trial/测试代码/test_spmm.hip",
+          "sha256": "32fcadd7d5104ec31f6eb34c8fdbaa4bc75bc11170eb413ca4c5b85a17fef8e4"
+        },
+        "versions/CPU_fixture_trial/测试代码/run_all.sh": {
+          "path": "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/selftests/barrier-completed-cpu-proof-20261005-03/mirror/versions/CPU_fixture_trial/测试代码/run_all.sh",
+          "sha256": "1e12880073138c7aebef359c4b7435591da17f5dce15f69d29143e584000ef03"
+        },
+        "versions/CPU_fixture_trial/测试代码/build/test_spmm": {
+          "path": "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/selftests/barrier-completed-cpu-proof-20261005-03/mirror/versions/CPU_fixture_trial/测试代码/build/test_spmm",
+          "sha256": "7e5c3fdebbb272b759455404c113594a2f0bb1c429178265ef5c83b42e8d0ec4"
+        },
+        "versions/CPU_fixture_trial/测试代码/build/CMakeFiles/test_spmm.dir/flags.make": {
+          "path": "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/selftests/barrier-completed-cpu-proof-20261005-03/mirror/versions/CPU_fixture_trial/测试代码/build/CMakeFiles/test_spmm.dir/flags.make",
+          "sha256": "9cfe54b73b261fcb8a67e38420ed99f57e0b97ac67745ab1c40fca531c955b04"
+        },
+        "versions/CPU_fixture_trial/precision_bench-build/precision_bench": {
+          "path": "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/selftests/barrier-completed-cpu-proof-20261005-03/mirror/versions/CPU_fixture_trial/precision_bench-build/precision_bench",
+          "sha256": "c993431c7e65e0ca8aefbeaf1c4a7f5f9508f06e5b36d170fdddc69db61a3c0b"
+        },
+        "versions/CPU_fixture_trial/precision_bench-build/CMakeFiles/precision_bench.dir/flags.make": {
+          "path": "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/selftests/barrier-completed-cpu-proof-20261005-03/mirror/versions/CPU_fixture_trial/precision_bench-build/CMakeFiles/precision_bench.dir/flags.make",
+          "sha256": "9cfe54b73b261fcb8a67e38420ed99f57e0b97ac67745ab1c40fca531c955b04"
+        },
+        "versions/CPU_fixture_trial/precision_bench-src/CMakeLists.txt": {
+          "path": "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/selftests/barrier-completed-cpu-proof-20261005-03/mirror/versions/CPU_fixture_trial/precision_bench-src/CMakeLists.txt",
+          "sha256": "5932b974957386ba23cbd676deb4a656619c7b3c29c3c724fc5fe755079ce1b6"
+        },
+        "versions/CPU_fixture_trial/stage3_validate-build/stage3_validate": {
+          "path": "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/selftests/barrier-completed-cpu-proof-20261005-03/mirror/versions/CPU_fixture_trial/stage3_validate-build/stage3_validate",
+          "sha256": "ef4020906f0e2f0166925aef271f365eafe38ac23c19b8bc71b1ac9e9006513f"
+        },
+        "versions/CPU_fixture_trial/stage3_validate-build/CMakeFiles/stage3_validate.dir/flags.make": {
+          "path": "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/selftests/barrier-completed-cpu-proof-20261005-03/mirror/versions/CPU_fixture_trial/stage3_validate-build/CMakeFiles/stage3_validate.dir/flags.make",
+          "sha256": "9cfe54b73b261fcb8a67e38420ed99f57e0b97ac67745ab1c40fca531c955b04"
+        },
+        "versions/CPU_fixture_trial/stage3_validate-src/CMakeLists.txt": {
+          "path": "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/selftests/barrier-completed-cpu-proof-20261005-03/mirror/versions/CPU_fixture_trial/stage3_validate-src/CMakeLists.txt",
+          "sha256": "f5605cf410602e3dbc29f09dd1c1b9ff46f70ec189b2b3d1f79ed67439d5bb80"
+        },
+        "versions/CPU_fixture_trial/stage3_dynamic_bench-build/stage3_dynamic_bench": {
+          "path": "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/selftests/barrier-completed-cpu-proof-20261005-03/mirror/versions/CPU_fixture_trial/stage3_dynamic_bench-build/stage3_dynamic_bench",
+          "sha256": "24786a6cf752027598af918d9c50949f5c1b68575b780e3f2d50a6178049ece8"
+        },
+        "versions/CPU_fixture_trial/stage3_dynamic_bench-build/CMakeFiles/stage3_dynamic_bench.dir/flags.make": {
+          "path": "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/selftests/barrier-completed-cpu-proof-20261005-03/mirror/versions/CPU_fixture_trial/stage3_dynamic_bench-build/CMakeFiles/stage3_dynamic_bench.dir/flags.make",
+          "sha256": "9cfe54b73b261fcb8a67e38420ed99f57e0b97ac67745ab1c40fca531c955b04"
+        },
+        "versions/CPU_fixture_trial/stage3_dynamic_bench-src/CMakeLists.txt": {
+          "path": "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/selftests/barrier-completed-cpu-proof-20261005-03/mirror/versions/CPU_fixture_trial/stage3_dynamic_bench-src/CMakeLists.txt",
+          "sha256": "cca8919fb2cb88d018405b728546af9d93c866a9578df358b0c16495a0f0bc5c"
+        },
+        "versions/CPU_fixture_trial/frontier_validate-build/frontier_validate": {
+          "path": "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/selftests/barrier-completed-cpu-proof-20261005-03/mirror/versions/CPU_fixture_trial/frontier_validate-build/frontier_validate",
+          "sha256": "b966bf570e85a5b07a818ceebc494fa0c36324df58359405cba12be2e528a6f7"
+        },
+        "versions/CPU_fixture_trial/frontier_validate-build/CMakeFiles/frontier_validate.dir/flags.make": {
+          "path": "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/selftests/barrier-completed-cpu-proof-20261005-03/mirror/versions/CPU_fixture_trial/frontier_validate-build/CMakeFiles/frontier_validate.dir/flags.make",
+          "sha256": "9cfe54b73b261fcb8a67e38420ed99f57e0b97ac67745ab1c40fca531c955b04"
+        },
+        "versions/CPU_fixture_trial/frontier_validate-src/CMakeLists.txt": {
+          "path": "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/selftests/barrier-completed-cpu-proof-20261005-03/mirror/versions/CPU_fixture_trial/frontier_validate-src/CMakeLists.txt",
+          "sha256": "2a533e905bf34590a1d185f8b2f689262ce076cacd76aaca3c88397afdf8c63f"
+        },
+        "versions/CPU_fixture_trial/frontier_deep_validate-build/frontier_deep_validate": {
+          "path": "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/selftests/barrier-completed-cpu-proof-20261005-03/mirror/versions/CPU_fixture_trial/frontier_deep_validate-build/frontier_deep_validate",
+          "sha256": "4f57ddc07b306f9a98a5c567f87f09be17dd4a38226115407ca91405d5dd9871"
+        },
+        "versions/CPU_fixture_trial/frontier_deep_validate-build/CMakeFiles/frontier_deep_validate.dir/flags.make": {
+          "path": "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/selftests/barrier-completed-cpu-proof-20261005-03/mirror/versions/CPU_fixture_trial/frontier_deep_validate-build/CMakeFiles/frontier_deep_validate.dir/flags.make",
+          "sha256": "9cfe54b73b261fcb8a67e38420ed99f57e0b97ac67745ab1c40fca531c955b04"
+        },
+        "versions/CPU_fixture_trial/frontier_deep_validate-src/CMakeLists.txt": {
+          "path": "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/selftests/barrier-completed-cpu-proof-20261005-03/mirror/versions/CPU_fixture_trial/frontier_deep_validate-src/CMakeLists.txt",
+          "sha256": "c425b281d4b49d9d9724253e8eb00fb4001cf512b046a30b45f0afd570472ff9"
+        },
+        "versions/CPU_fixture_trial/frontier_partial_validate-build/frontier_partial_validate": {
+          "path": "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/selftests/barrier-completed-cpu-proof-20261005-03/mirror/versions/CPU_fixture_trial/frontier_partial_validate-build/frontier_partial_validate",
+          "sha256": "408cb011d3ff60e32f67d36a3c8ac091e245daadb900639187e99770a9a6b4bd"
+        },
+        "versions/CPU_fixture_trial/frontier_partial_validate-build/CMakeFiles/frontier_partial_validate.dir/flags.make": {
+          "path": "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/selftests/barrier-completed-cpu-proof-20261005-03/mirror/versions/CPU_fixture_trial/frontier_partial_validate-build/CMakeFiles/frontier_partial_validate.dir/flags.make",
+          "sha256": "9cfe54b73b261fcb8a67e38420ed99f57e0b97ac67745ab1c40fca531c955b04"
+        },
+        "versions/CPU_fixture_trial/frontier_partial_validate-src/CMakeLists.txt": {
+          "path": "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/selftests/barrier-completed-cpu-proof-20261005-03/mirror/versions/CPU_fixture_trial/frontier_partial_validate-src/CMakeLists.txt",
+          "sha256": "e2bb8ef2c6c04ad440dd7c4fab31cb45449c95ba8095e8fc0dd04529dd5d4d19"
+        },
+        "versions/CPU_fixture_trial/cold-build/probe_cold_call": {
+          "path": "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/selftests/barrier-completed-cpu-proof-20261005-03/mirror/versions/CPU_fixture_trial/cold-build/probe_cold_call",
+          "sha256": "e7e9e090fa3088b78f273072eeb135428aaabd4722e4bc1107665008a05dafa1"
+        },
+        "versions/CPU_fixture_trial/cold-build/CMakeFiles/probe_cold_call.dir/flags.make": {
+          "path": "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/selftests/barrier-completed-cpu-proof-20261005-03/mirror/versions/CPU_fixture_trial/cold-build/CMakeFiles/probe_cold_call.dir/flags.make",
+          "sha256": "9cfe54b73b261fcb8a67e38420ed99f57e0b97ac67745ab1c40fca531c955b04"
+        },
+        "versions/CPU_fixture_trial/cold-src/CMakeLists.txt": {
+          "path": "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/selftests/barrier-completed-cpu-proof-20261005-03/mirror/versions/CPU_fixture_trial/cold-src/CMakeLists.txt",
+          "sha256": "321d3e17f7ebca40e918448d36c035963bde3cd415a21b4bbb30839042072c37"
+        },
+        "versions/CPU_fixture_trial/final-targets-prepared.json": {
+          "path": "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/selftests/barrier-completed-cpu-proof-20261005-03/mirror/versions/CPU_fixture_trial/final-targets-prepared.json",
+          "sha256": "e0dd5853c2afa1ebdb356d31bd1ca404f1c03669dd73218870771abfa5b1d035"
+        },
+        "versions/CPU_fixture_trial/final-targets-built.json": {
+          "path": "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/selftests/barrier-completed-cpu-proof-20261005-03/mirror/versions/CPU_fixture_trial/final-targets-built.json",
+          "sha256": "2c0d34161d152f909f6a1d8faf95bebd74328b7801d6a7fdf49bb36342257ef3"
+        },
+        "validation/precision_bench.hip": {
+          "path": "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/selftests/barrier-completed-cpu-proof-20261005-03/mirror/validation/precision_bench.hip",
+          "sha256": "d48c73b5419fc0d425ba28167b49876f1c3d2f906c7eb91d2af58f1eff84a3d8"
+        },
+        "validation/stage3_validate.hip": {
+          "path": "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/selftests/barrier-completed-cpu-proof-20261005-03/mirror/validation/stage3_validate.hip",
+          "sha256": "36315d2dc903a8aab92febb0b17e581af5056508701129990031a49eebbe73f0"
+        },
+        "validation/stage3_dynamic_bench.hip": {
+          "path": "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/selftests/barrier-completed-cpu-proof-20261005-03/mirror/validation/stage3_dynamic_bench.hip",
+          "sha256": "a0e7f28e84aaee98d1f6ed5b1b4dd958f9a4bef1b84c530c33ca496c338de5ce"
+        },
+        "validation/frontier_validate.hip": {
+          "path": "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/selftests/barrier-completed-cpu-proof-20261005-03/mirror/validation/frontier_validate.hip",
+          "sha256": "10954dfe2b191e95d4322f5eb79a5f871f6474dd06fa7fb99f22df826b6c2dd4"
+        },
+        "validation/frontier_deep_validate.hip": {
+          "path": "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/selftests/barrier-completed-cpu-proof-20261005-03/mirror/validation/frontier_deep_validate.hip",
+          "sha256": "dcab8ce1620938d17ed099c85538e9c281de53abb79d2802d19a6606685b4909"
+        },
+        "validation/frontier_partial_validate.hip": {
+          "path": "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/selftests/barrier-completed-cpu-proof-20261005-03/mirror/validation/frontier_partial_validate.hip",
+          "sha256": "0e43de2ff5d9de1a5bf4c00174a4a5e3f23695afe04272727a229c532908e904"
+        },
+        "validation/probe_cold_call.hip": {
+          "path": "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/selftests/barrier-completed-cpu-proof-20261005-03/mirror/validation/probe_cold_call.hip",
+          "sha256": "f8838f2d2b7868318e5b2d7950fdcb2b5dc2996bb64dcb802ac79df66b5fcec1"
+        },
+        "protocol.json": {
+          "path": "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/selftests/barrier-completed-cpu-proof-20261005-03/mirror/protocol.json",
+          "sha256": "fb9ac0f3c6314cc2b8175c85dbe3614166d76f15f2ca0ea89864dfdaf7850578"
+        },
+        "scripts/generate_frontier_data.py": {
+          "path": "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/selftests/barrier-completed-cpu-proof-20261005-03/mirror/scripts/generate_frontier_data.py",
+          "sha256": "e7841c961930dc519fcdada18a12cdddcfda389170c8121bd813413b4570df97"
+        },
+        "scripts/generate_shared_holdout.py": {
+          "path": "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/selftests/barrier-completed-cpu-proof-20261005-03/mirror/scripts/generate_shared_holdout.py",
+          "sha256": "12afc0943a63a759bfe4b4db550d24437189bad3600f5a06f4bac689cf96bc26"
+        },
+        "scripts/data_common.py": {
+          "path": "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/selftests/barrier-completed-cpu-proof-20261005-03/mirror/scripts/data_common.py",
+          "sha256": "993a257afc02f5e08404db67ad3ad2d42def0d42c6cc917faec3b7ef751e03f0"
+        },
+        "data/holdout/CPU_holdout12_3.bin": {
+          "path": "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/selftests/barrier-completed-cpu-proof-20261005-03/mirror/data/holdout/CPU_holdout12_3.bin",
+          "sha256": "f5c39f895a669ed9a32ebb712e26e800b19e5fa35224c582e84a723d3ce70097"
+        },
+        "data/holdout/CPU_holdout12_2.bin": {
+          "path": "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/selftests/barrier-completed-cpu-proof-20261005-03/mirror/data/holdout/CPU_holdout12_2.bin",
+          "sha256": "f5c39f895a669ed9a32ebb712e26e800b19e5fa35224c582e84a723d3ce70097"
+        },
+        "data/holdout/CPU_holdout12_0.bin": {
+          "path": "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/selftests/barrier-completed-cpu-proof-20261005-03/mirror/data/holdout/CPU_holdout12_0.bin",
+          "sha256": "f5c39f895a669ed9a32ebb712e26e800b19e5fa35224c582e84a723d3ce70097"
+        },
+        "data/holdout/CPU_holdout12_1.bin": {
+          "path": "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/selftests/barrier-completed-cpu-proof-20261005-03/mirror/data/holdout/CPU_holdout12_1.bin",
+          "sha256": "f5c39f895a669ed9a32ebb712e26e800b19e5fa35224c582e84a723d3ce70097"
+        },
+        "data/holdout/CPU_holdout12_5.bin": {
+          "path": "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/selftests/barrier-completed-cpu-proof-20261005-03/mirror/data/holdout/CPU_holdout12_5.bin",
+          "sha256": "f5c39f895a669ed9a32ebb712e26e800b19e5fa35224c582e84a723d3ce70097"
+        },
+        "data/holdout/CPU_holdout12_4.bin": {
+          "path": "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/selftests/barrier-completed-cpu-proof-20261005-03/mirror/data/holdout/CPU_holdout12_4.bin",
+          "sha256": "f5c39f895a669ed9a32ebb712e26e800b19e5fa35224c582e84a723d3ce70097"
+        },
+        "data/holdout/CPU_holdout12_6.bin": {
+          "path": "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/selftests/barrier-completed-cpu-proof-20261005-03/mirror/data/holdout/CPU_holdout12_6.bin",
+          "sha256": "f5c39f895a669ed9a32ebb712e26e800b19e5fa35224c582e84a723d3ce70097"
+        },
+        "data/holdout/CPU_holdout12_7.bin": {
+          "path": "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/selftests/barrier-completed-cpu-proof-20261005-03/mirror/data/holdout/CPU_holdout12_7.bin",
+          "sha256": "f5c39f895a669ed9a32ebb712e26e800b19e5fa35224c582e84a723d3ce70097"
+        },
+        "data/holdout/CPU_holdout12_9.bin": {
+          "path": "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/selftests/barrier-completed-cpu-proof-20261005-03/mirror/data/holdout/CPU_holdout12_9.bin",
+          "sha256": "f5c39f895a669ed9a32ebb712e26e800b19e5fa35224c582e84a723d3ce70097"
+        },
+        "data/holdout/CPU_holdout12_8.bin": {
+          "path": "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/selftests/barrier-completed-cpu-proof-20261005-03/mirror/data/holdout/CPU_holdout12_8.bin",
+          "sha256": "f5c39f895a669ed9a32ebb712e26e800b19e5fa35224c582e84a723d3ce70097"
+        },
+        "data/holdout/CPU_holdout12_10.bin": {
+          "path": "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/selftests/barrier-completed-cpu-proof-20261005-03/mirror/data/holdout/CPU_holdout12_10.bin",
+          "sha256": "f5c39f895a669ed9a32ebb712e26e800b19e5fa35224c582e84a723d3ce70097"
+        },
+        "data/holdout/CPU_holdout12_11.bin": {
+          "path": "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/selftests/barrier-completed-cpu-proof-20261005-03/mirror/data/holdout/CPU_holdout12_11.bin",
+          "sha256": "f5c39f895a669ed9a32ebb712e26e800b19e5fa35224c582e84a723d3ce70097"
+        },
+        "data/tuning/CPU_tuning16_2.bin": {
+          "path": "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/selftests/barrier-completed-cpu-proof-20261005-03/mirror/data/tuning/CPU_tuning16_2.bin",
+          "sha256": "f5c39f895a669ed9a32ebb712e26e800b19e5fa35224c582e84a723d3ce70097"
+        },
+        "data/tuning/CPU_tuning16_3.bin": {
+          "path": "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/selftests/barrier-completed-cpu-proof-20261005-03/mirror/data/tuning/CPU_tuning16_3.bin",
+          "sha256": "f5c39f895a669ed9a32ebb712e26e800b19e5fa35224c582e84a723d3ce70097"
+        },
+        "data/tuning/CPU_tuning16_1.bin": {
+          "path": "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/selftests/barrier-completed-cpu-proof-20261005-03/mirror/data/tuning/CPU_tuning16_1.bin",
+          "sha256": "f5c39f895a669ed9a32ebb712e26e800b19e5fa35224c582e84a723d3ce70097"
+        },
+        "data/tuning/CPU_tuning16_0.bin": {
+          "path": "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/selftests/barrier-completed-cpu-proof-20261005-03/mirror/data/tuning/CPU_tuning16_0.bin",
+          "sha256": "f5c39f895a669ed9a32ebb712e26e800b19e5fa35224c582e84a723d3ce70097"
+        },
+        "data/tuning/CPU_tuning16_4.bin": {
+          "path": "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/selftests/barrier-completed-cpu-proof-20261005-03/mirror/data/tuning/CPU_tuning16_4.bin",
+          "sha256": "f5c39f895a669ed9a32ebb712e26e800b19e5fa35224c582e84a723d3ce70097"
+        },
+        "data/tuning/CPU_tuning16_5.bin": {
+          "path": "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/selftests/barrier-completed-cpu-proof-20261005-03/mirror/data/tuning/CPU_tuning16_5.bin",
+          "sha256": "f5c39f895a669ed9a32ebb712e26e800b19e5fa35224c582e84a723d3ce70097"
+        },
+        "data/tuning/CPU_tuning16_7.bin": {
+          "path": "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/selftests/barrier-completed-cpu-proof-20261005-03/mirror/data/tuning/CPU_tuning16_7.bin",
+          "sha256": "f5c39f895a669ed9a32ebb712e26e800b19e5fa35224c582e84a723d3ce70097"
+        },
+        "data/tuning/CPU_tuning16_6.bin": {
+          "path": "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/selftests/barrier-completed-cpu-proof-20261005-03/mirror/data/tuning/CPU_tuning16_6.bin",
+          "sha256": "f5c39f895a669ed9a32ebb712e26e800b19e5fa35224c582e84a723d3ce70097"
+        },
+        "data/tuning/CPU_tuning16_11.bin": {
+          "path": "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/selftests/barrier-completed-cpu-proof-20261005-03/mirror/data/tuning/CPU_tuning16_11.bin",
+          "sha256": "f5c39f895a669ed9a32ebb712e26e800b19e5fa35224c582e84a723d3ce70097"
+        },
+        "data/tuning/CPU_tuning16_10.bin": {
+          "path": "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/selftests/barrier-completed-cpu-proof-20261005-03/mirror/data/tuning/CPU_tuning16_10.bin",
+          "sha256": "f5c39f895a669ed9a32ebb712e26e800b19e5fa35224c582e84a723d3ce70097"
+        },
+        "data/tuning/CPU_tuning16_8.bin": {
+          "path": "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/selftests/barrier-completed-cpu-proof-20261005-03/mirror/data/tuning/CPU_tuning16_8.bin",
+          "sha256": "f5c39f895a669ed9a32ebb712e26e800b19e5fa35224c582e84a723d3ce70097"
+        },
+        "data/tuning/CPU_tuning16_12.bin": {
+          "path": "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/selftests/barrier-completed-cpu-proof-20261005-03/mirror/data/tuning/CPU_tuning16_12.bin",
+          "sha256": "f5c39f895a669ed9a32ebb712e26e800b19e5fa35224c582e84a723d3ce70097"
+        },
+        "data/tuning/CPU_tuning16_13.bin": {
+          "path": "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/selftests/barrier-completed-cpu-proof-20261005-03/mirror/data/tuning/CPU_tuning16_13.bin",
+          "sha256": "f5c39f895a669ed9a32ebb712e26e800b19e5fa35224c582e84a723d3ce70097"
+        },
+        "data/tuning/CPU_tuning16_9.bin": {
+          "path": "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/selftests/barrier-completed-cpu-proof-20261005-03/mirror/data/tuning/CPU_tuning16_9.bin",
+          "sha256": "f5c39f895a669ed9a32ebb712e26e800b19e5fa35224c582e84a723d3ce70097"
+        },
+        "data/tuning/CPU_tuning16_14.bin": {
+          "path": "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/selftests/barrier-completed-cpu-proof-20261005-03/mirror/data/tuning/CPU_tuning16_14.bin",
+          "sha256": "f5c39f895a669ed9a32ebb712e26e800b19e5fa35224c582e84a723d3ce70097"
+        },
+        "data/tuning/CPU_tuning16_15.bin": {
+          "path": "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/selftests/barrier-completed-cpu-proof-20261005-03/mirror/data/tuning/CPU_tuning16_15.bin",
+          "sha256": "f5c39f895a669ed9a32ebb712e26e800b19e5fa35224c582e84a723d3ce70097"
+        },
+        "shared-holdout/CPU_secondary-shared12_1.bin": {
+          "path": "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/selftests/barrier-completed-cpu-proof-20261005-03/mirror/shared-holdout/CPU_secondary-shared12_1.bin",
+          "sha256": "f5c39f895a669ed9a32ebb712e26e800b19e5fa35224c582e84a723d3ce70097"
+        },
+        "shared-holdout/CPU_secondary-shared12_0.bin": {
+          "path": "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/selftests/barrier-completed-cpu-proof-20261005-03/mirror/shared-holdout/CPU_secondary-shared12_0.bin",
+          "sha256": "f5c39f895a669ed9a32ebb712e26e800b19e5fa35224c582e84a723d3ce70097"
+        },
+        "shared-holdout/CPU_secondary-shared12_2.bin": {
+          "path": "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/selftests/barrier-completed-cpu-proof-20261005-03/mirror/shared-holdout/CPU_secondary-shared12_2.bin",
+          "sha256": "f5c39f895a669ed9a32ebb712e26e800b19e5fa35224c582e84a723d3ce70097"
+        },
+        "shared-holdout/CPU_secondary-shared12_3.bin": {
+          "path": "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/selftests/barrier-completed-cpu-proof-20261005-03/mirror/shared-holdout/CPU_secondary-shared12_3.bin",
+          "sha256": "f5c39f895a669ed9a32ebb712e26e800b19e5fa35224c582e84a723d3ce70097"
+        },
+        "shared-holdout/CPU_secondary-shared12_7.bin": {
+          "path": "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/selftests/barrier-completed-cpu-proof-20261005-03/mirror/shared-holdout/CPU_secondary-shared12_7.bin",
+          "sha256": "f5c39f895a669ed9a32ebb712e26e800b19e5fa35224c582e84a723d3ce70097"
+        },
+        "shared-holdout/CPU_secondary-shared12_6.bin": {
+          "path": "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/selftests/barrier-completed-cpu-proof-20261005-03/mirror/shared-holdout/CPU_secondary-shared12_6.bin",
+          "sha256": "f5c39f895a669ed9a32ebb712e26e800b19e5fa35224c582e84a723d3ce70097"
+        },
+        "shared-holdout/CPU_secondary-shared12_4.bin": {
+          "path": "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/selftests/barrier-completed-cpu-proof-20261005-03/mirror/shared-holdout/CPU_secondary-shared12_4.bin",
+          "sha256": "f5c39f895a669ed9a32ebb712e26e800b19e5fa35224c582e84a723d3ce70097"
+        },
+        "shared-holdout/CPU_secondary-shared12_5.bin": {
+          "path": "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/selftests/barrier-completed-cpu-proof-20261005-03/mirror/shared-holdout/CPU_secondary-shared12_5.bin",
+          "sha256": "f5c39f895a669ed9a32ebb712e26e800b19e5fa35224c582e84a723d3ce70097"
+        },
+        "shared-holdout/CPU_secondary-shared12_11.bin": {
+          "path": "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/selftests/barrier-completed-cpu-proof-20261005-03/mirror/shared-holdout/CPU_secondary-shared12_11.bin",
+          "sha256": "f5c39f895a669ed9a32ebb712e26e800b19e5fa35224c582e84a723d3ce70097"
+        },
+        "shared-holdout/CPU_secondary-shared12_10.bin": {
+          "path": "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/selftests/barrier-completed-cpu-proof-20261005-03/mirror/shared-holdout/CPU_secondary-shared12_10.bin",
+          "sha256": "f5c39f895a669ed9a32ebb712e26e800b19e5fa35224c582e84a723d3ce70097"
+        },
+        "shared-holdout/CPU_secondary-shared12_8.bin": {
+          "path": "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/selftests/barrier-completed-cpu-proof-20261005-03/mirror/shared-holdout/CPU_secondary-shared12_8.bin",
+          "sha256": "f5c39f895a669ed9a32ebb712e26e800b19e5fa35224c582e84a723d3ce70097"
+        },
+        "shared-holdout/CPU_secondary-shared12_9.bin": {
+          "path": "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/selftests/barrier-completed-cpu-proof-20261005-03/mirror/shared-holdout/CPU_secondary-shared12_9.bin",
+          "sha256": "f5c39f895a669ed9a32ebb712e26e800b19e5fa35224c582e84a723d3ce70097"
+        },
+        "package/数据集/uniform_1024x1024x256_d50.bin": {
+          "path": "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/selftests/barrier-completed-cpu-proof-20261005-03/mirror/package/数据集/uniform_1024x1024x256_d50.bin",
+          "sha256": "d2ace87a2344ab0005296d2968ded53d582fc299196bf549602ff7427cb74a44"
+        },
+        "package/数据集/misaligned_250x130x40_d30.bin": {
+          "path": "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/selftests/barrier-completed-cpu-proof-20261005-03/mirror/package/数据集/misaligned_250x130x40_d30.bin",
+          "sha256": "c725265a01ead3f812f665ff01d6e48ee4a96f96b84de3a5425d0961098eb6d6"
+        },
+        "package/数据集/extreme_2048x2048x512_d1pct.bin": {
+          "path": "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/selftests/barrier-completed-cpu-proof-20261005-03/mirror/package/数据集/extreme_2048x2048x512_d1pct.bin",
+          "sha256": "587633370c7e6cb0087d3dc60f2b518583f98446f6a46890d8021653da538024"
+        },
+        "package/数据集/uniform_2048x2048x512_d10.bin": {
+          "path": "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/selftests/barrier-completed-cpu-proof-20261005-03/mirror/package/数据集/uniform_2048x2048x512_d10.bin",
+          "sha256": "587633370c7e6cb0087d3dc60f2b518583f98446f6a46890d8021653da538024"
+        },
+        "package/数据集/longtail_1024x1024x256_d5.bin": {
+          "path": "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/selftests/barrier-completed-cpu-proof-20261005-03/mirror/package/数据集/longtail_1024x1024x256_d5.bin",
+          "sha256": "d2ace87a2344ab0005296d2968ded53d582fc299196bf549602ff7427cb74a44"
+        },
+        "package/数据集/block_1024x1024x256_d25.bin": {
+          "path": "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/selftests/barrier-completed-cpu-proof-20261005-03/mirror/package/数据集/block_1024x1024x256_d25.bin",
+          "sha256": "d2ace87a2344ab0005296d2968ded53d582fc299196bf549602ff7427cb74a44"
+        },
+        "package/数据集/dynamic/CPU_dyn2.bin": {
+          "path": "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/selftests/barrier-completed-cpu-proof-20261005-03/mirror/package/数据集/dynamic/CPU_dyn2.bin",
+          "sha256": "f5c39f895a669ed9a32ebb712e26e800b19e5fa35224c582e84a723d3ce70097"
+        },
+        "package/数据集/dynamic/CPU_dyn3.bin": {
+          "path": "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/selftests/barrier-completed-cpu-proof-20261005-03/mirror/package/数据集/dynamic/CPU_dyn3.bin",
+          "sha256": "f5c39f895a669ed9a32ebb712e26e800b19e5fa35224c582e84a723d3ce70097"
+        },
+        "package/数据集/dynamic/CPU_dyn1.bin": {
+          "path": "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/selftests/barrier-completed-cpu-proof-20261005-03/mirror/package/数据集/dynamic/CPU_dyn1.bin",
+          "sha256": "f5c39f895a669ed9a32ebb712e26e800b19e5fa35224c582e84a723d3ce70097"
+        },
+        "package/数据集/dynamic/CPU_dyn0.bin": {
+          "path": "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/selftests/barrier-completed-cpu-proof-20261005-03/mirror/package/数据集/dynamic/CPU_dyn0.bin",
+          "sha256": "f5c39f895a669ed9a32ebb712e26e800b19e5fa35224c582e84a723d3ce70097"
+        },
+        "package/数据集/dynamic/CPU_dyn4.bin": {
+          "path": "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/selftests/barrier-completed-cpu-proof-20261005-03/mirror/package/数据集/dynamic/CPU_dyn4.bin",
+          "sha256": "f5c39f895a669ed9a32ebb712e26e800b19e5fa35224c582e84a723d3ce70097"
+        },
+        "package/数据集/dynamic/CPU_dyn5.bin": {
+          "path": "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/selftests/barrier-completed-cpu-proof-20261005-03/mirror/package/数据集/dynamic/CPU_dyn5.bin",
+          "sha256": "f5c39f895a669ed9a32ebb712e26e800b19e5fa35224c582e84a723d3ce70097"
+        },
+        "package/数据集/dynamic/CPU_dyn7.bin": {
+          "path": "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/selftests/barrier-completed-cpu-proof-20261005-03/mirror/package/数据集/dynamic/CPU_dyn7.bin",
+          "sha256": "f5c39f895a669ed9a32ebb712e26e800b19e5fa35224c582e84a723d3ce70097"
+        },
+        "package/数据集/dynamic/CPU_dyn6.bin": {
+          "path": "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/selftests/barrier-completed-cpu-proof-20261005-03/mirror/package/数据集/dynamic/CPU_dyn6.bin",
+          "sha256": "f5c39f895a669ed9a32ebb712e26e800b19e5fa35224c582e84a723d3ce70097"
+        },
+        "regression-data/tuning/CPU_regression28_6.bin": {
+          "path": "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/selftests/barrier-completed-cpu-proof-20261005-03/mirror/regression-data/tuning/CPU_regression28_6.bin",
+          "sha256": "f5c39f895a669ed9a32ebb712e26e800b19e5fa35224c582e84a723d3ce70097"
+        },
+        "regression-data/tuning/CPU_regression28_7.bin": {
+          "path": "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/selftests/barrier-completed-cpu-proof-20261005-03/mirror/regression-data/tuning/CPU_regression28_7.bin",
+          "sha256": "f5c39f895a669ed9a32ebb712e26e800b19e5fa35224c582e84a723d3ce70097"
+        },
+        "regression-data/tuning/CPU_regression28_5.bin": {
+          "path": "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/selftests/barrier-completed-cpu-proof-20261005-03/mirror/regression-data/tuning/CPU_regression28_5.bin",
+          "sha256": "f5c39f895a669ed9a32ebb712e26e800b19e5fa35224c582e84a723d3ce70097"
+        },
+        "regression-data/tuning/CPU_regression28_4.bin": {
+          "path": "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/selftests/barrier-completed-cpu-proof-20261005-03/mirror/regression-data/tuning/CPU_regression28_4.bin",
+          "sha256": "f5c39f895a669ed9a32ebb712e26e800b19e5fa35224c582e84a723d3ce70097"
+        },
+        "regression-data/tuning/CPU_regression28_0.bin": {
+          "path": "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/selftests/barrier-completed-cpu-proof-20261005-03/mirror/regression-data/tuning/CPU_regression28_0.bin",
+          "sha256": "f5c39f895a669ed9a32ebb712e26e800b19e5fa35224c582e84a723d3ce70097"
+        },
+        "regression-data/tuning/CPU_regression28_1.bin": {
+          "path": "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/selftests/barrier-completed-cpu-proof-20261005-03/mirror/regression-data/tuning/CPU_regression28_1.bin",
+          "sha256": "f5c39f895a669ed9a32ebb712e26e800b19e5fa35224c582e84a723d3ce70097"
+        },
+        "regression-data/tuning/CPU_regression28_3.bin": {
+          "path": "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/selftests/barrier-completed-cpu-proof-20261005-03/mirror/regression-data/tuning/CPU_regression28_3.bin",
+          "sha256": "f5c39f895a669ed9a32ebb712e26e800b19e5fa35224c582e84a723d3ce70097"
+        },
+        "regression-data/tuning/CPU_regression28_2.bin": {
+          "path": "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/selftests/barrier-completed-cpu-proof-20261005-03/mirror/regression-data/tuning/CPU_regression28_2.bin",
+          "sha256": "f5c39f895a669ed9a32ebb712e26e800b19e5fa35224c582e84a723d3ce70097"
+        },
+        "regression-data/tuning/CPU_regression28_12.bin": {
+          "path": "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/selftests/barrier-completed-cpu-proof-20261005-03/mirror/regression-data/tuning/CPU_regression28_12.bin",
+          "sha256": "f5c39f895a669ed9a32ebb712e26e800b19e5fa35224c582e84a723d3ce70097"
+        },
+        "regression-data/tuning/CPU_regression28_13.bin": {
+          "path": "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/selftests/barrier-completed-cpu-proof-20261005-03/mirror/regression-data/tuning/CPU_regression28_13.bin",
+          "sha256": "f5c39f895a669ed9a32ebb712e26e800b19e5fa35224c582e84a723d3ce70097"
+        },
+        "regression-data/tuning/CPU_regression28_11.bin": {
+          "path": "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/selftests/barrier-completed-cpu-proof-20261005-03/mirror/regression-data/tuning/CPU_regression28_11.bin",
+          "sha256": "f5c39f895a669ed9a32ebb712e26e800b19e5fa35224c582e84a723d3ce70097"
+        },
+        "regression-data/tuning/CPU_regression28_10.bin": {
+          "path": "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/selftests/barrier-completed-cpu-proof-20261005-03/mirror/regression-data/tuning/CPU_regression28_10.bin",
+          "sha256": "f5c39f895a669ed9a32ebb712e26e800b19e5fa35224c582e84a723d3ce70097"
+        },
+        "regression-data/tuning/CPU_regression28_14.bin": {
+          "path": "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/selftests/barrier-completed-cpu-proof-20261005-03/mirror/regression-data/tuning/CPU_regression28_14.bin",
+          "sha256": "f5c39f895a669ed9a32ebb712e26e800b19e5fa35224c582e84a723d3ce70097"
+        },
+        "regression-data/tuning/CPU_regression28_15.bin": {
+          "path": "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/selftests/barrier-completed-cpu-proof-20261005-03/mirror/regression-data/tuning/CPU_regression28_15.bin",
+          "sha256": "f5c39f895a669ed9a32ebb712e26e800b19e5fa35224c582e84a723d3ce70097"
+        },
+        "regression-data/tuning/CPU_regression28_17.bin": {
+          "path": "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/selftests/barrier-completed-cpu-proof-20261005-03/mirror/regression-data/tuning/CPU_regression28_17.bin",
+          "sha256": "f5c39f895a669ed9a32ebb712e26e800b19e5fa35224c582e84a723d3ce70097"
+        },
+        "regression-data/tuning/CPU_regression28_16.bin": {
+          "path": "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/selftests/barrier-completed-cpu-proof-20261005-03/mirror/regression-data/tuning/CPU_regression28_16.bin",
+          "sha256": "f5c39f895a669ed9a32ebb712e26e800b19e5fa35224c582e84a723d3ce70097"
+        },
+        "regression-data/tuning/CPU_regression28_27.bin": {
+          "path": "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/selftests/barrier-completed-cpu-proof-20261005-03/mirror/regression-data/tuning/CPU_regression28_27.bin",
+          "sha256": "f5c39f895a669ed9a32ebb712e26e800b19e5fa35224c582e84a723d3ce70097"
+        },
+        "regression-data/tuning/CPU_regression28_26.bin": {
+          "path": "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/selftests/barrier-completed-cpu-proof-20261005-03/mirror/regression-data/tuning/CPU_regression28_26.bin",
+          "sha256": "f5c39f895a669ed9a32ebb712e26e800b19e5fa35224c582e84a723d3ce70097"
+        },
+        "regression-data/tuning/CPU_regression28_24.bin": {
+          "path": "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/selftests/barrier-completed-cpu-proof-20261005-03/mirror/regression-data/tuning/CPU_regression28_24.bin",
+          "sha256": "f5c39f895a669ed9a32ebb712e26e800b19e5fa35224c582e84a723d3ce70097"
+        },
+        "regression-data/tuning/CPU_regression28_18.bin": {
+          "path": "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/selftests/barrier-completed-cpu-proof-20261005-03/mirror/regression-data/tuning/CPU_regression28_18.bin",
+          "sha256": "f5c39f895a669ed9a32ebb712e26e800b19e5fa35224c582e84a723d3ce70097"
+        },
+        "regression-data/tuning/CPU_regression28_19.bin": {
+          "path": "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/selftests/barrier-completed-cpu-proof-20261005-03/mirror/regression-data/tuning/CPU_regression28_19.bin",
+          "sha256": "f5c39f895a669ed9a32ebb712e26e800b19e5fa35224c582e84a723d3ce70097"
+        },
+        "regression-data/tuning/CPU_regression28_25.bin": {
+          "path": "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/selftests/barrier-completed-cpu-proof-20261005-03/mirror/regression-data/tuning/CPU_regression28_25.bin",
+          "sha256": "f5c39f895a669ed9a32ebb712e26e800b19e5fa35224c582e84a723d3ce70097"
+        },
+        "regression-data/tuning/CPU_regression28_21.bin": {
+          "path": "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/selftests/barrier-completed-cpu-proof-20261005-03/mirror/regression-data/tuning/CPU_regression28_21.bin",
+          "sha256": "f5c39f895a669ed9a32ebb712e26e800b19e5fa35224c582e84a723d3ce70097"
+        },
+        "regression-data/tuning/CPU_regression28_20.bin": {
+          "path": "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/selftests/barrier-completed-cpu-proof-20261005-03/mirror/regression-data/tuning/CPU_regression28_20.bin",
+          "sha256": "f5c39f895a669ed9a32ebb712e26e800b19e5fa35224c582e84a723d3ce70097"
+        },
+        "regression-data/tuning/CPU_regression28_22.bin": {
+          "path": "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/selftests/barrier-completed-cpu-proof-20261005-03/mirror/regression-data/tuning/CPU_regression28_22.bin",
+          "sha256": "f5c39f895a669ed9a32ebb712e26e800b19e5fa35224c582e84a723d3ce70097"
+        },
+        "regression-data/tuning/CPU_regression28_23.bin": {
+          "path": "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/selftests/barrier-completed-cpu-proof-20261005-03/mirror/regression-data/tuning/CPU_regression28_23.bin",
+          "sha256": "f5c39f895a669ed9a32ebb712e26e800b19e5fa35224c582e84a723d3ce70097"
+        },
+        "regression-data/tuning/CPU_regression28_9.bin": {
+          "path": "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/selftests/barrier-completed-cpu-proof-20261005-03/mirror/regression-data/tuning/CPU_regression28_9.bin",
+          "sha256": "f5c39f895a669ed9a32ebb712e26e800b19e5fa35224c582e84a723d3ce70097"
+        },
+        "regression-data/tuning/CPU_regression28_8.bin": {
+          "path": "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/selftests/barrier-completed-cpu-proof-20261005-03/mirror/regression-data/tuning/CPU_regression28_8.bin",
+          "sha256": "f5c39f895a669ed9a32ebb712e26e800b19e5fa35224c582e84a723d3ce70097"
+        },
+        "previous-deep-data/tuning/CPU_previous-deep28_17.bin": {
+          "path": "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/selftests/barrier-completed-cpu-proof-20261005-03/mirror/previous-deep-data/tuning/CPU_previous-deep28_17.bin",
+          "sha256": "f5c39f895a669ed9a32ebb712e26e800b19e5fa35224c582e84a723d3ce70097"
+        },
+        "previous-deep-data/tuning/CPU_previous-deep28_16.bin": {
+          "path": "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/selftests/barrier-completed-cpu-proof-20261005-03/mirror/previous-deep-data/tuning/CPU_previous-deep28_16.bin",
+          "sha256": "f5c39f895a669ed9a32ebb712e26e800b19e5fa35224c582e84a723d3ce70097"
+        },
+        "previous-deep-data/tuning/CPU_previous-deep28_14.bin": {
+          "path": "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/selftests/barrier-completed-cpu-proof-20261005-03/mirror/previous-deep-data/tuning/CPU_previous-deep28_14.bin",
+          "sha256": "f5c39f895a669ed9a32ebb712e26e800b19e5fa35224c582e84a723d3ce70097"
+        },
+        "previous-deep-data/tuning/CPU_previous-deep28_15.bin": {
+          "path": "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/selftests/barrier-completed-cpu-proof-20261005-03/mirror/previous-deep-data/tuning/CPU_previous-deep28_15.bin",
+          "sha256": "f5c39f895a669ed9a32ebb712e26e800b19e5fa35224c582e84a723d3ce70097"
+        },
+        "previous-deep-data/tuning/CPU_previous-deep28_11.bin": {
+          "path": "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/selftests/barrier-completed-cpu-proof-20261005-03/mirror/previous-deep-data/tuning/CPU_previous-deep28_11.bin",
+          "sha256": "f5c39f895a669ed9a32ebb712e26e800b19e5fa35224c582e84a723d3ce70097"
+        },
+        "previous-deep-data/tuning/CPU_previous-deep28_10.bin": {
+          "path": "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/selftests/barrier-completed-cpu-proof-20261005-03/mirror/previous-deep-data/tuning/CPU_previous-deep28_10.bin",
+          "sha256": "f5c39f895a669ed9a32ebb712e26e800b19e5fa35224c582e84a723d3ce70097"
+        },
+        "previous-deep-data/tuning/CPU_previous-deep28_12.bin": {
+          "path": "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/selftests/barrier-completed-cpu-proof-20261005-03/mirror/previous-deep-data/tuning/CPU_previous-deep28_12.bin",
+          "sha256": "f5c39f895a669ed9a32ebb712e26e800b19e5fa35224c582e84a723d3ce70097"
+        },
+        "previous-deep-data/tuning/CPU_previous-deep28_13.bin": {
+          "path": "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/selftests/barrier-completed-cpu-proof-20261005-03/mirror/previous-deep-data/tuning/CPU_previous-deep28_13.bin",
+          "sha256": "f5c39f895a669ed9a32ebb712e26e800b19e5fa35224c582e84a723d3ce70097"
+        },
+        "previous-deep-data/tuning/CPU_previous-deep28_3.bin": {
+          "path": "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/selftests/barrier-completed-cpu-proof-20261005-03/mirror/previous-deep-data/tuning/CPU_previous-deep28_3.bin",
+          "sha256": "f5c39f895a669ed9a32ebb712e26e800b19e5fa35224c582e84a723d3ce70097"
+        },
+        "previous-deep-data/tuning/CPU_previous-deep28_2.bin": {
+          "path": "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/selftests/barrier-completed-cpu-proof-20261005-03/mirror/previous-deep-data/tuning/CPU_previous-deep28_2.bin",
+          "sha256": "f5c39f895a669ed9a32ebb712e26e800b19e5fa35224c582e84a723d3ce70097"
+        },
+        "previous-deep-data/tuning/CPU_previous-deep28_0.bin": {
+          "path": "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/selftests/barrier-completed-cpu-proof-20261005-03/mirror/previous-deep-data/tuning/CPU_previous-deep28_0.bin",
+          "sha256": "f5c39f895a669ed9a32ebb712e26e800b19e5fa35224c582e84a723d3ce70097"
+        },
+        "previous-deep-data/tuning/CPU_previous-deep28_1.bin": {
+          "path": "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/selftests/barrier-completed-cpu-proof-20261005-03/mirror/previous-deep-data/tuning/CPU_previous-deep28_1.bin",
+          "sha256": "f5c39f895a669ed9a32ebb712e26e800b19e5fa35224c582e84a723d3ce70097"
+        },
+        "previous-deep-data/tuning/CPU_previous-deep28_5.bin": {
+          "path": "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/selftests/barrier-completed-cpu-proof-20261005-03/mirror/previous-deep-data/tuning/CPU_previous-deep28_5.bin",
+          "sha256": "f5c39f895a669ed9a32ebb712e26e800b19e5fa35224c582e84a723d3ce70097"
+        },
+        "previous-deep-data/tuning/CPU_previous-deep28_4.bin": {
+          "path": "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/selftests/barrier-completed-cpu-proof-20261005-03/mirror/previous-deep-data/tuning/CPU_previous-deep28_4.bin",
+          "sha256": "f5c39f895a669ed9a32ebb712e26e800b19e5fa35224c582e84a723d3ce70097"
+        },
+        "previous-deep-data/tuning/CPU_previous-deep28_6.bin": {
+          "path": "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/selftests/barrier-completed-cpu-proof-20261005-03/mirror/previous-deep-data/tuning/CPU_previous-deep28_6.bin",
+          "sha256": "f5c39f895a669ed9a32ebb712e26e800b19e5fa35224c582e84a723d3ce70097"
+        },
+        "previous-deep-data/tuning/CPU_previous-deep28_7.bin": {
+          "path": "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/selftests/barrier-completed-cpu-proof-20261005-03/mirror/previous-deep-data/tuning/CPU_previous-deep28_7.bin",
+          "sha256": "f5c39f895a669ed9a32ebb712e26e800b19e5fa35224c582e84a723d3ce70097"
+        },
+        "previous-deep-data/tuning/CPU_previous-deep28_9.bin": {
+          "path": "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/selftests/barrier-completed-cpu-proof-20261005-03/mirror/previous-deep-data/tuning/CPU_previous-deep28_9.bin",
+          "sha256": "f5c39f895a669ed9a32ebb712e26e800b19e5fa35224c582e84a723d3ce70097"
+        },
+        "previous-deep-data/tuning/CPU_previous-deep28_8.bin": {
+          "path": "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/selftests/barrier-completed-cpu-proof-20261005-03/mirror/previous-deep-data/tuning/CPU_previous-deep28_8.bin",
+          "sha256": "f5c39f895a669ed9a32ebb712e26e800b19e5fa35224c582e84a723d3ce70097"
+        },
+        "previous-deep-data/tuning/CPU_previous-deep28_22.bin": {
+          "path": "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/selftests/barrier-completed-cpu-proof-20261005-03/mirror/previous-deep-data/tuning/CPU_previous-deep28_22.bin",
+          "sha256": "f5c39f895a669ed9a32ebb712e26e800b19e5fa35224c582e84a723d3ce70097"
+        },
+        "previous-deep-data/tuning/CPU_previous-deep28_23.bin": {
+          "path": "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/selftests/barrier-completed-cpu-proof-20261005-03/mirror/previous-deep-data/tuning/CPU_previous-deep28_23.bin",
+          "sha256": "f5c39f895a669ed9a32ebb712e26e800b19e5fa35224c582e84a723d3ce70097"
+        },
+        "previous-deep-data/tuning/CPU_previous-deep28_21.bin": {
+          "path": "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/selftests/barrier-completed-cpu-proof-20261005-03/mirror/previous-deep-data/tuning/CPU_previous-deep28_21.bin",
+          "sha256": "f5c39f895a669ed9a32ebb712e26e800b19e5fa35224c582e84a723d3ce70097"
+        },
+        "previous-deep-data/tuning/CPU_previous-deep28_20.bin": {
+          "path": "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/selftests/barrier-completed-cpu-proof-20261005-03/mirror/previous-deep-data/tuning/CPU_previous-deep28_20.bin",
+          "sha256": "f5c39f895a669ed9a32ebb712e26e800b19e5fa35224c582e84a723d3ce70097"
+        },
+        "previous-deep-data/tuning/CPU_previous-deep28_24.bin": {
+          "path": "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/selftests/barrier-completed-cpu-proof-20261005-03/mirror/previous-deep-data/tuning/CPU_previous-deep28_24.bin",
+          "sha256": "f5c39f895a669ed9a32ebb712e26e800b19e5fa35224c582e84a723d3ce70097"
+        },
+        "previous-deep-data/tuning/CPU_previous-deep28_18.bin": {
+          "path": "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/selftests/barrier-completed-cpu-proof-20261005-03/mirror/previous-deep-data/tuning/CPU_previous-deep28_18.bin",
+          "sha256": "f5c39f895a669ed9a32ebb712e26e800b19e5fa35224c582e84a723d3ce70097"
+        },
+        "previous-deep-data/tuning/CPU_previous-deep28_19.bin": {
+          "path": "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/selftests/barrier-completed-cpu-proof-20261005-03/mirror/previous-deep-data/tuning/CPU_previous-deep28_19.bin",
+          "sha256": "f5c39f895a669ed9a32ebb712e26e800b19e5fa35224c582e84a723d3ce70097"
+        },
+        "previous-deep-data/tuning/CPU_previous-deep28_25.bin": {
+          "path": "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/selftests/barrier-completed-cpu-proof-20261005-03/mirror/previous-deep-data/tuning/CPU_previous-deep28_25.bin",
+          "sha256": "f5c39f895a669ed9a32ebb712e26e800b19e5fa35224c582e84a723d3ce70097"
+        },
+        "previous-deep-data/tuning/CPU_previous-deep28_27.bin": {
+          "path": "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/selftests/barrier-completed-cpu-proof-20261005-03/mirror/previous-deep-data/tuning/CPU_previous-deep28_27.bin",
+          "sha256": "f5c39f895a669ed9a32ebb712e26e800b19e5fa35224c582e84a723d3ce70097"
+        },
+        "previous-deep-data/tuning/CPU_previous-deep28_26.bin": {
+          "path": "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/selftests/barrier-completed-cpu-proof-20261005-03/mirror/previous-deep-data/tuning/CPU_previous-deep28_26.bin",
+          "sha256": "f5c39f895a669ed9a32ebb712e26e800b19e5fa35224c582e84a723d3ce70097"
+        },
+        "numerics/CPU_numeric14_2.bin": {
+          "path": "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/selftests/barrier-completed-cpu-proof-20261005-03/mirror/numerics/CPU_numeric14_2.bin",
+          "sha256": "f5c39f895a669ed9a32ebb712e26e800b19e5fa35224c582e84a723d3ce70097"
+        },
+        "numerics/CPU_numeric14_3.bin": {
+          "path": "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/selftests/barrier-completed-cpu-proof-20261005-03/mirror/numerics/CPU_numeric14_3.bin",
+          "sha256": "f5c39f895a669ed9a32ebb712e26e800b19e5fa35224c582e84a723d3ce70097"
+        },
+        "numerics/CPU_numeric14_1.bin": {
+          "path": "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/selftests/barrier-completed-cpu-proof-20261005-03/mirror/numerics/CPU_numeric14_1.bin",
+          "sha256": "f5c39f895a669ed9a32ebb712e26e800b19e5fa35224c582e84a723d3ce70097"
+        },
+        "numerics/CPU_numeric14_0.bin": {
+          "path": "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/selftests/barrier-completed-cpu-proof-20261005-03/mirror/numerics/CPU_numeric14_0.bin",
+          "sha256": "f5c39f895a669ed9a32ebb712e26e800b19e5fa35224c582e84a723d3ce70097"
+        },
+        "numerics/CPU_numeric14_4.bin": {
+          "path": "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/selftests/barrier-completed-cpu-proof-20261005-03/mirror/numerics/CPU_numeric14_4.bin",
+          "sha256": "f5c39f895a669ed9a32ebb712e26e800b19e5fa35224c582e84a723d3ce70097"
+        },
+        "numerics/CPU_numeric14_13.bin": {
+          "path": "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/selftests/barrier-completed-cpu-proof-20261005-03/mirror/numerics/CPU_numeric14_13.bin",
+          "sha256": "f5c39f895a669ed9a32ebb712e26e800b19e5fa35224c582e84a723d3ce70097"
+        },
+        "numerics/CPU_numeric14_12.bin": {
+          "path": "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/selftests/barrier-completed-cpu-proof-20261005-03/mirror/numerics/CPU_numeric14_12.bin",
+          "sha256": "f5c39f895a669ed9a32ebb712e26e800b19e5fa35224c582e84a723d3ce70097"
+        },
+        "numerics/CPU_numeric14_5.bin": {
+          "path": "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/selftests/barrier-completed-cpu-proof-20261005-03/mirror/numerics/CPU_numeric14_5.bin",
+          "sha256": "f5c39f895a669ed9a32ebb712e26e800b19e5fa35224c582e84a723d3ce70097"
+        },
+        "numerics/CPU_numeric14_7.bin": {
+          "path": "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/selftests/barrier-completed-cpu-proof-20261005-03/mirror/numerics/CPU_numeric14_7.bin",
+          "sha256": "f5c39f895a669ed9a32ebb712e26e800b19e5fa35224c582e84a723d3ce70097"
+        },
+        "numerics/CPU_numeric14_10.bin": {
+          "path": "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/selftests/barrier-completed-cpu-proof-20261005-03/mirror/numerics/CPU_numeric14_10.bin",
+          "sha256": "f5c39f895a669ed9a32ebb712e26e800b19e5fa35224c582e84a723d3ce70097"
+        },
+        "numerics/CPU_numeric14_11.bin": {
+          "path": "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/selftests/barrier-completed-cpu-proof-20261005-03/mirror/numerics/CPU_numeric14_11.bin",
+          "sha256": "f5c39f895a669ed9a32ebb712e26e800b19e5fa35224c582e84a723d3ce70097"
+        },
+        "numerics/CPU_numeric14_6.bin": {
+          "path": "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/selftests/barrier-completed-cpu-proof-20261005-03/mirror/numerics/CPU_numeric14_6.bin",
+          "sha256": "f5c39f895a669ed9a32ebb712e26e800b19e5fa35224c582e84a723d3ce70097"
+        },
+        "numerics/CPU_numeric14_8.bin": {
+          "path": "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/selftests/barrier-completed-cpu-proof-20261005-03/mirror/numerics/CPU_numeric14_8.bin",
+          "sha256": "f5c39f895a669ed9a32ebb712e26e800b19e5fa35224c582e84a723d3ce70097"
+        },
+        "numerics/CPU_numeric14_9.bin": {
+          "path": "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/selftests/barrier-completed-cpu-proof-20261005-03/mirror/numerics/CPU_numeric14_9.bin",
+          "sha256": "f5c39f895a669ed9a32ebb712e26e800b19e5fa35224c582e84a723d3ce70097"
+        },
+        "data/spec.json": {
+          "path": "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/selftests/barrier-completed-cpu-proof-20261005-03/mirror/data/spec.json",
+          "sha256": "d101ebe4b7160e4425ae1b0bfa86043ba5088651ef575ac36c3cec4e7f8e15d7"
+        },
+        "data/manifest.json": {
+          "path": "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/selftests/barrier-completed-cpu-proof-20261005-03/mirror/data/manifest.json",
+          "sha256": "d101ebe4b7160e4425ae1b0bfa86043ba5088651ef575ac36c3cec4e7f8e15d7"
+        },
+        "shared-holdout/spec.json": {
+          "path": "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/selftests/barrier-completed-cpu-proof-20261005-03/mirror/shared-holdout/spec.json",
+          "sha256": "718189f46489bca4670030ca804b6d58da86f68277c03795fd146905168f3e03"
+        },
+        "shared-holdout/manifest.json": {
+          "path": "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/selftests/barrier-completed-cpu-proof-20261005-03/mirror/shared-holdout/manifest.json",
+          "sha256": "2c1d1e8c8e6b2e98608818f3ba7310c3d122f37e1fe5019bc4c85df6c5327274"
+        },
+        "source-manifest.json": {
+          "path": "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/selftests/barrier-completed-cpu-proof-20261005-03/mirror/source-manifest.json",
+          "sha256": "1574f9fc2cb100d5a833eedfbab16b1e182df9624b2296bf4aab7c94ec5ce5d2"
+        },
+        "data/sha256-manifest.json": {
+          "path": "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/selftests/barrier-completed-cpu-proof-20261005-03/mirror/data/sha256-manifest.json",
+          "sha256": "62268ccc6fabf37cee2c1335f037fd71cd19c7ab1d1b8156ba08c79b7582c90e"
+        },
+        "regression-sha256-manifest.json": {
+          "path": "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/selftests/barrier-completed-cpu-proof-20261005-03/mirror/regression-sha256-manifest.json",
+          "sha256": "fa7dabdc2560083f8b6d7589610f45e7f9d30de93cdb62fe395309da35a6bf9b"
+        },
+        "regression-data/manifest.json": {
+          "path": "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/selftests/barrier-completed-cpu-proof-20261005-03/mirror/regression-data/manifest.json",
+          "sha256": "d101ebe4b7160e4425ae1b0bfa86043ba5088651ef575ac36c3cec4e7f8e15d7"
+        },
+        "previous-deep-data/sha256-manifest.json": {
+          "path": "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/selftests/barrier-completed-cpu-proof-20261005-03/mirror/previous-deep-data/sha256-manifest.json",
+          "sha256": "0d873b0fa44d70ba1451020b9f03f724d850177b284bb1139624398aaad8b123"
+        },
+        "previous-deep-data/manifest.json": {
+          "path": "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/selftests/barrier-completed-cpu-proof-20261005-03/mirror/previous-deep-data/manifest.json",
+          "sha256": "61d844e3e37bab027368e6636bde9b73a7da662985e3b39891028e231b5ecc8c"
+        },
+        "numerics/manifest.json": {
+          "path": "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/selftests/barrier-completed-cpu-proof-20261005-03/mirror/numerics/manifest.json",
+          "sha256": "9819c8595572285429e08d71ae7a9dc9cd4a297babcd28a4c8a4d20a3c1c610e"
+        },
+        "shared-holdout/sha256-manifest.json": {
+          "path": "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/selftests/barrier-completed-cpu-proof-20261005-03/mirror/shared-holdout/sha256-manifest.json",
+          "sha256": "fd0f4c66a30c62b078187af8105cd94cb0285ef54df5dbc61323ab7a20ba2a2e"
+        },
+        "package/README.md": {
+          "path": "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/selftests/barrier-completed-cpu-proof-20261005-03/mirror/package/README.md",
+          "sha256": "e1ef7634547a5c108bab9070adb399aa69a494913220fea567c489810731ce84"
+        },
+        "package/测试代码/ns_spmm.h": {
+          "path": "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/selftests/barrier-completed-cpu-proof-20261005-03/mirror/package/测试代码/ns_spmm.h",
+          "sha256": "4a598dc96ceb89834203ebd98f56f9abc894cc019c54fb03f5bdff4cfe8b43a1"
+        },
+        "package/测试代码/CMakeLists.txt": {
+          "path": "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/selftests/barrier-completed-cpu-proof-20261005-03/mirror/package/测试代码/CMakeLists.txt",
+          "sha256": "335096051f3da93799c3d7e5df7f8733629add7ee0befc62a1f1df1374fc861c"
+        },
+        "package/测试代码/run_all.sh": {
+          "path": "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/selftests/barrier-completed-cpu-proof-20261005-03/mirror/package/测试代码/run_all.sh",
+          "sha256": "1e12880073138c7aebef359c4b7435591da17f5dce15f69d29143e584000ef03"
+        },
+        "package/测试代码/test_spmm.hip": {
+          "path": "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/selftests/barrier-completed-cpu-proof-20261005-03/mirror/package/测试代码/test_spmm.hip",
+          "sha256": "32fcadd7d5104ec31f6eb34c8fdbaa4bc75bc11170eb413ca4c5b85a17fef8e4"
+        },
+        "package/测试代码/solution_template.hip": {
+          "path": "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/frontier-round-20261004-052536/tools/selftests/barrier-completed-cpu-proof-20261005-03/mirror/package/测试代码/solution_template.hip",
+          "sha256": "2229f58dc15dad803a9f5864c744b055d0383b58b903294141ad0b8c055994cb"
+        }
+      },
+      "cmake_provenance": {
+        "formal_sha256": "16854971592e6722b1649be6b0289bb1d16dc45b116767b82a87d232ab62bd1a",
+        "public_template_sha256": "335096051f3da93799c3d7e5df7f8733629add7ee0befc62a1f1df1374fc861c",
+        "distinct_sources": true,
+        "public_package_files": 20,
+        "all_target_cmake_renames_and_flags_equal": true
+      },
+      "selection_copy_sha256": "410b20afecff6ec0cf1f0a77fa286b3c5b99457f2475fe165a4ceacdc0dd8082",
+      "selection_original_file_sha256_declared": "410b20afecff6ec0cf1f0a77fa286b3c5b99457f2475fe165a4ceacdc0dd8082",
+      "dimensions": {
+        "/CPU_ONLY_FRONTIER_FIXTURE/data/holdout/CPU_holdout12_3.bin": [
+          9,
+          23,
+          128,
+          9
+        ],
+        "/CPU_ONLY_FRONTIER_FIXTURE/data/holdout/CPU_holdout12_2.bin": [
+          9,
+          23,
+          128,
+          9
+        ],
+        "/CPU_ONLY_FRONTIER_FIXTURE/data/holdout/CPU_holdout12_0.bin": [
+          9,
+          23,
+          128,
+          9
+        ],
+        "/CPU_ONLY_FRONTIER_FIXTURE/data/holdout/CPU_holdout12_1.bin": [
+          9,
+          23,
+          128,
+          9
+        ],
+        "/CPU_ONLY_FRONTIER_FIXTURE/data/holdout/CPU_holdout12_5.bin": [
+          9,
+          23,
+          128,
+          9
+        ],
+        "/CPU_ONLY_FRONTIER_FIXTURE/data/holdout/CPU_holdout12_4.bin": [
+          9,
+          23,
+          128,
+          9
+        ],
+        "/CPU_ONLY_FRONTIER_FIXTURE/data/holdout/CPU_holdout12_6.bin": [
+          9,
+          23,
+          128,
+          9
+        ],
+        "/CPU_ONLY_FRONTIER_FIXTURE/data/holdout/CPU_holdout12_7.bin": [
+          9,
+          23,
+          128,
+          9
+        ],
+        "/CPU_ONLY_FRONTIER_FIXTURE/data/holdout/CPU_holdout12_9.bin": [
+          9,
+          23,
+          128,
+          9
+        ],
+        "/CPU_ONLY_FRONTIER_FIXTURE/data/holdout/CPU_holdout12_8.bin": [
+          9,
+          23,
+          128,
+          9
+        ],
+        "/CPU_ONLY_FRONTIER_FIXTURE/data/holdout/CPU_holdout12_10.bin": [
+          9,
+          23,
+          128,
+          9
+        ],
+        "/CPU_ONLY_FRONTIER_FIXTURE/data/holdout/CPU_holdout12_11.bin": [
+          9,
+          23,
+          128,
+          9
+        ],
+        "/CPU_ONLY_FRONTIER_FIXTURE/data/tuning/CPU_tuning16_2.bin": [
+          9,
+          23,
+          128,
+          9
+        ],
+        "/CPU_ONLY_FRONTIER_FIXTURE/data/tuning/CPU_tuning16_3.bin": [
+          9,
+          23,
+          128,
+          9
+        ],
+        "/CPU_ONLY_FRONTIER_FIXTURE/data/tuning/CPU_tuning16_1.bin": [
+          9,
+          23,
+          128,
+          9
+        ],
+        "/CPU_ONLY_FRONTIER_FIXTURE/data/tuning/CPU_tuning16_0.bin": [
+          9,
+          23,
+          128,
+          9
+        ],
+        "/CPU_ONLY_FRONTIER_FIXTURE/data/tuning/CPU_tuning16_4.bin": [
+          9,
+          23,
+          128,
+          9
+        ],
+        "/CPU_ONLY_FRONTIER_FIXTURE/data/tuning/CPU_tuning16_5.bin": [
+          9,
+          23,
+          128,
+          9
+        ],
+        "/CPU_ONLY_FRONTIER_FIXTURE/data/tuning/CPU_tuning16_7.bin": [
+          9,
+          23,
+          128,
+          9
+        ],
+        "/CPU_ONLY_FRONTIER_FIXTURE/data/tuning/CPU_tuning16_6.bin": [
+          9,
+          23,
+          128,
+          9
+        ],
+        "/CPU_ONLY_FRONTIER_FIXTURE/data/tuning/CPU_tuning16_11.bin": [
+          9,
+          23,
+          128,
+          9
+        ],
+        "/CPU_ONLY_FRONTIER_FIXTURE/data/tuning/CPU_tuning16_10.bin": [
+          9,
+          23,
+          128,
+          9
+        ],
+        "/CPU_ONLY_FRONTIER_FIXTURE/data/tuning/CPU_tuning16_8.bin": [
+          9,
+          23,
+          128,
+          9
+        ],
+        "/CPU_ONLY_FRONTIER_FIXTURE/data/tuning/CPU_tuning16_12.bin": [
+          9,
+          23,
+          128,
+          9
+        ],
+        "/CPU_ONLY_FRONTIER_FIXTURE/data/tuning/CPU_tuning16_13.bin": [
+          9,
+          23,
+          128,
+          9
+        ],
+        "/CPU_ONLY_FRONTIER_FIXTURE/data/tuning/CPU_tuning16_9.bin": [
+          9,
+          23,
+          128,
+          9
+        ],
+        "/CPU_ONLY_FRONTIER_FIXTURE/data/tuning/CPU_tuning16_14.bin": [
+          9,
+          23,
+          128,
+          9
+        ],
+        "/CPU_ONLY_FRONTIER_FIXTURE/data/tuning/CPU_tuning16_15.bin": [
+          9,
+          23,
+          128,
+          9
+        ],
+        "/CPU_ONLY_FRONTIER_FIXTURE/shared-holdout/CPU_secondary-shared12_1.bin": [
+          9,
+          23,
+          128,
+          9
+        ],
+        "/CPU_ONLY_FRONTIER_FIXTURE/shared-holdout/CPU_secondary-shared12_0.bin": [
+          9,
+          23,
+          128,
+          9
+        ],
+        "/CPU_ONLY_FRONTIER_FIXTURE/shared-holdout/CPU_secondary-shared12_2.bin": [
+          9,
+          23,
+          128,
+          9
+        ],
+        "/CPU_ONLY_FRONTIER_FIXTURE/shared-holdout/CPU_secondary-shared12_3.bin": [
+          9,
+          23,
+          128,
+          9
+        ],
+        "/CPU_ONLY_FRONTIER_FIXTURE/shared-holdout/CPU_secondary-shared12_7.bin": [
+          9,
+          23,
+          128,
+          9
+        ],
+        "/CPU_ONLY_FRONTIER_FIXTURE/shared-holdout/CPU_secondary-shared12_6.bin": [
+          9,
+          23,
+          128,
+          9
+        ],
+        "/CPU_ONLY_FRONTIER_FIXTURE/shared-holdout/CPU_secondary-shared12_4.bin": [
+          9,
+          23,
+          128,
+          9
+        ],
+        "/CPU_ONLY_FRONTIER_FIXTURE/shared-holdout/CPU_secondary-shared12_5.bin": [
+          9,
+          23,
+          128,
+          9
+        ],
+        "/CPU_ONLY_FRONTIER_FIXTURE/shared-holdout/CPU_secondary-shared12_11.bin": [
+          9,
+          23,
+          128,
+          9
+        ],
+        "/CPU_ONLY_FRONTIER_FIXTURE/shared-holdout/CPU_secondary-shared12_10.bin": [
+          9,
+          23,
+          128,
+          9
+        ],
+        "/CPU_ONLY_FRONTIER_FIXTURE/shared-holdout/CPU_secondary-shared12_8.bin": [
+          9,
+          23,
+          128,
+          9
+        ],
+        "/CPU_ONLY_FRONTIER_FIXTURE/shared-holdout/CPU_secondary-shared12_9.bin": [
+          9,
+          23,
+          128,
+          9
+        ],
+        "/CPU_ONLY_FRONTIER_FIXTURE/package/数据集/uniform_1024x1024x256_d50.bin": [
+          9,
+          23,
+          256,
+          9
+        ],
+        "/CPU_ONLY_FRONTIER_FIXTURE/package/数据集/misaligned_250x130x40_d30.bin": [
+          9,
+          23,
+          40,
+          9
+        ],
+        "/CPU_ONLY_FRONTIER_FIXTURE/package/数据集/extreme_2048x2048x512_d1pct.bin": [
+          9,
+          23,
+          512,
+          9
+        ],
+        "/CPU_ONLY_FRONTIER_FIXTURE/package/数据集/uniform_2048x2048x512_d10.bin": [
+          9,
+          23,
+          512,
+          9
+        ],
+        "/CPU_ONLY_FRONTIER_FIXTURE/package/数据集/longtail_1024x1024x256_d5.bin": [
+          9,
+          23,
+          256,
+          9
+        ],
+        "/CPU_ONLY_FRONTIER_FIXTURE/package/数据集/block_1024x1024x256_d25.bin": [
+          9,
+          23,
+          256,
+          9
+        ],
+        "/CPU_ONLY_FRONTIER_FIXTURE/package/数据集/dynamic/CPU_dyn2.bin": [
+          9,
+          23,
+          128,
+          9
+        ],
+        "/CPU_ONLY_FRONTIER_FIXTURE/package/数据集/dynamic/CPU_dyn3.bin": [
+          9,
+          23,
+          128,
+          9
+        ],
+        "/CPU_ONLY_FRONTIER_FIXTURE/package/数据集/dynamic/CPU_dyn1.bin": [
+          9,
+          23,
+          128,
+          9
+        ],
+        "/CPU_ONLY_FRONTIER_FIXTURE/package/数据集/dynamic/CPU_dyn0.bin": [
+          9,
+          23,
+          128,
+          9
+        ],
+        "/CPU_ONLY_FRONTIER_FIXTURE/package/数据集/dynamic/CPU_dyn4.bin": [
+          9,
+          23,
+          128,
+          9
+        ],
+        "/CPU_ONLY_FRONTIER_FIXTURE/package/数据集/dynamic/CPU_dyn5.bin": [
+          9,
+          23,
+          128,
+          9
+        ],
+        "/CPU_ONLY_FRONTIER_FIXTURE/package/数据集/dynamic/CPU_dyn7.bin": [
+          9,
+          23,
+          128,
+          9
+        ],
+        "/CPU_ONLY_FRONTIER_FIXTURE/package/数据集/dynamic/CPU_dyn6.bin": [
+          9,
+          23,
+          128,
+          9
+        ],
+        "/CPU_ONLY_FRONTIER_FIXTURE/regression-data/tuning/CPU_regression28_6.bin": [
+          9,
+          23,
+          128,
+          9
+        ],
+        "/CPU_ONLY_FRONTIER_FIXTURE/regression-data/tuning/CPU_regression28_7.bin": [
+          9,
+          23,
+          128,
+          9
+        ],
+        "/CPU_ONLY_FRONTIER_FIXTURE/regression-data/tuning/CPU_regression28_5.bin": [
+          9,
+          23,
+          128,
+          9
+        ],
+        "/CPU_ONLY_FRONTIER_FIXTURE/regression-data/tuning/CPU_regression28_4.bin": [
+          9,
+          23,
+          128,
+          9
+        ],
+        "/CPU_ONLY_FRONTIER_FIXTURE/regression-data/tuning/CPU_regression28_0.bin": [
+          9,
+          23,
+          128,
+          9
+        ],
+        "/CPU_ONLY_FRONTIER_FIXTURE/regression-data/tuning/CPU_regression28_1.bin": [
+          9,
+          23,
+          128,
+          9
+        ],
+        "/CPU_ONLY_FRONTIER_FIXTURE/regression-data/tuning/CPU_regression28_3.bin": [
+          9,
+          23,
+          128,
+          9
+        ],
+        "/CPU_ONLY_FRONTIER_FIXTURE/regression-data/tuning/CPU_regression28_2.bin": [
+          9,
+          23,
+          128,
+          9
+        ],
+        "/CPU_ONLY_FRONTIER_FIXTURE/regression-data/tuning/CPU_regression28_12.bin": [
+          9,
+          23,
+          128,
+          9
+        ],
+        "/CPU_ONLY_FRONTIER_FIXTURE/regression-data/tuning/CPU_regression28_13.bin": [
+          9,
+          23,
+          128,
+          9
+        ],
+        "/CPU_ONLY_FRONTIER_FIXTURE/regression-data/tuning/CPU_regression28_11.bin": [
+          9,
+          23,
+          128,
+          9
+        ],
+        "/CPU_ONLY_FRONTIER_FIXTURE/regression-data/tuning/CPU_regression28_10.bin": [
+          9,
+          23,
+          128,
+          9
+        ],
+        "/CPU_ONLY_FRONTIER_FIXTURE/regression-data/tuning/CPU_regression28_14.bin": [
+          9,
+          23,
+          128,
+          9
+        ],
+        "/CPU_ONLY_FRONTIER_FIXTURE/regression-data/tuning/CPU_regression28_15.bin": [
+          9,
+          23,
+          128,
+          9
+        ],
+        "/CPU_ONLY_FRONTIER_FIXTURE/regression-data/tuning/CPU_regression28_17.bin": [
+          9,
+          23,
+          128,
+          9
+        ],
+        "/CPU_ONLY_FRONTIER_FIXTURE/regression-data/tuning/CPU_regression28_16.bin": [
+          9,
+          23,
+          128,
+          9
+        ],
+        "/CPU_ONLY_FRONTIER_FIXTURE/regression-data/tuning/CPU_regression28_27.bin": [
+          9,
+          23,
+          128,
+          9
+        ],
+        "/CPU_ONLY_FRONTIER_FIXTURE/regression-data/tuning/CPU_regression28_26.bin": [
+          9,
+          23,
+          128,
+          9
+        ],
+        "/CPU_ONLY_FRONTIER_FIXTURE/regression-data/tuning/CPU_regression28_24.bin": [
+          9,
+          23,
+          128,
+          9
+        ],
+        "/CPU_ONLY_FRONTIER_FIXTURE/regression-data/tuning/CPU_regression28_18.bin": [
+          9,
+          23,
+          128,
+          9
+        ],
+        "/CPU_ONLY_FRONTIER_FIXTURE/regression-data/tuning/CPU_regression28_19.bin": [
+          9,
+          23,
+          128,
+          9
+        ],
+        "/CPU_ONLY_FRONTIER_FIXTURE/regression-data/tuning/CPU_regression28_25.bin": [
+          9,
+          23,
+          128,
+          9
+        ],
+        "/CPU_ONLY_FRONTIER_FIXTURE/regression-data/tuning/CPU_regression28_21.bin": [
+          9,
+          23,
+          128,
+          9
+        ],
+        "/CPU_ONLY_FRONTIER_FIXTURE/regression-data/tuning/CPU_regression28_20.bin": [
+          9,
+          23,
+          128,
+          9
+        ],
+        "/CPU_ONLY_FRONTIER_FIXTURE/regression-data/tuning/CPU_regression28_22.bin": [
+          9,
+          23,
+          128,
+          9
+        ],
+        "/CPU_ONLY_FRONTIER_FIXTURE/regression-data/tuning/CPU_regression28_23.bin": [
+          9,
+          23,
+          128,
+          9
+        ],
+        "/CPU_ONLY_FRONTIER_FIXTURE/regression-data/tuning/CPU_regression28_9.bin": [
+          9,
+          23,
+          128,
+          9
+        ],
+        "/CPU_ONLY_FRONTIER_FIXTURE/regression-data/tuning/CPU_regression28_8.bin": [
+          9,
+          23,
+          128,
+          9
+        ],
+        "/CPU_ONLY_FRONTIER_FIXTURE/previous-deep-data/tuning/CPU_previous-deep28_17.bin": [
+          9,
+          23,
+          128,
+          9
+        ],
+        "/CPU_ONLY_FRONTIER_FIXTURE/previous-deep-data/tuning/CPU_previous-deep28_16.bin": [
+          9,
+          23,
+          128,
+          9
+        ],
+        "/CPU_ONLY_FRONTIER_FIXTURE/previous-deep-data/tuning/CPU_previous-deep28_14.bin": [
+          9,
+          23,
+          128,
+          9
+        ],
+        "/CPU_ONLY_FRONTIER_FIXTURE/previous-deep-data/tuning/CPU_previous-deep28_15.bin": [
+          9,
+          23,
+          128,
+          9
+        ],
+        "/CPU_ONLY_FRONTIER_FIXTURE/previous-deep-data/tuning/CPU_previous-deep28_11.bin": [
+          9,
+          23,
+          128,
+          9
+        ],
+        "/CPU_ONLY_FRONTIER_FIXTURE/previous-deep-data/tuning/CPU_previous-deep28_10.bin": [
+          9,
+          23,
+          128,
+          9
+        ],
+        "/CPU_ONLY_FRONTIER_FIXTURE/previous-deep-data/tuning/CPU_previous-deep28_12.bin": [
+          9,
+          23,
+          128,
+          9
+        ],
+        "/CPU_ONLY_FRONTIER_FIXTURE/previous-deep-data/tuning/CPU_previous-deep28_13.bin": [
+          9,
+          23,
+          128,
+          9
+        ],
+        "/CPU_ONLY_FRONTIER_FIXTURE/previous-deep-data/tuning/CPU_previous-deep28_3.bin": [
+          9,
+          23,
+          128,
+          9
+        ],
+        "/CPU_ONLY_FRONTIER_FIXTURE/previous-deep-data/tuning/CPU_previous-deep28_2.bin": [
+          9,
+          23,
+          128,
+          9
+        ],
+        "/CPU_ONLY_FRONTIER_FIXTURE/previous-deep-data/tuning/CPU_previous-deep28_0.bin": [
+          9,
+          23,
+          128,
+          9
+        ],
+        "/CPU_ONLY_FRONTIER_FIXTURE/previous-deep-data/tuning/CPU_previous-deep28_1.bin": [
+          9,
+          23,
+          128,
+          9
+        ],
+        "/CPU_ONLY_FRONTIER_FIXTURE/previous-deep-data/tuning/CPU_previous-deep28_5.bin": [
+          9,
+          23,
+          128,
+          9
+        ],
+        "/CPU_ONLY_FRONTIER_FIXTURE/previous-deep-data/tuning/CPU_previous-deep28_4.bin": [
+          9,
+          23,
+          128,
+          9
+        ],
+        "/CPU_ONLY_FRONTIER_FIXTURE/previous-deep-data/tuning/CPU_previous-deep28_6.bin": [
+          9,
+          23,
+          128,
+          9
+        ],
+        "/CPU_ONLY_FRONTIER_FIXTURE/previous-deep-data/tuning/CPU_previous-deep28_7.bin": [
+          9,
+          23,
+          128,
+          9
+        ],
+        "/CPU_ONLY_FRONTIER_FIXTURE/previous-deep-data/tuning/CPU_previous-deep28_9.bin": [
+          9,
+          23,
+          128,
+          9
+        ],
+        "/CPU_ONLY_FRONTIER_FIXTURE/previous-deep-data/tuning/CPU_previous-deep28_8.bin": [
+          9,
+          23,
+          128,
+          9
+        ],
+        "/CPU_ONLY_FRONTIER_FIXTURE/previous-deep-data/tuning/CPU_previous-deep28_22.bin": [
+          9,
+          23,
+          128,
+          9
+        ],
+        "/CPU_ONLY_FRONTIER_FIXTURE/previous-deep-data/tuning/CPU_previous-deep28_23.bin": [
+          9,
+          23,
+          128,
+          9
+        ],
+        "/CPU_ONLY_FRONTIER_FIXTURE/previous-deep-data/tuning/CPU_previous-deep28_21.bin": [
+          9,
+          23,
+          128,
+          9
+        ],
+        "/CPU_ONLY_FRONTIER_FIXTURE/previous-deep-data/tuning/CPU_previous-deep28_20.bin": [
+          9,
+          23,
+          128,
+          9
+        ],
+        "/CPU_ONLY_FRONTIER_FIXTURE/previous-deep-data/tuning/CPU_previous-deep28_24.bin": [
+          9,
+          23,
+          128,
+          9
+        ],
+        "/CPU_ONLY_FRONTIER_FIXTURE/previous-deep-data/tuning/CPU_previous-deep28_18.bin": [
+          9,
+          23,
+          128,
+          9
+        ],
+        "/CPU_ONLY_FRONTIER_FIXTURE/previous-deep-data/tuning/CPU_previous-deep28_19.bin": [
+          9,
+          23,
+          128,
+          9
+        ],
+        "/CPU_ONLY_FRONTIER_FIXTURE/previous-deep-data/tuning/CPU_previous-deep28_25.bin": [
+          9,
+          23,
+          128,
+          9
+        ],
+        "/CPU_ONLY_FRONTIER_FIXTURE/previous-deep-data/tuning/CPU_previous-deep28_27.bin": [
+          9,
+          23,
+          128,
+          9
+        ],
+        "/CPU_ONLY_FRONTIER_FIXTURE/previous-deep-data/tuning/CPU_previous-deep28_26.bin": [
+          9,
+          23,
+          128,
+          9
+        ],
+        "/CPU_ONLY_FRONTIER_FIXTURE/numerics/CPU_numeric14_2.bin": [
+          9,
+          23,
+          128,
+          9
+        ],
+        "/CPU_ONLY_FRONTIER_FIXTURE/numerics/CPU_numeric14_3.bin": [
+          9,
+          23,
+          128,
+          9
+        ],
+        "/CPU_ONLY_FRONTIER_FIXTURE/numerics/CPU_numeric14_1.bin": [
+          9,
+          23,
+          128,
+          9
+        ],
+        "/CPU_ONLY_FRONTIER_FIXTURE/numerics/CPU_numeric14_0.bin": [
+          9,
+          23,
+          128,
+          9
+        ],
+        "/CPU_ONLY_FRONTIER_FIXTURE/numerics/CPU_numeric14_4.bin": [
+          9,
+          23,
+          128,
+          9
+        ],
+        "/CPU_ONLY_FRONTIER_FIXTURE/numerics/CPU_numeric14_13.bin": [
+          9,
+          23,
+          128,
+          9
+        ],
+        "/CPU_ONLY_FRONTIER_FIXTURE/numerics/CPU_numeric14_12.bin": [
+          9,
+          23,
+          128,
+          9
+        ],
+        "/CPU_ONLY_FRONTIER_FIXTURE/numerics/CPU_numeric14_5.bin": [
+          9,
+          23,
+          128,
+          9
+        ],
+        "/CPU_ONLY_FRONTIER_FIXTURE/numerics/CPU_numeric14_7.bin": [
+          9,
+          23,
+          128,
+          9
+        ],
+        "/CPU_ONLY_FRONTIER_FIXTURE/numerics/CPU_numeric14_10.bin": [
+          9,
+          23,
+          128,
+          9
+        ],
+        "/CPU_ONLY_FRONTIER_FIXTURE/numerics/CPU_numeric14_11.bin": [
+          9,
+          23,
+          128,
+          9
+        ],
+        "/CPU_ONLY_FRONTIER_FIXTURE/numerics/CPU_numeric14_6.bin": [
+          9,
+          23,
+          128,
+          9
+        ],
+        "/CPU_ONLY_FRONTIER_FIXTURE/numerics/CPU_numeric14_8.bin": [
+          9,
+          23,
+          128,
+          9
+        ],
+        "/CPU_ONLY_FRONTIER_FIXTURE/numerics/CPU_numeric14_9.bin": [
+          9,
+          23,
+          128,
+          9
+        ]
+      }
+    },
+    "primary": {
+      "panel": "public-fixed",
+      "scope": "precision_event_batch",
+      "cases": 6,
+      "geomean_of_case_median_paired_speedups": 1.25,
+      "geomean_of_ratios_of_median_latencies": 1.2708933717579252,
+      "paired_round_geomeans": {
+        "raw": [
+          0.8,
+          1.3999999999999997,
+          1.2,
+          1.5,
+          1.1,
+          1.3000000000000003
+        ],
+        "median": 1.25,
+        "mean": 1.2166666666666666,
+        "minimum": 0.8,
+        "maximum": 1.5,
+        "population_stdev": 0.2266911751455907,
+        "coefficient_of_variation": 0.18632151381829373,
+        "relative_range": 0.5599999999999999
+      },
+      "worst_case_median_paired_speedup": 1.25,
+      "worst_single_pair_speedup": 0.8,
+      "reproducible_regressions": []
+    },
+    "independent_holdout": {
+      "panel": "holdout12",
+      "scope": "precision_event_batch",
+      "cases": 12,
+      "geomean_of_case_median_paired_speedups": 2.0,
+      "geomean_of_ratios_of_median_latencies": 2.0,
+      "paired_round_geomeans": {
+        "raw": [
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0
+        ],
+        "median": 2.0,
+        "mean": 2.0,
+        "minimum": 2.0,
+        "maximum": 2.0,
+        "population_stdev": 0.0,
+        "coefficient_of_variation": 0.0,
+        "relative_range": 0.0
+      },
+      "worst_case_median_paired_speedup": 2.0,
+      "worst_single_pair_speedup": 2.0,
+      "reproducible_regressions": []
+    }
+  },
+  "geomean_case_median_paired_ratio": 1.63807251762544,
+  "paired_round_geomeans": [
+    1.63807251762544,
+    1.63807251762544,
+    1.63807251762544,
+    1.63807251762544,
+    1.63807251762544,
+    1.63807251762544
+  ],
+  "cases": [
+    {
+      "case": "bd_empty_n259.bin",
+      "control_us": [
+        100.0,
+        100.0,
+        100.0,
+        100.0,
+        100.0,
+        100.0
+      ],
+      "candidate_us": [
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0
+      ],
+      "paired_ratios": [
+        2.0,
+        2.0,
+        2.0,
+        2.0,
+        2.0,
+        2.0
+      ],
+      "median_paired_ratio": 2.0,
+      "median_latency_change_percent": -50.0,
+      "worst_pair_ratio": 2.0,
+      "pairs_over5pct": 0,
+      "persistent_regression": false
+    },
+    {
+      "case": "bd_empty_n513.bin",
+      "control_us": [
+        100.0,
+        100.0,
+        100.0,
+        100.0,
+        100.0,
+        100.0
+      ],
+      "candidate_us": [
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0
+      ],
+      "paired_ratios": [
+        2.0,
+        2.0,
+        2.0,
+        2.0,
+        2.0,
+        2.0
+      ],
+      "median_paired_ratio": 2.0,
+      "median_latency_change_percent": -50.0,
+      "worst_pair_ratio": 2.0,
+      "pairs_over5pct": 0,
+      "persistent_regression": false
+    },
+    {
+      "case": "bd_mixed_n259.bin",
+      "control_us": [
+        100.0,
+        100.0,
+        100.0,
+        100.0,
+        100.0,
+        100.0
+      ],
+      "candidate_us": [
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0
+      ],
+      "paired_ratios": [
+        2.0,
+        2.0,
+        2.0,
+        2.0,
+        2.0,
+        2.0
+      ],
+      "median_paired_ratio": 2.0,
+      "median_latency_change_percent": -50.0,
+      "worst_pair_ratio": 2.0,
+      "pairs_over5pct": 0,
+      "persistent_regression": false
+    },
+    {
+      "case": "bd_mixed_n513.bin",
+      "control_us": [
+        100.0,
+        100.0,
+        100.0,
+        100.0,
+        100.0,
+        100.0
+      ],
+      "candidate_us": [
+        111.11111111111111,
+        111.11111111111111,
+        111.11111111111111,
+        111.11111111111111,
+        111.11111111111111,
+        111.11111111111111
+      ],
+      "paired_ratios": [
+        0.9,
+        0.9,
+        0.9,
+        0.9,
+        0.9,
+        0.9
+      ],
+      "median_paired_ratio": 0.9,
+      "median_latency_change_percent": 11.111111111111116,
+      "worst_pair_ratio": 0.9,
+      "pairs_over5pct": 6,
+      "persistent_regression": true
+    }
+  ],
+  "raw": [
+    {
+      "case": "bd_empty_n259.bin",
+      "round": 1,
+      "version": "current_control",
+      "us": 100.0,
+      "line": 1,
+      "log_sha256": "1cf9ad81519085a66a78308cbde28421fffd91b486bebbc62802f6f38b741481"
+    },
+    {
+      "case": "bd_empty_n513.bin",
+      "round": 1,
+      "version": "current_control",
+      "us": 100.0,
+      "line": 2,
+      "log_sha256": "1cf9ad81519085a66a78308cbde28421fffd91b486bebbc62802f6f38b741481"
+    },
+    {
+      "case": "bd_mixed_n259.bin",
+      "round": 1,
+      "version": "current_control",
+      "us": 100.0,
+      "line": 3,
+      "log_sha256": "1cf9ad81519085a66a78308cbde28421fffd91b486bebbc62802f6f38b741481"
+    },
+    {
+      "case": "bd_mixed_n513.bin",
+      "round": 1,
+      "version": "current_control",
+      "us": 100.0,
+      "line": 4,
+      "log_sha256": "1cf9ad81519085a66a78308cbde28421fffd91b486bebbc62802f6f38b741481"
+    },
+    {
+      "case": "bd_empty_n259.bin",
+      "round": 1,
+      "version": "CPU_fixture_trial",
+      "us": 50.0,
+      "line": 1,
+      "log_sha256": "490f4f34728cbb2ef50b64059161b8c6ca42aac83827ea4f99c801f0230d3f9d"
+    },
+    {
+      "case": "bd_empty_n513.bin",
+      "round": 1,
+      "version": "CPU_fixture_trial",
+      "us": 50.0,
+      "line": 2,
+      "log_sha256": "490f4f34728cbb2ef50b64059161b8c6ca42aac83827ea4f99c801f0230d3f9d"
+    },
+    {
+      "case": "bd_mixed_n259.bin",
+      "round": 1,
+      "version": "CPU_fixture_trial",
+      "us": 50.0,
+      "line": 3,
+      "log_sha256": "490f4f34728cbb2ef50b64059161b8c6ca42aac83827ea4f99c801f0230d3f9d"
+    },
+    {
+      "case": "bd_mixed_n513.bin",
+      "round": 1,
+      "version": "CPU_fixture_trial",
+      "us": 111.11111111111111,
+      "line": 4,
+      "log_sha256": "490f4f34728cbb2ef50b64059161b8c6ca42aac83827ea4f99c801f0230d3f9d"
+    },
+    {
+      "case": "bd_empty_n259.bin",
+      "round": 2,
+      "version": "CPU_fixture_trial",
+      "us": 50.0,
+      "line": 1,
+      "log_sha256": "fb316025a1281479cc2eb68e56ec0395855a9825a93935afc9fe670cdff97453"
+    },
+    {
+      "case": "bd_empty_n513.bin",
+      "round": 2,
+      "version": "CPU_fixture_trial",
+      "us": 50.0,
+      "line": 2,
+      "log_sha256": "fb316025a1281479cc2eb68e56ec0395855a9825a93935afc9fe670cdff97453"
+    },
+    {
+      "case": "bd_mixed_n259.bin",
+      "round": 2,
+      "version": "CPU_fixture_trial",
+      "us": 50.0,
+      "line": 3,
+      "log_sha256": "fb316025a1281479cc2eb68e56ec0395855a9825a93935afc9fe670cdff97453"
+    },
+    {
+      "case": "bd_mixed_n513.bin",
+      "round": 2,
+      "version": "CPU_fixture_trial",
+      "us": 111.11111111111111,
+      "line": 4,
+      "log_sha256": "fb316025a1281479cc2eb68e56ec0395855a9825a93935afc9fe670cdff97453"
+    },
+    {
+      "case": "bd_empty_n259.bin",
+      "round": 2,
+      "version": "current_control",
+      "us": 100.0,
+      "line": 1,
+      "log_sha256": "2aa432d991703f7f5ffc8263d38116a8c4d5870cf51156ffcc19034017819fc8"
+    },
+    {
+      "case": "bd_empty_n513.bin",
+      "round": 2,
+      "version": "current_control",
+      "us": 100.0,
+      "line": 2,
+      "log_sha256": "2aa432d991703f7f5ffc8263d38116a8c4d5870cf51156ffcc19034017819fc8"
+    },
+    {
+      "case": "bd_mixed_n259.bin",
+      "round": 2,
+      "version": "current_control",
+      "us": 100.0,
+      "line": 3,
+      "log_sha256": "2aa432d991703f7f5ffc8263d38116a8c4d5870cf51156ffcc19034017819fc8"
+    },
+    {
+      "case": "bd_mixed_n513.bin",
+      "round": 2,
+      "version": "current_control",
+      "us": 100.0,
+      "line": 4,
+      "log_sha256": "2aa432d991703f7f5ffc8263d38116a8c4d5870cf51156ffcc19034017819fc8"
+    },
+    {
+      "case": "bd_empty_n259.bin",
+      "round": 3,
+      "version": "current_control",
+      "us": 100.0,
+      "line": 1,
+      "log_sha256": "b71ce95b6ba5492b45fcdd1bdfc7d8be7d79824dc0581fe762b4b81a38be001f"
+    },
+    {
+      "case": "bd_empty_n513.bin",
+      "round": 3,
+      "version": "current_control",
+      "us": 100.0,
+      "line": 2,
+      "log_sha256": "b71ce95b6ba5492b45fcdd1bdfc7d8be7d79824dc0581fe762b4b81a38be001f"
+    },
+    {
+      "case": "bd_mixed_n259.bin",
+      "round": 3,
+      "version": "current_control",
+      "us": 100.0,
+      "line": 3,
+      "log_sha256": "b71ce95b6ba5492b45fcdd1bdfc7d8be7d79824dc0581fe762b4b81a38be001f"
+    },
+    {
+      "case": "bd_mixed_n513.bin",
+      "round": 3,
+      "version": "current_control",
+      "us": 100.0,
+      "line": 4,
+      "log_sha256": "b71ce95b6ba5492b45fcdd1bdfc7d8be7d79824dc0581fe762b4b81a38be001f"
+    },
+    {
+      "case": "bd_empty_n259.bin",
+      "round": 3,
+      "version": "CPU_fixture_trial",
+      "us": 50.0,
+      "line": 1,
+      "log_sha256": "1b075e52054deb99819b58ae9ddf2aff900377bacd60c2a0f190e39f58953c0f"
+    },
+    {
+      "case": "bd_empty_n513.bin",
+      "round": 3,
+      "version": "CPU_fixture_trial",
+      "us": 50.0,
+      "line": 2,
+      "log_sha256": "1b075e52054deb99819b58ae9ddf2aff900377bacd60c2a0f190e39f58953c0f"
+    },
+    {
+      "case": "bd_mixed_n259.bin",
+      "round": 3,
+      "version": "CPU_fixture_trial",
+      "us": 50.0,
+      "line": 3,
+      "log_sha256": "1b075e52054deb99819b58ae9ddf2aff900377bacd60c2a0f190e39f58953c0f"
+    },
+    {
+      "case": "bd_mixed_n513.bin",
+      "round": 3,
+      "version": "CPU_fixture_trial",
+      "us": 111.11111111111111,
+      "line": 4,
+      "log_sha256": "1b075e52054deb99819b58ae9ddf2aff900377bacd60c2a0f190e39f58953c0f"
+    },
+    {
+      "case": "bd_empty_n259.bin",
+      "round": 4,
+      "version": "CPU_fixture_trial",
+      "us": 50.0,
+      "line": 1,
+      "log_sha256": "8790e8acf77de053e9697266ae26900671061dea76bd22ccd4ef4268bec475df"
+    },
+    {
+      "case": "bd_empty_n513.bin",
+      "round": 4,
+      "version": "CPU_fixture_trial",
+      "us": 50.0,
+      "line": 2,
+      "log_sha256": "8790e8acf77de053e9697266ae26900671061dea76bd22ccd4ef4268bec475df"
+    },
+    {
+      "case": "bd_mixed_n259.bin",
+      "round": 4,
+      "version": "CPU_fixture_trial",
+      "us": 50.0,
+      "line": 3,
+      "log_sha256": "8790e8acf77de053e9697266ae26900671061dea76bd22ccd4ef4268bec475df"
+    },
+    {
+      "case": "bd_mixed_n513.bin",
+      "round": 4,
+      "version": "CPU_fixture_trial",
+      "us": 111.11111111111111,
+      "line": 4,
+      "log_sha256": "8790e8acf77de053e9697266ae26900671061dea76bd22ccd4ef4268bec475df"
+    },
+    {
+      "case": "bd_empty_n259.bin",
+      "round": 4,
+      "version": "current_control",
+      "us": 100.0,
+      "line": 1,
+      "log_sha256": "813ba4fafd467a3ed5e48acaf9f42528f511cc9ed2e91d0b400ebabb681562d0"
+    },
+    {
+      "case": "bd_empty_n513.bin",
+      "round": 4,
+      "version": "current_control",
+      "us": 100.0,
+      "line": 2,
+      "log_sha256": "813ba4fafd467a3ed5e48acaf9f42528f511cc9ed2e91d0b400ebabb681562d0"
+    },
+    {
+      "case": "bd_mixed_n259.bin",
+      "round": 4,
+      "version": "current_control",
+      "us": 100.0,
+      "line": 3,
+      "log_sha256": "813ba4fafd467a3ed5e48acaf9f42528f511cc9ed2e91d0b400ebabb681562d0"
+    },
+    {
+      "case": "bd_mixed_n513.bin",
+      "round": 4,
+      "version": "current_control",
+      "us": 100.0,
+      "line": 4,
+      "log_sha256": "813ba4fafd467a3ed5e48acaf9f42528f511cc9ed2e91d0b400ebabb681562d0"
+    },
+    {
+      "case": "bd_empty_n259.bin",
+      "round": 5,
+      "version": "current_control",
+      "us": 100.0,
+      "line": 1,
+      "log_sha256": "7968cf0fc80ef536304ae6bcb0ff4bf3b77ffab79df83807f9f3c2e0912f97ea"
+    },
+    {
+      "case": "bd_empty_n513.bin",
+      "round": 5,
+      "version": "current_control",
+      "us": 100.0,
+      "line": 2,
+      "log_sha256": "7968cf0fc80ef536304ae6bcb0ff4bf3b77ffab79df83807f9f3c2e0912f97ea"
+    },
+    {
+      "case": "bd_mixed_n259.bin",
+      "round": 5,
+      "version": "current_control",
+      "us": 100.0,
+      "line": 3,
+      "log_sha256": "7968cf0fc80ef536304ae6bcb0ff4bf3b77ffab79df83807f9f3c2e0912f97ea"
+    },
+    {
+      "case": "bd_mixed_n513.bin",
+      "round": 5,
+      "version": "current_control",
+      "us": 100.0,
+      "line": 4,
+      "log_sha256": "7968cf0fc80ef536304ae6bcb0ff4bf3b77ffab79df83807f9f3c2e0912f97ea"
+    },
+    {
+      "case": "bd_empty_n259.bin",
+      "round": 5,
+      "version": "CPU_fixture_trial",
+      "us": 50.0,
+      "line": 1,
+      "log_sha256": "494baaf7a52f5187c8db6db462f4ca84c3e119c4df10e05a4021db5529a50e8d"
+    },
+    {
+      "case": "bd_empty_n513.bin",
+      "round": 5,
+      "version": "CPU_fixture_trial",
+      "us": 50.0,
+      "line": 2,
+      "log_sha256": "494baaf7a52f5187c8db6db462f4ca84c3e119c4df10e05a4021db5529a50e8d"
+    },
+    {
+      "case": "bd_mixed_n259.bin",
+      "round": 5,
+      "version": "CPU_fixture_trial",
+      "us": 50.0,
+      "line": 3,
+      "log_sha256": "494baaf7a52f5187c8db6db462f4ca84c3e119c4df10e05a4021db5529a50e8d"
+    },
+    {
+      "case": "bd_mixed_n513.bin",
+      "round": 5,
+      "version": "CPU_fixture_trial",
+      "us": 111.11111111111111,
+      "line": 4,
+      "log_sha256": "494baaf7a52f5187c8db6db462f4ca84c3e119c4df10e05a4021db5529a50e8d"
+    },
+    {
+      "case": "bd_empty_n259.bin",
+      "round": 6,
+      "version": "CPU_fixture_trial",
+      "us": 50.0,
+      "line": 1,
+      "log_sha256": "2a979bda6ecd3cc32d6c4d1efb0372a8fdee87f24b17d30547774793e313338d"
+    },
+    {
+      "case": "bd_empty_n513.bin",
+      "round": 6,
+      "version": "CPU_fixture_trial",
+      "us": 50.0,
+      "line": 2,
+      "log_sha256": "2a979bda6ecd3cc32d6c4d1efb0372a8fdee87f24b17d30547774793e313338d"
+    },
+    {
+      "case": "bd_mixed_n259.bin",
+      "round": 6,
+      "version": "CPU_fixture_trial",
+      "us": 50.0,
+      "line": 3,
+      "log_sha256": "2a979bda6ecd3cc32d6c4d1efb0372a8fdee87f24b17d30547774793e313338d"
+    },
+    {
+      "case": "bd_mixed_n513.bin",
+      "round": 6,
+      "version": "CPU_fixture_trial",
+      "us": 111.11111111111111,
+      "line": 4,
+      "log_sha256": "2a979bda6ecd3cc32d6c4d1efb0372a8fdee87f24b17d30547774793e313338d"
+    },
+    {
+      "case": "bd_empty_n259.bin",
+      "round": 6,
+      "version": "current_control",
+      "us": 100.0,
+      "line": 1,
+      "log_sha256": "066478e1fbbdab4ecfc3d5984929310fe8c6294b9e8050698721792addefe211"
+    },
+    {
+      "case": "bd_empty_n513.bin",
+      "round": 6,
+      "version": "current_control",
+      "us": 100.0,
+      "line": 2,
+      "log_sha256": "066478e1fbbdab4ecfc3d5984929310fe8c6294b9e8050698721792addefe211"
+    },
+    {
+      "case": "bd_mixed_n259.bin",
+      "round": 6,
+      "version": "current_control",
+      "us": 100.0,
+      "line": 3,
+      "log_sha256": "066478e1fbbdab4ecfc3d5984929310fe8c6294b9e8050698721792addefe211"
+    },
+    {
+      "case": "bd_mixed_n513.bin",
+      "round": 6,
+      "version": "current_control",
+      "us": 100.0,
+      "line": 4,
+      "log_sha256": "066478e1fbbdab4ecfc3d5984929310fe8c6294b9e8050698721792addefe211"
+    }
+  ],
+  "task_evidence": [
+    {
+      "id": "r00-known-barrier4-current_control",
+      "log_sha256": "2921492b1836cf381a086df01ddc2053c3915340cf4215399e4268d86101f0f9",
+      "source_sha256": "55363c42e20443d10f9149dcfa4ae9ca79e28146dcd4e721db1bb4cfdd1b64a0",
+      "binary_sha256": "be046ec2aa10212514d965dc1f7696d285e45e3664a3129b51d37b06a28a7bac",
+      "start": "2026-10-05T07:06:36.419659+00:00",
+      "finish": "2026-10-05T07:06:37.419659+00:00",
+      "raw_header_line": 6
+    },
+    {
+      "id": "r00-known-barrier4-CPU_fixture_trial",
+      "log_sha256": "a3cd898cd01262c801bee75d11fb7b533a435d476a55b42d14cb3125ae34c676",
+      "source_sha256": "318af48f1db96cacb82c31e1a66a527cbde040761996e4dc4d299a3758914a8d",
+      "binary_sha256": "ef4020906f0e2f0166925aef271f365eafe38ac23c19b8bc71b1ac9e9006513f",
+      "start": "2026-10-05T07:06:38.419659+00:00",
+      "finish": "2026-10-05T07:06:39.419659+00:00",
+      "raw_header_line": 6
+    },
+    {
+      "id": "r01-known-barrier4-current_control",
+      "log_sha256": "1cf9ad81519085a66a78308cbde28421fffd91b486bebbc62802f6f38b741481",
+      "source_sha256": "55363c42e20443d10f9149dcfa4ae9ca79e28146dcd4e721db1bb4cfdd1b64a0",
+      "binary_sha256": "ebb8698c6d6526eb701b956ef62a8471a5f9e5f75de4ec6aa87ce7f4b4fe8ca9",
+      "start": "2026-10-05T07:06:40.419659+00:00",
+      "finish": "2026-10-05T07:06:41.419659+00:00",
+      "raw_header_line": 5
+    },
+    {
+      "id": "r01-known-barrier4-CPU_fixture_trial",
+      "log_sha256": "490f4f34728cbb2ef50b64059161b8c6ca42aac83827ea4f99c801f0230d3f9d",
+      "source_sha256": "318af48f1db96cacb82c31e1a66a527cbde040761996e4dc4d299a3758914a8d",
+      "binary_sha256": "c993431c7e65e0ca8aefbeaf1c4a7f5f9508f06e5b36d170fdddc69db61a3c0b",
+      "start": "2026-10-05T07:06:42.419659+00:00",
+      "finish": "2026-10-05T07:06:43.419659+00:00",
+      "raw_header_line": 5
+    },
+    {
+      "id": "r02-known-barrier4-CPU_fixture_trial",
+      "log_sha256": "fb316025a1281479cc2eb68e56ec0395855a9825a93935afc9fe670cdff97453",
+      "source_sha256": "318af48f1db96cacb82c31e1a66a527cbde040761996e4dc4d299a3758914a8d",
+      "binary_sha256": "c993431c7e65e0ca8aefbeaf1c4a7f5f9508f06e5b36d170fdddc69db61a3c0b",
+      "start": "2026-10-05T07:06:44.419659+00:00",
+      "finish": "2026-10-05T07:06:45.419659+00:00",
+      "raw_header_line": 5
+    },
+    {
+      "id": "r02-known-barrier4-current_control",
+      "log_sha256": "2aa432d991703f7f5ffc8263d38116a8c4d5870cf51156ffcc19034017819fc8",
+      "source_sha256": "55363c42e20443d10f9149dcfa4ae9ca79e28146dcd4e721db1bb4cfdd1b64a0",
+      "binary_sha256": "ebb8698c6d6526eb701b956ef62a8471a5f9e5f75de4ec6aa87ce7f4b4fe8ca9",
+      "start": "2026-10-05T07:06:46.419659+00:00",
+      "finish": "2026-10-05T07:06:47.419659+00:00",
+      "raw_header_line": 5
+    },
+    {
+      "id": "r03-known-barrier4-current_control",
+      "log_sha256": "b71ce95b6ba5492b45fcdd1bdfc7d8be7d79824dc0581fe762b4b81a38be001f",
+      "source_sha256": "55363c42e20443d10f9149dcfa4ae9ca79e28146dcd4e721db1bb4cfdd1b64a0",
+      "binary_sha256": "ebb8698c6d6526eb701b956ef62a8471a5f9e5f75de4ec6aa87ce7f4b4fe8ca9",
+      "start": "2026-10-05T07:06:48.419659+00:00",
+      "finish": "2026-10-05T07:06:49.419659+00:00",
+      "raw_header_line": 5
+    },
+    {
+      "id": "r03-known-barrier4-CPU_fixture_trial",
+      "log_sha256": "1b075e52054deb99819b58ae9ddf2aff900377bacd60c2a0f190e39f58953c0f",
+      "source_sha256": "318af48f1db96cacb82c31e1a66a527cbde040761996e4dc4d299a3758914a8d",
+      "binary_sha256": "c993431c7e65e0ca8aefbeaf1c4a7f5f9508f06e5b36d170fdddc69db61a3c0b",
+      "start": "2026-10-05T07:06:50.419659+00:00",
+      "finish": "2026-10-05T07:06:51.419659+00:00",
+      "raw_header_line": 5
+    },
+    {
+      "id": "r04-known-barrier4-CPU_fixture_trial",
+      "log_sha256": "8790e8acf77de053e9697266ae26900671061dea76bd22ccd4ef4268bec475df",
+      "source_sha256": "318af48f1db96cacb82c31e1a66a527cbde040761996e4dc4d299a3758914a8d",
+      "binary_sha256": "c993431c7e65e0ca8aefbeaf1c4a7f5f9508f06e5b36d170fdddc69db61a3c0b",
+      "start": "2026-10-05T07:06:52.419659+00:00",
+      "finish": "2026-10-05T07:06:53.419659+00:00",
+      "raw_header_line": 5
+    },
+    {
+      "id": "r04-known-barrier4-current_control",
+      "log_sha256": "813ba4fafd467a3ed5e48acaf9f42528f511cc9ed2e91d0b400ebabb681562d0",
+      "source_sha256": "55363c42e20443d10f9149dcfa4ae9ca79e28146dcd4e721db1bb4cfdd1b64a0",
+      "binary_sha256": "ebb8698c6d6526eb701b956ef62a8471a5f9e5f75de4ec6aa87ce7f4b4fe8ca9",
+      "start": "2026-10-05T07:06:54.419659+00:00",
+      "finish": "2026-10-05T07:06:55.419659+00:00",
+      "raw_header_line": 5
+    },
+    {
+      "id": "r05-known-barrier4-current_control",
+      "log_sha256": "7968cf0fc80ef536304ae6bcb0ff4bf3b77ffab79df83807f9f3c2e0912f97ea",
+      "source_sha256": "55363c42e20443d10f9149dcfa4ae9ca79e28146dcd4e721db1bb4cfdd1b64a0",
+      "binary_sha256": "ebb8698c6d6526eb701b956ef62a8471a5f9e5f75de4ec6aa87ce7f4b4fe8ca9",
+      "start": "2026-10-05T07:06:56.419659+00:00",
+      "finish": "2026-10-05T07:06:57.419659+00:00",
+      "raw_header_line": 5
+    },
+    {
+      "id": "r05-known-barrier4-CPU_fixture_trial",
+      "log_sha256": "494baaf7a52f5187c8db6db462f4ca84c3e119c4df10e05a4021db5529a50e8d",
+      "source_sha256": "318af48f1db96cacb82c31e1a66a527cbde040761996e4dc4d299a3758914a8d",
+      "binary_sha256": "c993431c7e65e0ca8aefbeaf1c4a7f5f9508f06e5b36d170fdddc69db61a3c0b",
+      "start": "2026-10-05T07:06:58.419659+00:00",
+      "finish": "2026-10-05T07:06:59.419659+00:00",
+      "raw_header_line": 5
+    },
+    {
+      "id": "r06-known-barrier4-CPU_fixture_trial",
+      "log_sha256": "2a979bda6ecd3cc32d6c4d1efb0372a8fdee87f24b17d30547774793e313338d",
+      "source_sha256": "318af48f1db96cacb82c31e1a66a527cbde040761996e4dc4d299a3758914a8d",
+      "binary_sha256": "c993431c7e65e0ca8aefbeaf1c4a7f5f9508f06e5b36d170fdddc69db61a3c0b",
+      "start": "2026-10-05T07:07:00.419659+00:00",
+      "finish": "2026-10-05T07:07:01.419659+00:00",
+      "raw_header_line": 5
+    },
+    {
+      "id": "r06-known-barrier4-current_control",
+      "log_sha256": "066478e1fbbdab4ecfc3d5984929310fe8c6294b9e8050698721792addefe211",
+      "source_sha256": "55363c42e20443d10f9149dcfa4ae9ca79e28146dcd4e721db1bb4cfdd1b64a0",
+      "binary_sha256": "ebb8698c6d6526eb701b956ef62a8471a5f9e5f75de4ec6aa87ce7f4b4fe8ca9",
+      "start": "2026-10-05T07:07:02.419659+00:00",
+      "finish": "2026-10-05T07:07:03.419659+00:00",
+      "raw_header_line": 5
+    }
+  ],
+  "promotion": "review only; exposed diagnostic never replaces primary or fresh holdout"
+}

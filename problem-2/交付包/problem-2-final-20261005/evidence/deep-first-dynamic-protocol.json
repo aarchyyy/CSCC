@@ -1,0 +1,24 @@
+{
+  "created_utc": "2026-10-04T04:55:52.689016+00:00",
+  "purpose": "diagnose original dynamic_event empty N260 flag without changing candidate/guard/holdout or primary outcome",
+  "control": "p4_control",
+  "winner": "composite_r2p4_dual4_coop",
+  "control_sha256": "9ce92a56bc4fe9202508806f60088de052849bd2d506d3fa1f5125014d956f38",
+  "winner_sha256": "55363c42e20443d10f9149dcfa4ae9ca79e28146dcd4e721db1bb4cfdd1b64a0",
+  "harness": "exact four N260 frames from frozen stage3 dynamic_cases; same device buffers across frames",
+  "process_pairs": 6,
+  "order": "AB BA AB BA AB BA",
+  "frame_repeats_per_process": 200,
+  "frames": [
+    "deep_dynamic_N260_0",
+    "deep_dynamic_N260_1",
+    "deep_dynamic_N260_2",
+    "deep_dynamic_N260_3"
+  ],
+  "boundary": "external CPU reference, input upload, C poison, stream wait excluded; first ns_spmm after each new frame plus passed stream wait included; no event or earlier operator on the just-uploaded frame",
+  "warmup": "five first-frame calls once before measurements; no per-frame operator warmup",
+  "checks": "all 800 output instances per process CPU reference+finite+guards; all raw values retained",
+  "metric": "per-frame per-process median, six same-round control/winner ratios, median; all four frames separately",
+  "review_rule": "any frame median ratio<1/1.05 and >=4/6 pairs with >5% latency regression prevents promotion pending resolution; original event flag stays in final report even if this diagnostic passes",
+  "not_acceptance_holdout": "explicit diagnostic on known N260 frame; no retuning or new candidate selection; original six-round primary/holdout unchanged"
+}

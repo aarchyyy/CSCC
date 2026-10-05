@@ -1,0 +1,35 @@
+{
+  "id": "r03-public-random-p4_control",
+  "version": "p4_control",
+  "panel": "public-random",
+  "kind": "precision",
+  "round": 3,
+  "command": [
+    "/root/private_data/cscc-p2-deep-round-20261003-103108/versions/p4_control/precision_bench-build/precision_bench",
+    "200",
+    "/root/private_data/cscc-p2-deep-round-20261003-103108/package/数据集/uniform_2048x2048x512_d10.bin",
+    "/root/private_data/cscc-p2-deep-round-20261003-103108/package/数据集/longtail_1024x1024x256_d5.bin",
+    "/root/private_data/cscc-p2-deep-round-20261003-103108/package/数据集/block_1024x1024x256_d25.bin",
+    "/root/private_data/cscc-p2-deep-round-20261003-103108/package/数据集/misaligned_250x130x40_d30.bin",
+    "/root/private_data/cscc-p2-deep-round-20261003-103108/package/数据集/extreme_2048x2048x512_d1pct.bin",
+    "/root/private_data/cscc-p2-deep-round-20261003-103108/package/数据集/uniform_1024x1024x256_d50.bin"
+  ],
+  "cwd": "/root/private_data/cscc-p2-deep-round-20261003-103108",
+  "files": [
+    "/root/private_data/cscc-p2-deep-round-20261003-103108/package/数据集/uniform_2048x2048x512_d10.bin",
+    "/root/private_data/cscc-p2-deep-round-20261003-103108/package/数据集/longtail_1024x1024x256_d5.bin",
+    "/root/private_data/cscc-p2-deep-round-20261003-103108/package/数据集/block_1024x1024x256_d25.bin",
+    "/root/private_data/cscc-p2-deep-round-20261003-103108/package/数据集/misaligned_250x130x40_d30.bin",
+    "/root/private_data/cscc-p2-deep-round-20261003-103108/package/数据集/extreme_2048x2048x512_d1pct.bin",
+    "/root/private_data/cscc-p2-deep-round-20261003-103108/package/数据集/uniform_1024x1024x256_d50.bin"
+  ],
+  "expected_cases": 6,
+  "started_utc": "2026-10-04T04:14:53.708061+00:00",
+  "environment_overrides": {
+    "LC_ALL": "C",
+    "BENCH_ITERS": "200"
+  },
+  "exit_code": 0,
+  "finished_utc": "2026-10-04T04:14:56.878780+00:00",
+  "log_sha256": "0ecdcb401cf50a0853d2fd5957e874b8936b3676b9b3a820ac7267a031e4080e"
+}
