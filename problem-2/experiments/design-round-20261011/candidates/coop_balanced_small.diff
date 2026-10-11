@@ -1,0 +1,98 @@
+--- control/solution_template.hip
++++ candidates/coop_balanced_small.hip
+@@ -1,3 +1,4 @@
++// EXPERIMENT: small aligned CSR coop for degree>=128 and <=4x current mean.
+ // Original implementation for this competition; register tiling, fp32.
+ // Shape/alignment dispatch combines independently measured paths:
+ // small aligned multiples-of-four: original vector4+p4;
+@@ -131,16 +132,86 @@
+ 
+ // Host dispatch guarantees both base-pointer alignment and N divisible by 4.
+ // Therefore every B/C row starts aligned, and j<N implies all four columns fit.
++// Same ordered p4 cooperative body as the screened small float4 experiment.
++// Output-tail lanes must still supply CSR metadata to their width-32 group.
++__device__ __forceinline__ void csr_small_coop_balanced_body(
++    int N, int begin, int end, int lane, size_t row, size_t j,
++    bool valid_output, const int* __restrict__ ci,
++    const float* __restrict__ val, const float* __restrict__ B,
++    float* __restrict__ C) {
++    float4 acc{0.f, 0.f, 0.f, 0.f};
++    // Metadata suppliers include output-tail lanes. Width 32 keeps the two
++    // logical rows in a physical wave64 separate; no CTA barrier or LDS.
++    for (int base = begin; base < end; ) {
++        const int count = end - base < Group ? end - base : Group;
++        const bool supplies = lane < count;
++        const int c = supplies ? ci[base + lane] : 0;
++        const float w = supplies ? val[base + lane] : 0.f;
++        int k = 0;
++        // Keep the control's p4 dense preloads and p-ordered FMAs.
++        for (; count - k >= 4; k += 4) {
++            float weights[4];
++            float4 dense[4] = {};
++            #pragma unroll
++            for (int q = 0; q < 4; ++q) {
++                const int column = __shfl(c, k + q, Group);
++                weights[q] = __shfl(w, k + q, Group);
++                if (valid_output) {
++                    const size_t b = size_t(column) * size_t(N) + j;
++                    dense[q] = *reinterpret_cast<const float4*>(B + b);
++                }
++            }
++            #pragma unroll
++            for (int q = 0; q < 4; ++q) {
++                if (valid_output) {
++                    acc.x += weights[q] * dense[q].x;
++                    acc.y += weights[q] * dense[q].y;
++                    acc.z += weights[q] * dense[q].z;
++                    acc.w += weights[q] * dense[q].w;
++                }
++            }
++        }
++        for (; k < count; ++k) {
++            const int column = __shfl(c, k, Group);
++            const float weight = __shfl(w, k, Group);
++            if (valid_output) {
++                const size_t b = size_t(column) * size_t(N) + j;
++                const float4 dense = *reinterpret_cast<const float4*>(B + b);
++                acc.x += weight * dense.x;
++                acc.y += weight * dense.y;
++                acc.z += weight * dense.z;
++                acc.w += weight * dense.w;
++            }
++        }
++        base += count;
++    }
++    if (valid_output)
++        *reinterpret_cast<float4*>(C + row * size_t(N) + j) = acc;
++}
++
+ __global__ void csr_vector4_tile(
+     int M, int N, const int* __restrict__ rp, const int* __restrict__ ci,
+     const float* __restrict__ val, const float* __restrict__ B,
+     float* __restrict__ C) {
+     const size_t row = size_t(blockIdx.x) * Rows + threadIdx.y;
+-    const size_t j = (size_t(blockIdx.y) * Group + threadIdx.x) * 4;
+-    if (row >= size_t(M) || j >= size_t(N)) return;
++    const int lane = int(threadIdx.x);
++    const size_t j = (size_t(blockIdx.y) * Group + size_t(lane)) * 4;
++    const bool valid_row = row < size_t(M);
++    const bool valid_output = valid_row && j < size_t(N);
++    const int begin = valid_row ? rp[row] : 0;
++    const int end = valid_row ? rp[row + 1] : 0;
++    const int degree = end - begin;
++    // Current device-side row length versus current matrix mean; no case ID,
++    // host CSR copy, remembered nnz, classification pass, or division.
++    if (degree >= 128 && uint64_t(degree) * uint64_t(M)
++                          <= uint64_t(4) * uint64_t(rp[M])) {
++        csr_small_coop_balanced_body(N, begin, end, lane, row, j,
++                                    valid_output, ci, val, B, C);
++        return;
++    }
++    if (!valid_output) return;
+     float4 acc{0.f, 0.f, 0.f, 0.f};
+-    const int end = rp[row + 1];
+-    int p = rp[row];
++    int p = begin;
+     // Issue four independent dense-row loads; retain the original p addition order.
+     // Valid CSR ensures end>=p>=0, so end-p>=4 also protects p+1/p+2/p+3.
+     for (; end - p >= 4; p += 4) {
