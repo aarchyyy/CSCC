@@ -1,0 +1,17 @@
+{
+  "created_utc": "2026-10-11T09:47:19.839561+00:00",
+  "formal_source_sha256": "55363c42e20443d10f9149dcfa4ae9ca79e28146dcd4e721db1bb4cfdd1b64a0",
+  "baseline": "frozen 55363c42 full ns_spmm call",
+  "remote_route": "new-account runner only",
+  "official_inputs": "immutable manifest before/after each call",
+  "screen": {
+    "rounds": 2,
+    "iterations": 200,
+    "order": "AB then BA; all official static cases plus 18 correctness"
+  },
+  "selection": "mechanism correctness, real complete-call benefit, full regression vector; no automatic universal 5 percent veto; all sustained regressions reviewed",
+  "promotion": "selected source/guards/timing plan frozen before fresh holdout; 6 independent AB/BA process pairs x200 + correct finite numerical, offsets, dynamic/stream gates; never tune after holdout timing",
+  "diagnostics": "XOR, same-nnz uniformization, empty launch are diagnostic only, not proof of memory floor or unique cause",
+  "award_goal": "no official rank/hidden score evidence: cannot prove award outcome from public tests",
+  "immutable_zip_sha256": "d734c78107f853b40114f23fa92427ab3d9d9dfa10f71aa2d614d49427f9a640"
+}

@@ -1,0 +1,17 @@
+** WARNING: connection is not using a post-quantum key exchange algorithm.
+** This session may be vulnerable to "store now, decrypt later" attacks.
+** The server may need to be upgraded. See https://openssh.com/pq.html
+COMMAND ["python3", "/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/validation/fresh_design_data.py", "--panel", "tuning", "--out", "/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/data/tuning", "--verify-existing"]
+{"action": "VERIFIED", "panel": "tuning", "file": "dt01_n128_dense_sorted.bin", "bytes": 407120, "nnz": 26304, "sha256": "8e6606b22073b65061dd6fdfc30fccf8218119e41b032a6c0d0750fa1a02952d"}
+{"action": "VERIFIED", "panel": "tuning", "file": "dt02_n192_dense_unsorted.bin", "bytes": 686176, "nnz": 36830, "sha256": "5b521725dbfc9dc711939c69b89ca297c51815ace21b307e8e822bc9a9a08042"}
+{"action": "VERIFIED", "panel": "tuning", "file": "dt03_n256_dense_sorted.bin", "bytes": 2234416, "nnz": 196992, "sha256": "4e4fa88f5789e8e2342e255e2319e65b627ec8902afcad82827e820890b85d33"}
+{"action": "VERIFIED", "panel": "tuning", "file": "dt04_n256_dense_unsorted.bin", "bytes": 2231712, "nnz": 180266, "sha256": "cec9a0bafce5427c67a09951e20c9c7bf6910d50ab03a0729c83936b20d468f9"}
+{"action": "VERIFIED", "panel": "tuning", "file": "dt05_n256_clustered617.bin", "bytes": 1157880, "nnz": 13145, "sha256": "4a9df6f78b816c72579442fc2a6bcc14c03bf6ddf865e8b8cc1e6f393dc756d0"}
+{"action": "VERIFIED", "panel": "tuning", "file": "dt06_n257_isolated4099.bin", "bytes": 323948, "nnz": 4339, "sha256": "69a27596c199f0c707903ab1ff13e5bc1c5b886cfae2c828ccb3cb2cae81afdf"}
+{"action": "VERIFIED", "panel": "tuning", "file": "dt07_n777_isolated16387.bin", "bytes": 1230732, "nnz": 16651, "sha256": "af8e52138f4e45d418757c307a4d7f9b6956be0d4a6a0b25431972e14ec2a87a"}
+{"action": "VERIFIED", "panel": "tuning", "file": "dt08_n511_empty_short.bin", "bytes": 172484, "nnz": 309, "sha256": "b681faccf15ae6f82af9b82ee2295cabce542db081cd981b5f68246e9bb74592"}
+{"action": "VERIFIED", "panel": "tuning", "file": "dt09_n259_all_empty.bin", "bytes": 73932, "nnz": 0, "sha256": "b54521171b43fa097f10aa3985a80f2e5c0a1657f9a091c3f5abc97d601a58fc"}
+{"action": "VERIFIED", "panel": "tuning", "file": "dt10_n512_Bgt4MiB.bin", "bytes": 4954056, "nnz": 29555, "sha256": "caea1cdfef8816eeac570187cfd592430d964591bad23c06977ceeddb2645bee"}
+{"action": "DESIGN_DATA_VERIFIED", "case_count": 10, "manifest_sha256": "499456567b4c443f537e3ec36b85083129187124c1ec9c0683337ed388590a4b", "panel": "tuning", "total_bytes": 13472456}
+FIXTURE_EQUALITY {"original_local_manifest_sha256": "2960c7629ec29b59c7bdc5597fd0a68cb8b46f4cb0d3ff5dcd6cc317784c43f3", "canonical_local_manifest_sha256": "190b96c3a9eed074f8d18ff0eda334fc21a63e00ab61801d76f50503c24f77c9", "remote_manifest_sha256": "499456567b4c443f537e3ec36b85083129187124c1ec9c0683337ed388590a4b", "all_input_and_sequential_metadata_equal": true}
+FIXTURES_PASS tuning

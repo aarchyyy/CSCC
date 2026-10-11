@@ -1,0 +1,69 @@
+{
+  "kind": "local source and integer arithmetic only; no HIP/GPU execution",
+  "formal_sha256": "55363c42e20443d10f9149dcfa4ae9ca79e28146dcd4e721db1bb4cfdd1b64a0",
+  "control_sha256": "55363c42e20443d10f9149dcfa4ae9ca79e28146dcd4e721db1bb4cfdd1b64a0",
+  "boundary_shapes": [
+    {
+      "M": 1,
+      "N": 4,
+      "K": 268435455,
+      "offset32": true
+    },
+    {
+      "M": 1,
+      "N": 4,
+      "K": 268435456,
+      "offset32": false
+    },
+    {
+      "M": 4194303,
+      "N": 256,
+      "K": 1,
+      "offset32": true
+    },
+    {
+      "M": 4194304,
+      "N": 256,
+      "K": 1,
+      "offset32": false
+    },
+    {
+      "M": 2097151,
+      "N": 512,
+      "K": 1,
+      "offset32": true
+    },
+    {
+      "M": 2097152,
+      "N": 512,
+      "K": 1,
+      "offset32": false
+    },
+    {
+      "M": 1,
+      "N": 1073741820,
+      "K": 1,
+      "offset32": true
+    },
+    {
+      "M": 8,
+      "N": 4,
+      "K": 0,
+      "offset32": true
+    },
+    {
+      "M": 8,
+      "N": 4,
+      "K": -1,
+      "offset32": false
+    },
+    {
+      "M": 2147483647,
+      "N": 2147483647,
+      "K": 2147483647,
+      "offset32": false
+    }
+  ],
+  "random_valid_dense_offsets_checked": 2000,
+  "status": "PASS"
+}

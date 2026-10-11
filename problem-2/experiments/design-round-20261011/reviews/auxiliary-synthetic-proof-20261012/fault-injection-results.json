@@ -1,0 +1,695 @@
+{
+  "evidence_kind": "synthetic_no_GPU",
+  "actual_GPU_validation_claim": false,
+  "positive_pass": true,
+  "positive_cli_pass": true,
+  "negative_controls": 85,
+  "negative_controls_rejected": 85,
+  "all_expected": true,
+  "faults": [
+    {
+      "name": "missing_process_begin",
+      "expected": "reject",
+      "actual": "reject",
+      "error": "wrong/missing AUX_PROCESS_BEGIN at line 6",
+      "mutated_measure_sha256": "1e9e56becfde681855ce66cfb27e466d95cd1a42a30767c1ac1aebaaf7a1a23c",
+      "mutated_build_sha256": "7aed2730fdc96e2c54ad44d90ffa9ea945a44c96d0c3f4d3cf94ff8ba0b1f0eb"
+    },
+    {
+      "name": "duplicate_process_begin",
+      "expected": "reject",
+      "actual": "reject",
+      "error": "wrong/missing COMMAND at line 7",
+      "mutated_measure_sha256": "28beb5d88f5c920236c05b487e2ffeb6f8bf1ec734f497e71b04462454fb12e0",
+      "mutated_build_sha256": "7aed2730fdc96e2c54ad44d90ffa9ea945a44c96d0c3f4d3cf94ff8ba0b1f0eb"
+    },
+    {
+      "name": "wrong_pair",
+      "expected": "reject",
+      "actual": "reject",
+      "error": "six-pair ABBA process inventory differs",
+      "mutated_measure_sha256": "456b4dff80003815a97e9e42f445855cf11634ebf6ea9669ac9d4deb5e2cb0f1",
+      "mutated_build_sha256": "7aed2730fdc96e2c54ad44d90ffa9ea945a44c96d0c3f4d3cf94ff8ba0b1f0eb"
+    },
+    {
+      "name": "wrong_ABBA_order",
+      "expected": "reject",
+      "actual": "reject",
+      "error": "six-pair ABBA process inventory differs",
+      "mutated_measure_sha256": "73158603b6dc17fae10e64fc29ff00344c2c71fa9dca86db0751948f1d3b50f4",
+      "mutated_build_sha256": "7aed2730fdc96e2c54ad44d90ffa9ea945a44c96d0c3f4d3cf94ff8ba0b1f0eb"
+    },
+    {
+      "name": "wrong_version",
+      "expected": "reject",
+      "actual": "reject",
+      "error": "six-pair ABBA process inventory differs",
+      "mutated_measure_sha256": "c7fb61e79a5c44287cba41e10c0b4d8c5fe3fc0bee40d77657c28f330a90ad4d",
+      "mutated_build_sha256": "7aed2730fdc96e2c54ad44d90ffa9ea945a44c96d0c3f4d3cf94ff8ba0b1f0eb"
+    },
+    {
+      "name": "wrong_process_case",
+      "expected": "reject",
+      "actual": "reject",
+      "error": "six-pair ABBA process inventory differs",
+      "mutated_measure_sha256": "376392ecf46789a6583e41859ad6bf2a910914f9a1c08b68b447f5f8cf6b2e3a",
+      "mutated_build_sha256": "7aed2730fdc96e2c54ad44d90ffa9ea945a44c96d0c3f4d3cf94ff8ba0b1f0eb"
+    },
+    {
+      "name": "wrong_process_target",
+      "expected": "reject",
+      "actual": "reject",
+      "error": "six-pair ABBA process inventory differs",
+      "mutated_measure_sha256": "6ad20089c3104babc55aa78c45c0f84c29e723c3b46b56d2c661627b1f8818a4",
+      "mutated_build_sha256": "7aed2730fdc96e2c54ad44d90ffa9ea945a44c96d0c3f4d3cf94ff8ba0b1f0eb"
+    },
+    {
+      "name": "nonzero_process_exit",
+      "expected": "reject",
+      "actual": "reject",
+      "error": "process exit/postcheck differs",
+      "mutated_measure_sha256": "d96870d2f23dc2566b4d67ff26028a2d9d9a256c4bfd7040605e5fc2d5f3efe0",
+      "mutated_build_sha256": "7aed2730fdc96e2c54ad44d90ffa9ea945a44c96d0c3f4d3cf94ff8ba0b1f0eb"
+    },
+    {
+      "name": "missing_process_end",
+      "expected": "reject",
+      "actual": "reject",
+      "error": "wrong/missing AUX_PROCESS_END at line 216",
+      "mutated_measure_sha256": "be451f53c7a35bb5311fdbc4661bf3f2ef55754be2df3536838e1e82b1401b39",
+      "mutated_build_sha256": "7aed2730fdc96e2c54ad44d90ffa9ea945a44c96d0c3f4d3cf94ff8ba0b1f0eb"
+    },
+    {
+      "name": "duplicate_process_end",
+      "expected": "reject",
+      "actual": "reject",
+      "error": "wrong/missing AUX_PROCESS_BEGIN at line 217",
+      "mutated_measure_sha256": "8f1e4d1db0de5ee94cfb4ad7107a65bb3330a7f6676c7165b59093a066e223a8",
+      "mutated_build_sha256": "7aed2730fdc96e2c54ad44d90ffa9ea945a44c96d0c3f4d3cf94ff8ba0b1f0eb"
+    },
+    {
+      "name": "missing_first_call",
+      "expected": "reject",
+      "actual": "reject",
+      "error": "wrong/missing FIRST_CALL at line 9",
+      "mutated_measure_sha256": "21d7a1f1e02fb9ed7fe3f45ea6a601f0fce6d8ab3e0b5a244288985ea2d9631c",
+      "mutated_build_sha256": "7aed2730fdc96e2c54ad44d90ffa9ea945a44c96d0c3f4d3cf94ff8ba0b1f0eb"
+    },
+    {
+      "name": "missing_steady_call",
+      "expected": "reject",
+      "actual": "reject",
+      "error": "duplicate/out-of-order STEADY_CALL iteration",
+      "mutated_measure_sha256": "428e49270d4b56de7385bf99d27b4ef3774247d0270eb818edea672b877e0767",
+      "mutated_build_sha256": "7aed2730fdc96e2c54ad44d90ffa9ea945a44c96d0c3f4d3cf94ff8ba0b1f0eb"
+    },
+    {
+      "name": "duplicate_steady_call",
+      "expected": "reject",
+      "actual": "reject",
+      "error": "duplicate/out-of-order STEADY_CALL iteration",
+      "mutated_measure_sha256": "a1f84b3bd525068f2c5907197d4f0c3df3cc53e7c124b4a5efb2ec6416ed77e4",
+      "mutated_build_sha256": "7aed2730fdc96e2c54ad44d90ffa9ea945a44c96d0c3f4d3cf94ff8ba0b1f0eb"
+    },
+    {
+      "name": "wrong_steady_iteration",
+      "expected": "reject",
+      "actual": "reject",
+      "error": "duplicate/out-of-order STEADY_CALL iteration",
+      "mutated_measure_sha256": "4ce8319b5be511853f3a06d981a5cb26ef26331e342662679b35d4cd12d00b52",
+      "mutated_build_sha256": "7aed2730fdc96e2c54ad44d90ffa9ea945a44c96d0c3f4d3cf94ff8ba0b1f0eb"
+    },
+    {
+      "name": "zero_timing",
+      "expected": "reject",
+      "actual": "reject",
+      "error": "FIRST_CALL duration is outside its range",
+      "mutated_measure_sha256": "8c136a4620331a613e1a38434a764eb293815da80b6ed2f2ee528c4618529070",
+      "mutated_build_sha256": "7aed2730fdc96e2c54ad44d90ffa9ea945a44c96d0c3f4d3cf94ff8ba0b1f0eb"
+    },
+    {
+      "name": "negative_timing",
+      "expected": "reject",
+      "actual": "reject",
+      "error": "FIRST_CALL duration is outside its range",
+      "mutated_measure_sha256": "6d5a32afa165df9332b3dd08cbed23c518621f34c54b65f3687f6e584b8bdf7c",
+      "mutated_build_sha256": "7aed2730fdc96e2c54ad44d90ffa9ea945a44c96d0c3f4d3cf94ff8ba0b1f0eb"
+    },
+    {
+      "name": "nonfinite_json_timing",
+      "expected": "reject",
+      "actual": "reject",
+      "error": "nonfinite JSON constant NaN",
+      "mutated_measure_sha256": "46b11f4b4dd207773cd1a3f68d329313aedb079ec5d9882ee639ff5bedfa005c",
+      "mutated_build_sha256": "7aed2730fdc96e2c54ad44d90ffa9ea945a44c96d0c3f4d3cf94ff8ba0b1f0eb"
+    },
+    {
+      "name": "nonfinite_json_error",
+      "expected": "reject",
+      "actual": "reject",
+      "error": "nonfinite JSON constant Infinity",
+      "mutated_measure_sha256": "ad61fca25bdf26894ee0adc7b2af9087b3e37887bad78669d2b91e13dfb92698",
+      "mutated_build_sha256": "7aed2730fdc96e2c54ad44d90ffa9ea945a44c96d0c3f4d3cf94ff8ba0b1f0eb"
+    },
+    {
+      "name": "finite_flag_false",
+      "expected": "reject",
+      "actual": "reject",
+      "error": "STEADY_CALL finite/guard failure",
+      "mutated_measure_sha256": "08911036394609274ff39378411b94b03e511e54a81a76b691775b5b5b064cdd",
+      "mutated_build_sha256": "7aed2730fdc96e2c54ad44d90ffa9ea945a44c96d0c3f4d3cf94ff8ba0b1f0eb"
+    },
+    {
+      "name": "guard_flag_false",
+      "expected": "reject",
+      "actual": "reject",
+      "error": "STEADY_CALL finite/guard failure",
+      "mutated_measure_sha256": "26b460b3bc18ad2791ddaccfcded82ecd12712403f38b92c574491edca35e488",
+      "mutated_build_sha256": "7aed2730fdc96e2c54ad44d90ffa9ea945a44c96d0c3f4d3cf94ff8ba0b1f0eb"
+    },
+    {
+      "name": "cold_error_exceeds_tolerance",
+      "expected": "reject",
+      "actual": "reject",
+      "error": "FIRST_CALL correctness failed",
+      "mutated_measure_sha256": "71743328fdf5b2c01acf5e0f13f30ba5eda005dccff068f5006e7bfd5d4b140d",
+      "mutated_build_sha256": "7aed2730fdc96e2c54ad44d90ffa9ea945a44c96d0c3f4d3cf94ff8ba0b1f0eb"
+    },
+    {
+      "name": "cold_wrong_tolerance",
+      "expected": "reject",
+      "actual": "reject",
+      "error": "FIRST_CALL global tolerance does not match raw observations",
+      "mutated_measure_sha256": "209c9accb6a0e3c42bb00ca8f0a1808e9f537913f8e033497e7ce96254a3a104",
+      "mutated_build_sha256": "7aed2730fdc96e2c54ad44d90ffa9ea945a44c96d0c3f4d3cf94ff8ba0b1f0eb"
+    },
+    {
+      "name": "cold_summary_mismatch",
+      "expected": "reject",
+      "actual": "reject",
+      "error": "steady_median_call_wait_us does not match raw observations",
+      "mutated_measure_sha256": "7ace23c1f64a8cf7f89cded1b5e9f917a6f4f555db3370a6be0b363ce4a12832",
+      "mutated_build_sha256": "7aed2730fdc96e2c54ad44d90ffa9ea945a44c96d0c3f4d3cf94ff8ba0b1f0eb"
+    },
+    {
+      "name": "cold_wrong_shape",
+      "expected": "reject",
+      "actual": "reject",
+      "error": "cold requested-stream/first-call protocol differs",
+      "mutated_measure_sha256": "67fc5ed21ca5ccf03aa8a7376624465c16483438c3860a6e62b9909b4ae0277e",
+      "mutated_build_sha256": "7aed2730fdc96e2c54ad44d90ffa9ea945a44c96d0c3f4d3cf94ff8ba0b1f0eb"
+    },
+    {
+      "name": "cold_wrong_input_path",
+      "expected": "reject",
+      "actual": "reject",
+      "error": "cold requested-stream/first-call protocol differs",
+      "mutated_measure_sha256": "f90dd43577bf51c2d03249c6e2815fb93117d51c27c05566f5aecd890c111614",
+      "mutated_build_sha256": "7aed2730fdc96e2c54ad44d90ffa9ea945a44c96d0c3f4d3cf94ff8ba0b1f0eb"
+    },
+    {
+      "name": "cold_wrong_requested_stream",
+      "expected": "reject",
+      "actual": "reject",
+      "error": "cold requested-stream/first-call protocol differs",
+      "mutated_measure_sha256": "db33160904e645de6a362773141cad4f6736a64d5995afa7b7b74c61518af4aa",
+      "mutated_build_sha256": "7aed2730fdc96e2c54ad44d90ffa9ea945a44c96d0c3f4d3cf94ff8ba0b1f0eb"
+    },
+    {
+      "name": "cold_prior_launch",
+      "expected": "reject",
+      "actual": "reject",
+      "error": "cold requested-stream/first-call protocol differs",
+      "mutated_measure_sha256": "6ddba93bf92f1c660f2ba91a405a95920f37568a7776c262106e3559bf3da8a4",
+      "mutated_build_sha256": "7aed2730fdc96e2c54ad44d90ffa9ea945a44c96d0c3f4d3cf94ff8ba0b1f0eb"
+    },
+    {
+      "name": "cold_summary_failed",
+      "expected": "reject",
+      "actual": "reject",
+      "error": "cold post-validation summary differs",
+      "mutated_measure_sha256": "86fdcb7eca5af3d6bc59e1c6b06944bb85a09d2269287ce55d4d69f4ba14d6a6",
+      "mutated_build_sha256": "7aed2730fdc96e2c54ad44d90ffa9ea945a44c96d0c3f4d3cf94ff8ba0b1f0eb"
+    },
+    {
+      "name": "missing_dynamic_observation",
+      "expected": "reject",
+      "actual": "reject",
+      "error": "dynamic repeat/frame/case/guard inventory differs",
+      "mutated_measure_sha256": "ff45d0efcb8037800c6b56400823266f940214e6a0915b87e273b7e6ae6ecd42",
+      "mutated_build_sha256": "7aed2730fdc96e2c54ad44d90ffa9ea945a44c96d0c3f4d3cf94ff8ba0b1f0eb"
+    },
+    {
+      "name": "duplicate_dynamic_observation",
+      "expected": "reject",
+      "actual": "reject",
+      "error": "dynamic repeat/frame/case/guard inventory differs",
+      "mutated_measure_sha256": "c89f494a4c02f952d04672e684eb2ebe056b5e9967f773fc3e7821688bbc30b3",
+      "mutated_build_sha256": "7aed2730fdc96e2c54ad44d90ffa9ea945a44c96d0c3f4d3cf94ff8ba0b1f0eb"
+    },
+    {
+      "name": "wrong_dynamic_case",
+      "expected": "reject",
+      "actual": "reject",
+      "error": "dynamic frame inventory differs",
+      "mutated_measure_sha256": "e36e47e64076f3aead2b302daf788bdd99986966ad4a56b1813282332ab7b209",
+      "mutated_build_sha256": "7aed2730fdc96e2c54ad44d90ffa9ea945a44c96d0c3f4d3cf94ff8ba0b1f0eb"
+    },
+    {
+      "name": "wrong_dynamic_frame",
+      "expected": "reject",
+      "actual": "reject",
+      "error": "dynamic frame inventory differs",
+      "mutated_measure_sha256": "75a97e6fefce06885bdfcd67b0658f54bc35fbcadc0732d662f7b7d5feae650d",
+      "mutated_build_sha256": "7aed2730fdc96e2c54ad44d90ffa9ea945a44c96d0c3f4d3cf94ff8ba0b1f0eb"
+    },
+    {
+      "name": "wrong_dynamic_nnz",
+      "expected": "reject",
+      "actual": "reject",
+      "error": "dynamic frame inventory differs",
+      "mutated_measure_sha256": "89c0e1e1f1fb867304c2bab82e31cf0503f842f36d0b2571773a130a9220f903",
+      "mutated_build_sha256": "7aed2730fdc96e2c54ad44d90ffa9ea945a44c96d0c3f4d3cf94ff8ba0b1f0eb"
+    },
+    {
+      "name": "wrong_dynamic_repeat",
+      "expected": "reject",
+      "actual": "reject",
+      "error": "dynamic repeat/frame/case/guard inventory differs",
+      "mutated_measure_sha256": "a8c4736c19cf0965fafce0bac3bcf3790648058b3c2082ebab6cabd5ec06f71a",
+      "mutated_build_sha256": "7aed2730fdc96e2c54ad44d90ffa9ea945a44c96d0c3f4d3cf94ff8ba0b1f0eb"
+    },
+    {
+      "name": "dynamic_nonfinite_timing",
+      "expected": "reject",
+      "actual": "reject",
+      "error": "dynamic duration is nonfinite/non-numeric",
+      "mutated_measure_sha256": "1294fa57d1ce2dfb345747020931f5bfd40b1ae58436c0b06e6a893b1a618c87",
+      "mutated_build_sha256": "7aed2730fdc96e2c54ad44d90ffa9ea945a44c96d0c3f4d3cf94ff8ba0b1f0eb"
+    },
+    {
+      "name": "dynamic_error_exceeds_tolerance",
+      "expected": "reject",
+      "actual": "reject",
+      "error": "dynamic correctness failed",
+      "mutated_measure_sha256": "e078d8343db2ef949d038a44d6f8eeb1f111d49374112029feb446d0ec54fe8e",
+      "mutated_build_sha256": "7aed2730fdc96e2c54ad44d90ffa9ea945a44c96d0c3f4d3cf94ff8ba0b1f0eb"
+    },
+    {
+      "name": "dynamic_guard_fail",
+      "expected": "reject",
+      "actual": "reject",
+      "error": "dynamic repeat/frame/case/guard inventory differs",
+      "mutated_measure_sha256": "30514692cf697c840ebee86dd73d53b872dfa1eca5f7b1e4ba6850d72dda7937",
+      "mutated_build_sha256": "7aed2730fdc96e2c54ad44d90ffa9ea945a44c96d0c3f4d3cf94ff8ba0b1f0eb"
+    },
+    {
+      "name": "dynamic_wrong_requested_stream",
+      "expected": "reject",
+      "actual": "reject",
+      "error": "dynamic requested-stream/scope protocol differs",
+      "mutated_measure_sha256": "035b6dd1adc4640c051ca248b72c5f155e790fb37e294fa817d6c610f800579f",
+      "mutated_build_sha256": "7aed2730fdc96e2c54ad44d90ffa9ea945a44c96d0c3f4d3cf94ff8ba0b1f0eb"
+    },
+    {
+      "name": "dynamic_wrong_scope",
+      "expected": "reject",
+      "actual": "reject",
+      "error": "dynamic requested-stream/scope protocol differs",
+      "mutated_measure_sha256": "22f6a6bb0fb4d787397055f118647d9e0db22471501f534dcc5ad202dbf8ddf3",
+      "mutated_build_sha256": "7aed2730fdc96e2c54ad44d90ffa9ea945a44c96d0c3f4d3cf94ff8ba0b1f0eb"
+    },
+    {
+      "name": "missing_dynamic_pass",
+      "expected": "reject",
+      "actual": "reject",
+      "error": "wrong/missing FIRST_DYNAMIC_PASS at line 1448",
+      "mutated_measure_sha256": "120d527f0fb28a4f48bed5a0418c5f3b962926483feb82bbf09843fa5bbcb653",
+      "mutated_build_sha256": "7aed2730fdc96e2c54ad44d90ffa9ea945a44c96d0c3f4d3cf94ff8ba0b1f0eb"
+    },
+    {
+      "name": "missing_checker_selftest",
+      "expected": "reject",
+      "actual": "reject",
+      "error": "unexpected line at 641; expected PASS checker_selftest: correct/global-tolerance accepted; wrong/NaN/In",
+      "mutated_measure_sha256": "6c68c1feff2b5d023e5f90d7cfb11dd820b98c8181452fef9a8694b1e19c5300",
+      "mutated_build_sha256": "7aed2730fdc96e2c54ad44d90ffa9ea945a44c96d0c3f4d3cf94ff8ba0b1f0eb"
+    },
+    {
+      "name": "duplicate_json_field",
+      "expected": "reject",
+      "actual": "reject",
+      "error": "duplicate JSON field iteration",
+      "mutated_measure_sha256": "e4d34bd99c2a160d5c748952e97ca3895ce52fbe998dd9da484304e1bced7c47",
+      "mutated_build_sha256": "7aed2730fdc96e2c54ad44d90ffa9ea945a44c96d0c3f4d3cf94ff8ba0b1f0eb"
+    },
+    {
+      "name": "measure_receipt_ELF_mismatch",
+      "expected": "reject",
+      "actual": "reject",
+      "error": "measure/build ELF receipt binding differs",
+      "mutated_measure_sha256": "4f7e4ea184a147c541c02c35669e1085788f23e1fa4dd71f08e802e21a178898",
+      "mutated_build_sha256": "7aed2730fdc96e2c54ad44d90ffa9ea945a44c96d0c3f4d3cf94ff8ba0b1f0eb"
+    },
+    {
+      "name": "wrong_plan_pairs",
+      "expected": "reject",
+      "actual": "reject",
+      "error": "measurement plan/command binding differs",
+      "mutated_measure_sha256": "5df75fa69d39bea21a13f3abaa9a174a81b97836fd90f3845ec7873d2b4f6e62",
+      "mutated_build_sha256": "7aed2730fdc96e2c54ad44d90ffa9ea945a44c96d0c3f4d3cf94ff8ba0b1f0eb"
+    },
+    {
+      "name": "missing_postcheck",
+      "expected": "reject",
+      "actual": "reject",
+      "error": "wrong/missing AUX_POSTCHECK at line 17334",
+      "mutated_measure_sha256": "b2317da57a1c541d1ce07a9ab66e85fad4133e1a26f020f0099436173680f704",
+      "mutated_build_sha256": "7aed2730fdc96e2c54ad44d90ffa9ea945a44c96d0c3f4d3cf94ff8ba0b1f0eb"
+    },
+    {
+      "name": "duplicate_postcheck",
+      "expected": "reject",
+      "actual": "reject",
+      "error": "unexpected line at 17335; expected AUXILIARY_PASS measure",
+      "mutated_measure_sha256": "93e8683a5c3e7e1a8b2d777bcc84335f63e2c9cffd6b0ce29601fea931f3d446",
+      "mutated_build_sha256": "7aed2730fdc96e2c54ad44d90ffa9ea945a44c96d0c3f4d3cf94ff8ba0b1f0eb"
+    },
+    {
+      "name": "wrong_protected_posthash",
+      "expected": "reject",
+      "actual": "reject",
+      "error": "source/validator/ELF/flags/input/protected postcheck differs",
+      "mutated_measure_sha256": "31fea6af2051cc1e1277ee0b280f6e9efdc4fd23a2c268334c25382b9a0ef640",
+      "mutated_build_sha256": "7aed2730fdc96e2c54ad44d90ffa9ea945a44c96d0c3f4d3cf94ff8ba0b1f0eb"
+    },
+    {
+      "name": "wrong_post_source_hash",
+      "expected": "reject",
+      "actual": "reject",
+      "error": "source/validator/ELF/flags/input/protected postcheck differs",
+      "mutated_measure_sha256": "c60a0a6fb4eece7f2baad59444102493032518e9f80743f9f67176981b62589f",
+      "mutated_build_sha256": "7aed2730fdc96e2c54ad44d90ffa9ea945a44c96d0c3f4d3cf94ff8ba0b1f0eb"
+    },
+    {
+      "name": "wrong_post_validator_hash",
+      "expected": "reject",
+      "actual": "reject",
+      "error": "source/validator/ELF/flags/input/protected postcheck differs",
+      "mutated_measure_sha256": "c78fdb3fab00b0e49c0bf5275bf5b8bbd3b5b0a48ab84b5558669bdf05966d28",
+      "mutated_build_sha256": "7aed2730fdc96e2c54ad44d90ffa9ea945a44c96d0c3f4d3cf94ff8ba0b1f0eb"
+    },
+    {
+      "name": "wrong_post_ELF_hash",
+      "expected": "reject",
+      "actual": "reject",
+      "error": "source/validator/ELF/flags/input/protected postcheck differs",
+      "mutated_measure_sha256": "8df2f23328da54ec8ce4b9ef476f6cb021eaaf756abb6c6f5e7d9432b80aba7d",
+      "mutated_build_sha256": "7aed2730fdc96e2c54ad44d90ffa9ea945a44c96d0c3f4d3cf94ff8ba0b1f0eb"
+    },
+    {
+      "name": "wrong_post_flags_hash",
+      "expected": "reject",
+      "actual": "reject",
+      "error": "source/validator/ELF/flags/input/protected postcheck differs",
+      "mutated_measure_sha256": "e58eea9250a9ddf46d494bc885b9deba4538b2e31f9ab1f80387d1fc04eed3d3",
+      "mutated_build_sha256": "7aed2730fdc96e2c54ad44d90ffa9ea945a44c96d0c3f4d3cf94ff8ba0b1f0eb"
+    },
+    {
+      "name": "wrong_post_input_hash",
+      "expected": "reject",
+      "actual": "reject",
+      "error": "source/validator/ELF/flags/input/protected postcheck differs",
+      "mutated_measure_sha256": "879a7161c45344a215eaffce969d9310663d7ba097f51e91f534138b39e282a6",
+      "mutated_build_sha256": "7aed2730fdc96e2c54ad44d90ffa9ea945a44c96d0c3f4d3cf94ff8ba0b1f0eb"
+    },
+    {
+      "name": "missing_post_input",
+      "expected": "reject",
+      "actual": "reject",
+      "error": "source/validator/ELF/flags/input/protected postcheck differs",
+      "mutated_measure_sha256": "ec03747777153094d32e9d1d34cb467b29aa721294090c5209ae6f8e0072c76f",
+      "mutated_build_sha256": "7aed2730fdc96e2c54ad44d90ffa9ea945a44c96d0c3f4d3cf94ff8ba0b1f0eb"
+    },
+    {
+      "name": "missing_final_marker",
+      "expected": "reject",
+      "actual": "reject",
+      "error": "truncated process inventory",
+      "mutated_measure_sha256": "f8b86e9af737dcd428387f60f2fb6529bffe4c290b0f342ae7c010ad83a72ef7",
+      "mutated_build_sha256": "7aed2730fdc96e2c54ad44d90ffa9ea945a44c96d0c3f4d3cf94ff8ba0b1f0eb"
+    },
+    {
+      "name": "duplicate_final_marker",
+      "expected": "reject",
+      "actual": "reject",
+      "error": "trailing/duplicate records after postchecks",
+      "mutated_measure_sha256": "2eb13e625cf5720d175e7643feaf913b549cf73407bf08fff3d341f723673f6c",
+      "mutated_build_sha256": "7aed2730fdc96e2c54ad44d90ffa9ea945a44c96d0c3f4d3cf94ff8ba0b1f0eb"
+    },
+    {
+      "name": "trailing_extra_observation",
+      "expected": "reject",
+      "actual": "reject",
+      "error": "trailing/duplicate records after postchecks",
+      "mutated_measure_sha256": "6b515a85276674326e9d52d43cd3095867fabc62c2415d0c05f7522fb2bc97db",
+      "mutated_build_sha256": "7aed2730fdc96e2c54ad44d90ffa9ea945a44c96d0c3f4d3cf94ff8ba0b1f0eb"
+    },
+    {
+      "name": "missing_synthetic_marker",
+      "expected": "reject",
+      "actual": "reject",
+      "error": "synthetic marker requires --synthetic; --synthetic requires marker",
+      "mutated_measure_sha256": "423fcef48df1a53875bc2cb3d5b028eb05fb94a86a4244daecb24b59dcec3850",
+      "mutated_build_sha256": "7aed2730fdc96e2c54ad44d90ffa9ea945a44c96d0c3f4d3cf94ff8ba0b1f0eb"
+    },
+    {
+      "name": "build_source_mismatch",
+      "expected": "reject",
+      "actual": "reject",
+      "error": "wrong receipt source",
+      "mutated_measure_sha256": "2eb2fc48c417d4ca13fa3d6f2963839fd2a022db5b0a4d9b8797b6ac3a1c4048",
+      "mutated_build_sha256": "3089d6b17c286748c9163fa433e3bae1b438204f0fc50b7db7e7a1a11ea18655"
+    },
+    {
+      "name": "build_validator_mismatch",
+      "expected": "reject",
+      "actual": "reject",
+      "error": "wrong receipt validator",
+      "mutated_measure_sha256": "2eb2fc48c417d4ca13fa3d6f2963839fd2a022db5b0a4d9b8797b6ac3a1c4048",
+      "mutated_build_sha256": "fa84eb03201ae1cc0513e695cdab6f3e72ace41f6d6d1220b44fc1de4aeea634"
+    },
+    {
+      "name": "build_flags_hash_mismatch",
+      "expected": "reject",
+      "actual": "reject",
+      "error": "flags hash does not bind actual text",
+      "mutated_measure_sha256": "2eb2fc48c417d4ca13fa3d6f2963839fd2a022db5b0a4d9b8797b6ac3a1c4048",
+      "mutated_build_sha256": "e6225aa7f887dfa31ff47a415d130175aa9db2e906095e9dbaf69db01f3db887"
+    },
+    {
+      "name": "missing_build_postcheck",
+      "expected": "reject",
+      "actual": "reject",
+      "error": "build command/receipt inventory differs",
+      "mutated_measure_sha256": "2eb2fc48c417d4ca13fa3d6f2963839fd2a022db5b0a4d9b8797b6ac3a1c4048",
+      "mutated_build_sha256": "b08b6853258cef4940eb0f1fae4d0958ddc1fb3ca3e6bfe5efffc787d1d8d37c"
+    },
+    {
+      "name": "duplicate_build_receipt",
+      "expected": "reject",
+      "actual": "reject",
+      "error": "build receipt order differs",
+      "mutated_measure_sha256": "2eb2fc48c417d4ca13fa3d6f2963839fd2a022db5b0a4d9b8797b6ac3a1c4048",
+      "mutated_build_sha256": "b22d53e8b0b62938cd523ca5a397ee667adff4534d30bd08c8b9e07b807bbccb"
+    },
+    {
+      "name": "cold_single_call_inflated_reference_and_tolerance",
+      "expected": "reject",
+      "actual": "reject",
+      "error": "WARMUP_CALL immutable CPU-reference norm/tolerance differs",
+      "mutated_measure_sha256": "72db9916f935571e2ca1c4633000fcce0f5f0d16d2f089bc98be75712642b930",
+      "mutated_build_sha256": "7aed2730fdc96e2c54ad44d90ffa9ea945a44c96d0c3f4d3cf94ff8ba0b1f0eb"
+    },
+    {
+      "name": "cold_whole_process_reference_differs_across_versions",
+      "expected": "reject",
+      "actual": "reject",
+      "error": "cold per-case CPU reference across process/version/pair differs",
+      "mutated_measure_sha256": "f88c5b64bc752658b2ab5b1027cd22444607c6655d8f75c0f99c65c7c97a11ca",
+      "mutated_build_sha256": "7aed2730fdc96e2c54ad44d90ffa9ea945a44c96d0c3f4d3cf94ff8ba0b1f0eb"
+    },
+    {
+      "name": "dynamic_zero_nnz_inflated_tolerance",
+      "expected": "reject",
+      "actual": "reject",
+      "error": "zero-nnz dynamic CPU reference requires tolerance 0.001",
+      "mutated_measure_sha256": "34a5eb811d971fd81ab9a967c7f697ea2df1b5a229566a0c2d05573da4e649c4",
+      "mutated_build_sha256": "7aed2730fdc96e2c54ad44d90ffa9ea945a44c96d0c3f4d3cf94ff8ba0b1f0eb"
+    },
+    {
+      "name": "dynamic_single_nonzero_frame_inflated_tolerance",
+      "expected": "reject",
+      "actual": "reject",
+      "error": "dynamic immutable per-frame tolerance differs",
+      "mutated_measure_sha256": "abd0ae760de4f1ef909797f407e3b89bbfef3c374a4e4eb993acd0318adb007c",
+      "mutated_build_sha256": "7aed2730fdc96e2c54ad44d90ffa9ea945a44c96d0c3f4d3cf94ff8ba0b1f0eb"
+    },
+    {
+      "name": "dynamic_whole_frame_tolerance_differs_across_versions",
+      "expected": "reject",
+      "actual": "reject",
+      "error": "dynamic per-frame CPU tolerance across process/version/pair differs",
+      "mutated_measure_sha256": "5346dccbba3ecd12767c8ae3eb1bd079a6f49c9c84a144994e652078c10e045f",
+      "mutated_build_sha256": "7aed2730fdc96e2c54ad44d90ffa9ea945a44c96d0c3f4d3cf94ff8ba0b1f0eb"
+    },
+    {
+      "name": "finite_extreme_timings_ratio_overflow",
+      "expected": "reject",
+      "actual": "reject",
+      "error": "derived paired ratio is nonfinite/non-numeric",
+      "mutated_measure_sha256": "3c72e1645e98b103aeeb9d14243985f4dad94bada7bc40c526595c29bd41db35",
+      "mutated_build_sha256": "7aed2730fdc96e2c54ad44d90ffa9ea945a44c96d0c3f4d3cf94ff8ba0b1f0eb"
+    },
+    {
+      "name": "finite_extreme_ratios_median_overflow",
+      "expected": "reject",
+      "actual": "reject",
+      "error": "derived median of paired ratios is nonfinite/non-numeric",
+      "mutated_measure_sha256": "57075beb3767fe8974a08c879a4f97a94e3b6b2d32c89e5b5b570c59d30e72b9",
+      "mutated_build_sha256": "7aed2730fdc96e2c54ad44d90ffa9ea945a44c96d0c3f4d3cf94ff8ba0b1f0eb"
+    },
+    {
+      "name": "finite_extreme_timings_delay_overflow",
+      "expected": "reject",
+      "actual": "reject",
+      "error": "derived candidate delay fraction is nonfinite",
+      "mutated_measure_sha256": "5619b6b808dc60146737b4e418204f98538bcfa0b765d445554e3db7674c3598",
+      "mutated_build_sha256": "7aed2730fdc96e2c54ad44d90ffa9ea945a44c96d0c3f4d3cf94ff8ba0b1f0eb"
+    },
+    {
+      "name": "finite_extreme_timings_ratio_underflow",
+      "expected": "reject",
+      "actual": "reject",
+      "error": "derived paired ratio is outside its range",
+      "mutated_measure_sha256": "e5337727a14938c39d27a236d5400415dfd1cfc653abe392d444b12ede0323dd",
+      "mutated_build_sha256": "7aed2730fdc96e2c54ad44d90ffa9ea945a44c96d0c3f4d3cf94ff8ba0b1f0eb"
+    },
+    {
+      "name": "both_sides_contaminated_flags_-O0",
+      "expected": "reject",
+      "actual": "reject",
+      "error": "actual auxiliary flags differ from frozen common compiler configuration",
+      "mutated_measure_sha256": "80872197e21ba66b0f45034028024f88935a6fe97676a0f60de0be2083a2c4a7",
+      "mutated_build_sha256": "a9cc897b742f8c1f043d479d3f9ff68fc3381799edd3ea90192734f5f055b8e3"
+    },
+    {
+      "name": "both_sides_contaminated_flags_-Ofast",
+      "expected": "reject",
+      "actual": "reject",
+      "error": "actual auxiliary flags differ from frozen common compiler configuration",
+      "mutated_measure_sha256": "dc2e466471f19bf2dd20bebc195c7207feda62f99231e2953e06c6c7393cc19e",
+      "mutated_build_sha256": "cc1034550bbe9e4035a82436f11446a14232ad5b4aa40756e32ed1daf90cc0eb"
+    },
+    {
+      "name": "both_sides_contaminated_flags_-ffast-math",
+      "expected": "reject",
+      "actual": "reject",
+      "error": "actual auxiliary flags differ from frozen common compiler configuration",
+      "mutated_measure_sha256": "13619011d54656d4f975d37ddaeca6969d9f514e9e44dcfb71e00b1717b30aef",
+      "mutated_build_sha256": "2bcf3b97af2d8528a0c663572c548bac037ffa94e522eda929fd87bec7701db8"
+    },
+    {
+      "name": "both_sides_contaminated_flags_-fassociative-math",
+      "expected": "reject",
+      "actual": "reject",
+      "error": "actual auxiliary flags differ from frozen common compiler configuration",
+      "mutated_measure_sha256": "f4826bd7d006965ade236a73d7abb8b32972eb32f7cbbb6692c904adad5e2be1",
+      "mutated_build_sha256": "120ed6c552cce5959a9654371afc21180b947d9129d95d8992b54c1a8521869d"
+    },
+    {
+      "name": "both_sides_contaminated_flags_-funsafe-math-optimizations",
+      "expected": "reject",
+      "actual": "reject",
+      "error": "actual auxiliary flags differ from frozen common compiler configuration",
+      "mutated_measure_sha256": "0ce5ce56152c7a21447ee2ee666804aeb881c84164fa9b2b06e4706e987030b8",
+      "mutated_build_sha256": "b9510166ef6245148793390998eab190b3185d48475c0a77408196ce13ec74be"
+    },
+    {
+      "name": "both_sides_contaminated_flags_-fno-signed-zeros",
+      "expected": "reject",
+      "actual": "reject",
+      "error": "actual auxiliary flags differ from frozen common compiler configuration",
+      "mutated_measure_sha256": "7738c0954ae415b0f3b50b55f1d05ad86ddf4e219086ce7b81fc18f72c0deab3",
+      "mutated_build_sha256": "38e6209f7700f291b30bbbc5eaa1cd551a0cb3c4b158121a23ec356f95ad8769"
+    },
+    {
+      "name": "both_sides_contaminated_flags_-ffinite-math-only",
+      "expected": "reject",
+      "actual": "reject",
+      "error": "actual auxiliary flags differ from frozen common compiler configuration",
+      "mutated_measure_sha256": "bb8c8c4e55a30f9270096e3b1f23e4ac611dfb6e9b4090760a456d9ce292dc21",
+      "mutated_build_sha256": "d2752c557149235da5ec0e94ed586af4721d4c10b054f3ee3776f95c72597e1a"
+    },
+    {
+      "name": "both_sides_contaminated_flags_--use_fast_math",
+      "expected": "reject",
+      "actual": "reject",
+      "error": "actual auxiliary flags differ from frozen common compiler configuration",
+      "mutated_measure_sha256": "e56c9b56aa0add16d622522ea69e162be3134169ca2cbd241a7ef656d7f71ea5",
+      "mutated_build_sha256": "333709afddda08f6c8f3039442661e3a3305d78098f89354deb5f6700e4e87c6"
+    },
+    {
+      "name": "outer_exit",
+      "expected": "reject",
+      "actual": "reject",
+      "error": "measure outer process exit is 139",
+      "mutated_measure_sha256": "2eb2fc48c417d4ca13fa3d6f2963839fd2a022db5b0a4d9b8797b6ac3a1c4048",
+      "mutated_build_sha256": "7aed2730fdc96e2c54ad44d90ffa9ea945a44c96d0c3f4d3cf94ff8ba0b1f0eb"
+    },
+    {
+      "name": "build_outer_exit",
+      "expected": "reject",
+      "actual": "reject",
+      "error": "build outer process exit is 1",
+      "mutated_measure_sha256": "2eb2fc48c417d4ca13fa3d6f2963839fd2a022db5b0a4d9b8797b6ac3a1c4048",
+      "mutated_build_sha256": "7aed2730fdc96e2c54ad44d90ffa9ea945a44c96d0c3f4d3cf94ff8ba0b1f0eb"
+    },
+    {
+      "name": "missing_exit",
+      "expected": "reject",
+      "actual": "reject",
+      "error": "[Errno 2] No such file or directory: '/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/design-round-20261011/reviews/auxiliary-synthetic-proof-20261012/negative-work/measure/exit-code.txt'",
+      "mutated_measure_sha256": "2eb2fc48c417d4ca13fa3d6f2963839fd2a022db5b0a4d9b8797b6ac3a1c4048",
+      "mutated_build_sha256": "7aed2730fdc96e2c54ad44d90ffa9ea945a44c96d0c3f4d3cf94ff8ba0b1f0eb"
+    },
+    {
+      "name": "missing_command",
+      "expected": "reject",
+      "actual": "reject",
+      "error": "[Errno 2] No such file or directory: '/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/design-round-20261011/reviews/auxiliary-synthetic-proof-20261012/negative-work/measure/command.sh'",
+      "mutated_measure_sha256": "2eb2fc48c417d4ca13fa3d6f2963839fd2a022db5b0a4d9b8797b6ac3a1c4048",
+      "mutated_build_sha256": "7aed2730fdc96e2c54ad44d90ffa9ea945a44c96d0c3f4d3cf94ff8ba0b1f0eb"
+    },
+    {
+      "name": "runner_changed",
+      "expected": "reject",
+      "actual": "reject",
+      "error": "measure runner command differs",
+      "mutated_measure_sha256": "2eb2fc48c417d4ca13fa3d6f2963839fd2a022db5b0a4d9b8797b6ac3a1c4048",
+      "mutated_build_sha256": "7aed2730fdc96e2c54ad44d90ffa9ea945a44c96d0c3f4d3cf94ff8ba0b1f0eb"
+    },
+    {
+      "name": "without_synthetic_optin",
+      "expected": "reject",
+      "actual": "reject",
+      "error": "synthetic marker requires --synthetic; --synthetic requires marker",
+      "mutated_measure_sha256": "2eb2fc48c417d4ca13fa3d6f2963839fd2a022db5b0a4d9b8797b6ac3a1c4048",
+      "mutated_build_sha256": "7aed2730fdc96e2c54ad44d90ffa9ea945a44c96d0c3f4d3cf94ff8ba0b1f0eb"
+    }
+  ],
+  "positive_measure_log_sha256": "2eb2fc48c417d4ca13fa3d6f2963839fd2a022db5b0a4d9b8797b6ac3a1c4048",
+  "positive_build_log_sha256": "7aed2730fdc96e2c54ad44d90ffa9ea945a44c96d0c3f4d3cf94ff8ba0b1f0eb",
+  "synthetic_ratios": 1.25,
+  "meaning": "Parser behavior only; no GPU correctness or performance result."
+}

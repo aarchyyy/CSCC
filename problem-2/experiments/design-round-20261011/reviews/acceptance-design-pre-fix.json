@@ -1,0 +1,346 @@
+{
+  "audit_scope": "local read-only evidence audit; no remote runs",
+  "formal_source_sha256": "55363c42e20443d10f9149dcfa4ae9ca79e28146dcd4e721db1bb4cfdd1b64a0",
+  "screens": [
+    {
+      "log": "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/design-round-20261011/logs/20261011T094301Z-2aef513f-screen/run.log",
+      "log_sha256": "832d1b7b0141363616564d1bff32a4396d6c09d63c2e15195b943eb25338be64",
+      "command_sha256": "a6b21c67dfc41352f14402c222eb73062273be36751fd0dac7466c74340717ca",
+      "status": "PASS",
+      "panel": "public",
+      "iterations": 200,
+      "rounds": 2,
+      "case_count": 6,
+      "version_count": 3,
+      "row_count": 36,
+      "correctness_pass_total_reported": 54,
+      "scope": "complete screening matrix and recorded receipts; no live binary rehash",
+      "reports": {
+        "csr_nt_load": {
+          "equal_case_gm": 0.9941240676063808,
+          "cases": {
+            "block_1024x1024x256_d25.bin": {
+              "raw_speedups": [
+                0.9885421030821774,
+                0.9806521550403003
+              ],
+              "speedup_median": 0.9845971290612389
+            },
+            "extreme_2048x2048x512_d1pct.bin": {
+              "raw_speedups": [
+                1.0036984706503744,
+                0.9986073225017038
+              ],
+              "speedup_median": 1.001152896576039
+            },
+            "longtail_1024x1024x256_d5.bin": {
+              "raw_speedups": [
+                1.0208306222978938,
+                0.9934453637393419
+              ],
+              "speedup_median": 1.0071379930186177
+            },
+            "misaligned_250x130x40_d30.bin": {
+              "raw_speedups": [
+                1.0449600611775136,
+                0.9994443448614098
+              ],
+              "speedup_median": 1.0222022030194617
+            },
+            "uniform_1024x1024x256_d50.bin": {
+              "raw_speedups": [
+                0.9634357374399061,
+                0.9640843213578383
+              ],
+              "speedup_median": 0.9637600293988722
+            },
+            "uniform_2048x2048x512_d10.bin": {
+              "raw_speedups": [
+                0.9871480617757992,
+                0.9867278560156163
+              ],
+              "speedup_median": 0.9869379588957077
+            }
+          }
+        },
+        "n_tile_phases": {
+          "equal_case_gm": 0.8740648605819504,
+          "cases": {
+            "block_1024x1024x256_d25.bin": {
+              "raw_speedups": [
+                1.0104090089974047,
+                1.0009800779786926
+              ],
+              "speedup_median": 1.0056945434880487
+            },
+            "extreme_2048x2048x512_d1pct.bin": {
+              "raw_speedups": [
+                0.7066525352220087,
+                0.703288653046077
+              ],
+              "speedup_median": 0.7049705941340428
+            },
+            "longtail_1024x1024x256_d5.bin": {
+              "raw_speedups": [
+                0.995368644231751,
+                1.0009704211262007
+              ],
+              "speedup_median": 0.9981695326789759
+            },
+            "misaligned_250x130x40_d30.bin": {
+              "raw_speedups": [
+                0.9996622997424582,
+                1.0107542363426902
+              ],
+              "speedup_median": 1.0052082680425742
+            },
+            "uniform_1024x1024x256_d50.bin": {
+              "raw_speedups": [
+                0.9972177522708168,
+                0.9988083827153954
+              ],
+              "speedup_median": 0.998013067493106
+            },
+            "uniform_2048x2048x512_d10.bin": {
+              "raw_speedups": [
+                0.6279088253954705,
+                0.6282896905801975
+              ],
+              "speedup_median": 0.628099257987834
+            }
+          }
+        }
+      }
+    },
+    {
+      "log": "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/design-round-20261011/logs/20261011T094737Z-a835ec5e-screen/run.log",
+      "log_sha256": "12c0521dc5813a43bab6aee37a792311d89944720c2d8bc84f935f7ce3451d11",
+      "command_sha256": "2845c4f4e290762a9b6163ef1b7bf9e87a307fe6f872f279f598df4f8325e98f",
+      "status": "PASS",
+      "panel": "public",
+      "iterations": 200,
+      "rounds": 2,
+      "case_count": 6,
+      "version_count": 5,
+      "row_count": 60,
+      "correctness_pass_total_reported": 90,
+      "scope": "complete screening matrix and recorded receipts; no live binary rehash",
+      "reports": {
+        "coop_float4": {
+          "equal_case_gm": 1.0528609713194812,
+          "cases": {
+            "block_1024x1024x256_d25.bin": {
+              "raw_speedups": [
+                1.075143255703816,
+                1.0801947704365515
+              ],
+              "speedup_median": 1.0776690130701838
+            },
+            "extreme_2048x2048x512_d1pct.bin": {
+              "raw_speedups": [
+                0.9811747624123477,
+                0.9747198932678061
+              ],
+              "speedup_median": 0.9779473278400769
+            },
+            "longtail_1024x1024x256_d5.bin": {
+              "raw_speedups": [
+                0.9388972668823798,
+                0.8941537250796803
+              ],
+              "speedup_median": 0.9165254959810301
+            },
+            "misaligned_250x130x40_d30.bin": {
+              "raw_speedups": [
+                1.5851086058329942,
+                1.017765231291227
+              ],
+              "speedup_median": 1.3014369185621106
+            },
+            "uniform_1024x1024x256_d50.bin": {
+              "raw_speedups": [
+                1.2289789817028343,
+                1.2311747450028068
+              ],
+              "speedup_median": 1.2300768633528205
+            },
+            "uniform_2048x2048x512_d10.bin": {
+              "raw_speedups": [
+                0.8810842438585504,
+                0.8807107641817528
+              ],
+              "speedup_median": 0.8808975040201517
+            }
+          }
+        },
+        "ordered_prefetch8": {
+          "equal_case_gm": 0.8360101053694124,
+          "cases": {
+            "block_1024x1024x256_d25.bin": {
+              "raw_speedups": [
+                0.5464840483090859,
+                0.5534002408701111
+              ],
+              "speedup_median": 0.5499421445895984
+            },
+            "extreme_2048x2048x512_d1pct.bin": {
+              "raw_speedups": [
+                1.0007980277804223,
+                0.9931117111629479
+              ],
+              "speedup_median": 0.9969548694716851
+            },
+            "longtail_1024x1024x256_d5.bin": {
+              "raw_speedups": [
+                0.5403746675167069,
+                0.5282249702318996
+              ],
+              "speedup_median": 0.5342998188743033
+            },
+            "misaligned_250x130x40_d30.bin": {
+              "raw_speedups": [
+                1.0316901369815534,
+                0.9787691998457759
+              ],
+              "speedup_median": 1.0052296684136648
+            },
+            "uniform_1024x1024x256_d50.bin": {
+              "raw_speedups": [
+                1.1581075263041822,
+                1.1598328055175204
+              ],
+              "speedup_median": 1.1589701659108513
+            },
+            "uniform_2048x2048x512_d10.bin": {
+              "raw_speedups": [
+                0.9999796563613136,
+                1.000730029725725
+              ],
+              "speedup_median": 1.0003548430435192
+            }
+          }
+        },
+        "dense_k_reuse": {
+          "equal_case_gm": 0.6632303067392893,
+          "cases": {
+            "block_1024x1024x256_d25.bin": {
+              "raw_speedups": [
+                0.929304816986001,
+                0.9401337984524133
+              ],
+              "speedup_median": 0.9347193077192071
+            },
+            "extreme_2048x2048x512_d1pct.bin": {
+              "raw_speedups": [
+                0.9982709995642087,
+                0.995449212501093
+              ],
+              "speedup_median": 0.9968601060326509
+            },
+            "longtail_1024x1024x256_d5.bin": {
+              "raw_speedups": [
+                0.16983532195893952,
+                0.16368582468203308
+              ],
+              "speedup_median": 0.1667605733204863
+            },
+            "misaligned_250x130x40_d30.bin": {
+              "raw_speedups": [
+                1.0525168042263546,
+                1.0027620571315348
+              ],
+              "speedup_median": 1.0276394306789447
+            },
+            "uniform_1024x1024x256_d50.bin": {
+              "raw_speedups": [
+                0.5316741241655675,
+                0.5334201860511447
+              ],
+              "speedup_median": 0.532547155108356
+            },
+            "uniform_2048x2048x512_d10.bin": {
+              "raw_speedups": [
+                1.0006114957196988,
+                1.001132514921707
+              ],
+              "speedup_median": 1.0008720053207028
+            }
+          }
+        },
+        "fp64_heavy_split": {
+          "equal_case_gm": 1.0006940098302735,
+          "cases": {
+            "block_1024x1024x256_d25.bin": {
+              "raw_speedups": [
+                0.9943266227935822,
+                1.0056227221412333
+              ],
+              "speedup_median": 0.9999746724674077
+            },
+            "extreme_2048x2048x512_d1pct.bin": {
+              "raw_speedups": [
+                1.0022378488758443,
+                0.9966219322566376
+              ],
+              "speedup_median": 0.999429890566241
+            },
+            "longtail_1024x1024x256_d5.bin": {
+              "raw_speedups": [
+                0.9950647170940243,
+                0.9913634674017304
+              ],
+              "speedup_median": 0.9932140922478774
+            },
+            "misaligned_250x130x40_d30.bin": {
+              "raw_speedups": [
+                1.0272036571460854,
+                0.9939777447208102
+              ],
+              "speedup_median": 1.0105907009334478
+            },
+            "uniform_1024x1024x256_d50.bin": {
+              "raw_speedups": [
+                0.9998350203446048,
+                1.0020417808438915
+              ],
+              "speedup_median": 1.000938400594248
+            },
+            "uniform_2048x2048x512_d10.bin": {
+              "raw_speedups": [
+                0.99905905659387,
+                1.001129509104897
+              ],
+              "speedup_median": 1.0000942828493835
+            }
+          }
+        }
+      }
+    },
+    {
+      "log": "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/design-round-20261011/logs/20261011T095916Z-3b309da3-screen/run.log",
+      "status": "IN_PROGRESS",
+      "rows_observed": 70
+    }
+  ],
+  "analyzer_negative_controls": {
+    "drop_whole_case": {
+      "analyzer_exit_code": 0,
+      "accepted_by_current_analyzer": true
+    },
+    "drop_single_row": {
+      "analyzer_exit_code": 1,
+      "accepted_by_current_analyzer": false
+    },
+    "drop_screen_marker": {
+      "analyzer_exit_code": 1,
+      "accepted_by_current_analyzer": false
+    },
+    "zero_iterations_in_all_rows": {
+      "analyzer_exit_code": 0,
+      "accepted_by_current_analyzer": true
+    }
+  },
+  "holdout_generated": false,
+  "acceptance_freeze_exists": false,
+  "status": "SCREEN_EVIDENCE_AUDIT_PASS_WITH_HARNESS_LIMITATIONS"
+}

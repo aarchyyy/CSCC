@@ -1,0 +1,40 @@
+** WARNING: connection is not using a post-quantum key exchange algorithm.
+** This session may be vulnerable to "store now, decrypt later" attacks.
+** The server may need to be upgraded. See https://openssh.com/pq.html
+P2_META {"run_id": "20261010T093335Z-26caa6d02adc", "baseline": false, "source_sha256": "55363c42e20443d10f9149dcfa4ae9ca79e28146dcd4e721db1bb4cfdd1b64a0", "reference_manifest_sha256": "74343d6ac3667bc76b2c5d1dc6196b5a9f534a76e82a575cb7342709c3129fed", "iters": 200, "container_run": "/root/private_data/p2-workspace-20261008/runs/20261010T093335Z-26caa6d02adc", "container_log": "/root/private_data/p2-workspace-20261008/runs/20261010T093335Z-26caa6d02adc/run.log", "command": "BENCH_ITERS=200 BUILD_DIR=/root/private_data/p2-workspace-20261008/runs/20261010T093335Z-26caa6d02adc/build bash run_all.sh"}
+===== 1/4 环境 =====
+hipcc : /opt/dtk/bin/hipcc
+dcc version: 24.10.0-0
+clang version 15.0.0
+Target: x86_64-unknown-linux-gnu
+Thread model: posix
+InstalledDir: /opt/dtk-25.04/llvm/bin
+cmake version 3.26.3
+
+CMake suite maintained and supported by Kitware (kitware.com/cmake).
+===== 2/4 编译 =====
+-- The CXX compiler identification is GNU 11.4.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+CMake Error at /opt/cmake/share/cmake-3.26/Modules/CMakeFindDependencyMacro.cmake:76 (find_package):
+  Could not find a package configuration file provided by "hsa-runtime64"
+  with any of the following names:
+
+    hsa-runtime64Config.cmake
+    hsa-runtime64-config.cmake
+
+  Add the installation prefix of "hsa-runtime64" to CMAKE_PREFIX_PATH or set
+  "hsa-runtime64_DIR" to a directory containing one of the above files.  If
+  "hsa-runtime64" provides a separate development package or SDK, be sure it
+  has been installed.
+Call Stack (most recent call first):
+  /opt/dtk/lib/cmake/hip/hip-config.cmake:144 (find_dependency)
+  CMakeLists.txt:15 (find_package)
+
+
+-- Configuring incomplete, errors occurred!
+P2_EXIT 1
+command terminated with exit code 1

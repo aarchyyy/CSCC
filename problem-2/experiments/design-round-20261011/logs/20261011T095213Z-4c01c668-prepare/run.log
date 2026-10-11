@@ -1,0 +1,529 @@
+** WARNING: connection is not using a post-quantum key exchange algorithm.
+** This session may be vulnerable to "store now, decrypt later" attacks.
+** The server may need to be upgraded. See https://openssh.com/pq.html
+COMMAND ["cmake", "-S", "/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/coop_balanced_small/code", "-B", "/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/coop_balanced_small/build"]
+-- The CXX compiler identification is GNU 11.4.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+-- Found Threads: TRUE  
+-- System architecture is x86_64
+-- The HIP compiler identification is Clang 15.0.0
+-- Detecting HIP compiler ABI info
+-- Detecting HIP compiler ABI info - done
+-- Check for working HIP compiler: /opt/dtk/llvm/bin/clang++ - skipped
+-- Detecting HIP compile features
+-- Detecting HIP compile features - done
+-- Configuring done (6.8s)
+-- Generating done (0.2s)
+-- Build files have been written to: /root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/coop_balanced_small/build
+COMMAND ["cmake", "--build", "/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/coop_balanced_small/build", "-j2"]
+[ 66%] Building HIP object CMakeFiles/test_spmm.dir/solution_template.hip.o
+[ 66%] Building HIP object CMakeFiles/test_spmm.dir/test_spmm.hip.o
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/coop_balanced_small/code/solution_template.hip:190:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/coop_balanced_small/code/solution_template.hip:318:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/coop_balanced_small/code/solution_template.hip:327:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/coop_balanced_small/code/solution_template.hip:353:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/coop_balanced_small/code/solution_template.hip:190:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/coop_balanced_small/code/solution_template.hip:190:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/coop_balanced_small/code/solution_template.hip:318:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/coop_balanced_small/code/solution_template.hip:327:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/coop_balanced_small/code/solution_template.hip:318:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/coop_balanced_small/code/solution_template.hip:353:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/coop_balanced_small/code/solution_template.hip:327:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/coop_balanced_small/code/solution_template.hip:353:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/coop_balanced_small/code/solution_template.hip:56:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/coop_balanced_small/code/solution_template.hip:325:25: note: in instantiation of function template specialization '(anonymous namespace)::csr_coop_wide8<8>' requested here
+    hipLaunchKernelGGL((csr_coop_wide8<8>), grid, block, 0, stream,
+                        ^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/coop_balanced_small/code/solution_template.hip:56:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/coop_balanced_small/code/solution_template.hip:325:25: note: in instantiation of function template specialization '(anonymous namespace)::csr_coop_wide8<8>' requested here
+    hipLaunchKernelGGL((csr_coop_wide8<8>), grid, block, 0, stream,
+                        ^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/coop_balanced_small/code/solution_template.hip:56:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/coop_balanced_small/code/solution_template.hip:325:25: note: in instantiation of function template specialization '(anonymous namespace)::csr_coop_wide8<8>' requested here
+    hipLaunchKernelGGL((csr_coop_wide8<8>), grid, block, 0, stream,
+                        ^
+5 warnings generated when compiling for gfx906.
+5 warnings generated when compiling for gfx926.
+5 warnings generated when compiling for gfx928.
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/coop_balanced_small/code/solution_template.hip:190:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/coop_balanced_small/code/solution_template.hip:318:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/coop_balanced_small/code/solution_template.hip:327:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/coop_balanced_small/code/solution_template.hip:353:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/coop_balanced_small/code/solution_template.hip:56:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/coop_balanced_small/code/solution_template.hip:325:25: note: in instantiation of function template specialization '(anonymous namespace)::csr_coop_wide8<8>' requested here
+    hipLaunchKernelGGL((csr_coop_wide8<8>), grid, block, 0, stream,
+                        ^
+5 warnings generated when compiling for gfx936.
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/coop_balanced_small/code/solution_template.hip:190:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/coop_balanced_small/code/solution_template.hip:318:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/coop_balanced_small/code/solution_template.hip:327:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/coop_balanced_small/code/solution_template.hip:353:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/coop_balanced_small/code/solution_template.hip:56:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/coop_balanced_small/code/solution_template.hip:325:25: note: in instantiation of function template specialization '(anonymous namespace)::csr_coop_wide8<8>' requested here
+    hipLaunchKernelGGL((csr_coop_wide8<8>), grid, block, 0, stream,
+                        ^
+5 warnings generated when compiling for host.
+[100%] Linking HIP executable test_spmm
+[100%] Built target test_spmm
+COMMAND ["cmake", "-S", "/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/coop_balanced_small/precision-src", "-B", "/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/coop_balanced_small/precision-build"]
+-- The CXX compiler identification is GNU 11.4.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+-- Found Threads: TRUE  
+-- System architecture is x86_64
+-- The HIP compiler identification is Clang 15.0.0
+-- Detecting HIP compiler ABI info
+-- Detecting HIP compiler ABI info - done
+-- Check for working HIP compiler: /opt/dtk/llvm/bin/clang++ - skipped
+-- Detecting HIP compile features
+-- Detecting HIP compile features - done
+-- Configuring done (7.1s)
+-- Generating done (0.2s)
+-- Build files have been written to: /root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/coop_balanced_small/precision-build
+COMMAND ["cmake", "--build", "/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/coop_balanced_small/precision-build", "-j2"]
+[ 66%] Building HIP object CMakeFiles/precision_bench.dir/precision_bench.hip.o
+[ 66%] Building HIP object CMakeFiles/precision_bench.dir/solution_template.hip.o
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/coop_balanced_small/precision-src/solution_template.hip:190:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/coop_balanced_small/precision-src/solution_template.hip:190:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/coop_balanced_small/precision-src/solution_template.hip:318:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/coop_balanced_small/precision-src/solution_template.hip:327:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/coop_balanced_small/precision-src/solution_template.hip:190:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/coop_balanced_small/precision-src/solution_template.hip:353:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/coop_balanced_small/precision-src/solution_template.hip:318:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/coop_balanced_small/precision-src/solution_template.hip:327:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/coop_balanced_small/precision-src/solution_template.hip:353:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/coop_balanced_small/precision-src/solution_template.hip:318:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/coop_balanced_small/precision-src/solution_template.hip:327:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/coop_balanced_small/precision-src/solution_template.hip:353:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/coop_balanced_small/precision-src/solution_template.hip:56:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/coop_balanced_small/precision-src/solution_template.hip:325:25: note: in instantiation of function template specialization '(anonymous namespace)::csr_coop_wide8<8>' requested here
+    hipLaunchKernelGGL((csr_coop_wide8<8>), grid, block, 0, stream,
+                        ^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/coop_balanced_small/precision-src/solution_template.hip:56:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/coop_balanced_small/precision-src/solution_template.hip:325:25: note: in instantiation of function template specialization '(anonymous namespace)::csr_coop_wide8<8>' requested here
+    hipLaunchKernelGGL((csr_coop_wide8<8>), grid, block, 0, stream,
+                        ^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/coop_balanced_small/precision-src/solution_template.hip:56:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/coop_balanced_small/precision-src/solution_template.hip:325:25: note: in instantiation of function template specialization '(anonymous namespace)::csr_coop_wide8<8>' requested here
+    hipLaunchKernelGGL((csr_coop_wide8<8>), grid, block, 0, stream,
+                        ^
+5 warnings generated when compiling for gfx926.
+5 warnings generated when compiling for gfx906.
+5 warnings generated when compiling for gfx928.
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/coop_balanced_small/precision-src/solution_template.hip:190:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/coop_balanced_small/precision-src/solution_template.hip:318:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/coop_balanced_small/precision-src/solution_template.hip:327:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/coop_balanced_small/precision-src/solution_template.hip:353:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/coop_balanced_small/precision-src/solution_template.hip:56:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/coop_balanced_small/precision-src/solution_template.hip:325:25: note: in instantiation of function template specialization '(anonymous namespace)::csr_coop_wide8<8>' requested here
+    hipLaunchKernelGGL((csr_coop_wide8<8>), grid, block, 0, stream,
+                        ^
+5 warnings generated when compiling for gfx936.
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/coop_balanced_small/precision-src/solution_template.hip:190:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/coop_balanced_small/precision-src/solution_template.hip:318:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/coop_balanced_small/precision-src/solution_template.hip:327:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/coop_balanced_small/precision-src/solution_template.hip:353:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/coop_balanced_small/precision-src/solution_template.hip:56:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/coop_balanced_small/precision-src/solution_template.hip:325:25: note: in instantiation of function template specialization '(anonymous namespace)::csr_coop_wide8<8>' requested here
+    hipLaunchKernelGGL((csr_coop_wide8<8>), grid, block, 0, stream,
+                        ^
+5 warnings generated when compiling for host.
+[100%] Linking HIP executable precision_bench
+[100%] Built target precision_bench
+BUILD_RECEIPT {"version": "coop_balanced_small", "source_sha256": "d18cf85ac30de9f155266908ed99b7145fb9e955d2789a8f7b51e1260801a42d", "precision_sha256": "c646c34bc0e419bef33073c8cafdd3ab681e022e7022f4940ef3db4a7a2a95af", "official_sha256": "2bd48a811d98de5da0a7a6273227af36eb66cc886fb4076d0aad6830b238a3d2"}
+COMMAND ["cmake", "-S", "/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/wave64_scalarcsr/code", "-B", "/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/wave64_scalarcsr/build"]
+-- The CXX compiler identification is GNU 11.4.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+-- Found Threads: TRUE  
+-- System architecture is x86_64
+-- The HIP compiler identification is Clang 15.0.0
+-- Detecting HIP compiler ABI info
+-- Detecting HIP compiler ABI info - done
+-- Check for working HIP compiler: /opt/dtk/llvm/bin/clang++ - skipped
+-- Detecting HIP compile features
+-- Detecting HIP compile features - done
+-- Configuring done (7.1s)
+-- Generating done (0.2s)
+-- Build files have been written to: /root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/wave64_scalarcsr/build
+COMMAND ["cmake", "--build", "/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/wave64_scalarcsr/build", "-j2"]
+[ 66%] Building HIP object CMakeFiles/test_spmm.dir/solution_template.hip.o
+[ 66%] Building HIP object CMakeFiles/test_spmm.dir/test_spmm.hip.o
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/wave64_scalarcsr/code/solution_template.hip:352:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/wave64_scalarcsr/code/solution_template.hip:361:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/wave64_scalarcsr/code/solution_template.hip:352:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/wave64_scalarcsr/code/solution_template.hip:/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/wave64_scalarcsr/code/solution_template.hip361::4021::1 :warning:  void function is missing a return statement [-Wreturn-type]warning: 
+void function is missing a return statement [-Wreturn-type]
+}
+}^
+
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/wave64_scalarcsr/code/solution_template.hip:402:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/wave64_scalarcsr/code/solution_template.hip:352:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/wave64_scalarcsr/code/solution_template.hip:361:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/wave64_scalarcsr/code/solution_template.hip:402:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/wave64_scalarcsr/code/solution_template.hip:56:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/wave64_scalarcsr/code/solution_template.hip:359:25: note: in instantiation of function template specialization '(anonymous namespace)::csr_coop_wide8<8>' requested here
+    hipLaunchKernelGGL((csr_coop_wide8<8>), grid, block, 0, stream,
+                        ^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/wave64_scalarcsr/code/solution_template.hip:56:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/wave64_scalarcsr/code/solution_template.hip:359:25: note: in instantiation of function template specialization '(anonymous namespace)::csr_coop_wide8<8>' requested here
+    hipLaunchKernelGGL((csr_coop_wide8<8>), grid, block, 0, stream,
+                        ^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/wave64_scalarcsr/code/solution_template.hip:56:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/wave64_scalarcsr/code/solution_template.hip:359:25: note: in instantiation of function template specialization '(anonymous namespace)::csr_coop_wide8<8>' requested here
+    hipLaunchKernelGGL((csr_coop_wide8<8>), grid, block, 0, stream,
+                        ^
+4 warnings generated when compiling for gfx906.
+4 warnings generated when compiling for gfx928.
+4 warnings generated when compiling for gfx926.
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/wave64_scalarcsr/code/solution_template.hip:352:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/wave64_scalarcsr/code/solution_template.hip:361:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/wave64_scalarcsr/code/solution_template.hip:402:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/wave64_scalarcsr/code/solution_template.hip:56:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/wave64_scalarcsr/code/solution_template.hip:359:25: note: in instantiation of function template specialization '(anonymous namespace)::csr_coop_wide8<8>' requested here
+    hipLaunchKernelGGL((csr_coop_wide8<8>), grid, block, 0, stream,
+                        ^
+4 warnings generated when compiling for gfx936.
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/wave64_scalarcsr/code/solution_template.hip:352:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/wave64_scalarcsr/code/solution_template.hip:361:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/wave64_scalarcsr/code/solution_template.hip:402:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/wave64_scalarcsr/code/solution_template.hip:56:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/wave64_scalarcsr/code/solution_template.hip:359:25: note: in instantiation of function template specialization '(anonymous namespace)::csr_coop_wide8<8>' requested here
+    hipLaunchKernelGGL((csr_coop_wide8<8>), grid, block, 0, stream,
+                        ^
+4 warnings generated when compiling for host.
+[100%] Linking HIP executable test_spmm
+[100%] Built target test_spmm
+COMMAND ["cmake", "-S", "/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/wave64_scalarcsr/precision-src", "-B", "/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/wave64_scalarcsr/precision-build"]
+-- The CXX compiler identification is GNU 11.4.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+-- Found Threads: TRUE  
+-- System architecture is x86_64
+-- The HIP compiler identification is Clang 15.0.0
+-- Detecting HIP compiler ABI info
+-- Detecting HIP compiler ABI info - done
+-- Check for working HIP compiler: /opt/dtk/llvm/bin/clang++ - skipped
+-- Detecting HIP compile features
+-- Detecting HIP compile features - done
+-- Configuring done (7.0s)
+-- Generating done (0.2s)
+-- Build files have been written to: /root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/wave64_scalarcsr/precision-build
+COMMAND ["cmake", "--build", "/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/wave64_scalarcsr/precision-build", "-j2"]
+[ 66%] Building HIP object CMakeFiles/precision_bench.dir/solution_template.hip.o
+[ 66%] Building HIP object CMakeFiles/precision_bench.dir/precision_bench.hip.o
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/wave64_scalarcsr/precision-src/solution_template.hip:352:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/wave64_scalarcsr/precision-src/solution_template.hip:361:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/wave64_scalarcsr/precision-src/solution_template.hip:402:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/wave64_scalarcsr/precision-src/solution_template.hip:352:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/wave64_scalarcsr/precision-src/solution_template.hip:361:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/wave64_scalarcsr/precision-src/solution_template.hip:402:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/wave64_scalarcsr/precision-src/solution_template.hip:352:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/wave64_scalarcsr/precision-src/solution_template.hip:361:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/wave64_scalarcsr/precision-src/solution_template.hip:402:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/wave64_scalarcsr/precision-src/solution_template.hip:56:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/wave64_scalarcsr/precision-src/solution_template.hip:359:25: note: in instantiation of function template specialization '(anonymous namespace)::csr_coop_wide8<8>' requested here
+    hipLaunchKernelGGL((csr_coop_wide8<8>), grid, block, 0, stream,
+                        ^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/wave64_scalarcsr/precision-src/solution_template.hip:56:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/wave64_scalarcsr/precision-src/solution_template.hip:359:25: note: in instantiation of function template specialization '(anonymous namespace)::csr_coop_wide8<8>' requested here
+    hipLaunchKernelGGL((csr_coop_wide8<8>), grid, block, 0, stream,
+                        ^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/wave64_scalarcsr/precision-src/solution_template.hip:56:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/wave64_scalarcsr/precision-src/solution_template.hip:359:25: note: in instantiation of function template specialization '(anonymous namespace)::csr_coop_wide8<8>' requested here
+    hipLaunchKernelGGL((csr_coop_wide8<8>), grid, block, 0, stream,
+                        ^
+4 warnings generated when compiling for gfx926.
+4 warnings generated when compiling for gfx906.
+4 warnings generated when compiling for gfx928.
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/wave64_scalarcsr/precision-src/solution_template.hip:352:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/wave64_scalarcsr/precision-src/solution_template.hip:361:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/wave64_scalarcsr/precision-src/solution_template.hip:402:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/wave64_scalarcsr/precision-src/solution_template.hip:56:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/wave64_scalarcsr/precision-src/solution_template.hip:359:25: note: in instantiation of function template specialization '(anonymous namespace)::csr_coop_wide8<8>' requested here
+    hipLaunchKernelGGL((csr_coop_wide8<8>), grid, block, 0, stream,
+                        ^
+4 warnings generated when compiling for gfx936.
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/wave64_scalarcsr/precision-src/solution_template.hip:352:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/wave64_scalarcsr/precision-src/solution_template.hip:361:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/wave64_scalarcsr/precision-src/solution_template.hip:402:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/wave64_scalarcsr/precision-src/solution_template.hip:56:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/wave64_scalarcsr/precision-src/solution_template.hip:359:25: note: in instantiation of function template specialization '(anonymous namespace)::csr_coop_wide8<8>' requested here
+    hipLaunchKernelGGL((csr_coop_wide8<8>), grid, block, 0, stream,
+                        ^
+4 warnings generated when compiling for host.
+[100%] Linking HIP executable precision_bench
+[100%] Built target precision_bench
+BUILD_RECEIPT {"version": "wave64_scalarcsr", "source_sha256": "a475a361e3721c8f3065fafc2075e31b7b242fe3448ecc6e28ba5e25e3ed2e5f", "precision_sha256": "9ef6af5e0daeeb19f4402bf651d9b100241580f0f554b655e8bb5824e37ebffa", "official_sha256": "a0c26408f72c7b36332649333176691f2c326afd09bea2907174e073cba7cdec"}
+COMMAND ["cmake", "-S", "/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/negative_fp64_ungated/code", "-B", "/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/negative_fp64_ungated/build"]
+-- The CXX compiler identification is GNU 11.4.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+-- Found Threads: TRUE  
+-- System architecture is x86_64
+-- The HIP compiler identification is Clang 15.0.0
+-- Detecting HIP compiler ABI info
+-- Detecting HIP compiler ABI info - done
+-- Check for working HIP compiler: /opt/dtk/llvm/bin/clang++ - skipped
+-- Detecting HIP compile features
+-- Detecting HIP compile features - done
+-- Configuring done (7.2s)
+-- Generating done (0.2s)
+-- Build files have been written to: /root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/negative_fp64_ungated/build
+COMMAND ["cmake", "--build", "/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/negative_fp64_ungated/build", "-j2"]
+[ 66%] Building HIP object CMakeFiles/test_spmm.dir/solution_template.hip.o
+[ 66%] Building HIP object CMakeFiles/test_spmm.dir/test_spmm.hip.o
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/negative_fp64_ungated/code/solution_template.hip:52:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/negative_fp64_ungated/code/solution_template.hip:188:13: error: use of undeclared identifier 'q'
+        acc[q] = 0.0;
+            ^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/negative_fp64_ungated/code/solution_template.hip:190:5: error: expected unqualified-id
+    if (needs_recompute) {
+    ^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/negative_fp64_ungated/code/solution_template.hip:52:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/negative_fp64_ungated/code/solution_template.hip:425:1: error: extraneous closing brace ('}')
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/negative_fp64_ungated/code/solution_template.hip:52:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/negative_fp64_ungated/code/solution_template.hip:188:13: error: use of undeclared identifier 'q'
+        acc[q] = 0.0;
+            ^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/negative_fp64_ungated/code/solution_template.hip:190:5: error: expected unqualified-id
+    if (needs_recompute) {
+    ^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/negative_fp64_ungated/code/solution_template.hip:188:13: error: use of undeclared identifier 'q'
+        acc[q] = 0.0;
+            ^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/negative_fp64_ungated/code/solution_template.hip/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/negative_fp64_ungated/code/solution_template.hip::190425::51::  error: error: expected unqualified-idextraneous closing brace ('}')
+
+}
+^
+    if (needs_recompute) {
+    ^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/negative_fp64_ungated/code/solution_template.hip:425:1: error: extraneous closing brace ('}')
+}
+^
+1 warning and 3 errors generated when compiling for gfx926.
+1 warning and 3 errors generated when compiling for gfx928.
+1 warning and 3 errors generated when compiling for gfx906.
+gmake[2]: *** [CMakeFiles/test_spmm.dir/build.make:75: CMakeFiles/test_spmm.dir/solution_template.hip.o] Error 1
+gmake[2]: *** Waiting for unfinished jobs....
+gmake[1]: *** [CMakeFiles/Makefile2:83: CMakeFiles/test_spmm.dir/all] Error 2
+gmake: *** [Makefile:91: all] Error 2
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "<string>", line 78, in <module>
+  File "<string>", line 62, in run
+  File "/opt/conda/lib/python3.10/subprocess.py", line 526, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['cmake', '--build', '/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/negative_fp64_ungated/build', '-j2']' returned non-zero exit status 2.
+command terminated with exit code 1

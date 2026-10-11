@@ -1,0 +1,12 @@
+** WARNING: connection is not using a post-quantum key exchange algorithm.
+** This session may be vulnerable to "store now, decrypt later" attacks.
+** The server may need to be upgraded. See https://openssh.com/pq.html
+COMMAND ["hostname"]
+cgrp-rd5juhy3-7655ddb6f5-jbs7b
+RUNTIME_API {"api": "hipInit", "status": 0}
+RUNTIME_API {"api": "hipSetDevice", "status": 0}
+RUNTIME_PROCESS_EXIT -11
+Traceback (most recent call last):
+  File "<string>", line 85, in <module>
+RuntimeError: HIP runtime allocation gate failed; do not time kernels
+command terminated with exit code 1

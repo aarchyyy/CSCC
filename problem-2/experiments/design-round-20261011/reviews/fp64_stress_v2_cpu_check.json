@@ -1,0 +1,10 @@
+{
+  "scope": "Fake HIP syntax and actual v2 host generation/CPU double reference only; no HIP API/device execution",
+  "syntax_exit_code": 0,
+  "syntax_stderr": "",
+  "host_compile_exit_code": 0,
+  "host_compile_stderr": "",
+  "cpu_reference_exit_code": 0,
+  "cpu_reference_output": "CPU_CASE name=weight_subnormal_double_conversion degree=16387 N=257 weight_bits=00000001 dense_bits=7f000000 expected=0.0039069652557373047 norm=0.0039069652557373047 tolerance=0.0010003906965255739 ftz_error=0.0039069652557373047 other_zero=1 finite=1 pass=1\nCPU_CASE name=dense_subnormal_double_conversion degree=16387 N=777 weight_bits=7f000000 dense_bits=00000001 expected=0.0039069652557373047 norm=0.0039069652557373047 tolerance=0.0010003906965255739 ftz_error=0.0039069652557373047 other_zero=1 finite=1 pass=1\nCPU_SUBNORMAL_REFERENCE_PASS\n",
+  "status": "CPU_SUBNORMAL_AND_SYNTAX_PASS"
+}

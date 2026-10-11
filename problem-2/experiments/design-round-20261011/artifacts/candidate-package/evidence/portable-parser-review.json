@@ -1,0 +1,47 @@
+{
+  "scope": "local parser checks using real16-case screenprocess; no GPU execution",
+  "pass_": true,
+  "controls": [
+    {
+      "name": "complete_process",
+      "expected": "PASS",
+      "actual": "PASS",
+      "rows": 16
+    },
+    {
+      "name": "missing_row",
+      "expected": "REJECT",
+      "actual": "REJECT"
+    },
+    {
+      "name": "missing_case_both",
+      "expected": "REJECT",
+      "actual": "REJECT"
+    },
+    {
+      "name": "missing_marker",
+      "expected": "REJECT",
+      "actual": "REJECT"
+    },
+    {
+      "name": "wrong_iters",
+      "expected": "REJECT",
+      "actual": "REJECT"
+    },
+    {
+      "name": "postcheck_false",
+      "expected": "REJECT",
+      "actual": "REJECT"
+    },
+    {
+      "name": "duplicate_row",
+      "expected": "REJECT",
+      "actual": "REJECT"
+    },
+    {
+      "name": "wrong_tolerance",
+      "expected": "REJECT",
+      "actual": "REJECT"
+    }
+  ]
+}

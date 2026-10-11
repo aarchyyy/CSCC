@@ -1,0 +1,373 @@
+{
+  "status": "PORTABLE_OFFICIAL_PARSER_CONTROLS_PASS",
+  "scope": "local saved-log parsing and mocked command replay only; no remote, HIP or GPU execution",
+  "parser_sha256": "cff5600b7c4ff967518f20d2765c817a99c87faefad183c5d243092eeda9a0a0",
+  "original_log": "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/design-round-20261011/logs/20261011T093655Z-8cb4639b-official-solution_template/run.log",
+  "original_log_sha256": "4f19f69beeb193b2411a59f28827adbeec7bfc4cde62bbda3f3cee4a4c5f1715",
+  "real_positive_processes": {
+    "correctness": 15,
+    "correctness_rows": 18,
+    "benchmarks": 6,
+    "iters": 50
+  },
+  "iteration_validation": "Executed argv binding; official evaluator stdout contains no iterations or benchmark end marker",
+  "negative_control_count": 60,
+  "controls": {
+    "correct_missing_case_header": {
+      "accepted": false,
+      "expected": false,
+      "result": "Official correctness did not pass"
+    },
+    "correct_missing_pass_row": {
+      "accepted": false,
+      "expected": false,
+      "result": "Unexpected official correctness case"
+    },
+    "correct_missing_summary": {
+      "accepted": false,
+      "expected": false,
+      "result": "Incomplete official correctness process"
+    },
+    "correct_duplicate_case_header": {
+      "accepted": false,
+      "expected": false,
+      "result": "Unexpected official correctness case"
+    },
+    "correct_duplicate_pass_row": {
+      "accepted": false,
+      "expected": false,
+      "result": "Official correctness did not pass"
+    },
+    "correct_duplicate_summary": {
+      "accepted": false,
+      "expected": false,
+      "result": "Output after official correctness summary"
+    },
+    "correct_fail_row": {
+      "accepted": false,
+      "expected": false,
+      "result": "Official correctness did not pass"
+    },
+    "correct_wrong_summary_pass_count": {
+      "accepted": false,
+      "expected": false,
+      "result": "Official correctness summary differs"
+    },
+    "correct_wrong_summary_total": {
+      "accepted": false,
+      "expected": false,
+      "result": "Official correctness summary differs"
+    },
+    "correct_wrong_builtin_case": {
+      "accepted": false,
+      "expected": false,
+      "result": "Official case differs: uniform_50pct"
+    },
+    "correct_swapped_builtin_case": {
+      "accepted": false,
+      "expected": false,
+      "result": "Official case differs: uniform_50pct"
+    },
+    "correct_trailing_output": {
+      "accepted": false,
+      "expected": false,
+      "result": "Output after official correctness summary"
+    },
+    "correct_premature_summary": {
+      "accepted": false,
+      "expected": false,
+      "result": "Official correctness summary differs"
+    },
+    "correct_malformed_pass_row": {
+      "accepted": false,
+      "expected": false,
+      "result": "Unexpected official correctness output: 正确性: PASS  (max_error=8.106232e-06)"
+    },
+    "correct_invalid_dimension": {
+      "accepted": false,
+      "expected": false,
+      "result": "Invalid official case metadata"
+    },
+    "correct_benchmark_in_correctness": {
+      "accepted": false,
+      "expected": false,
+      "result": "Output after official correctness summary"
+    },
+    "correct_error_nan": {
+      "accepted": false,
+      "expected": false,
+      "result": "Official correctness did not pass"
+    },
+    "correct_error_inf": {
+      "accepted": false,
+      "expected": false,
+      "result": "Official correctness did not pass"
+    },
+    "correct_error_-1": {
+      "accepted": false,
+      "expected": false,
+      "result": "Official correctness did not pass"
+    },
+    "correct_error_not_a_number": {
+      "accepted": false,
+      "expected": false,
+      "result": "could not convert string to float: 'not_a_number'"
+    },
+    "correct_wrong_file_same_basename": {
+      "accepted": false,
+      "expected": false,
+      "result": "Official case differs: /root/private_data/p2-workspace-20261008/runs/20261011T093655Z-3455c862a8fa/数据集/block_1024x1024x256_d25.bin"
+    },
+    "bench_missing_case": {
+      "accepted": false,
+      "expected": false,
+      "result": "Incomplete or duplicate official benchmark output"
+    },
+    "bench_missing_performance": {
+      "accepted": false,
+      "expected": false,
+      "result": "Incomplete or duplicate official benchmark output"
+    },
+    "bench_duplicate_performance": {
+      "accepted": false,
+      "expected": false,
+      "result": "Incomplete or duplicate official benchmark output"
+    },
+    "bench_duplicate_case": {
+      "accepted": false,
+      "expected": false,
+      "result": "Incomplete or duplicate official benchmark output"
+    },
+    "bench_wrong_file_same_basename": {
+      "accepted": false,
+      "expected": false,
+      "result": "Official case differs: /root/private_data/p2-workspace-20261008/runs/20261011T093655Z-3455c862a8fa/数据集/block_1024x1024x256_d25.bin"
+    },
+    "bench_wrong_file_name": {
+      "accepted": false,
+      "expected": false,
+      "result": "Official case differs: /root/private_data/p2-workspace-20261008/runs/20261011T093655Z-3455c862a8fa/数据集/block_1024x1024x256_d25.bin"
+    },
+    "bench_missing_numeric_field": {
+      "accepted": false,
+      "expected": false,
+      "result": "Invalid official benchmark row"
+    },
+    "bench_wrong_units": {
+      "accepted": false,
+      "expected": false,
+      "result": "Invalid official benchmark row"
+    },
+    "bench_trailing_junk": {
+      "accepted": false,
+      "expected": false,
+      "result": "Incomplete or duplicate official benchmark output"
+    },
+    "bench_correctness_in_benchmark": {
+      "accepted": false,
+      "expected": false,
+      "result": "Incomplete or duplicate official benchmark output"
+    },
+    "bench_invalid_density": {
+      "accepted": false,
+      "expected": false,
+      "result": "Invalid official case metadata"
+    },
+    "bench_ns_spmm_0": {
+      "accepted": false,
+      "expected": false,
+      "result": "Invalid official benchmark numeric values"
+    },
+    "bench_ns_spmm_-1": {
+      "accepted": false,
+      "expected": false,
+      "result": "Invalid official benchmark numeric values"
+    },
+    "bench_ns_spmm_nan": {
+      "accepted": false,
+      "expected": false,
+      "result": "Invalid official benchmark numeric values"
+    },
+    "bench_ns_spmm_inf": {
+      "accepted": false,
+      "expected": false,
+      "result": "Invalid official benchmark numeric values"
+    },
+    "bench_ns_spmm_not_a_number": {
+      "accepted": false,
+      "expected": false,
+      "result": "could not convert string to float: 'not_a_number'"
+    },
+    "bench_baseline_0": {
+      "accepted": false,
+      "expected": false,
+      "result": "Invalid official benchmark numeric values"
+    },
+    "bench_baseline_-1": {
+      "accepted": false,
+      "expected": false,
+      "result": "Invalid official benchmark numeric values"
+    },
+    "bench_baseline_nan": {
+      "accepted": false,
+      "expected": false,
+      "result": "Invalid official benchmark numeric values"
+    },
+    "bench_baseline_inf": {
+      "accepted": false,
+      "expected": false,
+      "result": "Invalid official benchmark numeric values"
+    },
+    "bench_baseline_not_a_number": {
+      "accepted": false,
+      "expected": false,
+      "result": "could not convert string to float: 'not_a_number'"
+    },
+    "bench_加速比_0": {
+      "accepted": false,
+      "expected": false,
+      "result": "Invalid official benchmark numeric values"
+    },
+    "bench_加速比_-1": {
+      "accepted": false,
+      "expected": false,
+      "result": "Invalid official benchmark numeric values"
+    },
+    "bench_加速比_nan": {
+      "accepted": false,
+      "expected": false,
+      "result": "Invalid official benchmark numeric values"
+    },
+    "bench_加速比_inf": {
+      "accepted": false,
+      "expected": false,
+      "result": "Invalid official benchmark numeric values"
+    },
+    "bench_加速比_not_a_number": {
+      "accepted": false,
+      "expected": false,
+      "result": "could not convert string to float: 'not_a_number'"
+    },
+    "bench_吞吐_0": {
+      "accepted": false,
+      "expected": false,
+      "result": "Invalid official benchmark numeric values"
+    },
+    "bench_吞吐_-1": {
+      "accepted": false,
+      "expected": false,
+      "result": "Invalid official benchmark numeric values"
+    },
+    "bench_吞吐_nan": {
+      "accepted": false,
+      "expected": false,
+      "result": "Invalid official benchmark numeric values"
+    },
+    "bench_吞吐_inf": {
+      "accepted": false,
+      "expected": false,
+      "result": "Invalid official benchmark numeric values"
+    },
+    "bench_吞吐_not_a_number": {
+      "accepted": false,
+      "expected": false,
+      "result": "could not convert string to float: 'not_a_number'"
+    },
+    "argv_wrong_iters": {
+      "accepted": false,
+      "expected": false,
+      "result": "Official benchmark argv differs"
+    },
+    "argv_missing_iters": {
+      "accepted": false,
+      "expected": false,
+      "result": "Invalid official benchmark argv"
+    },
+    "argv_duplicate_iters": {
+      "accepted": false,
+      "expected": false,
+      "result": "Invalid official benchmark argv"
+    },
+    "argv_wrong_file": {
+      "accepted": false,
+      "expected": false,
+      "result": "Official benchmark argv differs"
+    },
+    "argv_wrong_mode": {
+      "accepted": false,
+      "expected": false,
+      "result": "Official benchmark argv differs"
+    },
+    "argv_extra_argument": {
+      "accepted": false,
+      "expected": false,
+      "result": "Invalid official benchmark argv"
+    },
+    "argv_noncanonical_iters": {
+      "accepted": false,
+      "expected": false,
+      "result": "Official benchmark argv differs"
+    },
+    "requested_iters_invalid": {
+      "accepted": false,
+      "expected": false,
+      "result": "Invalid official benchmark iterations"
+    }
+  },
+  "orchestration_control_count": 6,
+  "orchestration": {
+    "unmodified_replay": {
+      "accepted": true,
+      "reproduction_pass_printed": true,
+      "expected": true,
+      "result": "accepted"
+    },
+    "empty_bench_exit_zero": {
+      "accepted": false,
+      "reproduction_pass_printed": false,
+      "expected": false,
+      "result": "Incomplete or duplicate official benchmark output"
+    },
+    "nan_bench_exit_zero": {
+      "accepted": false,
+      "reproduction_pass_printed": false,
+      "expected": false,
+      "result": "Invalid official benchmark numeric values"
+    },
+    "wrong_correct_summary": {
+      "accepted": false,
+      "reproduction_pass_printed": false,
+      "expected": false,
+      "result": "Official correctness summary differs"
+    },
+    "recorded_wrong_iters": {
+      "accepted": false,
+      "reproduction_pass_printed": false,
+      "expected": false,
+      "result": "Official benchmark argv differs"
+    },
+    "child_nonzero": {
+      "accepted": false,
+      "reproduction_pass_printed": false,
+      "expected": false,
+      "result": "Command failed; retained mocked exit 1"
+    }
+  },
+  "protected_hashes_before": {
+    "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/design-round-20261011/logs/20261011T093655Z-8cb4639b-official-solution_template/run.log": "4f19f69beeb193b2411a59f28827adbeec7bfc4cde62bbda3f3cee4a4c5f1715",
+    "/Users/renfate/Desktop/先导杯/CSCC/problem-2/第二题/测试代码/solution_template.hip": "55363c42e20443d10f9149dcfa4ae9ca79e28146dcd4e721db1bb4cfdd1b64a0",
+    "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/design-round-20261011/candidates/wave64_fp64_guarded.hip": "421258f87bd9b46d05bfad6c51b72f843cd5586d5c1485ee3549755f9b698144",
+    "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/design-round-20261011/artifacts/problem-2-candidate-20261011.zip": "2dd0844038378ec8af802f2be6a0868f567d82cc61905af919b34967c5c6f9ba",
+    "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/design-round-20261011/artifacts/candidate-package/测试代码/test_spmm.hip": "55836285e19014db9b88190a81b72cb7b712f8646610637ec6b67e330d94c965",
+    "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/design-round-20261011/artifacts/candidate-package/MANIFEST.json": "2bfa35742f5942697195a3dec1102404f8b3e619ee5992dc655f20c5d24b0b73"
+  },
+  "protected_hashes_after": {
+    "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/design-round-20261011/logs/20261011T093655Z-8cb4639b-official-solution_template/run.log": "4f19f69beeb193b2411a59f28827adbeec7bfc4cde62bbda3f3cee4a4c5f1715",
+    "/Users/renfate/Desktop/先导杯/CSCC/problem-2/第二题/测试代码/solution_template.hip": "55363c42e20443d10f9149dcfa4ae9ca79e28146dcd4e721db1bb4cfdd1b64a0",
+    "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/design-round-20261011/candidates/wave64_fp64_guarded.hip": "421258f87bd9b46d05bfad6c51b72f843cd5586d5c1485ee3549755f9b698144",
+    "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/design-round-20261011/artifacts/problem-2-candidate-20261011.zip": "2dd0844038378ec8af802f2be6a0868f567d82cc61905af919b34967c5c6f9ba",
+    "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/design-round-20261011/artifacts/candidate-package/测试代码/test_spmm.hip": "55836285e19014db9b88190a81b72cb7b712f8646610637ec6b67e330d94c965",
+    "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/design-round-20261011/artifacts/candidate-package/MANIFEST.json": "2bfa35742f5942697195a3dec1102404f8b3e619ee5992dc655f20c5d24b0b73"
+  },
+  "protected_inputs_unchanged": true
+}

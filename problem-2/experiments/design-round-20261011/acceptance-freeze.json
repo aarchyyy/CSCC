@@ -1,0 +1,50 @@
+{
+  "frozen": true,
+  "created_utc": "2026-10-11T10:22:26.552718+00:00",
+  "candidates": {
+    "current_control": "55363c42e20443d10f9149dcfa4ae9ca79e28146dcd4e721db1bb4cfdd1b64a0",
+    "wave64_fp64_guarded": "421258f87bd9b46d05bfad6c51b72f843cd5586d5c1485ee3549755f9b698144"
+  },
+  "validator_sha256": "1dd99c6906ba47ba3c5b2ed09bdfbb83fb132b520956be229f129ad1789f0e9f",
+  "flags_sha256": {
+    "current_control": "83d5a2d7be0a449cc66497b009b8f549801494a77cd49060d40f0a1022e673d6",
+    "wave64_fp64_guarded": "3803b5ed4856beb6f1cdce7a24fedbee803a96bd6acd1cba6b5b38f7a6818751"
+  },
+  "compile_flags_sha256": "32f8a2a630ab9f5ecacdd5e0a640705fa04ec348b3cae2d0589fdbc5dcf57953",
+  "matched_cmake_sha256": "ee6a96b543481c1b3fbbbdc0bff5e854b06e2a389f41f26facf0299b8ae65d57",
+  "binaries": {
+    "current_control": "2338674549b16642a4e22fc312f51ef84a695367baf8b45dd573935e3348b686",
+    "wave64_fp64_guarded": "6e6cb205577f4d0d2237b746958e6154251db58394b824ccaac291621c97d07d"
+  },
+  "fixture_spec_sha256": "f39140a705eea1284cddb3eab8082f6997bc18b972a97dcff38d3edea22e898f",
+  "protected_reference_sha256": "74343d6ac3667bc76b2c5d1dc6196b5a9f534a76e82a575cb7342709c3129fed",
+  "protocol": {
+    "pairs": 6,
+    "iters": 200,
+    "panels": [
+      "public",
+      "holdout"
+    ],
+    "mode": "matched_ns_only_event_v1",
+    "order": "AB BA AB BA AB BA; two separate processes per pair; all cases in same order on both sides",
+    "warmups": 5,
+    "output_offset_bytes": 16,
+    "summary": "median of six paired ratios per case; equal-case geometric mean per panel",
+    "scope": "complete ns_spmm event call, no naive baseline; initial+post-timing full output checks"
+  },
+  "acceptance": {
+    "public_gm_min": 1.05,
+    "public_gm_without_unchanged_N40_min": 1.05,
+    "fresh_holdout_gm_min": 1.05,
+    "correctness": "official18/18, expanded static/dynamic/offset/stream, numerical stress and negative-control detection",
+    "regressions": "review all cases and each pair; material >10% sustained delay needs explicit rejection or code-grounded justification, no assumption about hidden weights",
+    "stop": "no source or guard tuning after fresh holdout; fail keeps553"
+  },
+  "limitations": [
+    "public block screening shows about5-6 percent delay; accepted for qualification in exchange for broad observed gains, hidden weights unknown",
+    "N40 code unchanged; short-call timings vary, report sensitivity excluding N40",
+    "holdout intentionally covers novel small-M regimes; not a prediction of arbitrary large-M hidden data",
+    "FP64 path only wide scalar withisolateddegree>=1024 andmax>=4second; no claim that all finite CSR meet fp32 checker under arbitrary cancellation"
+  ],
+  "screening_evidence_log_sha256": "547a1037765f6aa85e057f629fdb0c164a89e48820b8318a0815bd58ffa9e1d4"
+}

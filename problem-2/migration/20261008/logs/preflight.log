@@ -1,0 +1,51 @@
+** WARNING: connection is not using a post-quantum key exchange algorithm.
+** This session may be vulnerable to "store now, decrypt later" attacks.
+** The server may need to be upgraded. See https://openssh.com/pq.html
+LOGIN_USER=scnuz0kitg LOGIN_HOST=wh-login02 POD=cgrp-pb390dgk-6f4c766c76-j4lgg
+drwxr-xr-x 2 root root       4096 Oct  8 16:23 /work/home/scnuz0kitg/CSCC
+-rw-r--r-- 1 root root 1423404384 Oct  8 16:08 /work/home/scnuz0kitg/CSCC/CSCC.tar.gz
+Filesystem         Size  Used Avail Use% Mounted on
+CloudStor_01_work  450G   20G  431G   5% /work
+CONTAINER=xiandaobei IMAGE=image.ac.com:5000/dcu/admin/base/jupyterlab-pytorch:2.4.1-ubuntu22.04-dtk25.04-py3.10-devel
+MOUNT=/root/private_data VOLUME=home
+MOUNT=/work/home/scnuz0kitg VOLUME=real-home
+MOUNT=/work/SothisAI VOLUME=userdir0
+MOUNT=/dev/shm VOLUME=dshm
+MOUNT=/etc/sugon_motd VOLUME=sugon-motd
+MOUNT=/root/.ssh VOLUME=nopasswd-login
+MOUNT=/opt/hyhal VOLUME=dcu-dir
+cgrp-pb390dgk-6f4c766c76-j4lgg
+root
+/
+/opt/dtk/bin/hipcc
+/opt/cmake/bin/cmake
+/opt/conda/bin/python3
+dcc version: 24.10.0-0
+clang version 15.0.0
+Target: x86_64-unknown-linux-gnu
+Thread model: posix
+InstalledDir: /opt/dtk-25.04/llvm/bin
+cmake version 3.26.3
+
+CMake suite maintained and supported by Kitware (kitware.com/cmake).
+Python 3.10.16
+{"torch": "2.4.1", "hip": "6.1.25065", "available": true, "devices": 1, "device": "Z200SM_80", "properties": "_CudaDeviceProperties(name='Z200SM_80', major=9, minor=0, gcnArchName='gfx906:sramecc+:xnack-', total_memory=16368MB, multi_processor_count=64)"}
+drwxr-xr-x 2 root root       4096 Oct  8 16:23 /root/private_data/CSCC
+-rw-r--r-- 1 root root 1423404384 Oct  8 16:08 /root/private_data/CSCC/CSCC.tar.gz
+Filesystem                               Size  Used Avail Use% Mounted on
+www.hstor.com:/mnt/work/home/scnuz0kitg  450G   20G  431G   5% /root/private_data
+
+============================ System Management Interface =============================
+======================================================================================
+DCU[0]		: Card Series:		 Z200SM_80
+DCU[0]		: Card Vendor:		 Chengdu Higon IC Design Co.Ltd
+======================================================================================
+======================================================================================
+DCU[0]		: DCU use (%): 0.0
+======================================================================================
+======================================================================================
+DCU[0]		: vram Total Memory (MiB): 16368
+DCU[0]		: vram Total Used Memory (MiB): 2
+======================================================================================
+=================================== End of SMI Log ===================================
+

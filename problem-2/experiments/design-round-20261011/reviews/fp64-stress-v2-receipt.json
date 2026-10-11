@@ -1,0 +1,38 @@
+{
+  "source_unchanged_sha256": "4005e8480b47d2e76f909759d181260cd81c12ec95a15f27c3aa1e74da6e1e43",
+  "original_stress_unchanged_sha256": "2a34cb03132e744fc591d413d6fac956d5b2c5495641156452849def564b094b",
+  "original_gpu_log": "logs/20261011T094859Z-e0d9b2db-fp64_split_stress-fp64_heavy_split/run.log",
+  "original_gpu_log_sha256": "e9ea64232dd3257be36346e0f67d257c5f042cb3e99e0ba1efec6c8b5f379654",
+  "original_gpu_exit_code": 0,
+  "original_gpu_passed_calls": 18,
+  "original_gpu_receipt": {
+    "source_sha256": "4005e8480b47d2e76f909759d181260cd81c12ec95a15f27c3aa1e74da6e1e43",
+    "validator_sha256": "2a34cb03132e744fc591d413d6fac956d5b2c5495641156452849def564b094b",
+    "binary_sha256": "698fac572a7e055fdaff4d706030edc330262b9c3eae23cd43765c3f998303b5",
+    "target": "fp64_split_stress"
+  },
+  "v2_validator_sha256": "c3d7762dfbe22ca6bc5a0b7ac25fb82a3c7fa4b5cc48de6ccdde77a35c13419d",
+  "v2_gpu_verified": false,
+  "v2_cpu_check": {
+    "scope": "Fake HIP syntax and actual v2 host generation/CPU double reference only; no HIP API/device execution",
+    "syntax_exit_code": 0,
+    "syntax_stderr": "",
+    "host_compile_exit_code": 0,
+    "host_compile_stderr": "",
+    "cpu_reference_exit_code": 0,
+    "cpu_reference_output": "CPU_CASE name=weight_subnormal_double_conversion degree=16387 N=257 weight_bits=00000001 dense_bits=7f000000 expected=0.0039069652557373047 norm=0.0039069652557373047 tolerance=0.0010003906965255739 ftz_error=0.0039069652557373047 other_zero=1 finite=1 pass=1\nCPU_CASE name=dense_subnormal_double_conversion degree=16387 N=777 weight_bits=7f000000 dense_bits=00000001 expected=0.0039069652557373047 norm=0.0039069652557373047 tolerance=0.0010003906965255739 ftz_error=0.0039069652557373047 other_zero=1 finite=1 pass=1\nCPU_SUBNORMAL_REFERENCE_PASS\n",
+    "status": "CPU_SUBNORMAL_AND_SYNTAX_PASS"
+  },
+  "v2_subnormal_arithmetic_gate_cpu_model": {
+    "n": 16387,
+    "sequential_double": 0.003906965255737305,
+    "split_double": 0.003906965255737305,
+    "sequential_float": 0.003906965255737305,
+    "split_float": 0.003906965255737305,
+    "selected_float": 0.003906965255737305,
+    "bound": 4.662014663627322e-10,
+    "split_accepted": true,
+    "selected_error": 0.0,
+    "ungated_error": 0.0
+  }
+}

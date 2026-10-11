@@ -1,0 +1,82 @@
+#!/usr/bin/env bash
+# New-account-only DCU command runner. Install a copy in ~/bin after verification.
+set -euo pipefail
+
+if [[ $# -ne 1 ]]; then
+    printf 'Usage: dcu-run-new <one shell command argument>\n' >&2
+    exit 64
+fi
+
+# Only base64 characters cross SSH's command-string boundary. A prefix also
+# preserves an empty command as a nonempty remote argument.
+encoded_command=$(printf '%s' "$1" | base64 | tr -d '\r\n')
+
+exec ssh -T -o BatchMode=yes -o ConnectTimeout=15 scnet-new \
+    bash -s -- "b64:$encoded_command" <<'REMOTE'
+set -euo pipefail
+
+fail() {
+    printf 'dcu-run-new: %s\n' "$2" >&2
+    exit "$1"
+}
+
+[[ $# -eq 1 && "$1" == b64:* ]] || fail 64 'Invalid command payload.'
+actual_user=$(id -un)
+[[ "$actual_user" == scnuz0kitg ]] || \
+    fail 77 "Refusing remote user '$actual_user'; expected scnuz0kitg."
+[[ "${HOME:-}" == /work/home/scnuz0kitg ]] || \
+    fail 77 "Refusing remote HOME '${HOME:-}'; expected /work/home/scnuz0kitg."
+
+# These routing values are fixed; caller environment variables cannot replace
+# the account, namespace, kubeconfig, Pod prefix, or container.
+kubeconfig=/work/home/scnuz0kitg/.kube/20078-k8s1/account-1501687613687808-95ca83b5/config
+namespace=account-1501687613687808-95ca83b5
+pod_prefix=cgrp-rd5juhy3-
+container=container-0
+pod_format='{range .items[*]}{.metadata.name}{"\t"}{.status.phase}{"\t"}{range .spec.containers[*]}{.name}{","}{end}{"\t"}{range .status.containerStatuses[*]}{.name}{":"}{.ready}{","}{end}{"\n"}{end}'
+
+if pod_rows=$(kubectl --kubeconfig "$kubeconfig" --namespace "$namespace" \
+    get pods --field-selector=status.phase=Running -o "jsonpath=$pod_format"); then
+    :
+else
+    status=$?
+    fail "$status" 'Kubernetes Pod query failed.'
+fi
+
+pod_names=()
+pod_containers=()
+pod_ready=()
+while IFS=$'\t' read -r name phase containers readiness; do
+    if [[ "$name" == "$pod_prefix"* && "$phase" == Running ]]; then
+        pod_names+=("$name")
+        pod_containers+=("$containers")
+        pod_ready+=("$readiness")
+    fi
+done <<< "$pod_rows"
+
+case ${#pod_names[@]} in
+    0) fail 69 "No Running Pod matching '$pod_prefix' in '$namespace'." ;;
+    1) ;;
+    *) fail 69 "Multiple Running Pods matching '$pod_prefix': ${pod_names[*]}." ;;
+esac
+
+pod=${pod_names[0]}
+[[ ",${pod_containers[0]}" == *",$container,"* ]] || \
+    fail 69 "Pod '$pod' does not contain '$container'."
+[[ ",${pod_ready[0]}" == *",$container:true,"* ]] || \
+    fail 69 "Container '$container' in Pod '$pod' is not ready."
+
+# The sentinel prevents command substitution from stripping trailing newlines.
+if command_text=$(printf '%s' "${1#b64:}" | base64 --decode && printf '\001'); then
+    command_text=${command_text%$'\001'}
+else
+    status=$?
+    fail "$status" 'Command payload decode failed.'
+fi
+
+# No TTY and no stdin forwarding: the remote script arrives on SSH stdin, so
+# forwarding it to the container would consume shell-script bytes as user input.
+# exec preserves kubectl's status and returns command stdout/stderr unchanged.
+exec kubectl --kubeconfig "$kubeconfig" --namespace "$namespace" \
+    exec "$pod" -c "$container" -- bash -lc "$command_text"
+REMOTE

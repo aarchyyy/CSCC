@@ -1,0 +1,162 @@
+{
+  "scope": "Independent source combination boundaries and observed intended negative-control failure; not full promotion qualification",
+  "combined_source_sha256": "421258f87bd9b46d05bfad6c51b72f843cd5586d5c1485ee3549755f9b698144",
+  "combined_function_boundaries": [
+    {
+      "function": "fp64_split_original_coop_row",
+      "matches": "fp64_heavy_split",
+      "text_equal": true
+    },
+    {
+      "function": "fp64_split_select_owner",
+      "matches": "fp64_heavy_split",
+      "text_equal": true
+    },
+    {
+      "function": "csr_fp64_heavy_wide8",
+      "matches": "fp64_heavy_split",
+      "text_equal": true
+    },
+    {
+      "function": "launch_coop_wide8",
+      "matches": "fp64_heavy_split",
+      "text_equal": true
+    },
+    {
+      "function": "csr_wave64_scalar_vector4",
+      "matches": "wave64_scalarcsr",
+      "text_equal": true
+    },
+    {
+      "function": "csr_wave64_scalar_dual4",
+      "matches": "wave64_scalarcsr",
+      "text_equal": true
+    },
+    {
+      "function": "ns_spmm",
+      "matches": "wave64_scalarcsr",
+      "text_equal": true
+    }
+  ],
+  "wide_constants_still_group32_rows8": true,
+  "negative_control_source_sha256": "4ba2d7882df0c6b6d430c84594f38dbe8cc168a72351f266be3bb6efd51dd497",
+  "negative_control_single_gate_change_verified": true,
+  "negative_gpu_log": "logs/20261011T101527Z-502678aa-fp64_split_stress_v2-negative_fp64_ungated_v2/run.log",
+  "negative_gpu_log_sha256": "7d7a485be14c8b4d9c682e5c7c28e065e7527ee58bedabdcdb9aa2d16bcd04aa",
+  "negative_gpu_receipt": {
+    "source_sha256": "4ba2d7882df0c6b6d430c84594f38dbe8cc168a72351f266be3bb6efd51dd497",
+    "validator_sha256": "c3d7762dfbe22ca6bc5a0b7ac25fb82a3c7fa4b5cc48de6ccdde77a35c13419d",
+    "binary_sha256": "19031a4b83e278be9e6e3204136de11388c6557b6eb9b8c3886c32cf8c7c03bb",
+    "target": "fp64_split_stress_v2"
+  },
+  "negative_gpu_exit_code": 1,
+  "negative_gpu_calls": 22,
+  "negative_gpu_failed_calls": [
+    {
+      "name": "fp64_loss_2p100",
+      "order": "0",
+      "M": "17",
+      "K": "33",
+      "N": "257",
+      "row": "13",
+      "degree": "16387",
+      "expected_gate": "1",
+      "finite": "1",
+      "guards": "1",
+      "max_error": "1",
+      "tolerance": "0.0011000000000000001",
+      "heavy_first": "0",
+      "heavy_ref": "1",
+      "pass": "0"
+    },
+    {
+      "name": "fp64_loss_tail_4097",
+      "order": "0",
+      "M": "17",
+      "K": "33",
+      "N": "777",
+      "row": "16",
+      "degree": "4097",
+      "expected_gate": "1",
+      "finite": "1",
+      "guards": "1",
+      "max_error": "1",
+      "tolerance": "0.0011000000000000001",
+      "heavy_first": "0",
+      "heavy_ref": "1",
+      "pass": "0"
+    },
+    {
+      "name": "large_exact_double_product",
+      "order": "0",
+      "M": "17",
+      "K": "33",
+      "N": "257",
+      "row": "13",
+      "degree": "16387",
+      "expected_gate": "1",
+      "finite": "1",
+      "guards": "1",
+      "max_error": "1",
+      "tolerance": "0.0011000000000000001",
+      "heavy_first": "0",
+      "heavy_ref": "1",
+      "pass": "0"
+    },
+    {
+      "name": "large_exact_double_product",
+      "order": "1",
+      "M": "17",
+      "K": "33",
+      "N": "257",
+      "row": "13",
+      "degree": "16387",
+      "expected_gate": "1",
+      "finite": "1",
+      "guards": "1",
+      "max_error": "1",
+      "tolerance": "0.0011000000000000001",
+      "heavy_first": "0",
+      "heavy_ref": "1",
+      "pass": "0"
+    },
+    {
+      "name": "fp64_loss_tail_4097",
+      "order": "1",
+      "M": "17",
+      "K": "33",
+      "N": "777",
+      "row": "16",
+      "degree": "4097",
+      "expected_gate": "1",
+      "finite": "1",
+      "guards": "1",
+      "max_error": "1",
+      "tolerance": "0.0011000000000000001",
+      "heavy_first": "0",
+      "heavy_ref": "1",
+      "pass": "0"
+    },
+    {
+      "name": "fp64_loss_2p100",
+      "order": "1",
+      "M": "17",
+      "K": "33",
+      "N": "257",
+      "row": "13",
+      "degree": "16387",
+      "expected_gate": "1",
+      "finite": "1",
+      "guards": "1",
+      "max_error": "1",
+      "tolerance": "0.0011000000000000001",
+      "heavy_first": "0",
+      "heavy_ref": "1",
+      "pass": "0"
+    }
+  ],
+  "negative_gpu_all_calls_finite_and_guards": true,
+  "negative_gpu_expected_failures_match_cpu_prediction": true,
+  "negative_gpu_subnormal_cases_pass": true,
+  "combined_positive_stress_v2_verified_by_this_audit": false
+}

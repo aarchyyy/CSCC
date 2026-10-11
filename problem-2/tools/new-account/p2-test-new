@@ -1,0 +1,106 @@
+#!/usr/bin/env python3
+"""Sync, build and run the unchanged official public tests on the new DCU."""
+import argparse
+import datetime
+import json
+import subprocess
+import sys
+import uuid
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+from p2_new_common import REPO, BASELINE_SHA, container_command, parse_public_log
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--baseline', action='store_true', help='Run the original naive template.')
+    parser.add_argument('--iters', type=int, default=50, help='Static benchmark iterations (default 50).')
+    args = parser.parse_args()
+    if not 1 <= args.iters <= 1000000:
+        parser.error('--iters must be between 1 and 1000000')
+    run_id = datetime.datetime.now(datetime.timezone.utc).strftime('%Y%m%dT%H%M%SZ')+'-'+uuid.uuid4().hex[:12]
+    folder = REPO/'problem-2/migration/20261008/runs'/run_id
+    folder.mkdir(parents=True, exist_ok=False)
+    summary = {'run_id':run_id,'baseline':args.baseline,'iters':args.iters,'local_log':str(folder/'run.log')}
+    stage = 'sync'
+    try:
+        sync_cmd = [sys.executable, str(HERE/'sync-second-new')]
+        sync = subprocess.run(sync_cmd, capture_output=True, text=True)
+        (folder/'sync.stdout.json').write_text(sync.stdout)
+        (folder/'sync.stderr.log').write_text(sync.stderr)
+        if sync.stderr:
+            print(sync.stderr, end='', file=sys.stderr)
+        if sync.returncode:
+            raise subprocess.CalledProcessError(sync.returncode, sync_cmd)
+        synced = json.loads(sync.stdout)
+        if not synced.get('synced') or synced.get('dry_run'):
+            raise RuntimeError('Sync did not confirm a verified frozen source.')
+        payload = {
+            'run_id':run_id,'baseline':args.baseline,'iters':args.iters,
+            'source_sha256':synced['source_sha256'],
+            'manifest_sha256':synced['reference_manifest_sha256'],
+        }
+        command = container_command(payload)
+        (folder/'command.sh').write_text(command+'\n')
+        (folder/'command.json').write_text(json.dumps({
+            'runner':str(HERE/'dcu-run-new'),'payload':payload,'command':command,
+        },ensure_ascii=False,indent=2)+'\n')
+        summary.update(
+            source_sha256=BASELINE_SHA if args.baseline else synced['source_sha256'],
+            synced_source_sha256=synced['source_sha256'],
+            reference_manifest_sha256=synced['reference_manifest_sha256'],
+        )
+        stage = 'runtime'
+        with (folder/'run.log').open('wb') as log:
+            process = subprocess.Popen([str(HERE/'dcu-run-new'), command],
+                                       stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+            assert process.stdout is not None
+            for chunk in iter(lambda: process.stdout.read1(65536), b''):
+                log.write(chunk)
+                log.flush()
+                sys.stdout.buffer.write(chunk)
+                sys.stdout.buffer.flush()
+            exit_code = process.wait()
+        (folder/'exit-code.txt').write_text(str(exit_code)+'\n')
+        log_text = (folder/'run.log').read_text(errors='replace')
+        summary.update(parse_public_log(log_text, exit_code))
+        meta_rows = [json.loads(line[len('P2_META '):]) for line in log_text.splitlines()
+                     if line.startswith('P2_META ')]
+        exit_rows = [line[len('P2_EXIT '):] for line in log_text.splitlines()
+                     if line.startswith('P2_EXIT ')]
+        if len(meta_rows) == 1:
+            meta = meta_rows[0]
+            expected_sha = BASELINE_SHA if args.baseline else synced['source_sha256']
+            if (meta.get('run_id') != run_id or meta.get('source_sha256') != expected_sha
+                    or meta.get('reference_manifest_sha256') != synced['reference_manifest_sha256']
+                    or meta.get('baseline') != args.baseline or meta.get('iters') != args.iters):
+                summary.update(success=False, failure_stage='metadata-validation')
+            for key in ['container_run','container_log','command']:
+                summary[key] = meta.get(key)
+        elif summary['success']:
+            summary.update(success=False, failure_stage='metadata-validation')
+        if summary['success'] and exit_rows != [str(exit_code)]:
+            summary.update(success=False, failure_stage='exit-validation')
+        status = 0 if summary['success'] else (exit_code if exit_code > 0 else 1)
+    except Exception as error:
+        status = error.returncode if isinstance(error,subprocess.CalledProcessError) and error.returncode > 0 else 1
+        summary.update(success=False,exit_code=status,failure_stage=stage,error=str(error))
+        (folder/'exit-code.txt').write_text(str(status)+'\n')
+        if not (folder/'run.log').exists():
+            (folder/'run.log').write_text('p2-test-new: '+stage+' failed: '+str(error)+'\n')
+        print('p2-test-new: '+stage+' failed: '+str(error),file=sys.stderr)
+    (folder/'summary.json').write_text(json.dumps(summary,ensure_ascii=False,indent=2)+'\n')
+    print('\np2-test-new summary: '+str(folder/'summary.json'))
+    if summary.get('success'):
+        print('18/18 public correctness passed; 6 static benchmarks completed.')
+        for row in summary['benchmarks']:
+            print(f"{row['case']}: {row['ns_spmm_ms']:.3f} ms, {row['speedup']:.2f}x")
+    else:
+        print('Failure stage: '+str(summary.get('failure_stage')),file=sys.stderr)
+    return status
+
+
+if __name__ == '__main__':
+    sys.exit(main())

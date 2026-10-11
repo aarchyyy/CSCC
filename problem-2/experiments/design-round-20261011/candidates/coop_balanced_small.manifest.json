@@ -1,0 +1,14 @@
+{
+  "candidate": "coop_balanced_small",
+  "source_sha256": "d18cf85ac30de9f155266908ed99b7145fb9e955d2789a8f7b51e1260801a42d",
+  "control_sha256": "55363c42e20443d10f9149dcfa4ae9ca79e28146dcd4e721db1bb4cfdd1b64a0",
+  "cooperative_body_source_sha256": "39739b6515364b524ce020bdfb79c16cd6bba929b9edb7b9f3f43fa55b6cb042",
+  "degree_guard": "degree>=128 && uint64(degree)*M <= 4*uint64(rp[M])",
+  "unchanged": [
+    "wide aligned dual4 kernel",
+    "wide scalar coop kernel",
+    "small scalar kernel",
+    "all host dispatch and launch functions"
+  ],
+  "state": "source frozen; not GPU-qualified"
+}

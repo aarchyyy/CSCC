@@ -1,0 +1,48 @@
+#!/usr/bin/env python3
+"""Freeze only the allowed HIP source on the verified new-account workspace."""
+import argparse
+import base64
+import json
+import subprocess
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from p2_new_common import REPO, SOURCE_REL, local_source, local_manifest, ssh_sync
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--dry-run', action='store_true', help='Validate without writes.')
+    args = parser.parse_args()
+    try:
+        content, source_sha = local_source()
+        manifest, manifest_sha = local_manifest()
+        result = ssh_sync({'action':'inspect','source_sha256':source_sha})
+        if result['reference_manifest_sha256'] != manifest_sha:
+            raise ValueError('Remote reference manifest differs from the local frozen manifest.')
+        if result['source_sha256'] != source_sha:
+            raise ValueError('Remote inspect returned a different source hash.')
+        if not args.dry_run:
+            result = ssh_sync({
+                'action':'upload','source_sha256':source_sha,
+                'manifest_sha256':result['reference_manifest_sha256'],
+                'content_base64':base64.b64encode(content).decode('ascii'),
+            })
+            if result['reference_manifest_sha256'] != manifest_sha or result['source_sha256'] != source_sha:
+                raise ValueError('Remote upload verification differs from the local frozen source/manifest.')
+        result.pop('manifest', None)
+        result.update(local_source=str(REPO/SOURCE_REL), dry_run=args.dry_run,
+                      synced=not args.dry_run)
+        print(json.dumps(result, ensure_ascii=False, indent=2))
+        return 0
+    except subprocess.CalledProcessError as error:
+        print('sync-second-new: command failed with exit '+str(error.returncode), file=sys.stderr)
+        return error.returncode if error.returncode > 0 else 1
+    except Exception as error:
+        print('sync-second-new: '+str(error), file=sys.stderr)
+        return 1
+
+
+if __name__ == '__main__':
+    sys.exit(main())

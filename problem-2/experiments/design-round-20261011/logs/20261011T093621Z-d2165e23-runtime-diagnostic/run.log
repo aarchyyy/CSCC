@@ -1,0 +1,57 @@
+** WARNING: connection is not using a post-quantum key exchange algorithm.
+** This session may be vulnerable to "store now, decrypt later" attacks.
+** The server may need to be upgraded. See https://openssh.com/pq.html
+UTC 2026-10-11 09:36:23.157563+00:00
+DIAGNOSTIC_COMMAND ["hostname"]
+cgrp-rd5juhy3-7655ddb6f5-t7q95
+DIAGNOSTIC_EXIT {"command": ["hostname"], "returncode": 0}
+DIAGNOSTIC_COMMAND ["python3", "-c", "import torch; print(torch.cuda.get_device_properties(0))"]
+_CudaDeviceProperties(name='Z200SM_80', major=9, minor=0, gcnArchName='gfx906:sramecc+:xnack-', total_memory=16368MB, multi_processor_count=64)
+DIAGNOSTIC_EXIT {"command": ["python3", "-c", "import torch; print(torch.cuda.get_device_properties(0))"], "returncode": 0}
+DIAGNOSTIC_COMMAND ["python3", "-c", "import ctypes; h=ctypes.CDLL(\"/opt/dtk/hip/lib/libamdhip64.so\"); print(\"init\",h.hipInit(0),flush=True); print(\"setdevice\",h.hipSetDevice(0),flush=True); p=ctypes.c_void_p(); print(\"malloc\",h.hipMalloc(ctypes.byref(p),ctypes.c_size_t(128)),p,flush=True)"]
+init 0
+setdevice 0
+malloc 0 c_void_p(140632538480640)
+DIAGNOSTIC_EXIT {"command": ["python3", "-c", "import ctypes; h=ctypes.CDLL(\"/opt/dtk/hip/lib/libamdhip64.so\"); print(\"init\",h.hipInit(0),flush=True); print(\"setdevice\",h.hipSetDevice(0),flush=True); p=ctypes.c_void_p(); print(\"malloc\",h.hipMalloc(ctypes.byref(p),ctypes.c_size_t(128)),p,flush=True)"], "returncode": 0}
+DIAGNOSTIC_COMMAND ["/root/private_data/p2-workspace-20261008/experiments/address-round-20261010-0930/versions/current_control/build/test_spmm", "--correctness-only"]
+
+[case] uniform_50pct  M=1024 K=1024 N=256 nnz=524430 (密度=50.0135%)
+  正确性: PASS  (max_abs_err=8.106232e-06)
+
+[case] extreme_99pct  M=2048 K=2048 N=512 nnz=41994 (密度=1.0012%)
+  正确性: PASS  (max_abs_err=4.768372e-07)
+
+[case] longtail  M=1024 K=1024 N=256 nnz=51849 (密度=4.9447%)
+  正确性: PASS  (max_abs_err=9.536743e-06)
+
+[case] misaligned  M=250 K=130 N=40 nnz=9741 (密度=29.9723%)
+  正确性: PASS  (max_abs_err=4.768372e-07)
+
+正确性汇总: 4/4 通过
+DIAGNOSTIC_EXIT {"command": ["/root/private_data/p2-workspace-20261008/experiments/address-round-20261010-0930/versions/current_control/build/test_spmm", "--correctness-only"], "returncode": 0}
+DIAGNOSTIC_COMMAND ["gdb", "-batch", "-ex", "run", "-ex", "bt 12", "--args", "/root/private_data/p2-workspace-20261008/experiments/address-round-20261010-0930/versions/current_control/build/test_spmm", "--correctness-only"]
+[Thread debugging using libthread_db enabled]
+Using host libthread_db library "/lib/x86_64-linux-gnu/libthread_db.so.1".
+[Detaching after vfork from child process 151]
+[New Thread 0x7ffff6c7f640 (LWP 152)]
+[New Thread 0x7ffeecfff640 (LWP 153)]
+[Thread 0x7ffeecfff640 (LWP 153) exited]
+
+[case] uniform_50pct  M=1024 K=1024 N=256 nnz=524430 (密度=50.0135%)
+  正确性: PASS  (max_abs_err=8.106232e-06)
+
+[case] extreme_99pct  M=2048 K=2048 N=512 nnz=41994 (密度=1.0012%)
+  正确性: PASS  (max_abs_err=4.768372e-07)
+
+[case] longtail  M=1024 K=1024 N=256 nnz=51849 (密度=4.9447%)
+  正确性: PASS  (max_abs_err=9.536743e-06)
+
+[case] misaligned  M=250 K=130 N=40 nnz=9741 (密度=29.9723%)
+  正确性: PASS  (max_abs_err=4.768372e-07)
+
+正确性汇总: 4/4 通过
+[Thread 0x7ffff6c7f640 (LWP 152) exited]
+[Inferior 1 (process 148) exited normally]
+No stack.
+DIAGNOSTIC_EXIT {"command": ["gdb", "-batch", "-ex", "run", "-ex", "bt 12", "--args", "/root/private_data/p2-workspace-20261008/experiments/address-round-20261010-0930/versions/current_control/build/test_spmm", "--correctness-only"], "returncode": 1}
+DIAGNOSTICS_CAPTURED_NO_RUNTIME_PASS

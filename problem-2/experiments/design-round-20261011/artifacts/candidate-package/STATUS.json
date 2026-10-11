@@ -1,0 +1,42 @@
+{
+  "status": "CANDIDATE_NOT_FINAL",
+  "formal_source_sha256": "55363c42e20443d10f9149dcfa4ae9ca79e28146dcd4e721db1bb4cfdd1b64a0",
+  "candidate_source_sha256": "421258f87bd9b46d05bfad6c51b72f843cd5586d5c1485ee3549755f9b698144",
+  "qualified": false,
+  "promotion": false,
+  "reason": "Restored Z100SM: hipMalloc(128) and unchanged control SIGSEGV in libgalaxyhip before kernel; final qualification remains unrun.",
+  "passed": {
+    "combination_screen_pairs": 2,
+    "screen_iters": 200,
+    "numeric_calls": 22,
+    "expanded_static_cases": 111,
+    "expanded_dynamic_frames": 56,
+    "fresh_predecessor_archive_build_only": {
+      "archive_sha256": "2dd0844038378ec8af802f2be6a0868f567d82cc61905af919b34967c5c6f9ba",
+      "targets": [
+        "current_control/test_spmm",
+        "wave64_fp64_guarded/test_spmm"
+      ],
+      "runtime_tested": false
+    }
+  },
+  "pending": [
+    "candidate official18/18 complete entry",
+    "final6ABBApairs x200 public+freshholdout",
+    "24boundaryGPUcalls",
+    "sixpaircold/dynamic supplemental gates",
+    "fresh extracted package realDCU tests"
+  ],
+  "latest_runtime": {
+    "pod": "cgrp-rd5juhy3-7655ddb6f5-jbs7b",
+    "device": "Z100SM",
+    "arch": "gfx906",
+    "allocation_exit": -11,
+    "control_official_exit": 139,
+    "diagnostic_log": "20261011T152019Z-b936a2ff-runtime-diagnostic",
+    "control_log": "20261011T152117Z-d79726b0-official-solution_template",
+    "strict_runtime_gate_exit": 1,
+    "strict_runtime_gate_log": "20261011T152721Z-c63a2427-runtime-gate"
+  },
+  "revision": 2
+}

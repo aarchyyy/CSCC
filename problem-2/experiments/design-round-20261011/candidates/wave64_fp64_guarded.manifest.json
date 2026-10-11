@@ -1,0 +1,11 @@
+{
+  "candidate": "wave64_fp64_guarded",
+  "source_sha256": "421258f87bd9b46d05bfad6c51b72f843cd5586d5c1485ee3549755f9b698144",
+  "base_source": "problem-2/experiments/design-round-20261011/candidates/wave64_scalarcsr.hip",
+  "base_sha256": "a475a361e3721c8f3065fafc2075e31b7b242fe3448ecc6e28ba5e25e3ed2e5f",
+  "fp64_source": "problem-2/experiments/design-round-20261011/candidates/fp64_heavy_split.hip",
+  "fp64_sha256": "4005e8480b47d2e76f909759d181260cd81c12ec95a15f27c3aa1e74da6e1e43",
+  "borrowed_region_sha256": "3c25779dee5c6c4c5fd4f6338efa6bc9711b20fe99859b78e3c8fb5c6e722569",
+  "scope": "added exact FP64 helpers/kernel; replace only launch_coop_wide8 kernel symbol; all other Group64 code byte-identical",
+  "state": "source frozen; not GPU-qualified"
+}

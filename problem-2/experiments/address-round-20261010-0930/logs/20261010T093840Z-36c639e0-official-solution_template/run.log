@@ -1,0 +1,122 @@
+** WARNING: connection is not using a post-quantum key exchange algorithm.
+** This session may be vulnerable to "store now, decrypt later" attacks.
+** The server may need to be upgraded. See https://openssh.com/pq.html
+P2_META {"run_id": "20261010T093840Z-b6d980bd5a82", "baseline": false, "source_sha256": "55363c42e20443d10f9149dcfa4ae9ca79e28146dcd4e721db1bb4cfdd1b64a0", "reference_manifest_sha256": "74343d6ac3667bc76b2c5d1dc6196b5a9f534a76e82a575cb7342709c3129fed", "iters": 200, "container_run": "/root/private_data/p2-workspace-20261008/runs/20261010T093840Z-b6d980bd5a82", "container_log": "/root/private_data/p2-workspace-20261008/runs/20261010T093840Z-b6d980bd5a82/run.log", "command": "BENCH_ITERS=200 BUILD_DIR=/root/private_data/p2-workspace-20261008/runs/20261010T093840Z-b6d980bd5a82/build bash run_all.sh"}
+===== 1/4 环境 =====
+hipcc : /opt/dtk/bin/hipcc
+dcc version: 24.10.0-0
+clang version 15.0.0
+Target: x86_64-unknown-linux-gnu
+Thread model: posix
+InstalledDir: /opt/dtk-25.04/llvm/bin
+cmake version 3.26.3
+
+CMake suite maintained and supported by Kitware (kitware.com/cmake).
+===== 2/4 编译 =====
+-- The CXX compiler identification is GNU 11.4.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+-- Found Threads: TRUE  
+-- System architecture is x86_64
+-- The HIP compiler identification is Clang 15.0.0
+-- Detecting HIP compiler ABI info
+-- Detecting HIP compiler ABI info - done
+-- Check for working HIP compiler: /opt/dtk/llvm/bin/clang++ - skipped
+-- Detecting HIP compile features
+-- Detecting HIP compile features - done
+-- Configuring done (5.7s)
+-- Generating done (0.1s)
+-- Build files have been written to: /root/private_data/p2-workspace-20261008/runs/20261010T093840Z-b6d980bd5a82/build
+[ 66%] Building HIP object CMakeFiles/test_spmm.dir/solution_template.hip.o
+[ 66%] Building HIP object CMakeFiles/test_spmm.dir/test_spmm.hip.o
+/root/private_data/p2-workspace-20261008/runs/20261010T093840Z-b6d980bd5a82/测试代码/solution_template.hip:247:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/runs/20261010T093840Z-b6d980bd5a82/测试代码/solution_template.hip:247:1: warning: void function is missing a return statement [-Wreturn-type]
+/root/private_data/p2-workspace-20261008/runs/20261010T093840Z-b6d980bd5a82/测试代码/solution_template.hip:256:1: warning: void function is missing a return statement [-Wreturn-type]}
+
+^
+}
+^
+/root/private_data/p2-workspace-20261008/runs/20261010T093840Z-b6d980bd5a82/测试代码/solution_template.hip:256:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/runs/20261010T093840Z-b6d980bd5a82/测试代码/solution_template.hip:282:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/runs/20261010T093840Z-b6d980bd5a82/测试代码/solution_template.hip:282:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/runs/20261010T093840Z-b6d980bd5a82/测试代码/solution_template.hip:247:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/runs/20261010T093840Z-b6d980bd5a82/测试代码/solution_template.hip:256:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/runs/20261010T093840Z-b6d980bd5a82/测试代码/solution_template.hip:282:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/runs/20261010T093840Z-b6d980bd5a82/测试代码/solution_template.hip:55:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/runs/20261010T093840Z-b6d980bd5a82/测试代码/solution_template.hip:254:25: note: in instantiation of function template specialization '(anonymous namespace)::csr_coop_wide8<8>' requested here
+    hipLaunchKernelGGL((csr_coop_wide8<8>), grid, block, 0, stream,
+                        ^
+/root/private_data/p2-workspace-20261008/runs/20261010T093840Z-b6d980bd5a82/测试代码/solution_template.hip:55:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/runs/20261010T093840Z-b6d980bd5a82/测试代码/solution_template.hip:254:25: note: in instantiation of function template specialization '(anonymous namespace)::csr_coop_wide8<8>' requested here
+    hipLaunchKernelGGL((csr_coop_wide8<8>), grid, block, 0, stream,
+                        ^
+/root/private_data/p2-workspace-20261008/runs/20261010T093840Z-b6d980bd5a82/测试代码/solution_template.hip:55:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/runs/20261010T093840Z-b6d980bd5a82/测试代码/solution_template.hip:254:25: note: in instantiation of function template specialization '(anonymous namespace)::csr_coop_wide8<8>' requested here
+    hipLaunchKernelGGL((csr_coop_wide8<8>), grid, block, 0, stream,
+                        ^
+4 warnings generated when compiling for gfx906.
+4 warnings generated when compiling for gfx928.
+4 warnings generated when compiling for gfx926.
+/root/private_data/p2-workspace-20261008/runs/20261010T093840Z-b6d980bd5a82/测试代码/solution_template.hip:247:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/runs/20261010T093840Z-b6d980bd5a82/测试代码/solution_template.hip:256:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/runs/20261010T093840Z-b6d980bd5a82/测试代码/solution_template.hip:282:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/runs/20261010T093840Z-b6d980bd5a82/测试代码/solution_template.hip:55:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/runs/20261010T093840Z-b6d980bd5a82/测试代码/solution_template.hip:254:25: note: in instantiation of function template specialization '(anonymous namespace)::csr_coop_wide8<8>' requested here
+    hipLaunchKernelGGL((csr_coop_wide8<8>), grid, block, 0, stream,
+                        ^
+4 warnings generated when compiling for gfx936.
+/root/private_data/p2-workspace-20261008/runs/20261010T093840Z-b6d980bd5a82/测试代码/solution_template.hip:247:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/runs/20261010T093840Z-b6d980bd5a82/测试代码/solution_template.hip:256:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/runs/20261010T093840Z-b6d980bd5a82/测试代码/solution_template.hip:282:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/runs/20261010T093840Z-b6d980bd5a82/测试代码/solution_template.hip:55:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/runs/20261010T093840Z-b6d980bd5a82/测试代码/solution_template.hip:254:25: note: in instantiation of function template specialization '(anonymous namespace)::csr_coop_wide8<8>' requested here
+    hipLaunchKernelGGL((csr_coop_wide8<8>), grid, block, 0, stream,
+                        ^
+4 warnings generated when compiling for host.
+[100%] Linking HIP executable test_spmm
+[100%] Built target test_spmm
+===== 3/4 全量正确性 =====
+run_all.sh: line 34:   946 Segmentation fault      "$EXE" --correctness-only
+P2_EXIT 139
+command terminated with exit code 139

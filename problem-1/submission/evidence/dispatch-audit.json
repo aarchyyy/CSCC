@@ -1,0 +1,72 @@
+{
+  "status": "FULL_OUTPUT_AND_CORRECTED_MATRIX_DISPATCH_AUDIT_PASS",
+  "original_execution_sha256": "4ea15f48ef613badbf38bca2df8ed46cd475b0b9542775ad50ffef2672fea42a",
+  "controls_sha256": "d3af7b2de310b7c00b2a043d0a9138fa9f9d8244115a92b010e4da2d8d829e98",
+  "explanation": "Original scalar expected only 197 linears/forward, but Cijk counts include 56 attention BMMs and 1 rotary-frequency BMM. No source, token gate, trace or failed record is overwritten.",
+  "model_operators_per_forward": {
+    "native_linears": 197,
+    "attention_bmm": 56,
+    "position_bmm": 1,
+    "combined_singleton_linears": 169
+  },
+  "modes": {
+    "native": {
+      "original_gate_sha256": "ce68b4342f8b339164131fe5dbad8ad613c922247244caad23c763f62697e018",
+      "full_output_checks": 14
+    },
+    "combined": {
+      "original_gate_sha256": "dbdaac25452f8b664becd9b2af246821c5f478c75729da00ddb47ee2e7f08d9e",
+      "full_output_checks": 14,
+      "trace_sha256": "5e8c112f4a339e3446f7d6c0984dbb5a068fec60e4d121a641396cfb70d17bb8",
+      "matrix_primary_kernels": 3870,
+      "matrices_per_directly_correlated_graph": [
+        254,
+        226,
+        226,
+        226,
+        226,
+        226,
+        226,
+        226,
+        226,
+        226,
+        226,
+        226,
+        226,
+        226,
+        226,
+        226,
+        226
+      ],
+      "fused_rope_kernels": 476,
+      "hip_graph_launches": 17
+    },
+    "rope": {
+      "original_gate_sha256": "01d29759c6862db30afdd9f7e4f05673ff69bffcdd7aada8344c29a3a994682c",
+      "full_output_checks": 14,
+      "trace_sha256": "f1ac40270f3b055a5a1c6ce31c2155c7b5e12185885143005961cfd14f5ef297",
+      "matrix_primary_kernels": 4318,
+      "matrices_per_directly_correlated_graph": [
+        254,
+        254,
+        254,
+        254,
+        254,
+        254,
+        254,
+        254,
+        254,
+        254,
+        254,
+        254,
+        254,
+        254,
+        254,
+        254,
+        254
+      ],
+      "fused_rope_kernels": 476,
+      "hip_graph_launches": 17
+    }
+  }
+}

@@ -1,0 +1,30 @@
+** WARNING: connection is not using a post-quantum key exchange algorithm.
+** This session may be vulnerable to "store now, decrypt later" attacks.
+** The server may need to be upgraded. See https://openssh.com/pq.html
+UTC 2026-10-10 09:46:40.757702+00:00
+DIAGNOSTIC_COMMAND ["hostname"]
+cgrp-pb390dgk-6f4c766c76-9jf5p
+DIAGNOSTIC_EXIT {"command": ["hostname"], "returncode": 0}
+DIAGNOSTIC_COMMAND ["python3", "-c", "import torch; print(torch.cuda.get_device_properties(0))"]
+_CudaDeviceProperties(name='Z100SM', major=9, minor=0, gcnArchName='gfx906:sramecc+:xnack-', total_memory=16368MB, multi_processor_count=64)
+DIAGNOSTIC_EXIT {"command": ["python3", "-c", "import torch; print(torch.cuda.get_device_properties(0))"], "returncode": 0}
+DIAGNOSTIC_COMMAND ["python3", "-c", "import ctypes; h=ctypes.CDLL(\"/opt/dtk/hip/lib/libamdhip64.so\"); print(\"init\",h.hipInit(0),flush=True); print(\"setdevice\",h.hipSetDevice(0),flush=True); p=ctypes.c_void_p(); print(\"malloc\",h.hipMalloc(ctypes.byref(p),ctypes.c_size_t(128)),p,flush=True)"]
+init 0
+setdevice 0
+DIAGNOSTIC_EXIT {"command": ["python3", "-c", "import ctypes; h=ctypes.CDLL(\"/opt/dtk/hip/lib/libamdhip64.so\"); print(\"init\",h.hipInit(0),flush=True); print(\"setdevice\",h.hipSetDevice(0),flush=True); p=ctypes.c_void_p(); print(\"malloc\",h.hipMalloc(ctypes.byref(p),ctypes.c_size_t(128)),p,flush=True)"], "returncode": -11}
+DIAGNOSTIC_COMMAND ["/root/private_data/p2-workspace-20261008/experiments/address-round-20261010-0930/versions/current_control/build/test_spmm", "--correctness-only"]
+DIAGNOSTIC_EXIT {"command": ["/root/private_data/p2-workspace-20261008/experiments/address-round-20261010-0930/versions/current_control/build/test_spmm", "--correctness-only"], "returncode": -11}
+DIAGNOSTIC_COMMAND ["gdb", "-batch", "-ex", "run", "-ex", "bt 12", "--args", "/root/private_data/p2-workspace-20261008/experiments/address-round-20261010-0930/versions/current_control/build/test_spmm", "--correctness-only"]
+[Thread debugging using libthread_db enabled]
+Using host libthread_db library "/lib/x86_64-linux-gnu/libthread_db.so.1".
+[New Thread 0x7fffed18e640 (LWP 4586)]
+
+Thread 1 "test_spmm" received signal SIGSEGV, Segmentation fault.
+0x00007ffff7ceb09c in ?? () from /opt/dtk/hip/lib/libgalaxyhip.so.5
+#0  0x00007ffff7ceb09c in ?? () from /opt/dtk/hip/lib/libgalaxyhip.so.5
+#1  0x00007ffff79f3ffb in ?? () from /opt/dtk/hip/lib/libgalaxyhip.so.5
+#2  0x00007ffff79f43fb in ?? () from /opt/dtk/hip/lib/libgalaxyhip.so.5
+#3  0x00007ffff79f91d3 in hipMalloc () from /opt/dtk/hip/lib/libgalaxyhip.so.5
+#4  0x0000000000404630 in main ()
+DIAGNOSTIC_EXIT {"command": ["gdb", "-batch", "-ex", "run", "-ex", "bt 12", "--args", "/root/private_data/p2-workspace-20261008/experiments/address-round-20261010-0930/versions/current_control/build/test_spmm", "--correctness-only"], "returncode": 0}
+DIAGNOSTICS_CAPTURED_NO_RUNTIME_PASS

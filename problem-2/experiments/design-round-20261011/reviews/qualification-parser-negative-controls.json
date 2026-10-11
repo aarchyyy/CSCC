@@ -1,0 +1,145 @@
+{
+  "status": "QUALIFICATION_PARSER_CONTROLS_PASS",
+  "original_log": "problem-2/experiments/design-round-20261011/logs/20261011T101923Z-0334bc2c-qualification/run.log",
+  "original_sha256": "547a1037765f6aa85e057f629fdb0c164a89e48820b8318a0815bd58ffa9e1d4",
+  "audit_scope": "local parser only; not GPU numerical negative control",
+  "control_count": 27,
+  "parser_sha256": "a0b5bf291b7c536295e3090abb9edab92b673c1f7b9e731b60a9a4b2ec15e613",
+  "controls": {
+    "unmodified_control": {
+      "accepted": true,
+      "expected": true,
+      "result": "MATCHED_EVIDENCE_PASS"
+    },
+    "drop_whole_case_all_processes": {
+      "accepted": false,
+      "expected": false,
+      "result": "Missing, duplicate, or reordered postcheck case"
+    },
+    "drop_all_postchecks": {
+      "accepted": false,
+      "expected": false,
+      "result": "Timing row is not bound to a successful postcheck"
+    },
+    "drop_all_wrapper_success_markers": {
+      "accepted": false,
+      "expected": false,
+      "result": "Process ended without complete wrapper success"
+    },
+    "drop_qualification_success": {
+      "accepted": false,
+      "expected": false,
+      "result": "Incomplete qualification"
+    },
+    "duplicate_qualification_success": {
+      "accepted": false,
+      "expected": false,
+      "result": "Incomplete, duplicate, or early final success marker"
+    },
+    "duplicate_precision_row": {
+      "accepted": false,
+      "expected": false,
+      "result": "Timing row is not bound to a successful postcheck"
+    },
+    "wrong_iterations": {
+      "accepted": false,
+      "expected": false,
+      "result": "Mixed scope, wrong iters, or mismatched timing/postcheck"
+    },
+    "negative_time": {
+      "accepted": false,
+      "expected": false,
+      "result": "Invalid timing throughput"
+    },
+    "nan_time": {
+      "accepted": false,
+      "expected": false,
+      "result": "Nonfinite JSON constant: NaN"
+    },
+    "old_precision_scope": {
+      "accepted": false,
+      "expected": false,
+      "result": "Mixed scope, wrong iters, or mismatched timing/postcheck"
+    },
+    "nonnull_naive_baseline": {
+      "accepted": false,
+      "expected": false,
+      "result": "Mixed scope, wrong iters, or mismatched timing/postcheck"
+    },
+    "finite_false_with_pass_true": {
+      "accepted": false,
+      "expected": false,
+      "result": "Failed finite/guard/pass gate"
+    },
+    "guards_false_with_pass_true": {
+      "accepted": false,
+      "expected": false,
+      "result": "Failed finite/guard/pass gate"
+    },
+    "error_above_tolerance_with_pass_true": {
+      "accepted": false,
+      "expected": false,
+      "result": "Postcheck error exceeds original tolerance"
+    },
+    "inflated_checker_tolerance": {
+      "accepted": false,
+      "expected": false,
+      "result": "Postcheck tolerance is not the original formula"
+    },
+    "wrong_warmups": {
+      "accepted": false,
+      "expected": false,
+      "result": "Wrong wrapper timing mode"
+    },
+    "naive_baseline_timed": {
+      "accepted": false,
+      "expected": false,
+      "result": "Wrong wrapper timing mode"
+    },
+    "process_exit_nonzero": {
+      "accepted": false,
+      "expected": false,
+      "result": "Process exit or identity mismatch"
+    },
+    "process_end_wrong_version": {
+      "accepted": false,
+      "expected": false,
+      "result": "Process exit or identity mismatch"
+    },
+    "wrong_begin_order": {
+      "accepted": false,
+      "expected": false,
+      "result": "AB/BA process order mismatch"
+    },
+    "wrong_source_sha": {
+      "accepted": false,
+      "expected": false,
+      "result": "Receipt binding mismatch"
+    },
+    "wrong_binary_sha": {
+      "accepted": false,
+      "expected": false,
+      "result": "Runtime receipt differs from completed build evidence"
+    },
+    "wrong_cmake_sha": {
+      "accepted": false,
+      "expected": false,
+      "result": "Matched CMake differs from frozen evaluator recipe"
+    },
+    "arbitrary_include_removal_normalization": {
+      "accepted": false,
+      "expected": false,
+      "result": "Compile flags normalization is not exact matched-source-directory replacement"
+    },
+    "printed_plan_wrong_input_sha": {
+      "accepted": false,
+      "expected": false,
+      "result": "Printed plan differs from exact saved command"
+    },
+    "orchestrator_exit_nonzero": {
+      "accepted": false,
+      "expected": false,
+      "result": "Nonzero or incomplete orchestrator exit"
+    }
+  }
+}

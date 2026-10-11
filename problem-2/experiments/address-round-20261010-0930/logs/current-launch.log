@@ -1,0 +1,31 @@
+** WARNING: connection is not using a post-quantum key exchange algorithm.
+** This session may be vulnerable to "store now, decrypt later" attacks.
+** The server may need to be upgraded. See https://openssh.com/pq.html
+** WARNING: connection is not using a post-quantum key exchange algorithm.
+** This session may be vulnerable to "store now, decrypt later" attacks.
+** The server may need to be upgraded. See https://openssh.com/pq.html
+Traceback (most recent call last):
+  File "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/address-round-20261010-0930/tools/research_new.py", line 185, in <module>
+    if __name__=='__main__': sys.exit(main())
+                                      ~~~~^^
+  File "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/address-round-20261010-0930/tools/research_new.py", line 181, in main
+    if a.mode=='official': return official(a.source,a.iters)
+                                  ~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/address-round-20261010-0930/tools/research_new.py", line 47, in official
+    rc,folder=remote_call('official-'+Path(source).stem,cmd)
+              ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/address-round-20261010-0930/tools/research_new.py", line 35, in remote_call
+    print(json.dumps(dict(label=label,exit_code=rc,log=str(folder/'run.log')),flush=True))
+          ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/json/__init__.py", line 238, in dumps
+    return cls(
+           ~~~^
+        skipkeys=skipkeys, ensure_ascii=ensure_ascii,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        check_circular=check_circular, allow_nan=allow_nan, indent=indent,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        separators=separators, default=default, sort_keys=sort_keys,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        **kw).encode(obj)
+        ^^^^^
+TypeError: JSONEncoder.__init__() got an unexpected keyword argument 'flush'
