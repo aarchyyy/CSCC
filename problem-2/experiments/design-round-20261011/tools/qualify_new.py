@@ -106,6 +106,7 @@ for version in payload['versions']:
     if (wrapper/'CMakeLists.txt').read_text()!=cm or digest(cm.encode())!=receipt['cmake_sha256']: raise RuntimeError('Matched CMake differs')
     if payload['freeze']:
         freeze=json.loads(base64.b64decode(payload['freeze']['content']))
+        if receipt['binary_sha256']!=freeze['binaries'][version]: raise RuntimeError('Matched binary differs from pre-holdout freeze')
         if receipt['flags_sha256']!=freeze['flags_sha256'][version] or receipt['compile_flags_sha256']!=freeze['compile_flags_sha256'] or receipt['cmake_sha256']!=freeze['matched_cmake_sha256']: raise RuntimeError('Frozen build configuration differs')
     receipts[version]=receipt
 if len({r['compile_flags_sha256'] for r in receipts.values()})!=1: raise RuntimeError('Compiler flags not identical after source directory normalization')

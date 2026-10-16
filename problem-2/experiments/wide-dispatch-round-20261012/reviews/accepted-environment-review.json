@@ -1,0 +1,55 @@
+{
+  "instance_id": "88892319-d854-4fde-b474-c5b48af3f5fb",
+  "pod": "cgrp-rd5juhy3-7655ddb6f5-sf7fd",
+  "card": "Z200SM_80",
+  "arch": "gfx906",
+  "wavefront_size": 64,
+  "compute_units": 64,
+  "dtk": "25.04",
+  "hip_library": "6.1.25065",
+  "driver": "6.2.31",
+  "same_instance_verified": true,
+  "verified_scope": "Frozen primary and auxiliary measurements, bounded by same Pod UID/zero restart and before/after source/ELF/flags/device snapshots.",
+  "evidence": [
+    {
+      "path": "/Users/renfate/Desktop/\u5148\u5bfc\u676f/CSCC/problem-2/experiments/wide-dispatch-round-20261012/logs/20261016T001340Z-47ac3cd0-environment-before/environment.json",
+      "sha256": "9c7549d09aa8b343b1252d5deb04f7b5a05923728f4dcc20dee52fdd02b1988f"
+    },
+    {
+      "path": "/Users/renfate/Desktop/\u5148\u5bfc\u676f/CSCC/problem-2/experiments/wide-dispatch-round-20261012/logs/20261016T003438Z-31cb178b-environment-after/environment.json",
+      "sha256": "ef8f5000eaa222d5329ffbb5717b0875b919c86c7d46eea64ae7199db32047ba"
+    },
+    {
+      "path": "/Users/renfate/Desktop/\u5148\u5bfc\u676f/CSCC/problem-2/experiments/wide-dispatch-round-20261012/logs/20261016T001729Z-pod-identity-before/identity.json",
+      "sha256": "40ec25ee47f11c2bbcee284f3a77f548138d10cb774476a7df341c5da5c139a3"
+    },
+    {
+      "path": "/Users/renfate/Desktop/\u5148\u5bfc\u676f/CSCC/problem-2/experiments/wide-dispatch-round-20261012/logs/20261016T004000Z-pod-identity-after/identity.json",
+      "sha256": "40ec25ee47f11c2bbcee284f3a77f548138d10cb774476a7df341c5da5c139a3"
+    },
+    {
+      "path": "/Users/renfate/Desktop/\u5148\u5bfc\u676f/CSCC/problem-2/experiments/wide-dispatch-round-20261012/logs/20261016T003436Z-9d33890f-artifact-identity-after/comparison.json",
+      "sha256": "8ff20f0b0928a4967b5f8dcdea4e75cb6d03265a96f49025babc0e3ac287b6f5"
+    },
+    {
+      "path": "/Users/renfate/Desktop/\u5148\u5bfc\u676f/CSCC/problem-2/experiments/wide-dispatch-round-20261012/reviews/matched-actual-isa.json",
+      "sha256": "5f3b6e8aa7c77c5067b2c751aa58b5ce3dadafd0e7ae6fe717baa6d52a9f34a4"
+    }
+  ],
+  "archival_reproduction_identity_scope": "Source-check build/public were run immediately after the last same-Pod query by the unique authorized Pod runner; archive output does not directly emit Pod UID. Their timings are not added to the frozen primary score.",
+  "latest_platform_query": {
+    "evidence": {
+      "path": "/Users/renfate/Desktop/\u5148\u5bfc\u676f/CSCC/problem-2/experiments/wide-dispatch-round-20261012/logs/20261016T092537Z-pod-identity-after-archive/run.log",
+      "sha256": "1f0690c91795c52059bf5b7e2a3aa45e752b285c0da03cd0a607b6a7e718f224"
+    },
+    "pods": [
+      {
+        "name": "cgrp-rd5juhy3-7655ddb6f5-lrzm2",
+        "uid": "71b188d0-c3dc-47d9-9930-c57b02b86771",
+        "created": "2026-10-16T09:23:30Z",
+        "phase": "Pending"
+      }
+    ],
+    "scope": "Later platform state, outside the accepted measurement session; no new-container runtime claim."
+  }
+}

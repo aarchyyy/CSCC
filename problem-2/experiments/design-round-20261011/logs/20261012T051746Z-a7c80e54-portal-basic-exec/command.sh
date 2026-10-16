@@ -1,0 +1,1 @@
+python3 -c 'import json,os,socket; print('"'"'BASIC_EXEC_PASS '"'"'+json.dumps(dict(hostname=socket.gethostname(),uid=os.getuid(),scope='"'"'container command access only; no HIP allocation or kernel'"'"')))'

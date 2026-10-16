@@ -1,0 +1,23 @@
+{
+  "schema": "problem2_final_delivery_decision_v1",
+  "allow_delivery": false,
+  "qualified": false,
+  "synthetic": false,
+  "decision": "REJECT_421_KEEP_553",
+  "candidate_source_sha256": "421258f87bd9b46d05bfad6c51b72f843cd5586d5c1485ee3549755f9b698144",
+  "control_source_sha256": "55363c42e20443d10f9149dcfa4ae9ca79e28146dcd4e721db1bb4cfdd1b64a0",
+  "freeze_sha256": "cd31af0aac12907e0a4dbed5eb3bb65a6a56d08f85eee2d717ac01f631d21948",
+  "paired_review_sha256": "3d503f64d5a851463970eadd22619c46e32742768336abfd13bc10b15d8be18e",
+  "auxiliary_review_sha256": "2f0bcf05248b3ac43466b83cfb533e8d600139d49b2990f37d8e2bc3b153cc06",
+  "reason": "Sustained N320 event delay13.15% (6/6 >10%), and N260 heavy dynamic-after-update delay about41% (6/6); GM passes do not override these regressions. Existing source/guard/freeze unchanged. Next independent round restores old aligned wide path below512 columns and must use new frozen holdout.",
+  "public_gm": 1.1946230822663513,
+  "holdout_gm": 1.794456555372575,
+  "dynamic_first_gm": 0.8814073963085087,
+  "old_formal_preserved": true,
+  "regression_review": {
+    "accepted": false,
+    "all_cases_and_pairs_reviewed": true,
+    "justification": "Large repeatable regressions lack a predeclared target-distribution cost allowance; code points to partial dual-vector wave behavior as a hypothesis, not proved causal profiling."
+  },
+  "timestamp_utc": "2026-10-12T06:19:31.893538+00:00"
+}

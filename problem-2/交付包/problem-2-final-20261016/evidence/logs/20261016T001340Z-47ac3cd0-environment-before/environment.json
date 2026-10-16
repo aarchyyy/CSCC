@@ -1,0 +1,38 @@
+{
+  "label": "before",
+  "utc": "2026-10-16 00:13:44.604114+00:00",
+  "hostname": "cgrp-rd5juhy3-7655ddb6f5-sf7fd",
+  "card": "Z200SM_80",
+  "arch": "gfx906:sramecc+:xnack-",
+  "compute_units": 64,
+  "total_memory": 17163091968,
+  "torch_version": "2.4.1",
+  "hip_library": "6.1.25065",
+  "runtime_realpath": "/opt/dtk-25.04/hip/lib/libgalaxyhip.so.5.2.25085.1211-205b0686",
+  "commands": {
+    "compiler": {
+      "argv": [
+        "/opt/dtk/bin/hipcc",
+        "--version"
+      ],
+      "exit_code": 0,
+      "output": "dcc version: 24.10.0-0\nclang version 15.0.0\nTarget: x86_64-unknown-linux-gnu\nThread model: posix\nInstalledDir: /opt/dtk-25.04/llvm/bin\n"
+    },
+    "driver": {
+      "argv": [
+        "hy-smi",
+        "--showdriverversion"
+      ],
+      "exit_code": 0,
+      "output": "\n============================ System Management Interface =============================\n======================================================================================\nDriver Version: 6.2.31\n======================================================================================\n=================================== End of SMI Log ===================================\n\n"
+    },
+    "device": {
+      "argv": [
+        "hy-smi"
+      ],
+      "exit_code": 0,
+      "output": "\n============================ System Management Interface =============================\n======================================================================================\nDCU     Temp     AvgPwr     Perf     PwrCap     VRAM%      DCU%      Mode     \n0       42.0C    19.0W      auto     450.0W     0%         0.0%      Normal   \n======================================================================================\n=================================== End of SMI Log ===================================\n\n"
+    }
+  },
+  "protected_reference_sha256": "74343d6ac3667bc76b2c5d1dc6196b5a9f534a76e82a575cb7342709c3129fed"
+}

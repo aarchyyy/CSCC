@@ -1,0 +1,10 @@
+[
+  "ssh",
+  "-T",
+  "-o",
+  "BatchMode=yes",
+  "-o",
+  "ConnectTimeout=15",
+  "scnet-new",
+  "python3 -c '\nimport json,os,subprocess\nactual=subprocess.check_output(['\"'\"'id'\"'\"','\"'\"'-un'\"'\"'],text=True).strip()\nif actual!='\"'\"'scnuz0kitg'\"'\"' or os.environ.get('\"'\"'HOME'\"'\"')!='\"'\"'/work/home/scnuz0kitg'\"'\"':raise RuntimeError('\"'\"'Unexpected account'\"'\"')\nnamespace='\"'\"'account-1501687613687808-95ca83b5'\"'\"'\ncmd=['\"'\"'kubectl'\"'\"','\"'\"'--kubeconfig'\"'\"','\"'\"'/work/home/scnuz0kitg/.kube/20078-k8s1/'\"'\"'+namespace+'\"'\"'/config'\"'\"','\"'\"'--namespace'\"'\"',namespace,'\"'\"'get'\"'\"','\"'\"'pods'\"'\"','\"'\"'-o'\"'\"','\"'\"'json'\"'\"']\nr=subprocess.run(cmd,stdout=subprocess.PIPE,stderr=subprocess.PIPE,text=True,timeout=35)\nif r.returncode:\n print(json.dumps(dict(scope='\"'\"'readonly_pod_status'\"'\"',exit_code=r.returncode,error=r.stderr)),flush=True)\n raise SystemExit(r.returncode)\nobj=json.loads(r.stdout);rows=[]\nfor p in obj['\"'\"'items'\"'\"']:\n if not p['\"'\"'metadata'\"'\"']['\"'\"'name'\"'\"'].startswith('\"'\"'cgrp-rd5juhy3-'\"'\"'):continue\n status=p.get('\"'\"'status'\"'\"',{});meta=p['\"'\"'metadata'\"'\"']\n rows.append(dict(name=meta['\"'\"'name'\"'\"'],uid=meta['\"'\"'uid'\"'\"'],created=meta.get('\"'\"'creationTimestamp'\"'\"'),node=p['\"'\"'spec'\"'\"'].get('\"'\"'nodeName'\"'\"'),phase=status.get('\"'\"'phase'\"'\"'),conditions=[{k:c.get(k) for k in ['\"'\"'type'\"'\"','\"'\"'status'\"'\"','\"'\"'reason'\"'\"','\"'\"'message'\"'\"']} for c in status.get('\"'\"'conditions'\"'\"',[])],containers=[dict(name=c['\"'\"'name'\"'\"'],ready=c.get('\"'\"'ready'\"'\"'),restart_count=c.get('\"'\"'restartCount'\"'\"'),state=c.get('\"'\"'state'\"'\"'),last_state=c.get('\"'\"'lastState'\"'\"')) for c in status.get('\"'\"'containerStatuses'\"'\"',[])]))\nprint('\"'\"'POD_STATUS '\"'\"'+json.dumps(dict(namespace=namespace,pods=rows),ensure_ascii=False),flush=True)\n'"
+]

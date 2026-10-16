@@ -1,0 +1,158 @@
+{
+  "scope": "CPU_in_memory_fault_injection_only",
+  "real_log_positive_pass": true,
+  "negative_controls": 29,
+  "rejected": 29,
+  "all_expected": true,
+  "raw_sha256": "c9d85f68d6c28afbef29f412dae88ce18245a5d3ec6dc83656b15b5f561ee266",
+  "raw_unchanged": true,
+  "remote_or_GPU_executed": false,
+  "holdout_generated": false,
+  "faults": [
+    {
+      "name": "missing_observation",
+      "rejected": true,
+      "reason": "dynamic repeat/frame/case/guard inventory differs"
+    },
+    {
+      "name": "duplicate_observation",
+      "rejected": true,
+      "reason": "dynamic repeat/frame/case/guard inventory differs"
+    },
+    {
+      "name": "wrong_frame_inventory",
+      "rejected": true,
+      "reason": "dynamic frame inventory differs"
+    },
+    {
+      "name": "wrong_case",
+      "rejected": true,
+      "reason": "dynamic frame inventory differs"
+    },
+    {
+      "name": "wrong_nnz",
+      "rejected": true,
+      "reason": "dynamic frame inventory differs"
+    },
+    {
+      "name": "wrong_repeat",
+      "rejected": true,
+      "reason": "dynamic repeat/frame/case/guard inventory differs"
+    },
+    {
+      "name": "nan_duration",
+      "rejected": true,
+      "reason": "dynamic duration is nonfinite/non-numeric"
+    },
+    {
+      "name": "infinite_duration",
+      "rejected": true,
+      "reason": "dynamic duration is nonfinite/non-numeric"
+    },
+    {
+      "name": "zero_duration",
+      "rejected": true,
+      "reason": "dynamic duration is outside its range"
+    },
+    {
+      "name": "negative_duration",
+      "rejected": true,
+      "reason": "dynamic duration is outside its range"
+    },
+    {
+      "name": "wrong_requested_stream",
+      "rejected": true,
+      "reason": "dynamic requested-stream/scope protocol differs"
+    },
+    {
+      "name": "wrong_timing_scope",
+      "rejected": true,
+      "reason": "dynamic requested-stream/scope protocol differs"
+    },
+    {
+      "name": "guard_failure",
+      "rejected": true,
+      "reason": "dynamic repeat/frame/case/guard inventory differs"
+    },
+    {
+      "name": "inflated_zero_frame_tolerance",
+      "rejected": true,
+      "reason": "zero-nnz dynamic CPU reference requires tolerance 0.001"
+    },
+    {
+      "name": "missing_selftest",
+      "rejected": true,
+      "reason": "unexpected line at 3; expected PASS checker_selftest: correct/global-tolerance accepted; wrong/NaN/In"
+    },
+    {
+      "name": "missing_probe_pass",
+      "rejected": true,
+      "reason": "wrong/missing FIRST_DYNAMIC_PASS at line 810"
+    },
+    {
+      "name": "wrong_process_order",
+      "rejected": true,
+      "reason": "two-pair ABBA schedule/receipt differs"
+    },
+    {
+      "name": "wrong_process_pair",
+      "rejected": true,
+      "reason": "two-pair ABBA schedule/receipt differs"
+    },
+    {
+      "name": "nonzero_process_exit",
+      "rejected": true,
+      "reason": "dynamic process exit differs"
+    },
+    {
+      "name": "wrong_receipt_source",
+      "rejected": true,
+      "reason": "wrong receipt source"
+    },
+    {
+      "name": "wrong_receipt_ELF_process",
+      "rejected": true,
+      "reason": "two-pair ABBA schedule/receipt differs"
+    },
+    {
+      "name": "wrong_receipt_flags",
+      "rejected": true,
+      "reason": "flags hash does not bind actual text"
+    },
+    {
+      "name": "wrong_plan_source",
+      "rejected": true,
+      "reason": "dynamic plan/command binding differs"
+    },
+    {
+      "name": "wrong_post_source",
+      "rejected": true,
+      "reason": "dynamic post-run source/validator/ELF/flags receipt differs"
+    },
+    {
+      "name": "wrong_post_ELF",
+      "rejected": true,
+      "reason": "dynamic post-run source/validator/ELF/flags receipt differs"
+    },
+    {
+      "name": "missing_postcheck",
+      "rejected": true,
+      "reason": "wrong/missing DYNAMIC_SCREEN_POSTCHECK at line 3242"
+    },
+    {
+      "name": "duplicate_postcheck",
+      "rejected": true,
+      "reason": "unexpected line at 3243; expected DYNAMIC_SCREEN_PASS"
+    },
+    {
+      "name": "missing_final_marker",
+      "rejected": true,
+      "reason": "truncated process inventory"
+    },
+    {
+      "name": "trailing_duplicate_marker",
+      "rejected": true,
+      "reason": "trailing/duplicate dynamic protocol records"
+    }
+  ]
+}

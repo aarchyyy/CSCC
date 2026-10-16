@@ -1,0 +1,12 @@
+** WARNING: connection is not using a post-quantum key exchange algorithm.
+** This session may be vulnerable to "store now, decrypt later" attacks.
+** The server may need to be upgraded. See https://openssh.com/pq.html
+ENVIRONMENT_SCOPE readonly_no_hip_allocation_no_kernel
+SELECTED_ENV {"HIP_VISIBLE_DEVICES": null, "ROCR_VISIBLE_DEVICES": null, "HSA_OVERRIDE_GFX_VERSION": null, "LD_LIBRARY_PATH": "/opt/mpi/lib:/opt/hwloc/lib:/opt/dtk/hip/lib:/opt/dtk/llvm/lib:/opt/dtk/lib:/opt/dtk/lib64:/opt/hyhal/lib:/opt/hyhal/lib64:/opt/mpi/lib:/opt/hwloc/lib:"}
+RUNTIME_PATH {"path": "/opt/dtk", "resolved": "/opt/dtk-25.04"}
+RUNTIME_PATH {"path": "/opt/dtk/hip/lib/libamdhip64.so", "resolved": "/opt/dtk-25.04/hip/lib/libgalaxyhip.so.5.2.25085.1211-205b0686"}
+RUNTIME_PATH {"path": "/opt/dtk/hip/lib/libgalaxyhip.so.5", "resolved": "/opt/dtk-25.04/hip/lib/libgalaxyhip.so.5.2.25085.1211-205b0686"}
+ENV_COMMAND {"argv": ["hostname"], "exit_code": 0, "output": "cgrp-rd5juhy3-7655ddb6f5-bpccv\n"}
+ENV_COMMAND {"argv": ["rocm-smi", "--showproductname"], "exit_code": 0, "output": "\n============================ System Management Interface =============================\n======================================================================================\nHCU[0]\t\t: Card Series:\t\t Z100SM\nHCU[0]\t\t: Card Vendor:\t\t Chengdu Higon IC Design Co.Ltd\n======================================================================================\n=================================== End of SMI Log ===================================\n\n"}
+ENV_COMMAND {"argv": ["/opt/dtk/bin/hipcc", "--version"], "exit_code": 0, "output": "dcc version: 24.10.0-0\nclang version 15.0.0\nTarget: x86_64-unknown-linux-gnu\nThread model: posix\nInstalledDir: /opt/dtk-25.04/llvm/bin\n"}
+ENVIRONMENT_CAPTURED_NO_RUNTIME_PASS

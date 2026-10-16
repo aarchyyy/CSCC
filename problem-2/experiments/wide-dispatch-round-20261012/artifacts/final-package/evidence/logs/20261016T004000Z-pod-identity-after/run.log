@@ -1,0 +1,274 @@
+{
+    "apiVersion": "v1",
+    "items": [
+        {
+            "apiVersion": "v1",
+            "kind": "Pod",
+            "metadata": {
+                "annotations": {
+                    "k8s.v1.cni.cncf.io/network-status": "[\n    {\n        \"ips\": \"192.168.0.3\",\n        \"mac\": \"02:ce:43:68:e2:c8\",\n        \"name\": \"cluster-wide-default\",\n        \"uuid\": \"ce4368e2-c8f5-11f1-90b2-000c29812aa0\"\n    }\n]"
+                },
+                "creationTimestamp": "2026-10-16T00:09:06Z",
+                "generateName": "cgrp-rd5juhy3-7655ddb6f5-",
+                "labels": {
+                    "clusterId": "20078",
+                    "containerGroupName": "cgrp-rd5juhy3",
+                    "pod-template-hash": "7655ddb6f5",
+                    "serviceId": "be85b02b-4333-45ea-b09f-cfeb0684cac5",
+                    "serviceType": "containerGroup"
+                },
+                "name": "cgrp-rd5juhy3-7655ddb6f5-sf7fd",
+                "namespace": "account-1501687613687808-95ca83b5",
+                "ownerReferences": [
+                    {
+                        "apiVersion": "apps/v1",
+                        "blockOwnerDeletion": true,
+                        "controller": true,
+                        "kind": "ReplicaSet",
+                        "name": "cgrp-rd5juhy3-7655ddb6f5",
+                        "uid": "582ea2b5-8f7a-43eb-a681-6dde727d6f43"
+                    }
+                ],
+                "resourceVersion": "77056415",
+                "uid": "88892319-d854-4fde-b474-c5b48af3f5fb"
+            },
+            "spec": {
+                "automountServiceAccountToken": false,
+                "containers": [
+                    {
+                        "command": [
+                            "/bin/sh",
+                            "-c",
+                            "sed -i '/^xdzs2026_b0113:/d' /etc/passwd ;cat /root/private_data/.ai_user_info/ai_passwd \u003e\u003e /etc/passwd ; printf 'ListenAddress 0.0.0.0\nUseDNS no\nUsePAM no\nPrintMotd yes\nPermitRootLogin yes\nAllowTcpForwarding yes\nPasswordAuthentication yes\nPubkeyAuthentication yes\nAllowAgentForwarding yes\nSubsystem  sftp  internal-sftp\nPort 8000\nTCPKeepAlive yes\nClientAliveInterval 60\nClientAliveCountMax 1000000\n' \u003e /etc/ssh/sshd_config ;echo root:59f62098d14a | chpasswd ;sed -i 's/.*env_reset.*/Defaults \\!env_reset/' /etc/sudoers ;sed -i '/ai_proxy/d' /etc/bashrc /etc/bash.bashrc \u003e/dev/null 2\u003e\u00261 ;printf 'export PATH=$PATH:/opt/conda/bin' \u003e /etc/profile.d/sothisai.sh ;sed -i '/sugon_motd/d' /root/.bashrc /etc/bash.bashrc /etc/bashrc \u003e/dev/null 2\u003e\u00261;sed -i '/scnet_motd/d' /root/.bashrc /etc/bash.bashrc /etc/bashrc \u003e/dev/null 2\u003e\u00261;[ -f /etc/bash.bashrc ] || [ -f /etc/bashrc ] || echo \"source  /etc/sugon_motd\" /root/.bashrc;echo \"source  /etc/sugon_motd\" | tee -a  /etc/bash.bashrc /etc/bashrc \u003e /dev/null 2\u003e\u00261;sed -i '/SCNET_USER_HOME/d' /root/.bashrc /etc/bash.bashrc /etc/bashrc \u003e/dev/null 2\u003e\u00261;echo \"export SCNET_USER_HOME=${SCNET_USER_HOME}\" | tee -a /root/.bashrc /etc/bash.bashrc /etc/bashrc \u003e /dev/null 2\u003e\u00261;sed -i '/SCNET_TEAM_SHARE/d' /root/.bashrc /etc/bash.bashrc /etc/bashrc \u003e/dev/null 2\u003e\u00261;echo \"export SCNET_TEAM_SHARE=${SCNET_TEAM_SHARE}\" | tee -a /root/.bashrc /etc/bash.bashrc /etc/bashrc \u003e /dev/null 2\u003e\u00261;sed -i '/SCNET_SHARING_CENTER/d' /root/.bashrc /etc/bash.bashrc /etc/bashrc \u003e/dev/null 2\u003e\u00261;echo \"export SCNET_SHARING_CENTER=${SCNET_SHARING_CENTER}\" | tee -a /root/.bashrc /etc/bash.bashrc /etc/bashrc \u003e /dev/null 2\u003e\u00261;sed -i '/NOTEBOOK_ACCELERATOR_MEMORY/d' /root/.bashrc /etc/bash.bashrc /etc/bashrc \u003e/dev/null 2\u003e\u00261;echo \"export NOTEBOOK_ACCELERATOR_MEMORY=${NOTEBOOK_ACCELERATOR_MEMORY}\" | tee -a /root/.bashrc /etc/bash.bashrc /etc/bashrc \u003e /dev/null 2\u003e\u00261;sed -i '/NOTEBOOK_CPU_NUM/d' /root/.bashrc /etc/bash.bashrc /etc/bashrc \u003e/dev/null 2\u003e\u00261;echo \"export NOTEBOOK_CPU_NUM=${NOTEBOOK_CPU_NUM}\" | tee -a /root/.bashrc /etc/bash.bashrc /etc/bashrc \u003e /dev/null 2\u003e\u00261;sed -i '/NOTEBOOK_RAM_SIZE/d' /root/.bashrc /etc/bash.bashrc /etc/bashrc \u003e/dev/null 2\u003e\u00261;echo \"export NOTEBOOK_RAM_SIZE=${NOTEBOOK_RAM_SIZE}\" | tee -a /root/.bashrc /etc/bash.bashrc /etc/bashrc \u003e /dev/null 2\u003e\u00261;sed -i '/NOTEBOOK_ACCELERATOR_MODE/d' /root/.bashrc /etc/bash.bashrc /etc/bashrc \u003e/dev/null 2\u003e\u00261;echo \"export NOTEBOOK_ACCELERATOR_MODE='${NOTEBOOK_ACCELERATOR_MODE}'\" | tee -a /root/.bashrc /etc/bash.bashrc /etc/bashrc \u003e /dev/null 2\u003e\u00261;sed -i '/source \\/etc\\/profile/d' /root/.bashrc \u003e/dev/null 2\u003e\u00261;sed -i '/sugon_motd/d' /root/.bashrc /etc/bash.bashrc /etc/bashrc \u003e/dev/null 2\u003e\u00261;[ -f /etc/bash.bashrc ] || [ -f /etc/bashrc ] || echo \"source  /etc/sugon_motd\" /root/.bashrc;echo \"source  /etc/sugon_motd\" | tee -a  /etc/bash.bashrc /etc/bashrc \u003e /dev/null 2\u003e\u00261;/usr/sbin/sshd -D"
+                        ],
+                        "env": [
+                            {
+                                "name": "TZ",
+                                "value": "CST-8"
+                            },
+                            {
+                                "name": "SCNET_USER_HOME",
+                                "value": "/work/home/scnuz0kitg"
+                            },
+                            {
+                                "name": "SCNET_TEAM_SHARE"
+                            },
+                            {
+                                "name": "SCNET_SHARING_CENTER",
+                                "value": "/work/SothisAI/sharingCenter"
+                            },
+                            {
+                                "name": "NOTEBOOK_ACCELERATOR_MEMORY",
+                                "value": "16GB"
+                            },
+                            {
+                                "name": "NOTEBOOK_CPU_NUM",
+                                "value": "7"
+                            },
+                            {
+                                "name": "NOTEBOOK_RAM_SIZE",
+                                "value": "60G"
+                            },
+                            {
+                                "name": "NOTEBOOK_ACCELERATOR_MODE",
+                                "value": "DCU ：异构加速卡1 16GB * 1"
+                            }
+                        ],
+                        "image": "image.ac.com:5000/dcu/admin/base/jupyterlab-pytorch:2.4.1-ubuntu22.04-dtk25.04-py3.10-devel",
+                        "imagePullPolicy": "IfNotPresent",
+                        "name": "container-0",
+                        "resources": {
+                            "limits": {
+                                "cpu": "7",
+                                "hygon.com/dcu": "1",
+                                "memory": "60Gi"
+                            },
+                            "requests": {
+                                "cpu": "7",
+                                "hygon.com/dcu": "1",
+                                "memory": "60Gi"
+                            }
+                        },
+                        "securityContext": {
+                            "runAsUser": 0
+                        },
+                        "terminationMessagePath": "/dev/termination-log",
+                        "terminationMessagePolicy": "File",
+                        "volumeMounts": [
+                            {
+                                "mountPath": "/root/private_data",
+                                "name": "home"
+                            },
+                            {
+                                "mountPath": "/work/home/scnuz0kitg",
+                                "name": "real-home"
+                            },
+                            {
+                                "mountPath": "/work/SothisAI",
+                                "name": "userdir0"
+                            },
+                            {
+                                "mountPath": "/dev/shm",
+                                "name": "dshm"
+                            },
+                            {
+                                "mountPath": "/etc/sugon_motd",
+                                "name": "sugon-motd"
+                            },
+                            {
+                                "mountPath": "/root/.ssh",
+                                "name": "nopasswd-login"
+                            },
+                            {
+                                "mountPath": "/opt/hyhal",
+                                "name": "dcu-dir"
+                            }
+                        ]
+                    }
+                ],
+                "dnsConfig": {
+                    "nameservers": [
+                        "8.8.8.8"
+                    ]
+                },
+                "dnsPolicy": "None",
+                "enableServiceLinks": true,
+                "nodeName": "10.20.1.51",
+                "nodeSelector": {
+                    "resourceGroup": "rgtest48a342b5"
+                },
+                "preemptionPolicy": "PreemptLowerPriority",
+                "priority": 0,
+                "restartPolicy": "Always",
+                "schedulerName": "default-scheduler",
+                "securityContext": {},
+                "serviceAccount": "default",
+                "serviceAccountName": "default",
+                "terminationGracePeriodSeconds": 30,
+                "tolerations": [
+                    {
+                        "effect": "NoExecute",
+                        "key": "node.kubernetes.io/not-ready",
+                        "operator": "Exists",
+                        "tolerationSeconds": 300
+                    },
+                    {
+                        "effect": "NoExecute",
+                        "key": "node.kubernetes.io/unreachable",
+                        "operator": "Exists",
+                        "tolerationSeconds": 300
+                    }
+                ],
+                "volumes": [
+                    {
+                        "hostPath": {
+                            "path": "/work/home/scnuz0kitg",
+                            "type": ""
+                        },
+                        "name": "home"
+                    },
+                    {
+                        "hostPath": {
+                            "path": "/work/home/scnuz0kitg",
+                            "type": ""
+                        },
+                        "name": "real-home"
+                    },
+                    {
+                        "hostPath": {
+                            "path": "/work/SothisAI",
+                            "type": ""
+                        },
+                        "name": "userdir0"
+                    },
+                    {
+                        "emptyDir": {
+                            "medium": "Memory"
+                        },
+                        "name": "dshm"
+                    },
+                    {
+                        "hostPath": {
+                            "path": "/work/SothisAI/containercloud/shell/sugon_motd",
+                            "type": "File"
+                        },
+                        "name": "sugon-motd"
+                    },
+                    {
+                        "hostPath": {
+                            "path": "/work/home/scnuz0kitg.ssh",
+                            "type": ""
+                        },
+                        "name": "nopasswd-login"
+                    },
+                    {
+                        "hostPath": {
+                            "path": "/opt/hyhal",
+                            "type": ""
+                        },
+                        "name": "dcu-dir"
+                    }
+                ]
+            },
+            "status": {
+                "conditions": [
+                    {
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-10-16T00:09:06Z",
+                        "status": "True",
+                        "type": "Initialized"
+                    },
+                    {
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-10-16T00:09:18Z",
+                        "status": "True",
+                        "type": "Ready"
+                    },
+                    {
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-10-16T00:09:18Z",
+                        "status": "True",
+                        "type": "ContainersReady"
+                    },
+                    {
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-10-16T00:09:06Z",
+                        "status": "True",
+                        "type": "PodScheduled"
+                    }
+                ],
+                "containerStatuses": [
+                    {
+                        "containerID": "containerd://cfc129903ce746c7d8c398b35e56f4f9be5652627b34370022ceda808baadf93",
+                        "image": "image.ac.com:5000/dcu/admin/base/jupyterlab-pytorch:2.4.1-ubuntu22.04-dtk25.04-py3.10-devel",
+                        "imageID": "image.ac.com:5000/dcu/admin/base/jupyterlab-pytorch@sha256:e85be8ef4422fc6bd4d6a28591bebb4f28b0b61ca5c7e7b47867755675aae7b7",
+                        "lastState": {},
+                        "name": "container-0",
+                        "ready": true,
+                        "restartCount": 0,
+                        "started": true,
+                        "state": {
+                            "running": {
+                                "startedAt": "2026-10-16T00:09:18Z"
+                            }
+                        }
+                    }
+                ],
+                "hostIP": "10.20.1.51",
+                "phase": "Running",
+                "podIP": "192.168.0.3",
+                "podIPs": [
+                    {
+                        "ip": "192.168.0.3"
+                    }
+                ],
+                "qosClass": "Guaranteed",
+                "startTime": "2026-10-16T00:09:06Z"
+            }
+        }
+    ],
+    "kind": "List",
+    "metadata": {
+        "resourceVersion": ""
+    }
+}

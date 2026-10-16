@@ -1,0 +1,27 @@
+{
+  "status": "NEW_DESIGN_ROUND_NOT_FROZEN",
+  "round": "wide-dispatch-round-20261012",
+  "created_utc": "2026-10-12T06:12:16.124465+00:00",
+  "formal_source_sha256": "55363c42e20443d10f9149dcfa4ae9ca79e28146dcd4e721db1bb4cfdd1b64a0",
+  "parent_round": "design-round-20261011",
+  "parent_candidate_sha256": "421258f87bd9b46d05bfad6c51b72f843cd5586d5c1485ee3549755f9b698144",
+  "candidate_source_sha256": "d429c2634b07251ef19c70bd63a21531747ac7d10024f625937c112065b77acc",
+  "design_basis": "Previous 421 round measured persistent dh09 N320 regression and N260 dynamic-first-call regression; exposed old holdout/auxiliary inputs are design evidence, never new fresh acceptance.",
+  "change": "Only host whole-wave selector narrows to aligned N%4==0 and (128<=N<=256 or N>=512); aligned 256<N<512 uses unchanged control dual-float4 kernel.",
+  "unchanged": "All device kernels, FP64 numerical guard, source order, stream forwarding and scalar/alignment fallback bodies remain byte-identical.",
+  "remote_route": "new-account runner only; ROUND-derived isolated experiment path",
+  "official_inputs": "immutable reference manifest checked before/after each call",
+  "screen": {
+    "rounds": 2,
+    "iterations": 200,
+    "order": "AB then BA; full official static inventory and complete correctness first",
+    "scope": "screen only; no copied old score is a new result"
+  },
+  "fresh_inputs": "Exposed previous-round 22 specifications are tuning only. Root will freeze the new source/protocol before generating the new 20-case independently seeded holdout; new holdout input SHA must not overlap any old input. No old raw logs, ZIP or acceptance-freeze is copied.",
+  "promotion": "Requires complete source-bound current-environment correctness/numerical/dynamic/offset/stream gates, new frozen 6-pair x200 public+fresh holdout, cold/dynamic supplementary evidence and full regression review. No tuning after holdout exposure.",
+  "regression_policy": "Record all cases and every pair; sustained material regression needs an explicit disposition supported by measured evidence and declared target, never by unknown hidden weights.",
+  "auxiliary_constraints": "Copied auxiliary tool requires a new holdout entry named dh01_n1027_isolated24773.bin and a new acceptance-freeze. It must contain new independent input bytes; tool build currently also reads that manifest.",
+  "award_goal": "No official hidden-score/rank evidence; no award or arbitrary-distribution guarantee",
+  "immutable_formal_zip_sha256": "d734c78107f853b40114f23fa92427ab3d9d9dfa10f71aa2d614d49427f9a640",
+  "cold_first_call_limit": "The unchanged N40 arithmetic path and larger candidate module may retain first-call overhead; no new performance improvement is claimed before separate cold/steady measurements."
+}

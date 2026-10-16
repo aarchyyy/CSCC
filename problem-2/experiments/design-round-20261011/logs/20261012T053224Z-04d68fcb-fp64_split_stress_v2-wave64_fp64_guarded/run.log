@@ -1,0 +1,37 @@
+** WARNING: connection is not using a post-quantum key exchange algorithm.
+** This session may be vulnerable to "store now, decrypt later" attacks.
+** The server may need to be upgraded. See https://openssh.com/pq.html
+COMMAND ["cmake", "-S", "/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/wave64_fp64_guarded/fp64_split_stress_v2-src", "-B", "/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/wave64_fp64_guarded/fp64_split_stress_v2-build"]
+-- System architecture is x86_64
+-- Configuring done (0.1s)
+-- Generating done (0.3s)
+-- Build files have been written to: /root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/wave64_fp64_guarded/fp64_split_stress_v2-build
+COMMAND ["cmake", "--build", "/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/wave64_fp64_guarded/fp64_split_stress_v2-build", "-j2"]
+[100%] Built target fp64_split_stress_v2
+EXTRA_RECEIPT {"source_sha256": "421258f87bd9b46d05bfad6c51b72f843cd5586d5c1485ee3549755f9b698144", "validator_sha256": "c3d7762dfbe22ca6bc5a0b7ac25fb82a3c7fa4b5cc48de6ccdde77a35c13419d", "binary_sha256": "b96728e5287876f76011def1016af1c37cec4f3620742e45958edc9bf905fb7a", "target": "fp64_split_stress_v2"}
+COMMAND ["timeout", "600", "/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/wave64_fp64_guarded/fp64_split_stress_v2-build/fp64_split_stress_v2"]
+FP64_STRESS_BEGIN cases=11 orders=forward,reverse same_allocations=1 nondefault_stream=1 dirty_C=NaN
+FP64_STRESS_CASE name=old_fp32_loss_2p25 order=0 M=17 K=33 N=257 row=13 degree=16387 expected_gate=1 finite=1 guards=1 max_error=0 tolerance=0.0011000000000000001 heavy_first=1 heavy_ref=1 pass=1
+FP64_STRESS_CASE name=old_fp32_partial_overflow order=0 M=17 K=33 N=777 row=13 degree=16387 expected_gate=1 finite=1 guards=1 max_error=0 tolerance=0.00103125 heavy_first=0 heavy_ref=0 pass=1
+FP64_STRESS_CASE name=fp64_loss_2p100 order=0 M=17 K=33 N=257 row=13 degree=16387 expected_gate=1 finite=1 guards=1 max_error=0 tolerance=0.0011000000000000001 heavy_first=1 heavy_ref=1 pass=1
+FP64_STRESS_CASE name=fp64_loss_tail_4097 order=0 M=17 K=33 N=777 row=16 degree=4097 expected_gate=1 finite=1 guards=1 max_error=0 tolerance=0.0011000000000000001 heavy_first=1 heavy_ref=1 pass=1
+FP64_STRESS_CASE name=large_normal_round_gate order=0 M=17 K=33 N=257 row=13 degree=4097 expected_gate=1 finite=1 guards=1 max_error=0 tolerance=104.85860000000001 heavy_first=1048576 heavy_ref=1048576 pass=1
+FP64_STRESS_CASE name=nondyadic_unsorted_repeat order=0 M=17 K=33 N=777 row=13 degree=4097 expected_gate=0 finite=1 guards=1 max_error=5.9604644775390625e-08 tolerance=0.0024709033012390138 heavy_first=-2.06352377 heavy_ref=-2.06352377 pass=1
+FP64_STRESS_CASE name=large_exact_double_product order=0 M=17 K=33 N=257 row=13 degree=16387 expected_gate=1 finite=1 guards=1 max_error=0 tolerance=0.0011000000000000001 heavy_first=1 heavy_ref=1 pass=1
+FP64_STRESS_CASE name=equal_cluster_guard_reject order=0 M=17 K=33 N=777 row=13 degree=4097 expected_gate=0 finite=1 guards=1 max_error=0 tolerance=0.00103125 heavy_first=-0.3125 heavy_ref=-0.3125 pass=1
+FP64_STRESS_CASE name=below_degree_guard order=0 M=17 K=33 N=257 row=16 degree=511 expected_gate=0 finite=1 guards=1 max_error=0 tolerance=0.00103125 heavy_first=0 heavy_ref=0 pass=1
+FP64_STRESS_CASE name=weight_subnormal_double_conversion order=0 M=17 K=33 N=257 row=13 degree=16387 expected_gate=0 finite=1 guards=1 max_error=0 tolerance=0.0010003906965255739 heavy_first=0.00390696526 heavy_ref=0.00390696526 pass=1
+FP64_STRESS_CASE name=dense_subnormal_double_conversion order=0 M=17 K=33 N=777 row=16 degree=16387 expected_gate=0 finite=1 guards=1 max_error=0 tolerance=0.0010003906965255739 heavy_first=0.00390696526 heavy_ref=0.00390696526 pass=1
+FP64_STRESS_CASE name=dense_subnormal_double_conversion order=1 M=17 K=33 N=777 row=16 degree=16387 expected_gate=0 finite=1 guards=1 max_error=0 tolerance=0.0010003906965255739 heavy_first=0.00390696526 heavy_ref=0.00390696526 pass=1
+FP64_STRESS_CASE name=weight_subnormal_double_conversion order=1 M=17 K=33 N=257 row=13 degree=16387 expected_gate=0 finite=1 guards=1 max_error=0 tolerance=0.0010003906965255739 heavy_first=0.00390696526 heavy_ref=0.00390696526 pass=1
+FP64_STRESS_CASE name=below_degree_guard order=1 M=17 K=33 N=257 row=16 degree=511 expected_gate=0 finite=1 guards=1 max_error=0 tolerance=0.00103125 heavy_first=0 heavy_ref=0 pass=1
+FP64_STRESS_CASE name=equal_cluster_guard_reject order=1 M=17 K=33 N=777 row=13 degree=4097 expected_gate=0 finite=1 guards=1 max_error=0 tolerance=0.00103125 heavy_first=-0.3125 heavy_ref=-0.3125 pass=1
+FP64_STRESS_CASE name=large_exact_double_product order=1 M=17 K=33 N=257 row=13 degree=16387 expected_gate=1 finite=1 guards=1 max_error=0 tolerance=0.0011000000000000001 heavy_first=1 heavy_ref=1 pass=1
+FP64_STRESS_CASE name=nondyadic_unsorted_repeat order=1 M=17 K=33 N=777 row=13 degree=4097 expected_gate=0 finite=1 guards=1 max_error=5.9604644775390625e-08 tolerance=0.0024709033012390138 heavy_first=-2.06352377 heavy_ref=-2.06352377 pass=1
+FP64_STRESS_CASE name=large_normal_round_gate order=1 M=17 K=33 N=257 row=13 degree=4097 expected_gate=1 finite=1 guards=1 max_error=0 tolerance=104.85860000000001 heavy_first=1048576 heavy_ref=1048576 pass=1
+FP64_STRESS_CASE name=fp64_loss_tail_4097 order=1 M=17 K=33 N=777 row=16 degree=4097 expected_gate=1 finite=1 guards=1 max_error=0 tolerance=0.0011000000000000001 heavy_first=1 heavy_ref=1 pass=1
+FP64_STRESS_CASE name=fp64_loss_2p100 order=1 M=17 K=33 N=257 row=13 degree=16387 expected_gate=1 finite=1 guards=1 max_error=0 tolerance=0.0011000000000000001 heavy_first=1 heavy_ref=1 pass=1
+FP64_STRESS_CASE name=old_fp32_partial_overflow order=1 M=17 K=33 N=777 row=13 degree=16387 expected_gate=1 finite=1 guards=1 max_error=0 tolerance=0.00103125 heavy_first=0 heavy_ref=0 pass=1
+FP64_STRESS_CASE name=old_fp32_loss_2p25 order=1 M=17 K=33 N=257 row=13 degree=16387 expected_gate=1 finite=1 guards=1 max_error=0 tolerance=0.0011000000000000001 heavy_first=1 heavy_ref=1 pass=1
+FP64_SPLIT_STRESS_PASS cases=11 orders=2
+EXTRA_PASS

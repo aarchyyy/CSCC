@@ -1,0 +1,1029 @@
+** WARNING: connection is not using a post-quantum key exchange algorithm.
+** This session may be vulnerable to "store now, decrypt later" attacks.
+** The server may need to be upgraded. See https://openssh.com/pq.html
+COMMAND ["cmake", "-S", "/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/current_control/probe_cold_call-src", "-B", "/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/current_control/probe_cold_call-build"]
+-- The CXX compiler identification is GNU 11.4.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+-- Found Threads: TRUE  
+-- System architecture is x86_64
+-- The HIP compiler identification is Clang 15.0.0
+-- Detecting HIP compiler ABI info
+-- Detecting HIP compiler ABI info - done
+-- Check for working HIP compiler: /opt/dtk/llvm/bin/clang++ - skipped
+-- Detecting HIP compile features
+-- Detecting HIP compile features - done
+-- Configuring done (5.4s)
+-- Generating done (0.1s)
+-- Build files have been written to: /root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/current_control/probe_cold_call-build
+COMMAND ["cmake", "--build", "/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/current_control/probe_cold_call-build", "-j2"]
+[ 66%] Building HIP object CMakeFiles/probe_cold_call.dir/solution_template.hip.o
+[ 66%] Building HIP object CMakeFiles/probe_cold_call.dir/probe_cold_call.hip.o
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/current_control/probe_cold_call-src/solution_template.hip:247:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/current_control/probe_cold_call-src/solution_template.hip:256:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/current_control/probe_cold_call-src/solution_template.hip:282:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/current_control/probe_cold_call-src/solution_template.hip:247:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/current_control/probe_cold_call-src/solution_template.hip:256:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/current_control/probe_cold_call-src/solution_template.hip:282:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/current_control/probe_cold_call-src/solution_template.hip:247:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/current_control/probe_cold_call-src/solution_template.hip:256:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/current_control/probe_cold_call-src/solution_template.hip:282:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/current_control/probe_cold_call-src/solution_template.hip:55:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/current_control/probe_cold_call-src/solution_template.hip:254:25: note: in instantiation of function template specialization '(anonymous namespace)::csr_coop_wide8<8>' requested here
+    hipLaunchKernelGGL((csr_coop_wide8<8>), grid, block, 0, stream,
+                        ^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/current_control/probe_cold_call-src/solution_template.hip:55:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/current_control/probe_cold_call-src/solution_template.hip:254:25: note: in instantiation of function template specialization '(anonymous namespace)::csr_coop_wide8<8>' requested here
+    hipLaunchKernelGGL((csr_coop_wide8<8>), grid, block, 0, stream,
+                        ^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/current_control/probe_cold_call-src/probe_cold_call.hip:86:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/current_control/probe_cold_call-src/solution_template.hip:55:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/current_control/probe_cold_call-src/solution_template.hip:254:25: note: in instantiation of function template specialization '(anonymous namespace)::csr_coop_wide8<8>' requested here
+    hipLaunchKernelGGL((csr_coop_wide8<8>), grid, block, 0, stream,
+                        ^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/current_control/probe_cold_call-src/probe_cold_call.hip:86:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/current_control/probe_cold_call-src/probe_cold_call.hip:86:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+4 warnings generated when compiling for gfx906.
+4 warnings generated when compiling for gfx926.
+4 warnings generated when compiling for gfx928.
+1 warning generated when compiling for gfx906.
+1 warning generated when compiling for gfx928.
+1 warning generated when compiling for gfx926.
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/current_control/probe_cold_call-src/solution_template.hip:247:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/current_control/probe_cold_call-src/solution_template.hip:256:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/current_control/probe_cold_call-src/solution_template.hip:282:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/current_control/probe_cold_call-src/solution_template.hip:55:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/current_control/probe_cold_call-src/solution_template.hip:254:25: note: in instantiation of function template specialization '(anonymous namespace)::csr_coop_wide8<8>' requested here
+    hipLaunchKernelGGL((csr_coop_wide8<8>), grid, block, 0, stream,
+                        ^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/current_control/probe_cold_call-src/probe_cold_call.hip:86:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+4 warnings generated when compiling for gfx936.
+1 warning generated when compiling for gfx936.
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/current_control/probe_cold_call-src/solution_template.hip:247:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/current_control/probe_cold_call-src/solution_template.hip:256:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/current_control/probe_cold_call-src/solution_template.hip:282:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/current_control/probe_cold_call-src/solution_template.hip:55:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/current_control/probe_cold_call-src/solution_template.hip:254:25: note: in instantiation of function template specialization '(anonymous namespace)::csr_coop_wide8<8>' requested here
+    hipLaunchKernelGGL((csr_coop_wide8<8>), grid, block, 0, stream,
+                        ^
+4 warnings generated when compiling for host.
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/current_control/probe_cold_call-src/probe_cold_call.hip:86:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+1 warning generated when compiling for host.
+[100%] Linking HIP executable probe_cold_call
+[100%] Built target probe_cold_call
+AUX_BUILD_RECEIPT {"version": "current_control", "target": "probe_cold_call", "source_sha256": "55363c42e20443d10f9149dcfa4ae9ca79e28146dcd4e721db1bb4cfdd1b64a0", "binary_sha256": "46e087ff28a3940a225f28310b8e8c9d9639bf86992cf7bbb14363163bcf2811", "validator_sha256": "7230b5e91ec9ad42f4c35e9cecec872920dd56ded3373cc31fe340c29fbba6a1", "stage3_sha256": "e9156bfffe730b79849f0a364e1d506e973415b3ec3484be5b19b8d3286c926a", "flags": "# CMAKE generated file: DO NOT EDIT!\n# Generated by \"Unix Makefiles\" Generator, CMake Version 3.26\n\n# compile HIP with /opt/dtk/llvm/bin/clang++\nHIP_DEFINES = -D__HIP_ROCclr__=1\n\nHIP_INCLUDES = -I/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/current_control/probe_cold_call-src\n\nHIP_FLAGS = -O3 -DNDEBUG -std=gnu++17 --offload-arch=gfx906 --offload-arch=gfx926 --offload-arch=gfx928 --offload-arch=gfx936 -mllvm -amdgpu-early-inline-all=true -mllvm -amdgpu-function-calls=false\n\n", "flags_sha256": "800d7cb416ae8bf28e4a03ab91c4328fc66515211ce72b048b188529c4049df7", "compile_flags_sha256": "a7265a150fa3a003191b16d6fb54604a3a80f489a541e89e09c1bec32c2fc73c"}
+COMMAND ["cmake", "-S", "/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/current_control/probe_dynamic_first-src", "-B", "/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/current_control/probe_dynamic_first-build"]
+-- The CXX compiler identification is GNU 11.4.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+-- Found Threads: TRUE  
+-- System architecture is x86_64
+-- The HIP compiler identification is Clang 15.0.0
+-- Detecting HIP compiler ABI info
+-- Detecting HIP compiler ABI info - done
+-- Check for working HIP compiler: /opt/dtk/llvm/bin/clang++ - skipped
+-- Detecting HIP compile features
+-- Detecting HIP compile features - done
+-- Configuring done (5.7s)
+-- Generating done (0.2s)
+-- Build files have been written to: /root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/current_control/probe_dynamic_first-build
+COMMAND ["cmake", "--build", "/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/current_control/probe_dynamic_first-build", "-j2"]
+[ 66%] Building HIP object CMakeFiles/probe_dynamic_first.dir/solution_template.hip.o
+[ 66%] Building HIP object CMakeFiles/probe_dynamic_first.dir/probe_dynamic_first.hip.o
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/current_control/probe_dynamic_first-src/solution_template.hip:247:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/current_control/probe_dynamic_first-src/solution_template.hip:256:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/current_control/probe_dynamic_first-src/solution_template.hip:282:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/current_control/probe_dynamic_first-src/solution_template.hip:247:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/current_control/probe_dynamic_first-src/solution_template.hip:256:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/current_control/probe_dynamic_first-src/solution_template.hip:282:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/current_control/probe_dynamic_first-src/solution_template.hip:247:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/current_control/probe_dynamic_first-src/solution_template.hip:256:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/current_control/probe_dynamic_first-src/solution_template.hip:282:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/current_control/probe_dynamic_first-src/solution_template.hip:55:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/current_control/probe_dynamic_first-src/solution_template.hip:254:25: note: in instantiation of function template specialization '(anonymous namespace)::csr_coop_wide8<8>' requested here
+    hipLaunchKernelGGL((csr_coop_wide8<8>), grid, block, 0, stream,
+                        ^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/current_control/probe_dynamic_first-src/solution_template.hip:55:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/current_control/probe_dynamic_first-src/solution_template.hip:254:25: note: in instantiation of function template specialization '(anonymous namespace)::csr_coop_wide8<8>' requested here
+    hipLaunchKernelGGL((csr_coop_wide8<8>), grid, block, 0, stream,
+                        ^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/current_control/probe_dynamic_first-src/solution_template.hip:55:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/current_control/probe_dynamic_first-src/solution_template.hip:254:25: note: in instantiation of function template specialization '(anonymous namespace)::csr_coop_wide8<8>' requested here
+    hipLaunchKernelGGL((csr_coop_wide8<8>), grid, block, 0, stream,
+                        ^
+4 warnings generated when compiling for gfx928.
+4 warnings generated when compiling for gfx906.
+4 warnings generated when compiling for gfx926.
+In file included from /root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/current_control/probe_dynamic_first-src/probe_dynamic_first.hip:4:
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/current_control/probe_dynamic_first-src/stage3_validate.hip:441:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/current_control/probe_dynamic_first-src/stage3_validate.hip:484:5: warning: void function is missing a return statement [-Wreturn-type]
+    }
+    ^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/current_control/probe_dynamic_first-src/stage3_validate.hip:506:5: warning: void function is missing a return statement [-Wreturn-type]
+    }
+    ^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/current_control/probe_dynamic_first-src/stage3_validate.hip:511:5: warning: void function is missing a return statement [-Wreturn-type]
+    }
+    ^
+In file included from /root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/current_control/probe_dynamic_first-src/probe_dynamic_first.hip:4:
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/current_control/probe_dynamic_first-src/stage3_validate.hip:441:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/current_control/probe_dynamic_first-src/stage3_validate.hip:544:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/current_control/probe_dynamic_first-src/stage3_validate.hip:558:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/current_control/probe_dynamic_first-src/stage3_validate.hip:484:5: warning: void function is missing a return statement [-Wreturn-type]
+    }
+    ^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/current_control/probe_dynamic_first-src/stage3_validate.hip:/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/current_control/probe_dynamic_first-src/stage3_validate.hip617::5061::5 :warning:  void function is missing a return statement [-Wreturn-type]warning: 
+void function is missing a return statement [-Wreturn-type]
+}    }
+
+^    ^
+
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/current_control/probe_dynamic_first-src/stage3_validate.hip:511:5: warning: void function is missing a return statement [-Wreturn-type]
+    }
+    ^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/current_control/probe_dynamic_first-src/stage3_validate.hip:544:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/current_control/probe_dynamic_first-src/stage3_validate.hip:558:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/current_control/probe_dynamic_first-src/stage3_validate.hip:617:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+In file included from /root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/current_control/probe_dynamic_first-src/probe_dynamic_first.hip:4:
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/current_control/probe_dynamic_first-src/stage3_validate.hip:441:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/current_control/probe_dynamic_first-src/stage3_validate.hip:656:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/current_control/probe_dynamic_first-src/stage3_validate.hip:484:5: warning: void function is missing a return statement [-Wreturn-type]
+    }
+    ^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/current_control/probe_dynamic_first-src/stage3_validate.hip:506:5: warning: void function is missing a return statement [-Wreturn-type]
+    }
+    ^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/current_control/probe_dynamic_first-src/stage3_validate.hip:511:5: warning: void function is missing a return statement [-Wreturn-type]
+    }
+    ^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/current_control/probe_dynamic_first-src/stage3_validate.hip:696:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/current_control/probe_dynamic_first-src/stage3_validate.hip:544:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/current_control/probe_dynamic_first-src/stage3_validate.hip:558:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/current_control/probe_dynamic_first-src/stage3_validate.hip:656:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/current_control/probe_dynamic_first-src/stage3_validate.hip:617:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/current_control/probe_dynamic_first-src/stage3_validate.hip:696:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/current_control/probe_dynamic_first-src/stage3_validate.hip:656:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/current_control/probe_dynamic_first-src/stage3_validate.hip:696:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/current_control/probe_dynamic_first-src/stage3_validate.hip:427:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/current_control/probe_dynamic_first-src/stage3_validate.hip:462:9: note: in instantiation of function template specialization '(anonymous namespace)::allocate_device<int>' requested here
+        allocate_device(rp, rp_capacity); allocate_device(ci, nnz_capacity);
+        ^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/current_control/probe_dynamic_first-src/stage3_validate.hip:427:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/current_control/probe_dynamic_first-src/stage3_validate.hip:463:9: note: in instantiation of function template specialization '(anonymous namespace)::allocate_device<float>' requested here
+        allocate_device(val, nnz_capacity); allocate_device(B_storage, B_capacity + B_offset);
+        ^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/current_control/probe_dynamic_first-src/stage3_validate.hip:427:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/current_control/probe_dynamic_first-src/stage3_validate.hip:465:73: note: in instantiation of function template specialization '(anonymous namespace)::allocate_device<unsigned int>' requested here
+        allocate_device(C_storage, C_capacity + 2 * kGuard + C_offset); allocate_device(delay_sink, 1);
+                                                                        ^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/current_control/probe_dynamic_first-src/stage3_validate.hip:430:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/current_control/probe_dynamic_first-src/stage3_validate.hip:466:9: note: in instantiation of function template specialization '(anonymous namespace)::allocate_pinned<int>' requested here
+        allocate_pinned(host_rp, rp_capacity); allocate_pinned(host_ci, nnz_capacity);
+        ^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/current_control/probe_dynamic_first-src/stage3_validate.hip:430:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/current_control/probe_dynamic_first-src/stage3_validate.hip:467:9: note: in instantiation of function template specialization '(anonymous namespace)::allocate_pinned<float>' requested here
+        allocate_pinned(host_val, nnz_capacity); allocate_pinned(host_B, B_capacity);
+        ^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/current_control/probe_dynamic_first-src/stage3_validate.hip:427:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/current_control/probe_dynamic_first-src/stage3_validate.hip:462:9: note: in instantiation of function template specialization '(anonymous namespace)::allocate_device<int>' requested here
+        allocate_device(rp, rp_capacity); allocate_device(ci, nnz_capacity);
+        ^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/current_control/probe_dynamic_first-src/stage3_validate.hip:427:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/current_control/probe_dynamic_first-src/stage3_validate.hip:463:9: note: in instantiation of function template specialization '(anonymous namespace)::allocate_device<float>' requested here
+        allocate_device(val, nnz_capacity); allocate_device(B_storage, B_capacity + B_offset);
+        ^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/current_control/probe_dynamic_first-src/stage3_validate.hip:427:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/current_control/probe_dynamic_first-src/stage3_validate.hip:465:73: note: in instantiation of function template specialization '(anonymous namespace)::allocate_device<unsigned int>' requested here
+        allocate_device(C_storage, C_capacity + 2 * kGuard + C_offset); allocate_device(delay_sink, 1);
+                                                                        ^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/current_control/probe_dynamic_first-src/stage3_validate.hip:430:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/current_control/probe_dynamic_first-src/stage3_validate.hip:466:9: note: in instantiation of function template specialization '(anonymous namespace)::allocate_pinned<int>' requested here
+        allocate_pinned(host_rp, rp_capacity); allocate_pinned(host_ci, nnz_capacity);
+        ^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/current_control/probe_dynamic_first-src/stage3_validate.hip:430:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/current_control/probe_dynamic_first-src/stage3_validate.hip:467:9: note: in instantiation of function template specialization '(anonymous namespace)::allocate_pinned<float>' requested here
+        allocate_pinned(host_val, nnz_capacity); allocate_pinned(host_B, B_capacity);
+        ^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/current_control/probe_dynamic_first-src/stage3_validate.hip:427:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/current_control/probe_dynamic_first-src/stage3_validate.hip:462:9: note: in instantiation of function template specialization '(anonymous namespace)::allocate_device<int>' requested here
+        allocate_device(rp, rp_capacity); allocate_device(ci, nnz_capacity);
+        ^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/current_control/probe_dynamic_first-src/stage3_validate.hip:427:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/current_control/probe_dynamic_first-src/stage3_validate.hip:463:9: note: in instantiation of function template specialization '(anonymous namespace)::allocate_device<float>' requested here
+        allocate_device(val, nnz_capacity); allocate_device(B_storage, B_capacity + B_offset);
+        ^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/current_control/probe_dynamic_first-src/stage3_validate.hip:427:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/current_control/probe_dynamic_first-src/stage3_validate.hip:465:73: note: in instantiation of function template specialization '(anonymous namespace)::allocate_device<unsigned int>' requested here
+        allocate_device(C_storage, C_capacity + 2 * kGuard + C_offset); allocate_device(delay_sink, 1);
+                                                                        ^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/current_control/probe_dynamic_first-src/stage3_validate.hip:430:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/current_control/probe_dynamic_first-src/stage3_validate.hip:466:9: note: in instantiation of function template specialization '(anonymous namespace)::allocate_pinned<int>' requested here
+        allocate_pinned(host_rp, rp_capacity); allocate_pinned(host_ci, nnz_capacity);
+        ^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/current_control/probe_dynamic_first-src/stage3_validate.hip:430:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/current_control/probe_dynamic_first-src/stage3_validate.hip:467:9: note: in instantiation of function template specialization '(anonymous namespace)::allocate_pinned<float>' requested here
+        allocate_pinned(host_val, nnz_capacity); allocate_pinned(host_B, B_capacity);
+        ^
+14 warnings generated when compiling for gfx926.
+14 warnings generated when compiling for gfx906.
+14 warnings generated when compiling for gfx928.
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/current_control/probe_dynamic_first-src/solution_template.hip:247:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/current_control/probe_dynamic_first-src/solution_template.hip:256:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/current_control/probe_dynamic_first-src/solution_template.hip:282:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/current_control/probe_dynamic_first-src/solution_template.hip:55:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/current_control/probe_dynamic_first-src/solution_template.hip:254:25: note: in instantiation of function template specialization '(anonymous namespace)::csr_coop_wide8<8>' requested here
+    hipLaunchKernelGGL((csr_coop_wide8<8>), grid, block, 0, stream,
+                        ^
+4 warnings generated when compiling for gfx936.
+In file included from /root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/current_control/probe_dynamic_first-src/probe_dynamic_first.hip:4:
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/current_control/probe_dynamic_first-src/stage3_validate.hip:441:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/current_control/probe_dynamic_first-src/stage3_validate.hip:484:5: warning: void function is missing a return statement [-Wreturn-type]
+    }
+    ^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/current_control/probe_dynamic_first-src/stage3_validate.hip:506:5: warning: void function is missing a return statement [-Wreturn-type]
+    }
+    ^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/current_control/probe_dynamic_first-src/stage3_validate.hip:511:5: warning: void function is missing a return statement [-Wreturn-type]
+    }
+    ^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/current_control/probe_dynamic_first-src/stage3_validate.hip:544:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/current_control/probe_dynamic_first-src/stage3_validate.hip:558:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/current_control/probe_dynamic_first-src/stage3_validate.hip:617:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/current_control/probe_dynamic_first-src/stage3_validate.hip:656:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/current_control/probe_dynamic_first-src/stage3_validate.hip:696:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/current_control/probe_dynamic_first-src/stage3_validate.hip:427:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/current_control/probe_dynamic_first-src/stage3_validate.hip:462:9: note: in instantiation of function template specialization '(anonymous namespace)::allocate_device<int>' requested here
+        allocate_device(rp, rp_capacity); allocate_device(ci, nnz_capacity);
+        ^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/current_control/probe_dynamic_first-src/stage3_validate.hip:427:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/current_control/probe_dynamic_first-src/stage3_validate.hip:463:9: note: in instantiation of function template specialization '(anonymous namespace)::allocate_device<float>' requested here
+        allocate_device(val, nnz_capacity); allocate_device(B_storage, B_capacity + B_offset);
+        ^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/current_control/probe_dynamic_first-src/stage3_validate.hip:427:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/current_control/probe_dynamic_first-src/stage3_validate.hip:465:73: note: in instantiation of function template specialization '(anonymous namespace)::allocate_device<unsigned int>' requested here
+        allocate_device(C_storage, C_capacity + 2 * kGuard + C_offset); allocate_device(delay_sink, 1);
+                                                                        ^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/current_control/probe_dynamic_first-src/stage3_validate.hip:430:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/current_control/probe_dynamic_first-src/stage3_validate.hip:466:9: note: in instantiation of function template specialization '(anonymous namespace)::allocate_pinned<int>' requested here
+        allocate_pinned(host_rp, rp_capacity); allocate_pinned(host_ci, nnz_capacity);
+        ^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/current_control/probe_dynamic_first-src/stage3_validate.hip:430:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/current_control/probe_dynamic_first-src/stage3_validate.hip:467:9: note: in instantiation of function template specialization '(anonymous namespace)::allocate_pinned<float>' requested here
+        allocate_pinned(host_val, nnz_capacity); allocate_pinned(host_B, B_capacity);
+        ^
+14 warnings generated when compiling for gfx936.
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/current_control/probe_dynamic_first-src/solution_template.hip:247:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/current_control/probe_dynamic_first-src/solution_template.hip:256:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/current_control/probe_dynamic_first-src/solution_template.hip:282:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/current_control/probe_dynamic_first-src/solution_template.hip:55:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/current_control/probe_dynamic_first-src/solution_template.hip:254:25: note: in instantiation of function template specialization '(anonymous namespace)::csr_coop_wide8<8>' requested here
+    hipLaunchKernelGGL((csr_coop_wide8<8>), grid, block, 0, stream,
+                        ^
+4 warnings generated when compiling for host.
+In file included from /root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/current_control/probe_dynamic_first-src/probe_dynamic_first.hip:4:
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/current_control/probe_dynamic_first-src/stage3_validate.hip:441:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/current_control/probe_dynamic_first-src/stage3_validate.hip:484:5: warning: void function is missing a return statement [-Wreturn-type]
+    }
+    ^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/current_control/probe_dynamic_first-src/stage3_validate.hip:506:5: warning: void function is missing a return statement [-Wreturn-type]
+    }
+    ^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/current_control/probe_dynamic_first-src/stage3_validate.hip:511:5: warning: void function is missing a return statement [-Wreturn-type]
+    }
+    ^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/current_control/probe_dynamic_first-src/stage3_validate.hip:544:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/current_control/probe_dynamic_first-src/stage3_validate.hip:558:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/current_control/probe_dynamic_first-src/stage3_validate.hip:617:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/current_control/probe_dynamic_first-src/stage3_validate.hip:656:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/current_control/probe_dynamic_first-src/stage3_validate.hip:696:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/current_control/probe_dynamic_first-src/stage3_validate.hip:427:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/current_control/probe_dynamic_first-src/stage3_validate.hip:462:9: note: in instantiation of function template specialization '(anonymous namespace)::allocate_device<int>' requested here
+        allocate_device(rp, rp_capacity); allocate_device(ci, nnz_capacity);
+        ^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/current_control/probe_dynamic_first-src/stage3_validate.hip:427:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/current_control/probe_dynamic_first-src/stage3_validate.hip:463:9: note: in instantiation of function template specialization '(anonymous namespace)::allocate_device<float>' requested here
+        allocate_device(val, nnz_capacity); allocate_device(B_storage, B_capacity + B_offset);
+        ^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/current_control/probe_dynamic_first-src/stage3_validate.hip:427:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/current_control/probe_dynamic_first-src/stage3_validate.hip:465:73: note: in instantiation of function template specialization '(anonymous namespace)::allocate_device<unsigned int>' requested here
+        allocate_device(C_storage, C_capacity + 2 * kGuard + C_offset); allocate_device(delay_sink, 1);
+                                                                        ^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/current_control/probe_dynamic_first-src/stage3_validate.hip:430:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/current_control/probe_dynamic_first-src/stage3_validate.hip:466:9: note: in instantiation of function template specialization '(anonymous namespace)::allocate_pinned<int>' requested here
+        allocate_pinned(host_rp, rp_capacity); allocate_pinned(host_ci, nnz_capacity);
+        ^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/current_control/probe_dynamic_first-src/stage3_validate.hip:430:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/current_control/probe_dynamic_first-src/stage3_validate.hip:467:9: note: in instantiation of function template specialization '(anonymous namespace)::allocate_pinned<float>' requested here
+        allocate_pinned(host_val, nnz_capacity); allocate_pinned(host_B, B_capacity);
+        ^
+14 warnings generated when compiling for host.
+[100%] Linking HIP executable probe_dynamic_first
+[100%] Built target probe_dynamic_first
+AUX_BUILD_RECEIPT {"version": "current_control", "target": "probe_dynamic_first", "source_sha256": "55363c42e20443d10f9149dcfa4ae9ca79e28146dcd4e721db1bb4cfdd1b64a0", "binary_sha256": "83c16081ece011cf5704e393b5e1c48f2734b00a448329a32b6b67f65fd0396b", "validator_sha256": "1b68c4c6485bd41fed9210438c17f297718d2e97ae17a7e58a2d8f3b97039089", "stage3_sha256": "e9156bfffe730b79849f0a364e1d506e973415b3ec3484be5b19b8d3286c926a", "flags": "# CMAKE generated file: DO NOT EDIT!\n# Generated by \"Unix Makefiles\" Generator, CMake Version 3.26\n\n# compile HIP with /opt/dtk/llvm/bin/clang++\nHIP_DEFINES = -D__HIP_ROCclr__=1\n\nHIP_INCLUDES = -I/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/current_control/probe_dynamic_first-src\n\nHIP_FLAGS = -O3 -DNDEBUG -std=gnu++17 --offload-arch=gfx906 --offload-arch=gfx926 --offload-arch=gfx928 --offload-arch=gfx936 -mllvm -amdgpu-early-inline-all=true -mllvm -amdgpu-function-calls=false\n\n", "flags_sha256": "57cd373ad981076cac397471495433b6900f96649473c368294a845d6048b0a3", "compile_flags_sha256": "a7265a150fa3a003191b16d6fb54604a3a80f489a541e89e09c1bec32c2fc73c"}
+COMMAND ["cmake", "-S", "/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/wave64_fp64_guarded/probe_cold_call-src", "-B", "/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/wave64_fp64_guarded/probe_cold_call-build"]
+-- The CXX compiler identification is GNU 11.4.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+-- Found Threads: TRUE  
+-- System architecture is x86_64
+-- The HIP compiler identification is Clang 15.0.0
+-- Detecting HIP compiler ABI info
+-- Detecting HIP compiler ABI info - done
+-- Check for working HIP compiler: /opt/dtk/llvm/bin/clang++ - skipped
+-- Detecting HIP compile features
+-- Detecting HIP compile features - done
+-- Configuring done (5.4s)
+-- Generating done (0.1s)
+-- Build files have been written to: /root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/wave64_fp64_guarded/probe_cold_call-build
+COMMAND ["cmake", "--build", "/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/wave64_fp64_guarded/probe_cold_call-build", "-j2"]
+[ 66%] Building HIP object CMakeFiles/probe_cold_call.dir/solution_template.hip.o
+[ 66%] Building HIP object CMakeFiles/probe_cold_call.dir/probe_cold_call.hip.o
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/wave64_fp64_guarded/probe_cold_call-src/solution_template.hip:53:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/wave64_fp64_guarded/probe_cold_call-src/solution_template.hip:53:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/wave64_fp64_guarded/probe_cold_call-src/solution_template.hip:53:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/wave64_fp64_guarded/probe_cold_call-src/solution_template.hip:547:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/wave64_fp64_guarded/probe_cold_call-src/solution_template.hip:556:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/wave64_fp64_guarded/probe_cold_call-src/solution_template.hip:597:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/wave64_fp64_guarded/probe_cold_call-src/solution_template.hip:547:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/wave64_fp64_guarded/probe_cold_call-src/solution_template.hip:556:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/wave64_fp64_guarded/probe_cold_call-src/solution_template.hip:547:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/wave64_fp64_guarded/probe_cold_call-src/solution_template.hip:597:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/wave64_fp64_guarded/probe_cold_call-src/solution_template.hip:556:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/wave64_fp64_guarded/probe_cold_call-src/solution_template.hip:597:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/wave64_fp64_guarded/probe_cold_call-src/probe_cold_call.hip:86:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/wave64_fp64_guarded/probe_cold_call-src/probe_cold_call.hip:86:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/wave64_fp64_guarded/probe_cold_call-src/probe_cold_call.hip:86:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+1 warning generated when compiling for gfx926.
+1 warning generated when compiling for gfx928.
+1 warning generated when compiling for gfx906.
+4 warnings generated when compiling for gfx906.
+4 warnings generated when compiling for gfx926.
+4 warnings generated when compiling for gfx928.
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/wave64_fp64_guarded/probe_cold_call-src/probe_cold_call.hip:86:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/wave64_fp64_guarded/probe_cold_call-src/solution_template.hip:53:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/wave64_fp64_guarded/probe_cold_call-src/solution_template.hip:547:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/wave64_fp64_guarded/probe_cold_call-src/solution_template.hip:556:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/wave64_fp64_guarded/probe_cold_call-src/solution_template.hip:597:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+1 warning generated when compiling for gfx936.
+4 warnings generated when compiling for gfx936.
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/wave64_fp64_guarded/probe_cold_call-src/probe_cold_call.hip:86:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/wave64_fp64_guarded/probe_cold_call-src/solution_template.hip:53:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/wave64_fp64_guarded/probe_cold_call-src/solution_template.hip:547:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/wave64_fp64_guarded/probe_cold_call-src/solution_template.hip:556:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/wave64_fp64_guarded/probe_cold_call-src/solution_template.hip:597:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+4 warnings generated when compiling for host.
+1 warning generated when compiling for host.
+[100%] Linking HIP executable probe_cold_call
+[100%] Built target probe_cold_call
+AUX_BUILD_RECEIPT {"version": "wave64_fp64_guarded", "target": "probe_cold_call", "source_sha256": "421258f87bd9b46d05bfad6c51b72f843cd5586d5c1485ee3549755f9b698144", "binary_sha256": "f85381fa63283234669db61a43133f6f0d8726fc58df95cd7d12623379c41b21", "validator_sha256": "7230b5e91ec9ad42f4c35e9cecec872920dd56ded3373cc31fe340c29fbba6a1", "stage3_sha256": "e9156bfffe730b79849f0a364e1d506e973415b3ec3484be5b19b8d3286c926a", "flags": "# CMAKE generated file: DO NOT EDIT!\n# Generated by \"Unix Makefiles\" Generator, CMake Version 3.26\n\n# compile HIP with /opt/dtk/llvm/bin/clang++\nHIP_DEFINES = -D__HIP_ROCclr__=1\n\nHIP_INCLUDES = -I/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/wave64_fp64_guarded/probe_cold_call-src\n\nHIP_FLAGS = -O3 -DNDEBUG -std=gnu++17 --offload-arch=gfx906 --offload-arch=gfx926 --offload-arch=gfx928 --offload-arch=gfx936 -mllvm -amdgpu-early-inline-all=true -mllvm -amdgpu-function-calls=false\n\n", "flags_sha256": "9f2d68652f13b7d367469a6daa7d3005ef4386ecfd174cff23837572153791d1", "compile_flags_sha256": "a7265a150fa3a003191b16d6fb54604a3a80f489a541e89e09c1bec32c2fc73c"}
+COMMAND ["cmake", "-S", "/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/wave64_fp64_guarded/probe_dynamic_first-src", "-B", "/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/wave64_fp64_guarded/probe_dynamic_first-build"]
+-- The CXX compiler identification is GNU 11.4.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+-- Found Threads: TRUE  
+-- System architecture is x86_64
+-- The HIP compiler identification is Clang 15.0.0
+-- Detecting HIP compiler ABI info
+-- Detecting HIP compiler ABI info - done
+-- Check for working HIP compiler: /opt/dtk/llvm/bin/clang++ - skipped
+-- Detecting HIP compile features
+-- Detecting HIP compile features - done
+-- Configuring done (5.4s)
+-- Generating done (0.1s)
+-- Build files have been written to: /root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/wave64_fp64_guarded/probe_dynamic_first-build
+COMMAND ["cmake", "--build", "/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/wave64_fp64_guarded/probe_dynamic_first-build", "-j2"]
+[ 66%] Building HIP object CMakeFiles/probe_dynamic_first.dir/solution_template.hip.o
+[ 66%] Building HIP object CMakeFiles/probe_dynamic_first.dir/probe_dynamic_first.hip.o
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/wave64_fp64_guarded/probe_dynamic_first-src/solution_template.hip:53:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/wave64_fp64_guarded/probe_dynamic_first-src/solution_template.hip:53:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/wave64_fp64_guarded/probe_dynamic_first-src/solution_template.hip:547:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/wave64_fp64_guarded/probe_dynamic_first-src/solution_template.hip:556:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/wave64_fp64_guarded/probe_dynamic_first-src/solution_template.hip:597:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/wave64_fp64_guarded/probe_dynamic_first-src/solution_template.hip:547:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/wave64_fp64_guarded/probe_dynamic_first-src/solution_template.hip/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/wave64_fp64_guarded/probe_dynamic_first-src/solution_template.hip:556:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+:53:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/wave64_fp64_guarded/probe_dynamic_first-src/solution_template.hip:597:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/wave64_fp64_guarded/probe_dynamic_first-src/solution_template.hip:547:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/wave64_fp64_guarded/probe_dynamic_first-src/solution_template.hip:556:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/wave64_fp64_guarded/probe_dynamic_first-src/solution_template.hip:597:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+In file included from /root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/wave64_fp64_guarded/probe_dynamic_first-src/probe_dynamic_first.hip:4:
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/wave64_fp64_guarded/probe_dynamic_first-src/stage3_validate.hip:441:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/wave64_fp64_guarded/probe_dynamic_first-src/stage3_validate.hip:484:5: warning: void function is missing a return statement [-Wreturn-type]
+    }
+    ^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/wave64_fp64_guarded/probe_dynamic_first-src/stage3_validate.hip:506:5: warning: void function is missing a return statement [-Wreturn-type]
+    }
+    ^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/wave64_fp64_guarded/probe_dynamic_first-src/stage3_validate.hip:511:5: warning: void function is missing a return statement [-Wreturn-type]
+    }
+    ^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/wave64_fp64_guarded/probe_dynamic_first-src/stage3_validate.hip:544:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/wave64_fp64_guarded/probe_dynamic_first-src/stage3_validate.hip:558:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/wave64_fp64_guarded/probe_dynamic_first-src/stage3_validate.hip:617:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+In file included from /root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/wave64_fp64_guarded/probe_dynamic_first-src/probe_dynamic_first.hip:4:
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/wave64_fp64_guarded/probe_dynamic_first-src/stage3_validate.hip:441:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/wave64_fp64_guarded/probe_dynamic_first-src/stage3_validate.hip:656:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/wave64_fp64_guarded/probe_dynamic_first-src/stage3_validate.hip/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/wave64_fp64_guarded/probe_dynamic_first-src/stage3_validate.hip:696:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+:484:5: warning: void function is missing a return statement [-Wreturn-type]
+    }
+    ^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/wave64_fp64_guarded/probe_dynamic_first-src/stage3_validate.hip:506:5: warning: void function is missing a return statement [-Wreturn-type]
+    }
+    ^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/wave64_fp64_guarded/probe_dynamic_first-src/stage3_validate.hip:511:5: warning: void function is missing a return statement [-Wreturn-type]
+    }
+    ^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/wave64_fp64_guarded/probe_dynamic_first-src/stage3_validate.hip:544:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/wave64_fp64_guarded/probe_dynamic_first-src/stage3_validate.hip:558:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/wave64_fp64_guarded/probe_dynamic_first-src/stage3_validate.hip:617:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+In file included from /root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/wave64_fp64_guarded/probe_dynamic_first-src/probe_dynamic_first.hip:4:
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/wave64_fp64_guarded/probe_dynamic_first-src/stage3_validate.hip:441:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/wave64_fp64_guarded/probe_dynamic_first-src/stage3_validate.hip:484:5: warning: void function is missing a return statement [-Wreturn-type]
+    }
+    ^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/wave64_fp64_guarded/probe_dynamic_first-src/stage3_validate.hip:506:5: warning: void function is missing a return statement [-Wreturn-type]
+    }
+    ^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/wave64_fp64_guarded/probe_dynamic_first-src/stage3_validate.hip:511:5: warning: void function is missing a return statement [-Wreturn-type]
+    }
+    ^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/wave64_fp64_guarded/probe_dynamic_first-src/stage3_validate.hip:544:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/wave64_fp64_guarded/probe_dynamic_first-src/stage3_validate.hip:558:1:/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/wave64_fp64_guarded/probe_dynamic_first-src/stage3_validate.hip:656:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+ warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/wave64_fp64_guarded/probe_dynamic_first-src/stage3_validate.hip:696:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/wave64_fp64_guarded/probe_dynamic_first-src/stage3_validate.hip:617:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/wave64_fp64_guarded/probe_dynamic_first-src/stage3_validate.hip:656:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/wave64_fp64_guarded/probe_dynamic_first-src/stage3_validate.hip:696:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+4 warnings generated when compiling for gfx926.
+4 warnings generated when compiling for gfx906.
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/wave64_fp64_guarded/probe_dynamic_first-src/stage3_validate.hip:427:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/wave64_fp64_guarded/probe_dynamic_first-src/stage3_validate.hip:462:9: note: in instantiation of function template specialization '(anonymous namespace)::allocate_device<int>' requested here
+        allocate_device(rp, rp_capacity); allocate_device(ci, nnz_capacity);
+        ^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/wave64_fp64_guarded/probe_dynamic_first-src/stage3_validate.hip:427:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/wave64_fp64_guarded/probe_dynamic_first-src/stage3_validate.hip:463:9: note: in instantiation of function template specialization '(anonymous namespace)::allocate_device<float>' requested here
+        allocate_device(val, nnz_capacity); allocate_device(B_storage, B_capacity + B_offset);
+        ^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/wave64_fp64_guarded/probe_dynamic_first-src/stage3_validate.hip:427:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/wave64_fp64_guarded/probe_dynamic_first-src/stage3_validate.hip:465:73: note: in instantiation of function template specialization '(anonymous namespace)::allocate_device<unsigned int>' requested here
+        allocate_device(C_storage, C_capacity + 2 * kGuard + C_offset); allocate_device(delay_sink, 1);
+                                                                        ^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/wave64_fp64_guarded/probe_dynamic_first-src/stage3_validate.hip:430:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/wave64_fp64_guarded/probe_dynamic_first-src/stage3_validate.hip:466:9: note: in instantiation of function template specialization '(anonymous namespace)::allocate_pinned<int>' requested here
+        allocate_pinned(host_rp, rp_capacity); allocate_pinned(host_ci, nnz_capacity);
+        ^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/wave64_fp64_guarded/probe_dynamic_first-src/stage3_validate.hip:430:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/wave64_fp64_guarded/probe_dynamic_first-src/stage3_validate.hip:467:9: note: in instantiation of function template specialization '(anonymous namespace)::allocate_pinned<float>' requested here
+        allocate_pinned(host_val, nnz_capacity); allocate_pinned(host_B, B_capacity);
+        ^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/wave64_fp64_guarded/probe_dynamic_first-src/stage3_validate.hip:427:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/wave64_fp64_guarded/probe_dynamic_first-src/stage3_validate.hip:462:9: note: in instantiation of function template specialization '(anonymous namespace)::allocate_device<int>' requested here
+        allocate_device(rp, rp_capacity); allocate_device(ci, nnz_capacity);
+        ^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/wave64_fp64_guarded/probe_dynamic_first-src/stage3_validate.hip:427:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/wave64_fp64_guarded/probe_dynamic_first-src/stage3_validate.hip:463:9: note: in instantiation of function template specialization '(anonymous namespace)::allocate_device<float>' requested here
+        allocate_device(val, nnz_capacity); allocate_device(B_storage, B_capacity + B_offset);
+        ^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/wave64_fp64_guarded/probe_dynamic_first-src/stage3_validate.hip:427:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/wave64_fp64_guarded/probe_dynamic_first-src/stage3_validate.hip:465:73: note: in instantiation of function template specialization '(anonymous namespace)::allocate_device<unsigned int>' requested here
+        allocate_device(C_storage, C_capacity + 2 * kGuard + C_offset); allocate_device(delay_sink, 1);
+                                                                        ^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/wave64_fp64_guarded/probe_dynamic_first-src/stage3_validate.hip:430:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/wave64_fp64_guarded/probe_dynamic_first-src/stage3_validate.hip:466:9: note: in instantiation of function template specialization '(anonymous namespace)::allocate_pinned<int>' requested here
+        allocate_pinned(host_rp, rp_capacity); allocate_pinned(host_ci, nnz_capacity);
+        ^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/wave64_fp64_guarded/probe_dynamic_first-src/stage3_validate.hip:430:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/wave64_fp64_guarded/probe_dynamic_first-src/stage3_validate.hip:467:9: note: in instantiation of function template specialization '(anonymous namespace)::allocate_pinned<float>' requested here
+        allocate_pinned(host_val, nnz_capacity); allocate_pinned(host_B, B_capacity);
+        ^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/wave64_fp64_guarded/probe_dynamic_first-src/stage3_validate.hip:427:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/wave64_fp64_guarded/probe_dynamic_first-src/stage3_validate.hip:462:9: note: in instantiation of function template specialization '(anonymous namespace)::allocate_device<int>' requested here
+        allocate_device(rp, rp_capacity); allocate_device(ci, nnz_capacity);
+        ^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/wave64_fp64_guarded/probe_dynamic_first-src/stage3_validate.hip:427:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/wave64_fp64_guarded/probe_dynamic_first-src/stage3_validate.hip:463:9: note: in instantiation of function template specialization '(anonymous namespace)::allocate_device<float>' requested here
+        allocate_device(val, nnz_capacity); allocate_device(B_storage, B_capacity + B_offset);
+        ^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/wave64_fp64_guarded/probe_dynamic_first-src/stage3_validate.hip:427:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/wave64_fp64_guarded/probe_dynamic_first-src/stage3_validate.hip:465:73: note: in instantiation of function template specialization '(anonymous namespace)::allocate_device<unsigned int>' requested here
+        allocate_device(C_storage, C_capacity + 2 * kGuard + C_offset); allocate_device(delay_sink, 1);
+                                                                        ^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/wave64_fp64_guarded/probe_dynamic_first-src/stage3_validate.hip:430:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/wave64_fp64_guarded/probe_dynamic_first-src/stage3_validate.hip:466:9: note: in instantiation of function template specialization '(anonymous namespace)::allocate_pinned<int>' requested here
+        allocate_pinned(host_rp, rp_capacity); allocate_pinned(host_ci, nnz_capacity);
+        ^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/wave64_fp64_guarded/probe_dynamic_first-src/stage3_validate.hip:430:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/wave64_fp64_guarded/probe_dynamic_first-src/stage3_validate.hip:467:9: note: in instantiation of function template specialization '(anonymous namespace)::allocate_pinned<float>' requested here
+        allocate_pinned(host_val, nnz_capacity); allocate_pinned(host_B, B_capacity);
+        ^
+14 warnings generated when compiling for gfx906.
+14 warnings generated when compiling for gfx926.
+14 warnings generated when compiling for gfx928.
+4 warnings generated when compiling for gfx928.
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/wave64_fp64_guarded/probe_dynamic_first-src/solution_template.hip:53:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/wave64_fp64_guarded/probe_dynamic_first-src/solution_template.hip:547:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/wave64_fp64_guarded/probe_dynamic_first-src/solution_template.hip:556:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/wave64_fp64_guarded/probe_dynamic_first-src/solution_template.hip:597:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+In file included from /root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/wave64_fp64_guarded/probe_dynamic_first-src/probe_dynamic_first.hip:4:
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/wave64_fp64_guarded/probe_dynamic_first-src/stage3_validate.hip:441:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/wave64_fp64_guarded/probe_dynamic_first-src/stage3_validate.hip:484:5: warning: void function is missing a return statement [-Wreturn-type]
+    }
+    ^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/wave64_fp64_guarded/probe_dynamic_first-src/stage3_validate.hip:506:5: warning: void function is missing a return statement [-Wreturn-type]
+    }
+    ^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/wave64_fp64_guarded/probe_dynamic_first-src/stage3_validate.hip:511:5: warning: void function is missing a return statement [-Wreturn-type]
+    }
+    ^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/wave64_fp64_guarded/probe_dynamic_first-src/stage3_validate.hip:544:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/wave64_fp64_guarded/probe_dynamic_first-src/stage3_validate.hip:558:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/wave64_fp64_guarded/probe_dynamic_first-src/stage3_validate.hip:617:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/wave64_fp64_guarded/probe_dynamic_first-src/stage3_validate.hip:656:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/wave64_fp64_guarded/probe_dynamic_first-src/stage3_validate.hip:696:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+4 warnings generated when compiling for gfx936.
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/wave64_fp64_guarded/probe_dynamic_first-src/stage3_validate.hip:427:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/wave64_fp64_guarded/probe_dynamic_first-src/stage3_validate.hip:462:9: note: in instantiation of function template specialization '(anonymous namespace)::allocate_device<int>' requested here
+        allocate_device(rp, rp_capacity); allocate_device(ci, nnz_capacity);
+        ^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/wave64_fp64_guarded/probe_dynamic_first-src/stage3_validate.hip:427:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/wave64_fp64_guarded/probe_dynamic_first-src/stage3_validate.hip:463:9: note: in instantiation of function template specialization '(anonymous namespace)::allocate_device<float>' requested here
+        allocate_device(val, nnz_capacity); allocate_device(B_storage, B_capacity + B_offset);
+        ^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/wave64_fp64_guarded/probe_dynamic_first-src/stage3_validate.hip:427:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/wave64_fp64_guarded/probe_dynamic_first-src/stage3_validate.hip:465:73: note: in instantiation of function template specialization '(anonymous namespace)::allocate_device<unsigned int>' requested here
+        allocate_device(C_storage, C_capacity + 2 * kGuard + C_offset); allocate_device(delay_sink, 1);
+                                                                        ^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/wave64_fp64_guarded/probe_dynamic_first-src/stage3_validate.hip:430:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/wave64_fp64_guarded/probe_dynamic_first-src/stage3_validate.hip:466:9: note: in instantiation of function template specialization '(anonymous namespace)::allocate_pinned<int>' requested here
+        allocate_pinned(host_rp, rp_capacity); allocate_pinned(host_ci, nnz_capacity);
+        ^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/wave64_fp64_guarded/probe_dynamic_first-src/stage3_validate.hip:430:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/wave64_fp64_guarded/probe_dynamic_first-src/stage3_validate.hip:467:9: note: in instantiation of function template specialization '(anonymous namespace)::allocate_pinned<float>' requested here
+        allocate_pinned(host_val, nnz_capacity); allocate_pinned(host_B, B_capacity);
+        ^
+14 warnings generated when compiling for gfx936.
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/wave64_fp64_guarded/probe_dynamic_first-src/solution_template.hip:53:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/wave64_fp64_guarded/probe_dynamic_first-src/solution_template.hip:547:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/wave64_fp64_guarded/probe_dynamic_first-src/solution_template.hip:556:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/wave64_fp64_guarded/probe_dynamic_first-src/solution_template.hip:597:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+4 warnings generated when compiling for host.
+In file included from /root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/wave64_fp64_guarded/probe_dynamic_first-src/probe_dynamic_first.hip:4:
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/wave64_fp64_guarded/probe_dynamic_first-src/stage3_validate.hip:441:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/wave64_fp64_guarded/probe_dynamic_first-src/stage3_validate.hip:484:5: warning: void function is missing a return statement [-Wreturn-type]
+    }
+    ^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/wave64_fp64_guarded/probe_dynamic_first-src/stage3_validate.hip:506:5: warning: void function is missing a return statement [-Wreturn-type]
+    }
+    ^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/wave64_fp64_guarded/probe_dynamic_first-src/stage3_validate.hip:511:5: warning: void function is missing a return statement [-Wreturn-type]
+    }
+    ^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/wave64_fp64_guarded/probe_dynamic_first-src/stage3_validate.hip:544:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/wave64_fp64_guarded/probe_dynamic_first-src/stage3_validate.hip:558:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/wave64_fp64_guarded/probe_dynamic_first-src/stage3_validate.hip:617:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/wave64_fp64_guarded/probe_dynamic_first-src/stage3_validate.hip:656:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/wave64_fp64_guarded/probe_dynamic_first-src/stage3_validate.hip:696:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/wave64_fp64_guarded/probe_dynamic_first-src/stage3_validate.hip:427:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/wave64_fp64_guarded/probe_dynamic_first-src/stage3_validate.hip:462:9: note: in instantiation of function template specialization '(anonymous namespace)::allocate_device<int>' requested here
+        allocate_device(rp, rp_capacity); allocate_device(ci, nnz_capacity);
+        ^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/wave64_fp64_guarded/probe_dynamic_first-src/stage3_validate.hip:427:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/wave64_fp64_guarded/probe_dynamic_first-src/stage3_validate.hip:463:9: note: in instantiation of function template specialization '(anonymous namespace)::allocate_device<float>' requested here
+        allocate_device(val, nnz_capacity); allocate_device(B_storage, B_capacity + B_offset);
+        ^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/wave64_fp64_guarded/probe_dynamic_first-src/stage3_validate.hip:427:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/wave64_fp64_guarded/probe_dynamic_first-src/stage3_validate.hip:465:73: note: in instantiation of function template specialization '(anonymous namespace)::allocate_device<unsigned int>' requested here
+        allocate_device(C_storage, C_capacity + 2 * kGuard + C_offset); allocate_device(delay_sink, 1);
+                                                                        ^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/wave64_fp64_guarded/probe_dynamic_first-src/stage3_validate.hip:430:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/wave64_fp64_guarded/probe_dynamic_first-src/stage3_validate.hip:466:9: note: in instantiation of function template specialization '(anonymous namespace)::allocate_pinned<int>' requested here
+        allocate_pinned(host_rp, rp_capacity); allocate_pinned(host_ci, nnz_capacity);
+        ^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/wave64_fp64_guarded/probe_dynamic_first-src/stage3_validate.hip:430:1: warning: void function is missing a return statement [-Wreturn-type]
+}
+^
+/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/wave64_fp64_guarded/probe_dynamic_first-src/stage3_validate.hip:467:9: note: in instantiation of function template specialization '(anonymous namespace)::allocate_pinned<float>' requested here
+        allocate_pinned(host_val, nnz_capacity); allocate_pinned(host_B, B_capacity);
+        ^
+14 warnings generated when compiling for host.
+[100%] Linking HIP executable probe_dynamic_first
+[100%] Built target probe_dynamic_first
+AUX_BUILD_RECEIPT {"version": "wave64_fp64_guarded", "target": "probe_dynamic_first", "source_sha256": "421258f87bd9b46d05bfad6c51b72f843cd5586d5c1485ee3549755f9b698144", "binary_sha256": "04d0cf64dab23fba47fb227b43ec9b57f30b866779850606569dc66e82ea1bfc", "validator_sha256": "1b68c4c6485bd41fed9210438c17f297718d2e97ae17a7e58a2d8f3b97039089", "stage3_sha256": "e9156bfffe730b79849f0a364e1d506e973415b3ec3484be5b19b8d3286c926a", "flags": "# CMAKE generated file: DO NOT EDIT!\n# Generated by \"Unix Makefiles\" Generator, CMake Version 3.26\n\n# compile HIP with /opt/dtk/llvm/bin/clang++\nHIP_DEFINES = -D__HIP_ROCclr__=1\n\nHIP_INCLUDES = -I/root/private_data/p2-workspace-20261008/experiments/design-round-20261011/versions/wave64_fp64_guarded/probe_dynamic_first-src\n\nHIP_FLAGS = -O3 -DNDEBUG -std=gnu++17 --offload-arch=gfx906 --offload-arch=gfx926 --offload-arch=gfx928 --offload-arch=gfx936 -mllvm -amdgpu-early-inline-all=true -mllvm -amdgpu-function-calls=false\n\n", "flags_sha256": "ed39d27d0796c683f8929b9b41a0a4a8cc5e0271ecd62610ad4bcb975c7a01b6", "compile_flags_sha256": "a7265a150fa3a003191b16d6fb54604a3a80f489a541e89e09c1bec32c2fc73c"}
+AUX_POSTCHECK {"mode": "build", "freeze_sha256": "cd31af0aac12907e0a4dbed5eb3bb65a6a56d08f85eee2d717ac01f631d21948", "reference_manifest_sha256": "74343d6ac3667bc76b2c5d1dc6196b5a9f534a76e82a575cb7342709c3129fed", "receipts": [{"version": "current_control", "target": "probe_cold_call", "source_sha256": "55363c42e20443d10f9149dcfa4ae9ca79e28146dcd4e721db1bb4cfdd1b64a0", "binary_sha256": "46e087ff28a3940a225f28310b8e8c9d9639bf86992cf7bbb14363163bcf2811", "validator_sha256": "7230b5e91ec9ad42f4c35e9cecec872920dd56ded3373cc31fe340c29fbba6a1", "stage3_sha256": "e9156bfffe730b79849f0a364e1d506e973415b3ec3484be5b19b8d3286c926a", "flags_sha256": "800d7cb416ae8bf28e4a03ab91c4328fc66515211ce72b048b188529c4049df7"}, {"version": "current_control", "target": "probe_dynamic_first", "source_sha256": "55363c42e20443d10f9149dcfa4ae9ca79e28146dcd4e721db1bb4cfdd1b64a0", "binary_sha256": "83c16081ece011cf5704e393b5e1c48f2734b00a448329a32b6b67f65fd0396b", "validator_sha256": "1b68c4c6485bd41fed9210438c17f297718d2e97ae17a7e58a2d8f3b97039089", "stage3_sha256": "e9156bfffe730b79849f0a364e1d506e973415b3ec3484be5b19b8d3286c926a", "flags_sha256": "57cd373ad981076cac397471495433b6900f96649473c368294a845d6048b0a3"}, {"version": "wave64_fp64_guarded", "target": "probe_cold_call", "source_sha256": "421258f87bd9b46d05bfad6c51b72f843cd5586d5c1485ee3549755f9b698144", "binary_sha256": "f85381fa63283234669db61a43133f6f0d8726fc58df95cd7d12623379c41b21", "validator_sha256": "7230b5e91ec9ad42f4c35e9cecec872920dd56ded3373cc31fe340c29fbba6a1", "stage3_sha256": "e9156bfffe730b79849f0a364e1d506e973415b3ec3484be5b19b8d3286c926a", "flags_sha256": "9f2d68652f13b7d367469a6daa7d3005ef4386ecfd174cff23837572153791d1"}, {"version": "wave64_fp64_guarded", "target": "probe_dynamic_first", "source_sha256": "421258f87bd9b46d05bfad6c51b72f843cd5586d5c1485ee3549755f9b698144", "binary_sha256": "04d0cf64dab23fba47fb227b43ec9b57f30b866779850606569dc66e82ea1bfc", "validator_sha256": "1b68c4c6485bd41fed9210438c17f297718d2e97ae17a7e58a2d8f3b97039089", "stage3_sha256": "e9156bfffe730b79849f0a364e1d506e973415b3ec3484be5b19b8d3286c926a", "flags_sha256": "ed39d27d0796c683f8929b9b41a0a4a8cc5e0271ecd62610ad4bcb975c7a01b6"}], "cases": []}
+AUXILIARY_PASS build

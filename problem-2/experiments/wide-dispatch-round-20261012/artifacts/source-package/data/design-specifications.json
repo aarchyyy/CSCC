@@ -1,0 +1,764 @@
+{
+  "baseline_source_sha256": "55363c42e20443d10f9149dcfa4ae9ca79e28146dcd4e721db1bb4cfdd1b64a0",
+  "cases": [
+    {
+      "K": 383,
+      "M": 137,
+      "N": 128,
+      "columns_seed": 21117611422,
+      "dense_seed": 20472558368,
+      "file": "dt01_n128_dense_sorted.bin",
+      "id": "dt01_n128_dense_sorted",
+      "panel": "tuning",
+      "parameters": {
+        "degree": 192,
+        "order": "sorted"
+      },
+      "pattern": "uniform",
+      "seed": 20261011001,
+      "values_seed": 19703678860
+    },
+    {
+      "K": 509,
+      "M": 145,
+      "N": 192,
+      "columns_seed": 21117611421,
+      "dense_seed": 20472558371,
+      "file": "dt02_n192_dense_unsorted.bin",
+      "id": "dt02_n192_dense_unsorted",
+      "panel": "tuning",
+      "parameters": {
+        "degree": 254,
+        "order": "unsorted"
+      },
+      "pattern": "uniform",
+      "seed": 20261011002,
+      "values_seed": 19703678863
+    },
+    {
+      "K": 641,
+      "M": 513,
+      "N": 256,
+      "columns_seed": 21117611420,
+      "dense_seed": 20472558370,
+      "file": "dt03_n256_dense_sorted.bin",
+      "id": "dt03_n256_dense_sorted",
+      "panel": "tuning",
+      "parameters": {
+        "degree": 384,
+        "order": "sorted"
+      },
+      "pattern": "uniform",
+      "seed": 20261011003,
+      "values_seed": 19703678862
+    },
+    {
+      "K": 769,
+      "M": 521,
+      "N": 256,
+      "columns_seed": 21117611419,
+      "dense_seed": 20472558373,
+      "file": "dt04_n256_dense_unsorted.bin",
+      "id": "dt04_n256_dense_unsorted",
+      "panel": "tuning",
+      "parameters": {
+        "degree": 346,
+        "order": "unsorted"
+      },
+      "pattern": "uniform",
+      "seed": 20261011004,
+      "values_seed": 19703678857
+    },
+    {
+      "K": 1027,
+      "M": 257,
+      "N": 256,
+      "columns_seed": 21117611418,
+      "dense_seed": 20472558372,
+      "file": "dt05_n256_clustered617.bin",
+      "id": "dt05_n256_clustered617",
+      "panel": "tuning",
+      "parameters": {
+        "heavy_rows": 13,
+        "long_degree": 617,
+        "order": "unsorted",
+        "short_degree": 21
+      },
+      "pattern": "clustered",
+      "seed": 20261011005,
+      "values_seed": 19703678856
+    },
+    {
+      "K": 281,
+      "M": 81,
+      "N": 257,
+      "columns_seed": 21117611417,
+      "dense_seed": 20472558375,
+      "file": "dt06_n257_isolated4099.bin",
+      "id": "dt06_n257_isolated4099",
+      "panel": "tuning",
+      "parameters": {
+        "heavy_row": 37,
+        "long_degree": 4099,
+        "order": "unsorted",
+        "short_degree": 3
+      },
+      "pattern": "isolated",
+      "seed": 20261011006,
+      "values_seed": 19703678859
+    },
+    {
+      "K": 353,
+      "M": 89,
+      "N": 777,
+      "columns_seed": 21117611416,
+      "dense_seed": 20472558374,
+      "file": "dt07_n777_isolated16387.bin",
+      "id": "dt07_n777_isolated16387",
+      "panel": "tuning",
+      "parameters": {
+        "heavy_row": 53,
+        "long_degree": 16387,
+        "order": "unsorted",
+        "short_degree": 3
+      },
+      "pattern": "isolated",
+      "seed": 20261011007,
+      "values_seed": 19703678858
+    },
+    {
+      "K": 83,
+      "M": 79,
+      "N": 511,
+      "columns_seed": 21117611495,
+      "dense_seed": 20472558425,
+      "file": "dt08_n511_empty_short.bin",
+      "id": "dt08_n511_empty_short",
+      "panel": "tuning",
+      "parameters": {
+        "degrees": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          7,
+          11
+        ],
+        "order": "unsorted"
+      },
+      "pattern": "mixed",
+      "seed": 20261011008,
+      "values_seed": 19703678965
+    },
+    {
+      "K": 71,
+      "M": 83,
+      "N": 259,
+      "columns_seed": 21117611494,
+      "dense_seed": 20472558424,
+      "file": "dt09_n259_all_empty.bin",
+      "id": "dt09_n259_all_empty",
+      "panel": "tuning",
+      "parameters": {
+        "order": "sorted"
+      },
+      "pattern": "empty",
+      "seed": 20261011009,
+      "values_seed": 19703678964
+    },
+    {
+      "K": 2303,
+      "M": 257,
+      "N": 512,
+      "columns_seed": 21117611493,
+      "dense_seed": 20472558427,
+      "file": "dt10_n512_Bgt4MiB.bin",
+      "id": "dt10_n512_Bgt4MiB",
+      "panel": "tuning",
+      "parameters": {
+        "degree": 115,
+        "order": "unsorted"
+      },
+      "pattern": "uniform",
+      "seed": 20261011010,
+      "values_seed": 19703678967
+    },
+    {
+      "K": 431,
+      "M": 101,
+      "N": 1027,
+      "columns_seed": 21117653530,
+      "dense_seed": 20472564900,
+      "file": "dh01_n1027_isolated24773.bin",
+      "id": "dh01_n1027_isolated24773",
+      "panel": "tuning",
+      "parameters": {
+        "heavy_row": 69,
+        "long_degree": 24773,
+        "order": "unsorted",
+        "short_degree": 5
+      },
+      "pattern": "isolated",
+      "seed": 20261011901,
+      "values_seed": 19703707656
+    },
+    {
+      "K": 199,
+      "M": 107,
+      "N": 259,
+      "columns_seed": 21117653529,
+      "dense_seed": 20472564903,
+      "file": "dh02_n259_isolated8191.bin",
+      "id": "dh02_n259_isolated8191",
+      "panel": "tuning",
+      "parameters": {
+        "heavy_row": 86,
+        "long_degree": 8191,
+        "order": "unsorted",
+        "short_degree": 4
+      },
+      "pattern": "isolated",
+      "seed": 20261011902,
+      "values_seed": 19703707659
+    },
+    {
+      "K": 1151,
+      "M": 129,
+      "N": 192,
+      "columns_seed": 21117653528,
+      "dense_seed": 20472564902,
+      "file": "dh03_n192_dense_sorted.bin",
+      "id": "dh03_n192_dense_sorted",
+      "panel": "tuning",
+      "parameters": {
+        "degree": 576,
+        "order": "sorted"
+      },
+      "pattern": "uniform",
+      "seed": 20261011903,
+      "values_seed": 19703707658
+    },
+    {
+      "K": 1409,
+      "M": 137,
+      "N": 256,
+      "columns_seed": 21117653607,
+      "dense_seed": 20472564953,
+      "file": "dh04_n256_dense_unsorted.bin",
+      "id": "dh04_n256_dense_unsorted",
+      "panel": "tuning",
+      "parameters": {
+        "degree": 634,
+        "order": "unsorted"
+      },
+      "pattern": "uniform",
+      "seed": 20261011904,
+      "values_seed": 19703707765
+    },
+    {
+      "K": 1409,
+      "M": 145,
+      "N": 192,
+      "columns_seed": 21117653606,
+      "dense_seed": 20472564952,
+      "file": "dh05_n192_dense_unsorted.bin",
+      "id": "dh05_n192_dense_unsorted",
+      "panel": "tuning",
+      "parameters": {
+        "degree": 634,
+        "order": "unsorted"
+      },
+      "pattern": "uniform",
+      "seed": 20261011905,
+      "values_seed": 19703707764
+    },
+    {
+      "K": 1151,
+      "M": 153,
+      "N": 256,
+      "columns_seed": 21117653605,
+      "dense_seed": 20472564955,
+      "file": "dh06_n256_dense_sorted.bin",
+      "id": "dh06_n256_dense_sorted",
+      "panel": "tuning",
+      "parameters": {
+        "degree": 576,
+        "order": "sorted"
+      },
+      "pattern": "uniform",
+      "seed": 20261011906,
+      "values_seed": 19703707767
+    },
+    {
+      "K": 1123,
+      "M": 281,
+      "N": 256,
+      "columns_seed": 21117653604,
+      "dense_seed": 20472564954,
+      "file": "dh07_n256_clustered701.bin",
+      "id": "dh07_n256_clustered701",
+      "panel": "tuning",
+      "parameters": {
+        "heavy_rows": 15,
+        "long_degree": 701,
+        "order": "unsorted",
+        "short_degree": 17
+      },
+      "pattern": "clustered",
+      "seed": 20261011907,
+      "values_seed": 19703707766
+    },
+    {
+      "K": 331,
+      "M": 173,
+      "N": 127,
+      "columns_seed": 21117653603,
+      "dense_seed": 20472564957,
+      "file": "dh08_n127_small_scalar.bin",
+      "id": "dh08_n127_small_scalar",
+      "panel": "tuning",
+      "parameters": {
+        "degree": 67,
+        "order": "unsorted"
+      },
+      "pattern": "uniform",
+      "seed": 20261011908,
+      "values_seed": 19703707761
+    },
+    {
+      "K": 587,
+      "M": 193,
+      "N": 320,
+      "columns_seed": 21117653602,
+      "dense_seed": 20472564956,
+      "file": "dh09_n320_midwidth.bin",
+      "id": "dh09_n320_midwidth",
+      "panel": "tuning",
+      "parameters": {
+        "degree": 103,
+        "order": "sorted"
+      },
+      "pattern": "uniform",
+      "seed": 20261011909,
+      "values_seed": 19703707760
+    },
+    {
+      "K": 269,
+      "M": 199,
+      "N": 768,
+      "columns_seed": 21117653601,
+      "dense_seed": 20472564959,
+      "file": "dh10_n768_wide.bin",
+      "id": "dh10_n768_wide",
+      "panel": "tuning",
+      "parameters": {
+        "degree": 43,
+        "order": "unsorted"
+      },
+      "pattern": "uniform",
+      "seed": 20261011910,
+      "values_seed": 19703707763
+    },
+    {
+      "K": 211,
+      "M": 109,
+      "N": 263,
+      "columns_seed": 21117653600,
+      "dense_seed": 20472564958,
+      "file": "dh11_n263_isolated1023.bin",
+      "id": "dh11_n263_isolated1023",
+      "panel": "tuning",
+      "parameters": {
+        "heavy_row": 62,
+        "long_degree": 1023,
+        "order": "unsorted",
+        "short_degree": 3
+      },
+      "pattern": "isolated",
+      "seed": 20261011911,
+      "values_seed": 19703707762
+    },
+    {
+      "K": 257,
+      "M": 117,
+      "N": 781,
+      "columns_seed": 21117653615,
+      "dense_seed": 20472564945,
+      "file": "dh12_n781_isolated1024.bin",
+      "id": "dh12_n781_isolated1024",
+      "panel": "tuning",
+      "parameters": {
+        "heavy_row": 77,
+        "long_degree": 1024,
+        "order": "unsorted",
+        "short_degree": 3
+      },
+      "pattern": "isolated",
+      "seed": 20261011912,
+      "values_seed": 19703707773
+    },
+    {
+      "K": 431,
+      "M": 101,
+      "N": 1027,
+      "columns_seed": 21117654530,
+      "dense_seed": 20472563900,
+      "file": "dh01_n1027_isolated24773.bin",
+      "id": "dh01_n1027_isolated24773",
+      "panel": "holdout",
+      "parameters": {
+        "heavy_row": 69,
+        "long_degree": 24773,
+        "order": "unsorted",
+        "short_degree": 5
+      },
+      "pattern": "isolated",
+      "seed": 20261012901,
+      "values_seed": 19703708688
+    },
+    {
+      "K": 199,
+      "M": 107,
+      "N": 259,
+      "columns_seed": 21117654529,
+      "dense_seed": 20472563903,
+      "file": "dh02_n259_isolated8191.bin",
+      "id": "dh02_n259_isolated8191",
+      "panel": "holdout",
+      "parameters": {
+        "heavy_row": 86,
+        "long_degree": 8191,
+        "order": "unsorted",
+        "short_degree": 4
+      },
+      "pattern": "isolated",
+      "seed": 20261012902,
+      "values_seed": 19703708691
+    },
+    {
+      "K": 1151,
+      "M": 129,
+      "N": 192,
+      "columns_seed": 21117654528,
+      "dense_seed": 20472563902,
+      "file": "dh03_n192_dense_sorted.bin",
+      "id": "dh03_n192_dense_sorted",
+      "panel": "holdout",
+      "parameters": {
+        "degree": 576,
+        "order": "sorted"
+      },
+      "pattern": "uniform",
+      "seed": 20261012903,
+      "values_seed": 19703708690
+    },
+    {
+      "K": 1409,
+      "M": 137,
+      "N": 256,
+      "columns_seed": 21117654543,
+      "dense_seed": 20472563889,
+      "file": "dh04_n256_dense_unsorted.bin",
+      "id": "dh04_n256_dense_unsorted",
+      "panel": "holdout",
+      "parameters": {
+        "degree": 634,
+        "order": "unsorted"
+      },
+      "pattern": "uniform",
+      "seed": 20261012904,
+      "values_seed": 19703708701
+    },
+    {
+      "K": 1409,
+      "M": 145,
+      "N": 192,
+      "columns_seed": 21117654542,
+      "dense_seed": 20472563888,
+      "file": "dh05_n192_dense_unsorted.bin",
+      "id": "dh05_n192_dense_unsorted",
+      "panel": "holdout",
+      "parameters": {
+        "degree": 634,
+        "order": "unsorted"
+      },
+      "pattern": "uniform",
+      "seed": 20261012905,
+      "values_seed": 19703708700
+    },
+    {
+      "K": 1151,
+      "M": 153,
+      "N": 256,
+      "columns_seed": 21117654541,
+      "dense_seed": 20472563891,
+      "file": "dh06_n256_dense_sorted.bin",
+      "id": "dh06_n256_dense_sorted",
+      "panel": "holdout",
+      "parameters": {
+        "degree": 576,
+        "order": "sorted"
+      },
+      "pattern": "uniform",
+      "seed": 20261012906,
+      "values_seed": 19703708703
+    },
+    {
+      "K": 1123,
+      "M": 281,
+      "N": 256,
+      "columns_seed": 21117654540,
+      "dense_seed": 20472563890,
+      "file": "dh07_n256_clustered701.bin",
+      "id": "dh07_n256_clustered701",
+      "panel": "holdout",
+      "parameters": {
+        "heavy_rows": 15,
+        "long_degree": 701,
+        "order": "unsorted",
+        "short_degree": 17
+      },
+      "pattern": "clustered",
+      "seed": 20261012907,
+      "values_seed": 19703708702
+    },
+    {
+      "K": 331,
+      "M": 173,
+      "N": 127,
+      "columns_seed": 21117654539,
+      "dense_seed": 20472563893,
+      "file": "dh08_n127_small_scalar.bin",
+      "id": "dh08_n127_small_scalar",
+      "panel": "holdout",
+      "parameters": {
+        "degree": 67,
+        "order": "unsorted"
+      },
+      "pattern": "uniform",
+      "seed": 20261012908,
+      "values_seed": 19703708697
+    },
+    {
+      "K": 587,
+      "M": 193,
+      "N": 320,
+      "columns_seed": 21117654538,
+      "dense_seed": 20472563892,
+      "file": "dh09_n320_midwidth.bin",
+      "id": "dh09_n320_midwidth",
+      "panel": "holdout",
+      "parameters": {
+        "degree": 103,
+        "order": "sorted"
+      },
+      "pattern": "uniform",
+      "seed": 20261012909,
+      "values_seed": 19703708696
+    },
+    {
+      "K": 269,
+      "M": 199,
+      "N": 768,
+      "columns_seed": 21117654537,
+      "dense_seed": 20472563895,
+      "file": "dh10_n768_wide.bin",
+      "id": "dh10_n768_wide",
+      "panel": "holdout",
+      "parameters": {
+        "degree": 43,
+        "order": "unsorted"
+      },
+      "pattern": "uniform",
+      "seed": 20261012910,
+      "values_seed": 19703708699
+    },
+    {
+      "K": 211,
+      "M": 109,
+      "N": 263,
+      "columns_seed": 21117654536,
+      "dense_seed": 20472563894,
+      "file": "dh11_n263_isolated1023.bin",
+      "id": "dh11_n263_isolated1023",
+      "panel": "holdout",
+      "parameters": {
+        "heavy_row": 62,
+        "long_degree": 1023,
+        "order": "unsorted",
+        "short_degree": 3
+      },
+      "pattern": "isolated",
+      "seed": 20261012911,
+      "values_seed": 19703708698
+    },
+    {
+      "K": 257,
+      "M": 117,
+      "N": 781,
+      "columns_seed": 21117654551,
+      "dense_seed": 20472563881,
+      "file": "dh12_n781_isolated1024.bin",
+      "id": "dh12_n781_isolated1024",
+      "panel": "holdout",
+      "parameters": {
+        "heavy_row": 77,
+        "long_degree": 1024,
+        "order": "unsorted",
+        "short_degree": 3
+      },
+      "pattern": "isolated",
+      "seed": 20261012912,
+      "values_seed": 19703708677
+    },
+    {
+      "K": 431,
+      "M": 113,
+      "N": 288,
+      "columns_seed": 21117654550,
+      "dense_seed": 20472563880,
+      "file": "dh13_n288_unsorted.bin",
+      "id": "dh13_n288_unsorted",
+      "panel": "holdout",
+      "parameters": {
+        "degree": 87,
+        "order": "unsorted"
+      },
+      "pattern": "uniform",
+      "seed": 20261012913,
+      "values_seed": 19703708676
+    },
+    {
+      "K": 601,
+      "M": 211,
+      "N": 352,
+      "columns_seed": 21117654549,
+      "dense_seed": 20472563883,
+      "file": "dh14_n352_sorted.bin",
+      "id": "dh14_n352_sorted",
+      "panel": "holdout",
+      "parameters": {
+        "degree": 127,
+        "order": "sorted"
+      },
+      "pattern": "uniform",
+      "seed": 20261012914,
+      "values_seed": 19703708679
+    },
+    {
+      "K": 773,
+      "M": 281,
+      "N": 384,
+      "columns_seed": 21117654548,
+      "dense_seed": 20472563882,
+      "file": "dh15_n384_unsorted.bin",
+      "id": "dh15_n384_unsorted",
+      "panel": "holdout",
+      "parameters": {
+        "degree": 231,
+        "order": "unsorted"
+      },
+      "pattern": "uniform",
+      "seed": 20261012915,
+      "values_seed": 19703708678
+    },
+    {
+      "K": 587,
+      "M": 139,
+      "N": 448,
+      "columns_seed": 21117654547,
+      "dense_seed": 20472563885,
+      "file": "dh16_n448_sorted.bin",
+      "id": "dh16_n448_sorted",
+      "panel": "holdout",
+      "parameters": {
+        "degree": 193,
+        "order": "sorted"
+      },
+      "pattern": "uniform",
+      "seed": 20261012916,
+      "values_seed": 19703708673
+    },
+    {
+      "K": 513,
+      "M": 2049,
+      "N": 480,
+      "columns_seed": 21117654546,
+      "dense_seed": 20472563884,
+      "file": "dh17_n480_largeM.bin",
+      "id": "dh17_n480_largeM",
+      "panel": "holdout",
+      "parameters": {
+        "degree": 51,
+        "order": "unsorted"
+      },
+      "pattern": "uniform",
+      "seed": 20261012917,
+      "values_seed": 19703708672
+    },
+    {
+      "K": 1021,
+      "M": 273,
+      "N": 512,
+      "columns_seed": 21117654545,
+      "dense_seed": 20472563887,
+      "file": "dh18_n512_newwide.bin",
+      "id": "dh18_n512_newwide",
+      "panel": "holdout",
+      "parameters": {
+        "degree": 203,
+        "order": "unsorted"
+      },
+      "pattern": "uniform",
+      "seed": 20261012918,
+      "values_seed": 19703708675
+    },
+    {
+      "K": 701,
+      "M": 309,
+      "N": 640,
+      "columns_seed": 21117654544,
+      "dense_seed": 20472563886,
+      "file": "dh19_n640_sorted.bin",
+      "id": "dh19_n640_sorted",
+      "panel": "holdout",
+      "parameters": {
+        "degree": 141,
+        "order": "sorted"
+      },
+      "pattern": "uniform",
+      "seed": 20261012919,
+      "values_seed": 19703708674
+    },
+    {
+      "K": 683,
+      "M": 317,
+      "N": 516,
+      "columns_seed": 21117654559,
+      "dense_seed": 20472563873,
+      "file": "dh20_n516_tail.bin",
+      "id": "dh20_n516_tail",
+      "panel": "holdout",
+      "parameters": {
+        "degree": 137,
+        "order": "unsorted"
+      },
+      "pattern": "uniform",
+      "seed": 20261012920,
+      "values_seed": 19703708685
+    }
+  ],
+  "expected_panel_bytes": {
+    "holdout": 26835500,
+    "tuning": 27428388
+  },
+  "format": "little-endian NSSP-v1: int32 magic/version; int64 M,K,N,nnz; int32 rp/ci; fp32 values/B",
+  "freshness": "New 20261011 seeds and changed dimensions/patterns; prior exposed sets are regression only",
+  "generator_sha256": "d6d51f4e9cbd6fa88762c480a12c8c70e74276df3046886633a045db7ccad5f6",
+  "holdout_policy": "No holdout data generation/GPU/latency until candidate sources, all guards and complete timing protocol freeze",
+  "prior_helpers": "Only StableRNG integer semantics reused; no official or historical generator imported or called",
+  "rng": "xorshift64* shifts12,25,27 multiplier2685821657736338717; rejection bounded selection; sparse partial Fisher-Yates",
+  "schema": 1,
+  "scopes": "Independent research data, not official or inferred hidden-test distribution; spot references are not numerical stress coverage"
+}

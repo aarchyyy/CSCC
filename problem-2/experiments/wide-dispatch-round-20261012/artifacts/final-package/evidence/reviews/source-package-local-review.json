@@ -1,0 +1,53 @@
+{
+  "scope": "Local source-check package only; no compiler, remote or GPU execution",
+  "round": "wide-dispatch-round-20261012",
+  "zip_sha256": "f9c9f5b16e4b0d5b2b0f3f014b62d58ab83814ea39f415d75ec75c966a0624ce",
+  "zip_bytes": 65597250,
+  "package_files": 87,
+  "manifest_sha256": "9b9bfd38ad1110d64f5cb708b510b5819d96000f898691686d7bf95544d7ac1e",
+  "portable_script_sha256": "26c6270827d8826a91a52014c637195075b8830d76805fb9d46fb66f1abdc820",
+  "archive_tool_sha256": "e20df7914856f1c153e51ab002e76c75085ece857c80e9edc2c19233c74e6f3a",
+  "freeze_sha256": "59190a775fdf61cdfc13ad43263d78903817a433b7eb771eb9359774ec559485",
+  "candidate_sha256": "d429c2634b07251ef19c70bd63a21531747ac7d10024f625937c112065b77acc",
+  "control_sha256": "55363c42e20443d10f9149dcfa4ae9ca79e28146dcd4e721db1bb4cfdd1b64a0",
+  "protected_tests": 4,
+  "official_datasets": 14,
+  "frozen_validation_files": 11,
+  "tuning_cases": 22,
+  "holdout_cases": 20,
+  "status": "FROZEN_SOURCE_PENDING_FINAL_ACCEPTANCE",
+  "archive_remote_build_completed": false,
+  "archive_remote_public_completed": false,
+  "checks": [
+    {
+      "test": "fresh_extraction_verify",
+      "exit_code": 0,
+      "expected_pass": true,
+      "output": "PACKAGE_INPUTS_PASS"
+    },
+    {
+      "test": "unlisted_file_rejected",
+      "exit_code": 1,
+      "expected_pass": false,
+      "output": "256SUMS'}:raise RuntimeError('Unlisted/missing package files')\n                                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: Unlisted/missing package files"
+    },
+    {
+      "test": "changed_candidate_rejected",
+      "exit_code": 1,
+      "expected_pass": false,
+      "output": "ge differs: '+e['path'])\n                                                                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: Package differs: 测试代码/solution_template.hip"
+    },
+    {
+      "test": "changed_official_dynamic_data_rejected",
+      "exit_code": 1,
+      "expected_pass": false,
+      "output": "kage differs: '+e['path'])\n                                                                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: Package differs: 数据集/dynamic/frame_00.bin"
+    },
+    {
+      "test": "restored_extraction_verify",
+      "exit_code": 0,
+      "expected_pass": true,
+      "output": "PACKAGE_INPUTS_PASS"
+    }
+  ]
+}

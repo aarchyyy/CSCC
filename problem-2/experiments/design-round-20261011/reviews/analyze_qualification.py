@@ -293,6 +293,8 @@ def audit(path, require_acceptance=False, builds=None):
             and len({r["cmake_sha256"] for r in receipts.values()}) == 1, "Comparison build flags or CMake differ")
     if payload["scope"] == "final_acceptance":
         declaration = strict_json(base64.b64decode(payload["freeze"]["content"]).decode())
+        require(declaration.get("binaries") == {v: r["binary_sha256"] for v, r in receipts.items()},
+                "Matched ELF identities differ from pre-holdout freeze")
         require(declaration.get("flags_sha256") == {v: r["flags_sha256"] for v, r in receipts.items()}
                 and declaration.get("compile_flags_sha256") == next(iter(receipts.values()))["compile_flags_sha256"]
                 and declaration.get("matched_cmake_sha256") == next(iter(receipts.values()))["cmake_sha256"],

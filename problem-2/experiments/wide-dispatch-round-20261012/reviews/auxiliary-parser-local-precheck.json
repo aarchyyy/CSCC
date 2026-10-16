@@ -1,0 +1,34 @@
+{
+  "scope": "local_cpu_parser_precheck_only",
+  "no_remote": true,
+  "no_GPU": true,
+  "holdout_generated": false,
+  "freeze_created": false,
+  "ast_pass": true,
+  "help_exit": 0,
+  "preflight_exit": 1,
+  "preflight": {
+    "schema": "frozen_auxiliary_independent_review_v1",
+    "parser_pass": false,
+    "evidence_kind": "incomplete_or_rejected_runner_logs",
+    "actual_GPU_validation_claim": false,
+    "error": "missing current-round acceptance-freeze.json; acceptance evidence is incomplete"
+  },
+  "negative_numeric_checks": [
+    "duplicate_json_field",
+    "nan_json",
+    "infinity_json",
+    "overflowing_json_number",
+    "nan_timing",
+    "inf_timing",
+    "zero_timing",
+    "negative_timing"
+  ],
+  "tuning_cases": 22,
+  "tuning_byte_hash_map_equals_old_exposed_22": true,
+  "candidate_sha256": "d429c2634b07251ef19c70bd63a21531747ac7d10024f625937c112065b77acc",
+  "aux_parser_sha256": "52fae9ce40c814f843158818883deae5abc09f0f9579f9eed5512fd88737715d",
+  "actual_live_positive_reviewed": false,
+  "freeze_requires_fixture_counts_and_additional_validation_hashes": true,
+  "freeze_requires_full_holdout_declaration": true
+}
