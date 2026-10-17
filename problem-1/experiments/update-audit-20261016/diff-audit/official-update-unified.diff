@@ -1,0 +1,355 @@
+--- CSCC/problem-1/0_学生必读.md
++++ CSCC/第一题更新文件/0_学生必读.md
+@@ -44,14 +44,14 @@
+ echo $?
+ ```
+ 
+-最后出现 `STATUS: PASS` 且退出码为 `0` 才表示 baseline 通过。快速模式输出 `results_baseline_quick.json`，只用于教程验证，不作为正式性能分数。提交前再执行 `bash run.sh`完成 50/500/10 规模的完整评测，输出 `results_baseline.json`；朴素 baseline 的完整评测可能需要 40～60 分钟。首次运行会由 baseline 生成本地一致性参考；该 `10/10` 只表示逐 token 可复现，不表示回答内容准确率为 100%。
++最后出现 `STATUS: PASS` 且退出码为 `0` 才表示 baseline 通过。快速模式输出 `results_baseline_quick.json`，只用于教程验证，不作为正式性能分数。提交前再执行 `bash run.sh`完成 50/500/10 规模的完整评测，输出 `results_baseline.json`；朴素 baseline 的完整评测可能需要 40～60 分钟。baseline 每次会用 Transformers 标准贪心解码在当前设备上重建本地参考；该 `10/10` 只表示逐 token 一致，不表示回答内容准确率为 100%。
+ 
+ `data/` 已包含固定评测 JSONL。学生不要执行 `data/generate_data.py`，否则会覆盖组委会发放的数据；该脚本只供组委会重建数据使用。
+ 
+ ## 四、关键约定
+ 
+ - 你的方案**必须**在 `code/submission/submission.py` 中实现 `create_runner(model_id)`，返回含 `generate` / `generate_batch` 方法的对象，详见 `3_提交接口约定.md`。
+-- 评测脚本、基线脚本、数据集**全部公开**，你本地跑出的分数就是最终排名用的分数。
++- 评测脚本、基线脚本、数据集**全部公开**。本地结果用于调试和趋势对比；最终排名以组委会在固定 DCU 型号、镜像和参考指纹下的统一复测为准。
+ - 正确性是入场券：fp16 贪心解码需逐 token 一致（详见赛题说明第 4 节）。
+ 
+ ## 五、时间线
+--- CSCC/problem-1/1_赛题说明.md
++++ CSCC/第一题更新文件/1_赛题说明.md
+@@ -80,7 +80,7 @@
+ 
+ `--quick` 使用 5 条顺序样本、10 条批处理样本和 2 条长上下文样本，用于确认环境、模型、提交接口和正确性链路。正式分数仍以不带 `--quick` 的完整评测为准。
+ 
+-学生材料已经包含固定评测 JSONL，普通参赛者不要重新生成，否则会覆盖随包数据。组委会只有在需要重建数据时才执行生成脚本，并在生成后重新制作和发放参考答案；可联网获取公开数据时使用 `python3 data/generate_data.py --online`。
++学生材料已经包含固定评测 JSONL，普通参赛者不要重新生成，否则会覆盖随包数据。baseline 在当前设备上使用 Transformers 标准贪心解码重建本地参考，参考文件会记录模型、数据集、DCU 型号和软件环境指纹。正式评测只使用组委会在统一环境生成的参考。组委会只有在需要重建数据时才执行生成脚本；可联网获取公开数据时使用 `python3 data/generate_data.py --online`。
+ 
+ 统一镜像中的 PyTorch、vLLM、FlashAttention 均为海光适配版本。禁止在课程环境中执行 `pip install -U torch vllm flash-attn` 或强制重装；版本异常时应更换统一镜像或联系组委会。
+ 
+--- CSCC/problem-1/2_FAQ.md
++++ CSCC/第一题更新文件/2_FAQ.md
+@@ -66,11 +66,11 @@
+ 
+ ### Q11：评测公平吗？别人会不会作弊？
+ 
+-评测脚本、基线脚本、数据集**全部公开**，你本地跑出的分数就是最终排名用的分数。所有队伍用同一镜像、同一 DTK/PyTorch 版本、同一型号卡。性能数据需跑 3 次取中位数，方差异常会被审查。
++评测脚本、基线脚本、数据集**全部公开**，本地分数用于调试和估算优化趋势。最终排名以组委会在同一镜像、同一 DTK/PyTorch 版本和同一型号 DCU 上的统一复测为准。性能数据需跑 3 次取中位数，方差异常会被审查。
+ 
+ ### Q12：正确性怎么判？我量化后输出变了会扣分吗？
+ 
+-fp16 贪心解码要求**逐 token 一致**（确定性）。INT8/INT4 允许小误差，但需通过正确性集阈值，并在报告中说明校准方案与误差。正确性是"入场券"：不通过则取消性能项资格。
++fp16 贪心解码要求在组委会统一评测环境中**逐 token 一致**。当前脚本同样对 INT8/INT4 执行最终 token 序列校验；量化只要保持最终 token 一致即可通过，并应在报告中说明校准方案。参考文件与 DCU 型号或软件指纹不一致时，评测会直接报错，不会将环境差异计为选手错误。
+ 
+ ---
+ 
+--- CSCC/problem-1/3_提交接口约定.md
++++ CSCC/第一题更新文件/3_提交接口约定.md
+@@ -83,7 +83,7 @@
+ ## 5. 注意事项
+ 
+ - **计时规范**：`ttft_s` 必须包含完整 prefill 时间；`total_s` 覆盖整条生成。请勿在计时代码外做模型加载（加载放 `__init__`）。
+-- **贪心解码**：正确性评测使用 `do_sample=False`（贪心），请保证可复现。
++- **贪心解码**：正确性评测使用 `do_sample=False`（贪心）。Prefill 最后一个 logit 产生的 token 就是第一个输出 token，不得遗漏；最终序列需与统一环境中的 Transformers 标准贪心解码一致。
+ - **批处理**：`generate_batch` 是吞吐主指标，用 vLLM 等支持连续批处理的框架效果最佳。
+ - **OOM**：长上下文集会压测显存，超限会触发一票否决，请务必控制 KV cache 占用。
+ - 更多参考见 `code/submission/example_submission.py`（含 FlashAttention / vLLM / AWQ 三档方案）。
+--- 第二次测试/补充/(小)第一题/code/baseline/baseline.py
++++ CSCC/第一题更新文件/code/baseline/baseline.py
+@@ -63,16 +63,20 @@
+         torch.cuda.synchronize()
+         ttft_s = time.perf_counter() - t0
+ 
+-        # ---- Decode：逐 token 生成，复用 KV cache ----
++        # Prefill 的最后一个 logit 已经给出第一个生成 token。
++        # 先记录它，再将它送入 decode，否则输出会从第二个 token 开始。
+         gen_ids: List[int] = []
+-        for _ in range(max_new_tokens):
+-            out = self.model(input_ids=next_id, past_key_values=past, use_cache=True)
+-            past = out.past_key_values
+-            next_id = out.logits[:, -1:].argmax(-1)
++        if max_new_tokens > 0:
+             tok = next_id.item()
+             gen_ids.append(tok)
+-            if tok == self.tokenizer.eos_token_id:
+-                break
++            for _ in range(max_new_tokens - 1):
++                if tok == self.tokenizer.eos_token_id:
++                    break
++                out = self.model(input_ids=next_id, past_key_values=past, use_cache=True)
++                past = out.past_key_values
++                next_id = out.logits[:, -1:].argmax(-1)
++                tok = next_id.item()
++                gen_ids.append(tok)
+ 
+         torch.cuda.synchronize()
+         total_s = time.perf_counter() - t0
+--- 第二次测试/补充/(小)第一题/code/eval/evaluate.py
++++ CSCC/第一题更新文件/code/eval/evaluate.py
+@@ -19,6 +19,7 @@
+ from __future__ import annotations
+ 
+ import argparse
++import hashlib
+ import importlib.util
+ import json
+ import sys
+@@ -39,6 +40,9 @@
+ )
+ 
+ T = TypeVar("T")
++REFERENCE_SCHEMA_VERSION = 2
++REFERENCE_GENERATOR = "transformers.generate.pure_greedy.v2"
++REFERENCE_MAX_NEW_TOKENS = 128
+ 
+ 
+ def run_sequential_with_progress(
+@@ -98,6 +102,81 @@
+     return prompts
+ 
+ 
++def sha256_file(path: Path) -> str:
++    digest = hashlib.sha256()
++    with path.open("rb") as handle:
++        for chunk in iter(lambda: handle.read(1024 * 1024), b""):
++            digest.update(chunk)
++    return digest.hexdigest()
++
++
++def model_manifest_fingerprint(model_id: str) -> str:
++    """对模型配置与权重清单做轻量指纹，不依赖上传后的绝对路径。"""
++    model_path = Path(model_id)
++    digest = hashlib.sha256()
++    if not model_path.is_dir():
++        digest.update(model_id.encode("utf-8"))
++        return digest.hexdigest()
++
++    metadata_files = (
++        "config.json",
++        "generation_config.json",
++        "tokenizer_config.json",
++        "model.safetensors.index.json",
++    )
++    for name in metadata_files:
++        path = model_path / name
++        if path.is_file():
++            digest.update(name.encode("utf-8"))
++            digest.update(path.read_bytes())
++
++    weights = sorted(model_path.glob("*.safetensors"))
++    for path in weights:
++        digest.update(path.name.encode("utf-8"))
++        digest.update(str(path.stat().st_size).encode("ascii"))
++    return digest.hexdigest()
++
++
++def reference_metadata(model_id: str, data_a: str) -> Dict:
++    import torch
++    import transformers
++
++    return {
++        "schema_version": REFERENCE_SCHEMA_VERSION,
++        "generator": REFERENCE_GENERATOR,
++        "max_new_tokens": REFERENCE_MAX_NEW_TOKENS,
++        "model_fingerprint": model_manifest_fingerprint(model_id),
++        "dataset_sha256": sha256_file(Path(data_a)),
++        "torch_version": torch.__version__,
++        "transformers_version": transformers.__version__,
++        "hip_runtime": torch.version.hip,
++        "device_name": torch.cuda.get_device_name(0),
++        "dtype": "float16",
++    }
++
++
++def validate_reference(ref_data: Dict, model_id: str, data_a: str) -> None:
++    stored = ref_data.get("metadata")
++    if not isinstance(stored, dict):
++        raise RuntimeError(
++            "正确性参考答案是旧格式，缺少环境与模型指纹。"
++            "请在当前正式环境先运行 baseline 重新生成。"
++        )
++
++    current = reference_metadata(model_id, data_a)
++    mismatches = [
++        f"{key}: 参考={stored.get(key)!r}, 当前={value!r}"
++        for key, value in current.items()
++        if stored.get(key) != value
++    ]
++    if mismatches:
++        raise RuntimeError(
++            "正确性参考答案与当前评测环境不匹配：\n  - "
++            + "\n  - ".join(mismatches)
++            + "\n请先在当前设备上运行 baseline 重建参考答案。"
++        )
++
++
+ def load_submission(name: str):
+     """加载提交模块。baseline 从 baseline/baseline.py 导入，其余从目录 submission 导入。"""
+     if name == "baseline":
+@@ -116,18 +195,48 @@
+ 
+ 
+ def dump_reference(model_id: str, data_a: str, out_path: str, limit: int | None = None):
+-    """组委会一次性执行：用 fp16 贪心解码生成正确性参考答案。"""
++    """用 Transformers 标准 generate 独立生成 fp16 贪心解码参考。"""
++    import torch
++
+     Runner = load_submission("baseline")
+     runner = Runner(model_id)
+     prompts = load_prompts(data_a, limit)
+-    generated = run_sequential_with_progress(
+-        prompts, runner.generate, "生成正确性参考答案")
+-    ref = [item["tokens"] for item in generated]
+-    eos = getattr(runner, "tokenizer", None)
+-    eos_id = eos.eos_token_id if eos is not None else None
++
++    def generate_standard(prompt: str) -> List[int]:
++        encoded = runner.tokenizer(prompt, return_tensors="pt")
++        input_ids = encoded["input_ids"].to("cuda")
++        attention_mask = encoded.get("attention_mask")
++        if attention_mask is not None:
++            attention_mask = attention_mask.to("cuda")
++        with torch.no_grad():
++            output_ids = runner.model.generate(
++                input_ids=input_ids,
++                attention_mask=attention_mask,
++                do_sample=False,
++                use_cache=True,
++                max_new_tokens=REFERENCE_MAX_NEW_TOKENS,
++                # Qwen Instruct 的 generation_config.json 默认用采样和
++                # repetition_penalty=1.1。正确性基线是原始 logits
++                # argmax，因此必须显式关闭这些生成处理器。
++                temperature=None,
++                top_p=None,
++                top_k=None,
++                repetition_penalty=1.0,
++                eos_token_id=runner.tokenizer.eos_token_id,
++                pad_token_id=runner.tokenizer.eos_token_id,
++            )
++        return output_ids[0, input_ids.shape[1]:].tolist()
++
++    ref = run_sequential_with_progress(
++        prompts, generate_standard, "生成正确性参考答案")
++    eos_id = runner.tokenizer.eos_token_id
+     with open(out_path, "w", encoding="utf-8") as f:
+-        json.dump({"model": model_id, "eos_token_id": eos_id, "tokens": ref},
+-                  f, ensure_ascii=False)
++        json.dump({
++            "model": model_id,
++            "eos_token_id": eos_id,
++            "metadata": reference_metadata(model_id, data_a),
++            "tokens": ref,
++        }, f, ensure_ascii=False, indent=2)
+     print(f"参考答案已写入 {out_path}（{len(ref)} 条）")
+ 
+ 
+@@ -149,6 +258,7 @@
+     # ---- 正确性（数据集 A） ----
+     with open(ref_path, "r", encoding="utf-8") as f:
+         ref_data = json.load(f)
++    validate_reference(ref_data, model_id, data_a)
+     ref = ref_data["tokens"]
+     eos_id = ref_data.get("eos_token_id")
+     prompts_a = load_prompts(data_a, len(ref))
+--- 第二次测试/补充/(小)第一题/code/eval/metrics.py
++++ CSCC/第一题更新文件/code/eval/metrics.py
+@@ -36,11 +36,35 @@
+         return toks
+ 
+     matched = 0
++    first_mismatches = []
+     total = len(ref_tokens)
+-    for ref, gen in zip(ref_tokens, gen_tokens):
+-        if _trim(ref) == _trim(gen):
++    for sample_index, (ref, gen) in enumerate(zip(ref_tokens, gen_tokens)):
++        ref = _trim(ref)
++        gen = _trim(gen)
++        if ref == gen:
+             matched += 1
+-    return {"matched": matched, "total": total, "match_rate": matched / total if total else 0.0}
++            continue
++
++        first_index = next(
++            (index for index, (expected, actual) in enumerate(zip(ref, gen))
++             if expected != actual),
++            min(len(ref), len(gen)),
++        )
++        first_mismatches.append({
++            "sample_index": sample_index,
++            "first_token_index": first_index,
++            "expected": ref[first_index] if first_index < len(ref) else None,
++            "actual": gen[first_index] if first_index < len(gen) else None,
++            "reference_length": len(ref),
++            "generated_length": len(gen),
++        })
++
++    return {
++        "matched": matched,
++        "total": total,
++        "match_rate": matched / total if total else 0.0,
++        "first_mismatches": first_mismatches[:10],
++    }
+ 
+ 
+ def compute_sequential_metrics(results: List[Dict]) -> Dict:
+@@ -56,7 +80,8 @@
+         total_ttft += r["ttft_s"]
+         total_prefill_tokens += r.get("prompt_len", 0)
+         n_tok = len(r["tokens"])
+-        total_decode_tokens += n_tok
++        # TTFT 已包含第一个 token；TPOT 只统计后续 decode token。
++        total_decode_tokens += max(n_tok - 1, 0)
+         total_decode_time += r["total_s"] - r["ttft_s"]
+ 
+     n = max(len(results), 1)
+--- 第二次测试/补充/(小)第一题/code/run.sh
++++ CSCC/第一题更新文件/code/run.sh
+@@ -81,14 +81,14 @@
+   "$PYTHON" data/generate_data.py
+ fi
+ 
+-# 若正确性参考答案不存在则生成（由组委会执行一次）
+-if [[ ! -f data/dataset_A_reference.json ]]; then
+-  if [[ "$SUBMISSION" != "baseline" ]]; then
+-    echo "[FAIL] 缺少 data/dataset_A_reference.json，请先运行 baseline。" >&2
+-    exit 2
+-  fi
+-  echo "==> 首次运行：生成 baseline 正确性参考答案"
++# baseline 每次在当前设备上用标准 HF generate 重建本地参考，
++# 避免复用其他 DCU 型号或软件环境生成的旧文件。
++if [[ "$SUBMISSION" == "baseline" ]]; then
++  echo "==> 用当前模型与环境生成正确性参考答案"
+   "$PYTHON" eval/evaluate.py --submission baseline --dump-reference --model "$MODEL"
++elif [[ ! -f data/dataset_A_reference.json ]]; then
++  echo "[FAIL] 缺少 data/dataset_A_reference.json，请先运行 baseline。" >&2
++  exit 2
+ fi
+ 
+ SUBMISSION_TAG="$(basename "$SUBMISSION")"
+--- 第二次测试/补充/(小)第一题/code/submission/example_submission.py
++++ CSCC/第一题更新文件/code/submission/example_submission.py
+@@ -57,14 +57,17 @@
+         ttft_s = time.perf_counter() - t0
+ 
+         gen_ids = []
+-        for _ in range(max_new_tokens):
+-            out = self.model(input_ids=next_id, past_key_values=past, use_cache=True)
+-            past = out.past_key_values
+-            next_id = out.logits[:, -1:].argmax(-1)
++        if max_new_tokens > 0:
+             tok = next_id.item()
+             gen_ids.append(tok)
+-            if tok == self.tokenizer.eos_token_id:
+-                break
++            for _ in range(max_new_tokens - 1):
++                if tok == self.tokenizer.eos_token_id:
++                    break
++                out = self.model(input_ids=next_id, past_key_values=past, use_cache=True)
++                past = out.past_key_values
++                next_id = out.logits[:, -1:].argmax(-1)
++                tok = next_id.item()
++                gen_ids.append(tok)
+ 
+         torch.cuda.synchronize()
+         return {

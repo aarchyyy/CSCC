@@ -1,0 +1,69 @@
+{
+  "schema": "smallm_midwidth_r4_auxiliary_policy_v1",
+  "round": "midwidth-smallm-round-20261017",
+  "pairs": 6,
+  "cases": [
+    {
+      "file": "misaligned_250x130x40_d30.bin",
+      "relative": "reference/数据集/misaligned_250x130x40_d30.bin",
+      "sha256": "1a58d61d8fbade2f08eac028f06011e233f3c4ff75348174b06092a66f85f09e",
+      "shape": {
+        "M": 250,
+        "K": 130,
+        "N": 40,
+        "nnz": 9750
+      },
+      "panel": "public"
+    },
+    {
+      "file": "uniform_2048x2048x512_d10.bin",
+      "relative": "reference/数据集/uniform_2048x2048x512_d10.bin",
+      "sha256": "a84236ee618ecb3de24e9d61df08c7d8d13a7ecc85a84a1b7ed6863628559c41",
+      "shape": {
+        "M": 2048,
+        "K": 2048,
+        "N": 512,
+        "nnz": 419430
+      },
+      "panel": "public"
+    },
+    {
+      "file": "mh07_n320_uniform.bin",
+      "relative": "experiments/midwidth-smallm-round-20261017/data/tuning/mh07_n320_uniform.bin",
+      "sha256": "146cafba3216521eb1674b7f23d0dc38e16c5b54f43bbb3bbe56e4be2c2326d2",
+      "shape": {
+        "M": 1025,
+        "K": 1031,
+        "N": 320,
+        "nnz": 105575
+      },
+      "panel": "exposed_tuning"
+    }
+  ],
+  "targets": [
+    "probe_cold_call",
+    "probe_dynamic_first"
+  ],
+  "process_count": 48,
+  "cold_process_count": 36,
+  "dynamic_process_count": 12,
+  "cold_validated_calls": 7416,
+  "dynamic_measured_validated_calls": 9600,
+  "warmups": 5,
+  "iterations": 200,
+  "event_primary_metric_included": false,
+  "aggregation": "median of six paired process-level ratios per case; equal-case geometric mean within each wall-clock scope only",
+  "cold_first_scope": "fresh-process first ns_spmm plus requested nondefault stream wait; loading/init/allocation/upload/validation outside",
+  "steady_serial_scope": "median of 200 serial ns_spmm plus requested-stream waits after first call and 5 warmups; external poison/copy/checks outside",
+  "dynamic_scope": "same addresses; first ns_spmm plus requested-stream wait after each external upload/poison/sync; 200 observations per frame; no HIP events",
+  "regression_policy": {
+    "dynamic_reject_if_any_frame_median_delay_fraction_gt": 0.1,
+    "dynamic_reject_if_any_frame_all_six_pair_delays_gt": 0.1,
+    "cold_reject_if_any_case_all_six_pair_delays_gt": 0.1,
+    "any_pair_delay_gt": 0.1,
+    "any_pair_delay_requires_explicit_review": true,
+    "no_event_wall_metric_pooling": true,
+    "no_unfavorable_case_or_pair_exclusion": true
+  },
+  "data_selection": "Two public shapes plus exposed R3 mh07 N320/M1025 selected before fresh R4 holdout generation. This large-M case must take unchanged d429 fallback under the R4 M<=512 dispatch; it previously had sustained R3 regression. All six pairs retained. Dynamic uses unchanged stage3 N260 frames36..39 including heavy nnz16505 frame38; wall scopes never enter event primary."
+}

@@ -1,0 +1,13 @@
+{
+  "argv": [
+    "ssh",
+    "-T",
+    "-o",
+    "BatchMode=yes",
+    "-o",
+    "ConnectTimeout=15",
+    "scnet-new",
+    "python3 -"
+  ],
+  "script": "import subprocess,json\np=subprocess.run(['kubectl','--kubeconfig','/work/home/scnuz0kitg/.kube/20078-k8s1/account-1501687613687808-95ca83b5/config','--namespace','account-1501687613687808-95ca83b5','get','pods','-o','json'],capture_output=True,text=True,check=True)\nx=json.loads(p.stdout)\nfor a in x['items']:\n print(json.dumps(dict(name=a['metadata']['name'],uid=a['metadata']['uid'],created=a['metadata']['creationTimestamp'],phase=a['status']['phase'],node=a['spec'].get('nodeName'),statuses=[dict(name=c['name'],ready=c.get('ready'),restarts=c.get('restartCount'),started=c.get('state',{}).get('running',{}).get('startedAt')) for c in a['status'].get('containerStatuses',[])])))\nprint('NAMESPACE_POD_COUNT',len(x['items']))\n"
+}

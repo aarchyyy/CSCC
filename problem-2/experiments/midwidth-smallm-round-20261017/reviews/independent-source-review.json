@@ -1,0 +1,108 @@
+{
+  "schema": "smallm_midwidth_r4_independent_source_review_v1",
+  "review_scope": "Independent local source/host dispatch/address/numerical order/parser/schema review; no GPU and no fixture generation",
+  "reviewed_utc": "2026-10-17T04:46:59.909234+00:00",
+  "source_review_pass": true,
+  "performance_acceptance": false,
+  "promotion_authorized_by_review": false,
+  "control_sha256": "d429c2634b07251ef19c70bd63a21531747ac7d10024f625937c112065b77acc",
+  "candidate_sha256": "8feea640aeb47e17352533c44b702ffee622d4fc62e6eb7c2430626f7e10aa95",
+  "change": {
+    "added_lines": 9,
+    "deleted_lines": 0,
+    "single_host_insertion_exact_reconstruction": true,
+    "device_prefix_bytes_identical": true,
+    "fused_mask_suffix_bytes_identical": true,
+    "formal_source_matches_control_at_review": true,
+    "dispatch": "0 < M <= 512; 256 < N < 512; N divisible by4; B and C16-byte aligned",
+    "launch": "block(64,4), grid(ceil(M/4),ceil(N/256)), existing csr_wave64_scalar_vector4, caller stream unchanged"
+  },
+  "address_and_order": {
+    "new_N_range": [
+      260,
+      508
+    ],
+    "tiles_per_row": 2,
+    "row_tail": "row=blockIdx.x*4+threadIdx.y; invalid rows return before rp load; one complete wave per row on target wave64 device",
+    "column_tail": "j=(blockIdx.y*64+threadIdx.x)*4; j<N and N%4=0 imply j+3<N; invalid lanes return before B/C access",
+    "alignment": "aligned base + (ci[p]*N+j)*sizeof(float); N and j are multiples of4, so all float4 addresses remain16B aligned",
+    "coverage": "each valid (row,column) has one writer; row and column tiles do not overlap",
+    "readfirstlane": "row scalarization occurs before column-tail divergence, with wave-uniform row id under block(64,4) on target wave64",
+    "numerical": "existing p4 loop loads4 terms ahead but adds each output in original increasing CSR p order; tail sequential; no new split/reduction/precision change",
+    "finite_input_scope": "does not prove arbitrary finite fp32 sequential correctness; original d429 numerical limitations remain",
+    "source_arithmetic_order_preserved": true,
+    "bitwise_machine_result_claim": false
+  },
+  "compliance": {
+    "filename_or_seed_branch_added": false,
+    "host_dereference_of_device_data_added": false,
+    "host_transfer_or_sync_added": false,
+    "extra_kernel_or_scratch_or_atomics_added": false,
+    "pointer_cache_added": false,
+    "third_party_spmm_added": false,
+    "numerical_tolerance_relaxed": false,
+    "new_reduction_order": false,
+    "official_files_modification_by_review": false
+  },
+  "schema_and_context": {
+    "actual_load_screen_context_completed": true,
+    "screen_cases": 72,
+    "public_cases": 6,
+    "exposed_tuning_cases": 66,
+    "changed_shape_tuning_cases": 16,
+    "protected_manifest_sha256": "74343d6ac3667bc76b2c5d1dc6196b5a9f534a76e82a575cb7342709c3129fed",
+    "validator_sha256": "79c660e3fbc5594430830c06fc943277077318c76d68bf93a6dc5437c0bd1716",
+    "fresh_spec_schema": "smallm_midwidth_r4_holdout_specifications_v1",
+    "freeze_schema": "smallm_midwidth_r4_acceptance_freeze_v1",
+    "final_review_schema": "smallm_midwidth_r4_final_review_v1",
+    "fresh_groups": {
+      "target_midwidth": 16,
+      "unchanged_control": 8
+    },
+    "spec_source_hashes_match_actual": true,
+    "spec_source_group_shape_consistent": true,
+    "generator_spec_freeze_protocol_exact_agreement": true,
+    "fresh_holdout_exists_at_review": false,
+    "freeze_exists_at_review": false,
+    "source_proof_fields_match_actual_full_diff": true
+  },
+  "aggregation_review": {
+    "runbook_predeclared_primary_matches_screen_and_final": true,
+    "primary": "per case median of all six control/candidate paired ratios, then equal-case geometric mean",
+    "six_value_median": "arithmetic mean of sorted paired ratios at indices2 and3; not ratio of separately medianed runtimes",
+    "screen_uses_two_pair_analog": true,
+    "raw_pairs_retained": true,
+    "raw_pair_GM_retained": true,
+    "per_pair_group_GM_retained": true,
+    "no_adverse_pair_drop_detected": true,
+    "N40_raw_public6_retained_and_public5_exclusion_disclosed": true,
+    "sustained_delay_rule": "any case with candidate/control-1>0.10 in all6 pairs rejects; individual adverse pairs flagged for independent disposition",
+    "runbook_thresholds_match_parser_and_generator": true,
+    "median_delay_label": "100*(1/median_ratio-1), not literal sample median of candidate/control-1"
+  },
+  "limitations": [
+    "No GPU execution, real allocation, compilation, ISA or performance validation performed by this review.",
+    "Shape boundary M<=512 is an exposed-data-informed heuristic; occupancy or portability causality is not established.",
+    "Equal-case research groups do not represent hidden competition weights; no rank or award probability inference.",
+    "Changing from R3 raw-GM primary to R4 predeclared median primary cannot rehabilitate the rejected R3 result.",
+    "Median ratios can conceal order effects or outliers; retain and inspect all AB/BA ratios, raw-GM and every adverse case before any promotion.",
+    "Source and protocol review alone does not replace official18+6, static/dynamic/offset/stream/new-path numerical/cold-first-call/same-address-update gates.",
+    "AGENTS.md points to migration/20261008/HANDOFF.md, which is absent in current checkout; no remote action taken."
+  ],
+  "bound_files": {
+    "RUNBOOK.md": "4122ab3e4f86f6ce1d1b14a735bca5a6d2beb0e7f519e51aea4ec57764dc0efd",
+    "initial-state.json": "85fbb1e4a769a2235c3af3cf9e0ea62ddcb023ec27b966e283d172916ff57661",
+    "control/solution_template.hip": "d429c2634b07251ef19c70bd63a21531747ac7d10024f625937c112065b77acc",
+    "candidates/midwidth_tile256_smallm.hip": "8feea640aeb47e17352533c44b702ffee622d4fc62e6eb7c2430626f7e10aa95",
+    "reviews/midwidth-source-proof.json": "db34d6709edc9d9f82681936448625b360c124512c12e2f50a8d5bfc424bc990",
+    "reviews/midwidth-source-review.md": "3c5c0cacc1c9084f92537797897c360c471ab16c624221a25c56c38dedaef29f",
+    "reviews/analyze_screen.py": "d946c3e90a13fa636497a17a10c86a0feb85db7667242e7299c7caec675787ac",
+    "reviews/analyze_final.py": "c610ae0f44768212318d1fc81bc0d3e9bc7a130b69bfe0a8d9fc9212552938d5",
+    "tools/freeze_midwidth.py": "7f18bcf0e16f097bc75e7bcebcba159f5c52f37b50a54a4595a54f43ac75c502",
+    "tools/qualify_new.py": "f89d9abd0ed085c3249567769da62fdd26982e0f85d2f1066aac602d5580eac6",
+    "tools/qualify_final_new.py": "afefd68b0bf344ffb4af3afc43d79de86ad28784217605175687af07274a6b82",
+    "validation/matched_bench.hip": "79c660e3fbc5594430830c06fc943277077318c76d68bf93a6dc5437c0bd1716",
+    "validation/fresh_midwidth_data.py": "bdd50c48783d3e39edfebb138f01dd0d8edb568c003f488a92cdbbcb7d9587c3",
+    "data/holdout-specifications.json": "9219dcb213a70912164aa05a4fe07f83e7cf4fdf23fc61ba1704ea1d5e7ac975"
+  }
+}

@@ -1,0 +1,16 @@
+PIPELINE_COMMAND ["/opt/homebrew/opt/python@3.14/bin/python3.14", "/Users/renfate/Desktop/\u5148\u5bfc\u676f/CSCC/problem-2/experiments/aligned-heavy-round-20261016-1830/tools/research_new.py", "extra", "negative_aligned_ungated", "/Users/renfate/Desktop/\u5148\u5bfc\u676f/CSCC/problem-2/experiments/aligned-heavy-round-20261016-1830/validation/aligned_heavy_stress.hip"]
+{"label": "aligned_heavy_stress-negative_aligned_ungated", "exit_code": 1, "log": "/Users/renfate/Desktop/\u5148\u5bfc\u676f/CSCC/problem-2/experiments/aligned-heavy-round-20261016-1830/logs/20261016T104756Z-c3bbb3cc-aligned_heavy_stress-negative_aligned_ungated/run.log"}
+PIPELINE_EXIT 1
+PIPELINE_COMMAND ["/opt/homebrew/opt/python@3.14/bin/python3.14", "/Users/renfate/Desktop/\u5148\u5bfc\u676f/CSCC/problem-2/experiments/aligned-heavy-round-20261016-1830/tools/research_new.py", "suite", "aligned_heavy_fp64_s2_wave"]
+{"label": "suite-aligned_heavy_fp64_s2_wave", "exit_code": 0, "log": "/Users/renfate/Desktop/\u5148\u5bfc\u676f/CSCC/problem-2/experiments/aligned-heavy-round-20261016-1830/logs/20261016T104813Z-1807618d-suite-aligned_heavy_fp64_s2_wave/run.log"}
+PIPELINE_EXIT 0
+PIPELINE_COMMAND ["/opt/homebrew/opt/python@3.14/bin/python3.14", "/Users/renfate/Desktop/\u5148\u5bfc\u676f/CSCC/problem-2/experiments/aligned-heavy-round-20261016-1830/tools/research_new.py", "extra", "aligned_heavy_fp64_s2_wave", "/Users/renfate/Desktop/\u5148\u5bfc\u676f/CSCC/problem-2/experiments/aligned-heavy-round-20261016-1830/validation/aligned_heavy_stress.hip"]
+{"label": "aligned_heavy_stress-aligned_heavy_fp64_s2_wave", "exit_code": 0, "log": "/Users/renfate/Desktop/\u5148\u5bfc\u676f/CSCC/problem-2/experiments/aligned-heavy-round-20261016-1830/logs/20261016T104837Z-c1b48fb7-aligned_heavy_stress-aligned_heavy_fp64_s2_wave/run.log"}
+PIPELINE_EXIT 0
+PIPELINE_COMMAND ["/opt/homebrew/opt/python@3.14/bin/python3.14", "/Users/renfate/Desktop/\u5148\u5bfc\u676f/CSCC/problem-2/experiments/aligned-heavy-round-20261016-1830/tools/qualify_new.py", "build", "current_control", "aligned_heavy_fp64_s2_wave"]
+{"label": "matched-build", "exit_code": 0, "log": "/Users/renfate/Desktop/\u5148\u5bfc\u676f/CSCC/problem-2/experiments/aligned-heavy-round-20261016-1830/logs/20261016T104854Z-c2dd95c8-matched-build/run.log"}
+PIPELINE_EXIT 0
+PIPELINE_COMMAND ["/opt/homebrew/opt/python@3.14/bin/python3.14", "/Users/renfate/Desktop/\u5148\u5bfc\u676f/CSCC/problem-2/experiments/aligned-heavy-round-20261016-1830/tools/qualify_new.py", "measure", "current_control", "aligned_heavy_fp64_s2_wave", "--panels", "public", "tuning", "--rounds", "2", "--iters", "200"]
+{"label": "qualification", "exit_code": 0, "log": "/Users/renfate/Desktop/\u5148\u5bfc\u676f/CSCC/problem-2/experiments/aligned-heavy-round-20261016-1830/logs/20261016T104911Z-fc0490e1-qualification/run.log"}
+PIPELINE_EXIT 0
+HEAVY_WAVE_SCREEN_PASS

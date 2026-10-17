@@ -1,0 +1,115 @@
+{
+  "schema": "window_midwidth_r5_final_delivery_decision_v1",
+  "created_utc": "2026-10-17T10:05:18.823792+00:00",
+  "decision": "REJECT_62455_PROMOTION_KEEP_D429",
+  "qualified": false,
+  "allow_delivery": false,
+  "candidate_sha256": "6245584202bb8fa07585845bd359c83c3ea10de93d7c6e6a68b7cb0f3c3dc896",
+  "control_sha256": "d429c2634b07251ef19c70bd63a21531747ac7d10024f625937c112065b77acc",
+  "freeze_sha256": "b3528c21c07abd4544bb615802d6d05cd537e737bda64143662584d2a6bcd5fb",
+  "frozen_input_count": 130,
+  "all_frozen_inputs_unchanged": true,
+  "reason": "Predeclared unchanged8 primary median-ratio geometric mean 0.961562628 < 0.99. Target gains and auxiliary PASS do not override this failure.",
+  "main_parser_pass": true,
+  "main_performance_thresholds_met": false,
+  "auxiliary_parser_pass": true,
+  "auxiliary_regression_gate_pass": true,
+  "primary_aggregation": "per_case_median_of_six_paired_ratios_then_equal_case_geometric_mean",
+  "panels": {
+    "public": {
+      "case_count": 6,
+      "equal_case_geometric_mean": 0.9966759410574961,
+      "raw_pair_ratio_equal_case_geometric_mean": 0.986451097653898,
+      "minimum": null,
+      "threshold_met": null
+    },
+    "public_without_N40": {
+      "case_count": 5,
+      "equal_case_geometric_mean": 0.9977381903973944,
+      "raw_pair_ratio_equal_case_geometric_mean": 0.9989539461973646,
+      "minimum": 0.99,
+      "threshold_met": true
+    },
+    "public_N40_unchanged": {
+      "case_count": 1,
+      "equal_case_geometric_mean": 0.9913816342703126,
+      "raw_pair_ratio_equal_case_geometric_mean": 0.9262453233787048,
+      "minimum": null,
+      "threshold_met": null
+    },
+    "holdout": {
+      "case_count": 24,
+      "equal_case_geometric_mean": 1.6023391630931967,
+      "raw_pair_ratio_equal_case_geometric_mean": 1.593910320206749,
+      "minimum": 1.05,
+      "threshold_met": true
+    },
+    "target_midwidth": {
+      "case_count": 16,
+      "equal_case_geometric_mean": 2.068439789482863,
+      "raw_pair_ratio_equal_case_geometric_mean": 2.140733946695166,
+      "minimum": 1.2,
+      "threshold_met": true
+    },
+    "unchanged_control": {
+      "case_count": 8,
+      "equal_case_geometric_mean": 0.9615626275671926,
+      "raw_pair_ratio_equal_case_geometric_mean": 0.8836214622733463,
+      "minimum": 0.99,
+      "threshold_met": false
+    }
+  },
+  "official": [
+    {
+      "path": "logs/20261017T045829Z-b6c86c7a-official-solution_template/summary.json",
+      "sha256": "7a34205a9e471e1e0ce65abebced78b9f0f84c6bf5dc5146caebb835b293aafe",
+      "correctness": 18,
+      "benchmarks": 6,
+      "source_sha256": "d429c2634b07251ef19c70bd63a21531747ac7d10024f625937c112065b77acc"
+    },
+    {
+      "path": "logs/20261017T045857Z-21459a28-official-midwidth_tile256_window/summary.json",
+      "sha256": "749b4a6af0bdf746bb2333a6d950a70e2ffa6b890846dd951b1fe6ff2b13996c",
+      "correctness": 18,
+      "benchmarks": 6,
+      "source_sha256": "6245584202bb8fa07585845bd359c83c3ea10de93d7c6e6a68b7cb0f3c3dc896"
+    }
+  ],
+  "environment": {
+    "hostname": "cgrp-rd5juhy3-7655ddb6f5-h5tk6",
+    "card": "Z200SM_80",
+    "arch": "gfx906:sramecc+:xnack-",
+    "compute_units": 64,
+    "before_after_device_sdk_protected_consistent": true
+  },
+  "evidence": {
+    "primary": {
+      "path": "reviews/final-paired-independent.json",
+      "sha256": "0eacfb648df99d9fbc139b8ded84ce6e7a17d2e220e9f820f7c4b4b18f9eb478"
+    },
+    "auxiliary": {
+      "path": "reviews/final-auxiliary-independent.json",
+      "sha256": "8f70977b512a760773a4da87ffc7690b842ebf7985b924c5d6332cc649cf09fc"
+    },
+    "existing_final_integrity": {
+      "path": "reviews/frozen-final-integrity-refresh.json",
+      "sha256": "11a113df28d894f846310d1fd2851b4018b5a0ba7f533bde8c0bd03eb53fbd81"
+    },
+    "independent_source": {
+      "path": "reviews/independent-source-review.json",
+      "sha256": "b79ab2301d9469aedf74c39e44fe5128289c265f4c6bbc4a11a462908f9a722d"
+    }
+  },
+  "formal_source_unchanged": true,
+  "existing_final_zip_unchanged": true,
+  "existing_final_zip": "/Users/renfate/Desktop/先导杯/CSCC/problem-2/交付包/problem-2-final-20261016.zip",
+  "existing_final_zip_sha256": "722c843085a401da15e69c6df66d745e73bfd9ef86560fb1116f8b19c9a4bb51",
+  "all_raw_pairs_retained": true,
+  "thresholds_not_changed": true,
+  "timing_anomaly_disposition": "Same-binary R4 diagnosis shows short-event variability also with an identical executable. It does not establish the cause or authorize excluding any R5 cases or overturning frozen gates.",
+  "not_completed": [
+    "No dedicated new-path adversarial numerical harness beyond saved official, stage3 and matched checks; candidate already rejected.",
+    "No R5 standalone package rebuild, final PDF or source promotion; release-prep remains an unpublished draft."
+  ],
+  "stop_scope": "Close this measured optimization round. Preserve d429 as the accepted submission; no claim of hardware optimum, hidden-test improvement or award probability."
+}

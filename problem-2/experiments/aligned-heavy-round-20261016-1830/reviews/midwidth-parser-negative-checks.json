@@ -1,0 +1,28 @@
+{
+  "kind": "in_memory_negative_parser_checks_on_actual_saved_logs",
+  "GPU_measurements_added": false,
+  "original_log_sha256": "a4838072b88a39f281b5392d555df46db972ba600ff98c634453ed6fd89630ca",
+  "parser_sha256": "33255b8ba9c36265e563d08c2b0bcdc962bb1945a1ede1dae49ca1d97283d804",
+  "checks": [
+    {
+      "mutation": "pre_false",
+      "correctly_rejected": true,
+      "reason": "original correctness PRE failed/mismatched"
+    },
+    {
+      "mutation": "missing_post",
+      "correctly_rejected": true,
+      "reason": "wrong/missing MATCHED_POSTCHECK at line 6"
+    },
+    {
+      "mutation": "wrong_iters",
+      "correctly_rejected": true,
+      "reason": "timing case/iters/scope differs"
+    },
+    {
+      "mutation": "trailing_duplicate_pass",
+      "correctly_rejected": true,
+      "reason": "extra/trailing records after PASS"
+    }
+  ]
+}

@@ -1,0 +1,1297 @@
+{
+  "schema": "smallm_midwidth_r4_auxiliary_independent_review_v1",
+  "parser_pass": true,
+  "auxiliary_regression_gate_pass": false,
+  "auxiliary_rejection_reasons": [
+    {
+      "scope": "dynamic_first_after_update_wall",
+      "case": "deep_dynamic_N260_0",
+      "reasons": [
+        "dynamic_frame_median_delay_over10_percent"
+      ]
+    }
+  ],
+  "individual_pair_regressions_requiring_explicit_review": [
+    {
+      "scope": "steady_serial_wall",
+      "case": "misaligned_250x130x40_d30.bin",
+      "pairs": [
+        5
+      ]
+    },
+    {
+      "scope": "dynamic_first_after_update_wall",
+      "case": "deep_dynamic_N260_0",
+      "pairs": [
+        2,
+        3,
+        5
+      ]
+    }
+  ],
+  "auxiliary_policy": {
+    "schema": "smallm_midwidth_r4_auxiliary_policy_v1",
+    "round": "midwidth-smallm-round-20261017",
+    "pairs": 6,
+    "cases": [
+      {
+        "file": "misaligned_250x130x40_d30.bin",
+        "relative": "reference/数据集/misaligned_250x130x40_d30.bin",
+        "sha256": "1a58d61d8fbade2f08eac028f06011e233f3c4ff75348174b06092a66f85f09e",
+        "shape": {
+          "M": 250,
+          "K": 130,
+          "N": 40,
+          "nnz": 9750
+        },
+        "panel": "public"
+      },
+      {
+        "file": "uniform_2048x2048x512_d10.bin",
+        "relative": "reference/数据集/uniform_2048x2048x512_d10.bin",
+        "sha256": "a84236ee618ecb3de24e9d61df08c7d8d13a7ecc85a84a1b7ed6863628559c41",
+        "shape": {
+          "M": 2048,
+          "K": 2048,
+          "N": 512,
+          "nnz": 419430
+        },
+        "panel": "public"
+      },
+      {
+        "file": "mh07_n320_uniform.bin",
+        "relative": "experiments/midwidth-smallm-round-20261017/data/tuning/mh07_n320_uniform.bin",
+        "sha256": "146cafba3216521eb1674b7f23d0dc38e16c5b54f43bbb3bbe56e4be2c2326d2",
+        "shape": {
+          "M": 1025,
+          "K": 1031,
+          "N": 320,
+          "nnz": 105575
+        },
+        "panel": "exposed_tuning"
+      }
+    ],
+    "targets": [
+      "probe_cold_call",
+      "probe_dynamic_first"
+    ],
+    "process_count": 48,
+    "cold_process_count": 36,
+    "dynamic_process_count": 12,
+    "cold_validated_calls": 7416,
+    "dynamic_measured_validated_calls": 9600,
+    "warmups": 5,
+    "iterations": 200,
+    "event_primary_metric_included": false,
+    "aggregation": "median of six paired process-level ratios per case; equal-case geometric mean within each wall-clock scope only",
+    "cold_first_scope": "fresh-process first ns_spmm plus requested nondefault stream wait; loading/init/allocation/upload/validation outside",
+    "steady_serial_scope": "median of 200 serial ns_spmm plus requested-stream waits after first call and 5 warmups; external poison/copy/checks outside",
+    "dynamic_scope": "same addresses; first ns_spmm plus requested-stream wait after each external upload/poison/sync; 200 observations per frame; no HIP events",
+    "regression_policy": {
+      "dynamic_reject_if_any_frame_median_delay_fraction_gt": 0.1,
+      "dynamic_reject_if_any_frame_all_six_pair_delays_gt": 0.1,
+      "cold_reject_if_any_case_all_six_pair_delays_gt": 0.1,
+      "any_pair_delay_gt": 0.1,
+      "any_pair_delay_requires_explicit_review": true,
+      "no_event_wall_metric_pooling": true,
+      "no_unfavorable_case_or_pair_exclusion": true
+    },
+    "data_selection": "Two public shapes plus exposed R3 mh07 N320/M1025 selected before fresh R4 holdout generation. This large-M case must take unchanged d429 fallback under the R4 M<=512 dispatch; it previously had sustained R3 regression. All six pairs retained. Dynamic uses unchanged stage3 N260 frames36..39 including heavy nnz16505 frame38; wall scopes never enter event primary."
+  },
+  "auxiliary_policy_sha256": "86c4c00b211ab7fdf467257477b2b509a5bb5e29f99e1a98c113bc2c893d438b",
+  "evidence_kind": "saved_runner_logs",
+  "actual_GPU_validation_claim": "Only complete supplied runner logs reviewed; current runtime qualification remains separate.",
+  "event_primary_metric_included": false,
+  "source_sha256": {
+    "current_control": "d429c2634b07251ef19c70bd63a21531747ac7d10024f625937c112065b77acc",
+    "midwidth_tile256_smallm": "8feea640aeb47e17352533c44b702ffee622d4fc62e6eb7c2430626f7e10aa95"
+  },
+  "freeze_sha256": "42f73e54f1e8330ab1960a0f07be3d7fa6c85aba3cd9b4f7632d414ce74cc72b",
+  "frozen_acceptance_policy": {
+    "cold_dynamic_required": true,
+    "fresh_holdout_gm_min": 1.05,
+    "persistent_delay_fraction_max": 0.1,
+    "public_without_N40_gm_min": 0.99,
+    "target_midwidth_gm_min": 1.2,
+    "unchanged_control_gm_min": 0.99
+  },
+  "auxiliary_tool_sha256": "ec8985337f7c82082db7a72eff9d382ce8ac35d89d9ef4f9df584a1e275655a7",
+  "frozen_common_compile_flags_sha256": "32f8a2a630ab9f5ecacdd5e0a640705fa04ec348b3cae2d0589fdbc5dcf57953",
+  "freshness": {
+    "tuning_cases": 66,
+    "fresh_holdout_cases": 24,
+    "content_hashes_disjoint_from_tuning_and_reference": true,
+    "fixture_spec_sha256": "9219dcb213a70912164aa05a4fe07f83e7cf4fdf23fc61ba1704ea1d5e7ac975"
+  },
+  "command_script_sha256": "6f00ba0769cbee360b8314cd15b090d065f8959b7ff41a05646b8f549bdf5ac8",
+  "runtime_gate_reviewed": false,
+  "final_acceptance_decision": false,
+  "validator_sha256": {
+    "probe_cold_call.hip": "7230b5e91ec9ad42f4c35e9cecec872920dd56ded3373cc31fe340c29fbba6a1",
+    "probe_dynamic_first.hip": "1b68c4c6485bd41fed9210438c17f297718d2e97ae17a7e58a2d8f3b97039089",
+    "stage3_validate.hip": "e9156bfffe730b79849f0a364e1d506e973415b3ec3484be5b19b8d3286c926a"
+  },
+  "build_receipts": [
+    {
+      "version": "current_control",
+      "target": "probe_cold_call",
+      "source_sha256": "d429c2634b07251ef19c70bd63a21531747ac7d10024f625937c112065b77acc",
+      "binary_sha256": "bfc1c5e6bfb0e0a0ba466e778b4ebb2495ca681e1193582a2445f19a9c6ea1e7",
+      "validator_sha256": "7230b5e91ec9ad42f4c35e9cecec872920dd56ded3373cc31fe340c29fbba6a1",
+      "stage3_sha256": "e9156bfffe730b79849f0a364e1d506e973415b3ec3484be5b19b8d3286c926a",
+      "flags": "# CMAKE generated file: DO NOT EDIT!\n# Generated by \"Unix Makefiles\" Generator, CMake Version 3.26\n\n# compile HIP with /opt/dtk/llvm/bin/clang++\nHIP_DEFINES = -D__HIP_ROCclr__=1\n\nHIP_INCLUDES = -I/root/private_data/p2-workspace-20261008/experiments/midwidth-smallm-round-20261017/versions/current_control/probe_cold_call-src\n\nHIP_FLAGS = -O3 -DNDEBUG -std=gnu++17 --offload-arch=gfx906 --offload-arch=gfx926 --offload-arch=gfx928 --offload-arch=gfx936 -mllvm -amdgpu-early-inline-all=true -mllvm -amdgpu-function-calls=false\n\n",
+      "flags_sha256": "17d811d8890b181abf555a18c4db6864400f5eb17ab61714c567d2796395ca7e",
+      "compile_flags_sha256": "a7265a150fa3a003191b16d6fb54604a3a80f489a541e89e09c1bec32c2fc73c"
+    },
+    {
+      "version": "current_control",
+      "target": "probe_dynamic_first",
+      "source_sha256": "d429c2634b07251ef19c70bd63a21531747ac7d10024f625937c112065b77acc",
+      "binary_sha256": "19102105def816265b8ead82dad985e934f0e91fb01283680e15c33f3252a52d",
+      "validator_sha256": "1b68c4c6485bd41fed9210438c17f297718d2e97ae17a7e58a2d8f3b97039089",
+      "stage3_sha256": "e9156bfffe730b79849f0a364e1d506e973415b3ec3484be5b19b8d3286c926a",
+      "flags": "# CMAKE generated file: DO NOT EDIT!\n# Generated by \"Unix Makefiles\" Generator, CMake Version 3.26\n\n# compile HIP with /opt/dtk/llvm/bin/clang++\nHIP_DEFINES = -D__HIP_ROCclr__=1\n\nHIP_INCLUDES = -I/root/private_data/p2-workspace-20261008/experiments/midwidth-smallm-round-20261017/versions/current_control/probe_dynamic_first-src\n\nHIP_FLAGS = -O3 -DNDEBUG -std=gnu++17 --offload-arch=gfx906 --offload-arch=gfx926 --offload-arch=gfx928 --offload-arch=gfx936 -mllvm -amdgpu-early-inline-all=true -mllvm -amdgpu-function-calls=false\n\n",
+      "flags_sha256": "7bdcd5cc2de777f3616861889b394ce0347d744771d7170e4811a04172245d0e",
+      "compile_flags_sha256": "a7265a150fa3a003191b16d6fb54604a3a80f489a541e89e09c1bec32c2fc73c"
+    },
+    {
+      "version": "midwidth_tile256_smallm",
+      "target": "probe_cold_call",
+      "source_sha256": "8feea640aeb47e17352533c44b702ffee622d4fc62e6eb7c2430626f7e10aa95",
+      "binary_sha256": "39b6ec2417e15e7949db2d187c489d8990c329b9980b5de86a83f4f2141a5bc6",
+      "validator_sha256": "7230b5e91ec9ad42f4c35e9cecec872920dd56ded3373cc31fe340c29fbba6a1",
+      "stage3_sha256": "e9156bfffe730b79849f0a364e1d506e973415b3ec3484be5b19b8d3286c926a",
+      "flags": "# CMAKE generated file: DO NOT EDIT!\n# Generated by \"Unix Makefiles\" Generator, CMake Version 3.26\n\n# compile HIP with /opt/dtk/llvm/bin/clang++\nHIP_DEFINES = -D__HIP_ROCclr__=1\n\nHIP_INCLUDES = -I/root/private_data/p2-workspace-20261008/experiments/midwidth-smallm-round-20261017/versions/midwidth_tile256_smallm/probe_cold_call-src\n\nHIP_FLAGS = -O3 -DNDEBUG -std=gnu++17 --offload-arch=gfx906 --offload-arch=gfx926 --offload-arch=gfx928 --offload-arch=gfx936 -mllvm -amdgpu-early-inline-all=true -mllvm -amdgpu-function-calls=false\n\n",
+      "flags_sha256": "71c2879f3f4572ea426ce1d307eae1b2a0c7fa493900f282bdfcd778f2a744ad",
+      "compile_flags_sha256": "a7265a150fa3a003191b16d6fb54604a3a80f489a541e89e09c1bec32c2fc73c"
+    },
+    {
+      "version": "midwidth_tile256_smallm",
+      "target": "probe_dynamic_first",
+      "source_sha256": "8feea640aeb47e17352533c44b702ffee622d4fc62e6eb7c2430626f7e10aa95",
+      "binary_sha256": "7acec30ba0f018c8d0075d4eaa230f56c259aeee18880040281970bd519deae7",
+      "validator_sha256": "1b68c4c6485bd41fed9210438c17f297718d2e97ae17a7e58a2d8f3b97039089",
+      "stage3_sha256": "e9156bfffe730b79849f0a364e1d506e973415b3ec3484be5b19b8d3286c926a",
+      "flags": "# CMAKE generated file: DO NOT EDIT!\n# Generated by \"Unix Makefiles\" Generator, CMake Version 3.26\n\n# compile HIP with /opt/dtk/llvm/bin/clang++\nHIP_DEFINES = -D__HIP_ROCclr__=1\n\nHIP_INCLUDES = -I/root/private_data/p2-workspace-20261008/experiments/midwidth-smallm-round-20261017/versions/midwidth_tile256_smallm/probe_dynamic_first-src\n\nHIP_FLAGS = -O3 -DNDEBUG -std=gnu++17 --offload-arch=gfx906 --offload-arch=gfx926 --offload-arch=gfx928 --offload-arch=gfx936 -mllvm -amdgpu-early-inline-all=true -mllvm -amdgpu-function-calls=false\n\n",
+      "flags_sha256": "8fb0dc7ed85314d2b568c3814b832835749ebfb36d0f14b04623e1c68807d1a4",
+      "compile_flags_sha256": "a7265a150fa3a003191b16d6fb54604a3a80f489a541e89e09c1bec32c2fc73c"
+    }
+  ],
+  "measure_evidence": {
+    "path": "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/midwidth-smallm-round-20261017/logs/20261017T045154Z-8220d8ab-auxiliary-measure/run.log",
+    "log_sha256": "7fa00589a27d310f55d26a7978a47862b18749039c9d478ed39483cf643aa4d8",
+    "outer_exit_code": 0,
+    "command_sha256": "5d595ad7255c81e8632da84b92958258e4713f590f3bb8a9c2c33a9f2daf8db6",
+    "command_json_sha256": "c79aabdd25874f59822e9e1fd078db4027bbef871f791f334f2a86fae1a6dc7a",
+    "exit_file": "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/midwidth-smallm-round-20261017/logs/20261017T045154Z-8220d8ab-auxiliary-measure/exit-code.txt",
+    "exit_file_sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+  },
+  "build_evidence": {
+    "path": "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/midwidth-smallm-round-20261017/logs/20261017T045042Z-6f28a9bc-auxiliary-build/run.log",
+    "log_sha256": "16caba6c77c174406712b2fb48fc6f5b85fbc4156fb4658a8094c2986b6837e3",
+    "outer_exit_code": 0,
+    "command_sha256": "5dd863daf80aa7dc63904c8e18d837699450a7e296febd1cb4fb354fbaede38b",
+    "command_json_sha256": "1d6fe64a21c4edf6cf4738b20e3d5e7614679f28f5df6a3ba86e652458e0d90e",
+    "exit_file": "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/midwidth-smallm-round-20261017/logs/20261017T045042Z-6f28a9bc-auxiliary-build/exit-code.txt",
+    "exit_file_sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+  },
+  "inventory": {
+    "pairs": 6,
+    "processes": 48,
+    "cold_processes": 36,
+    "dynamic_processes": 12,
+    "cold_validated_calls": 7416,
+    "dynamic_measured_validated_calls": 9600,
+    "entries": [
+      {
+        "pair": 0,
+        "order": 0,
+        "version": "current_control",
+        "target": "probe_cold_call",
+        "file": "misaligned_250x130x40_d30.bin",
+        "exit_code": 0
+      },
+      {
+        "pair": 0,
+        "order": 0,
+        "version": "current_control",
+        "target": "probe_cold_call",
+        "file": "uniform_2048x2048x512_d10.bin",
+        "exit_code": 0
+      },
+      {
+        "pair": 0,
+        "order": 0,
+        "version": "current_control",
+        "target": "probe_cold_call",
+        "file": "mh07_n320_uniform.bin",
+        "exit_code": 0
+      },
+      {
+        "pair": 0,
+        "order": 0,
+        "version": "current_control",
+        "target": "probe_dynamic_first",
+        "file": null,
+        "exit_code": 0
+      },
+      {
+        "pair": 0,
+        "order": 1,
+        "version": "midwidth_tile256_smallm",
+        "target": "probe_cold_call",
+        "file": "misaligned_250x130x40_d30.bin",
+        "exit_code": 0
+      },
+      {
+        "pair": 0,
+        "order": 1,
+        "version": "midwidth_tile256_smallm",
+        "target": "probe_cold_call",
+        "file": "uniform_2048x2048x512_d10.bin",
+        "exit_code": 0
+      },
+      {
+        "pair": 0,
+        "order": 1,
+        "version": "midwidth_tile256_smallm",
+        "target": "probe_cold_call",
+        "file": "mh07_n320_uniform.bin",
+        "exit_code": 0
+      },
+      {
+        "pair": 0,
+        "order": 1,
+        "version": "midwidth_tile256_smallm",
+        "target": "probe_dynamic_first",
+        "file": null,
+        "exit_code": 0
+      },
+      {
+        "pair": 1,
+        "order": 0,
+        "version": "midwidth_tile256_smallm",
+        "target": "probe_cold_call",
+        "file": "misaligned_250x130x40_d30.bin",
+        "exit_code": 0
+      },
+      {
+        "pair": 1,
+        "order": 0,
+        "version": "midwidth_tile256_smallm",
+        "target": "probe_cold_call",
+        "file": "uniform_2048x2048x512_d10.bin",
+        "exit_code": 0
+      },
+      {
+        "pair": 1,
+        "order": 0,
+        "version": "midwidth_tile256_smallm",
+        "target": "probe_cold_call",
+        "file": "mh07_n320_uniform.bin",
+        "exit_code": 0
+      },
+      {
+        "pair": 1,
+        "order": 0,
+        "version": "midwidth_tile256_smallm",
+        "target": "probe_dynamic_first",
+        "file": null,
+        "exit_code": 0
+      },
+      {
+        "pair": 1,
+        "order": 1,
+        "version": "current_control",
+        "target": "probe_cold_call",
+        "file": "misaligned_250x130x40_d30.bin",
+        "exit_code": 0
+      },
+      {
+        "pair": 1,
+        "order": 1,
+        "version": "current_control",
+        "target": "probe_cold_call",
+        "file": "uniform_2048x2048x512_d10.bin",
+        "exit_code": 0
+      },
+      {
+        "pair": 1,
+        "order": 1,
+        "version": "current_control",
+        "target": "probe_cold_call",
+        "file": "mh07_n320_uniform.bin",
+        "exit_code": 0
+      },
+      {
+        "pair": 1,
+        "order": 1,
+        "version": "current_control",
+        "target": "probe_dynamic_first",
+        "file": null,
+        "exit_code": 0
+      },
+      {
+        "pair": 2,
+        "order": 0,
+        "version": "current_control",
+        "target": "probe_cold_call",
+        "file": "misaligned_250x130x40_d30.bin",
+        "exit_code": 0
+      },
+      {
+        "pair": 2,
+        "order": 0,
+        "version": "current_control",
+        "target": "probe_cold_call",
+        "file": "uniform_2048x2048x512_d10.bin",
+        "exit_code": 0
+      },
+      {
+        "pair": 2,
+        "order": 0,
+        "version": "current_control",
+        "target": "probe_cold_call",
+        "file": "mh07_n320_uniform.bin",
+        "exit_code": 0
+      },
+      {
+        "pair": 2,
+        "order": 0,
+        "version": "current_control",
+        "target": "probe_dynamic_first",
+        "file": null,
+        "exit_code": 0
+      },
+      {
+        "pair": 2,
+        "order": 1,
+        "version": "midwidth_tile256_smallm",
+        "target": "probe_cold_call",
+        "file": "misaligned_250x130x40_d30.bin",
+        "exit_code": 0
+      },
+      {
+        "pair": 2,
+        "order": 1,
+        "version": "midwidth_tile256_smallm",
+        "target": "probe_cold_call",
+        "file": "uniform_2048x2048x512_d10.bin",
+        "exit_code": 0
+      },
+      {
+        "pair": 2,
+        "order": 1,
+        "version": "midwidth_tile256_smallm",
+        "target": "probe_cold_call",
+        "file": "mh07_n320_uniform.bin",
+        "exit_code": 0
+      },
+      {
+        "pair": 2,
+        "order": 1,
+        "version": "midwidth_tile256_smallm",
+        "target": "probe_dynamic_first",
+        "file": null,
+        "exit_code": 0
+      },
+      {
+        "pair": 3,
+        "order": 0,
+        "version": "midwidth_tile256_smallm",
+        "target": "probe_cold_call",
+        "file": "misaligned_250x130x40_d30.bin",
+        "exit_code": 0
+      },
+      {
+        "pair": 3,
+        "order": 0,
+        "version": "midwidth_tile256_smallm",
+        "target": "probe_cold_call",
+        "file": "uniform_2048x2048x512_d10.bin",
+        "exit_code": 0
+      },
+      {
+        "pair": 3,
+        "order": 0,
+        "version": "midwidth_tile256_smallm",
+        "target": "probe_cold_call",
+        "file": "mh07_n320_uniform.bin",
+        "exit_code": 0
+      },
+      {
+        "pair": 3,
+        "order": 0,
+        "version": "midwidth_tile256_smallm",
+        "target": "probe_dynamic_first",
+        "file": null,
+        "exit_code": 0
+      },
+      {
+        "pair": 3,
+        "order": 1,
+        "version": "current_control",
+        "target": "probe_cold_call",
+        "file": "misaligned_250x130x40_d30.bin",
+        "exit_code": 0
+      },
+      {
+        "pair": 3,
+        "order": 1,
+        "version": "current_control",
+        "target": "probe_cold_call",
+        "file": "uniform_2048x2048x512_d10.bin",
+        "exit_code": 0
+      },
+      {
+        "pair": 3,
+        "order": 1,
+        "version": "current_control",
+        "target": "probe_cold_call",
+        "file": "mh07_n320_uniform.bin",
+        "exit_code": 0
+      },
+      {
+        "pair": 3,
+        "order": 1,
+        "version": "current_control",
+        "target": "probe_dynamic_first",
+        "file": null,
+        "exit_code": 0
+      },
+      {
+        "pair": 4,
+        "order": 0,
+        "version": "current_control",
+        "target": "probe_cold_call",
+        "file": "misaligned_250x130x40_d30.bin",
+        "exit_code": 0
+      },
+      {
+        "pair": 4,
+        "order": 0,
+        "version": "current_control",
+        "target": "probe_cold_call",
+        "file": "uniform_2048x2048x512_d10.bin",
+        "exit_code": 0
+      },
+      {
+        "pair": 4,
+        "order": 0,
+        "version": "current_control",
+        "target": "probe_cold_call",
+        "file": "mh07_n320_uniform.bin",
+        "exit_code": 0
+      },
+      {
+        "pair": 4,
+        "order": 0,
+        "version": "current_control",
+        "target": "probe_dynamic_first",
+        "file": null,
+        "exit_code": 0
+      },
+      {
+        "pair": 4,
+        "order": 1,
+        "version": "midwidth_tile256_smallm",
+        "target": "probe_cold_call",
+        "file": "misaligned_250x130x40_d30.bin",
+        "exit_code": 0
+      },
+      {
+        "pair": 4,
+        "order": 1,
+        "version": "midwidth_tile256_smallm",
+        "target": "probe_cold_call",
+        "file": "uniform_2048x2048x512_d10.bin",
+        "exit_code": 0
+      },
+      {
+        "pair": 4,
+        "order": 1,
+        "version": "midwidth_tile256_smallm",
+        "target": "probe_cold_call",
+        "file": "mh07_n320_uniform.bin",
+        "exit_code": 0
+      },
+      {
+        "pair": 4,
+        "order": 1,
+        "version": "midwidth_tile256_smallm",
+        "target": "probe_dynamic_first",
+        "file": null,
+        "exit_code": 0
+      },
+      {
+        "pair": 5,
+        "order": 0,
+        "version": "midwidth_tile256_smallm",
+        "target": "probe_cold_call",
+        "file": "misaligned_250x130x40_d30.bin",
+        "exit_code": 0
+      },
+      {
+        "pair": 5,
+        "order": 0,
+        "version": "midwidth_tile256_smallm",
+        "target": "probe_cold_call",
+        "file": "uniform_2048x2048x512_d10.bin",
+        "exit_code": 0
+      },
+      {
+        "pair": 5,
+        "order": 0,
+        "version": "midwidth_tile256_smallm",
+        "target": "probe_cold_call",
+        "file": "mh07_n320_uniform.bin",
+        "exit_code": 0
+      },
+      {
+        "pair": 5,
+        "order": 0,
+        "version": "midwidth_tile256_smallm",
+        "target": "probe_dynamic_first",
+        "file": null,
+        "exit_code": 0
+      },
+      {
+        "pair": 5,
+        "order": 1,
+        "version": "current_control",
+        "target": "probe_cold_call",
+        "file": "misaligned_250x130x40_d30.bin",
+        "exit_code": 0
+      },
+      {
+        "pair": 5,
+        "order": 1,
+        "version": "current_control",
+        "target": "probe_cold_call",
+        "file": "uniform_2048x2048x512_d10.bin",
+        "exit_code": 0
+      },
+      {
+        "pair": 5,
+        "order": 1,
+        "version": "current_control",
+        "target": "probe_cold_call",
+        "file": "mh07_n320_uniform.bin",
+        "exit_code": 0
+      },
+      {
+        "pair": 5,
+        "order": 1,
+        "version": "current_control",
+        "target": "probe_dynamic_first",
+        "file": null,
+        "exit_code": 0
+      }
+    ]
+  },
+  "cold_first_call_wall": {
+    "scope": "fresh-process first ns_spmm plus requested nondefault stream wait; loading/init/allocation/upload/validation outside",
+    "aggregation": "median of six paired process-level ratios per case; equal-case geometric mean",
+    "equal_case_geometric_mean": 0.9905254492910578,
+    "per_case": [
+      {
+        "case": "misaligned_250x130x40_d30.bin",
+        "median_of_six_paired_ratios": 0.9897322507267423,
+        "median_candidate_delay_fraction": 0.010383823792858515,
+        "all_six_pairs_delay_over_10_percent": false,
+        "pairs": [
+          {
+            "pair": 0,
+            "order": "AB",
+            "control_wall_us": 813.87,
+            "candidate_wall_us": 794.689,
+            "control_over_candidate_ratio": 1.024136486097077,
+            "candidate_delay_fraction": -0.02356764593854055
+          },
+          {
+            "pair": 1,
+            "order": "BA",
+            "control_wall_us": 801.309,
+            "candidate_wall_us": 807.14,
+            "control_over_candidate_ratio": 0.9927757266397403,
+            "candidate_delay_fraction": 0.007276843265207278
+          },
+          {
+            "pair": 2,
+            "order": "AB",
+            "control_wall_us": 798.19,
+            "candidate_wall_us": 823.399,
+            "control_over_candidate_ratio": 0.9693842232016313,
+            "candidate_delay_fraction": 0.03158270587203549
+          },
+          {
+            "pair": 3,
+            "order": "BA",
+            "control_wall_us": 864.38,
+            "candidate_wall_us": 815.74,
+            "control_over_candidate_ratio": 1.059626841885895,
+            "candidate_delay_fraction": -0.05627154723616923
+          },
+          {
+            "pair": 4,
+            "order": "AB",
+            "control_wall_us": 774.929,
+            "candidate_wall_us": 816.93,
+            "control_over_candidate_ratio": 0.9485867822212429,
+            "candidate_delay_fraction": 0.05419980411108627
+          },
+          {
+            "pair": 5,
+            "order": "BA",
+            "control_wall_us": 787.87,
+            "candidate_wall_us": 798.499,
+            "control_over_candidate_ratio": 0.9866887748137443,
+            "candidate_delay_fraction": 0.013490804320509753
+          }
+        ],
+        "delay_over_10_percent_pairs": []
+      },
+      {
+        "case": "uniform_2048x2048x512_d10.bin",
+        "median_of_six_paired_ratios": 0.9935749155642402,
+        "median_candidate_delay_fraction": 0.006466972264227322,
+        "all_six_pairs_delay_over_10_percent": false,
+        "pairs": [
+          {
+            "pair": 0,
+            "order": "AB",
+            "control_wall_us": 1616.739,
+            "candidate_wall_us": 1628.139,
+            "control_over_candidate_ratio": 0.9929981408221289,
+            "candidate_delay_fraction": 0.0070512309036894205
+          },
+          {
+            "pair": 1,
+            "order": "BA",
+            "control_wall_us": 1595.419,
+            "candidate_wall_us": 1642.879,
+            "control_over_candidate_ratio": 0.971111688687968,
+            "candidate_delay_fraction": 0.029747671301394663
+          },
+          {
+            "pair": 2,
+            "order": "AB",
+            "control_wall_us": 1661.519,
+            "candidate_wall_us": 1589.419,
+            "control_over_candidate_ratio": 1.0453624878021466,
+            "candidate_delay_fraction": -0.04339402679114712
+          },
+          {
+            "pair": 3,
+            "order": "BA",
+            "control_wall_us": 1647.199,
+            "candidate_wall_us": 1656.889,
+            "control_over_candidate_ratio": 0.9941516903063513,
+            "candidate_delay_fraction": 0.005882713624765223
+          },
+          {
+            "pair": 4,
+            "order": "AB",
+            "control_wall_us": 1638.269,
+            "candidate_wall_us": 1627.869,
+            "control_over_candidate_ratio": 1.0063887204682933,
+            "candidate_delay_fraction": -0.0063481638241339455
+          },
+          {
+            "pair": 5,
+            "order": "BA",
+            "control_wall_us": 1565.949,
+            "candidate_wall_us": 1700.649,
+            "control_over_candidate_ratio": 0.9207949435774226,
+            "candidate_delay_fraction": 0.08601812702712519
+          }
+        ],
+        "delay_over_10_percent_pairs": []
+      },
+      {
+        "case": "mh07_n320_uniform.bin",
+        "median_of_six_paired_ratios": 0.9882767402275989,
+        "median_candidate_delay_fraction": 0.011870280026456403,
+        "all_six_pairs_delay_over_10_percent": false,
+        "pairs": [
+          {
+            "pair": 0,
+            "order": "AB",
+            "control_wall_us": 954.609,
+            "candidate_wall_us": 1002.269,
+            "control_over_candidate_ratio": 0.9524478957246009,
+            "candidate_delay_fraction": 0.04992620015105653
+          },
+          {
+            "pair": 1,
+            "order": "BA",
+            "control_wall_us": 953.19,
+            "candidate_wall_us": 967.209,
+            "control_over_candidate_ratio": 0.9855057179989021,
+            "candidate_delay_fraction": 0.014707456016114229
+          },
+          {
+            "pair": 2,
+            "order": "AB",
+            "control_wall_us": 960.91,
+            "candidate_wall_us": 969.59,
+            "control_over_candidate_ratio": 0.9910477624562959,
+            "candidate_delay_fraction": 0.009033104036798578
+          },
+          {
+            "pair": 3,
+            "order": "BA",
+            "control_wall_us": 947.309,
+            "candidate_wall_us": 994.31,
+            "control_over_candidate_ratio": 0.9527300338928504,
+            "candidate_delay_fraction": 0.0496152786471995
+          },
+          {
+            "pair": 4,
+            "order": "AB",
+            "control_wall_us": 976.759,
+            "candidate_wall_us": 945.319,
+            "control_over_candidate_ratio": 1.0332586142878755,
+            "candidate_delay_fraction": -0.03218808324264233
+          },
+          {
+            "pair": 5,
+            "order": "BA",
+            "control_wall_us": 966.189,
+            "candidate_wall_us": 958.539,
+            "control_over_candidate_ratio": 1.0079808959259873,
+            "candidate_delay_fraction": -0.007917705542083375
+          }
+        ],
+        "delay_over_10_percent_pairs": []
+      }
+    ],
+    "per_pair": [
+      {
+        "pair": 0,
+        "order": "AB",
+        "equal_case_geometric_mean": 0.9894241357686705
+      },
+      {
+        "pair": 1,
+        "order": "BA",
+        "equal_case_geometric_mean": 0.9830897318541924
+      },
+      {
+        "pair": 2,
+        "order": "AB",
+        "equal_case_geometric_mean": 1.0014266578580895
+      },
+      {
+        "pair": 3,
+        "order": "BA",
+        "equal_case_geometric_mean": 1.0012099435323432
+      },
+      {
+        "pair": 4,
+        "order": "AB",
+        "equal_case_geometric_mean": 0.9954450424065607
+      },
+      {
+        "pair": 5,
+        "order": "BA",
+        "equal_case_geometric_mean": 0.97110264740263
+      }
+    ]
+  },
+  "steady_serial_wall": {
+    "scope": "median of 200 serial ns_spmm plus requested-stream waits after first call and 5 warmups; external poison/copy/checks outside",
+    "aggregation": "median of six paired process-level ratios per case; equal-case geometric mean",
+    "equal_case_geometric_mean": 1.005697407366749,
+    "per_case": [
+      {
+        "case": "misaligned_250x130x40_d30.bin",
+        "median_of_six_paired_ratios": 1.0145091022012314,
+        "median_candidate_delay_fraction": -0.014301502334737037,
+        "all_six_pairs_delay_over_10_percent": false,
+        "pairs": [
+          {
+            "pair": 0,
+            "order": "AB",
+            "control_wall_us": 35.605000000000004,
+            "candidate_wall_us": 34.195,
+            "control_over_candidate_ratio": 1.04123409855242,
+            "candidate_delay_fraction": -0.03960117960960552
+          },
+          {
+            "pair": 1,
+            "order": "BA",
+            "control_wall_us": 34.675,
+            "candidate_wall_us": 34.445,
+            "control_over_candidate_ratio": 1.0066773116562635,
+            "candidate_delay_fraction": -0.0066330209084354275
+          },
+          {
+            "pair": 2,
+            "order": "AB",
+            "control_wall_us": 35.285,
+            "candidate_wall_us": 34.28,
+            "control_over_candidate_ratio": 1.0293173862310383,
+            "candidate_delay_fraction": -0.02848235794246834
+          },
+          {
+            "pair": 3,
+            "order": "BA",
+            "control_wall_us": 35.25,
+            "candidate_wall_us": 34.735,
+            "control_over_candidate_ratio": 1.01482654383187,
+            "candidate_delay_fraction": -0.014609929078014172
+          },
+          {
+            "pair": 4,
+            "order": "AB",
+            "control_wall_us": 34.66,
+            "candidate_wall_us": 34.175,
+            "control_over_candidate_ratio": 1.0141916605705925,
+            "candidate_delay_fraction": -0.013993075591459903
+          },
+          {
+            "pair": 5,
+            "order": "BA",
+            "control_wall_us": 35.16,
+            "candidate_wall_us": 39.01,
+            "control_over_candidate_ratio": 0.9013073570879261,
+            "candidate_delay_fraction": 0.10949943117178607
+          }
+        ],
+        "delay_over_10_percent_pairs": [
+          5
+        ]
+      },
+      {
+        "case": "uniform_2048x2048x512_d10.bin",
+        "median_of_six_paired_ratios": 0.9999245501853828,
+        "median_candidate_delay_fraction": 7.550666534289485e-05,
+        "all_six_pairs_delay_over_10_percent": false,
+        "pairs": [
+          {
+            "pair": 0,
+            "order": "AB",
+            "control_wall_us": 787.77,
+            "candidate_wall_us": 825.9845,
+            "control_over_candidate_ratio": 0.9537346039786461,
+            "candidate_delay_fraction": 0.0485097173032738
+          },
+          {
+            "pair": 1,
+            "order": "BA",
+            "control_wall_us": 829.4095,
+            "candidate_wall_us": 828.874,
+            "control_over_candidate_ratio": 1.000646057181188,
+            "candidate_delay_fraction": -0.0006456400607901536
+          },
+          {
+            "pair": 2,
+            "order": "AB",
+            "control_wall_us": 831.355,
+            "candidate_wall_us": 784.999,
+            "control_over_candidate_ratio": 1.0590523045252287,
+            "candidate_delay_fraction": -0.05575957322684055
+          },
+          {
+            "pair": 3,
+            "order": "BA",
+            "control_wall_us": 828.6495,
+            "candidate_wall_us": 828.8995,
+            "control_over_candidate_ratio": 0.999698395281937,
+            "candidate_delay_fraction": 0.0003016957109127638
+          },
+          {
+            "pair": 4,
+            "order": "AB",
+            "control_wall_us": 829.5595,
+            "candidate_wall_us": 829.4345000000001,
+            "control_over_candidate_ratio": 1.0001507050888285,
+            "candidate_delay_fraction": -0.0001506823802269741
+          },
+          {
+            "pair": 5,
+            "order": "BA",
+            "control_wall_us": 795.109,
+            "candidate_wall_us": 827.585,
+            "control_over_candidate_ratio": 0.9607581094389096,
+            "candidate_delay_fraction": 0.04084471437249482
+          }
+        ],
+        "delay_over_10_percent_pairs": []
+      },
+      {
+        "case": "mh07_n320_uniform.bin",
+        "median_of_six_paired_ratios": 1.0027180029804401,
+        "median_candidate_delay_fraction": -0.002708671020658915,
+        "all_six_pairs_delay_over_10_percent": false,
+        "pairs": [
+          {
+            "pair": 0,
+            "order": "AB",
+            "control_wall_us": 156.825,
+            "candidate_wall_us": 155.94,
+            "control_over_candidate_ratio": 1.005675259715275,
+            "candidate_delay_fraction": -0.005643232902917239
+          },
+          {
+            "pair": 1,
+            "order": "BA",
+            "control_wall_us": 155.78,
+            "candidate_wall_us": 155.14,
+            "control_over_candidate_ratio": 1.0041253061750677,
+            "candidate_delay_fraction": -0.004108357940685647
+          },
+          {
+            "pair": 2,
+            "order": "AB",
+            "control_wall_us": 156.02,
+            "candidate_wall_us": 155.87,
+            "control_over_candidate_ratio": 1.0009623404118817,
+            "candidate_delay_fraction": -0.0009614152031791612
+          },
+          {
+            "pair": 3,
+            "order": "BA",
+            "control_wall_us": 154.57999999999998,
+            "candidate_wall_us": 157.315,
+            "control_over_candidate_ratio": 0.9826144995709245,
+            "candidate_delay_fraction": 0.01769310389442369
+          },
+          {
+            "pair": 4,
+            "order": "AB",
+            "control_wall_us": 158.025,
+            "candidate_wall_us": 155.70499999999998,
+            "control_over_candidate_ratio": 1.0148999710991942,
+            "candidate_delay_fraction": -0.01468122132573968
+          },
+          {
+            "pair": 5,
+            "order": "BA",
+            "control_wall_us": 156.61,
+            "candidate_wall_us": 156.405,
+            "control_over_candidate_ratio": 1.0013106997858126,
+            "candidate_delay_fraction": -0.0013089841006321823
+          }
+        ],
+        "delay_over_10_percent_pairs": []
+      }
+    ],
+    "per_pair": [
+      {
+        "pair": 0,
+        "order": "AB",
+        "equal_case_geometric_mean": 0.9995654344023966
+      },
+      {
+        "pair": 1,
+        "order": "BA",
+        "equal_case_geometric_mean": 1.0038131804639674
+      },
+      {
+        "pair": 2,
+        "order": "AB",
+        "equal_case_geometric_mean": 1.0295042696238073
+      },
+      {
+        "pair": 3,
+        "order": "BA",
+        "equal_case_geometric_mean": 0.9989597587191842
+      },
+      {
+        "pair": 4,
+        "order": "AB",
+        "equal_case_geometric_mean": 1.0097245297219428
+      },
+      {
+        "pair": 5,
+        "order": "BA",
+        "equal_case_geometric_mean": 0.9535686048405542
+      }
+    ]
+  },
+  "dynamic_first_after_update_wall": {
+    "scope": "same addresses; first ns_spmm plus requested-stream wait after each external upload/poison/sync; 200 observations per frame; no HIP events",
+    "aggregation": "median of six paired process-level ratios per case; equal-case geometric mean",
+    "equal_case_geometric_mean": 1.49425102585613,
+    "per_case": [
+      {
+        "case": "deep_dynamic_N260_0",
+        "median_of_six_paired_ratios": 0.9060514082838322,
+        "median_candidate_delay_fraction": 0.10386895613121605,
+        "all_six_pairs_delay_over_10_percent": false,
+        "pairs": [
+          {
+            "pair": 0,
+            "order": "AB",
+            "control_wall_us": 68.02000000000001,
+            "candidate_wall_us": 74.12950000000001,
+            "control_over_candidate_ratio": 0.9175834182073264,
+            "candidate_delay_fraction": 0.08981917083210811
+          },
+          {
+            "pair": 1,
+            "order": "BA",
+            "control_wall_us": 75.25999999999999,
+            "candidate_wall_us": 73.83500000000001,
+            "control_over_candidate_ratio": 1.0192997900724585,
+            "candidate_delay_fraction": -0.018934360882274515
+          },
+          {
+            "pair": 2,
+            "order": "AB",
+            "control_wall_us": 62.644999999999996,
+            "candidate_wall_us": 75.78,
+            "control_over_candidate_ratio": 0.8266693058854578,
+            "candidate_delay_fraction": 0.20967355734695525
+          },
+          {
+            "pair": 3,
+            "order": "BA",
+            "control_wall_us": 59.29,
+            "candidate_wall_us": 75.75999999999999,
+            "control_over_candidate_ratio": 0.7826029567053855,
+            "candidate_delay_fraction": 0.277787147917018
+          },
+          {
+            "pair": 4,
+            "order": "AB",
+            "control_wall_us": 75.715,
+            "candidate_wall_us": 74.935,
+            "control_over_candidate_ratio": 1.0104090211516648,
+            "candidate_delay_fraction": -0.010301789605758449
+          },
+          {
+            "pair": 5,
+            "order": "BA",
+            "control_wall_us": 69.285,
+            "candidate_wall_us": 77.455,
+            "control_over_candidate_ratio": 0.8945193983603382,
+            "candidate_delay_fraction": 0.11791874143032399
+          }
+        ],
+        "delay_over_10_percent_pairs": [
+          2,
+          3,
+          5
+        ]
+      },
+      {
+        "case": "deep_dynamic_N260_1",
+        "median_of_six_paired_ratios": 1.5092525378231878,
+        "median_candidate_delay_fraction": -0.33718036065013646,
+        "all_six_pairs_delay_over_10_percent": false,
+        "pairs": [
+          {
+            "pair": 0,
+            "order": "AB",
+            "control_wall_us": 96.59,
+            "candidate_wall_us": 65.24000000000001,
+            "control_over_candidate_ratio": 1.4805334150827711,
+            "candidate_delay_fraction": -0.32456776063774706
+          },
+          {
+            "pair": 1,
+            "order": "BA",
+            "control_wall_us": 98.17500000000001,
+            "candidate_wall_us": 61.845,
+            "control_over_candidate_ratio": 1.5874363327674026,
+            "candidate_delay_fraction": -0.37005347593582893
+          },
+          {
+            "pair": 2,
+            "order": "AB",
+            "control_wall_us": 96.6,
+            "candidate_wall_us": 62.81,
+            "control_over_candidate_ratio": 1.5379716605636045,
+            "candidate_delay_fraction": -0.34979296066252585
+          },
+          {
+            "pair": 3,
+            "order": "BA",
+            "control_wall_us": 93.97999999999999,
+            "candidate_wall_us": 63.665,
+            "control_over_candidate_ratio": 1.4761642974946987,
+            "candidate_delay_fraction": -0.3225686316237497
+          },
+          {
+            "pair": 4,
+            "order": "AB",
+            "control_wall_us": 97.85499999999999,
+            "candidate_wall_us": 63.575,
+            "control_over_candidate_ratio": 1.5392056626032242,
+            "candidate_delay_fraction": -0.3503142404578201
+          },
+          {
+            "pair": 5,
+            "order": "BA",
+            "control_wall_us": 95.67,
+            "candidate_wall_us": 69.745,
+            "control_over_candidate_ratio": 1.3717112337801993,
+            "candidate_delay_fraction": -0.2709835894219713
+          }
+        ],
+        "delay_over_10_percent_pairs": []
+      },
+      {
+        "case": "deep_dynamic_N260_2",
+        "median_of_six_paired_ratios": 2.4653947608077478,
+        "median_candidate_delay_fraction": -0.5943849932353298,
+        "all_six_pairs_delay_over_10_percent": false,
+        "pairs": [
+          {
+            "pair": 0,
+            "order": "AB",
+            "control_wall_us": 6450.040999999999,
+            "candidate_wall_us": 2618.9930000000004,
+            "control_over_candidate_ratio": 2.4627942877281455,
+            "candidate_delay_fraction": -0.5939571546909546
+          },
+          {
+            "pair": 1,
+            "order": "BA",
+            "control_wall_us": 6431.161,
+            "candidate_wall_us": 2581.5384999999997,
+            "control_over_candidate_ratio": 2.491212507580267,
+            "candidate_delay_fraction": -0.5985890416986918
+          },
+          {
+            "pair": 2,
+            "order": "AB",
+            "control_wall_us": 6433.201499999999,
+            "candidate_wall_us": 2612.533,
+            "control_over_candidate_ratio": 2.4624383691995466,
+            "candidate_delay_fraction": -0.593898465639542
+          },
+          {
+            "pair": 3,
+            "order": "BA",
+            "control_wall_us": 6458.101000000001,
+            "candidate_wall_us": 2624.818,
+            "control_over_candidate_ratio": 2.460399540082398,
+            "candidate_delay_fraction": -0.593561946460732
+          },
+          {
+            "pair": 4,
+            "order": "AB",
+            "control_wall_us": 6485.1955,
+            "candidate_wall_us": 2627.718,
+            "control_over_candidate_ratio": 2.46799523388735,
+            "candidate_delay_fraction": -0.594812831779705
+          },
+          {
+            "pair": 5,
+            "order": "BA",
+            "control_wall_us": 6466.665,
+            "candidate_wall_us": 2615.703,
+            "control_over_candidate_ratio": 2.4722474225858213,
+            "candidate_delay_fraction": -0.5955097411107579
+          }
+        ],
+        "delay_over_10_percent_pairs": []
+      },
+      {
+        "case": "deep_dynamic_N260_3",
+        "median_of_six_paired_ratios": 1.4787441086478381,
+        "median_candidate_delay_fraction": -0.3237359062440341,
+        "all_six_pairs_delay_over_10_percent": false,
+        "pairs": [
+          {
+            "pair": 0,
+            "order": "AB",
+            "control_wall_us": 108.80000000000001,
+            "candidate_wall_us": 71.205,
+            "control_over_candidate_ratio": 1.527982585492592,
+            "candidate_delay_fraction": -0.34554227941176474
+          },
+          {
+            "pair": 1,
+            "order": "BA",
+            "control_wall_us": 107.61,
+            "candidate_wall_us": 72.435,
+            "control_over_candidate_ratio": 1.4856077862911576,
+            "candidate_delay_fraction": -0.32687482575968774
+          },
+          {
+            "pair": 2,
+            "order": "AB",
+            "control_wall_us": 106.825,
+            "candidate_wall_us": 73.94999999999999,
+            "control_over_candidate_ratio": 1.444557133198107,
+            "candidate_delay_fraction": -0.3077463140650598
+          },
+          {
+            "pair": 3,
+            "order": "BA",
+            "control_wall_us": 105.86500000000001,
+            "candidate_wall_us": 71.92500000000001,
+            "control_over_candidate_ratio": 1.4718804310045186,
+            "candidate_delay_fraction": -0.32059698672838044
+          },
+          {
+            "pair": 4,
+            "order": "AB",
+            "control_wall_us": 109.86,
+            "candidate_wall_us": 73.61,
+            "control_over_candidate_ratio": 1.492460263551148,
+            "candidate_delay_fraction": -0.3299654105224832
+          },
+          {
+            "pair": 5,
+            "order": "BA",
+            "control_wall_us": 107.10499999999999,
+            "candidate_wall_us": 73.11,
+            "control_over_candidate_ratio": 1.4649842702776636,
+            "candidate_delay_fraction": -0.3173988142477008
+          }
+        ],
+        "delay_over_10_percent_pairs": []
+      }
+    ],
+    "per_pair": [
+      {
+        "pair": 0,
+        "order": "AB",
+        "equal_case_geometric_mean": 1.5036701490226698
+      },
+      {
+        "pair": 1,
+        "order": "BA",
+        "equal_case_geometric_mean": 1.5643297272787762
+      },
+      {
+        "pair": 2,
+        "order": "AB",
+        "equal_case_geometric_mean": 1.4582939015106775
+      },
+      {
+        "pair": 3,
+        "order": "BA",
+        "equal_case_geometric_mean": 1.4301730418623793
+      },
+      {
+        "pair": 4,
+        "order": "AB",
+        "equal_case_geometric_mean": 1.5470709820561954
+      },
+      {
+        "pair": 5,
+        "order": "BA",
+        "equal_case_geometric_mean": 1.4519255181425488
+      }
+    ]
+  },
+  "postcheck_evidence": {
+    "process_checks": "Every cold/dynamic observation, final probe summary/pass and process exit checked.",
+    "input_and_protected_manifest_checks": "Unique AUX_POSTCHECK binds actual re-read source, validator, stage3, ELF, flags, three inputs and protected workspace manifest to the pre-run receipts.",
+    "requested_stream": "Bound validator source plus explicit nondefault_nonblocking_stream protocol; functional stream dependency validation is a separate stage3 gate."
+  },
+  "protocol_gaps": [
+    "Auxiliary ELF hashes are not in acceptance-freeze.json; this review pins them to the separate successful build bundle and identical measure receipts.",
+    "Dynamic observations omit reference_inf; the bound stage3 validator checks its original tolerance, while the parser checks finite error <= emitted tolerance.",
+    "These diagnostics synchronize the passed stream but do not replace the adversarial stage3 requested-stream dependency gate.",
+    "Regression disposition follows the current freeze acceptance policy; auxiliary wall ratios remain separate from the event primary metric.",
+    "AUX_POSTCHECK records an actual before/after byte-identity re-read of remote acceptance-freeze.json; current Pod/runtime provenance remains a separate gate."
+  ]
+}

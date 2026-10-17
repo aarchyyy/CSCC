@@ -1,0 +1,50 @@
+{
+  "schema": "window_midwidth_r5_data_aux_local_review_v1",
+  "CPU_only": true,
+  "remote_commands_executed": false,
+  "fresh24_generated": false,
+  "acceptance_freeze_created": false,
+  "fresh_spec_cases": 24,
+  "fresh_target16_M32_to512": true,
+  "fresh_unchanged8": true,
+  "fresh_seed_range": [
+    20261017501,
+    20261017524
+  ],
+  "fresh_seeds_disjoint_from_all90_tuning": true,
+  "expected_fresh_bytes": 29478192,
+  "boundary_target_M32N260_mixed": true,
+  "boundary_target_M32N508_all_empty": true,
+  "unchanged_M9N260_all_empty_M17N320_M31N508_guards": true,
+  "tiny_unrelated_seed_encode_patterns": [
+    "uniform",
+    "repeated",
+    "block",
+    "mixed",
+    "longtail",
+    "isolated",
+    "emptytail",
+    "all_empty"
+  ],
+  "tiny_repeated_encoding_identical": true,
+  "tiny_format_degree_finite_double_spots_pass": true,
+  "missing_freeze_rejected": true,
+  "source_protocol_thresholds_compatible": true,
+  "frozen_input_paths_count": 122,
+  "aux_cold_cases": [
+    "misaligned_250x130x40_d30.bin",
+    "uniform_2048x2048x512_d10.bin",
+    "mh07_n320_uniform.bin"
+  ],
+  "aux_cold_processes": 36,
+  "aux_dynamic_processes": 12,
+  "aux_measured_dynamic_calls": 9600,
+  "aux_cold_validated_calls": 7416,
+  "bound_files": {
+    "validation/fresh_midwidth_data.py": "b59eaf3a9b6092e74f0ece6b819cb667d2fc687ce18d03eb9e24bc8bb1d3de44",
+    "data/holdout-specifications.json": "091d7aa102908d461f40f84e82b13d41422ef1797e7c57588c9ad98862b3bf18",
+    "tools/auxiliary_new.py": "2fb6a3692660a21c3610076e1c2f9e03407c87c11685dbc5858677664d1e859e",
+    "tools/auxiliary-policy.json": "53a80f90a2e753b23d1b0f62dcfc77a4cc71a4d9af6c688aa13ad6b407d445a3",
+    "reviews/analyze_auxiliary_r3.py": "714932f9d194d3a27efe9c536c19cb6afd19c10226f68cd58faadd26b0c542ad"
+  }
+}

@@ -1,0 +1,33 @@
+FINAL_PIPELINE_COMMAND ["/opt/homebrew/opt/python@3.14/bin/python3.14", "/Users/renfate/Desktop/\u5148\u5bfc\u676f/CSCC/problem-2/experiments/aligned-heavy-round-20261016-1830/tools/research_new.py", "prepare", "/Users/renfate/Desktop/\u5148\u5bfc\u676f/CSCC/problem-2/experiments/aligned-heavy-round-20261016-1830/control/solution_template.hip", "/Users/renfate/Desktop/\u5148\u5bfc\u676f/CSCC/problem-2/experiments/aligned-heavy-round-20261016-1830/candidates/midwidth_tile256.hip"]
+{"label": "prepare", "exit_code": 0, "log": "/Users/renfate/Desktop/\u5148\u5bfc\u676f/CSCC/problem-2/experiments/aligned-heavy-round-20261016-1830/logs/20261017T043722Z-a0450798-prepare/run.log"}
+FINAL_PIPELINE_EXIT 0
+FINAL_PIPELINE_COMMAND ["/opt/homebrew/opt/python@3.14/bin/python3.14", "/Users/renfate/Desktop/\u5148\u5bfc\u676f/CSCC/problem-2/experiments/aligned-heavy-round-20261016-1830/tools/research_new.py", "suite", "current_control"]
+{"label": "suite-current_control", "exit_code": 0, "log": "/Users/renfate/Desktop/\u5148\u5bfc\u676f/CSCC/problem-2/experiments/aligned-heavy-round-20261016-1830/logs/20261017T043729Z-d3b1bd93-suite-current_control/run.log"}
+FINAL_PIPELINE_EXIT 0
+FINAL_PIPELINE_COMMAND ["/opt/homebrew/opt/python@3.14/bin/python3.14", "/Users/renfate/Desktop/\u5148\u5bfc\u676f/CSCC/problem-2/experiments/aligned-heavy-round-20261016-1830/tools/research_new.py", "suite", "midwidth_tile256"]
+{"label": "suite-midwidth_tile256", "exit_code": 0, "log": "/Users/renfate/Desktop/\u5148\u5bfc\u676f/CSCC/problem-2/experiments/aligned-heavy-round-20261016-1830/logs/20261017T043736Z-defc07d7-suite-midwidth_tile256/run.log"}
+FINAL_PIPELINE_EXIT 0
+FINAL_PIPELINE_COMMAND ["/opt/homebrew/opt/python@3.14/bin/python3.14", "/Users/renfate/Desktop/\u5148\u5bfc\u676f/CSCC/problem-2/experiments/aligned-heavy-round-20261016-1830/tools/qualify_final_new.py", "build", "current_control", "midwidth_tile256"]
+{"label": "matched-build", "exit_code": 0, "log": "/Users/renfate/Desktop/\u5148\u5bfc\u676f/CSCC/problem-2/experiments/aligned-heavy-round-20261016-1830/logs/20261017T043742Z-d7378ec1-matched-build/run.log"}
+FINAL_PIPELINE_EXIT 0
+FINAL_PIPELINE_COMMAND ["/opt/homebrew/opt/python@3.14/bin/python3.14", "/Users/renfate/Desktop/\u5148\u5bfc\u676f/CSCC/problem-2/experiments/aligned-heavy-round-20261016-1830/tools/freeze_midwidth.py", "--build-log", "/Users/renfate/Desktop/\u5148\u5bfc\u676f/CSCC/problem-2/experiments/aligned-heavy-round-20261016-1830/logs/20261016T104019Z-452691dc-matched-build/run.log", "--screen-log", "/Users/renfate/Desktop/\u5148\u5bfc\u676f/CSCC/problem-2/experiments/aligned-heavy-round-20261016-1830/logs/20261016T104050Z-a55fa5f9-qualification/run.log"]
+ACCEPTANCE_FROZEN {"path": "/Users/renfate/Desktop/\u5148\u5bfc\u676f/CSCC/problem-2/experiments/aligned-heavy-round-20261016-1830/acceptance-freeze.json", "sha256": "d152d8306b5da91ddc5490b1b5c3d6cc731808f618b8edcd4498d5df8562a590", "inputs": 87, "binaries": {"current_control": "61fb5d9a5dd87daa9edda2cf457be6bc53eec3c2d6e126e35a809448e24f4dd6", "midwidth_tile256": "37bf933f55253e0ec3893d0726cd6df199027d9914767374f8e550ee5dea8e0f"}}
+FINAL_PIPELINE_EXIT 0
+FINAL_PIPELINE_COMMAND ["/opt/homebrew/opt/python@3.14/bin/python3.14", "/Users/renfate/Desktop/\u5148\u5bfc\u676f/CSCC/problem-2/experiments/aligned-heavy-round-20261016-1830/validation/fresh_midwidth_data.py", "--panel", "holdout", "--acceptance-freeze", "/Users/renfate/Desktop/\u5148\u5bfc\u676f/CSCC/problem-2/experiments/aligned-heavy-round-20261016-1830/acceptance-freeze.json"]
+MIDWIDTH_HOLDOUT_GENERATED {"cases": 24, "total_bytes": 38990400, "manifest_sha256": "eebe7ef6f69840e62ffe039cf42d12d01a745babaa64c4edc9d3117b905e545c", "acceptance_freeze": {"path": "acceptance-freeze.json", "sha256": "d152d8306b5da91ddc5490b1b5c3d6cc731808f618b8edcd4498d5df8562a590"}}
+FINAL_PIPELINE_EXIT 0
+FINAL_PIPELINE_COMMAND ["/opt/homebrew/opt/python@3.14/bin/python3.14", "/Users/renfate/Desktop/\u5148\u5bfc\u676f/CSCC/problem-2/experiments/aligned-heavy-round-20261016-1830/validation/fresh_midwidth_data.py", "--panel", "holdout", "--acceptance-freeze", "/Users/renfate/Desktop/\u5148\u5bfc\u676f/CSCC/problem-2/experiments/aligned-heavy-round-20261016-1830/acceptance-freeze.json", "--verify-existing"]
+MIDWIDTH_HOLDOUT_BYTE_VERIFICATION_PASS {"cases": 24, "total_bytes": 38990400, "manifest_sha256": "eebe7ef6f69840e62ffe039cf42d12d01a745babaa64c4edc9d3117b905e545c"}
+FINAL_PIPELINE_EXIT 0
+FINAL_PIPELINE_COMMAND ["/opt/homebrew/opt/python@3.14/bin/python3.14", "/Users/renfate/Desktop/\u5148\u5bfc\u676f/CSCC/problem-2/experiments/aligned-heavy-round-20261016-1830/tools/stage_exposed_new.py"]
+{"label": "stage-exposed", "exit_code": 0, "log": "/Users/renfate/Desktop/\u5148\u5bfc\u676f/CSCC/problem-2/experiments/aligned-heavy-round-20261016-1830/logs/20261017T043800Z-dc5bde06-stage-exposed/run.log"}
+FINAL_PIPELINE_EXIT 0
+FINAL_PIPELINE_COMMAND ["/opt/homebrew/opt/python@3.14/bin/python3.14", "/Users/renfate/Desktop/\u5148\u5bfc\u676f/CSCC/problem-2/experiments/aligned-heavy-round-20261016-1830/tools/stage_frozen_new.py"]
+** WARNING: connection is not using a post-quantum key exchange algorithm.
+** This session may be vulnerable to "store now, decrypt later" attacks.
+** The server may need to be upgraded. See https://openssh.com/pq.html
+Traceback (most recent call last):
+  File "<stdin>", line 48, in <module>
+PermissionError: [Errno 13] Permission denied: '/work/home/scnuz0kitg/p2-workspace-20261008/.p2-test.lock'
+{"exit_code": 1, "log": "/Users/renfate/Desktop/\u5148\u5bfc\u676f/CSCC/problem-2/experiments/aligned-heavy-round-20261016-1830/logs/20261017T043807Z-14361f65-stage-frozen/run.log"}
+FINAL_PIPELINE_EXIT 1

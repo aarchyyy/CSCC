@@ -1,0 +1,89 @@
+UPDATED_GATE_PROGRESS construct adapted
+PREFIX GRAPH LANE 1/2; thread=139908750505536
+/opt/conda/lib/python3.10/site-packages/transformers/models/qwen2/modeling_qwen2.py:544: UserWarning: 1Torch was not compiled with memory efficient attention. (Triggered internally at /home/pytorch/aten/src/ATen/native/transformers/hip/sdp_utils.cpp:627.)
+  attn_output = torch.nn.functional.scaled_dot_product_attention(
+Prefix graph setup: 1/191 shapes
+Prefix graph setup: 32/191 shapes
+Prefix graph setup: 64/191 shapes
+Prefix graph setup: 96/191 shapes
+Prefix graph setup: 128/191 shapes
+Prefix graph setup: 160/191 shapes
+Prefix graph setup: 191/191 shapes
+PREFIX GRAPH INITIALIZATION: {'shapes': 191, 'setup_s': 60.84558848012239, 'reserved_before_bytes': 3292528640, 'reserved_after_bytes': 3695181824, 'free_after_bytes': 12483600384}
+PREFIX GRAPH LANE 2/2; thread=139908505138752
+Prefix graph setup: 1/191 shapes
+Prefix graph setup: 32/191 shapes
+Prefix graph setup: 64/191 shapes
+Prefix graph setup: 96/191 shapes
+Prefix graph setup: 128/191 shapes
+Prefix graph setup: 160/191 shapes
+Prefix graph setup: 191/191 shapes
+PREFIX GRAPH INITIALIZATION: {'shapes': 191, 'setup_s': 52.07306773494929, 'reserved_before_bytes': 3701473280, 'reserved_after_bytes': 4102029312, 'free_after_bytes': 11464966144}
+PREFIX GRAPH LANES INITIALIZATION: {'lanes': 2, 'shapes_per_lane': 191, 'setup_s': 113.04606273584068, 'capture_thread_ids': [139908750505536, 139908505138752], 'lane_setup': [{'shapes': 191, 'setup_s': 60.84558848012239, 'reserved_before_bytes': 3292528640, 'reserved_after_bytes': 3695181824, 'free_after_bytes': 12483600384}, {'shapes': 191, 'setup_s': 52.07306773494929, 'reserved_before_bytes': 3701473280, 'reserved_after_bytes': 4102029312, 'free_after_bytes': 11464966144}]}
+Prefill graph setup: 1/64; thread=139908750505536
+Prefill graph setup: 16/64; thread=139908750505536
+Prefill graph setup: 32/64; thread=139908750505536
+Prefill graph setup: 48/64; thread=139908750505536
+Prefill graph setup: 64/64; thread=139908750505536
+Prefill graph setup: 1/64; thread=139908505138752
+Prefill graph setup: 16/64; thread=139908505138752
+Prefill graph setup: 32/64; thread=139908505138752
+Prefill graph setup: 48/64; thread=139908505138752
+Prefill graph setup: 64/64; thread=139908505138752
+PREFIX PREFILL GRAPH INITIALIZATION: {'lanes': 2, 'shapes_per_lane': 64, 'setup_s': 40.004867332056165, 'capture_thread_ids': [139908750505536, 139908505138752], 'lane_setup': [{'shapes': 64, 'generic_width_min': 1, 'generic_width_max': 64, 'setup_s': 20.814266657922417, 'capture_thread_id': 139908750505536, 'reserved_before_bytes': 4102029312, 'reserved_after_bytes': 4435476480, 'free_after_bytes': 10994122752}, {'shapes': 64, 'generic_width_min': 1, 'generic_width_max': 64, 'setup_s': 19.185327168088406, 'capture_thread_id': 139908505138752, 'reserved_before_bytes': 4435476480, 'reserved_after_bytes': 4768923648, 'free_after_bytes': 10525704192}]}
+Runner: PyTorch math SDPA; semantics=standard; max_batch_size=4; max_batch_tokens=4096; batch_replay=True; replay_rtol=0.002; prefix_graph=True; prefix_graph_lanes=2; prefix_prefill_graph=True; prefix_clear_kv=False
+FINAL_CANDIDATE_SETUP {"mode": "rope", "native_sha256": "2b5836cdca6cce370b1df0fe6bb440f927d80fac94e060eb08cd0b6bf4f62483", "initialization_s": 163.33973143761978, "rope_build": {"command": ["/opt/dtk/bin/hipcc", "-O3", "-shared", "-fPIC", "-fno-fast-math", "-ffp-contract=off", "--offload-arch=gfx906:sramecc+:xnack-", "/root/private_data/p1-rope-20261009/submission/rope_exact.hip", "-o", "/root/private_data/p1-rope-20261009/logs/restored-operator-sLB6FS/build/rope_exact_49033c1638038af1.so"], "source_sha256": "ff7f5df1fef059d1af8c783ecc38d8f9b061d6d4c7f722ea26fe06c0d3e2a8fd", "library_sha256": "1d7ca6c4d1cc91acc2c319a21c7bcdacf18c41963946af33d6cd49bef7ca4932", "arch": "gfx906:sramecc+:xnack-"}, "rope_capture_dispatches": 57120, "rope_capture_fallbacks": 0, "concat_preparation": null, "scope": "Generic setup before original capture. Original generate/batch and official timers unchanged."}
+UPDATED_GATE_PROGRESS A single 1/10
+UPDATED_GATE_PROGRESS A single 2/10
+UPDATED_GATE_PROGRESS A single 3/10
+UPDATED_GATE_PROGRESS A single 4/10
+UPDATED_GATE_PROGRESS A single 5/10
+UPDATED_GATE_PROGRESS A single 6/10
+UPDATED_GATE_PROGRESS A single 7/10
+UPDATED_GATE_PROGRESS A single 8/10
+UPDATED_GATE_PROGRESS A single 9/10
+UPDATED_GATE_PROGRESS A single 10/10
+UPDATED_GATE_PROGRESS B10_batch public n=10 count=128
+UPDATED_GATE_PROGRESS B10_dynamic_single dynamic 1/10
+UPDATED_GATE_PROGRESS B10_dynamic_single dynamic 2/10
+UPDATED_GATE_PROGRESS B10_dynamic_single dynamic 3/10
+UPDATED_GATE_PROGRESS B10_dynamic_single dynamic 4/10
+UPDATED_GATE_PROGRESS B10_dynamic_single dynamic 5/10
+UPDATED_GATE_PROGRESS B10_dynamic_single dynamic 6/10
+UPDATED_GATE_PROGRESS B10_dynamic_single dynamic 7/10
+UPDATED_GATE_PROGRESS B10_dynamic_single dynamic 8/10
+UPDATED_GATE_PROGRESS B10_dynamic_single dynamic 9/10
+UPDATED_GATE_PROGRESS B10_dynamic_single dynamic 10/10
+UPDATED_GATE_PROGRESS C3x256_public public n=3 count=256
+UPDATED_GATE_PROGRESS C3x256_dynamic_single dynamic 1/3
+UPDATED_GATE_PROGRESS C3x256_dynamic_single dynamic 2/3
+UPDATED_GATE_PROGRESS C3x256_dynamic_single dynamic 3/3
+UPDATED_GATE_PROGRESS prefill_width64_65 public n=2 count=3
+UPDATED_GATE_PROGRESS width64_65_dynamic dynamic 1/2
+UPDATED_GATE_PROGRESS width64_65_dynamic dynamic 2/2
+UPDATED_GATE_PROGRESS capacity192_count3 public n=1 count=3
+UPDATED_GATE_PROGRESS capacity192_count3_dynamic dynamic 1/1
+UPDATED_GATE_PROGRESS capacity192_count4 public n=1 count=4
+UPDATED_GATE_PROGRESS capacity192_count4_dynamic dynamic 1/1
+UPDATED_GATE_PROGRESS short_count0 public n=1 count=0
+UPDATED_GATE_PROGRESS short_count0_dynamic dynamic 1/1
+UPDATED_GATE_PROGRESS short_count1 public n=1 count=1
+UPDATED_GATE_PROGRESS short_count1_dynamic dynamic 1/1
+UPDATED_GATE_PROGRESS short_count3 public n=1 count=3
+UPDATED_GATE_PROGRESS short_count3_dynamic dynamic 1/1
+UPDATED_GATE_PROGRESS short_count16 public n=1 count=16
+UPDATED_GATE_PROGRESS short_count16_dynamic dynamic 1/1
+UPDATED_GATE_PROGRESS mixed_repeated public n=4 count=3
+UPDATED_GATE_PROGRESS mixed_repeated_dynamic dynamic 1/4
+UPDATED_GATE_PROGRESS mixed_repeated_dynamic dynamic 2/4
+UPDATED_GATE_PROGRESS mixed_repeated_dynamic dynamic 3/4
+UPDATED_GATE_PROGRESS mixed_repeated_dynamic dynamic 4/4
+UPDATED_GATE_PROGRESS owner_swap_dynamic dynamic 1/2
+UPDATED_GATE_PROGRESS owner_swap_dynamic dynamic 2/2
+UPDATED_GATE_PROGRESS owner_swap_forward public n=2 count=128
+UPDATED_GATE_PROGRESS owner_swap_reversed public n=2 count=128
+UPDATED_GATE_PROGRESS eos_prefill_probe dynamic 1/1
+UPDATED_GATE_PROGRESS forced_prefill_eos_public public n=2 count=16
+UPDATED_GATE_PROGRESS forced_prefill_eos_dynamic dynamic 1/2
+UPDATED_GATE_PROGRESS forced_prefill_eos_dynamic dynamic 2/2
+UPDATED_GATE_STATUS {"mode": "adapted", "status": "ADAPTED_ALL_CORRECTNESS_GATES_PASS", "A_correctness": {"matched": 10, "total": 10, "match_rate": 1.0, "first_mismatches": []}, "checks": 44, "runner_closed": true, "output": "/root/private_data/p1-update-audit-20261016-v1/evidence/gates-adapted.json"}

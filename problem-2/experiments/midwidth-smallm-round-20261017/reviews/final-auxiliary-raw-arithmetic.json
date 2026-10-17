@@ -1,0 +1,586 @@
+{
+  "schema": "smallm_midwidth_r4_auxiliary_raw_arithmetic_review_v1",
+  "raw_log_sha256": "7fa00589a27d310f55d26a7978a47862b18749039c9d478ed39483cf643aa4d8",
+  "strict_review_sha256": "6b1921318da9384d0e8ac981e1f8f08105b2b4ca85873d70cbd2ad87d525cdf6",
+  "raw_process_ends": 48,
+  "raw_cold_process_summaries": 36,
+  "raw_dynamic_frame_processes": 48,
+  "raw_dynamic_checked_observations": 9600,
+  "strict_parser_pass": true,
+  "auxiliary_gate_pass": false,
+  "required_disposition": "REJECT_R4_BY_PREDECLARED_AUX_DYNAMIC_EMPTY_FRAME_MEDIAN_DELAY_GT10PCT",
+  "no_pair_or_case_dropped": true,
+  "all_10_case_scope_arithmetic_independently_recomputed": true,
+  "per_case_scope": [
+    {
+      "scope": "cold_first_call_wall",
+      "case": "misaligned_250x130x40_d30.bin",
+      "median_ratio": 0.9897322507267423,
+      "median_delay": 0.010383823792858515,
+      "all_six_delay_over10": false,
+      "pairs": [
+        {
+          "pair": 0,
+          "order": "AB",
+          "control_us": 813.87,
+          "candidate_us": 794.689,
+          "ratio": 1.024136486097077,
+          "delay_fraction": -0.02356764593854055
+        },
+        {
+          "pair": 1,
+          "order": "BA",
+          "control_us": 801.309,
+          "candidate_us": 807.14,
+          "ratio": 0.9927757266397403,
+          "delay_fraction": 0.007276843265207278
+        },
+        {
+          "pair": 2,
+          "order": "AB",
+          "control_us": 798.19,
+          "candidate_us": 823.399,
+          "ratio": 0.9693842232016313,
+          "delay_fraction": 0.03158270587203549
+        },
+        {
+          "pair": 3,
+          "order": "BA",
+          "control_us": 864.38,
+          "candidate_us": 815.74,
+          "ratio": 1.059626841885895,
+          "delay_fraction": -0.05627154723616923
+        },
+        {
+          "pair": 4,
+          "order": "AB",
+          "control_us": 774.929,
+          "candidate_us": 816.93,
+          "ratio": 0.9485867822212429,
+          "delay_fraction": 0.05419980411108627
+        },
+        {
+          "pair": 5,
+          "order": "BA",
+          "control_us": 787.87,
+          "candidate_us": 798.499,
+          "ratio": 0.9866887748137443,
+          "delay_fraction": 0.013490804320509753
+        }
+      ]
+    },
+    {
+      "scope": "cold_first_call_wall",
+      "case": "uniform_2048x2048x512_d10.bin",
+      "median_ratio": 0.9935749155642402,
+      "median_delay": 0.006466972264227322,
+      "all_six_delay_over10": false,
+      "pairs": [
+        {
+          "pair": 0,
+          "order": "AB",
+          "control_us": 1616.739,
+          "candidate_us": 1628.139,
+          "ratio": 0.9929981408221289,
+          "delay_fraction": 0.0070512309036894205
+        },
+        {
+          "pair": 1,
+          "order": "BA",
+          "control_us": 1595.419,
+          "candidate_us": 1642.879,
+          "ratio": 0.971111688687968,
+          "delay_fraction": 0.029747671301394663
+        },
+        {
+          "pair": 2,
+          "order": "AB",
+          "control_us": 1661.519,
+          "candidate_us": 1589.419,
+          "ratio": 1.0453624878021466,
+          "delay_fraction": -0.04339402679114712
+        },
+        {
+          "pair": 3,
+          "order": "BA",
+          "control_us": 1647.199,
+          "candidate_us": 1656.889,
+          "ratio": 0.9941516903063513,
+          "delay_fraction": 0.005882713624765223
+        },
+        {
+          "pair": 4,
+          "order": "AB",
+          "control_us": 1638.269,
+          "candidate_us": 1627.869,
+          "ratio": 1.0063887204682933,
+          "delay_fraction": -0.0063481638241339455
+        },
+        {
+          "pair": 5,
+          "order": "BA",
+          "control_us": 1565.949,
+          "candidate_us": 1700.649,
+          "ratio": 0.9207949435774226,
+          "delay_fraction": 0.08601812702712519
+        }
+      ]
+    },
+    {
+      "scope": "cold_first_call_wall",
+      "case": "mh07_n320_uniform.bin",
+      "median_ratio": 0.9882767402275989,
+      "median_delay": 0.011870280026456403,
+      "all_six_delay_over10": false,
+      "pairs": [
+        {
+          "pair": 0,
+          "order": "AB",
+          "control_us": 954.609,
+          "candidate_us": 1002.269,
+          "ratio": 0.9524478957246009,
+          "delay_fraction": 0.04992620015105653
+        },
+        {
+          "pair": 1,
+          "order": "BA",
+          "control_us": 953.19,
+          "candidate_us": 967.209,
+          "ratio": 0.9855057179989021,
+          "delay_fraction": 0.014707456016114229
+        },
+        {
+          "pair": 2,
+          "order": "AB",
+          "control_us": 960.91,
+          "candidate_us": 969.59,
+          "ratio": 0.9910477624562959,
+          "delay_fraction": 0.009033104036798578
+        },
+        {
+          "pair": 3,
+          "order": "BA",
+          "control_us": 947.309,
+          "candidate_us": 994.31,
+          "ratio": 0.9527300338928504,
+          "delay_fraction": 0.0496152786471995
+        },
+        {
+          "pair": 4,
+          "order": "AB",
+          "control_us": 976.759,
+          "candidate_us": 945.319,
+          "ratio": 1.0332586142878755,
+          "delay_fraction": -0.03218808324264233
+        },
+        {
+          "pair": 5,
+          "order": "BA",
+          "control_us": 966.189,
+          "candidate_us": 958.539,
+          "ratio": 1.0079808959259873,
+          "delay_fraction": -0.007917705542083375
+        }
+      ]
+    },
+    {
+      "scope": "steady_serial_wall",
+      "case": "misaligned_250x130x40_d30.bin",
+      "median_ratio": 1.0145091022012314,
+      "median_delay": -0.014301502334737037,
+      "all_six_delay_over10": false,
+      "pairs": [
+        {
+          "pair": 0,
+          "order": "AB",
+          "control_us": 35.605000000000004,
+          "candidate_us": 34.195,
+          "ratio": 1.04123409855242,
+          "delay_fraction": -0.03960117960960552
+        },
+        {
+          "pair": 1,
+          "order": "BA",
+          "control_us": 34.675,
+          "candidate_us": 34.445,
+          "ratio": 1.0066773116562635,
+          "delay_fraction": -0.0066330209084354275
+        },
+        {
+          "pair": 2,
+          "order": "AB",
+          "control_us": 35.285,
+          "candidate_us": 34.28,
+          "ratio": 1.0293173862310383,
+          "delay_fraction": -0.02848235794246834
+        },
+        {
+          "pair": 3,
+          "order": "BA",
+          "control_us": 35.25,
+          "candidate_us": 34.735,
+          "ratio": 1.01482654383187,
+          "delay_fraction": -0.014609929078014172
+        },
+        {
+          "pair": 4,
+          "order": "AB",
+          "control_us": 34.66,
+          "candidate_us": 34.175,
+          "ratio": 1.0141916605705925,
+          "delay_fraction": -0.013993075591459903
+        },
+        {
+          "pair": 5,
+          "order": "BA",
+          "control_us": 35.16,
+          "candidate_us": 39.01,
+          "ratio": 0.9013073570879261,
+          "delay_fraction": 0.10949943117178607
+        }
+      ]
+    },
+    {
+      "scope": "steady_serial_wall",
+      "case": "uniform_2048x2048x512_d10.bin",
+      "median_ratio": 0.9999245501853828,
+      "median_delay": 7.550666534289485e-05,
+      "all_six_delay_over10": false,
+      "pairs": [
+        {
+          "pair": 0,
+          "order": "AB",
+          "control_us": 787.77,
+          "candidate_us": 825.9845,
+          "ratio": 0.9537346039786461,
+          "delay_fraction": 0.0485097173032738
+        },
+        {
+          "pair": 1,
+          "order": "BA",
+          "control_us": 829.4095,
+          "candidate_us": 828.874,
+          "ratio": 1.000646057181188,
+          "delay_fraction": -0.0006456400607901536
+        },
+        {
+          "pair": 2,
+          "order": "AB",
+          "control_us": 831.355,
+          "candidate_us": 784.999,
+          "ratio": 1.0590523045252287,
+          "delay_fraction": -0.05575957322684055
+        },
+        {
+          "pair": 3,
+          "order": "BA",
+          "control_us": 828.6495,
+          "candidate_us": 828.8995,
+          "ratio": 0.999698395281937,
+          "delay_fraction": 0.0003016957109127638
+        },
+        {
+          "pair": 4,
+          "order": "AB",
+          "control_us": 829.5595,
+          "candidate_us": 829.4345000000001,
+          "ratio": 1.0001507050888285,
+          "delay_fraction": -0.0001506823802269741
+        },
+        {
+          "pair": 5,
+          "order": "BA",
+          "control_us": 795.109,
+          "candidate_us": 827.585,
+          "ratio": 0.9607581094389096,
+          "delay_fraction": 0.04084471437249482
+        }
+      ]
+    },
+    {
+      "scope": "steady_serial_wall",
+      "case": "mh07_n320_uniform.bin",
+      "median_ratio": 1.0027180029804401,
+      "median_delay": -0.002708671020658915,
+      "all_six_delay_over10": false,
+      "pairs": [
+        {
+          "pair": 0,
+          "order": "AB",
+          "control_us": 156.825,
+          "candidate_us": 155.94,
+          "ratio": 1.005675259715275,
+          "delay_fraction": -0.005643232902917239
+        },
+        {
+          "pair": 1,
+          "order": "BA",
+          "control_us": 155.78,
+          "candidate_us": 155.14,
+          "ratio": 1.0041253061750677,
+          "delay_fraction": -0.004108357940685647
+        },
+        {
+          "pair": 2,
+          "order": "AB",
+          "control_us": 156.02,
+          "candidate_us": 155.87,
+          "ratio": 1.0009623404118817,
+          "delay_fraction": -0.0009614152031791612
+        },
+        {
+          "pair": 3,
+          "order": "BA",
+          "control_us": 154.57999999999998,
+          "candidate_us": 157.315,
+          "ratio": 0.9826144995709245,
+          "delay_fraction": 0.01769310389442369
+        },
+        {
+          "pair": 4,
+          "order": "AB",
+          "control_us": 158.025,
+          "candidate_us": 155.70499999999998,
+          "ratio": 1.0148999710991942,
+          "delay_fraction": -0.01468122132573968
+        },
+        {
+          "pair": 5,
+          "order": "BA",
+          "control_us": 156.61,
+          "candidate_us": 156.405,
+          "ratio": 1.0013106997858126,
+          "delay_fraction": -0.0013089841006321823
+        }
+      ]
+    },
+    {
+      "scope": "dynamic_first_after_update_wall",
+      "case": "deep_dynamic_N260_0",
+      "median_ratio": 0.9060514082838322,
+      "median_delay": 0.10386895613121605,
+      "all_six_delay_over10": false,
+      "pairs": [
+        {
+          "pair": 0,
+          "order": "AB",
+          "control_us": 68.02000000000001,
+          "candidate_us": 74.12950000000001,
+          "ratio": 0.9175834182073264,
+          "delay_fraction": 0.08981917083210811
+        },
+        {
+          "pair": 1,
+          "order": "BA",
+          "control_us": 75.25999999999999,
+          "candidate_us": 73.83500000000001,
+          "ratio": 1.0192997900724585,
+          "delay_fraction": -0.018934360882274515
+        },
+        {
+          "pair": 2,
+          "order": "AB",
+          "control_us": 62.644999999999996,
+          "candidate_us": 75.78,
+          "ratio": 0.8266693058854578,
+          "delay_fraction": 0.20967355734695525
+        },
+        {
+          "pair": 3,
+          "order": "BA",
+          "control_us": 59.29,
+          "candidate_us": 75.75999999999999,
+          "ratio": 0.7826029567053855,
+          "delay_fraction": 0.277787147917018
+        },
+        {
+          "pair": 4,
+          "order": "AB",
+          "control_us": 75.715,
+          "candidate_us": 74.935,
+          "ratio": 1.0104090211516648,
+          "delay_fraction": -0.010301789605758449
+        },
+        {
+          "pair": 5,
+          "order": "BA",
+          "control_us": 69.285,
+          "candidate_us": 77.455,
+          "ratio": 0.8945193983603382,
+          "delay_fraction": 0.11791874143032399
+        }
+      ]
+    },
+    {
+      "scope": "dynamic_first_after_update_wall",
+      "case": "deep_dynamic_N260_1",
+      "median_ratio": 1.5092525378231878,
+      "median_delay": -0.33718036065013646,
+      "all_six_delay_over10": false,
+      "pairs": [
+        {
+          "pair": 0,
+          "order": "AB",
+          "control_us": 96.59,
+          "candidate_us": 65.24000000000001,
+          "ratio": 1.4805334150827711,
+          "delay_fraction": -0.32456776063774706
+        },
+        {
+          "pair": 1,
+          "order": "BA",
+          "control_us": 98.17500000000001,
+          "candidate_us": 61.845,
+          "ratio": 1.5874363327674026,
+          "delay_fraction": -0.37005347593582893
+        },
+        {
+          "pair": 2,
+          "order": "AB",
+          "control_us": 96.6,
+          "candidate_us": 62.81,
+          "ratio": 1.5379716605636045,
+          "delay_fraction": -0.34979296066252585
+        },
+        {
+          "pair": 3,
+          "order": "BA",
+          "control_us": 93.97999999999999,
+          "candidate_us": 63.665,
+          "ratio": 1.4761642974946987,
+          "delay_fraction": -0.3225686316237497
+        },
+        {
+          "pair": 4,
+          "order": "AB",
+          "control_us": 97.85499999999999,
+          "candidate_us": 63.575,
+          "ratio": 1.5392056626032242,
+          "delay_fraction": -0.3503142404578201
+        },
+        {
+          "pair": 5,
+          "order": "BA",
+          "control_us": 95.67,
+          "candidate_us": 69.745,
+          "ratio": 1.3717112337801993,
+          "delay_fraction": -0.2709835894219713
+        }
+      ]
+    },
+    {
+      "scope": "dynamic_first_after_update_wall",
+      "case": "deep_dynamic_N260_2",
+      "median_ratio": 2.4653947608077478,
+      "median_delay": -0.5943849932353298,
+      "all_six_delay_over10": false,
+      "pairs": [
+        {
+          "pair": 0,
+          "order": "AB",
+          "control_us": 6450.040999999999,
+          "candidate_us": 2618.9930000000004,
+          "ratio": 2.4627942877281455,
+          "delay_fraction": -0.5939571546909546
+        },
+        {
+          "pair": 1,
+          "order": "BA",
+          "control_us": 6431.161,
+          "candidate_us": 2581.5384999999997,
+          "ratio": 2.491212507580267,
+          "delay_fraction": -0.5985890416986918
+        },
+        {
+          "pair": 2,
+          "order": "AB",
+          "control_us": 6433.201499999999,
+          "candidate_us": 2612.533,
+          "ratio": 2.4624383691995466,
+          "delay_fraction": -0.593898465639542
+        },
+        {
+          "pair": 3,
+          "order": "BA",
+          "control_us": 6458.101000000001,
+          "candidate_us": 2624.818,
+          "ratio": 2.460399540082398,
+          "delay_fraction": -0.593561946460732
+        },
+        {
+          "pair": 4,
+          "order": "AB",
+          "control_us": 6485.1955,
+          "candidate_us": 2627.718,
+          "ratio": 2.46799523388735,
+          "delay_fraction": -0.594812831779705
+        },
+        {
+          "pair": 5,
+          "order": "BA",
+          "control_us": 6466.665,
+          "candidate_us": 2615.703,
+          "ratio": 2.4722474225858213,
+          "delay_fraction": -0.5955097411107579
+        }
+      ]
+    },
+    {
+      "scope": "dynamic_first_after_update_wall",
+      "case": "deep_dynamic_N260_3",
+      "median_ratio": 1.4787441086478381,
+      "median_delay": -0.3237359062440341,
+      "all_six_delay_over10": false,
+      "pairs": [
+        {
+          "pair": 0,
+          "order": "AB",
+          "control_us": 108.80000000000001,
+          "candidate_us": 71.205,
+          "ratio": 1.527982585492592,
+          "delay_fraction": -0.34554227941176474
+        },
+        {
+          "pair": 1,
+          "order": "BA",
+          "control_us": 107.61,
+          "candidate_us": 72.435,
+          "ratio": 1.4856077862911576,
+          "delay_fraction": -0.32687482575968774
+        },
+        {
+          "pair": 2,
+          "order": "AB",
+          "control_us": 106.825,
+          "candidate_us": 73.94999999999999,
+          "ratio": 1.444557133198107,
+          "delay_fraction": -0.3077463140650598
+        },
+        {
+          "pair": 3,
+          "order": "BA",
+          "control_us": 105.86500000000001,
+          "candidate_us": 71.92500000000001,
+          "ratio": 1.4718804310045186,
+          "delay_fraction": -0.32059698672838044
+        },
+        {
+          "pair": 4,
+          "order": "AB",
+          "control_us": 109.86,
+          "candidate_us": 73.61,
+          "ratio": 1.492460263551148,
+          "delay_fraction": -0.3299654105224832
+        },
+        {
+          "pair": 5,
+          "order": "BA",
+          "control_us": 107.10499999999999,
+          "candidate_us": 73.11,
+          "ratio": 1.4649842702776636,
+          "delay_fraction": -0.3173988142477008
+        }
+      ]
+    }
+  ]
+}

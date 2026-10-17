@@ -1,0 +1,28 @@
+STANDARD_BATCH_SCREEN_PROGRESS construct-frozen-standard
+Runner: PyTorch math SDPA; semantics=standard; max_batch_size=4; max_batch_tokens=4096; batch_replay=True; replay_rtol=0.002; prefix_graph=False; prefix_graph_lanes=0; prefix_prefill_graph=False; prefix_clear_kv=None
+FINAL_CANDIDATE_SETUP {"mode": "rope", "native_sha256": "027d859684cdba2de8f8987db06493953cae4fc1391c66162eb44879d0788369", "initialization_s": 10.072600062005222, "rope_build": {"command": ["/opt/dtk/bin/hipcc", "-O3", "-shared", "-fPIC", "-fno-fast-math", "-ffp-contract=off", "--offload-arch=gfx906:sramecc+:xnack-", "/root/private_data/p1-rope-20261009/submission/rope_exact.hip", "-o", "/root/private_data/p1-rope-20261009/logs/restored-operator-sLB6FS/build/rope_exact_49033c1638038af1.so"], "source_sha256": "ff7f5df1fef059d1af8c783ecc38d8f9b061d6d4c7f722ea26fe06c0d3e2a8fd", "library_sha256": "1d7ca6c4d1cc91acc2c319a21c7bcdacf18c41963946af33d6cd49bef7ca4932", "arch": "gfx906:sramecc+:xnack-"}, "rope_capture_dispatches": 0, "rope_capture_fallbacks": 0, "concat_preparation": null, "scope": "Generic setup before original capture. Original generate/batch and official timers unchanged."}
+STANDARD_BATCH_SCREEN_PROGRESS A10 single 1/10
+/opt/conda/lib/python3.10/site-packages/transformers/models/qwen2/modeling_qwen2.py:544: UserWarning: 1Torch was not compiled with memory efficient attention. (Triggered internally at /home/pytorch/aten/src/ATen/native/transformers/hip/sdp_utils.cpp:627.)
+  attn_output = torch.nn.functional.scaled_dot_product_attention(
+STANDARD_BATCH_SCREEN_PROGRESS A10 single 2/10
+STANDARD_BATCH_SCREEN_PROGRESS A10 single 3/10
+STANDARD_BATCH_SCREEN_PROGRESS A10 single 4/10
+STANDARD_BATCH_SCREEN_PROGRESS A10 single 5/10
+STANDARD_BATCH_SCREEN_PROGRESS A10 single 6/10
+STANDARD_BATCH_SCREEN_PROGRESS A10 single 7/10
+STANDARD_BATCH_SCREEN_PROGRESS A10 single 8/10
+STANDARD_BATCH_SCREEN_PROGRESS A10 single 9/10
+STANDARD_BATCH_SCREEN_PROGRESS A10 single 10/10
+STANDARD_BATCH_SCREEN_PROGRESS B10-real-batch128-screen
+STANDARD_BATCH_SCREEN_PROGRESS B10 dynamic singleton 1/10
+STANDARD_BATCH_SCREEN_PROGRESS B10 dynamic singleton 2/10
+STANDARD_BATCH_SCREEN_PROGRESS B10 dynamic singleton 3/10
+STANDARD_BATCH_SCREEN_PROGRESS B10 dynamic singleton 4/10
+STANDARD_BATCH_SCREEN_PROGRESS B10 dynamic singleton 5/10
+STANDARD_BATCH_SCREEN_PROGRESS B10 dynamic singleton 6/10
+STANDARD_BATCH_SCREEN_PROGRESS B10 dynamic singleton 7/10
+STANDARD_BATCH_SCREEN_PROGRESS B10 dynamic singleton 8/10
+STANDARD_BATCH_SCREEN_PROGRESS B10 dynamic singleton 9/10
+STANDARD_BATCH_SCREEN_PROGRESS B10 dynamic singleton 10/10
+STANDARD_BATCH_SCREEN_PROGRESS C3x256-no-OOM
+STANDARD_BATCH_SCREEN_STATUS {"status": "STANDARD_REAL_BATCH_FULL_OUTPUT_SCREEN_PASS_NOT_THREE_TRIAL_ACCEPTANCE", "A_correctness": {"matched": 10, "total": 10, "match_rate": 1.0, "first_mismatches": []}, "B_batch": {"api_wall_s": 63.88372832816094, "decode_tokens_per_sec": 20.03640102883219, "last_batch_stats": {"requests": 10, "replayed": 10, "prefill_replays": 0, "decode_replays": 10}, "emitted_tokens": 1280, "chunk_calls": [{"batch_size": 4, "input_lengths": [8, 8, 8, 10], "max_new_tokens": 128}, {"batch_size": 1, "input_lengths": [8], "max_new_tokens": 128}, {"batch_size": 1, "input_lengths": [8], "max_new_tokens": 128}, {"batch_size": 1, "input_lengths": [8], "max_new_tokens": 128}, {"batch_size": 1, "input_lengths": [10], "max_new_tokens": 128}, {"batch_size": 4, "input_lengths": [10, 11, 11, 12], "max_new_tokens": 128}, {"batch_size": 1, "input_lengths": [10], "max_new_tokens": 128}, {"batch_size": 1, "input_lengths": [11], "max_new_tokens": 128}, {"batch_size": 1, "input_lengths": [11], "max_new_tokens": 128}, {"batch_size": 1, "input_lengths": [12], "max_new_tokens": 128}, {"batch_size": 2, "input_lengths": [12, 15], "max_new_tokens": 128}, {"batch_size": 1, "input_lengths": [12], "max_new_tokens": 128}, {"batch_size": 1, "input_lengths": [15], "max_new_tokens": 128}]}, "B_throughput_valid_only_for_screening": true, "B_complete_token_mismatches": [], "runner_closed": true, "output": "/root/private_data/p1-update-audit-20261016-v1/evidence/standard-real-batch-screen.json"}

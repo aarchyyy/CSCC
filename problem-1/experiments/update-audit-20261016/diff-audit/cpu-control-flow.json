@@ -1,0 +1,165 @@
+{
+  "scope": "Real official generate methods; fake tensor/model; no DCU/performance claim",
+  "baseline_cases": [
+    {
+      "name": "ordinary_3",
+      "model_outputs": [
+        11,
+        12,
+        13,
+        14,
+        99
+      ],
+      "max_new_tokens": 3,
+      "old": {
+        "tokens": [
+          12,
+          13,
+          14
+        ],
+        "forward_calls": 4
+      },
+      "new": {
+        "tokens": [
+          11,
+          12,
+          13
+        ],
+        "forward_calls": 3
+      },
+      "passed": true
+    },
+    {
+      "name": "prefill_is_eos",
+      "model_outputs": [
+        99,
+        12,
+        13,
+        14,
+        99
+      ],
+      "max_new_tokens": 3,
+      "old": {
+        "tokens": [
+          12,
+          13,
+          14
+        ],
+        "forward_calls": 4
+      },
+      "new": {
+        "tokens": [
+          99
+        ],
+        "forward_calls": 1
+      },
+      "passed": true
+    },
+    {
+      "name": "second_is_eos",
+      "model_outputs": [
+        11,
+        99,
+        13,
+        14,
+        99
+      ],
+      "max_new_tokens": 3,
+      "old": {
+        "tokens": [
+          99
+        ],
+        "forward_calls": 2
+      },
+      "new": {
+        "tokens": [
+          11,
+          99
+        ],
+        "forward_calls": 2
+      },
+      "passed": true
+    },
+    {
+      "name": "one_requested",
+      "model_outputs": [
+        11,
+        12,
+        13
+      ],
+      "max_new_tokens": 1,
+      "old": {
+        "tokens": [
+          12
+        ],
+        "forward_calls": 2
+      },
+      "new": {
+        "tokens": [
+          11
+        ],
+        "forward_calls": 1
+      },
+      "passed": true
+    },
+    {
+      "name": "zero_requested",
+      "model_outputs": [
+        11,
+        12,
+        13
+      ],
+      "max_new_tokens": 0,
+      "old": {
+        "tokens": [],
+        "forward_calls": 1
+      },
+      "new": {
+        "tokens": [],
+        "forward_calls": 1
+      },
+      "passed": true
+    }
+  ],
+  "tpot_identical_timing_example": {
+    "input": [
+      {
+        "tokens": [
+          11,
+          12,
+          13,
+          14
+        ],
+        "prompt_len": 10,
+        "ttft_s": 0.1,
+        "total_s": 0.4
+      }
+    ],
+    "old": {
+      "ttft_ms": 100.0,
+      "tpot_ms": 75.00000000000001,
+      "prefill_tokens_per_sec": 100.0
+    },
+    "new": {
+      "ttft_ms": 100.0,
+      "tpot_ms": 100.00000000000001,
+      "prefill_tokens_per_sec": 100.0
+    }
+  },
+  "new_correctness_diagnostic": {
+    "matched": 0,
+    "total": 1,
+    "match_rate": 0.0,
+    "first_mismatches": [
+      {
+        "sample_index": 0,
+        "first_token_index": 0,
+        "expected": 11,
+        "actual": 12,
+        "reference_length": 3,
+        "generated_length": 3
+      }
+    ]
+  },
+  "status": "CPU_CONTROL_FLOW_REPRODUCED_7_CHECKS_PASS"
+}

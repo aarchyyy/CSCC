@@ -1,0 +1,25 @@
+{
+  "decision": "REJECT_DEFAULT_PROMOTION",
+  "scope": "two_pair_exposed_screen_only",
+  "candidate_sha256": "5ff08ee31e5640a296a51caddbfc6513c43f53c10c24baf8783cc0e6e1daa858",
+  "reason": "Public block repeats >100% delay; clustered longtail gain cannot justify broad regression.",
+  "public_longtail_speedup": 2.135938846061589,
+  "sustained_over_10_percent_cases": [
+    {
+      "file": "block_1024x1024x256_d25.bin",
+      "ratio": 0.49559831273448396,
+      "delay_percent": 101.7763124499878
+    },
+    {
+      "file": "et_dt03_n256_dense_sorted.bin",
+      "ratio": 0.5839647696391399,
+      "delay_percent": 71.2432071232565
+    },
+    {
+      "file": "et_dt04_n256_dense_unsorted.bin",
+      "ratio": 0.8112968886183047,
+      "delay_percent": 23.259439796825788
+    }
+  ],
+  "formal_control_unchanged": true
+}

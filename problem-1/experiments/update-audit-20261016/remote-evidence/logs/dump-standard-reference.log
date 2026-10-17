@@ -1,0 +1,16 @@
+[生成正确性参考答案] 开始，共 10 条
+/opt/conda/lib/python3.10/site-packages/transformers/models/qwen2/modeling_qwen2.py:544: UserWarning: Flash attention was not supported for current architecture, attempting to run on torch native impl for backend=math (Triggered internally at /home/pytorch/aten/src/ATen/native/transformers/hip/sdp_utils.cpp:197.)
+  attn_output = torch.nn.functional.scaled_dot_product_attention(
+/opt/conda/lib/python3.10/site-packages/transformers/models/qwen2/modeling_qwen2.py:544: UserWarning: 1Torch was not compiled with memory efficient attention. (Triggered internally at /home/pytorch/aten/src/ATen/native/transformers/hip/sdp_utils.cpp:627.)
+  attn_output = torch.nn.functional.scaled_dot_product_attention(
+[生成正确性参考答案] 1/10，已用时 13.7s
+[生成正确性参考答案] 2/10，已用时 20.0s
+[生成正确性参考答案] 3/10，已用时 26.4s
+[生成正确性参考答案] 4/10，已用时 32.7s
+[生成正确性参考答案] 5/10，已用时 39.0s
+[生成正确性参考答案] 6/10，已用时 45.4s
+[生成正确性参考答案] 7/10，已用时 51.7s
+[生成正确性参考答案] 8/10，已用时 58.0s
+[生成正确性参考答案] 9/10，已用时 64.3s
+[生成正确性参考答案] 10/10，已用时 70.7s
+参考答案已写入 data/dataset_A_reference.json（10 条）

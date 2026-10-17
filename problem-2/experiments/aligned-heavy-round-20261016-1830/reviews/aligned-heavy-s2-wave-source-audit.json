@@ -1,0 +1,78 @@
+{
+  "candidate_sha256": "86f236126db203c15f27d507e3c730154db0198c5923878fc7e09db5ed3a4afa",
+  "unchanged_functions": [
+    {
+      "function": "__device__ __forceinline__ void fp64_split_original_coop_row(",
+      "identical": true,
+      "sha256": "7f2b13184ec6292d7d54c7e0972798d635cfb4abea16624fc47aa5f31d45c488"
+    },
+    {
+      "function": "__device__ __forceinline__ bool fp64_split_select_owner(",
+      "identical": true,
+      "sha256": "93656badeef92bec5035eae3fe8db62522aa36a21dc819dc29c15670c1cf7887"
+    },
+    {
+      "function": "__global__ void csr_fp64_heavy_wide8(",
+      "identical": true,
+      "sha256": "8e0e194d5f2845ecb36cf1709a2f2db155d459aa757994a4750709a96af77844"
+    },
+    {
+      "function": "__global__ void csr_coop_wide8(",
+      "identical": true,
+      "sha256": "e5b5e6fabbcf7f8da45c10050f59d05cf505532be0d7a5a4408c21643d503553"
+    },
+    {
+      "function": "__global__ void csr_register_tile(",
+      "identical": true,
+      "sha256": "16b6c7b2368b5267f900329c3553bb916edfdb01b808ed17c72ca60a24d2cc5b"
+    },
+    {
+      "function": "__global__ void csr_vector4_tile(",
+      "identical": true,
+      "sha256": "d4973f9b0eea1fe3a0324be616164541202734bb2281c66062f9a740a0474dc0"
+    },
+    {
+      "function": "__global__ void csr_dual4_p1(",
+      "identical": true,
+      "sha256": "0ee9505ed3c3b9d6a73f3b0bc82a8faaeabf2e8b843163bf4be99f2bc8a2fab5"
+    },
+    {
+      "function": "__global__ void csr_wave64_scalar_vector4(",
+      "identical": true,
+      "sha256": "b584943cfd0f1e51322a03257ed27e5740733f15d4eafa162304efdc968847cf"
+    },
+    {
+      "function": "__global__ void csr_wave64_scalar_dual4(",
+      "identical": true,
+      "sha256": "872ae0b7ab2eeec54cecdd0915f55d68f53960e22fa7c5f2f355ef691bb4f819"
+    },
+    {
+      "function": "template<int Regs> void launch_registers(",
+      "identical": true,
+      "sha256": "2bacd7a34a0f8a04a68ade287895256a10dc3b505026b5d8e526c0d0facdaf2c"
+    },
+    {
+      "function": "void launch_dual4(",
+      "identical": true,
+      "sha256": "803c2d250306628750fb5d81dfbe926871d63d97ab125cd3324b53890e17987e"
+    },
+    {
+      "function": "void launch_coop_wide8(",
+      "identical": true,
+      "sha256": "d958c93176295cb9b59794647c43e0edc297c30da8fd039bd3059ad909d9f374"
+    },
+    {
+      "function": "extern \"C\" void ns_spmm_fused_mask(",
+      "identical": true,
+      "sha256": "4c026a92e2c22d612c668d1531791107fbd97acac4260b68e4fd88471ae29d5b"
+    }
+  ],
+  "short_row_arithmetic_body_exact": true,
+  "host_diff": "--- control\n\n+++ candidate\n\n@@ -8,7 +8,7 @@\n\n         if (N <= 256) {\n             const dim3 grid((size_t(M) + 3) / 4,\n                            (size_t(N) + 255) / 256);\n-            hipLaunchKernelGGL(csr_wave64_scalar_vector4, grid, block, 0, stream,\n+            hipLaunchKernelGGL(csr_aligned_heavy_fp64_s2_wave, grid, block, 0, stream,\n                                M, N, rp, ci, val, B, C);\n         } else {\n             const dim3 grid((size_t(M) + 3) / 4,",
+  "new_kernel_static_lds_bytes": 0,
+  "grid_identical_to_control": true,
+  "builder_reproduces_candidate_exactly": true,
+  "numeric_gate_marker": "P2_ALIGNED_HEAVY_WAVE_NUMERIC_GATE",
+  "compiled": false,
+  "gpu_tested": false
+}

@@ -1,0 +1,57 @@
+[1/4 正确性] 开始，共 10 条
+/opt/conda/lib/python3.10/site-packages/transformers/models/qwen2/modeling_qwen2.py:544: UserWarning: Flash attention was not supported for current architecture, attempting to run on torch native impl for backend=math (Triggered internally at /home/pytorch/aten/src/ATen/native/transformers/hip/sdp_utils.cpp:197.)
+  attn_output = torch.nn.functional.scaled_dot_product_attention(
+/opt/conda/lib/python3.10/site-packages/transformers/models/qwen2/modeling_qwen2.py:544: UserWarning: 1Torch was not compiled with memory efficient attention. (Triggered internally at /home/pytorch/aten/src/ATen/native/transformers/hip/sdp_utils.cpp:627.)
+  attn_output = torch.nn.functional.scaled_dot_product_attention(
+We detected that you are passing `past_key_values` as a tuple of tuples. This is deprecated and will be removed in v4.47. Please convert your cache or use an appropriate `Cache` class (https://huggingface.co/docs/transformers/kv_cache#legacy-cache-format)
+[1/4 正确性] 1/10，已用时 10.4s
+[1/4 正确性] 2/10，已用时 16.6s
+[1/4 正确性] 3/10，已用时 22.8s
+[1/4 正确性] 4/10，已用时 29.0s
+[1/4 正确性] 5/10，已用时 35.2s
+[1/4 正确性] 6/10，已用时 41.4s
+[1/4 正确性] 7/10，已用时 47.6s
+[1/4 正确性] 8/10，已用时 53.8s
+[1/4 正确性] 9/10，已用时 60.0s
+[1/4 正确性] 10/10，已用时 66.2s
+[2/4 顺序性能] 开始，共 10 条
+[2/4 顺序性能] 1/10，已用时 6.2s
+[2/4 顺序性能] 2/10，已用时 12.4s
+[2/4 顺序性能] 3/10，已用时 18.6s
+[2/4 顺序性能] 4/10，已用时 24.8s
+[2/4 顺序性能] 5/10，已用时 31.0s
+[2/4 顺序性能] 6/10，已用时 37.3s
+[2/4 顺序性能] 7/10，已用时 43.5s
+[2/4 顺序性能] 8/10，已用时 49.7s
+[2/4 顺序性能] 9/10，已用时 55.9s
+[2/4 顺序性能] 10/10，已用时 62.1s
+[3/4 批处理吞吐（10 条）] 开始
+[3/4 批处理吞吐（10 条）] 仍在运行，已用时 15.0s
+[3/4 批处理吞吐（10 条）] 仍在运行，已用时 30.0s
+[3/4 批处理吞吐（10 条）] 仍在运行，已用时 45.0s
+[3/4 批处理吞吐（10 条）] 仍在运行，已用时 60.0s
+[3/4 批处理吞吐（10 条）] 完成，已用时 62.1s
+[4/4 长上下文显存（3 条）] 开始
+[4/4 长上下文显存（3 条）] 仍在运行，已用时 15.0s
+[4/4 长上下文显存（3 条）] 仍在运行，已用时 30.0s
+[4/4 长上下文显存（3 条）] 完成，已用时 37.4s
+评测结果已写入 /root/private_data/p1-update-audit-20261016-v1/logs/baseline-trial-1-results.json
+{
+  "team": "baseline",
+  "model": "/root/private_data/p1-update-audit-20261016-v1/models/Qwen2.5-1.5B-Instruct",
+  "correctness": {
+    "matched": 10,
+    "total": 10,
+    "match_rate": 1.0,
+    "first_mismatches": []
+  },
+  "performance": {
+    "ttft_ms": 51.49932107888162,
+    "tpot_ms": 48.473198865503655,
+    "prefill_tokens_per_sec": 203.8861829637934,
+    "decode_tokens_per_sec": 20.60763646563515,
+    "batch_size": 10
+  },
+  "kv_cache_oom": false
+}
+STATUS: PASS

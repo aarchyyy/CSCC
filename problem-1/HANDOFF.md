@@ -1,6 +1,12 @@
 # 先导杯第一小题：提分阶段交接
 
-## 2026-10-11 当前状态
+## 2026-10-17：更新兼容性验证完成，独立候选未安装
+
+当前生产及 `active-version.json` 仍指向 10 月 11 日 legacy 冻结版本，本轮未覆盖生产、旧交付包或原始数据与参考。新版要求保留 Prefill 首 token，旧默认语义已不兼容；关闭 Graph 的 legacy 隔离对照为 0/10，原实现切 standard 的动态单条为 10/10。独立候选保留 RoPE、双路 Prefill/Decode Graph，44 项门槛、三对完整新版评测及 916 项本地证据审计通过；三轮 Decode 中位 48.419885 tokens/s，新版基线 20.607636 tokens/s。
+
+真实 batch4 单次筛查正确性通过，但 10 条全部重算为单条，吞吐 20.036401 tokens/s，未接入。候选、完整报告及 ZIP 位于[本轮交付目录](experiments/update-audit-20261016/delivery-standard-rope-20261017/README.md)，证据范围以[完整报告](experiments/update-audit-20261016/delivery-standard-rope-20261017/validation-report.md)为准。新 native SHA 为 `2b5836cdca6cce370b1df0fe6bb440f927d80fac94e060eb08cd0b6bf4f62483`；必须使用完整七文件，入口 SHA 未变。下文旧四项成绩保留为历史证据，不与新版成绩跨口径比较。
+
+## 历史：2026-10-11 当前状态
 
 已接入并冻结RoPE七文件入口69218711，全部完整输出门槛、九次原始评测及新账号正式目录单次接入验收通过。优化已收尾，原027完整目录、交付包、报告及历史实验全部保留。当前信息以[active-version.json](active-version.json)、[新交付包](交付包/verified-rope-69218711/submission/README.md)和[第一小题最新HANDOFF](../../第一小题/HANDOFF.md)为准；下文旧当前状态属历史。正式报告后续对话更新。
 

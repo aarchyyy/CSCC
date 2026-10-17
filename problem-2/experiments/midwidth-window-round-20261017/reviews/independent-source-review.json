@@ -1,0 +1,1047 @@
+{
+  "schema": "window_midwidth_r5_independent_source_review_v1",
+  "source_review_pass": true,
+  "performance_acceptance": false,
+  "reviewed_utc": "2026-10-17T04:57:29.166838+00:00",
+  "control_sha256": "d429c2634b07251ef19c70bd63a21531747ac7d10024f625937c112065b77acc",
+  "candidate_sha256": "6245584202bb8fa07585845bd359c83c3ea10de93d7c6e6a68b7cb0f3c3dc896",
+  "diff": {
+    "added_lines": 9,
+    "deleted_lines": 0,
+    "exact_single_host_insertion_reconstruction": true,
+    "device_prefix_bytes_identical": true,
+    "fused_mask_suffix_bytes_identical": true
+  },
+  "dispatch": "32<=M<=512,256<N<512,N%4==0,B/C16B aligned; block(64,4),grid(ceil(M/4),ceil(N/256)),existing csr_wave64_scalar_vector4,caller stream",
+  "boundaries": {
+    "M31": "d429 branch",
+    "M32": "new vector4 wave64 branch if remaining guards hold",
+    "M512": "new branch",
+    "M513": "d429 branch",
+    "N256": "d429 branch",
+    "N260": "new branch if M/alignment guards hold",
+    "N508": "new branch if M/alignment guards hold",
+    "N512": "d429 branch",
+    "misaligned_or_nonmultiple4": "d429 scalar fallback"
+  },
+  "address_review": {
+    "row_tail": "row>=M returns before rp load; block64x4 gives wave-uniform row on current wave64 target",
+    "column_tail": "j=256*blockIdx.y+4*threadIdx.x; j<N and N%4=0 ensure j+3<N",
+    "alignment": "base16B and N,j multiples4 ensure all B/C float4 accesses16B aligned",
+    "coverage": "two column tiles, unique writer per valid output; no cross-lane reduction or barrier",
+    "readfirstlane": "before column-tail divergence, same row across each64-lane wave"
+  },
+  "numerical_review": {
+    "device_arithmetic_bytes_identical": true,
+    "per_output_original_CSR_p_order": true,
+    "new_reassociation": false,
+    "new_precision_or_error_bound": false,
+    "new_tolerance": false,
+    "bitwise_machine_code_claim": false
+  },
+  "compliance": {
+    "filename_seed_content_dispatch_added": false,
+    "host_device_data_read_added": false,
+    "allocation_sync_preprocessing_cache_added": false,
+    "extra_kernel_or_atomics_added": false,
+    "third_party_spmm_added": false,
+    "formal_matches_d429_at_review": true
+  },
+  "boundary_truth_table": [
+    {
+      "M": 0,
+      "N": 256,
+      "aligned": false,
+      "new_host_branch": false,
+      "other_path_identical": true
+    },
+    {
+      "M": 0,
+      "N": 256,
+      "aligned": true,
+      "new_host_branch": false,
+      "other_path_identical": true
+    },
+    {
+      "M": 0,
+      "N": 257,
+      "aligned": false,
+      "new_host_branch": false,
+      "other_path_identical": true
+    },
+    {
+      "M": 0,
+      "N": 257,
+      "aligned": true,
+      "new_host_branch": false,
+      "other_path_identical": true
+    },
+    {
+      "M": 0,
+      "N": 260,
+      "aligned": false,
+      "new_host_branch": false,
+      "other_path_identical": true
+    },
+    {
+      "M": 0,
+      "N": 260,
+      "aligned": true,
+      "new_host_branch": false,
+      "other_path_identical": true
+    },
+    {
+      "M": 0,
+      "N": 320,
+      "aligned": false,
+      "new_host_branch": false,
+      "other_path_identical": true
+    },
+    {
+      "M": 0,
+      "N": 320,
+      "aligned": true,
+      "new_host_branch": false,
+      "other_path_identical": true
+    },
+    {
+      "M": 0,
+      "N": 508,
+      "aligned": false,
+      "new_host_branch": false,
+      "other_path_identical": true
+    },
+    {
+      "M": 0,
+      "N": 508,
+      "aligned": true,
+      "new_host_branch": false,
+      "other_path_identical": true
+    },
+    {
+      "M": 0,
+      "N": 511,
+      "aligned": false,
+      "new_host_branch": false,
+      "other_path_identical": true
+    },
+    {
+      "M": 0,
+      "N": 511,
+      "aligned": true,
+      "new_host_branch": false,
+      "other_path_identical": true
+    },
+    {
+      "M": 0,
+      "N": 512,
+      "aligned": false,
+      "new_host_branch": false,
+      "other_path_identical": true
+    },
+    {
+      "M": 0,
+      "N": 512,
+      "aligned": true,
+      "new_host_branch": false,
+      "other_path_identical": true
+    },
+    {
+      "M": 1,
+      "N": 256,
+      "aligned": false,
+      "new_host_branch": false,
+      "other_path_identical": true
+    },
+    {
+      "M": 1,
+      "N": 256,
+      "aligned": true,
+      "new_host_branch": false,
+      "other_path_identical": true
+    },
+    {
+      "M": 1,
+      "N": 257,
+      "aligned": false,
+      "new_host_branch": false,
+      "other_path_identical": true
+    },
+    {
+      "M": 1,
+      "N": 257,
+      "aligned": true,
+      "new_host_branch": false,
+      "other_path_identical": true
+    },
+    {
+      "M": 1,
+      "N": 260,
+      "aligned": false,
+      "new_host_branch": false,
+      "other_path_identical": true
+    },
+    {
+      "M": 1,
+      "N": 260,
+      "aligned": true,
+      "new_host_branch": false,
+      "other_path_identical": true
+    },
+    {
+      "M": 1,
+      "N": 320,
+      "aligned": false,
+      "new_host_branch": false,
+      "other_path_identical": true
+    },
+    {
+      "M": 1,
+      "N": 320,
+      "aligned": true,
+      "new_host_branch": false,
+      "other_path_identical": true
+    },
+    {
+      "M": 1,
+      "N": 508,
+      "aligned": false,
+      "new_host_branch": false,
+      "other_path_identical": true
+    },
+    {
+      "M": 1,
+      "N": 508,
+      "aligned": true,
+      "new_host_branch": false,
+      "other_path_identical": true
+    },
+    {
+      "M": 1,
+      "N": 511,
+      "aligned": false,
+      "new_host_branch": false,
+      "other_path_identical": true
+    },
+    {
+      "M": 1,
+      "N": 511,
+      "aligned": true,
+      "new_host_branch": false,
+      "other_path_identical": true
+    },
+    {
+      "M": 1,
+      "N": 512,
+      "aligned": false,
+      "new_host_branch": false,
+      "other_path_identical": true
+    },
+    {
+      "M": 1,
+      "N": 512,
+      "aligned": true,
+      "new_host_branch": false,
+      "other_path_identical": true
+    },
+    {
+      "M": 9,
+      "N": 256,
+      "aligned": false,
+      "new_host_branch": false,
+      "other_path_identical": true
+    },
+    {
+      "M": 9,
+      "N": 256,
+      "aligned": true,
+      "new_host_branch": false,
+      "other_path_identical": true
+    },
+    {
+      "M": 9,
+      "N": 257,
+      "aligned": false,
+      "new_host_branch": false,
+      "other_path_identical": true
+    },
+    {
+      "M": 9,
+      "N": 257,
+      "aligned": true,
+      "new_host_branch": false,
+      "other_path_identical": true
+    },
+    {
+      "M": 9,
+      "N": 260,
+      "aligned": false,
+      "new_host_branch": false,
+      "other_path_identical": true
+    },
+    {
+      "M": 9,
+      "N": 260,
+      "aligned": true,
+      "new_host_branch": false,
+      "other_path_identical": true
+    },
+    {
+      "M": 9,
+      "N": 320,
+      "aligned": false,
+      "new_host_branch": false,
+      "other_path_identical": true
+    },
+    {
+      "M": 9,
+      "N": 320,
+      "aligned": true,
+      "new_host_branch": false,
+      "other_path_identical": true
+    },
+    {
+      "M": 9,
+      "N": 508,
+      "aligned": false,
+      "new_host_branch": false,
+      "other_path_identical": true
+    },
+    {
+      "M": 9,
+      "N": 508,
+      "aligned": true,
+      "new_host_branch": false,
+      "other_path_identical": true
+    },
+    {
+      "M": 9,
+      "N": 511,
+      "aligned": false,
+      "new_host_branch": false,
+      "other_path_identical": true
+    },
+    {
+      "M": 9,
+      "N": 511,
+      "aligned": true,
+      "new_host_branch": false,
+      "other_path_identical": true
+    },
+    {
+      "M": 9,
+      "N": 512,
+      "aligned": false,
+      "new_host_branch": false,
+      "other_path_identical": true
+    },
+    {
+      "M": 9,
+      "N": 512,
+      "aligned": true,
+      "new_host_branch": false,
+      "other_path_identical": true
+    },
+    {
+      "M": 31,
+      "N": 256,
+      "aligned": false,
+      "new_host_branch": false,
+      "other_path_identical": true
+    },
+    {
+      "M": 31,
+      "N": 256,
+      "aligned": true,
+      "new_host_branch": false,
+      "other_path_identical": true
+    },
+    {
+      "M": 31,
+      "N": 257,
+      "aligned": false,
+      "new_host_branch": false,
+      "other_path_identical": true
+    },
+    {
+      "M": 31,
+      "N": 257,
+      "aligned": true,
+      "new_host_branch": false,
+      "other_path_identical": true
+    },
+    {
+      "M": 31,
+      "N": 260,
+      "aligned": false,
+      "new_host_branch": false,
+      "other_path_identical": true
+    },
+    {
+      "M": 31,
+      "N": 260,
+      "aligned": true,
+      "new_host_branch": false,
+      "other_path_identical": true
+    },
+    {
+      "M": 31,
+      "N": 320,
+      "aligned": false,
+      "new_host_branch": false,
+      "other_path_identical": true
+    },
+    {
+      "M": 31,
+      "N": 320,
+      "aligned": true,
+      "new_host_branch": false,
+      "other_path_identical": true
+    },
+    {
+      "M": 31,
+      "N": 508,
+      "aligned": false,
+      "new_host_branch": false,
+      "other_path_identical": true
+    },
+    {
+      "M": 31,
+      "N": 508,
+      "aligned": true,
+      "new_host_branch": false,
+      "other_path_identical": true
+    },
+    {
+      "M": 31,
+      "N": 511,
+      "aligned": false,
+      "new_host_branch": false,
+      "other_path_identical": true
+    },
+    {
+      "M": 31,
+      "N": 511,
+      "aligned": true,
+      "new_host_branch": false,
+      "other_path_identical": true
+    },
+    {
+      "M": 31,
+      "N": 512,
+      "aligned": false,
+      "new_host_branch": false,
+      "other_path_identical": true
+    },
+    {
+      "M": 31,
+      "N": 512,
+      "aligned": true,
+      "new_host_branch": false,
+      "other_path_identical": true
+    },
+    {
+      "M": 32,
+      "N": 256,
+      "aligned": false,
+      "new_host_branch": false,
+      "other_path_identical": true
+    },
+    {
+      "M": 32,
+      "N": 256,
+      "aligned": true,
+      "new_host_branch": false,
+      "other_path_identical": true
+    },
+    {
+      "M": 32,
+      "N": 257,
+      "aligned": false,
+      "new_host_branch": false,
+      "other_path_identical": true
+    },
+    {
+      "M": 32,
+      "N": 257,
+      "aligned": true,
+      "new_host_branch": false,
+      "other_path_identical": true
+    },
+    {
+      "M": 32,
+      "N": 260,
+      "aligned": false,
+      "new_host_branch": false,
+      "other_path_identical": true
+    },
+    {
+      "M": 32,
+      "N": 260,
+      "aligned": true,
+      "new_host_branch": true,
+      "other_path_identical": false
+    },
+    {
+      "M": 32,
+      "N": 320,
+      "aligned": false,
+      "new_host_branch": false,
+      "other_path_identical": true
+    },
+    {
+      "M": 32,
+      "N": 320,
+      "aligned": true,
+      "new_host_branch": true,
+      "other_path_identical": false
+    },
+    {
+      "M": 32,
+      "N": 508,
+      "aligned": false,
+      "new_host_branch": false,
+      "other_path_identical": true
+    },
+    {
+      "M": 32,
+      "N": 508,
+      "aligned": true,
+      "new_host_branch": true,
+      "other_path_identical": false
+    },
+    {
+      "M": 32,
+      "N": 511,
+      "aligned": false,
+      "new_host_branch": false,
+      "other_path_identical": true
+    },
+    {
+      "M": 32,
+      "N": 511,
+      "aligned": true,
+      "new_host_branch": false,
+      "other_path_identical": true
+    },
+    {
+      "M": 32,
+      "N": 512,
+      "aligned": false,
+      "new_host_branch": false,
+      "other_path_identical": true
+    },
+    {
+      "M": 32,
+      "N": 512,
+      "aligned": true,
+      "new_host_branch": false,
+      "other_path_identical": true
+    },
+    {
+      "M": 33,
+      "N": 256,
+      "aligned": false,
+      "new_host_branch": false,
+      "other_path_identical": true
+    },
+    {
+      "M": 33,
+      "N": 256,
+      "aligned": true,
+      "new_host_branch": false,
+      "other_path_identical": true
+    },
+    {
+      "M": 33,
+      "N": 257,
+      "aligned": false,
+      "new_host_branch": false,
+      "other_path_identical": true
+    },
+    {
+      "M": 33,
+      "N": 257,
+      "aligned": true,
+      "new_host_branch": false,
+      "other_path_identical": true
+    },
+    {
+      "M": 33,
+      "N": 260,
+      "aligned": false,
+      "new_host_branch": false,
+      "other_path_identical": true
+    },
+    {
+      "M": 33,
+      "N": 260,
+      "aligned": true,
+      "new_host_branch": true,
+      "other_path_identical": false
+    },
+    {
+      "M": 33,
+      "N": 320,
+      "aligned": false,
+      "new_host_branch": false,
+      "other_path_identical": true
+    },
+    {
+      "M": 33,
+      "N": 320,
+      "aligned": true,
+      "new_host_branch": true,
+      "other_path_identical": false
+    },
+    {
+      "M": 33,
+      "N": 508,
+      "aligned": false,
+      "new_host_branch": false,
+      "other_path_identical": true
+    },
+    {
+      "M": 33,
+      "N": 508,
+      "aligned": true,
+      "new_host_branch": true,
+      "other_path_identical": false
+    },
+    {
+      "M": 33,
+      "N": 511,
+      "aligned": false,
+      "new_host_branch": false,
+      "other_path_identical": true
+    },
+    {
+      "M": 33,
+      "N": 511,
+      "aligned": true,
+      "new_host_branch": false,
+      "other_path_identical": true
+    },
+    {
+      "M": 33,
+      "N": 512,
+      "aligned": false,
+      "new_host_branch": false,
+      "other_path_identical": true
+    },
+    {
+      "M": 33,
+      "N": 512,
+      "aligned": true,
+      "new_host_branch": false,
+      "other_path_identical": true
+    },
+    {
+      "M": 511,
+      "N": 256,
+      "aligned": false,
+      "new_host_branch": false,
+      "other_path_identical": true
+    },
+    {
+      "M": 511,
+      "N": 256,
+      "aligned": true,
+      "new_host_branch": false,
+      "other_path_identical": true
+    },
+    {
+      "M": 511,
+      "N": 257,
+      "aligned": false,
+      "new_host_branch": false,
+      "other_path_identical": true
+    },
+    {
+      "M": 511,
+      "N": 257,
+      "aligned": true,
+      "new_host_branch": false,
+      "other_path_identical": true
+    },
+    {
+      "M": 511,
+      "N": 260,
+      "aligned": false,
+      "new_host_branch": false,
+      "other_path_identical": true
+    },
+    {
+      "M": 511,
+      "N": 260,
+      "aligned": true,
+      "new_host_branch": true,
+      "other_path_identical": false
+    },
+    {
+      "M": 511,
+      "N": 320,
+      "aligned": false,
+      "new_host_branch": false,
+      "other_path_identical": true
+    },
+    {
+      "M": 511,
+      "N": 320,
+      "aligned": true,
+      "new_host_branch": true,
+      "other_path_identical": false
+    },
+    {
+      "M": 511,
+      "N": 508,
+      "aligned": false,
+      "new_host_branch": false,
+      "other_path_identical": true
+    },
+    {
+      "M": 511,
+      "N": 508,
+      "aligned": true,
+      "new_host_branch": true,
+      "other_path_identical": false
+    },
+    {
+      "M": 511,
+      "N": 511,
+      "aligned": false,
+      "new_host_branch": false,
+      "other_path_identical": true
+    },
+    {
+      "M": 511,
+      "N": 511,
+      "aligned": true,
+      "new_host_branch": false,
+      "other_path_identical": true
+    },
+    {
+      "M": 511,
+      "N": 512,
+      "aligned": false,
+      "new_host_branch": false,
+      "other_path_identical": true
+    },
+    {
+      "M": 511,
+      "N": 512,
+      "aligned": true,
+      "new_host_branch": false,
+      "other_path_identical": true
+    },
+    {
+      "M": 512,
+      "N": 256,
+      "aligned": false,
+      "new_host_branch": false,
+      "other_path_identical": true
+    },
+    {
+      "M": 512,
+      "N": 256,
+      "aligned": true,
+      "new_host_branch": false,
+      "other_path_identical": true
+    },
+    {
+      "M": 512,
+      "N": 257,
+      "aligned": false,
+      "new_host_branch": false,
+      "other_path_identical": true
+    },
+    {
+      "M": 512,
+      "N": 257,
+      "aligned": true,
+      "new_host_branch": false,
+      "other_path_identical": true
+    },
+    {
+      "M": 512,
+      "N": 260,
+      "aligned": false,
+      "new_host_branch": false,
+      "other_path_identical": true
+    },
+    {
+      "M": 512,
+      "N": 260,
+      "aligned": true,
+      "new_host_branch": true,
+      "other_path_identical": false
+    },
+    {
+      "M": 512,
+      "N": 320,
+      "aligned": false,
+      "new_host_branch": false,
+      "other_path_identical": true
+    },
+    {
+      "M": 512,
+      "N": 320,
+      "aligned": true,
+      "new_host_branch": true,
+      "other_path_identical": false
+    },
+    {
+      "M": 512,
+      "N": 508,
+      "aligned": false,
+      "new_host_branch": false,
+      "other_path_identical": true
+    },
+    {
+      "M": 512,
+      "N": 508,
+      "aligned": true,
+      "new_host_branch": true,
+      "other_path_identical": false
+    },
+    {
+      "M": 512,
+      "N": 511,
+      "aligned": false,
+      "new_host_branch": false,
+      "other_path_identical": true
+    },
+    {
+      "M": 512,
+      "N": 511,
+      "aligned": true,
+      "new_host_branch": false,
+      "other_path_identical": true
+    },
+    {
+      "M": 512,
+      "N": 512,
+      "aligned": false,
+      "new_host_branch": false,
+      "other_path_identical": true
+    },
+    {
+      "M": 512,
+      "N": 512,
+      "aligned": true,
+      "new_host_branch": false,
+      "other_path_identical": true
+    },
+    {
+      "M": 513,
+      "N": 256,
+      "aligned": false,
+      "new_host_branch": false,
+      "other_path_identical": true
+    },
+    {
+      "M": 513,
+      "N": 256,
+      "aligned": true,
+      "new_host_branch": false,
+      "other_path_identical": true
+    },
+    {
+      "M": 513,
+      "N": 257,
+      "aligned": false,
+      "new_host_branch": false,
+      "other_path_identical": true
+    },
+    {
+      "M": 513,
+      "N": 257,
+      "aligned": true,
+      "new_host_branch": false,
+      "other_path_identical": true
+    },
+    {
+      "M": 513,
+      "N": 260,
+      "aligned": false,
+      "new_host_branch": false,
+      "other_path_identical": true
+    },
+    {
+      "M": 513,
+      "N": 260,
+      "aligned": true,
+      "new_host_branch": false,
+      "other_path_identical": true
+    },
+    {
+      "M": 513,
+      "N": 320,
+      "aligned": false,
+      "new_host_branch": false,
+      "other_path_identical": true
+    },
+    {
+      "M": 513,
+      "N": 320,
+      "aligned": true,
+      "new_host_branch": false,
+      "other_path_identical": true
+    },
+    {
+      "M": 513,
+      "N": 508,
+      "aligned": false,
+      "new_host_branch": false,
+      "other_path_identical": true
+    },
+    {
+      "M": 513,
+      "N": 508,
+      "aligned": true,
+      "new_host_branch": false,
+      "other_path_identical": true
+    },
+    {
+      "M": 513,
+      "N": 511,
+      "aligned": false,
+      "new_host_branch": false,
+      "other_path_identical": true
+    },
+    {
+      "M": 513,
+      "N": 511,
+      "aligned": true,
+      "new_host_branch": false,
+      "other_path_identical": true
+    },
+    {
+      "M": 513,
+      "N": 512,
+      "aligned": false,
+      "new_host_branch": false,
+      "other_path_identical": true
+    },
+    {
+      "M": 513,
+      "N": 512,
+      "aligned": true,
+      "new_host_branch": false,
+      "other_path_identical": true
+    },
+    {
+      "M": 1025,
+      "N": 256,
+      "aligned": false,
+      "new_host_branch": false,
+      "other_path_identical": true
+    },
+    {
+      "M": 1025,
+      "N": 256,
+      "aligned": true,
+      "new_host_branch": false,
+      "other_path_identical": true
+    },
+    {
+      "M": 1025,
+      "N": 257,
+      "aligned": false,
+      "new_host_branch": false,
+      "other_path_identical": true
+    },
+    {
+      "M": 1025,
+      "N": 257,
+      "aligned": true,
+      "new_host_branch": false,
+      "other_path_identical": true
+    },
+    {
+      "M": 1025,
+      "N": 260,
+      "aligned": false,
+      "new_host_branch": false,
+      "other_path_identical": true
+    },
+    {
+      "M": 1025,
+      "N": 260,
+      "aligned": true,
+      "new_host_branch": false,
+      "other_path_identical": true
+    },
+    {
+      "M": 1025,
+      "N": 320,
+      "aligned": false,
+      "new_host_branch": false,
+      "other_path_identical": true
+    },
+    {
+      "M": 1025,
+      "N": 320,
+      "aligned": true,
+      "new_host_branch": false,
+      "other_path_identical": true
+    },
+    {
+      "M": 1025,
+      "N": 508,
+      "aligned": false,
+      "new_host_branch": false,
+      "other_path_identical": true
+    },
+    {
+      "M": 1025,
+      "N": 508,
+      "aligned": true,
+      "new_host_branch": false,
+      "other_path_identical": true
+    },
+    {
+      "M": 1025,
+      "N": 511,
+      "aligned": false,
+      "new_host_branch": false,
+      "other_path_identical": true
+    },
+    {
+      "M": 1025,
+      "N": 511,
+      "aligned": true,
+      "new_host_branch": false,
+      "other_path_identical": true
+    },
+    {
+      "M": 1025,
+      "N": 512,
+      "aligned": false,
+      "new_host_branch": false,
+      "other_path_identical": true
+    },
+    {
+      "M": 1025,
+      "N": 512,
+      "aligned": true,
+      "new_host_branch": false,
+      "other_path_identical": true
+    }
+  ],
+  "limitations": [
+    "No GPU, compilation, actual ISA, runtime or performance validation by this review.",
+    "LowerM32 guard is an exposed-data-informed heuristic following R4M9 auxiliary regression; restored kernel selection does not establish identical wall latency.",
+    "R4 rejection and all its freeze/source/data/evidence remain unchanged.",
+    "Old90 inputs are exposed; only newly frozen unseen seeds can support R5 acceptance.",
+    "Numerical limitations of original d429 remain; source order preservation does not prove arbitrary finite-input correctness.",
+    "Official18+6,extended numerical/dynamic/offset/stream,cold/each-frame gates and full per-case regression review remain mandatory."
+  ],
+  "bound_files": {
+    "control/solution_template.hip": "d429c2634b07251ef19c70bd63a21531747ac7d10024f625937c112065b77acc",
+    "candidates/midwidth_tile256_window.hip": "6245584202bb8fa07585845bd359c83c3ea10de93d7c6e6a68b7cb0f3c3dc896",
+    "initial-state.json": "db58adc7beb7cd35a54fec2e515c02f0b30f5a608a77943ef51029d3ba816e74",
+    "RUNBOOK.md": "eb811db68e0897c7728e868f00e67911a2ad12224dbe8c6cb61b151d569021b9",
+    "reference-manifest.json": "b46109e04f741b273e4276fe40ec25c79853c712032b37d664f32f9734d81469"
+  }
+}

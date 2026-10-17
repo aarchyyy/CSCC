@@ -1,0 +1,151 @@
+{
+  "status": "REPORT_AND_ISOLATED_SEVEN_FILE_CANDIDATE_PACKAGE_CREATED",
+  "generator_sha256": "8e87dda1af54522f557855d80f210a6a781cf0c43b2b95f396a6acec6c64f770",
+  "independent_audit_sha256": "2b627e445a59a917395e065e5996b93d79b34bb5b92aaecd40a2bf8a8b769dd8",
+  "screen_evidence_sha256": "5eee4491d651620b034dee761434d5e3f74926f01cc16f11f306387e1169f366",
+  "screen_review": {
+    "status": "STANDARD_REAL_BATCH_FULL_OUTPUT_SCREEN_PASS_NOT_THREE_TRIAL_ACCEPTANCE",
+    "valid": true,
+    "promising": false,
+    "stage": "C3x256-no-OOM",
+    "error": null,
+    "mismatches": [],
+    "A_correctness": {
+      "matched": 10,
+      "total": 10,
+      "match_rate": 1.0,
+      "first_mismatches": []
+    },
+    "runner_closed": true,
+    "protected_postflight": "PASS",
+    "api_wall_s": 63.88372832816094,
+    "emitted_tokens": 1280,
+    "decode_tokens_per_sec": 20.03640102883219,
+    "graph_median_decode_tokens_per_sec": 48.41988523960851,
+    "descriptive_ratio_to_graph_median": 0.4138052151441694,
+    "last_batch_stats": {
+      "requests": 10,
+      "replayed": 10,
+      "prefill_replays": 0,
+      "decode_replays": 10
+    },
+    "chunk_calls": [
+      {
+        "batch_size": 4,
+        "input_lengths": [
+          8,
+          8,
+          8,
+          10
+        ],
+        "max_new_tokens": 128
+      },
+      {
+        "batch_size": 1,
+        "input_lengths": [
+          8
+        ],
+        "max_new_tokens": 128
+      },
+      {
+        "batch_size": 1,
+        "input_lengths": [
+          8
+        ],
+        "max_new_tokens": 128
+      },
+      {
+        "batch_size": 1,
+        "input_lengths": [
+          8
+        ],
+        "max_new_tokens": 128
+      },
+      {
+        "batch_size": 1,
+        "input_lengths": [
+          10
+        ],
+        "max_new_tokens": 128
+      },
+      {
+        "batch_size": 4,
+        "input_lengths": [
+          10,
+          11,
+          11,
+          12
+        ],
+        "max_new_tokens": 128
+      },
+      {
+        "batch_size": 1,
+        "input_lengths": [
+          10
+        ],
+        "max_new_tokens": 128
+      },
+      {
+        "batch_size": 1,
+        "input_lengths": [
+          11
+        ],
+        "max_new_tokens": 128
+      },
+      {
+        "batch_size": 1,
+        "input_lengths": [
+          11
+        ],
+        "max_new_tokens": 128
+      },
+      {
+        "batch_size": 1,
+        "input_lengths": [
+          12
+        ],
+        "max_new_tokens": 128
+      },
+      {
+        "batch_size": 2,
+        "input_lengths": [
+          12,
+          15
+        ],
+        "max_new_tokens": 128
+      },
+      {
+        "batch_size": 1,
+        "input_lengths": [
+          12
+        ],
+        "max_new_tokens": 128
+      },
+      {
+        "batch_size": 1,
+        "input_lengths": [
+          15
+        ],
+        "max_new_tokens": 128
+      }
+    ],
+    "oracle_complete": true,
+    "independent_mismatch_samples": []
+  },
+  "production_installed": false,
+  "files": {
+    "README.md": "8d25ecf4434d9b0e9e2467a0c690cc0e442089f4b6606c467c92cc47d6d3f7a2",
+    "validation-report.md": "297ba45224956b4376c008d1dd0bc703ea7011adaed6f3d01c64a4cd19135a5c",
+    "standard-rope-candidate-20261017.zip": "59f7c22bda39e3c4cc74fc44ebd3417735f06951399c7c8218d1e09097245c1e",
+    "candidate/submission/README.md": "7408a06bd5a32a0702cff9312dcecf04c2c0d14f55f8466429744967c721f167",
+    "candidate/submission/candidate_support.py": "41832356328ec8d0b9313e74eafeb5a7643f68cdd0e524c8b5382d945fefba37",
+    "candidate/submission/native_027.py": "2b5836cdca6cce370b1df0fe6bb440f927d80fac94e060eb08cd0b6bf4f62483",
+    "candidate/submission/rope_exact.build.json": "50863241dd8007c17af6e4797815aa7bce4c2b88a8f96a97de7aae94de6115d8",
+    "candidate/submission/rope_exact.hip": "ff7f5df1fef059d1af8c783ecc38d8f9b061d6d4c7f722ea26fe06c0d3e2a8fd",
+    "candidate/submission/rope_exact.py": "b457f8fd25da21a32b477b9e6965ff8e213676f3da6f08b2a6dc5170caad9f02",
+    "candidate/submission/rope_exact.so": "1d7ca6c4d1cc91acc2c319a21c7bcdacf18c41963946af33d6cd49bef7ca4932",
+    "candidate/submission/source-manifest.json": "1536b4591fb5d8f737ba0638ea1832429cc38654be45c440ffdefcd7a26bb8ad",
+    "candidate/submission/submission.py": "6921871189594600b66753d8d6c0704c182ff5c50c9374b191254cb8ff305a00",
+    "candidate/submission/validation-report.md": "b0a4280a495d6f3760d87168e566513fd0ff22e1e7409f67db7d256012066c85"
+  }
+}

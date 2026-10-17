@@ -1,0 +1,16 @@
+UPDATED_GATE_PROGRESS construct frozen-standard
+Runner: PyTorch math SDPA; semantics=standard; max_batch_size=4; max_batch_tokens=4096; batch_replay=True; replay_rtol=0.002; prefix_graph=False; prefix_graph_lanes=0; prefix_prefill_graph=False; prefix_clear_kv=None
+FINAL_CANDIDATE_SETUP {"mode": "rope", "native_sha256": "027d859684cdba2de8f8987db06493953cae4fc1391c66162eb44879d0788369", "initialization_s": 9.904114852659404, "rope_build": {"command": ["/opt/dtk/bin/hipcc", "-O3", "-shared", "-fPIC", "-fno-fast-math", "-ffp-contract=off", "--offload-arch=gfx906:sramecc+:xnack-", "/root/private_data/p1-rope-20261009/submission/rope_exact.hip", "-o", "/root/private_data/p1-rope-20261009/logs/restored-operator-sLB6FS/build/rope_exact_49033c1638038af1.so"], "source_sha256": "ff7f5df1fef059d1af8c783ecc38d8f9b061d6d4c7f722ea26fe06c0d3e2a8fd", "library_sha256": "1d7ca6c4d1cc91acc2c319a21c7bcdacf18c41963946af33d6cd49bef7ca4932", "arch": "gfx906:sramecc+:xnack-"}, "rope_capture_dispatches": 0, "rope_capture_fallbacks": 0, "concat_preparation": null, "scope": "Generic setup before original capture. Original generate/batch and official timers unchanged."}
+UPDATED_GATE_PROGRESS A single 1/10
+/opt/conda/lib/python3.10/site-packages/transformers/models/qwen2/modeling_qwen2.py:544: UserWarning: 1Torch was not compiled with memory efficient attention. (Triggered internally at /home/pytorch/aten/src/ATen/native/transformers/hip/sdp_utils.cpp:627.)
+  attn_output = torch.nn.functional.scaled_dot_product_attention(
+UPDATED_GATE_PROGRESS A single 2/10
+UPDATED_GATE_PROGRESS A single 3/10
+UPDATED_GATE_PROGRESS A single 4/10
+UPDATED_GATE_PROGRESS A single 5/10
+UPDATED_GATE_PROGRESS A single 6/10
+UPDATED_GATE_PROGRESS A single 7/10
+UPDATED_GATE_PROGRESS A single 8/10
+UPDATED_GATE_PROGRESS A single 9/10
+UPDATED_GATE_PROGRESS A single 10/10
+UPDATED_GATE_STATUS {"mode": "frozen-standard", "status": "FROZEN_STANDARD_DYNAMIC_A10_PASS", "A_correctness": {"matched": 10, "total": 10, "match_rate": 1.0, "first_mismatches": []}, "checks": 8, "runner_closed": true, "output": "/root/private_data/p1-update-audit-20261016-v1/evidence/gates-frozen-standard.json"}

@@ -1,0 +1,47 @@
+{
+  "schema": "smallm_midwidth_r4_data_aux_local_review_v1",
+  "CPU_only": true,
+  "remote_commands_executed": false,
+  "fresh24_generated": false,
+  "acceptance_freeze_created": false,
+  "fresh_spec_cases": 24,
+  "fresh_target16_M_le512": true,
+  "fresh_unchanged8": true,
+  "fresh_seed_range": [
+    20261017401,
+    20261017424
+  ],
+  "fresh_seeds_disjoint_from_all66_tuning": true,
+  "expected_fresh_bytes": 39993832,
+  "tiny_unrelated_seed_encode_patterns": [
+    "uniform",
+    "repeated",
+    "block",
+    "mixed",
+    "longtail",
+    "isolated",
+    "emptytail"
+  ],
+  "tiny_repeated_encoding_identical": true,
+  "tiny_format_degree_finite_double_spots_pass": true,
+  "missing_freeze_rejected": true,
+  "aux_cold_cases": [
+    "misaligned_250x130x40_d30.bin",
+    "uniform_2048x2048x512_d10.bin",
+    "mh07_n320_uniform.bin"
+  ],
+  "aux_cold_processes": 36,
+  "aux_dynamic_processes": 12,
+  "aux_measured_dynamic_calls": 9600,
+  "aux_cold_validated_calls": 7416,
+  "bound_files": {
+    "validation/fresh_midwidth_data.py": "bdd50c48783d3e39edfebb138f01dd0d8edb568c003f488a92cdbbcb7d9587c3",
+    "data/holdout-specifications.json": "9219dcb213a70912164aa05a4fe07f83e7cf4fdf23fc61ba1704ea1d5e7ac975",
+    "tools/auxiliary_new.py": "ec8985337f7c82082db7a72eff9d382ce8ac35d89d9ef4f9df584a1e275655a7",
+    "tools/auxiliary-policy.json": "86c4c00b211ab7fdf467257477b2b509a5bb5e29f99e1a98c113bc2c893d438b",
+    "reviews/analyze_auxiliary_r3.py": "c6be51a2b64757500c744a0df4d115f8a6bf2a938cb0418ac8a277a971ec67ba"
+  },
+  "status": "PREFLIGHT_PASS_NO_GPU_NO_FRESH_DATA",
+  "generator_sha256": "bdd50c48783d3e39edfebb138f01dd0d8edb568c003f488a92cdbbcb7d9587c3",
+  "specifications_sha256": "9219dcb213a70912164aa05a4fe07f83e7cf4fdf23fc61ba1704ea1d5e7ac975"
+}

@@ -1,0 +1,112 @@
+{
+  "decision": "REJECT_DEFAULT_PROMOTION",
+  "scope": "two_pair_exposed_screen_only",
+  "candidate_sha256": "86f236126db203c15f27d507e3c730154db0198c5923878fc7e09db5ed3a4afa",
+  "reason": "Public block delays 23-26% in both orders; public longtail ~1.016x does not meet target material gain; public5 ~.977x.",
+  "public5_gm": 0.9772002623650733,
+  "public_longtail": {
+    "panel": "public",
+    "shape": {
+      "M": 1024,
+      "K": 1024,
+      "N": 256,
+      "nnz": 52428,
+      "max_degree": 617,
+      "bytes": 1472140
+    },
+    "paired_ratio_geometric_mean": 1.0159648104114458,
+    "median_of_paired_ratios": 1.0159843701552649,
+    "speedup_median": 1.0159843701552649,
+    "geometric_latency_delay_percent": -1.5713940333209386,
+    "median_delay_percent": -1.5732889820757934,
+    "raw_speedups": [
+      1.02228868656746,
+      1.0096800537430697
+    ],
+    "control_ms": [
+      0.120933398604,
+      0.118727482855
+    ],
+    "candidate_ms": [
+      0.118296720088,
+      0.117589212954
+    ],
+    "slower_pair_indices": [],
+    "delay_over_10_percent_pairs": [],
+    "delay_over_10_percent_all_pairs": false,
+    "pairs": [
+      {
+        "pair": 0,
+        "order": "AB",
+        "control_ms": 0.120933398604,
+        "candidate_ms": 0.118296720088,
+        "control_over_candidate_ratio": 1.02228868656746,
+        "candidate_delay_fraction": -0.02180273230089136
+      },
+      {
+        "pair": 1,
+        "order": "BA",
+        "control_ms": 0.118727482855,
+        "candidate_ms": 0.117589212954,
+        "control_over_candidate_ratio": 1.0096800537430697,
+        "candidate_delay_fraction": -0.009587248660785197
+      }
+    ]
+  },
+  "public_block": {
+    "panel": "public",
+    "shape": {
+      "M": 1024,
+      "K": 1024,
+      "N": 256,
+      "nnz": 267520,
+      "max_degree": 368,
+      "bytes": 3192876
+    },
+    "paired_ratio_geometric_mean": 0.8021132283291778,
+    "median_of_paired_ratios": 0.802160793480576,
+    "speedup_median": 0.802160793480576,
+    "geometric_latency_delay_percent": 24.670677989318968,
+    "median_delay_percent": 24.66328548182959,
+    "raw_speedups": [
+      0.8108962120012703,
+      0.7934253749598817
+    ],
+    "control_ms": [
+      0.121638134122,
+      0.120134592056
+    ],
+    "candidate_ms": [
+      0.150004565716,
+      0.151412591338
+    ],
+    "slower_pair_indices": [
+      0,
+      1
+    ],
+    "delay_over_10_percent_pairs": [
+      0,
+      1
+    ],
+    "delay_over_10_percent_all_pairs": true,
+    "pairs": [
+      {
+        "pair": 0,
+        "order": "AB",
+        "control_ms": 0.121638134122,
+        "candidate_ms": 0.150004565716,
+        "control_over_candidate_ratio": 0.8108962120012703,
+        "candidate_delay_fraction": 0.23320344231480217
+      },
+      {
+        "pair": 1,
+        "order": "BA",
+        "control_ms": 0.120134592056,
+        "candidate_ms": 0.151412591338,
+        "control_over_candidate_ratio": 0.7934253749598817,
+        "candidate_delay_fraction": 0.2603579763888486
+      }
+    ]
+  },
+  "formal_control_unchanged": true
+}

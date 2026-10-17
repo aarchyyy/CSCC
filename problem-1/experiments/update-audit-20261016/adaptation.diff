@@ -1,0 +1,103 @@
+--- frozen/native_027.py
++++ adapted/native_027.py
+@@ -1,24 +1,6 @@
+-"""Bounded batching. Default TOKEN_SEMANTICS=legacy_baseline preserves the
+-published baseline's omitted-first-token convention (including first EOS).
+-Set standard only with an independently agreed reference. Both interfaces use
+-the SAME generator. No vLLM/flash_attn extension; PyTorch math SDPA only.
+-Near-tied batched predictions can defer a request to the same singleton
+-generator. This numerical guard is empirical, not a bound on rounding error.
+-PREFIX_GRAPH=1 selects exact singleton generation through prefix-shaped graphs;
+-it defaults to 1 for legacy_baseline and 0 for standard token semantics.
+-unsupported lengths use dynamic singleton generation. Capture is initialization
+-work, separately reported; request timing includes cache reset and execution.
+-PREFIX_CLEAR_KV defaults to 0 for legacy_baseline and 1 for standard. Zero resets
+-metadata only; every visible KV position is overwritten before attention reads it.
+-PREFIX_GRAPH_LANES=2 captures on two retained worker threads, one graph/cache/stream
+-per lane; supported batch requests use singleton forwards concurrently. The
+-default is 2 for legacy_baseline and 1 for standard. Unsupported requests run
+-dynamically after all graph work ends.
+-PREFIX_PREFILL_GRAPH defaults to 1 only for the validated two-lane legacy
+-configuration. It captures generic prefill lengths 1..64 on the retained threads.
+-Other configurations default it to 0; an explicit incompatible 1 is rejected.
+-Length-65 and longer supported requests retain eager prefill; decode graphs
+-and dynamic fallback are unchanged. Extra input copy remains inside TTFT.
++"""Independent update-compatible candidate: standard greedy tokens, two retained
++Graph lanes, metadata-only KV reset, generic prefill bank, unchanged math/RoPE.
++Legacy semantics remain explicitly selectable for an isolated compatibility check.
+ """
+ from __future__ import annotations
+ from concurrent.futures import ThreadPoolExecutor, wait
+@@ -177,8 +159,8 @@
+ class PrefillGraphBank:
+     """Exact-width prefill graphs sharing one lane's original KV and decode."""
+     def __init__(self, graph, max_width=64, owner_thread_id=None):
+-        if graph.runner.semantics != 'legacy_baseline' or graph.clear_kv:
+-            raise ValueError('Prefill graphs require metadata-only legacy prefix graphs')
++        if graph.clear_kv:
++            raise ValueError('Prefill graphs require metadata-only prefix graphs')
+         if type(max_width) is not int or not 1 <= max_width < graph.capacity:
+             raise ValueError('Invalid generic prefill width bound')
+         self.graph, self.max_width = graph, max_width
+@@ -266,12 +248,13 @@
+         if not g.supports(encoded, count):
+             raise ValueError('Request exceeds existing decode graph capacity')
+         width = len(encoded)
+-        if any(pos not in g.graphs for pos in range(width, width + count)):
++        steps = count - (g.runner.semantics == 'standard')
++        if any(pos not in g.graphs for pos in range(width, width + steps)):
+             raise RuntimeError('Existing decode graph initialization is incomplete')
+         with sdpa_kernel(SDPBackend.MATH):
+             ttft, start, width = self._prefill(encoded)
+-            tokens = []
+-            for step in range(count):
++            tokens = [int(g.token.item())] if g.runner.semantics == 'standard' else []
++            for step in range(steps):
+                 if tokens and tokens[-1] == g.runner.tokenizer.eos_token_id:
+                     break
+                 g.graphs[width + step].replay()
+@@ -287,8 +270,8 @@
+     def __init__(self, runner, capacity, clear_kv, prefill_graph=False):
+         if type(prefill_graph) is not bool:
+             raise TypeError('prefill_graph must be bool')
+-        if prefill_graph and (capacity != 192 or clear_kv or runner.semantics != 'legacy_baseline'):
+-            raise ValueError('Prefill graphs require the validated legacy capacity-192 metadata-only configuration')
++        if prefill_graph and (capacity != 192 or clear_kv):
++            raise ValueError('Prefill graphs require capacity-192 metadata-only configuration')
+         if runner.device.type != 'cuda':
+             raise RuntimeError('Graph lanes require DCU')
+         if any('dynamic' in getattr(m, 'rope_type', '') for m in runner.model.modules()):
+@@ -421,19 +404,19 @@
+ 
+ class BatchedGreedyRunner:
+     def __init__(self, model_id: str):
+-        self.semantics = os.environ.get("TOKEN_SEMANTICS", "legacy_baseline")
++        self.semantics = os.environ.get("TOKEN_SEMANTICS", "standard")
+         if self.semantics not in ("legacy_baseline", "standard"):
+             raise ValueError("TOKEN_SEMANTICS must be legacy_baseline or standard")
+         # Resolve a local profile once. Do not mutate the caller's environment;
+         # explicit overrides retain the corresponding original generation path.
+         legacy = self.semantics == 'legacy_baseline'
+         graph_config = {
+-            'PREFIX_GRAPH': os.environ.get('PREFIX_GRAPH', '1' if legacy else '0'),
+-            'PREFIX_GRAPH_LANES': os.environ.get('PREFIX_GRAPH_LANES', '2' if legacy else '1'),
++            'PREFIX_GRAPH': os.environ.get('PREFIX_GRAPH', '1'),
++            'PREFIX_GRAPH_LANES': os.environ.get('PREFIX_GRAPH_LANES', '2'),
+             'PREFIX_GRAPH_CAPACITY': os.environ.get('PREFIX_GRAPH_CAPACITY', '192'),
+-            'PREFIX_CLEAR_KV': os.environ.get('PREFIX_CLEAR_KV', '0' if legacy else '1'),
++            'PREFIX_CLEAR_KV': os.environ.get('PREFIX_CLEAR_KV', '0'),
+         }
+-        prefill_supported = (legacy and graph_config['PREFIX_GRAPH'] == '1'
++        prefill_supported = (graph_config['PREFIX_GRAPH'] == '1'
+                              and graph_config['PREFIX_GRAPH_LANES'] == '2'
+                              and graph_config['PREFIX_GRAPH_CAPACITY'] == '192'
+                              and graph_config['PREFIX_CLEAR_KV'] == '0')
+@@ -443,7 +426,7 @@
+             raise ValueError('PREFIX_PREFILL_GRAPH must be 0 or 1')
+         self.prefix_prefill_graph = prefill == '1'
+         if self.prefix_prefill_graph and not prefill_supported:
+-            raise ValueError('PREFIX_PREFILL_GRAPH=1 requires legacy_baseline, PREFIX_GRAPH=1, '
++            raise ValueError('PREFIX_PREFILL_GRAPH=1 requires PREFIX_GRAPH=1, '
+                              'PREFIX_GRAPH_LANES=2, PREFIX_GRAPH_CAPACITY=192, PREFIX_CLEAR_KV=0')
+         self.max_batch_size = int(os.environ.get("MAX_BATCH_SIZE", "4"))
+         self.max_batch_tokens = int(os.environ.get("MAX_BATCH_TOKENS", "4096"))

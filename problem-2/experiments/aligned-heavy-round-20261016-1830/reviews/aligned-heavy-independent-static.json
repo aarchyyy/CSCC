@@ -1,0 +1,89 @@
+{
+  "scope": "INDEPENDENT_STATIC_AND_CPU_FIXTURE_ONLY_NOT_GPU_VALIDATION",
+  "candidate_sha256": "5ff08ee31e5640a296a51caddbfc6513c43f53c10c24baf8783cc0e6e1daa858",
+  "control_sha256": "d429c2634b07251ef19c70bd63a21531747ac7d10024f625937c112065b77acc",
+  "validator_sha256": "5840dbd407dad5dd2f1f53a41378ff8ce3c4f2733313b2b232dd0386a125192c",
+  "retained_device_kernels_byte_identical": {
+    "csr_fp64_heavy_wide8": true,
+    "csr_coop_wide8": true,
+    "csr_register_tile": true,
+    "csr_vector4_tile": true,
+    "csr_dual4_p1": true,
+    "csr_wave64_scalar_vector4": true,
+    "csr_wave64_scalar_dual4": true
+  },
+  "short_fallback_arithmetic_byte_identical": true,
+  "new_kernel_barrier_count": 1,
+  "dispatch": {
+    "N": "128..256 inclusive, multiple of four",
+    "alignment_bytes": 16,
+    "degree_minimum": 512,
+    "global_condition": "int64(degree)*M >= 4*int64(rp[M]-rp[0])",
+    "segments": 4
+  },
+  "coverage": {
+    "cases": 104,
+    "orders": 2,
+    "calls": 208,
+    "numeric_negative_signatures": 15,
+    "expected_ungated_failures": 30,
+    "widths": [
+      128,
+      132,
+      192,
+      252,
+      256
+    ],
+    "degrees": [
+      255,
+      256,
+      257,
+      511,
+      512,
+      513,
+      617
+    ],
+    "M_tails": [
+      3,
+      4,
+      5,
+      7,
+      8,
+      9,
+      15,
+      16,
+      17
+    ],
+    "global_threshold_boundary": [
+      1023,
+      1024,
+      1025
+    ],
+    "clustered_heavy_rows": 4,
+    "nondefault_stream": true,
+    "same_allocations_and_forward_reverse_updates": true,
+    "dirty_C": "NaN",
+    "C_and_B_guards": true,
+    "all_input_arrays_readback": true,
+    "mixed_float4_component_gates": true
+  },
+  "static_findings": [
+    "Every existing device kernel body remains byte-identical to d429; only the N128..256 aligned host arm dispatches the new kernel.",
+    "Every logical candidate row is in [0,M), including tail M; short_row uses size_t, addressing the INT_MAX tail addition risk.",
+    "Before the single CTA barrier, only CTA-uniform heavy/lead rejection returns. Masked N lanes in heavy CTAs publish zeros and reach the barrier; segment and N-lane returns occur after the last barrier.",
+    "Lead CTA writes only nonheavy rows in its four-row group. Each heavy row is written only by segment zero of its dedicated CTA. Group tails are bounded before rp or output access.",
+    "N multiple of four and j=lane*4 with j<N imply every float4 is complete and aligned.",
+    "Contiguous four-part p partitions are disjoint and cover [rp[row],rp[row+1]); int64 arithmetic protects multiplication and valid-CSR indices remain within int.",
+    "Each finite float32 product is exact and normal in double (product exponent range approximately [-298,256], at most 48 significand bits).",
+    "For n<=INT_MAX, u=2^-53 and n*u<2.385e-7. The source 4*DBL_EPS*n*Ahat =8*n*u*Ahat dominates 2*gamma_n*Ahat/(1-gamma_n) with approximately fourfold slack. Split and original-p summation depths are <=n for n>=512; positive magnitude estimate has depth <=n.",
+    "The float32-conversion allowance u_f*(2*abs(split_total)+difference_bound)+min_subnormal covers rounding of both finite float outputs. A <=0.0005 acceptance bound is stricter than absolute atol=0.001. Otherwise each rejected component recomputes original-p double with no shuffles.",
+    "Subnormal conversion, actual compiler contraction/FTZ, barriers and complete coverage still require real GPU validation. Static proof is conditional on finite inputs, valid CSR, ordinary IEEE operations and preserved compilation flags."
+  ],
+  "performance_risks": [
+    "M logical CTAs versus ceil(M/4) in d429. Even early-rejected CTAs incur scheduling and metadata costs.",
+    "Every surviving short-only CTA still reserves 16 KiB static LDS; occupancy and module costs require real ISA and timing checks.",
+    "Heavy lead CTA may first compute nearby short rows before splitting its own heavy row.",
+    "Four simultaneous double accumulators plus per-component absolute sums may increase VGPR pressure or spill; no performance claim is made."
+  ],
+  "pass": true
+}

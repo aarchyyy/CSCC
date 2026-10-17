@@ -1,0 +1,22 @@
+{
+  "account": "scnet-new only",
+  "reference": "Isolated schema2 pure-greedy reference using unmodified updated evaluate.py",
+  "correctness_before_timing": true,
+  "official_process_orders": [
+    [
+      "baseline",
+      "adapted"
+    ],
+    [
+      "adapted",
+      "baseline"
+    ],
+    [
+      "baseline",
+      "adapted"
+    ]
+  ],
+  "acceptance": "All full-output gates and all six updated original evaluator runs must pass; compare medians and all pairs, report spread; never call local repeated results official rank",
+  "production_install": false,
+  "shared_lock": "/root/private_data/p2-workspace-20261008/.p2-test.lock"
+}

@@ -1,0 +1,25 @@
+PIPELINE_COMMAND ["/opt/homebrew/opt/python@3.14/bin/python3.14", "/Users/renfate/Desktop/\u5148\u5bfc\u676f/CSCC/problem-2/experiments/aligned-heavy-round-20261016-1830/tools/research_new.py", "suite", "current_control"]
+{"label": "suite-current_control", "exit_code": 0, "log": "/Users/renfate/Desktop/\u5148\u5bfc\u676f/CSCC/problem-2/experiments/aligned-heavy-round-20261016-1830/logs/20261016T103931Z-67330682-suite-current_control/run.log"}
+PIPELINE_EXIT 0
+PIPELINE_COMMAND ["/opt/homebrew/opt/python@3.14/bin/python3.14", "/Users/renfate/Desktop/\u5148\u5bfc\u676f/CSCC/problem-2/experiments/aligned-heavy-round-20261016-1830/tools/research_new.py", "suite", "midwidth_tile256"]
+{"label": "suite-midwidth_tile256", "exit_code": 0, "log": "/Users/renfate/Desktop/\u5148\u5bfc\u676f/CSCC/problem-2/experiments/aligned-heavy-round-20261016-1830/logs/20261016T103955Z-6838a4b0-suite-midwidth_tile256/run.log"}
+PIPELINE_EXIT 0
+PIPELINE_COMMAND ["/opt/homebrew/opt/python@3.14/bin/python3.14", "/Users/renfate/Desktop/\u5148\u5bfc\u676f/CSCC/problem-2/experiments/aligned-heavy-round-20261016-1830/tools/qualify_new.py", "build", "current_control", "midwidth_tile256"]
+{"label": "matched-build", "exit_code": 0, "log": "/Users/renfate/Desktop/\u5148\u5bfc\u676f/CSCC/problem-2/experiments/aligned-heavy-round-20261016-1830/logs/20261016T104019Z-452691dc-matched-build/run.log"}
+PIPELINE_EXIT 0
+PIPELINE_COMMAND ["/opt/homebrew/opt/python@3.14/bin/python3.14", "/Users/renfate/Desktop/\u5148\u5bfc\u676f/CSCC/problem-2/experiments/aligned-heavy-round-20261016-1830/tools/qualify_new.py", "measure", "current_control", "midwidth_tile256", "--panels", "public", "tuning", "--rounds", "2", "--iters", "200"]
+{"label": "qualification", "exit_code": 0, "log": "/Users/renfate/Desktop/\u5148\u5bfc\u676f/CSCC/problem-2/experiments/aligned-heavy-round-20261016-1830/logs/20261016T104050Z-a55fa5f9-qualification/run.log"}
+PIPELINE_EXIT 0
+PIPELINE_COMMAND ["/opt/homebrew/opt/python@3.14/bin/python3.14", "/Users/renfate/Desktop/\u5148\u5bfc\u676f/CSCC/problem-2/experiments/aligned-heavy-round-20261016-1830/tools/research_new.py", "suite", "aligned_heavy_fp64_s4"]
+{"label": "suite-aligned_heavy_fp64_s4", "exit_code": 0, "log": "/Users/renfate/Desktop/\u5148\u5bfc\u676f/CSCC/problem-2/experiments/aligned-heavy-round-20261016-1830/logs/20261016T104130Z-66e1acbc-suite-aligned_heavy_fp64_s4/run.log"}
+PIPELINE_EXIT 0
+PIPELINE_COMMAND ["/opt/homebrew/opt/python@3.14/bin/python3.14", "/Users/renfate/Desktop/\u5148\u5bfc\u676f/CSCC/problem-2/experiments/aligned-heavy-round-20261016-1830/tools/research_new.py", "extra", "aligned_heavy_fp64_s4", "/Users/renfate/Desktop/\u5148\u5bfc\u676f/CSCC/problem-2/experiments/aligned-heavy-round-20261016-1830/validation/aligned_heavy_stress.hip"]
+{"label": "aligned_heavy_stress-aligned_heavy_fp64_s4", "exit_code": 0, "log": "/Users/renfate/Desktop/\u5148\u5bfc\u676f/CSCC/problem-2/experiments/aligned-heavy-round-20261016-1830/logs/20261016T104154Z-d6ea4d82-aligned_heavy_stress-aligned_heavy_fp64_s4/run.log"}
+PIPELINE_EXIT 0
+PIPELINE_COMMAND ["/opt/homebrew/opt/python@3.14/bin/python3.14", "/Users/renfate/Desktop/\u5148\u5bfc\u676f/CSCC/problem-2/experiments/aligned-heavy-round-20261016-1830/tools/qualify_new.py", "build", "current_control", "aligned_heavy_fp64_s4"]
+{"label": "matched-build", "exit_code": 0, "log": "/Users/renfate/Desktop/\u5148\u5bfc\u676f/CSCC/problem-2/experiments/aligned-heavy-round-20261016-1830/logs/20261016T104211Z-128a3e18-matched-build/run.log"}
+PIPELINE_EXIT 0
+PIPELINE_COMMAND ["/opt/homebrew/opt/python@3.14/bin/python3.14", "/Users/renfate/Desktop/\u5148\u5bfc\u676f/CSCC/problem-2/experiments/aligned-heavy-round-20261016-1830/tools/qualify_new.py", "measure", "current_control", "aligned_heavy_fp64_s4", "--panels", "public", "tuning", "--rounds", "2", "--iters", "200"]
+{"label": "qualification", "exit_code": 0, "log": "/Users/renfate/Desktop/\u5148\u5bfc\u676f/CSCC/problem-2/experiments/aligned-heavy-round-20261016-1830/logs/20261016T104228Z-bf44537a-qualification/run.log"}
+PIPELINE_EXIT 0
+SCREEN_PIPELINE_PASS
