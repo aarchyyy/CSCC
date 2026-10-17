@@ -1,5 +1,13 @@
 # Problem 1
 
+## 2026-10-17：更新兼容性验证
+
+生产目录仍保留 2026-10-11 冻结 RoPE，默认 `TOKEN_SEMANTICS=legacy_baseline`，本轮未安装新候选。官方更新修复首 token 遗漏、首 EOS 停止、参考来源校验和 TPOT 计数，旧默认语义不能原样通过新版参考。默认 standard 的独立候选已通过 44 项输出/配置门槛和三对完整新版评测，见[验证结论与使用说明](experiments/update-audit-20261016/delivery-standard-rope-20261017/README.md)、[完整报告](experiments/update-audit-20261016/delivery-standard-rope-20261017/validation-report.md)及[候选 ZIP](experiments/update-audit-20261016/delivery-standard-rope-20261017/standard-rope-candidate-20261017.zip)。候选完整七文件必须配套使用，新旧入口 SHA 相同，不能只看 submission.py 区分版本。
+
+下文 10 月 11 日成绩属于旧生成语义与旧 TPOT 口径，不能与新版数值直接计算增益；旧 `submission/run.sh` 用于复现历史版本。`active-version.json` 仍如实记录原生产版本。
+
+## 历史：2026-10-11 冻结交付
+
 当前采用并冻结RoPE版本，入口SHA前缀69218711；最后一轮验证及正式目录验收通过，性能优化收尾。
 
 [当前交付包](交付包/verified-rope-69218711/submission/README.md)包含完整七文件生产源码/库、一键原评测入口、三轮全部结果、独立复核及原始归档。三轮中位：TTFT39.522326ms、TPOT27.573472ms、Prefill265.672622tokens/s、Decode50.339229tokens/s，相对本轮新测027的Decode提高3.19%。当前状态见[active-version.json](active-version.json)，完整过程见[实验总结](../../第一小题/实验/20261011-final-validation/README.md)。

@@ -1,0 +1,18 @@
+--- control/solution_template.hip
++++ candidates/midwidth_tile256.hip
+@@ -559,6 +559,15 @@
+     if (M <= 0 || N <= 0) return;
+     const bool aligned = (reinterpret_cast<std::uintptr_t>(B) & 15u) == 0 &&
+                          (reinterpret_cast<std::uintptr_t>(C) & 15u) == 0;
++    // Midwidth experiment: one float4 per lane, a 256-column tile per CTA.
++    if (N > 256 && N < 512 && N % 4 == 0 && aligned) {
++        const dim3 block(64, 4);
++        const dim3 grid((size_t(M) + 3) / 4,
++                       (size_t(N) + 255) / 256);
++        hipLaunchKernelGGL(csr_wave64_scalar_vector4, grid, block, 0, stream,
++                           M, N, rp, ci, val, B, C);
++        return;
++    }
+     if (N >= 128 && (N <= 256 || N >= 512) && N % 4 == 0 && aligned) {
+         const dim3 block(64, 4);
+         if (N <= 256) {
