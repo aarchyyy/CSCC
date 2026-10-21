@@ -1,0 +1,230 @@
+{
+  "run_id": "20261021T142847Z-ab8a7650932a",
+  "baseline": false,
+  "iters": 50,
+  "local_log": "/Users/renfate/Desktop/先导杯/CSCC/problem-2/migration/20261008/runs/20261021T142847Z-ab8a7650932a/run.log",
+  "source_sha256": "47703cce811a79751e0b2e40598499749acd0b7631b1be83a1d859e72b556d3d",
+  "synced_source_sha256": "47703cce811a79751e0b2e40598499749acd0b7631b1be83a1d859e72b556d3d",
+  "reference_manifest_sha256": "74343d6ac3667bc76b2c5d1dc6196b5a9f534a76e82a575cb7342709c3129fed",
+  "success": true,
+  "exit_code": 0,
+  "failure_stage": null,
+  "correctness_passed": 18,
+  "correctness_total": 18,
+  "correctness_groups": [
+    [
+      4,
+      4
+    ],
+    [
+      1,
+      1
+    ],
+    [
+      1,
+      1
+    ],
+    [
+      1,
+      1
+    ],
+    [
+      1,
+      1
+    ],
+    [
+      1,
+      1
+    ],
+    [
+      1,
+      1
+    ],
+    [
+      1,
+      1
+    ],
+    [
+      1,
+      1
+    ],
+    [
+      1,
+      1
+    ],
+    [
+      1,
+      1
+    ],
+    [
+      1,
+      1
+    ],
+    [
+      1,
+      1
+    ],
+    [
+      1,
+      1
+    ],
+    [
+      1,
+      1
+    ]
+  ],
+  "correctness_cases": [
+    {
+      "case": "uniform_50pct",
+      "status": "PASS"
+    },
+    {
+      "case": "extreme_99pct",
+      "status": "PASS"
+    },
+    {
+      "case": "longtail",
+      "status": "PASS"
+    },
+    {
+      "case": "misaligned",
+      "status": "PASS"
+    },
+    {
+      "case": "block_1024x1024x256_d25.bin",
+      "status": "PASS"
+    },
+    {
+      "case": "extreme_2048x2048x512_d1pct.bin",
+      "status": "PASS"
+    },
+    {
+      "case": "longtail_1024x1024x256_d5.bin",
+      "status": "PASS"
+    },
+    {
+      "case": "misaligned_250x130x40_d30.bin",
+      "status": "PASS"
+    },
+    {
+      "case": "uniform_1024x1024x256_d50.bin",
+      "status": "PASS"
+    },
+    {
+      "case": "uniform_2048x2048x512_d10.bin",
+      "status": "PASS"
+    },
+    {
+      "case": "frame_00.bin",
+      "status": "PASS"
+    },
+    {
+      "case": "frame_01.bin",
+      "status": "PASS"
+    },
+    {
+      "case": "frame_02.bin",
+      "status": "PASS"
+    },
+    {
+      "case": "frame_03.bin",
+      "status": "PASS"
+    },
+    {
+      "case": "frame_04.bin",
+      "status": "PASS"
+    },
+    {
+      "case": "frame_05.bin",
+      "status": "PASS"
+    },
+    {
+      "case": "frame_06.bin",
+      "status": "PASS"
+    },
+    {
+      "case": "frame_07.bin",
+      "status": "PASS"
+    }
+  ],
+  "correctness_complete": true,
+  "all_public_tests_passed_marker": true,
+  "benchmarks": [
+    {
+      "case": "block_1024x1024x256_d25.bin",
+      "M": 1024,
+      "K": 1024,
+      "N": 256,
+      "nnz": 267520,
+      "ns_spmm_ms": 0.131,
+      "baseline_ms": 1.063,
+      "speedup": 8.14,
+      "gflops": 1048.31,
+      "valid": true
+    },
+    {
+      "case": "extreme_2048x2048x512_d1pct.bin",
+      "M": 2048,
+      "K": 2048,
+      "N": 512,
+      "nnz": 41943,
+      "ns_spmm_ms": 0.081,
+      "baseline_ms": 0.498,
+      "speedup": 6.17,
+      "gflops": 532.52,
+      "valid": true
+    },
+    {
+      "case": "longtail_1024x1024x256_d5.bin",
+      "M": 1024,
+      "K": 1024,
+      "N": 256,
+      "nnz": 52428,
+      "ns_spmm_ms": 0.12,
+      "baseline_ms": 1.886,
+      "speedup": 15.67,
+      "gflops": 223.0,
+      "valid": true
+    },
+    {
+      "case": "misaligned_250x130x40_d30.bin",
+      "M": 250,
+      "K": 130,
+      "N": 40,
+      "nnz": 9750,
+      "ns_spmm_ms": 0.012,
+      "baseline_ms": 0.034,
+      "speedup": 2.77,
+      "gflops": 64.38,
+      "valid": true
+    },
+    {
+      "case": "uniform_1024x1024x256_d50.bin",
+      "M": 1024,
+      "K": 1024,
+      "N": 256,
+      "nnz": 524288,
+      "ns_spmm_ms": 0.497,
+      "baseline_ms": 2.109,
+      "speedup": 4.24,
+      "gflops": 539.83,
+      "valid": true
+    },
+    {
+      "case": "uniform_2048x2048x512_d10.bin",
+      "M": 2048,
+      "K": 2048,
+      "N": 512,
+      "nnz": 419430,
+      "ns_spmm_ms": 0.682,
+      "baseline_ms": 4.745,
+      "speedup": 6.96,
+      "gflops": 629.71,
+      "valid": true
+    }
+  ],
+  "benchmarks_complete": true,
+  "container_run": "/root/private_data/p2-workspace-20261008/runs/20261021T142847Z-ab8a7650932a",
+  "container_log": "/root/private_data/p2-workspace-20261008/runs/20261021T142847Z-ab8a7650932a/run.log",
+  "command": "BENCH_ITERS=50 BUILD_DIR=/root/private_data/p2-workspace-20261008/runs/20261021T142847Z-ab8a7650932a/build bash run_all.sh"
+}
