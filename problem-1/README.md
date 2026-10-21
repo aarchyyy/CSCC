@@ -1,5 +1,12 @@
 # Problem 1
 
+## 2026-10-22：优化极限与物理天花板深度分析
+
+完成了针对 GitHub 及第三方开源优化技术（Fused RMSNorm、Prompt Lookup Decoding、PagedAttention、FlashAttention、Gate-Up Concat）在海光 DCU Z200SM_80 (GCN5 / gfx906) 上的实机适配探索与精度边界验证。详见：
+* [优化极限与物理天花板深度分析报告](OPTIMIZATION_CEILING_ANALYSIS.md)：包含 HBM2 物理访存带宽模型测算、开源架构指令集壁垒、自研 Fused RMSNorm 算子级 4.10x 提速实测以及 Prompt 6 第 108 步的 1-ULP 精度临界点探测；
+* [学习专题：优化极限与深度探索](study/优化极限与深度探索.md)：供学习、代码理解与模拟答辩追问使用；
+* 生产代码保持冻结状态，确保 100% 规则兼容与 10/10 绝对通过。
+
 ## 2026-10-17：更新兼容性验证
 
 生产目录仍保留 2026-10-11 冻结 RoPE，默认 `TOKEN_SEMANTICS=legacy_baseline`，本轮未安装新候选。官方更新修复首 token 遗漏、首 EOS 停止、参考来源校验和 TPOT 计数，旧默认语义不能原样通过新版参考。默认 standard 的独立候选已通过 44 项输出/配置门槛和三对完整新版评测，见[验证结论与使用说明](experiments/update-audit-20261016/delivery-standard-rope-20261017/README.md)、[完整报告](experiments/update-audit-20261016/delivery-standard-rope-20261017/validation-report.md)及[候选 ZIP](experiments/update-audit-20261016/delivery-standard-rope-20261017/standard-rope-candidate-20261017.zip)。候选完整七文件必须配套使用，新旧入口 SHA 相同，不能只看 submission.py 区分版本。

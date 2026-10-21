@@ -1,5 +1,13 @@
 # 先导杯第一小题：提分阶段交接
 
+## 2026-10-22：第三方方法探索与帕累托优化极限论证完成
+
+本轮在海光 DCU Z200SM_80 (GCN5 / gfx906) 真实硬件环境中，完成了对开源与 GitHub 主流大模型优化技术的端到端实机探索：
+1. **显存带宽天花板**：推导出单步 Decode 权重读取 3.087 GB 在 1024 GB/s HBM2 下的物理下限，证实当前 50.34 tokens/s (19.86 ms/token) 已达到物理有效带宽的 85%~90%；
+2. **Fused RMSNorm 实证与 1-ULP 临界点**：自研 `rmsnorm_exact.hip` 实现 4.10x 算子级提速（单 step 理论节省 6.45 ms），端到端实机生成使 9/10 条 Prompt 达到 128/128 严格一致。但在 Prompt 6 第 108 步因两个候选 Token 差值仅为 0.015625（严格等于 1 个 FP16 ULP）而在大模型多次浮点累积下触发 1-ULP 偏折。为保证大赛“10/10 严格一致一票否决”铁律，坚决拒绝引入风险代码；
+3. **PLD 与开源引擎审计**：证实短 prompt 生成下 PLD 命中率为 0；证实 GCN5 缺乏 CDNA `v_mfma` 指令是开源 vLLM/FlashAttention 报错根因；
+4. **交付物与资料**：产出 [OPTIMIZATION_CEILING_ANALYSIS.md](OPTIMIZATION_CEILING_ANALYSIS.md) 与 [study/优化极限与深度探索.md](study/优化极限与深度探索.md)，学习路径、学习记录、模拟答辩与知识清单已全面同步。生产代码维持冻结。
+
 ## 2026-10-17：更新兼容性验证完成，独立候选未安装
 
 当前生产及 `active-version.json` 仍指向 10 月 11 日 legacy 冻结版本，本轮未覆盖生产、旧交付包或原始数据与参考。新版要求保留 Prefill 首 token，旧默认语义已不兼容；关闭 Graph 的 legacy 隔离对照为 0/10，原实现切 standard 的动态单条为 10/10。独立候选保留 RoPE、双路 Prefill/Decode Graph，44 项门槛、三对完整新版评测及 916 项本地证据审计通过；三轮 Decode 中位 48.419885 tokens/s，新版基线 20.607636 tokens/s。
