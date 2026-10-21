@@ -353,30 +353,33 @@ __global__ void csr_vector4_tile(
         const float w1 = val[p + 1];
         const float w2 = val[p + 2];
         const float w3 = val[p + 3];
-        const size_t b0 = size_t(ci[p]) * size_t(N) + j;
-        const size_t b1 = size_t(ci[p + 1]) * size_t(N) + j;
-        const size_t b2 = size_t(ci[p + 2]) * size_t(N) + j;
-        const size_t b3 = size_t(ci[p + 3]) * size_t(N) + j;
-        const float4 dense0 = *reinterpret_cast<const float4*>(B + b0);
-        const float4 dense1 = *reinterpret_cast<const float4*>(B + b1);
-        const float4 dense2 = *reinterpret_cast<const float4*>(B + b2);
-        const float4 dense3 = *reinterpret_cast<const float4*>(B + b3);
-        acc.x += w0 * dense0.x;
-        acc.y += w0 * dense0.y;
-        acc.z += w0 * dense0.z;
-        acc.w += w0 * dense0.w;
-        acc.x += w1 * dense1.x;
-        acc.y += w1 * dense1.y;
-        acc.z += w1 * dense1.z;
-        acc.w += w1 * dense1.w;
-        acc.x += w2 * dense2.x;
-        acc.y += w2 * dense2.y;
-        acc.z += w2 * dense2.z;
-        acc.w += w2 * dense2.w;
-        acc.x += w3 * dense3.x;
-        acc.y += w3 * dense3.y;
-        acc.z += w3 * dense3.z;
-        acc.w += w3 * dense3.w;
+        const size_t b0 = size_t(ci[p]) * size_t(N);
+        const float4 d0 = *reinterpret_cast<const float4*>(B + b0 + j);
+        acc.x += w0 * d0.x;
+        acc.y += w0 * d0.y;
+        acc.z += w0 * d0.z;
+        acc.w += w0 * d0.w;
+
+        const size_t b1 = size_t(ci[p + 1]) * size_t(N);
+        const float4 d1 = *reinterpret_cast<const float4*>(B + b1 + j);
+        acc.x += w1 * d1.x;
+        acc.y += w1 * d1.y;
+        acc.z += w1 * d1.z;
+        acc.w += w1 * d1.w;
+
+        const size_t b2 = size_t(ci[p + 2]) * size_t(N);
+        const float4 d2 = *reinterpret_cast<const float4*>(B + b2 + j);
+        acc.x += w2 * d2.x;
+        acc.y += w2 * d2.y;
+        acc.z += w2 * d2.z;
+        acc.w += w2 * d2.w;
+
+        const size_t b3 = size_t(ci[p + 3]) * size_t(N);
+        const float4 d3 = *reinterpret_cast<const float4*>(B + b3 + j);
+        acc.x += w3 * d3.x;
+        acc.y += w3 * d3.y;
+        acc.z += w3 * d3.z;
+        acc.w += w3 * d3.w;
     }
     for (; p < end; ++p) {
         const float a = val[p];
@@ -411,19 +414,10 @@ __global__ void csr_dual4_p1(
             const float w1 = val[p + 1];
             const float w2 = val[p + 2];
             const float w3 = val[p + 3];
+
             const size_t b0 = size_t(ci[p]) * size_t(N);
-            const size_t b1 = size_t(ci[p + 1]) * size_t(N);
-            const size_t b2 = size_t(ci[p + 2]) * size_t(N);
-            const size_t b3 = size_t(ci[p + 3]) * size_t(N);
             const float4 d0_0 = *reinterpret_cast<const float4*>(B + b0 + j0);
             const float4 d0_1 = *reinterpret_cast<const float4*>(B + b0 + j1);
-            const float4 d1_0 = *reinterpret_cast<const float4*>(B + b1 + j0);
-            const float4 d1_1 = *reinterpret_cast<const float4*>(B + b1 + j1);
-            const float4 d2_0 = *reinterpret_cast<const float4*>(B + b2 + j0);
-            const float4 d2_1 = *reinterpret_cast<const float4*>(B + b2 + j1);
-            const float4 d3_0 = *reinterpret_cast<const float4*>(B + b3 + j0);
-            const float4 d3_1 = *reinterpret_cast<const float4*>(B + b3 + j1);
-
             acc0.x += w0 * d0_0.x;
             acc0.y += w0 * d0_0.y;
             acc0.z += w0 * d0_0.z;
@@ -433,6 +427,9 @@ __global__ void csr_dual4_p1(
             acc1.z += w0 * d0_1.z;
             acc1.w += w0 * d0_1.w;
 
+            const size_t b1 = size_t(ci[p + 1]) * size_t(N);
+            const float4 d1_0 = *reinterpret_cast<const float4*>(B + b1 + j0);
+            const float4 d1_1 = *reinterpret_cast<const float4*>(B + b1 + j1);
             acc0.x += w1 * d1_0.x;
             acc0.y += w1 * d1_0.y;
             acc0.z += w1 * d1_0.z;
@@ -442,6 +439,9 @@ __global__ void csr_dual4_p1(
             acc1.z += w1 * d1_1.z;
             acc1.w += w1 * d1_1.w;
 
+            const size_t b2 = size_t(ci[p + 2]) * size_t(N);
+            const float4 d2_0 = *reinterpret_cast<const float4*>(B + b2 + j0);
+            const float4 d2_1 = *reinterpret_cast<const float4*>(B + b2 + j1);
             acc0.x += w2 * d2_0.x;
             acc0.y += w2 * d2_0.y;
             acc0.z += w2 * d2_0.z;
@@ -451,6 +451,9 @@ __global__ void csr_dual4_p1(
             acc1.z += w2 * d2_1.z;
             acc1.w += w2 * d2_1.w;
 
+            const size_t b3 = size_t(ci[p + 3]) * size_t(N);
+            const float4 d3_0 = *reinterpret_cast<const float4*>(B + b3 + j0);
+            const float4 d3_1 = *reinterpret_cast<const float4*>(B + b3 + j1);
             acc0.x += w3 * d3_0.x;
             acc0.y += w3 * d3_0.y;
             acc0.z += w3 * d3_0.z;
@@ -480,26 +483,30 @@ __global__ void csr_dual4_p1(
             const float w1 = val[p + 1];
             const float w2 = val[p + 2];
             const float w3 = val[p + 3];
+
             const size_t b0 = size_t(ci[p]) * size_t(N);
-            const size_t b1 = size_t(ci[p + 1]) * size_t(N);
-            const size_t b2 = size_t(ci[p + 2]) * size_t(N);
-            const size_t b3 = size_t(ci[p + 3]) * size_t(N);
             const float4 d0 = *reinterpret_cast<const float4*>(B + b0 + j0);
-            const float4 d1 = *reinterpret_cast<const float4*>(B + b1 + j0);
-            const float4 d2 = *reinterpret_cast<const float4*>(B + b2 + j0);
-            const float4 d3 = *reinterpret_cast<const float4*>(B + b3 + j0);
             acc0.x += w0 * d0.x;
             acc0.y += w0 * d0.y;
             acc0.z += w0 * d0.z;
             acc0.w += w0 * d0.w;
+
+            const size_t b1 = size_t(ci[p + 1]) * size_t(N);
+            const float4 d1 = *reinterpret_cast<const float4*>(B + b1 + j0);
             acc0.x += w1 * d1.x;
             acc0.y += w1 * d1.y;
             acc0.z += w1 * d1.z;
             acc0.w += w1 * d1.w;
+
+            const size_t b2 = size_t(ci[p + 2]) * size_t(N);
+            const float4 d2 = *reinterpret_cast<const float4*>(B + b2 + j0);
             acc0.x += w2 * d2.x;
             acc0.y += w2 * d2.y;
             acc0.z += w2 * d2.z;
             acc0.w += w2 * d2.w;
+
+            const size_t b3 = size_t(ci[p + 3]) * size_t(N);
+            const float4 d3 = *reinterpret_cast<const float4*>(B + b3 + j0);
             acc0.x += w3 * d3.x;
             acc0.y += w3 * d3.y;
             acc0.z += w3 * d3.z;
@@ -543,30 +550,33 @@ __global__ void csr_wave64_scalar_vector4(
         const float w1 = val[p + 1];
         const float w2 = val[p + 2];
         const float w3 = val[p + 3];
-        const size_t b0 = size_t(ci[p]) * size_t(N) + j;
-        const size_t b1 = size_t(ci[p + 1]) * size_t(N) + j;
-        const size_t b2 = size_t(ci[p + 2]) * size_t(N) + j;
-        const size_t b3 = size_t(ci[p + 3]) * size_t(N) + j;
-        const float4 dense0 = *reinterpret_cast<const float4*>(B + b0);
-        const float4 dense1 = *reinterpret_cast<const float4*>(B + b1);
-        const float4 dense2 = *reinterpret_cast<const float4*>(B + b2);
-        const float4 dense3 = *reinterpret_cast<const float4*>(B + b3);
-        acc.x += w0 * dense0.x;
-        acc.y += w0 * dense0.y;
-        acc.z += w0 * dense0.z;
-        acc.w += w0 * dense0.w;
-        acc.x += w1 * dense1.x;
-        acc.y += w1 * dense1.y;
-        acc.z += w1 * dense1.z;
-        acc.w += w1 * dense1.w;
-        acc.x += w2 * dense2.x;
-        acc.y += w2 * dense2.y;
-        acc.z += w2 * dense2.z;
-        acc.w += w2 * dense2.w;
-        acc.x += w3 * dense3.x;
-        acc.y += w3 * dense3.y;
-        acc.z += w3 * dense3.z;
-        acc.w += w3 * dense3.w;
+        const size_t b0 = size_t(ci[p]) * size_t(N);
+        const float4 d0 = *reinterpret_cast<const float4*>(B + b0 + j);
+        acc.x += w0 * d0.x;
+        acc.y += w0 * d0.y;
+        acc.z += w0 * d0.z;
+        acc.w += w0 * d0.w;
+
+        const size_t b1 = size_t(ci[p + 1]) * size_t(N);
+        const float4 d1 = *reinterpret_cast<const float4*>(B + b1 + j);
+        acc.x += w1 * d1.x;
+        acc.y += w1 * d1.y;
+        acc.z += w1 * d1.z;
+        acc.w += w1 * d1.w;
+
+        const size_t b2 = size_t(ci[p + 2]) * size_t(N);
+        const float4 d2 = *reinterpret_cast<const float4*>(B + b2 + j);
+        acc.x += w2 * d2.x;
+        acc.y += w2 * d2.y;
+        acc.z += w2 * d2.z;
+        acc.w += w2 * d2.w;
+
+        const size_t b3 = size_t(ci[p + 3]) * size_t(N);
+        const float4 d3 = *reinterpret_cast<const float4*>(B + b3 + j);
+        acc.x += w3 * d3.x;
+        acc.y += w3 * d3.y;
+        acc.z += w3 * d3.z;
+        acc.w += w3 * d3.w;
     }
     for (; p < end; ++p) {
         const float a = val[p];
@@ -602,19 +612,10 @@ __global__ void csr_wave64_scalar_dual4(
             const float w1 = val[p + 1];
             const float w2 = val[p + 2];
             const float w3 = val[p + 3];
+
             const size_t b0 = size_t(ci[p]) * size_t(N);
-            const size_t b1 = size_t(ci[p + 1]) * size_t(N);
-            const size_t b2 = size_t(ci[p + 2]) * size_t(N);
-            const size_t b3 = size_t(ci[p + 3]) * size_t(N);
             const float4 d0_0 = *reinterpret_cast<const float4*>(B + b0 + j0);
             const float4 d0_1 = *reinterpret_cast<const float4*>(B + b0 + j1);
-            const float4 d1_0 = *reinterpret_cast<const float4*>(B + b1 + j0);
-            const float4 d1_1 = *reinterpret_cast<const float4*>(B + b1 + j1);
-            const float4 d2_0 = *reinterpret_cast<const float4*>(B + b2 + j0);
-            const float4 d2_1 = *reinterpret_cast<const float4*>(B + b2 + j1);
-            const float4 d3_0 = *reinterpret_cast<const float4*>(B + b3 + j0);
-            const float4 d3_1 = *reinterpret_cast<const float4*>(B + b3 + j1);
-
             acc0.x += w0 * d0_0.x;
             acc0.y += w0 * d0_0.y;
             acc0.z += w0 * d0_0.z;
@@ -624,6 +625,9 @@ __global__ void csr_wave64_scalar_dual4(
             acc1.z += w0 * d0_1.z;
             acc1.w += w0 * d0_1.w;
 
+            const size_t b1 = size_t(ci[p + 1]) * size_t(N);
+            const float4 d1_0 = *reinterpret_cast<const float4*>(B + b1 + j0);
+            const float4 d1_1 = *reinterpret_cast<const float4*>(B + b1 + j1);
             acc0.x += w1 * d1_0.x;
             acc0.y += w1 * d1_0.y;
             acc0.z += w1 * d1_0.z;
@@ -633,6 +637,9 @@ __global__ void csr_wave64_scalar_dual4(
             acc1.z += w1 * d1_1.z;
             acc1.w += w1 * d1_1.w;
 
+            const size_t b2 = size_t(ci[p + 2]) * size_t(N);
+            const float4 d2_0 = *reinterpret_cast<const float4*>(B + b2 + j0);
+            const float4 d2_1 = *reinterpret_cast<const float4*>(B + b2 + j1);
             acc0.x += w2 * d2_0.x;
             acc0.y += w2 * d2_0.y;
             acc0.z += w2 * d2_0.z;
@@ -642,6 +649,9 @@ __global__ void csr_wave64_scalar_dual4(
             acc1.z += w2 * d2_1.z;
             acc1.w += w2 * d2_1.w;
 
+            const size_t b3 = size_t(ci[p + 3]) * size_t(N);
+            const float4 d3_0 = *reinterpret_cast<const float4*>(B + b3 + j0);
+            const float4 d3_1 = *reinterpret_cast<const float4*>(B + b3 + j1);
             acc0.x += w3 * d3_0.x;
             acc0.y += w3 * d3_0.y;
             acc0.z += w3 * d3_0.z;
@@ -671,26 +681,30 @@ __global__ void csr_wave64_scalar_dual4(
             const float w1 = val[p + 1];
             const float w2 = val[p + 2];
             const float w3 = val[p + 3];
+
             const size_t b0 = size_t(ci[p]) * size_t(N);
-            const size_t b1 = size_t(ci[p + 1]) * size_t(N);
-            const size_t b2 = size_t(ci[p + 2]) * size_t(N);
-            const size_t b3 = size_t(ci[p + 3]) * size_t(N);
             const float4 d0 = *reinterpret_cast<const float4*>(B + b0 + j0);
-            const float4 d1 = *reinterpret_cast<const float4*>(B + b1 + j0);
-            const float4 d2 = *reinterpret_cast<const float4*>(B + b2 + j0);
-            const float4 d3 = *reinterpret_cast<const float4*>(B + b3 + j0);
             acc0.x += w0 * d0.x;
             acc0.y += w0 * d0.y;
             acc0.z += w0 * d0.z;
             acc0.w += w0 * d0.w;
+
+            const size_t b1 = size_t(ci[p + 1]) * size_t(N);
+            const float4 d1 = *reinterpret_cast<const float4*>(B + b1 + j0);
             acc0.x += w1 * d1.x;
             acc0.y += w1 * d1.y;
             acc0.z += w1 * d1.z;
             acc0.w += w1 * d1.w;
+
+            const size_t b2 = size_t(ci[p + 2]) * size_t(N);
+            const float4 d2 = *reinterpret_cast<const float4*>(B + b2 + j0);
             acc0.x += w2 * d2.x;
             acc0.y += w2 * d2.y;
             acc0.z += w2 * d2.z;
             acc0.w += w2 * d2.w;
+
+            const size_t b3 = size_t(ci[p + 3]) * size_t(N);
+            const float4 d3 = *reinterpret_cast<const float4*>(B + b3 + j0);
             acc0.x += w3 * d3.x;
             acc0.y += w3 * d3.y;
             acc0.z += w3 * d3.z;
