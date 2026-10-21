@@ -2,10 +2,10 @@
 
 ## 2026-10-21 当前最新正式版本与优化进展
 
-截至 2026-10-21，第二题算子已完成全面深度重构与流水线优化，并针对复赛/隐藏数据集（尤其是大语言模型超宽维度 $N \ge 1024$）集成了 4 向量流流水内核 `csr_wave64_scalar_quad4` 与流水化标量回退算子。
+截至 2026-10-21，第二题算子已完成全面深度重构与流水线优化，并针对复赛/隐藏数据集（尤其是大语言模型超宽维度 $N \ge 1024$）集成了 4 向量流流水内核 `csr_wave64_scalar_quad4`、流水化标量回退算子以及循环展开优化后的融合掩码接口 `ns_spmm_fused_mask`。
 
 - **解题源码路径**：[`problem-2/第二题/测试代码/solution_template.hip`](第二题/测试代码/solution_template.hip)
-- **源码 SHA256**：`a34d59e1d0433f906236b197cc6b631f44fbfbf1540ec23a91b86615d6c021f9`
+- **源码 SHA256**：`76453fda40dbee822ef85f3de46d9c3bde913f9963e8d8ec00c276b1e1a6f5e3`
 - **保护文件校验**：CMakeLists.txt、ns_spmm.h、test_spmm.hip、run_all.sh 及 14 项官方数据集严格冻结未改。
 - **环境**：海光 DCU Z200SM_80（gfx906，64 CU，4096-bit HBM2）、DTK 25.04（dcc 24.10 / Clang 15.0）、CMake 3.26.3。
 
@@ -31,15 +31,16 @@
    - 在 4 路循环展开（Unroll-4）中，打破“先集中载入全部向量、后集中累加”的模式，改为单步“基址计算 $\rightarrow$ `float4` 载入 $\rightarrow$ `v_fmac` 累加”紧密交织。
    - 消除跨指令多组稠密加载寄存器的同时驻留，标量回退分支 `csr_register_tile<2>` 同步消除 `dense0..3` 临时数组，避免寄存器溢出与不必要的栈溢出（0 spill）。
 
-4. **单发射 FMAC 流水线重构（Single-Issue `v_fmac_f32_e32`）**：
+4. **选做融合掩码接口循环展开与不变量外提重构（`kernel_fused_mask_vector4`）**：
+   - 消除内层 `while (m != 0u)` 按位遍历中的 `valid4` 条件判断，完全静态化展开热路径。
+   - DCU 实机测试带来 **5% ~ 11% 稳定端到端提速**（$M=2048, N=512$ 单次算子执行节约 0.5 ms）。
+
+5. **单发射 FMAC 流水线重构（Single-Issue `v_fmac_f32_e32`）**：
    - 将主循环与 tail 中的成对/多重加法重构为连续单元素累加，强制编译器生成紧凑的 4 字节 `v_fmac_f32_e32` 指令，彻底消除 VALU 临时加法指令与暂存寄存器。
    - 机器码尺寸缩减 44%（1148 B $\rightarrow$ 644 B），VGPR 大幅下降至硬件最高占用率区间（最高达 10 waves/EU 理论满载 Occupancy）。
 
-5. **Non-Temporal 流式写回（`store_nt` with `slc`）**：
+6. **Non-Temporal 流式写回（`store_nt` with `slc`）**：
    - 输出矩阵 $C$ 采用 `__builtin_nontemporal_store`，生成带 `slc`（System Level Coherent）标记的 `global_store_dwordx4`，写回时绕过 L2 Cache 分配，将硬件完整的 8MB L2 Cache 空间完全留给稠密矩阵 $B$ 的数据复用。
-
-6. **选做融合掩码接口完整实现（`ns_spmm_fused_mask`）**：
-   - 基于 Wave64 `readfirstlane` 掩码字广播与 `__builtin_ctz` 前导零位步进，完成高性能 `kernel_fused_mask_vector4` 与边界标量分支，并通过了含奇数维度的 7 组全尺度精度测试。
 
 ---
 
@@ -47,15 +48,15 @@
 
 在真实 DCU 0（Z200SM_80）上通过全部验证门禁：
 
-### 1. 官方全量测试（`run_all.sh`，Run ID: `20261021T153429Z-af785db93bd6`，50 次迭代）
+### 1. 官方全量测试（`run_all.sh`，Run ID: `20261021T155156Z-36376e4176a4`，50 次迭代）
 - **正确性**：**18/18 PASS**，最大绝对误差 $< 9.5 \times 10^{-6}$，退出码 `0`。
 - **基准性能与加速比（对比官方 naive baseline）**：
-  - `longtail_1024x1024x256_d5.bin`：**0.126 ms**（**15.31x** 加速比）
-  - `block_1024x1024x256_d25.bin`：**0.128 ms**（**8.30x** 加速比）
-  - `extreme_2048x2048x512_d1pct.bin`：**0.081 ms**（**6.22x** 加速比）
-  - `uniform_2048x2048x512_d10.bin`：**0.682 ms**（**6.95x** 加速比，有效带宽打满物理 HBM2）
+  - `longtail_1024x1024x256_d5.bin`：**0.125 ms**（**15.38x** 加速比）
+  - `block_1024x1024x256_d25.bin`：**0.130 ms**（**8.23x** 加速比）
+  - `extreme_2048x2048x512_d1pct.bin`：**0.082 ms**（**6.07x** 加速比）
+  - `uniform_2048x2048x512_d10.bin`：**0.682 ms**（**6.97x** 加速比，有效带宽打满物理 HBM2）
   - `uniform_1024x1024x256_d50.bin`：**0.500 ms**（**4.21x** 加速比）
-  - `misaligned_250x130x40_d30.bin`：**0.012 ms**（**2.77x** 加速比，逼近 12 µs 内核发射延迟极限）
+  - `misaligned_250x130x40_d30.bin`：**0.012 ms**（**2.79x** 加速比，逼近 12 µs 内核发射延迟极限）
 
 ### 2. Stage3 工业级全集校验（`stage3_validate.hip`）
 - 111 个极端/边界静态算例（含全 0 CSR、单非零元、65539 超长行、fp32 符号消除等）：**全部 PASS**
