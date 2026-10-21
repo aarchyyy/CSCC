@@ -52,8 +52,9 @@ problem-2/tools/new-account/dcu-run-new "bash -c '
 set -euo pipefail
 WORK=/tmp/test_stage3
 rm -rf \$WORK && mkdir -p \$WORK
+LATEST_RUN=\$(ls -t /root/private_data/p2-workspace-20261008/runs | head -n 1)
 cp /root/private_data/p2-workspace-20261008/reference/测试代码/ns_spmm.h \$WORK/
-cp /root/private_data/p2-workspace-20261008/runs/$(ls -t /root/private_data/p2-workspace-20261008/runs | head -n 1)/测试代码/solution_template.hip \$WORK/
+cp /root/private_data/p2-workspace-20261008/runs/\$LATEST_RUN/测试代码/solution_template.hip \$WORK/
 cp /root/private_data/p2-workspace-20261008/experiments/aligned-heavy-round-20261016-1830/validation/stage3_validate.hip \$WORK/
 cd \$WORK
 hipcc -O3 -std=c++17 --offload-arch=gfx906 -I. solution_template.hip stage3_validate.hip -o validator
@@ -107,3 +108,4 @@ https_proxy=http://127.0.0.1:7897 http_proxy=http://127.0.0.1:7897 git push orig
    $$\|\mathbf{C} - \mathbf{C}_{\text{ref}}\|_\infty \le \text{atol} + \text{rtol} \times \|\mathbf{C}_{\text{ref}}\|_\infty \quad (\text{atol}=10^{-3}, \text{rtol}=10^{-4})$$
 3. **避免无约束 inline assembly**：在 HIP/Clang 中使用原生编译器内置函数（如 `__builtin_amdgcn_readfirstlane`、`__builtin_ctz`、`__builtin_nontemporal_store`），避免裸露内联汇编破坏编译器的寄存器生存期分析和 `s_waitcnt` 依赖等待。
 4. **共享账号安全**：不要将密码、SSH 私钥或带密钥的 URL 提交到 Git 仓库中。
+

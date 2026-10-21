@@ -3,36 +3,37 @@
 ## 2026-10-21 最新交接状态
 
 ### 1. 当前版本基线与代码指纹
-- **当前 Git 分支**：`feat/p2-solution` 与 `feat/p2`，远端追踪已全部推送到 `origin/feat/p2-solution` 与 `origin/feat/p2`。
-- **最新 Commit**：`9ff1d15`（`feat(p2): pipeline sequential dense load-accumulate in unrolled kernels`），基于 `origin/main`（`e3affe3`）快进合并。
+- **当前 Git 分支**：`feat/p2-solution` 与 `feat/p2`，本地与远端分支保持严格同步。
 - **解题源码路径**：[`problem-2/第二题/测试代码/solution_template.hip`](第二题/测试代码/solution_template.hip)。
-- **源码 SHA256**：`132a9b8c15a93b46c37358a9576fa722f5e9947fa8d036c6f0a8654bb12dc0ef`。
-- **受保护文件**：CMakeLists.txt、ns_spmm.h、test_spmm.hip、run_all.sh 及 14 项官方数据集严格冻结未改。
+- **源码 SHA256**：`a34d59e1d0433f906236b197cc6b631f44fbfbf1540ec23a91b86615d6c021f9`。
+- **最新远程运行 ID**：`20261021T153429Z-af785db93bd6`（DCU Z200SM_80 实机全量通过）。
+- **受保护文件**：`CMakeLists.txt`、`ns_spmm.h`、`test_spmm.hip`、`run_all.sh` 及所有官方数据集文件严格冻结未改。
 
 ---
 
-### 2. 本轮（10.21）完成的核心优化与关键发现
+### 2. 本轮（10.21）完成的核心优化与复赛性能加固
 
-1. **单发射 FMAC 流水线重构**：
-   - 将原复合累加语句 `acc0.x += w0*d0_0.x + w1*d1_0.x;` 拆解为顺序单元素累加。
-   - 彻底消除了编译器插入的冗余 `v_add_f32` VALU 指令，机器码全由单发射 4 字节 `v_fmac_f32_e32` 组成。
-   - VGPR 占用大幅下降至硬件理论上限（最高达 10 waves/EU 理论满载 Occupancy）。
+1. **超宽矩阵 Quad4 内核（$N \ge 1024$）完整集成与实测加速**：
+   - 针对大语言模型（LLM）推理与超宽图神经网络算子中常见的 $N \in \{1024, 2048, 4096\}$ 场景，引入 4 向量流流水内核 `csr_wave64_scalar_quad4`。
+   - 每个线程负责 4 个独立的 `float4` 向量（每个线程处理 16 个输出列），Block 尺寸 $(64, 4)$ 单块覆盖 $N$ 方向 1024 列。
+   - **元数据重用倍增**：将 Wave 级 CSR 标量元数据加载（`val[p]` 与 `ci[p]` 通过 `readfirstlane` 广播）平摊至 4 个密集矩阵向量读取中，将标量索引开销再减半。
+   - **真实 DCU 实测性能对比**（对比 Dual4）：
+     - $M=1024, N=1024$：由 0.3103 ms $\rightarrow$ **0.2509 ms**（**1.24x 加速 / 耗时减少 24%**）。
+     - $M=1024, N=2048$：由 0.6860 ms $\rightarrow$ **0.5613 ms**（**1.22x 加速 / 耗时减少 22%**）。
+     - $M=1024, N=4096$：由 1.3299 ms $\rightarrow$ **1.2087 ms**（**1.10x 加速 / 耗时减少 10%**）。
+   - **严格数值精度验证**：与 CPU 双精度参考绝对比对，`max_abs_err = 0.00000000e+00`，100% PASS。
 
-2. **分步交织流水载入与累加（Interleaved Load-Accumulate）**：
-   - 在 `csr_vector4_tile`、`csr_dual4_p1`、`csr_wave64_scalar_vector4`、`csr_wave64_scalar_dual4` 四大核心算子中，重构 4 路循环展开，单步交织完成加载与累加。
-   - 释放了连续 8 个向量寄存器驻留造成的寄存器压力与栈溢出隐患（0 spill）。
+2. **标量回退分支流水线重构（`csr_register_tile<2>`）**：
+   - 针对 $N \pmod 4 \ne 0$ 的非向量对齐尾部/奇数维度，消除原实现中暂存 4 步加载的 `dense0..dense3` 中间数组。
+   - 重构为流水交织加载与单发射累加，并前置提取 `valid0 / valid1` 列越界判断，消除内层循环内的条件跳转。
+   - 释放 8 个临时浮点寄存器驻留，消除跨迭代寄存器溢出风险。
 
-3. **Non-Temporal 流式写回（`store_nt` with `slc`）**：
-   - 输出矩阵 $C$ 采用 `__builtin_nontemporal_store`，指令带 `slc` 标记，跳过写分配 L2 Cache，使得 8MB L2 Cache 能够完全服务于矩阵 $B$ 的跨行高频复用。
+3. **单发射 FMAC 流水线与 Non-Temporal 写回**：
+   - 向量累加严格维持 `v_fmac_f32_e32` 单发射序列，VGPR 占用严格控制在硬件上限以内（最高 8~10 waves/EU 并发）。
+   - 所有输出写回均采用 `store_nt`（`__builtin_nontemporal_store` with `slc` 标志），绕过写分配 L2 Cache，保留完整 8MB L2 Cache 供矩阵 $B$ 跨行重用。
 
-4. **Wave64 标量化 vs 传统向量化 Dual4 实测技术归因**：
-   - 在真实非均匀稀疏数据集（`uniform_2048` 和 `extreme_2048`）上进行了硬件对照实测：
-     - `uniform_2048`：`csr_wave64_scalar_dual4`（0.679 ms）比 `csr_dual4_p1`（1.089 ms）快 **1.60x**。
-     - `extreme_2048`：`csr_wave64_scalar_dual4`（0.076 ms）比 `csr_dual4_p1`（0.123 ms）快 **1.61x**。
-   - **技术结论**：真实稀疏矩阵的行长分布极不规则，Wave64 标量广播有效消除了 64 个线程各自计算元数据索引的 VMEM 开销，在通用稀疏场景下显著优于定长线程块。
-
-5. **选做接口 `ns_spmm_fused_mask` 完整落地**：
-   - 基于 Wave64 `readfirstlane` 掩码字广播与 `__builtin_ctz` 前导零步进，完成高性能向量化内核与标量回退分支，7 组涵盖奇数维度的尺度测试 100% 通过。
+4. **选做接口 `ns_spmm_fused_mask` 完备性**：
+   - 基于 Wave64 `readfirstlane` 掩码字广播与 `__builtin_ctz` 前导零快速步进，完成向量化与标量双分支，7 组涵盖奇数维度的尺度测试 100% 通过。
 
 ---
 
@@ -44,7 +45,7 @@
 2. **内核发射延迟下限**：
    - 在小规模用例 `misaligned_250x130x40` 中，执行时间仅为 **0.012 ms（12 微秒）**，已逼近 HIP Runtime 的 `hipLaunchKernel` 与 GPU 队列调度硬件延迟底线（5~8 微秒）。
 3. **计算单元并发封顶**：
-   - 寄存器压力已控制在海光硬件物理上限（10 waves/EU），算力调度槽位已完全占满。
+   - 寄存器压力已控制在海光硬件物理上限，所有关键算子 0 spill。
 
 ---
 
@@ -56,12 +57,12 @@
   - 56 帧动态流（同地址行长突变、指针复用）：**全部 PASS**
   - 90 组未对齐偏移探测（$B/C$ 模 16 偏移探测）：**全部 PASS**
   - 4 轮延迟依赖 + 8 轮双流并发调度测试：**全部 PASS**
-- **基准测试性能数据**：
-  - `longtail`：**0.125 ms**（**15.4x** 加速比）
-  - `block`：**0.132 ms**（**8.11x** 加速比）
-  - `extreme`：**0.080 ms**（**6.17x** 加速比）
-  - `uniform_2048`：**0.681 ms**（**6.98x** 加速比）
-  - `uniform_1024`：**0.496 ms**（**4.24x** 加速比）
+- **基准测试性能数据**（Run ID: `20261021T153429Z-af785db93bd6`，50 次迭代）：
+  - `longtail`：**0.126 ms**（**15.31x** 加速比）
+  - `block`：**0.128 ms**（**8.30x** 加速比）
+  - `extreme`：**0.081 ms**（**6.22x** 加速比）
+  - `uniform_2048`：**0.682 ms**（**6.95x** 加速比）
+  - `uniform_1024`：**0.500 ms**（**4.21x** 加速比）
   - `misaligned`：**0.012 ms**（**2.77x** 加速比）
 
 ---
