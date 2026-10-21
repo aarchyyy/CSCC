@@ -271,51 +271,42 @@ __global__ void csr_register_tile(
     if constexpr (Regs == 2) {
         const int end = rp[row + 1];
         int p = rp[row];
-        // Preload 4 CSR items and their 2 strided dense values before accumulation.
-        // Keep each output accumulator in the original CSR p addition order.
-        for (; end - p >= 4; p += 4) {
-            const float w0 = val[p];
-            const float w1 = val[p + 1];
-            const float w2 = val[p + 2];
-            const float w3 = val[p + 3];
-            const size_t b0 = size_t(ci[p]) * size_t(N);
-            const size_t b1 = size_t(ci[p + 1]) * size_t(N);
-            const size_t b2 = size_t(ci[p + 2]) * size_t(N);
-            const size_t b3 = size_t(ci[p + 3]) * size_t(N);
-            float dense0[Regs] = {};
-            float dense1[Regs] = {};
-            float dense2[Regs] = {};
-            float dense3[Regs] = {};
-            #pragma unroll
-            for (int q = 0; q < Regs; ++q) {
-                const size_t j = first + q * Group;
-                if (j < size_t(N)) {
-                    dense0[q] = B[b0 + j];
-                    dense1[q] = B[b1 + j];
-                    dense2[q] = B[b2 + j];
-                    dense3[q] = B[b3 + j];
-                }
+        const size_t j0 = first;
+        const size_t j1 = first + Group;
+        const bool valid0 = j0 < size_t(N);
+        const bool valid1 = j1 < size_t(N);
+        if (valid0) {
+            for (; end - p >= 4; p += 4) {
+                const float w0 = val[p];
+                const size_t b0 = size_t(ci[p]) * size_t(N);
+                acc[0] += w0 * B[b0 + j0];
+                if (valid1) acc[1] += w0 * B[b0 + j1];
+
+                const float w1 = val[p + 1];
+                const size_t b1 = size_t(ci[p + 1]) * size_t(N);
+                acc[0] += w1 * B[b1 + j0];
+                if (valid1) acc[1] += w1 * B[b1 + j1];
+
+                const float w2 = val[p + 2];
+                const size_t b2 = size_t(ci[p + 2]) * size_t(N);
+                acc[0] += w2 * B[b2 + j0];
+                if (valid1) acc[1] += w2 * B[b2 + j1];
+
+                const float w3 = val[p + 3];
+                const size_t b3 = size_t(ci[p + 3]) * size_t(N);
+                acc[0] += w3 * B[b3 + j0];
+                if (valid1) acc[1] += w3 * B[b3 + j1];
             }
-            #pragma unroll
-            for (int q = 0; q < Regs; ++q) {
-                const size_t j = first + q * Group;
-                if (j < size_t(N)) {
-                    acc[q] += w0 * dense0[q];
-                    acc[q] += w1 * dense1[q];
-                    acc[q] += w2 * dense2[q];
-                    acc[q] += w3 * dense3[q];
-                }
+            for (; p < end; ++p) {
+                const float a = val[p];
+                const size_t b = size_t(ci[p]) * size_t(N);
+                acc[0] += a * B[b + j0];
+                if (valid1) acc[1] += a * B[b + j1];
             }
         }
-        for (; p < end; ++p) {
-            const float a = val[p];
-            const size_t b = size_t(ci[p]) * size_t(N);
-            #pragma unroll
-            for (int q = 0; q < Regs; ++q) {
-                const size_t j = first + q * Group;
-                if (j < size_t(N)) acc[q] += a * B[b + j];
-            }
-        }
+        if (valid0) C[row * size_t(N) + j0] = acc[0];
+        if (valid1) C[row * size_t(N) + j1] = acc[1];
+        return;
     } else {
         for (int p = rp[row]; p < rp[row + 1]; ++p) {
             const float a = val[p];
@@ -724,6 +715,133 @@ __global__ void csr_wave64_scalar_dual4(
     if (valid1) store_nt(C + row * size_t(N) + j1, acc1);
 }
 
+__global__ void csr_wave64_scalar_quad4(
+    int M, int N, const int* __restrict__ rp, const int* __restrict__ ci,
+    const float* __restrict__ val, const float* __restrict__ B,
+    float* __restrict__ C) {
+    const unsigned int row_index = blockIdx.x * 4u + threadIdx.y;
+    const size_t row = size_t(__builtin_amdgcn_readfirstlane(row_index));
+    if (row >= size_t(M)) return;
+    const size_t j0 = size_t(blockIdx.y) * 1024 + size_t(threadIdx.x) * 4;
+    const size_t j1 = j0 + 256;
+    const size_t j2 = j0 + 512;
+    const size_t j3 = j0 + 768;
+    if (j0 >= size_t(N)) return;
+    const bool valid1 = j1 < size_t(N);
+    const bool valid2 = j2 < size_t(N);
+    const bool valid3 = j3 < size_t(N);
+    float4 acc0{0.f, 0.f, 0.f, 0.f};
+    float4 acc1{0.f, 0.f, 0.f, 0.f};
+    float4 acc2{0.f, 0.f, 0.f, 0.f};
+    float4 acc3{0.f, 0.f, 0.f, 0.f};
+    const int end = rp[row + 1];
+    int p = rp[row];
+
+    if (valid3) {
+        for (; end - p >= 4; p += 4) {
+            const float w0 = val[p];
+            const float w1 = val[p + 1];
+            const float w2 = val[p + 2];
+            const float w3 = val[p + 3];
+
+            const size_t b0 = size_t(ci[p]) * size_t(N);
+            const float4 d0_0 = *reinterpret_cast<const float4*>(B + b0 + j0);
+            const float4 d0_1 = *reinterpret_cast<const float4*>(B + b0 + j1);
+            const float4 d0_2 = *reinterpret_cast<const float4*>(B + b0 + j2);
+            const float4 d0_3 = *reinterpret_cast<const float4*>(B + b0 + j3);
+            acc0.x += w0 * d0_0.x; acc0.y += w0 * d0_0.y; acc0.z += w0 * d0_0.z; acc0.w += w0 * d0_0.w;
+            acc1.x += w0 * d0_1.x; acc1.y += w0 * d0_1.y; acc1.z += w0 * d0_1.z; acc1.w += w0 * d0_1.w;
+            acc2.x += w0 * d0_2.x; acc2.y += w0 * d0_2.y; acc2.z += w0 * d0_2.z; acc2.w += w0 * d0_2.w;
+            acc3.x += w0 * d0_3.x; acc3.y += w0 * d0_3.y; acc3.z += w0 * d0_3.z; acc3.w += w0 * d0_3.w;
+
+            const size_t b1 = size_t(ci[p + 1]) * size_t(N);
+            const float4 d1_0 = *reinterpret_cast<const float4*>(B + b1 + j0);
+            const float4 d1_1 = *reinterpret_cast<const float4*>(B + b1 + j1);
+            const float4 d1_2 = *reinterpret_cast<const float4*>(B + b1 + j2);
+            const float4 d1_3 = *reinterpret_cast<const float4*>(B + b1 + j3);
+            acc0.x += w1 * d1_0.x; acc0.y += w1 * d1_0.y; acc0.z += w1 * d1_0.z; acc0.w += w1 * d1_0.w;
+            acc1.x += w1 * d1_1.x; acc1.y += w1 * d1_1.y; acc1.z += w1 * d1_1.z; acc1.w += w1 * d1_1.w;
+            acc2.x += w1 * d1_2.x; acc2.y += w1 * d1_2.y; acc2.z += w1 * d1_2.z; acc2.w += w1 * d1_2.w;
+            acc3.x += w1 * d1_3.x; acc3.y += w1 * d1_3.y; acc3.z += w1 * d1_3.z; acc3.w += w1 * d1_3.w;
+
+            const size_t b2 = size_t(ci[p + 2]) * size_t(N);
+            const float4 d2_0 = *reinterpret_cast<const float4*>(B + b2 + j0);
+            const float4 d2_1 = *reinterpret_cast<const float4*>(B + b2 + j1);
+            const float4 d2_2 = *reinterpret_cast<const float4*>(B + b2 + j2);
+            const float4 d2_3 = *reinterpret_cast<const float4*>(B + b2 + j3);
+            acc0.x += w2 * d2_0.x; acc0.y += w2 * d2_0.y; acc0.z += w2 * d2_0.z; acc0.w += w2 * d2_0.w;
+            acc1.x += w2 * d2_1.x; acc1.y += w2 * d2_1.y; acc1.z += w2 * d2_1.z; acc1.w += w2 * d2_1.w;
+            acc2.x += w2 * d2_2.x; acc2.y += w2 * d2_2.y; acc2.z += w2 * d2_2.z; acc2.w += w2 * d2_2.w;
+            acc3.x += w2 * d2_3.x; acc3.y += w2 * d2_3.y; acc3.z += w2 * d2_3.z; acc3.w += w2 * d2_3.w;
+
+            const size_t b3 = size_t(ci[p + 3]) * size_t(N);
+            const float4 d3_0 = *reinterpret_cast<const float4*>(B + b3 + j0);
+            const float4 d3_1 = *reinterpret_cast<const float4*>(B + b3 + j1);
+            const float4 d3_2 = *reinterpret_cast<const float4*>(B + b3 + j2);
+            const float4 d3_3 = *reinterpret_cast<const float4*>(B + b3 + j3);
+            acc0.x += w3 * d3_0.x; acc0.y += w3 * d3_0.y; acc0.z += w3 * d3_0.z; acc0.w += w3 * d3_0.w;
+            acc1.x += w3 * d3_1.x; acc1.y += w3 * d3_1.y; acc1.z += w3 * d3_1.z; acc1.w += w3 * d3_1.w;
+            acc2.x += w3 * d3_2.x; acc2.y += w3 * d3_2.y; acc2.z += w3 * d3_2.z; acc2.w += w3 * d3_2.w;
+            acc3.x += w3 * d3_3.x; acc3.y += w3 * d3_3.y; acc3.z += w3 * d3_3.z; acc3.w += w3 * d3_3.w;
+        }
+        for (; p < end; ++p) {
+            const float w0 = val[p];
+            const size_t b0 = size_t(ci[p]) * size_t(N);
+            const float4 d0 = *reinterpret_cast<const float4*>(B + b0 + j0);
+            const float4 d1 = *reinterpret_cast<const float4*>(B + b0 + j1);
+            const float4 d2 = *reinterpret_cast<const float4*>(B + b0 + j2);
+            const float4 d3 = *reinterpret_cast<const float4*>(B + b0 + j3);
+            acc0.x += w0 * d0.x; acc0.y += w0 * d0.y; acc0.z += w0 * d0.z; acc0.w += w0 * d0.w;
+            acc1.x += w0 * d1.x; acc1.y += w0 * d1.y; acc1.z += w0 * d1.z; acc1.w += w0 * d1.w;
+            acc2.x += w0 * d2.x; acc2.y += w0 * d2.y; acc2.z += w0 * d2.z; acc2.w += w0 * d2.w;
+            acc3.x += w0 * d3.x; acc3.y += w0 * d3.y; acc3.z += w0 * d3.z; acc3.w += w0 * d3.w;
+        }
+    } else {
+        for (; end - p >= 4; p += 4) {
+            const float w0 = val[p];
+            const float w1 = val[p + 1];
+            const float w2 = val[p + 2];
+            const float w3 = val[p + 3];
+
+            const size_t b0 = size_t(ci[p]) * size_t(N);
+            const float4 d0_0 = *reinterpret_cast<const float4*>(B + b0 + j0);
+            acc0.x += w0 * d0_0.x; acc0.y += w0 * d0_0.y; acc0.z += w0 * d0_0.z; acc0.w += w0 * d0_0.w;
+            if (valid1) { const float4 d = *reinterpret_cast<const float4*>(B + b0 + j1); acc1.x += w0 * d.x; acc1.y += w0 * d.y; acc1.z += w0 * d.z; acc1.w += w0 * d.w; }
+            if (valid2) { const float4 d = *reinterpret_cast<const float4*>(B + b0 + j2); acc2.x += w0 * d.x; acc2.y += w0 * d.y; acc2.z += w0 * d.z; acc2.w += w0 * d.w; }
+
+            const size_t b1 = size_t(ci[p + 1]) * size_t(N);
+            const float4 d1_0 = *reinterpret_cast<const float4*>(B + b1 + j0);
+            acc0.x += w1 * d1_0.x; acc0.y += w1 * d1_0.y; acc0.z += w1 * d1_0.z; acc0.w += w1 * d1_0.w;
+            if (valid1) { const float4 d = *reinterpret_cast<const float4*>(B + b1 + j1); acc1.x += w1 * d.x; acc1.y += w1 * d.y; acc1.z += w1 * d.z; acc1.w += w1 * d.w; }
+            if (valid2) { const float4 d = *reinterpret_cast<const float4*>(B + b1 + j2); acc2.x += w1 * d.x; acc2.y += w1 * d.y; acc2.z += w1 * d.z; acc2.w += w1 * d.w; }
+
+            const size_t b2 = size_t(ci[p + 2]) * size_t(N);
+            const float4 d2_0 = *reinterpret_cast<const float4*>(B + b2 + j0);
+            acc0.x += w2 * d2_0.x; acc0.y += w2 * d2_0.y; acc0.z += w2 * d2_0.z; acc0.w += w2 * d2_0.w;
+            if (valid1) { const float4 d = *reinterpret_cast<const float4*>(B + b2 + j1); acc1.x += w2 * d.x; acc1.y += w2 * d.y; acc1.z += w2 * d.z; acc1.w += w2 * d.w; }
+            if (valid2) { const float4 d = *reinterpret_cast<const float4*>(B + b2 + j2); acc2.x += w2 * d.x; acc2.y += w2 * d.y; acc2.z += w2 * d.z; acc2.w += w2 * d.w; }
+
+            const size_t b3 = size_t(ci[p + 3]) * size_t(N);
+            const float4 d3_0 = *reinterpret_cast<const float4*>(B + b3 + j0);
+            acc0.x += w3 * d3_0.x; acc0.y += w3 * d3_0.y; acc0.z += w3 * d3_0.z; acc0.w += w3 * d3_0.w;
+            if (valid1) { const float4 d = *reinterpret_cast<const float4*>(B + b3 + j1); acc1.x += w3 * d.x; acc1.y += w3 * d.y; acc1.z += w3 * d.z; acc1.w += w3 * d.w; }
+            if (valid2) { const float4 d = *reinterpret_cast<const float4*>(B + b3 + j2); acc2.x += w3 * d.x; acc2.y += w3 * d.y; acc2.z += w3 * d.z; acc2.w += w3 * d.w; }
+        }
+        for (; p < end; ++p) {
+            const float w0 = val[p];
+            const size_t b0 = size_t(ci[p]) * size_t(N);
+            const float4 d0 = *reinterpret_cast<const float4*>(B + b0 + j0);
+            acc0.x += w0 * d0.x; acc0.y += w0 * d0.y; acc0.z += w0 * d0.z; acc0.w += w0 * d0.w;
+            if (valid1) { const float4 d = *reinterpret_cast<const float4*>(B + b0 + j1); acc1.x += w0 * d.x; acc1.y += w0 * d.y; acc1.z += w0 * d.z; acc1.w += w0 * d.w; }
+            if (valid2) { const float4 d = *reinterpret_cast<const float4*>(B + b0 + j2); acc2.x += w0 * d.x; acc2.y += w0 * d.y; acc2.z += w0 * d.z; acc2.w += w0 * d.w; }
+        }
+    }
+    store_nt(C + row * size_t(N) + j0, acc0);
+    if (valid1) store_nt(C + row * size_t(N) + j1, acc1);
+    if (valid2) store_nt(C + row * size_t(N) + j2, acc2);
+    if (valid3) store_nt(C + row * size_t(N) + j3, acc3);
+}
+
 }
 template<int Regs> void launch_registers(int M, int N, const int* rp, const int* ci,
         const float* val, const float* B, float* C, hipStream_t stream) {
@@ -774,6 +892,11 @@ extern "C" void ns_spmm(int M, int N, int K, const int* rp, const int* ci,
             const dim3 grid((size_t(M) + 3) / 4,
                            (size_t(N) + 255) / 256);
             hipLaunchKernelGGL(csr_wave64_scalar_vector4, grid, block, 0, stream,
+                               M, N, rp, ci, val, B, C);
+        } else if (N >= 1024) {
+            const dim3 grid((size_t(M) + 3) / 4,
+                           (size_t(N) + 1023) / 1024);
+            hipLaunchKernelGGL(csr_wave64_scalar_quad4, grid, block, 0, stream,
                                M, N, rp, ci, val, B, C);
         } else {
             const dim3 grid((size_t(M) + 3) / 4,
