@@ -41,6 +41,7 @@
     - Stage3 全集工业级测试：111 静态算例 + 56 帧动态流 + 90 组未对齐偏移探测 + 双流并发 **100% 全部 PASS**。
 - **文档索引**：
   - [项目说明（README）](problem-2/README.md)
+  - [任务 3：系统设计（选做/加分）专项报告](problem-2/TASK3_SYSTEM_DESIGN.md)
   - [交接文档（HANDOFF）](problem-2/HANDOFF.md)
   - [操作手册（RUNBOOK）](problem-2/RUNBOOK.md)
 

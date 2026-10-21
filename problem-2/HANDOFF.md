@@ -5,8 +5,9 @@
 ### 1. 当前版本基线与代码指纹
 - **当前 Git 分支**：`feat/p2-solution` 与 `feat/p2`，本地与远端分支保持严格同步。
 - **解题源码路径**：[`problem-2/第二题/测试代码/solution_template.hip`](第二题/测试代码/solution_template.hip)。
-- **源码 SHA256**：`76453fda40dbee822ef85f3de46d9c3bde913f9963e8d8ec00c276b1e1a6f5e3`。
-- **最新远程运行 ID**：`20261021T155156Z-36376e4176a4`（DCU Z200SM_80 实机全量通过）。
+- **源码 SHA256**：`2fe7a85ae88b85499b0e877dc63907af5b1491e169f11d9f17986de6fad697bd`。
+- **最新远程运行 ID**：`20261021T160113Z-96f892c2e029`（DCU Z200SM_80 实机全量通过）。
+- **任务 3 专项报告**：详见 [`problem-2/TASK3_SYSTEM_DESIGN.md`](TASK3_SYSTEM_DESIGN.md)。
 - **受保护文件**：`CMakeLists.txt`、`ns_spmm.h`、`test_spmm.hip`、`run_all.sh` 及所有官方数据集文件严格冻结未改。
 
 ---

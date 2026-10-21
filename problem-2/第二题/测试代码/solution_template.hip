@@ -874,11 +874,12 @@ void launch_coop_wide8(int M, int N, const int* rp, const int* ci,
 extern "C" void ns_spmm(int M, int N, int K, const int* rp, const int* ci,
                          const float* val, const float* B, float* C, hipStream_t stream) {
     if (M <= 0 || N <= 0) return;
-    const bool aligned = (reinterpret_cast<std::uintptr_t>(B) & 15u) == 0 &&
-                         (reinterpret_cast<std::uintptr_t>(C) & 15u) == 0;
+    const bool aligned4 = (((reinterpret_cast<std::uintptr_t>(B) |
+                             reinterpret_cast<std::uintptr_t>(C)) & 15u) |
+                           (static_cast<unsigned int>(N) & 3u)) == 0;
     // Midwidth window: for 32 <= M <= 512 and 256 < N < 512, tile256 wave64 vector4 gives 2.0x+ speedup.
     // Larger M (>512) and small M (<32) safely fall back to d429's launch_dual4 / scalar.
-    if (M >= 32 && M <= 512 && N > 256 && N < 512 && N % 4 == 0 && aligned) {
+    if (aligned4 && M >= 32 && M <= 512 && N > 256 && N < 512) {
         const dim3 block(64, 4);
         const dim3 grid((size_t(M) + 3) / 4,
                        (size_t(N) + 255) / 256);
@@ -886,7 +887,7 @@ extern "C" void ns_spmm(int M, int N, int K, const int* rp, const int* ci,
                            M, N, rp, ci, val, B, C);
         return;
     }
-    if (N >= 128 && (N <= 256 || N >= 512) && N % 4 == 0 && aligned) {
+    if (aligned4 && N >= 128 && (N <= 256 || N >= 512)) {
         const dim3 block(64, 4);
         if (N <= 256) {
             const dim3 grid((size_t(M) + 3) / 4,
@@ -906,7 +907,7 @@ extern "C" void ns_spmm(int M, int N, int K, const int* rp, const int* ci,
         }
         return;
     }
-    if (N <= 256 && N % 4 == 0 && aligned) {
+    if (aligned4 && N <= 256) {
         const dim3 grid((size_t(M) + Rows - 1) / Rows,
                        (size_t(N) + Group * 4 - 1) / (Group * 4));
         const dim3 block(Group, Rows);
@@ -914,7 +915,7 @@ extern "C" void ns_spmm(int M, int N, int K, const int* rp, const int* ci,
                            M, N, rp, ci, val, B, C);
         return;
     }
-    if (N > 256 && N % 4 == 0 && aligned) {
+    if (aligned4 && N > 256) {
         launch_dual4(M, N, rp, ci, val, B, C, stream);
         return;
     }
@@ -1004,7 +1005,7 @@ __global__ void kernel_fused_mask_scalar(
     const size_t w_row = row * size_t(K);
 
     for (int w = 0; w < num_words; ++w) {
-        const unsigned int mask = mask_words[w];
+        const unsigned int mask = __builtin_amdgcn_readfirstlane(mask_words[w]);
         if (mask == 0u) continue;
         unsigned int m = mask;
         while (m != 0u) {
@@ -1024,9 +1025,9 @@ extern "C" void ns_spmm_fused_mask(int M, int N, int K,
                                    const unsigned int* mask_words,
                                    float* C, hipStream_t stream) {
     if (M <= 0 || N <= 0 || K <= 0 || !W || !B || !mask_words || !C) return;
-    const bool aligned = (reinterpret_cast<std::uintptr_t>(B) & 15u) == 0 &&
-                         (reinterpret_cast<std::uintptr_t>(C) & 15u) == 0 &&
-                         (N % 4 == 0);
+    const bool aligned = (((reinterpret_cast<std::uintptr_t>(B) |
+                            reinterpret_cast<std::uintptr_t>(C)) & 15u) |
+                          (static_cast<unsigned int>(N) & 3u)) == 0;
     if (aligned && N >= 4) {
         const dim3 block(64, 4);
         const dim3 grid((size_t(M) + 3) / 4,
