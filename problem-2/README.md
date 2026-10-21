@@ -5,7 +5,7 @@
 截至 2026-10-21，第二题算子已完成全面深度重构与流水线优化，并针对复赛/隐藏数据集（尤其是大语言模型超宽维度 $N \ge 1024$）集成了 4 向量流流水内核 `csr_wave64_scalar_quad4`、流水化标量回退算子以及循环展开优化后的融合掩码接口 `ns_spmm_fused_mask`。
 
 - **解题源码路径**：[`problem-2/第二题/测试代码/solution_template.hip`](第二题/测试代码/solution_template.hip)
-- **源码 SHA256**：`76453fda40dbee822ef85f3de46d9c3bde913f9963e8d8ec00c276b1e1a6f5e3`
+- **源码 SHA256**：`2fe7a85ae88b85499b0e877dc63907af5b1491e169f11d9f17986de6fad697bd`
 - **保护文件校验**：CMakeLists.txt、ns_spmm.h、test_spmm.hip、run_all.sh 及 14 项官方数据集严格冻结未改。
 - **环境**：海光 DCU Z200SM_80（gfx906，64 CU，4096-bit HBM2）、DTK 25.04（dcc 24.10 / Clang 15.0）、CMake 3.26.3。
 
@@ -85,6 +85,7 @@ problem-2/tools/new-account/sync-second-new
 
 ## 历史档案索引
 
+- [任务 3：系统设计（选做/加分）专项技术报告](TASK3_SYSTEM_DESIGN.md)
 - [操作手册（RUNBOOK）](RUNBOOK.md)
 - [最新交接记录（HANDOFF）](HANDOFF.md)
 - [2026-10-17 验收记录](FINAL_HANDOFF_20261017.md)
