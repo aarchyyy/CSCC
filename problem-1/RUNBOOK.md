@@ -1,5 +1,9 @@
 # DCU 批处理修复与验证
 
+## 2026-10-22：优化极限与第三方方案实机探索完成（优先于下文历史）
+
+已在真实海光 DCU Z200SM_80 (GCN5 / gfx906) 环境完成对第三方优化技术（Fused RMSNorm、Prompt Lookup Decoding、PagedAttention、FlashAttention、Gate-Up Concat）的实机适配与极限验证。自研 Fused RMSNorm 取得单核 4.10x 提速（节省 6.45 ms/token），但因 Prompt 6 第 108 步两近同分 Token 仅差 0.015625（严格等于 1 个 FP16 ULP）而在大模型累积规约下触发 1-ULP 偏折（9/10 通过）。根据大赛“逐 Token 严格一致一票否决”原则，恪守工程纪律，生产代码维持 RoPE 冻结状态（入口 69218711，Decode 50.34 tokens/s，10/10 绝对正确，0 OOM）。完整极限推导与消融见 [OPTIMIZATION_CEILING_ANALYSIS.md](OPTIMIZATION_CEILING_ANALYSIS.md) 与 [study/优化极限与深度探索.md](study/优化极限与深度探索.md)。
+
 ## 2026-10-11 当前状态（优先于下文历史）
 
 RoPE七文件版本已接入并冻结，入口69218711，完整输出门槛、三轮原评测及新账号正式目录接入验收全部通过。当前运行 `bash submission/run.sh --submission submission`；复制完整生产目录，旧027私有probe/verify与报告在完整回滚备份中，不用于新wrapper。公开10/10/3、提供脚本统计和比赛账号配置已确认，综合评分；第二题新账号18/18基线已10月8日通过。优化收尾，正式报告后续另开对话更新。下文旧“当前027/未测/待确认”均属历史，详见[最新实验](../../第一小题/实验/20261011-final-validation/README.md)及active-version.json。
