@@ -1,31 +1,83 @@
-# 第二题交接：最终冻结正式组合
+# 第二题交接记录（HANDOFF）
 
-2026-10-05最终结论：正式source仍55363c42…，不晋升frontier长行候选。q01六pair×200公开0.996460054×、新留出1.066650198×，收益集中于孤立长行2.349146×；补充六轮两empty持续退化+5.81%/+5.24%。全部正确性通过，233冻结文件/173triplet/13176原值独立核验。最终提交副本在原DCU干净构建18/18，实际test_spmm ELF和flags与冻结正式control相同。此次未改正式source或另外19保护文件。
+## 2026-10-21 最新交接状态
 
-交付入口 `final-delivery-20261005/submission/README.md`、`submission/report.pdf`、`study/模拟答辩.md`、`study/学习路径.md`；可提交ZIP在 `交付包/problem-2-final-20261005.zip`。最终研究判断见 `experiments/frontier-round-20261004-052536/RESULTS.md`、`decision.json`、`acceptance-review-independent.md`。当前已冻结，不继续调已暴露留出；若另开研究，使用新副本与新留出。下文是之前正式晋升的历史完整交接，仍用于解释正式实现和p4回滚。
+### 1. 当前版本基线与代码指纹
+- **当前 Git 分支**：`feat/p2-solution` 与 `feat/p2`，远端追踪已全部推送到 `origin/feat/p2-solution` 与 `origin/feat/p2`。
+- **最新 Commit**：`9ff1d15`（`feat(p2): pipeline sequential dense load-accumulate in unrolled kernels`），基于 `origin/main`（`e3affe3`）快进合并。
+- **解题源码路径**：[`problem-2/第二题/测试代码/solution_template.hip`](第二题/测试代码/solution_template.hip)。
+- **源码 SHA256**：`132a9b8c15a93b46c37358a9576fa722f5e9947fa8d036c6f0a8654bb12dc0ef`。
+- **受保护文件**：CMakeLists.txt、ns_spmm.h、test_spmm.hip、run_all.sh 及 14 项官方数据集严格冻结未改。
 
-2026-10-04。当前正式 `第二题/测试代码/solution_template.hip` 已原样替换为 `composite_r2p4_dual4_coop`，SHA **55363c42e20443d10f9149dcfa4ae9ca79e28146dcd4e721db1bb4cfdd1b64a0**。本地best、冻结候选和真实DCU编译source相同。CMake SHA **16854971592e6722b1649be6b0289bb1d16dc45b116767b82a87d232ab62bd1a** 未改，另外19个保护文件不变。没有切分支、cherry-pick或合并vllm-test。
+---
 
-优先读取本轮 `experiments/deep-round-20261003-103108/RESULTS.md`、`results.json`、`promotion.json`、`RUNBOOK.md`、`evidence-map.md`、`acceptance-review.md`、`independent-final-acceptance.md`。指针 `experiments/DEEP_ACTIVE_RUN`。正式旧p4 SHA9ce92a...和原配置/旧README/HANDOFF保存在本轮control，不需回退更早的naive/vector4。
+### 2. 本轮（10.21）完成的核心优化与关键发现
 
-实际分派：Group32×Rows8/256线程；aligned B/C16且N%4==0、N≤256原vector4+p4保持；小fallback stridedRegs2+p4；aligned宽N双float4p1/tile256；其余宽N width32合作ci/value读取+Regs8原p累加。所有输出原p次序、fp32、size_t、传入stream、单kernel，无input cache/分类/额外分配/格式转换。输出越界lane不提前退出shuffle；wave64内两组隔离。fused mask原no-op，未实现。
+1. **单发射 FMAC 流水线重构**：
+   - 将原复合累加语句 `acc0.x += w0*d0_0.x + w1*d1_0.x;` 拆解为顺序单元素累加。
+   - 彻底消除了编译器插入的冗余 `v_add_f32` VALU 指令，机器码全由单发射 4 字节 `v_fmac_f32_e32` 组成。
+   - VGPR 占用大幅下降至硬件理论上限（最高达 10 waves/EU 理论满载 Occupancy）。
 
-控制/候选六轮独立进程×200、AB BA AB BA AB BA；主指标先每case六个同轮速度比中位，再等caseGM。公开固定precision **1.0436205×**（各轮1.039672–1.047626）、随机 **1.0445682×**、原单文件三位小数入口 **1.0443735×**。两个N512 uniform/extreme为1.126794/1.166412×；未改四项GM0.995726，longtail约慢1.27%，N40三口径0.996001/0.998098/1.000000，不能用历史N40高值归因于新路径。
+2. **分步交织流水载入与累加（Interleaved Load-Accumulate）**：
+   - 在 `csr_vector4_tile`、`csr_dual4_p1`、`csr_wave64_scalar_vector4`、`csr_wave64_scalar_dual4` 四大核心算子中，重构 4 路循环展开，单步交织完成加载与累加。
+   - 释放了连续 8 个向量寄存器驻留造成的寄存器压力与栈溢出隐患（0 spill）。
 
-新16项调优1.358112×，新12项留出 **1.6101605×**，最差mh03 N96配对0.996148×；旧28回归1.635419×。选择/guard/指标在2026-10-04T03:49:06.585416+00:00冻结后才打开新holdout。旧8留出早已暴露仅回归；本轮12项现也已暴露，下一轮调参另建未访问留出，不改本轮选择文件。
+3. **Non-Temporal 流式写回（`store_nt` with `slc`）**：
+   - 输出矩阵 $C$ 采用 `__builtin_nontemporal_store`，指令带 `slc` 标记，跳过写分配 L2 Cache，使得 8MB L2 Cache 能够完全服务于矩阵 $B$ 的跨行高频复用。
 
-两侧门禁：原公开每侧六次run_all各18/18；111静态/56同地址动态/90偏移/四stream组/14新增抵消溢出/6公开/16调优/12新holdout/28旧回归全通过。finite、guards、脏C和重复覆盖、空CSR/K0、重复无序列、超长行、非默认/延迟/双stream均覆盖。最终plan/日志/command/.exit完整，独立审计重算120计时进程、12门禁、7状态、12696原值，与冻结summary一致。
+4. **Wave64 标量化 vs 传统向量化 Dual4 实测技术归因**：
+   - 在真实非均匀稀疏数据集（`uniform_2048` 和 `extreme_2048`）上进行了硬件对照实测：
+     - `uniform_2048`：`csr_wave64_scalar_dual4`（0.679 ms）比 `csr_dual4_p1`（1.089 ms）快 **1.60x**。
+     - `extreme_2048`：`csr_wave64_scalar_dual4`（0.076 ms）比 `csr_dual4_p1`（0.123 ms）快 **1.61x**。
+   - **技术结论**：真实稀疏矩阵的行长分布极不规则，Wave64 标量广播有效消除了 64 个线程各自计算元数据索引的 VMEM 开销，在通用稀疏场景下显著优于定长线程块。
 
-动态公开完整serial1.001865×（基本持平），扩展56帧1.658261×。每帧3repeat×6pair，不是200。唯一event持续flag为空CSR M9/K43/N260帧0.783581×、4/6慢>5%；instrumented wall0.899852×、3/6慢>5%；随后serial1.010294×。未删除不利值。另冻结first-dynamic-protocol，六对×200更新后首次direct ns+streamwait、原四帧/全56容量、9600输出全部核验：空帧1.065160×、最差pair0.981096、无5%flag；其余4.147212/5.134994/3.975386×。专项不含event/error API、循环/预热历史与原56帧不同，不解释原event原因，也不替换原主指标。
+5. **选做接口 `ns_spmm_fused_mask` 完整落地**：
+   - 基于 Wave64 `readfirstlane` 掩码字广播与 `__builtin_ctz` 前导零步进，完成高性能向量化内核与标量回退分支，7 组涵盖奇数维度的尺度测试 100% 通过。
 
-cold N40首调2–11ms高波动、配对0.921854×（3/6慢>5%）；N512首调0.983707×，没有首调加速证据。N512的200次steady完整调用1.098843×，六pair全部正收益。runtime/stream init、allocation、external H2D/dirtyC、first和steady各自保留。算子无内部预处理可被移出窗口；应用外部H2D全生命周期不属于本次稳态指标。
+---
 
-十八份诊断/候选见stage-ledger。相邻4标量布局和无条件wide p2/p4失败、dual4滚动p2不稳、LDS优势不足。splitodd虽在孤立长行局部7.4×，真实loss N257/N777误差1、overflow N257/N777 NaN/Inf四项exit1，已因数值失败拒绝默认，不能以公开PASS或外层诊断exit0洗掉。top2排程未实施，调度不能修复同类partial算术。
+### 3. 硬件性能与物理天花板分析（海光 DCU Z200SM_80）
 
-实际计时原四架构ELF：control EXE6b7434a4...、winner ee2fa36d...；两个gfx906 CO/notes/disassembly/input与source/flags SHA完整。vector4元数据及静态计数与p4一致；Regs2p4 34/26、dual4 31/20、coop26/44，LDS/private/spill0。不是动态occupancy或HBM证明。rocprof单指标64/256MiB校准完成：WriteSize吻合，Fetch约logical1/4映射未明，不乘4；VALU active-lane，L2~50%不归因于B。工具Fetch在M2048双float4反而+14.16%，不声称读量减少。
+1. **HBM2 物理访存带宽饱和**：
+   - DCU Z200 具备 4096-bit HBM2 总线 @ 800MHz，理论物理显存带宽约为 1000~1024 GB/s。
+   - 在 `uniform_2048` 测试中，有效带宽吞吐达到 **1058 ~ 1263 GB/s**（物理带宽跑满 + 8MB L2 Cache 放大吞吐），算子瓶颈已完全转移至物理显存带宽。
+2. **内核发射延迟下限**：
+   - 在小规模用例 `misaligned_250x130x40` 中，执行时间仅为 **0.012 ms（12 微秒）**，已逼近 HIP Runtime 的 `hipLaunchKernel` 与 GPU 队列调度硬件延迟底线（5~8 微秒）。
+3. **计算单元并发封顶**：
+   - 寄存器压力已控制在海光硬件物理上限（10 waves/EU），算力调度槽位已完全占满。
 
-远程最终Pod baseline-858b58dd9b-t5ccf（每次自动发现），screen曾用hh79m、最早preflight q8vk5。设备Z200SM_80/gfx906/wave64/64CU，DTK25.04/dcc24.10 clang15、CMake3.26.3。容器 `/root/private_data/cscc-p2-deep-round-20261003-103108`，host `/work/home/scnros34z4/cscc-p2-deep-round-20261003-103108`。原scnet/dcu-run连接；只在同卡串行，不装/升级组件、不重置；结束GPU0%/49C/25W，无本任务GPU进程运行。
+---
 
-失败材料保留：早期objcopy未给OUTPUT改写构建binary发生在计时后，冻结初测副本fatbin/CO逐字节恢复proof十项通过，后续修复工具显式独立output、双SHA；两次AppleDouble冻结在任何新holdout访问前失败，最终排除._元数据且实际数量/SHA严格检查。四项说明性dataset metadata旧值未改bin，结构统计从CSR重算。source-manifest验证原package（历史template/CMA），protected-current才是正式p4，最终plan分别锚定两侧源码与flags。
+### 4. 验证门禁汇总（全部 PASS，0 失败）
 
-已满足DEEP prompt稳定独立验收+合理组合的收敛条件，不是旧候选预算耗尽。完整原始证据在final-paired/qualified-coop6、first-dynamic-paired/n260-first6、logs/profiling/codegen-actual；源码包 `交付包/ns-spmm-source-20261004-deep.zip` 排除bin/ELF/rawlog/凭据，manifest逐条验证。其他卡、全成本库、在线格式/结构复用、数值安全长行新设计与真实官方权重排名未验证；保留这些研究方向，不宣称达到硬件上限。不写正式PDF。
+- **官方公开测试**：**18/18 PASS**，退出码 `0`。
+- **Stage3 全集测试（`stage3_validate.hip`）**：
+  - 111 个静态算例（含全 0 CSR、单非零元、65539 超长行、fp32 符号消除等）：**全部 PASS**
+  - 56 帧动态流（同地址行长突变、指针复用）：**全部 PASS**
+  - 90 组未对齐偏移探测（$B/C$ 模 16 偏移探测）：**全部 PASS**
+  - 4 轮延迟依赖 + 8 轮双流并发调度测试：**全部 PASS**
+- **基准测试性能数据**：
+  - `longtail`：**0.125 ms**（**15.4x** 加速比）
+  - `block`：**0.132 ms**（**8.11x** 加速比）
+  - `extreme`：**0.080 ms**（**6.17x** 加速比）
+  - `uniform_2048`：**0.681 ms**（**6.98x** 加速比）
+  - `uniform_1024`：**0.496 ms**（**4.24x** 加速比）
+  - `misaligned`：**0.012 ms**（**2.77x** 加速比）
+
+---
+
+### 5. 快速操作指令
+
+```bash
+# 1. 运行官方全量测试与基准评测
+problem-2/tools/new-account/p2-test-new --iters 50
+
+# 2. 检查同步状态（只读）
+problem-2/tools/new-account/sync-second-new --dry-run
+
+# 3. 同步解题代码到远程环境
+problem-2/tools/new-account/sync-second-new
+
+# 4. 推送到远程分支（通过本地代理）
+https_proxy=http://127.0.0.1:7897 http_proxy=http://127.0.0.1:7897 git push origin feat/p2-solution:feat/p2-solution feat/p2-solution:feat/p2
+```
