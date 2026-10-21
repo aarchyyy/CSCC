@@ -943,35 +943,45 @@ __global__ void kernel_fused_mask_vector4(
     const size_t w_row = row * size_t(K);
     const bool valid4 = j + 3 < size_t(N);
 
-    for (int w = 0; w < num_words; ++w) {
-        const unsigned int mask = __builtin_amdgcn_readfirstlane(mask_words[w]);
-        if (mask == 0u) continue;
-        unsigned int m = mask;
-        while (m != 0u) {
-            const int bit = __builtin_ctz(m);
-            const int k = w * 32 + bit;
-            m &= (m - 1u);
-            if (k < K) {
-                const float w_val = W[w_row + k];
-                const size_t b_base = size_t(k) * size_t(N);
-                if (valid4) {
+    if (valid4) {
+        for (int w = 0; w < num_words; ++w) {
+            const unsigned int mask = __builtin_amdgcn_readfirstlane(mask_words[w]);
+            if (mask == 0u) continue;
+            unsigned int m = mask;
+            while (m != 0u) {
+                const int bit = __builtin_ctz(m);
+                const int k = w * 32 + bit;
+                m &= (m - 1u);
+                if (k < K) {
+                    const float w_val = W[w_row + k];
+                    const size_t b_base = size_t(k) * size_t(N);
                     const float4 b_val = *reinterpret_cast<const float4*>(B + b_base + j);
                     acc.x += w_val * b_val.x;
                     acc.y += w_val * b_val.y;
                     acc.z += w_val * b_val.z;
                     acc.w += w_val * b_val.w;
-                } else {
+                }
+            }
+        }
+        store_nt(C + row * size_t(N) + j, acc);
+    } else {
+        for (int w = 0; w < num_words; ++w) {
+            const unsigned int mask = __builtin_amdgcn_readfirstlane(mask_words[w]);
+            if (mask == 0u) continue;
+            unsigned int m = mask;
+            while (m != 0u) {
+                const int bit = __builtin_ctz(m);
+                const int k = w * 32 + bit;
+                m &= (m - 1u);
+                if (k < K) {
+                    const float w_val = W[w_row + k];
+                    const size_t b_base = size_t(k) * size_t(N);
                     for (int q = 0; q < 4 && j + q < size_t(N); ++q) {
                         reinterpret_cast<float*>(&acc)[q] += w_val * B[b_base + j + q];
                     }
                 }
             }
         }
-    }
-
-    if (valid4) {
-        store_nt(C + row * size_t(N) + j, acc);
-    } else {
         for (int q = 0; q < 4 && j + q < size_t(N); ++q) {
             C[row * size_t(N) + j + q] = (reinterpret_cast<const float*>(&acc))[q];
         }
