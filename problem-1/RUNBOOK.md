@@ -1,5 +1,12 @@
 # DCU 批处理修复与验证
 
+## deepseek 2026-10-22：新口径复核（优先于下文历史）
+
+- 验证对象：RoPE standard 候选（`adapted`，native 2b5836 / support 418323），新 eval e9c68a17 + schema2 参考 56a0a5c9。
+- 结果：44 项门禁全过；3 轮 10/10、无 OOM；中位 40.917 / 29.431 / 256.615 / 49.442。
+- 最终包已更新为 `P1_20261022`：standard `2b5836/418323`；`report.md` 版本已修正，旧 legacy 证据移入 `evidence/historical-legacy/`；旧包归档。
+- 证据目录：`problem-1/experiments/new-standard-verify-20261022/`。
+
 ## 2026-10-22：优化极限与第三方方案实机探索完成（优先于下文历史）
 
 已在真实海光 DCU Z200SM_80 (GCN5 / gfx906) 环境完成对第三方优化技术（Fused RMSNorm、Prompt Lookup Decoding、PagedAttention、FlashAttention、Gate-Up Concat）的实机适配与极限验证。自研 Fused RMSNorm 取得单核 4.10x 提速（节省 6.45 ms/token），但因 Prompt 6 第 108 步两近同分 Token 仅差 0.015625（严格等于 1 个 FP16 ULP）而在大模型累积规约下触发 1-ULP 偏折（9/10 通过）。根据大赛“逐 Token 严格一致一票否决”原则，恪守工程纪律，生产代码维持 RoPE 冻结状态（入口 69218711，Decode 50.34 tokens/s，10/10 绝对正确，0 OOM）。完整极限推导与消融见 [OPTIMIZATION_CEILING_ANALYSIS.md](OPTIMIZATION_CEILING_ANALYSIS.md) 与 [study/优化极限与深度探索.md](study/优化极限与深度探索.md)。

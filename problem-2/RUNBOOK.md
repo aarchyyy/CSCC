@@ -1,5 +1,12 @@
 # 先导杯第二题操作手册（RUNBOOK）
 
+## deepseek 2026-10-22：midwidth 重验操作
+
+- 重新验证必须用 R5 `matched_bench`（12 位小数 + guards）；官方 `test_spmm --bench` 只输出 3 位小数，µs 级 case 会被量化成 1.000，不能用于判定。
+- 路径：`problem-2/experiments/midwidth-revalidate-20261022/`；远端 `p2-midwidth-feasibility-20261022/`。A=2fe7a85，B=同源去窗口 1a4923d6。
+- 协议：public6 + holdout24，6 对 AB/BA ×200；阈值 public5≥0.99、unchanged8≥0.99、target16≥1.20、holdout24≥1.05。
+- 本轮结果四项全过；不改 `2fe7a85`；最终包已更新为 `P2_20261022`（含 2fe7a85 报告/Stage3/midwidth 证据）。
+
 本手册指导第二题（SpMM）日常开发、构建测试、远程真实 DCU 验证以及 Git 分支同步流程。
 
 ---

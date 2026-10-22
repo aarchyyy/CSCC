@@ -1,0 +1,76 @@
+{
+  "status": "CANONICAL_PACKAGE_FULL_EVALUATOR_PASS",
+  "selected": "rope",
+  "original_code_root": "/root/private_data/第一题/(小)第一题/code",
+  "rollback_submission": "/root/private_data/第一题/(小)第一题/code/logs/rollback-027-before-rope-j18g9g8m/submission",
+  "decision_sha256": "c93221aefea065aeeb68d6ce1229b0654fff857a2c5e49869866cfbbbdf026b0",
+  "tested_production_sha256": {
+    "candidate_support.py": "ef6f661dd107d72f28fbc3fe345acc8a154577026e50c019374e105519fbdf17",
+    "native_027.py": "027d859684cdba2de8f8987db06493953cae4fc1391c66162eb44879d0788369",
+    "rope_exact.build.json": "50863241dd8007c17af6e4797815aa7bce4c2b88a8f96a97de7aae94de6115d8",
+    "rope_exact.hip": "ff7f5df1fef059d1af8c783ecc38d8f9b061d6d4c7f722ea26fe06c0d3e2a8fd",
+    "rope_exact.py": "b457f8fd25da21a32b477b9e6965ff8e213676f3da6f08b2a6dc5170caad9f02",
+    "rope_exact.so": "1d7ca6c4d1cc91acc2c319a21c7bcdacf18c41963946af33d6cd49bef7ca4932",
+    "submission.py": "6921871189594600b66753d8d6c0704c182ff5c50c9374b191254cb8ff305a00"
+  },
+  "idle_before": [
+    {
+      "smi": "\n============================ System Management Interface =============================\n======================================================================================\nDCU[0]\t\t: DCU use (%): 0.0\n======================================================================================\n======================================================================================\nDCU[0]\t\t: vram Total Memory (MiB): 16368\nDCU[0]\t\t: vram Total Used Memory (MiB): 2\n======================================================================================\n=================================== End of SMI Log ===================================\n\n",
+      "device_use_percent": 0.0,
+      "used_vram_mib": 2,
+      "processes": "    PID    PPID     ELAPSED     TIME STAT %CPU COMMAND\n      1       0    01:28:49 00:00:00 Ss    0.0 sshd\n   2192       0       00:03 00:00:03 Ss    106 python3\n   2210    2192       00:00 00:00:00 R     0.0 ps\n"
+    },
+    {
+      "smi": "\n============================ System Management Interface =============================\n======================================================================================\nDCU[0]\t\t: DCU use (%): 0.0\n======================================================================================\n======================================================================================\nDCU[0]\t\t: vram Total Memory (MiB): 16368\nDCU[0]\t\t: vram Total Used Memory (MiB): 2\n======================================================================================\n=================================== End of SMI Log ===================================\n\n",
+      "device_use_percent": 0.0,
+      "used_vram_mib": 2,
+      "processes": "    PID    PPID     ELAPSED     TIME STAT %CPU COMMAND\n      1       0    01:28:51 00:00:00 Ss    0.0 sshd\n   2192       0       00:05 00:00:03 Ss   64.0 python3\n   2215    2192       00:01 00:00:00 R     2.0 ps\n"
+    },
+    {
+      "smi": "\n============================ System Management Interface =============================\n======================================================================================\nDCU[0]\t\t: DCU use (%): 0.0\n======================================================================================\n======================================================================================\nDCU[0]\t\t: vram Total Memory (MiB): 16368\nDCU[0]\t\t: vram Total Used Memory (MiB): 2\n======================================================================================\n=================================== End of SMI Log ===================================\n\n",
+      "device_use_percent": 0.0,
+      "used_vram_mib": 2,
+      "processes": "    PID    PPID     ELAPSED     TIME STAT %CPU COMMAND\n      1       0    01:28:52 00:00:00 Ss    0.0 sshd\n   2192       0       00:06 00:00:03 Ss   53.3 python3\n   2220    2192       00:00 00:00:00 R     0.0 ps\n"
+    }
+  ],
+  "scope": "Single canonical original-path package verification; excluded from registered three-run medians",
+  "rollback_entrypoint_sha256": "027d859684cdba2de8f8987db06493953cae4fc1391c66162eb44879d0788369",
+  "command": [
+    "bash",
+    "/root/private_data/第一题/(小)第一题/code/submission/run.sh",
+    "--code-root",
+    "/root/private_data/第一题/(小)第一题/code",
+    "--submission",
+    "submission",
+    "--out-dir",
+    "/root/private_data/p1-accepted-20261011-rope-69218711/logs/canonical-sk8407cj/official"
+  ],
+  "returncode": 0,
+  "process_wall_s": 311.99501997884363,
+  "result": {
+    "team": "/root/private_data/第一题/(小)第一题/code/submission",
+    "model": "/root/private_data/第一题/(小)第一题/code/models/Qwen2.5-1.5B-Instruct",
+    "correctness": {
+      "matched": 10,
+      "total": 10,
+      "match_rate": 1.0
+    },
+    "performance": {
+      "ttft_ms": 38.639207696542144,
+      "tpot_ms": 27.05297770226025,
+      "prefill_tokens_per_sec": 271.7447024913933,
+      "decode_tokens_per_sec": 50.21781562867631,
+      "batch_size": 10
+    },
+    "kv_cache_oom": false
+  },
+  "result_sha256": "a594260dadb27e94bbf89b64bcf17ed43d140c55c5864655dcd2c9e29cd10376",
+  "official_inputs_and_models_postflight": "PASS",
+  "production_byte_identity": "PASS",
+  "resource_after": {
+    "smi": "\n============================ System Management Interface =============================\n======================================================================================\nDCU[0]\t\t: DCU use (%): 0.0\n======================================================================================\n======================================================================================\nDCU[0]\t\t: vram Total Memory (MiB): 16368\nDCU[0]\t\t: vram Total Used Memory (MiB): 2\n======================================================================================\n=================================== End of SMI Log ===================================\n\n",
+    "device_use_percent": 0.0,
+    "used_vram_mib": 2,
+    "processes": "    PID    PPID     ELAPSED     TIME STAT %CPU COMMAND\n      1       0    01:34:10 00:00:00 Ss    0.0 sshd\n   2192       0       05:24 00:00:09 Ss    2.9 python3\n   2353    2192       00:00 00:00:00 R     0.0 ps\n"
+  }
+}

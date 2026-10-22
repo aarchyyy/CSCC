@@ -1,5 +1,13 @@
 # 第二题：基于海光 DCU 的动态稀疏矩阵乘（SpMM）深度优化
 
+## deepseek 2026-10-22：midwidth 窗口重新验证
+
+对当前冻结源 `2fe7a85` 的 `32≤M≤512 && 256<N<512` 窗口做了隔离 A/B：A 为原源，B 为同源去窗口版（仅删 10 行分派）。按 R5 冻结协议用 `matched_bench` 跑 public6 + holdout24、6 对 ×200：
+
+- public5 GM **1.000923**、unchanged8 **1.000979**、target16 **1.539784**、holdout24 **1.333874**，四项门槛全过；无 case 六对全部 delay>10%。
+- R5 的 unchanged8=0.961563 未复现；wmh16 N508 中位 0.995155、有一对 0.464593，raw 保留。
+- 结论：保留窗口；最终包已更新为 `P2_20261022`，新增 2fe7a85 报告、Stage3 与 midwidth 证据；旧 `2610221800` 归档。完整证据见 [FULL_RESULT](experiments/midwidth-revalidate-20261022/FULL_RESULT.md)。
+
 ## 2026-10-21 当前最新正式版本与优化进展
 
 截至 2026-10-21，第二题算子已完成全面深度重构与流水线优化，并针对复赛/隐藏数据集（尤其是大语言模型超宽维度 $N \ge 1024$）集成了 4 向量流流水内核 `csr_wave64_scalar_quad4`、流水化标量回退算子以及循环展开优化后的融合掩码接口 `ns_spmm_fused_mask`。
