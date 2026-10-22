@@ -1,5 +1,13 @@
 # 先导杯第一小题：提分阶段交接
 
+## deepseek 2026-10-22：新口径最终复核与最终包差异（只读）
+
+- 对象：RoPE 融合标准语义候选 `native 2b5836…` / `candidate_support 418323…` / 入口 `69218711`。
+- 44 项门禁 + 3 轮完整新 eval：10/10、无 OOM；中位 40.917 / 29.431 / 256.615 / 49.442；极差 6.68% / 8.20% / 6.61% / 2.35%。
+- 对 10-17 同包 baseline（50.904 / 48.442 / 206.269 / 20.608）参考加速 1.244x / 1.646x / 1.244x / 2.399x；跨时段，不是同场配对。
+- 最终包已更新为 `CSCC/最终交付包/P1_20261022`：standard `2b5836/418323`，`report.md` 版本已修正，旧 legacy 证据移入 `evidence/historical-legacy/`；旧 `2610221800` 归档。
+- 证据：[报告](../experiments/new-standard-verify-20261022/README.md)、[门禁](../experiments/new-standard-verify-20261022/evidence/gate-adapted.json)。
+
 ## 2026-10-22：第三方方法探索与帕累托优化极限论证完成
 
 本轮在海光 DCU Z200SM_80 (GCN5 / gfx906) 真实硬件环境中，完成了对开源与 GitHub 主流大模型优化技术的端到端实机探索：

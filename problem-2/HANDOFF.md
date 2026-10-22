@@ -1,5 +1,13 @@
 # 第二题交接记录（HANDOFF）
 
+## deepseek 2026-10-22：midwidth 窗口隔离重验
+
+- A/B 同源：A `2fe7a85`（含窗口），B `1a4923d6`（仅删 10 行 midwidth 分派）。
+- 30 case（public6 + fresh24）、6 对 AB/BA ×200、`matched_bench`；360 次 POSTCHECK 全过。
+- panel：public5 1.000923 / unchanged8 1.000979 / target16 1.539784 / holdout24 1.333874，四项全过；无全六对 >10% case。
+- R5 的 0.961563 失败未复现；wmh16 N508 中位 0.995155、单对 0.464593，raw 保留。
+- 决定：保留窗口；最终包已更新为 `P2_20261022`（2fe7a85 报告/Stage3/midwidth 证据），旧包归档。详见 [FULL_RESULT](../experiments/midwidth-revalidate-20261022/FULL_RESULT.md)。
+
 ## 2026-10-21 最新交接状态
 
 ### 1. 当前版本基线与代码指纹

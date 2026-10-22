@@ -1,5 +1,12 @@
 # Problem 1
 
+## deepseek 2026-10-22：新口径复核与最终包更新
+
+- standard 候选（native `2b5836…` / support `418323…`）通过 44 项门禁 + 3 轮新 eval：10/10、无 OOM；中位 TTFT 40.917 / TPOT 29.431 / Prefill 256.615 / Decode 49.442。
+- 对 10-17 同包 baseline 的参考加速：1.244x / 1.646x / 1.244x / 2.399x（跨时段）。
+- 最终包已更新为 `CSCC/最终交付包/P1_20261022`：standard 七文件、44 项门禁、3 轮 10/10；`report.md` 版本已改为 `standard-rope-2b5836cd`；旧 legacy 证据移入 `evidence/historical-legacy/`；旧 `2610221800` 归档。
+- 证据见 [新口径报告](experiments/new-standard-verify-20261022/README.md)。
+
 ## 2026-10-22：优化极限与物理天花板深度分析
 
 完成了针对 GitHub 及第三方开源优化技术（Fused RMSNorm、Prompt Lookup Decoding、PagedAttention、FlashAttention、Gate-Up Concat）在海光 DCU Z200SM_80 (GCN5 / gfx906) 上的实机适配探索与精度边界验证。详见：
