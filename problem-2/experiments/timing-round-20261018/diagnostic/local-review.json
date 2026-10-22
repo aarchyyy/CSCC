@@ -1,0 +1,72 @@
+{
+  "schema": "p2_timing_diagnostic_local_review_v1",
+  "scope": "local preparation only, no HIP or GPU execution",
+  "files": [
+    {
+      "path": "AUDIT.md",
+      "sha256": "51f59661ef6fa502e9f046fa93657246cfb00b38abdf46a977a2d663abd2084a",
+      "size": 5458
+    },
+    {
+      "path": "analyze.py",
+      "sha256": "de525df491c00d14cc6a8743d15170596bce0f45f5e9bfc0196d006ff70dd567",
+      "size": 5880
+    },
+    {
+      "path": "paired_inprocess.hip",
+      "sha256": "540dcacb3a18850f2480a12b5a6cb0042d8b34f9d3199cf72689670422d62218",
+      "size": 14175
+    },
+    {
+      "path": "prepare_bundle.py",
+      "sha256": "2bc473bc431f7471065061e9e6eaebf2cbc35c0ab19aedc482c7f6afee277ccf",
+      "size": 5271
+    }
+  ],
+  "cpp_stub_link_pass": true,
+  "cpp_stub_warning": "Fake HIP types and no-op launch macro validate only C++ syntax/link names, not HIP/device behavior",
+  "stub_command": [
+    "clang++",
+    "-x",
+    "c++",
+    "-std=c++17",
+    "-Wno-unknown-pragmas",
+    "-I",
+    "/private/tmp/p2-inprocess-aa-local-20261018/stub",
+    "-I",
+    "/var/folders/n6/0vwnkf455kv0c_gh3jzt4h880000gp/T/p2-diag-local-ulecr0y9/aa",
+    "/var/folders/n6/0vwnkf455kv0c_gh3jzt4h880000gp/T/p2-diag-local-ulecr0y9/aa/wrapper_a.hip",
+    "/var/folders/n6/0vwnkf455kv0c_gh3jzt4h880000gp/T/p2-diag-local-ulecr0y9/aa/wrapper_b.hip",
+    "/var/folders/n6/0vwnkf455kv0c_gh3jzt4h880000gp/T/p2-diag-local-ulecr0y9/aa/paired_inprocess.hip",
+    "-o",
+    "/var/folders/n6/0vwnkf455kv0c_gh3jzt4h880000gp/T/p2-diag-local-ulecr0y9/stub-link-probe"
+  ],
+  "stub_binary": "/var/folders/n6/0vwnkf455kv0c_gh3jzt4h880000gp/T/p2-diag-local-ulecr0y9/stub-link-probe",
+  "expected_link_names": [
+    "diag_spmm_a",
+    "diag_spmm_b",
+    "diag_mask_a",
+    "diag_mask_b",
+    "diag_variant_a::launch_dual4",
+    "diag_variant_b::launch_dual4"
+  ],
+  "parser_and_input_checks": [
+    "synthetic complete plan accepted",
+    "missing row rejected",
+    "duplicate slot rejected",
+    "missing final marker rejected",
+    "failed numerical batch rejected",
+    "nonfinite host metric rejected",
+    "source symlink rejected"
+  ],
+  "formal_sha256": "d429c2634b07251ef19c70bd63a21531747ac7d10024f625937c112065b77acc",
+  "old_scores_unchanged": true,
+  "remote_calls": 0,
+  "not_validated": [
+    "DTK/HIP compilation",
+    "device linking/registration",
+    "device correctness",
+    "GPU timings",
+    "CPU throttling causality"
+  ]
+}

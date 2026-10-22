@@ -1,0 +1,16 @@
+{
+  "schema": "p2_rowpair_extended_validator_v1",
+  "source": "problem-2/experiments/next-mechanism-20261018/validation/rowpair_transition_validate.hip",
+  "sha256": "6001a6db827e6dbb137f223a8e83c6fad7ef0d6bcd1a94f87498488d418ce5f6",
+  "base_stage3_source": "problem-2/experiments/rowpair-adaptive-round-20261018/validation/stage3_validate.hip",
+  "base_sha256": "e9156bfffe730b79849f0a364e1d506e973415b3ec3484be5b19b8d3286c926a",
+  "extension_sha256": "4f274184262f847f8fd87330f34e597903a25cb922b6e2f99099d32add3a6897",
+  "self_contained_for_research_new_extra": true,
+  "static_cases": 140,
+  "same_address_dynamic_frames": 24,
+  "B_C_offset_cases": 80,
+  "delayed_dual_stream_rounds": 8,
+  "explicit_default_stream_cases": 1,
+  "GPU_executed": false,
+  "oracle": "original CSR p-order CPU double reference + public global infinity norm 1e-3+1e-4*maxref + finite + dirty-C + prefix/suffix guards; immutable GPU input readback"
+}

@@ -1,0 +1,29 @@
+{
+  "schema": "p2_adaptive_rowpair_local_check_v1",
+  "control_sha256": "d429c2634b07251ef19c70bd63a21531747ac7d10024f625937c112065b77acc",
+  "candidate_sha256": "e94dc14f457d5c52848c4cc4cf40bd543ad01159845ef49736429bbf5884e612",
+  "original_source_unchanged_except_added_kernel_helper_and_host_branch": true,
+  "results": [
+    {
+      "kind": "fake_HIP_CXX17_syntax_only",
+      "exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "kind": "actual_body_CPU_model",
+      "fp_contract": "off",
+      "exit_code": 0,
+      "stdout": "SAME_ADDRESS_FRAME_PASS frame=0 near_threads=66 far_threads=132 fallback_threads=132 bitwise=1 unique_per_output_write=1 addresses_unchanged=1\nSAME_ADDRESS_FRAME_PASS frame=1 near_threads=0 far_threads=198 fallback_threads=198 bitwise=1 unique_per_output_write=1 addresses_unchanged=1\nSAME_ADDRESS_FRAME_PASS frame=2 near_threads=66 far_threads=132 fallback_threads=165 bitwise=1 unique_per_output_write=1 addresses_unchanged=1\nSAME_ADDRESS_FRAME_PASS frame=3 near_threads=0 far_threads=198 fallback_threads=198 bitwise=1 unique_per_output_write=1 addresses_unchanged=1\nSAME_ADDRESS_FRAME_PASS frame=4 near_threads=66 far_threads=132 fallback_threads=132 bitwise=1 unique_per_output_write=1 addresses_unchanged=1\nSAME_ADDRESS_FRAME_PASS frame=5 near_threads=0 far_threads=198 fallback_threads=198 bitwise=1 unique_per_output_write=1 addresses_unchanged=1\nSAME_ADDRESS_FRAME_PASS frame=6 near_threads=0 far_threads=198 fallback_threads=198 bitwise=1 unique_per_output_write=1 addresses_unchanged=1\nSAME_ADDRESS_FRAME_PASS frame=7 near_threads=66 far_threads=132 fallback_threads=132 bitwise=1 unique_per_output_write=1 addresses_unchanged=1\nACTUAL_ADAPTIVE_ROWPAIR_CPU_PASS cases=16627 logical_thread_calls=15367424 sorted_pairs=42117 unordered_pairs=24287 late_inverse_or_mismatch_rows=12625 fallback_thread_count=2864865 identical_pairs=26011 nonidentical_pairs=31416 bitwise_outputs_equal=1 guard=1 finite=1 unique_per_output_write=1\n",
+      "scope": "serial CPU thread simulation; fallback counter instrumentation only; no GPU intrinsic/ISA/speed evidence"
+    },
+    {
+      "kind": "actual_body_CPU_model",
+      "fp_contract": "fast",
+      "exit_code": 0,
+      "stdout": "SAME_ADDRESS_FRAME_PASS frame=0 near_threads=66 far_threads=132 fallback_threads=132 bitwise=1 unique_per_output_write=1 addresses_unchanged=1\nSAME_ADDRESS_FRAME_PASS frame=1 near_threads=0 far_threads=198 fallback_threads=198 bitwise=1 unique_per_output_write=1 addresses_unchanged=1\nSAME_ADDRESS_FRAME_PASS frame=2 near_threads=66 far_threads=132 fallback_threads=165 bitwise=1 unique_per_output_write=1 addresses_unchanged=1\nSAME_ADDRESS_FRAME_PASS frame=3 near_threads=0 far_threads=198 fallback_threads=198 bitwise=1 unique_per_output_write=1 addresses_unchanged=1\nSAME_ADDRESS_FRAME_PASS frame=4 near_threads=66 far_threads=132 fallback_threads=132 bitwise=1 unique_per_output_write=1 addresses_unchanged=1\nSAME_ADDRESS_FRAME_PASS frame=5 near_threads=0 far_threads=198 fallback_threads=198 bitwise=1 unique_per_output_write=1 addresses_unchanged=1\nSAME_ADDRESS_FRAME_PASS frame=6 near_threads=0 far_threads=198 fallback_threads=198 bitwise=1 unique_per_output_write=1 addresses_unchanged=1\nSAME_ADDRESS_FRAME_PASS frame=7 near_threads=66 far_threads=132 fallback_threads=132 bitwise=1 unique_per_output_write=1 addresses_unchanged=1\nACTUAL_ADAPTIVE_ROWPAIR_CPU_PASS cases=16627 logical_thread_calls=15367424 sorted_pairs=42117 unordered_pairs=24287 late_inverse_or_mismatch_rows=12625 fallback_thread_count=2864865 identical_pairs=26011 nonidentical_pairs=31416 bitwise_outputs_equal=1 guard=1 finite=1 unique_per_output_write=1\n",
+      "scope": "serial CPU thread simulation; fallback counter instrumentation only; no GPU intrinsic/ISA/speed evidence"
+    }
+  ],
+  "GPU_executed": false,
+  "status": "LOCAL_PASS_GPU_PENDING"
+}

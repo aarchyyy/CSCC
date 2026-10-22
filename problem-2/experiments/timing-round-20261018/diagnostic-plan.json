@@ -1,0 +1,82 @@
+{
+  "schema": "p2_diagnostic_metadata_plan_v1",
+  "created_utc": "2026-10-17T17:17:58.603353+00:00",
+  "client_date": "2026-10-18",
+  "control_sha256": "d429c2634b07251ef19c70bd63a21531747ac7d10024f625937c112065b77acc",
+  "candidate_sha256": "a2f226d77021663a298d236d27b62daa9d34a225da2ec2258dbf76093b46343d",
+  "old_frozen_scores_unchanged": true,
+  "diagnostic_only": true,
+  "official_score_replacement": false,
+  "modes": {
+    "aa": [
+      "same_pointer",
+      "separate_objects"
+    ],
+    "ab": [
+      "separate_objects"
+    ]
+  },
+  "event_modes": [
+    "natural",
+    "queued"
+  ],
+  "rounds": 6,
+  "order": [
+    "ABBA",
+    "BAAB"
+  ],
+  "iterations": 200,
+  "warmups_per_batch": 5,
+  "queued_requested_delay_ms": 50,
+  "queued_limits": "May affect clocks/cache/scheduling; never substitutes for official/full-call metric.",
+  "inputs": {
+    "aa": [
+      {
+        "relative": "reference/数据集/misaligned_250x130x40_d30.bin",
+        "sha256": "1a58d61d8fbade2f08eac028f06011e233f3c4ff75348174b06092a66f85f09e"
+      },
+      {
+        "relative": "experiments/midwidth-window-round-20261017/data/holdout/wmh23_n40_uniform.bin",
+        "sha256": "7ee9e7c3bc21a08f17cb4e76fbc47648897729db8d81bd34dfc02d293b5f24cb"
+      },
+      {
+        "relative": "experiments/midwidth-window-round-20261017/data/holdout/wmh24_n127_mixed.bin",
+        "sha256": "f1d9c1f01b52448df9b7b5bf4e75ac93dc0d1b848d310fc63b51bff421723a07"
+      }
+    ],
+    "ab": [
+      {
+        "relative": "reference/数据集/misaligned_250x130x40_d30.bin",
+        "sha256": "1a58d61d8fbade2f08eac028f06011e233f3c4ff75348174b06092a66f85f09e"
+      },
+      {
+        "relative": "experiments/midwidth-window-round-20261017/data/holdout/wmh23_n40_uniform.bin",
+        "sha256": "7ee9e7c3bc21a08f17cb4e76fbc47648897729db8d81bd34dfc02d293b5f24cb"
+      },
+      {
+        "relative": "experiments/midwidth-window-round-20261017/data/holdout/wmh24_n127_mixed.bin",
+        "sha256": "f1d9c1f01b52448df9b7b5bf4e75ac93dc0d1b848d310fc63b51bff421723a07"
+      },
+      {
+        "relative": "reference/数据集/extreme_2048x2048x512_d1pct.bin",
+        "sha256": "543179179c727394c5f71840ff4353010acb01976a77f803f9d0197f663bbaf6"
+      },
+      {
+        "relative": "reference/数据集/uniform_2048x2048x512_d10.bin",
+        "sha256": "a84236ee618ecb3de24e9d61df08c7d8d13a7ecc85a84a1b7ed6863628559c41"
+      }
+    ]
+  },
+  "input_scope": "Previously exposed data only; not new holdout.",
+  "next_required": [
+    "Live same-account Ready Pod and real HIP allocation/free gate",
+    "Current d429 official18+6",
+    "AA diagnostic HIP compile and same-source/self-pointer validity",
+    "AB build, numerical postchecks, natural/queued diagnostics, exact measured-ELF ISA",
+    "If promising, independent official/extras and source/protocol freeze before genuinely fresh holdout; no promotion from this diagnostic."
+  ],
+  "current_status": "LOCAL_PREPARATION_COMPLETE_REMOTE_BLOCKED_NO_PODS",
+  "measurement_claims": [],
+  "formal_source_unchanged": true,
+  "old_zip_unchanged": true
+}

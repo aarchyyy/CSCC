@@ -1,0 +1,14 @@
+{
+  "decision": "REJECT_AS_DEFAULT_KEEP_D429_RETAIN_BLOCK_REUSE_MECHANISM",
+  "candidate_sha256": "1ab0b2ce74949452a9020db1ee39549593d9823bb49b1d01fc9a6a2d392e4da6",
+  "official": "logs/20261018T053412Z-50ffdad3-official-rowpair_register_chunk4/summary.json",
+  "independent_review": "reviews/ab-independent.json",
+  "correctness": "official18/18+all384diagnosticbatches pass finite/guard/tolerance",
+  "natural_block_speed_ratio": 1.3045401600699198,
+  "queued_block_speed_ratio": 1.323117,
+  "natural_longtail_speed_ratio": 0.4194353651401148,
+  "queued_longtail_speed_ratio": 0.414884,
+  "interpretation": "Restoring four independent B preloads establishes block-local register reuse value; two adjacent heavy rows serialized per wave still more than doubles longtail latency.",
+  "not_final_acceptance": true,
+  "formal_source_unchanged": true
+}

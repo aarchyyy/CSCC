@@ -1,0 +1,14 @@
+{
+  "schema": "p2_adaptive_rowpair_source_proof_v1",
+  "candidate_sha256": "e94dc14f457d5c52848c4cc4cf40bd543ad01159845ef49736429bbf5884e612",
+  "parent_sha256": "1ab0b2ce74949452a9020db1ee39549593d9823bb49b1d01fc9a6a2d392e4da6",
+  "original_p4_helper_byte_identical": true,
+  "entire_chunk4_core_through_fallback_and_output_stores_byte_identical": true,
+  "admission_difference": "mismatch := !near || unequal_degree, so far pair immediately uses original-p4 fallback",
+  "row_placement_difference": "near: (a,a+1)/(b,b+1), far: (a,b)/(a+1,b+1); both wave predicates read identical four current rows",
+  "grid_equivalence": "ceil((2*ceil(M/4))/4)==ceil(M/8)",
+  "prefix_checks_not_full_structure_cache": true,
+  "CPU_geometry_receipt": "reviews/adaptive-geometry-check.json",
+  "CPU_actualbody_receipt": "reviews/local-adaptive-rowpair-check.json",
+  "GPU_executed_by_this_audit": false
+}

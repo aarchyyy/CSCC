@@ -1,0 +1,64 @@
+{
+  "schema": "p2_same_process_diagnostic_bundle_v1",
+  "source_a": {
+    "path": "/Users/renfate/Desktop/\u5148\u5bfc\u676f/CSCC/problem-2/experiments/rowpair-adaptive-round-20261018/control/solution_template.hip",
+    "sha256": "d429c2634b07251ef19c70bd63a21531747ac7d10024f625937c112065b77acc"
+  },
+  "source_b": {
+    "path": "/Users/renfate/Desktop/\u5148\u5bfc\u676f/CSCC/problem-2/experiments/rowpair-adaptive-round-20261018/candidates/rowpair_chunk4_adaptive_pair.hip",
+    "sha256": "e94dc14f457d5c52848c4cc4cf40bd543ad01159845ef49736429bbf5884e612"
+  },
+  "expected_a_sha256": "d429c2634b07251ef19c70bd63a21531747ac7d10024f625937c112065b77acc",
+  "expected_b_sha256": "e94dc14f457d5c52848c4cc4cf40bd543ad01159845ef49736429bbf5884e612",
+  "same_source": false,
+  "files": [
+    {
+      "path": "CMakeLists.txt",
+      "size": 754,
+      "sha256": "038fb49e5b795d8853fbfea98b2de5ade7c9a481e75dedb4e9a14bdb5cde8b64"
+    },
+    {
+      "path": "ns_spmm.h",
+      "size": 1811,
+      "sha256": "4408483f08a7f928b860cf7d72c9126ba8e6646aa555944fb514d5774262e51d"
+    },
+    {
+      "path": "paired_inprocess.hip",
+      "size": 14175,
+      "sha256": "540dcacb3a18850f2480a12b5a6cb0042d8b34f9d3199cf72689670422d62218"
+    },
+    {
+      "path": "source_a.hip",
+      "size": 25552,
+      "sha256": "d429c2634b07251ef19c70bd63a21531747ac7d10024f625937c112065b77acc"
+    },
+    {
+      "path": "source_b.hip",
+      "size": 33146,
+      "sha256": "e94dc14f457d5c52848c4cc4cf40bd543ad01159845ef49736429bbf5884e612"
+    },
+    {
+      "path": "test_spmm.hip",
+      "size": 14471,
+      "sha256": "55836285e19014db9b88190a81b72cb7b712f8646610637ec6b67e330d94c965"
+    },
+    {
+      "path": "wrapper_a.hip",
+      "size": 249,
+      "sha256": "2475a0c2cf98294a70402751a3b6aa27ace3766b92425ec2acecdcc1e176d16a"
+    },
+    {
+      "path": "wrapper_b.hip",
+      "size": 249,
+      "sha256": "725cd43d478e6626d8a1ee4f3c308c3a6341d42598ef57e92c01356626ba3b29"
+    }
+  ],
+  "diagnostic_only": true,
+  "replaces_old_acceptance": false,
+  "not_validated_here": [
+    "HIP compilation",
+    "symbol linkage",
+    "GPU correctness",
+    "timings"
+  ]
+}

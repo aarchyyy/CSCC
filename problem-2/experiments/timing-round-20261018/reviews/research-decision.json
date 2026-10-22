@@ -1,0 +1,22 @@
+{
+  "schema": "p2_metadata_roll1_research_decision_v1",
+  "created_utc": "2026-10-18T05:19:24.805125+00:00",
+  "decision": "REJECT_A2F226_KEEP_D429",
+  "candidate_sha256": "a2f226d77021663a298d236d27b62daa9d34a225da2ec2258dbf76093b46343d",
+  "control_sha256": "d429c2634b07251ef19c70bd63a21531747ac7d10024f625937c112065b77acc",
+  "allow_promotion": false,
+  "official_correctness": 18,
+  "ab_correct_batches": 240,
+  "aa_correct_batches": 288,
+  "fresh_holdout_opened": false,
+  "reason": "Both affected N512 cases slower in all six rounds in both natural and queued modes; delay+1.77..2.38%.",
+  "evidence": {
+    "reviews/aa-independent.json": "fb14d1eea8b1846c8b014bd5a0876cc5bf03aa1a842bd35f2359d86f88de630f",
+    "reviews/ab-independent.json": "4d920d88ece060484b1c18ac0994ea93a1a1b4e2e53c31e4c59de6b0c68db18a",
+    "reviews/actual-metadata-codegen-review.json": "645994511f730a76b82fc0a49b582432f3b91303ba3efc65a672a1dbcce1b1ea"
+  },
+  "actual_ISA_findings": "Control full loop30 instructions vs candidate47; per-term EXEC and acc moves, VGPR22->25, SGPR24 unchanged. No spill/private/LDS. Full next SMEM misses current B wait, but tail overlap exists.",
+  "followup": "One separately recorded explicit-loop-unswitch candidate e6effa; no wider p/tile sweep.",
+  "old_scores_unchanged": true,
+  "formal_source_unchanged": true
+}

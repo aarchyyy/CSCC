@@ -1,0 +1,9 @@
+{
+  "created_utc": "2026-10-18T05:28:59.950951+00:00",
+  "control_sha256": "d429c2634b07251ef19c70bd63a21531747ac7d10024f625937c112065b77acc",
+  "candidate_sha256": "31ad995f200e0e5076ff41e1c0d347d7a650b798f8c57879f1c800b8bd618b11",
+  "hypothesis": "Same-lane two-row float4 register B reuse through online sorted merge; unsorted detected before store discards partial and recomputes in original p4 order.",
+  "primary_risk": "CTA rows4->8 and serial two-row fallback may harm clustered longtail; p4->p1 ILP tradeoff.",
+  "diagnostic_only": true,
+  "old_scores_unchanged": true
+}

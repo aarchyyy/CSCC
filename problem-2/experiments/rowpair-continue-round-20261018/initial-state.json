@@ -1,0 +1,17 @@
+{
+  "created_utc": "2026-10-18T05:44:48.380312+00:00",
+  "control_sha256": "d429c2634b07251ef19c70bd63a21531747ac7d10024f625937c112065b77acc",
+  "candidate_sha256": "21ced1dbdac8dddd3f84f983441f6fe8ca9bd083353386754fecfed39b139632",
+  "hypothesis": "Preserve adaptive pairing; avoid all late-mismatch prefix recomputation by seeding the p4 suffix continuation with the existing original-p-order prefix accumulators.",
+  "single_ablation": "Only fallback receives existing acc0/acc1 and starts p0/p1 instead of begin0/begin1; ownership/admission/chunk checks are unchanged.",
+  "risk": "Compiler register lifetimes/FMA contraction; every chunk/tail mismatch offset and shared long-degree stress needs verification.",
+  "diagnostic_only": true,
+  "old_scores_unchanged": true,
+  "rounds": 6,
+  "iterations": 200,
+  "event_modes": [
+    "natural",
+    "queued"
+  ],
+  "not_final_acceptance": true
+}

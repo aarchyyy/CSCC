@@ -1,0 +1,11 @@
+{
+  "schema": "p2_metadata_unswitch_candidate_v1",
+  "control_sha256": "d429c2634b07251ef19c70bd63a21531747ac7d10024f625937c112065b77acc",
+  "candidate_sha256": "e6effadf2cda6ce8ea0eac6eb77e6bd5df90f8b468d0b3a3d434671db993b7af",
+  "changed_function_only": "csr_wave64_scalar_dual4",
+  "unchanged_host_dispatch": true,
+  "new_loop_index": "next=begin+1; next<end; ++next",
+  "valid_int_boundary_reason": "begin<end<=INT_MAX implies begin+1<=INT_MAX; next reaches at most end after last body; body indices are below end",
+  "source_isa_motivation": "timing-round-20261018/logs/20261018T051531Z-448214dc-actual-ab-codegen/artifacts",
+  "tested_on_GPU": false
+}

@@ -1,0 +1,79 @@
+--- rowpair_register_chunk4.hip
++++ rowpair_chunk4_adaptive_pair.hip
+@@ -561,29 +561,56 @@
+     return acc;
+ }
+ 
+-// One physical wave owns two adjacent rows and the same four columns per lane.
++// One physical wave owns an adaptively placed pair and the same four columns per lane.
+ // Four-item, same-position CI checks share original B registers; no shuffle/LDS/barrier.
+ __global__ void csr_rowpair_register_merge(
+     int M, int N, const int* __restrict__ rp, const int* __restrict__ ci,
+     const float* __restrict__ val, const float* __restrict__ B,
+     float* __restrict__ C) {
+-    // CTA owns eight rows. readfirstlane precedes all M/N masking.
+-    const unsigned int pair_index = blockIdx.x * 8u + threadIdx.y * 2u;
+-    const size_t row0 = size_t(__builtin_amdgcn_readfirstlane(pair_index));
+-    const size_t row1 = row0 + 1;
++    // Two waves jointly permute the same four rows in two half-regions.
++    // Readfirstlane runs before N masking; all mapping arithmetic uses size_t.
++    const unsigned int raw_wave = blockIdx.x * 4u + threadIdx.y;
++    const size_t wave = size_t(__builtin_amdgcn_readfirstlane(raw_wave));
++    const size_t H = ((size_t(M) + 3u) / 4u) * 2u;
++    const size_t group = wave / 2u;
++    const size_t t = wave & 1u;
++    const size_t a = group * 2u;
++    if (a >= H) return;
++    const size_t b = H + a;
++    const size_t j = size_t(threadIdx.x) * 4u;
++    if (j >= size_t(N)) return;
++
++    // Prefix is a placement/admission hint only. The full chunk4 CI checks
++    // below remain authoritative. Both waves read the same current four rows.
++    bool near = false;
++    if (b + 1u < size_t(M)) {
++        const int ab = rp[a], ae = rp[a + 1u];
++        const int a1b = ae, a1e = rp[a + 2u];
++        const int bb = rp[b], be = rp[b + 1u];
++        const int b1b = be, b1e = rp[b + 2u];
++        if (ae - ab >= 4 && ae - ab == a1e - a1b &&
++            be - bb >= 4 && be - bb == b1e - b1b) {
++            near = ci[ab] == ci[a1b] && ci[ab + 1] == ci[a1b + 1] &&
++                   ci[ab + 2] == ci[a1b + 2] && ci[ab + 3] == ci[a1b + 3] &&
++                   ci[bb] == ci[b1b] && ci[bb + 1] == ci[b1b + 1] &&
++                   ci[bb + 2] == ci[b1b + 2] && ci[bb + 3] == ci[b1b + 3];
++        }
++    }
++    const size_t row0 = near ? (t == 0u ? a : b) : a + t;
++    const size_t row1 = near ? row0 + 1u : b + t;
+     if (row0 >= size_t(M)) return;
+-    const size_t j = size_t(threadIdx.x) * 4;
+-    if (j >= size_t(N)) return;
+     const bool valid1 = row1 < size_t(M);
+-    const int begin0 = rp[row0], end0 = rp[row0 + 1];
++    const int begin0 = rp[row0], end0 = rp[row0 + 1u];
+     const int begin1 = valid1 ? rp[row1] : 0;
+-    const int end1 = valid1 ? rp[row1 + 1] : 0;
++    const int end1 = valid1 ? rp[row1 + 1u] : 0;
+     int p0 = begin0, p1 = begin1;
+     float4 acc0{0.f, 0.f, 0.f, 0.f};
+     float4 acc1{0.f, 0.f, 0.f, 0.f};
+     // Same-position CI equality permits direct register reuse even for
+     // unsorted/repeated columns. Unequal lengths reject before any tentative FMA.
+-    bool mismatch = end0 - begin0 != end1 - begin1;
++    // A rejected near predicate admits no sharing: go straight to the same
++    // original-p4 fallback instead of probing unrelated far-pair CI chunks.
++    bool mismatch = !near || end0 - begin0 != end1 - begin1;
+     if (!mismatch) {
+         for (; end0 - p0 >= 4; p0 += 4, p1 += 4) {
+             const int c0 = ci[p0], c1 = ci[p0 + 1];
+@@ -677,7 +704,8 @@
+                          (reinterpret_cast<std::uintptr_t>(C) & 15u) == 0;
+     if (N >= 128 && N <= 256 && N % 4 == 0 && aligned) {
+         const dim3 block(64, 4);
+-        const dim3 grid((size_t(M) + 7) / 8);
++        const size_t H = ((size_t(M) + 3u) / 4u) * 2u;
++        const dim3 grid((H + 3u) / 4u);
+         hipLaunchKernelGGL(csr_rowpair_register_merge, grid, block, 0, stream,
+                            M, N, rp, ci, val, B, C);
+         return;

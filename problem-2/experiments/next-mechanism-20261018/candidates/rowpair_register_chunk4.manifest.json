@@ -1,0 +1,16 @@
+{
+  "schema": "p2_rowpair_chunk4_candidate_v1",
+  "control_sha256": "d429c2634b07251ef19c70bd63a21531747ac7d10024f625937c112065b77acc",
+  "ablation_parent_sha256": "31ad995f200e0e5076ff41e1c0d347d7a650b798f8c57879f1c800b8bd618b11",
+  "candidate_sha256": "1ab0b2ce74949452a9020db1ee39549593d9823bb49b1d01fc9a6a2d392e4da6",
+  "unchanged_from_parent": [
+    "original_p4_helper",
+    "all_original_d429_functions",
+    "row_mapping_CTA8",
+    "host_dispatch",
+    "two_row_accumulators",
+    "output_stores"
+  ],
+  "mechanism": "same-degree, four-position CI equality; four B vector preloads reused for both original-p4 rows; late mismatch discards and original-p4 recomputes",
+  "GPU_executed": false
+}

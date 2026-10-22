@@ -1,0 +1,99 @@
+
+File: /root/private_data/p2-workspace-20261008/experiments/metadata-unswitch-round-20261018/artifacts/actual-ab-codegen-v2/gfx906-02-01.co
+Format: elf64-amdgpu
+Arch: amdgcn
+AddressSize: 64bit
+LoadName: <Not found>
+Notes [
+  NoteSection {
+    Name: .note
+    Offset: 0x200
+    Size: 0x588
+    Note {
+      Owner: AMDGPU
+      Data size: 0x573
+      Type: NT_AMDGPU_METADATA (AMDGPU Metadata)
+      AMDGPU Metadata: ---
+amdhsa.kernels:
+  - .args:
+      - .offset:         0
+        .size:           4
+        .value_kind:     by_value
+      - .offset:         4
+        .size:           4
+        .value_kind:     by_value
+      - .access:         read_only
+        .address_space:  global
+        .offset:         8
+        .size:           8
+        .value_kind:     global_buffer
+      - .access:         read_only
+        .address_space:  global
+        .offset:         16
+        .size:           8
+        .value_kind:     global_buffer
+      - .access:         read_only
+        .address_space:  global
+        .offset:         24
+        .size:           8
+        .value_kind:     global_buffer
+      - .access:         read_only
+        .address_space:  global
+        .offset:         32
+        .size:           8
+        .value_kind:     global_buffer
+      - .address_space:  global
+        .offset:         40
+        .size:           8
+        .value_kind:     global_buffer
+    .fp64_status:    0
+    .group_segment_fixed_size: 0
+    .kernarg_segment_align: 8
+    .kernarg_segment_size: 48
+    .language:       OpenCL C
+    .language_version:
+      - 2
+      - 0
+    .max_flat_workgroup_size: 256
+    .name:           _Z21baseline_naive_kerneliiPKiS0_PKfS2_Pf
+    .private_segment_fixed_size: 0
+    .sgpr_count:     16
+    .sgpr_spill_count: 0
+    .symbol:         _Z21baseline_naive_kerneliiPKiS0_PKfS2_Pf.kd
+    .vgpr_count:     18
+    .vgpr_spill_count: 0
+    .wavefront_size: 64
+  - .args:
+      - .offset:         0
+        .size:           8
+        .value_kind:     by_value
+      - .address_space:  global
+        .offset:         8
+        .size:           8
+        .value_kind:     global_buffer
+    .fp64_status:    0
+    .group_segment_fixed_size: 0
+    .kernarg_segment_align: 8
+    .kernarg_segment_size: 16
+    .language:       OpenCL C
+    .language_version:
+      - 2
+      - 0
+    .max_flat_workgroup_size: 256
+    .name:           _ZN12_GLOBAL__N_111queue_delayEyPj
+    .private_segment_fixed_size: 0
+    .sgpr_count:     12
+    .sgpr_spill_count: 0
+    .symbol:         _ZN12_GLOBAL__N_111queue_delayEyPj.kd
+    .vgpr_count:     2
+    .vgpr_spill_count: 0
+    .wavefront_size: 64
+amdhsa.target:   amdgcn-amd-amdhsa--gfx906
+amdhsa.version:
+  - 1
+  - 1
+...
+
+    }
+  }
+]

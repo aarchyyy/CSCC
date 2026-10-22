@@ -1,0 +1,44 @@
+{
+  "schema": "p2_metadata_local_check_v1",
+  "control_sha256": "d429c2634b07251ef19c70bd63a21531747ac7d10024f625937c112065b77acc",
+  "candidate_sha256": "a2f226d77021663a298d236d27b62daa9d34a225da2ec2258dbf76093b46343d",
+  "only_changed_function": "csr_wave64_scalar_dual4",
+  "host_dispatch_and_all_other_source_bytes_identical": true,
+  "results": [
+    {
+      "kind": "fake_HIP_syntax_only",
+      "command": [
+        "/usr/bin/clang++",
+        "-x",
+        "c++",
+        "-std=c++17",
+        "-fsyntax-only",
+        "-I",
+        "/var/folders/n6/0vwnkf455kv0c_gh3jzt4h880000gp/T/metadata-local-k0vojrlt",
+        "-I",
+        "/Users/renfate/Desktop/先导杯/CSCC/problem-2/第二题/测试代码",
+        "/Users/renfate/Desktop/先导杯/CSCC/problem-2/experiments/next-mechanism-20261018/candidates/wave64_dual4_metadata_roll1.hip"
+      ],
+      "exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "kind": "actual_function_body_CPU_model",
+      "fp_contract": "off",
+      "exit_code": 0,
+      "stdout": "ACTUAL_BODY_CPU_PASS cases=480 logical_thread_calls=393216 bitwise_outputs_equal=1 guard=1\n",
+      "build_stderr": "",
+      "scope": "serial CPU thread geometry simulation, no GPU intrinsic/ISA/performance validation"
+    },
+    {
+      "kind": "actual_function_body_CPU_model",
+      "fp_contract": "fast",
+      "exit_code": 0,
+      "stdout": "ACTUAL_BODY_CPU_PASS cases=480 logical_thread_calls=393216 bitwise_outputs_equal=1 guard=1\n",
+      "build_stderr": "",
+      "scope": "serial CPU thread geometry simulation, no GPU intrinsic/ISA/performance validation"
+    }
+  ],
+  "GPU_executed": false,
+  "status": "LOCAL_CHECK_PASS_GPU_PENDING"
+}

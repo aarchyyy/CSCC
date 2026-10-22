@@ -1,0 +1,11 @@
+{
+  "created_utc": "2026-10-18T05:18:27.172892+00:00",
+  "control_sha256": "d429c2634b07251ef19c70bd63a21531747ac7d10024f625937c112065b77acc",
+  "candidate_sha256": "e6effadf2cda6ce8ea0eac6eb77e6bd5df90f8b468d0b3a3d434671db993b7af",
+  "hypothesis": "Explicit valid1 loop unswitch removes measured per-term EXEC/PHI overhead; issue current B before next metadata and defer next base multiplication until after current FMA.",
+  "prior_candidate_rejected": "a2f226: stable N512 delay+1.77..2.38% in both timing modes, never promoted",
+  "source_of_evidence": "timing-round-20261018/logs/20261018T051531Z-448214dc-actual-ab-codegen/artifacts/extraction-receipt.json",
+  "changes": "Only csr_wave64_scalar_dual4; all host and other kernels identical to d429",
+  "diagnostic_only": true,
+  "old_scores_unchanged": true
+}

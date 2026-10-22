@@ -1,0 +1,96 @@
+[
+  {
+    "kind": "ab",
+    "name": "separate_objects-natural",
+    "argv": [
+      "timeout",
+      "600",
+      "/root/private_data/p2-workspace-20261008/experiments/timing-round-20261018/diagnostics/ab/build/paired_inprocess",
+      "separate_objects",
+      "natural",
+      "200",
+      "6",
+      "50",
+      "/root/private_data/p2-workspace-20261008/reference/\u6570\u636e\u96c6/misaligned_250x130x40_d30.bin",
+      "/root/private_data/p2-workspace-20261008/experiments/midwidth-window-round-20261017/data/holdout/wmh23_n40_uniform.bin",
+      "/root/private_data/p2-workspace-20261008/experiments/midwidth-window-round-20261017/data/holdout/wmh24_n127_mixed.bin",
+      "/root/private_data/p2-workspace-20261008/reference/\u6570\u636e\u96c6/extreme_2048x2048x512_d1pct.bin",
+      "/root/private_data/p2-workspace-20261008/reference/\u6570\u636e\u96c6/uniform_2048x2048x512_d10.bin"
+    ],
+    "source_a": "d429c2634b07251ef19c70bd63a21531747ac7d10024f625937c112065b77acc",
+    "source_b": "a2f226d77021663a298d236d27b62daa9d34a225da2ec2258dbf76093b46343d",
+    "binary_sha256": "79787163d45ce9485c1bace708053de2de64041a1c35b283e0bd04b2c69a0ed9",
+    "exposed_inputs": [
+      {
+        "relative": "reference/\u6570\u636e\u96c6/misaligned_250x130x40_d30.bin",
+        "sha256": "1a58d61d8fbade2f08eac028f06011e233f3c4ff75348174b06092a66f85f09e"
+      },
+      {
+        "relative": "experiments/midwidth-window-round-20261017/data/holdout/wmh23_n40_uniform.bin",
+        "sha256": "7ee9e7c3bc21a08f17cb4e76fbc47648897729db8d81bd34dfc02d293b5f24cb"
+      },
+      {
+        "relative": "experiments/midwidth-window-round-20261017/data/holdout/wmh24_n127_mixed.bin",
+        "sha256": "f1d9c1f01b52448df9b7b5bf4e75ac93dc0d1b848d310fc63b51bff421723a07"
+      },
+      {
+        "relative": "reference/\u6570\u636e\u96c6/extreme_2048x2048x512_d1pct.bin",
+        "sha256": "543179179c727394c5f71840ff4353010acb01976a77f803f9d0197f663bbaf6"
+      },
+      {
+        "relative": "reference/\u6570\u636e\u96c6/uniform_2048x2048x512_d10.bin",
+        "sha256": "a84236ee618ecb3de24e9d61df08c7d8d13a7ecc85a84a1b7ed6863628559c41"
+      }
+    ],
+    "exit_code": 0,
+    "stdout_sha256": "a22d6457a8cb29322659bf7bdb9e85cce11b7f7ead71854c88ad620cf2debd6c",
+    "local_log": "separate_objects-natural.log"
+  },
+  {
+    "kind": "ab",
+    "name": "separate_objects-queued",
+    "argv": [
+      "timeout",
+      "600",
+      "/root/private_data/p2-workspace-20261008/experiments/timing-round-20261018/diagnostics/ab/build/paired_inprocess",
+      "separate_objects",
+      "queued",
+      "200",
+      "6",
+      "50",
+      "/root/private_data/p2-workspace-20261008/reference/\u6570\u636e\u96c6/misaligned_250x130x40_d30.bin",
+      "/root/private_data/p2-workspace-20261008/experiments/midwidth-window-round-20261017/data/holdout/wmh23_n40_uniform.bin",
+      "/root/private_data/p2-workspace-20261008/experiments/midwidth-window-round-20261017/data/holdout/wmh24_n127_mixed.bin",
+      "/root/private_data/p2-workspace-20261008/reference/\u6570\u636e\u96c6/extreme_2048x2048x512_d1pct.bin",
+      "/root/private_data/p2-workspace-20261008/reference/\u6570\u636e\u96c6/uniform_2048x2048x512_d10.bin"
+    ],
+    "source_a": "d429c2634b07251ef19c70bd63a21531747ac7d10024f625937c112065b77acc",
+    "source_b": "a2f226d77021663a298d236d27b62daa9d34a225da2ec2258dbf76093b46343d",
+    "binary_sha256": "79787163d45ce9485c1bace708053de2de64041a1c35b283e0bd04b2c69a0ed9",
+    "exposed_inputs": [
+      {
+        "relative": "reference/\u6570\u636e\u96c6/misaligned_250x130x40_d30.bin",
+        "sha256": "1a58d61d8fbade2f08eac028f06011e233f3c4ff75348174b06092a66f85f09e"
+      },
+      {
+        "relative": "experiments/midwidth-window-round-20261017/data/holdout/wmh23_n40_uniform.bin",
+        "sha256": "7ee9e7c3bc21a08f17cb4e76fbc47648897729db8d81bd34dfc02d293b5f24cb"
+      },
+      {
+        "relative": "experiments/midwidth-window-round-20261017/data/holdout/wmh24_n127_mixed.bin",
+        "sha256": "f1d9c1f01b52448df9b7b5bf4e75ac93dc0d1b848d310fc63b51bff421723a07"
+      },
+      {
+        "relative": "reference/\u6570\u636e\u96c6/extreme_2048x2048x512_d1pct.bin",
+        "sha256": "543179179c727394c5f71840ff4353010acb01976a77f803f9d0197f663bbaf6"
+      },
+      {
+        "relative": "reference/\u6570\u636e\u96c6/uniform_2048x2048x512_d10.bin",
+        "sha256": "a84236ee618ecb3de24e9d61df08c7d8d13a7ecc85a84a1b7ed6863628559c41"
+      }
+    ],
+    "exit_code": 0,
+    "stdout_sha256": "3999b7816fbfacf6218a97147bb898c7773f0d7a713998b543abdf537ce69001",
+    "local_log": "separate_objects-queued.log"
+  }
+]

@@ -1,0 +1,79 @@
+--- d429_solution_template.hip
++++ wave64_dual4_metadata_roll1.hip
+@@ -500,27 +500,55 @@
+     float4 acc1{0.f, 0.f, 0.f, 0.f};
+     const int end = rp[row + 1];
+     int p = rp[row];
+-    for (; p < end; ++p) {
+-        const float w0 = val[p];
+-        const size_t b0 = size_t(ci[p]) * size_t(N);
+-        {
+-            const float4 d0 = *reinterpret_cast<const float4*>(B + b0 + j0);
+-            if (valid1) {
+-                const float4 d1 = *reinterpret_cast<const float4*>(B + b0 + j1);
+-                acc0.x += w0 * d0.x;
+-                acc0.y += w0 * d0.y;
+-                acc0.z += w0 * d0.z;
+-                acc0.w += w0 * d0.w;
+-                acc1.x += w0 * d1.x;
+-                acc1.y += w0 * d1.y;
+-                acc1.z += w0 * d1.z;
+-                acc1.w += w0 * d1.w;
+-            } else {
+-                acc0.x += w0 * d0.x;
+-                acc0.y += w0 * d0.y;
+-                acc0.z += w0 * d0.z;
+-                acc0.w += w0 * d0.w;
+-            }
++    // Carry only one next CSR weight/address, while consuming current dense
++    // operands immediately. Whole-wave readfirstlane is retained so metadata
++    // may stay in SGPR/SMEM. This is a scheduling hypothesis pending exact ISA.
++    if (p < end) {
++        float current_weight = val[p];
++        size_t current_base = size_t(ci[p]) * size_t(N);
++        // end-p>=2 both keeps p+1 in bounds and avoids overflowing p+1 at INT_MAX.
++        for (; end - p >= 2; ++p) {
++            const float next_weight = val[p + 1];
++            const size_t next_base = size_t(ci[p + 1]) * size_t(N);
++            {
++                const float4 d0 = *reinterpret_cast<const float4*>(B + current_base + j0);
++                if (valid1) {
++                    const float4 d1 = *reinterpret_cast<const float4*>(B + current_base + j1);
++                    acc0.x += current_weight * d0.x;
++                    acc0.y += current_weight * d0.y;
++                    acc0.z += current_weight * d0.z;
++                    acc0.w += current_weight * d0.w;
++                    acc1.x += current_weight * d1.x;
++                    acc1.y += current_weight * d1.y;
++                    acc1.z += current_weight * d1.z;
++                    acc1.w += current_weight * d1.w;
++                } else {
++                    acc0.x += current_weight * d0.x;
++                    acc0.y += current_weight * d0.y;
++                    acc0.z += current_weight * d0.z;
++                    acc0.w += current_weight * d0.w;
++                }
++            }
++            current_weight = next_weight;
++            current_base = next_base;
++        }
++        // Consume the last valid CSR item exactly once, including degree one.
++        const float4 d0 = *reinterpret_cast<const float4*>(B + current_base + j0);
++        if (valid1) {
++            const float4 d1 = *reinterpret_cast<const float4*>(B + current_base + j1);
++            acc0.x += current_weight * d0.x;
++            acc0.y += current_weight * d0.y;
++            acc0.z += current_weight * d0.z;
++            acc0.w += current_weight * d0.w;
++            acc1.x += current_weight * d1.x;
++            acc1.y += current_weight * d1.y;
++            acc1.z += current_weight * d1.z;
++            acc1.w += current_weight * d1.w;
++        } else {
++            acc0.x += current_weight * d0.x;
++            acc0.y += current_weight * d0.y;
++            acc0.z += current_weight * d0.z;
++            acc0.w += current_weight * d0.w;
+         }
+     }
+     *reinterpret_cast<float4*>(C + row * size_t(N) + j0) = acc0;

@@ -1,0 +1,29 @@
+{
+  "schema": "p2_rowpair_chunk4_local_check_v1",
+  "control_sha256": "d429c2634b07251ef19c70bd63a21531747ac7d10024f625937c112065b77acc",
+  "candidate_sha256": "1ab0b2ce74949452a9020db1ee39549593d9823bb49b1d01fc9a6a2d392e4da6",
+  "original_source_unchanged_except_added_kernel_helper_and_host_branch": true,
+  "results": [
+    {
+      "kind": "fake_HIP_CXX17_syntax_only",
+      "exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "kind": "actual_body_CPU_model",
+      "fp_contract": "off",
+      "exit_code": 0,
+      "stdout": "ACTUAL_ROWPAIR_CHUNK4_CPU_PASS cases=7702 logical_thread_calls=5575424 sorted_pairs=13876 unordered_pairs=7903 late_inverse_or_mismatch_rows=3790 fallback_thread_count=665228 identical_pairs=7536 nonidentical_pairs=9091 bitwise_outputs_equal=1 guard=1 finite=1\n",
+      "scope": "serial CPU thread simulation; fallback counter instrumentation only; no GPU intrinsic/ISA/speed evidence"
+    },
+    {
+      "kind": "actual_body_CPU_model",
+      "fp_contract": "fast",
+      "exit_code": 0,
+      "stdout": "ACTUAL_ROWPAIR_CHUNK4_CPU_PASS cases=7702 logical_thread_calls=5575424 sorted_pairs=13876 unordered_pairs=7903 late_inverse_or_mismatch_rows=3790 fallback_thread_count=665228 identical_pairs=7536 nonidentical_pairs=9091 bitwise_outputs_equal=1 guard=1 finite=1\n",
+      "scope": "serial CPU thread simulation; fallback counter instrumentation only; no GPU intrinsic/ISA/speed evidence"
+    }
+  ],
+  "GPU_executed": false,
+  "status": "LOCAL_PASS_GPU_PENDING"
+}

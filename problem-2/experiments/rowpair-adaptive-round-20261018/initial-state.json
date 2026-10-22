@@ -1,0 +1,17 @@
+{
+  "created_utc": "2026-10-18T05:39:38.079810+00:00",
+  "control_sha256": "d429c2634b07251ef19c70bd63a21531747ac7d10024f625937c112065b77acc",
+  "candidate_sha256": "e94dc14f457d5c52848c4cc4cf40bd543ad01159845ef49736429bbf5884e612",
+  "hypothesis": "Adaptive pairing preserves adjacent register reuse when both local pairs match prefix; otherwise pairs opposite half-regions and immediately executes original p4 fallback, distributing clustered heavy rows.",
+  "single_ablation": "Retain chunk4 compute/helper/recompute, change row ownership placement and prefix admission with complete chunk validation retained.",
+  "risk": "Admission metadata, far-pair locality, reduced CTAs for small M, and late mismatch prefix recomputation remain.",
+  "diagnostic_only": true,
+  "old_scores_unchanged": true,
+  "rounds": 6,
+  "iterations": 200,
+  "event_modes": [
+    "natural",
+    "queued"
+  ],
+  "not_final_acceptance": true
+}

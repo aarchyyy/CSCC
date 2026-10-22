@@ -1,0 +1,17 @@
+{
+  "created_utc": "2026-10-18T05:34:03.311328+00:00",
+  "control_sha256": "d429c2634b07251ef19c70bd63a21531747ac7d10024f625937c112065b77acc",
+  "candidate_sha256": "1ab0b2ce74949452a9020db1ee39549593d9823bb49b1d01fc9a6a2d392e4da6",
+  "hypothesis": "Retain same-lane two-row register B reuse, but restore four independent B loads after exact same-position CI chunk matching.",
+  "single_ablation": "Keep rowpair geometry/fallback/host; replace p1 sorted merge with p4 equality-chunk processing.",
+  "risk": "CTA rows4->8 and two-row fallback clustered-longtail cost remains; late mismatch discards and recomputes prefix.",
+  "diagnostic_only": true,
+  "old_scores_unchanged": true,
+  "rounds": 6,
+  "iterations": 200,
+  "event_modes": [
+    "natural",
+    "queued"
+  ],
+  "not_final_acceptance": true
+}

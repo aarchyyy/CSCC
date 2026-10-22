@@ -1,0 +1,173 @@
+{
+  "schema": "p2_independent_research_rejection_v1",
+  "round": "metadata-unswitch-round-20261018",
+  "created_utc": "2026-10-18T05:40:46.536799+00:00",
+  "decision": "REJECT_E6EFFADF_KEEP_D429",
+  "allow_promotion": false,
+  "control_sha256": "d429c2634b07251ef19c70bd63a21531747ac7d10024f625937c112065b77acc",
+  "candidate_path": "candidates/wave64_dual4_metadata_unswitch.hip",
+  "candidate_sha256": "e6effadf2cda6ce8ea0eac6eb77e6bd5df90f8b468d0b3a3d434671db993b7af",
+  "actual_diagnostic_elf_sha256": "c8f022a1849422c7a3cc257397b67c8a3b72b7d2fa8f71d6dcdfdaa36d63553d",
+  "pod_hostname": "cgrp-rd5juhy3-7655ddb6f5-pk2lt",
+  "official_gate": {
+    "exit_code": 0,
+    "correctness_passed": 18,
+    "correctness_total": 18,
+    "performance_results": 6,
+    "success_marker": true,
+    "source_sha256": "e6effadf2cda6ce8ea0eac6eb77e6bd5df90f8b468d0b3a3d434671db993b7af",
+    "iters": 200
+  },
+  "paired_diagnostic": {
+    "process_count": 2,
+    "case_count": 5,
+    "rounds_per_case": 6,
+    "calls_per_batch": 200,
+    "total_correct_batches": 240,
+    "finite_guard_tolerance_all_pass": true,
+    "cgroup_throttled_batches": 0,
+    "queued_may_not_be_prefilled": 0
+  },
+  "target_results": [
+    {
+      "mode": "natural",
+      "file": "extreme_2048x2048x512_d1pct.bin",
+      "median_a_over_b": 0.997542118314179,
+      "candidate_delay_percent": 0.2463937753299783,
+      "slower_rounds": 6,
+      "round_ratios": [
+        0.9978221641367656,
+        0.997338019628373,
+        0.9972102055028496,
+        0.997746216999985,
+        0.9971698916640062,
+        0.9986579968592135
+      ]
+    },
+    {
+      "mode": "natural",
+      "file": "uniform_2048x2048x512_d10.bin",
+      "median_a_over_b": 1.0001720642487588,
+      "candidate_delay_percent": -0.017203464774639965,
+      "slower_rounds": 2,
+      "round_ratios": [
+        1.0006426075530033,
+        0.9995008453689196,
+        0.9998951019225851,
+        1.0000944993063143,
+        1.000328178627897,
+        1.000249629191203
+      ]
+    },
+    {
+      "mode": "queued",
+      "file": "extreme_2048x2048x512_d1pct.bin",
+      "median_a_over_b": 0.9985020364900659,
+      "candidate_delay_percent": 0.15002107709261026,
+      "slower_rounds": 6,
+      "round_ratios": [
+        0.9968501335960056,
+        0.9980378564946621,
+        0.9984789203208737,
+        0.999598157248007,
+        0.9986461735987309,
+        0.9985251526592581
+      ]
+    },
+    {
+      "mode": "queued",
+      "file": "uniform_2048x2048x512_d10.bin",
+      "median_a_over_b": 0.9998967641740968,
+      "candidate_delay_percent": 0.010324648463932995,
+      "slower_rounds": 3,
+      "round_ratios": [
+        1.0008825640534598,
+        0.9989949514365999,
+        1.0003633031852337,
+        0.9995211887190486,
+        1.000272339629145,
+        0.9985853410976716
+      ]
+    }
+  ],
+  "reason": "No stable positive gain in affected N512 targets; extreme is slower in all six rounds in both modes and uniform is effectively flat. Stop this metadata-roll/unswitch branch.",
+  "actual_isa_review": "reviews/actual-metadata-codegen-review.json",
+  "fresh_holdout_opened": false,
+  "extended_final_qualification_performed": false,
+  "formal_source_verified_unchanged": true,
+  "old_scores_unchanged": true,
+  "old_sources_and_raw_logs_preserved": true,
+  "final_zip_modified": false,
+  "limits": [
+    "All diagnostic inputs are exposed historical/public fixtures, not a fresh holdout.",
+    "Paired diagnostic namespace wrappers are not an independent final submission ELF.",
+    "Natural and queued measurements remain separate; queued cannot replace official timing.",
+    "No award probability, hardware ceiling, or unique bottleneck claim follows."
+  ],
+  "evidence": [
+    {
+      "path": "candidates/wave64_dual4_metadata_unswitch.hip",
+      "sha256": "e6effadf2cda6ce8ea0eac6eb77e6bd5df90f8b468d0b3a3d434671db993b7af"
+    },
+    {
+      "path": "control/solution_template.hip",
+      "sha256": "d429c2634b07251ef19c70bd63a21531747ac7d10024f625937c112065b77acc"
+    },
+    {
+      "path": "initial-state.json",
+      "sha256": "55b390d3eefc467b49aad36bb1ed00b84d75307d84b5232aec8d94bf6e640793"
+    },
+    {
+      "path": "logs/20261018T051829Z-dc1315e1-official-wave64_dual4_metadata_unswitch/exit-code.txt",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "logs/20261018T051829Z-dc1315e1-official-wave64_dual4_metadata_unswitch/run.log",
+      "sha256": "9d34ad1edf911b6df97806e34465a4ab3e120cc212026131fbc2f3aa7a824554"
+    },
+    {
+      "path": "logs/20261018T051829Z-dc1315e1-official-wave64_dual4_metadata_unswitch/summary.json",
+      "sha256": "7ca87a32d79c64ae303e57f795add238e5643c681d22d7b1f8287e7ab36c76d2"
+    },
+    {
+      "path": "logs/20261018T051942Z-deadb410-diagnostic-build-ab/exit-code.txt",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "logs/20261018T051942Z-deadb410-diagnostic-build-ab/run.log",
+      "sha256": "fa06f54913873d04cd303b8398e8874b19ed9c2918caec41b50c959542fd7958"
+    },
+    {
+      "path": "logs/20261018T052031Z-bf06fbaf-diagnostic-measure-ab/child-receipts.json",
+      "sha256": "aaf67aa95a46c1255f20cc2ec06670f23809efe3b706825309fc45a4a476a709"
+    },
+    {
+      "path": "logs/20261018T052031Z-bf06fbaf-diagnostic-measure-ab/exit-code.txt",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "logs/20261018T052031Z-bf06fbaf-diagnostic-measure-ab/run.log",
+      "sha256": "0947a30340d43df84e6a615f203d8e09bbcf896b9bb59de46420b1b08644c3ea"
+    },
+    {
+      "path": "logs/20261018T052316Z-45c1a284-actual-ab-codegen/exit-code.txt",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "logs/20261018T052316Z-45c1a284-actual-ab-codegen/run.log",
+      "sha256": "98a626cb7ae2cc50137073b0db5482fbbf90142915a4312719f1597c576b0222"
+    },
+    {
+      "path": "reviews/ab-independent.json",
+      "sha256": "59e089ee5a2779ef77cc24fda74ab4e184902d67531b42947ac3a5407f30907d"
+    },
+    {
+      "path": "reviews/ab-independent.md",
+      "sha256": "d7cd97da0a4805edfb104cb6bb0abcab2405e928f96b10bb31af74a9680bf83c"
+    },
+    {
+      "path": "reviews/actual-metadata-codegen-review.json",
+      "sha256": "0d8730d29566793b666917ebd20c6277939cdafa75ab926618b7613213bdff43"
+    }
+  ]
+}

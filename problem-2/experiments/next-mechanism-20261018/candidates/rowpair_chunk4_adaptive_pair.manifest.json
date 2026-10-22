@@ -1,0 +1,19 @@
+{
+  "schema": "p2_rowpair_adaptive_candidate_v1",
+  "control_sha256": "d429c2634b07251ef19c70bd63a21531747ac7d10024f625937c112065b77acc",
+  "parent_sha256": "1ab0b2ce74949452a9020db1ee39549593d9823bb49b1d01fc9a6a2d392e4da6",
+  "candidate_sha256": "e94dc14f457d5c52848c4cc4cf40bd543ad01159845ef49736429bbf5884e612",
+  "unchanged": [
+    "original_p4_helper",
+    "chunk4 core CI checks/dense preloads/FMA",
+    "discard-and-original-p4 fallback",
+    "all preexisting d429 kernels",
+    "host eligibility guard"
+  ],
+  "changed": [
+    "near/far row placement from current 4row degrees+prefixCI",
+    "near-false direct fallback admission",
+    "equivalent grid via size_t half-region"
+  ],
+  "GPU_executed": false
+}

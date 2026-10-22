@@ -1,0 +1,160 @@
+[
+  {
+    "argv": [
+      "/opt/dtk/llvm/bin/llvm-objcopy",
+      "--dump-section",
+      ".hip_fatbin=/root/private_data/p2-workspace-20261008/experiments/timing-round-20261018/artifacts/actual-ab-codegen-v2/hip-fatbin.raw",
+      "/root/private_data/p2-workspace-20261008/experiments/timing-round-20261018/artifacts/actual-ab-codegen-v2/paired_inprocess.actual",
+      "/root/private_data/p2-workspace-20261008/experiments/timing-round-20261018/artifacts/actual-ab-codegen-v2/objcopy-output.tmp"
+    ],
+    "exit_code": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "argv": [
+      "/opt/conda/bin/python3",
+      "/root/private_data/p2-workspace-20261008/experiments/timing-round-20261018/codegen-helpers/split_actual_bundle.py",
+      "/root/private_data/p2-workspace-20261008/experiments/timing-round-20261018/artifacts/actual-ab-codegen-v2/hip-fatbin.raw",
+      "/root/private_data/p2-workspace-20261008/experiments/timing-round-20261018/artifacts/actual-ab-codegen-v2/bundles"
+    ],
+    "exit_code": 0,
+    "stdout_sha256": "07a2ae58072842db8d77b7e5c23d9a1ed4e80684f4886f8589706dc2e74b6f67",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "argv": [
+      "/opt/dtk/llvm/bin/clang-offload-bundler",
+      "-type=o",
+      "-unbundle",
+      "-targets=hipv4-amdgcn-amd-amdhsa--gfx906",
+      "-inputs=/root/private_data/p2-workspace-20261008/experiments/timing-round-20261018/artifacts/actual-ab-codegen-v2/bundles/bundle-00.bin",
+      "-outputs=/root/private_data/p2-workspace-20261008/experiments/timing-round-20261018/artifacts/actual-ab-codegen-v2/gfx906-00-01.co"
+    ],
+    "exit_code": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr_sha256": "b010d0074d5d43eada5ef1eb9d6a9f0c0bb4ab9f8ad7de128351e78e0270d95c"
+  },
+  {
+    "argv": [
+      "/opt/dtk/llvm/bin/llvm-objdump",
+      "--disassemble",
+      "--mcpu=gfx906",
+      "/root/private_data/p2-workspace-20261008/experiments/timing-round-20261018/artifacts/actual-ab-codegen-v2/gfx906-00-01.co"
+    ],
+    "exit_code": 0,
+    "stdout_sha256": "e127740036e5c97619d46674da9b4f6e9e1e51d319ff529a55e06bfa952ea805",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "argv": [
+      "/opt/dtk/llvm/bin/llvm-readobj",
+      "--notes",
+      "/root/private_data/p2-workspace-20261008/experiments/timing-round-20261018/artifacts/actual-ab-codegen-v2/gfx906-00-01.co"
+    ],
+    "exit_code": 0,
+    "stdout_sha256": "edceaf67375833ecb3dc870e60972aee4d8b30bf0edb43b7eaeaf8b0a1e49a21",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "argv": [
+      "/opt/dtk/llvm/bin/llvm-objdump",
+      "--syms",
+      "--demangle",
+      "/root/private_data/p2-workspace-20261008/experiments/timing-round-20261018/artifacts/actual-ab-codegen-v2/gfx906-00-01.co"
+    ],
+    "exit_code": 0,
+    "stdout_sha256": "9dc7b478576ffaf509f39cfdfa1514ad5e34bb780e5a122bd1691ed4e37feeda",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "argv": [
+      "/opt/dtk/llvm/bin/clang-offload-bundler",
+      "-type=o",
+      "-unbundle",
+      "-targets=hipv4-amdgcn-amd-amdhsa--gfx906",
+      "-inputs=/root/private_data/p2-workspace-20261008/experiments/timing-round-20261018/artifacts/actual-ab-codegen-v2/bundles/bundle-01.bin",
+      "-outputs=/root/private_data/p2-workspace-20261008/experiments/timing-round-20261018/artifacts/actual-ab-codegen-v2/gfx906-01-01.co"
+    ],
+    "exit_code": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr_sha256": "b010d0074d5d43eada5ef1eb9d6a9f0c0bb4ab9f8ad7de128351e78e0270d95c"
+  },
+  {
+    "argv": [
+      "/opt/dtk/llvm/bin/llvm-objdump",
+      "--disassemble",
+      "--mcpu=gfx906",
+      "/root/private_data/p2-workspace-20261008/experiments/timing-round-20261018/artifacts/actual-ab-codegen-v2/gfx906-01-01.co"
+    ],
+    "exit_code": 0,
+    "stdout_sha256": "72ddd763b053548ef5f3452491a4d2035abbd22b67a8b66c3588b99167d44bea",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "argv": [
+      "/opt/dtk/llvm/bin/llvm-readobj",
+      "--notes",
+      "/root/private_data/p2-workspace-20261008/experiments/timing-round-20261018/artifacts/actual-ab-codegen-v2/gfx906-01-01.co"
+    ],
+    "exit_code": 0,
+    "stdout_sha256": "4318f782c46695333ed6013c3c7d387e4774b770c87fda57135ff06b924894fa",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "argv": [
+      "/opt/dtk/llvm/bin/llvm-objdump",
+      "--syms",
+      "--demangle",
+      "/root/private_data/p2-workspace-20261008/experiments/timing-round-20261018/artifacts/actual-ab-codegen-v2/gfx906-01-01.co"
+    ],
+    "exit_code": 0,
+    "stdout_sha256": "ce3370d7918b88ab779339d2e4785652319d614fbdbaabcaacdccb547d14591b",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "argv": [
+      "/opt/dtk/llvm/bin/clang-offload-bundler",
+      "-type=o",
+      "-unbundle",
+      "-targets=hipv4-amdgcn-amd-amdhsa--gfx906",
+      "-inputs=/root/private_data/p2-workspace-20261008/experiments/timing-round-20261018/artifacts/actual-ab-codegen-v2/bundles/bundle-02.bin",
+      "-outputs=/root/private_data/p2-workspace-20261008/experiments/timing-round-20261018/artifacts/actual-ab-codegen-v2/gfx906-02-01.co"
+    ],
+    "exit_code": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr_sha256": "b010d0074d5d43eada5ef1eb9d6a9f0c0bb4ab9f8ad7de128351e78e0270d95c"
+  },
+  {
+    "argv": [
+      "/opt/dtk/llvm/bin/llvm-objdump",
+      "--disassemble",
+      "--mcpu=gfx906",
+      "/root/private_data/p2-workspace-20261008/experiments/timing-round-20261018/artifacts/actual-ab-codegen-v2/gfx906-02-01.co"
+    ],
+    "exit_code": 0,
+    "stdout_sha256": "69b4430b8091628c36d94c2b14aa3098c935087bbf8ea92ac27e820727626d44",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "argv": [
+      "/opt/dtk/llvm/bin/llvm-readobj",
+      "--notes",
+      "/root/private_data/p2-workspace-20261008/experiments/timing-round-20261018/artifacts/actual-ab-codegen-v2/gfx906-02-01.co"
+    ],
+    "exit_code": 0,
+    "stdout_sha256": "4c429157e13b63c36b5f855ba2eee6ba755a73cff16a9f57e4781142424e8e9d",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "argv": [
+      "/opt/dtk/llvm/bin/llvm-objdump",
+      "--syms",
+      "--demangle",
+      "/root/private_data/p2-workspace-20261008/experiments/timing-round-20261018/artifacts/actual-ab-codegen-v2/gfx906-02-01.co"
+    ],
+    "exit_code": 0,
+    "stdout_sha256": "88d10acb56cbbf82ec9ba0281a4a3a8d4cf98dd96aef695ee550389259a1343f",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+]

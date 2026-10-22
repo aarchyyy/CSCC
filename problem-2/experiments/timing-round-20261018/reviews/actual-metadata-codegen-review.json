@@ -1,0 +1,709 @@
+{
+  "schema": "p2_actual_metadata_codegen_independent_review_v1",
+  "review_pass": true,
+  "source_a_sha256": "d429c2634b07251ef19c70bd63a21531747ac7d10024f625937c112065b77acc",
+  "source_b_sha256": "a2f226d77021663a298d236d27b62daa9d34a225da2ec2258dbf76093b46343d",
+  "binary_sha256": "79787163d45ce9485c1bace708053de2de64041a1c35b283e0bd04b2c69a0ed9",
+  "pod_hostname": "cgrp-rd5juhy3-7655ddb6f5-pk2lt",
+  "identity": {
+    "build_receipt_sha256": "d20b1b60d6ebf57955990bb890cd971e82b68b995e6c1661d59a9dad6820fb8a",
+    "flags_sha256": "30746ebce9e25daa323f9e8a9e5770dfaf21e7326204258dea92e553cba5c5c6",
+    "compile_commands_sha256": "56ca38c7ff962d59cd9ffa1ac226ff98e75ca5585184eba9be5e3159937844d9",
+    "matched_timing_review_sha256": "4d920d88ece060484b1c18ac0994ea93a1a1b4e2e53c31e4c59de6b0c68db18a",
+    "all_extraction_commands_exit_zero": true,
+    "asm_notes_symbols_stdout_hashes_match_commands": true
+  },
+  "resources": {
+    "control": {
+      "group_segment_fixed_size": 0,
+      "max_flat_workgroup_size": 256,
+      "private_segment_fixed_size": 0,
+      "sgpr_count": 24,
+      "sgpr_spill_count": 0,
+      "vgpr_count": 22,
+      "vgpr_spill_count": 0,
+      "wavefront_size": 64
+    },
+    "candidate": {
+      "group_segment_fixed_size": 0,
+      "max_flat_workgroup_size": 256,
+      "private_segment_fixed_size": 0,
+      "sgpr_count": 24,
+      "sgpr_spill_count": 0,
+      "vgpr_count": 25,
+      "vgpr_spill_count": 0,
+      "wavefront_size": 64
+    }
+  },
+  "full_valid1_loops": {
+    "control": {
+      "full_valid1_steady_cycle": [
+        "0x2d04",
+        "0x2d90"
+      ],
+      "instruction_count": 30,
+      "opcode_counts": {
+        "s_load_dword": 2,
+        "s_waitcnt": 3,
+        "s_mul_hi_i32": 1,
+        "s_mul_i32": 1,
+        "s_lshl_b64": 1,
+        "s_add_u32": 3,
+        "s_addc_u32": 3,
+        "v_mov_b32_e32": 1,
+        "v_add_co_u32_e64": 1,
+        "v_addc_co_u32_e64": 1,
+        "global_load_dwordx4": 2,
+        "s_add_i32": 1,
+        "s_cmp_ge_i32": 1,
+        "v_fmac_f32_e32": 8,
+        "s_cbranch_scc0": 1
+      },
+      "instructions": [
+        {
+          "address": "0x2d04",
+          "opcode": "s_load_dword",
+          "asm_line": 616,
+          "text": "s_load_dword s0, s[16:17], 0x0                             // 000000002D04: C0020008 00000000"
+        },
+        {
+          "address": "0x2d0c",
+          "opcode": "s_waitcnt",
+          "asm_line": 617,
+          "text": "s_waitcnt lgkmcnt(0)                                       // 000000002D0C: BF8CC07F"
+        },
+        {
+          "address": "0x2d10",
+          "opcode": "s_mul_hi_i32",
+          "asm_line": 618,
+          "text": "s_mul_hi_i32 s1, s0, s6                                    // 000000002D10: 96810600"
+        },
+        {
+          "address": "0x2d14",
+          "opcode": "s_mul_i32",
+          "asm_line": 619,
+          "text": "s_mul_i32 s0, s0, s6                                       // 000000002D14: 92000600"
+        },
+        {
+          "address": "0x2d18",
+          "opcode": "s_lshl_b64",
+          "asm_line": 620,
+          "text": "s_lshl_b64 s[0:1], s[0:1], 2                               // 000000002D18: 8E808200"
+        },
+        {
+          "address": "0x2d1c",
+          "opcode": "s_add_u32",
+          "asm_line": 621,
+          "text": "s_add_u32 s0, s12, s0                                      // 000000002D1C: 8000000C"
+        },
+        {
+          "address": "0x2d20",
+          "opcode": "s_addc_u32",
+          "asm_line": 622,
+          "text": "s_addc_u32 s1, s13, s1                                     // 000000002D20: 8201010D"
+        },
+        {
+          "address": "0x2d24",
+          "opcode": "v_mov_b32_e32",
+          "asm_line": 623,
+          "text": "v_mov_b32_e32 v12, s1                                      // 000000002D24: 7E180201"
+        },
+        {
+          "address": "0x2d28",
+          "opcode": "v_add_co_u32_e64",
+          "asm_line": 624,
+          "text": "v_add_co_u32_e64 v20, s[0:1], s0, v10                      // 000000002D28: D1190014 00021400"
+        },
+        {
+          "address": "0x2d30",
+          "opcode": "v_addc_co_u32_e64",
+          "asm_line": 625,
+          "text": "v_addc_co_u32_e64 v21, s[0:1], v12, v11, s[0:1]            // 000000002D30: D11C0015 0002170C"
+        },
+        {
+          "address": "0x2d38",
+          "opcode": "global_load_dwordx4",
+          "asm_line": 626,
+          "text": "global_load_dwordx4 v[12:15], v[20:21], off offset:1024    // 000000002D38: DC5C8400 0C7F0014"
+        },
+        {
+          "address": "0x2d40",
+          "opcode": "global_load_dwordx4",
+          "asm_line": 627,
+          "text": "global_load_dwordx4 v[16:19], v[20:21], off                // 000000002D40: DC5C8000 107F0014"
+        },
+        {
+          "address": "0x2d48",
+          "opcode": "s_load_dword",
+          "asm_line": 628,
+          "text": "s_load_dword s0, s[14:15], 0x0                             // 000000002D48: C0020007 00000000"
+        },
+        {
+          "address": "0x2d50",
+          "opcode": "s_add_i32",
+          "asm_line": 629,
+          "text": "s_add_i32 s10, s10, 1                                      // 000000002D50: 810A810A"
+        },
+        {
+          "address": "0x2d54",
+          "opcode": "s_add_u32",
+          "asm_line": 630,
+          "text": "s_add_u32 s16, s16, 4                                      // 000000002D54: 80108410"
+        },
+        {
+          "address": "0x2d58",
+          "opcode": "s_addc_u32",
+          "asm_line": 631,
+          "text": "s_addc_u32 s17, s17, 0                                     // 000000002D58: 82118011"
+        },
+        {
+          "address": "0x2d5c",
+          "opcode": "s_add_u32",
+          "asm_line": 632,
+          "text": "s_add_u32 s14, s14, 4                                      // 000000002D5C: 800E840E"
+        },
+        {
+          "address": "0x2d60",
+          "opcode": "s_addc_u32",
+          "asm_line": 633,
+          "text": "s_addc_u32 s15, s15, 0                                     // 000000002D60: 820F800F"
+        },
+        {
+          "address": "0x2d64",
+          "opcode": "s_cmp_ge_i32",
+          "asm_line": 634,
+          "text": "s_cmp_ge_i32 s10, s11                                      // 000000002D64: BF030B0A"
+        },
+        {
+          "address": "0x2d68",
+          "opcode": "s_waitcnt",
+          "asm_line": 635,
+          "text": "s_waitcnt vmcnt(1) lgkmcnt(0)                              // 000000002D68: BF8C0071"
+        },
+        {
+          "address": "0x2d6c",
+          "opcode": "v_fmac_f32_e32",
+          "asm_line": 636,
+          "text": "v_fmac_f32_e32 v4, s0, v12                                 // 000000002D6C: 76081800"
+        },
+        {
+          "address": "0x2d70",
+          "opcode": "v_fmac_f32_e32",
+          "asm_line": 637,
+          "text": "v_fmac_f32_e32 v5, s0, v13                                 // 000000002D70: 760A1A00"
+        },
+        {
+          "address": "0x2d74",
+          "opcode": "v_fmac_f32_e32",
+          "asm_line": 638,
+          "text": "v_fmac_f32_e32 v6, s0, v14                                 // 000000002D74: 760C1C00"
+        },
+        {
+          "address": "0x2d78",
+          "opcode": "v_fmac_f32_e32",
+          "asm_line": 639,
+          "text": "v_fmac_f32_e32 v7, s0, v15                                 // 000000002D78: 760E1E00"
+        },
+        {
+          "address": "0x2d7c",
+          "opcode": "s_waitcnt",
+          "asm_line": 640,
+          "text": "s_waitcnt vmcnt(0)                                         // 000000002D7C: BF8C0F70"
+        },
+        {
+          "address": "0x2d80",
+          "opcode": "v_fmac_f32_e32",
+          "asm_line": 641,
+          "text": "v_fmac_f32_e32 v0, s0, v16                                 // 000000002D80: 76002000"
+        },
+        {
+          "address": "0x2d84",
+          "opcode": "v_fmac_f32_e32",
+          "asm_line": 642,
+          "text": "v_fmac_f32_e32 v1, s0, v17                                 // 000000002D84: 76022200"
+        },
+        {
+          "address": "0x2d88",
+          "opcode": "v_fmac_f32_e32",
+          "asm_line": 643,
+          "text": "v_fmac_f32_e32 v2, s0, v18                                 // 000000002D88: 76042400"
+        },
+        {
+          "address": "0x2d8c",
+          "opcode": "v_fmac_f32_e32",
+          "asm_line": 644,
+          "text": "v_fmac_f32_e32 v3, s0, v19                                 // 000000002D8C: 76062600"
+        },
+        {
+          "address": "0x2d90",
+          "opcode": "s_cbranch_scc0",
+          "asm_line": 645,
+          "text": "s_cbranch_scc0 65500                                       // 000000002D90: BF84FFDC <_ZN14diag_variant_a12_GLOBAL__N_123csr_wave64_scalar_dual4EiiPKiS2_PKfS4_Pf+0x204>"
+        }
+      ]
+    },
+    "candidate": {
+      "full_valid1_steady_cycle": [
+        "0x2c4c",
+        "0x2d34"
+      ],
+      "instruction_count": 47,
+      "opcode_counts": {
+        "s_or_b64": 1,
+        "s_load_dword": 2,
+        "s_add_u32": 3,
+        "s_addc_u32": 3,
+        "s_waitcnt": 3,
+        "v_fma_f32": 8,
+        "s_add_i32": 1,
+        "v_mov_b32_e32": 13,
+        "s_mov_b32": 1,
+        "s_mul_hi_i32": 1,
+        "s_cmp_lt_i32": 1,
+        "s_mul_i32": 1,
+        "s_cbranch_scc1": 1,
+        "s_lshl_b64": 1,
+        "v_add_co_u32_e32": 1,
+        "v_addc_co_u32_e32": 1,
+        "global_load_dwordx4": 2,
+        "s_and_saveexec_b64": 1,
+        "s_cbranch_execz": 1,
+        "s_branch": 1
+      },
+      "instructions": [
+        {
+          "address": "0x2c4c",
+          "opcode": "s_or_b64",
+          "asm_line": 576,
+          "text": "s_or_b64 exec, exec, s[16:17]                              // 000000002C4C: 87FE107E"
+        },
+        {
+          "address": "0x2c50",
+          "opcode": "s_load_dword",
+          "asm_line": 577,
+          "text": "s_load_dword s19, s[12:13], 0x0                            // 000000002C50: C00204C6 00000000"
+        },
+        {
+          "address": "0x2c58",
+          "opcode": "s_load_dword",
+          "asm_line": 578,
+          "text": "s_load_dword s18, s[4:5], 0x0                              // 000000002C58: C0020482 00000000"
+        },
+        {
+          "address": "0x2c60",
+          "opcode": "s_add_u32",
+          "asm_line": 579,
+          "text": "s_add_u32 s4, s4, 4                                        // 000000002C60: 80048404"
+        },
+        {
+          "address": "0x2c64",
+          "opcode": "s_addc_u32",
+          "asm_line": 580,
+          "text": "s_addc_u32 s5, s5, 0                                       // 000000002C64: 82058005"
+        },
+        {
+          "address": "0x2c68",
+          "opcode": "s_add_u32",
+          "asm_line": 581,
+          "text": "s_add_u32 s12, s12, 4                                      // 000000002C68: 800C840C"
+        },
+        {
+          "address": "0x2c6c",
+          "opcode": "s_waitcnt",
+          "asm_line": 582,
+          "text": "s_waitcnt vmcnt(0)                                         // 000000002C6C: BF8C0F70"
+        },
+        {
+          "address": "0x2c70",
+          "opcode": "v_fma_f32",
+          "asm_line": 583,
+          "text": "v_fma_f32 v17, s3, v8, v4                                  // 000000002C70: D1CB0011 04121003"
+        },
+        {
+          "address": "0x2c78",
+          "opcode": "v_fma_f32",
+          "asm_line": 584,
+          "text": "v_fma_f32 v16, s3, v9, v5                                  // 000000002C78: D1CB0010 04161203"
+        },
+        {
+          "address": "0x2c80",
+          "opcode": "v_fma_f32",
+          "asm_line": 585,
+          "text": "v_fma_f32 v9, s3, v10, v6                                  // 000000002C80: D1CB0009 041A1403"
+        },
+        {
+          "address": "0x2c88",
+          "opcode": "v_fma_f32",
+          "asm_line": 586,
+          "text": "v_fma_f32 v8, s3, v11, v7                                  // 000000002C88: D1CB0008 041E1603"
+        },
+        {
+          "address": "0x2c90",
+          "opcode": "s_addc_u32",
+          "asm_line": 587,
+          "text": "s_addc_u32 s13, s13, 0                                     // 000000002C90: 820D800D"
+        },
+        {
+          "address": "0x2c94",
+          "opcode": "s_add_i32",
+          "asm_line": 588,
+          "text": "s_add_i32 s7, s7, -1                                       // 000000002C94: 8107C107"
+        },
+        {
+          "address": "0x2c98",
+          "opcode": "v_mov_b32_e32",
+          "asm_line": 589,
+          "text": "v_mov_b32_e32 v4, v17                                      // 000000002C98: 7E080311"
+        },
+        {
+          "address": "0x2c9c",
+          "opcode": "v_mov_b32_e32",
+          "asm_line": 590,
+          "text": "v_mov_b32_e32 v5, v16                                      // 000000002C9C: 7E0A0310"
+        },
+        {
+          "address": "0x2ca0",
+          "opcode": "v_mov_b32_e32",
+          "asm_line": 591,
+          "text": "v_mov_b32_e32 v6, v9                                       // 000000002CA0: 7E0C0309"
+        },
+        {
+          "address": "0x2ca4",
+          "opcode": "v_mov_b32_e32",
+          "asm_line": 592,
+          "text": "v_mov_b32_e32 v7, v8                                       // 000000002CA4: 7E0E0308"
+        },
+        {
+          "address": "0x2ca8",
+          "opcode": "v_mov_b32_e32",
+          "asm_line": 593,
+          "text": "v_mov_b32_e32 v0, v21                                      // 000000002CA8: 7E000315"
+        },
+        {
+          "address": "0x2cac",
+          "opcode": "v_mov_b32_e32",
+          "asm_line": 594,
+          "text": "v_mov_b32_e32 v1, v20                                      // 000000002CAC: 7E020314"
+        },
+        {
+          "address": "0x2cb0",
+          "opcode": "v_mov_b32_e32",
+          "asm_line": 595,
+          "text": "v_mov_b32_e32 v2, v19                                      // 000000002CB0: 7E040313"
+        },
+        {
+          "address": "0x2cb4",
+          "opcode": "v_mov_b32_e32",
+          "asm_line": 596,
+          "text": "v_mov_b32_e32 v3, v18                                      // 000000002CB4: 7E060312"
+        },
+        {
+          "address": "0x2cb8",
+          "opcode": "s_waitcnt",
+          "asm_line": 597,
+          "text": "s_waitcnt lgkmcnt(0)                                       // 000000002CB8: BF8CC07F"
+        },
+        {
+          "address": "0x2cbc",
+          "opcode": "s_mov_b32",
+          "asm_line": 598,
+          "text": "s_mov_b32 s3, s19                                          // 000000002CBC: BE830013"
+        },
+        {
+          "address": "0x2cc0",
+          "opcode": "s_mul_hi_i32",
+          "asm_line": 599,
+          "text": "s_mul_hi_i32 s15, s18, s6                                  // 000000002CC0: 968F0612"
+        },
+        {
+          "address": "0x2cc4",
+          "opcode": "s_cmp_lt_i32",
+          "asm_line": 600,
+          "text": "s_cmp_lt_i32 s7, 2                                         // 000000002CC4: BF048207"
+        },
+        {
+          "address": "0x2cc8",
+          "opcode": "s_mul_i32",
+          "asm_line": 601,
+          "text": "s_mul_i32 s14, s18, s6                                     // 000000002CC8: 920E0612"
+        },
+        {
+          "address": "0x2ccc",
+          "opcode": "s_cbranch_scc1",
+          "asm_line": 602,
+          "text": "s_cbranch_scc1 26                                          // 000000002CCC: BF85001A <_ZN14diag_variant_b12_GLOBAL__N_123csr_wave64_scalar_dual4EiiPKiS2_PKfS4_Pf+0x238>"
+        },
+        {
+          "address": "0x2cd0",
+          "opcode": "s_lshl_b64",
+          "asm_line": 603,
+          "text": "s_lshl_b64 s[16:17], s[14:15], 2                           // 000000002CD0: 8E90820E"
+        },
+        {
+          "address": "0x2cd4",
+          "opcode": "s_add_u32",
+          "asm_line": 604,
+          "text": "s_add_u32 s16, s10, s16                                    // 000000002CD4: 8010100A"
+        },
+        {
+          "address": "0x2cd8",
+          "opcode": "s_addc_u32",
+          "asm_line": 605,
+          "text": "s_addc_u32 s17, s11, s17                                   // 000000002CD8: 8211110B"
+        },
+        {
+          "address": "0x2cdc",
+          "opcode": "v_mov_b32_e32",
+          "asm_line": 606,
+          "text": "v_mov_b32_e32 v8, s17                                      // 000000002CDC: 7E100211"
+        },
+        {
+          "address": "0x2ce0",
+          "opcode": "v_add_co_u32_e32",
+          "asm_line": 607,
+          "text": "v_add_co_u32_e32 v16, vcc, s16, v14                        // 000000002CE0: 32201C10"
+        },
+        {
+          "address": "0x2ce4",
+          "opcode": "v_addc_co_u32_e32",
+          "asm_line": 608,
+          "text": "v_addc_co_u32_e32 v17, vcc, v8, v15, vcc                   // 000000002CE4: 38221F08"
+        },
+        {
+          "address": "0x2ce8",
+          "opcode": "global_load_dwordx4",
+          "asm_line": 609,
+          "text": "global_load_dwordx4 v[8:11], v[16:17], off                 // 000000002CE8: DC5C8000 087F0010"
+        },
+        {
+          "address": "0x2cf0",
+          "opcode": "v_mov_b32_e32",
+          "asm_line": 610,
+          "text": "v_mov_b32_e32 v18, v3                                      // 000000002CF0: 7E240303"
+        },
+        {
+          "address": "0x2cf4",
+          "opcode": "v_mov_b32_e32",
+          "asm_line": 611,
+          "text": "v_mov_b32_e32 v19, v2                                      // 000000002CF4: 7E260302"
+        },
+        {
+          "address": "0x2cf8",
+          "opcode": "v_mov_b32_e32",
+          "asm_line": 612,
+          "text": "v_mov_b32_e32 v20, v1                                      // 000000002CF8: 7E280301"
+        },
+        {
+          "address": "0x2cfc",
+          "opcode": "v_mov_b32_e32",
+          "asm_line": 613,
+          "text": "v_mov_b32_e32 v21, v0                                      // 000000002CFC: 7E2A0300"
+        },
+        {
+          "address": "0x2d00",
+          "opcode": "s_and_saveexec_b64",
+          "asm_line": 614,
+          "text": "s_and_saveexec_b64 s[16:17], s[0:1]                        // 000000002D00: BE902000"
+        },
+        {
+          "address": "0x2d04",
+          "opcode": "s_cbranch_execz",
+          "asm_line": 615,
+          "text": "s_cbranch_execz 65489                                      // 000000002D04: BF88FFD1 <_ZN14diag_variant_b12_GLOBAL__N_123csr_wave64_scalar_dual4EiiPKiS2_PKfS4_Pf+0x14c>"
+        },
+        {
+          "address": "0x2d08",
+          "opcode": "global_load_dwordx4",
+          "asm_line": 616,
+          "text": "global_load_dwordx4 v[21:24], v[16:17], off offset:1024    // 000000002D08: DC5C8400 157F0010"
+        },
+        {
+          "address": "0x2d10",
+          "opcode": "s_waitcnt",
+          "asm_line": 617,
+          "text": "s_waitcnt vmcnt(0)                                         // 000000002D10: BF8C0F70"
+        },
+        {
+          "address": "0x2d14",
+          "opcode": "v_fma_f32",
+          "asm_line": 618,
+          "text": "v_fma_f32 v21, s3, v21, v0                                 // 000000002D14: D1CB0015 04022A03"
+        },
+        {
+          "address": "0x2d1c",
+          "opcode": "v_fma_f32",
+          "asm_line": 619,
+          "text": "v_fma_f32 v20, s3, v22, v1                                 // 000000002D1C: D1CB0014 04062C03"
+        },
+        {
+          "address": "0x2d24",
+          "opcode": "v_fma_f32",
+          "asm_line": 620,
+          "text": "v_fma_f32 v19, s3, v23, v2                                 // 000000002D24: D1CB0013 040A2E03"
+        },
+        {
+          "address": "0x2d2c",
+          "opcode": "v_fma_f32",
+          "asm_line": 621,
+          "text": "v_fma_f32 v18, s3, v24, v3                                 // 000000002D2C: D1CB0012 040E3003"
+        },
+        {
+          "address": "0x2d34",
+          "opcode": "s_branch",
+          "asm_line": 622,
+          "text": "s_branch 65477                                             // 000000002D34: BF82FFC5 <_ZN14diag_variant_b12_GLOBAL__N_123csr_wave64_scalar_dual4EiiPKiS2_PKfS4_Pf+0x14c>"
+        }
+      ]
+    }
+  },
+  "observations": [
+    "Both control and candidate use scalar CSR loads and scalar FMA weights; no new CSR VMEM load is present in the reviewed steady loops.",
+    "Control full-valid1 loop is unswitched: 0x2d04..0x2d90 executes 30 instructions per CSR item with no per-item EXEC mask/branch.",
+    "Candidate full-valid1 cycle is 0x2c4c..0x2d34, 47 instructions per nonterminal CSR item, including per-item EXEC mask/branch and 13 v_mov versus control 1.",
+    "Candidate full-valid1 current B loads 0x2ce8 and 0x2d08 are followed by vmcnt(0) at 0x2d10 and upper FMA 0x2d14..0x2d2c before next metadata s_load 0x2c50/0x2c58 is reached via the backedge.",
+    "Candidate next SMEM overlaps only lower current FMAs 0x2c70..0x2c88 in this full path; lgkm wait 0x2cb8 then next column multiply 0x2cc0/0x2cc8 supplies the next B address.",
+    "Candidate valid1=false instead branches from 0x2d04 directly to 0x2c4c, so next SMEM can overlap its one pending B load before vmcnt 0x2c6c; do not generalize the full-path ordering to every tail.",
+    "Candidate carries scalar metadata, yet failed full-path loop unswitch and phi/copy costs are concrete codegen changes; they are a plausible explanation for slower measurements, not a uniquely proven bottleneck.",
+    "VGPR 22 to 25, SGPR remains 24, both private/LDS/spills 0; no measured occupancy or residency reduction is claimed."
+  ],
+  "timing_evidence": [
+    {
+      "mode": "natural",
+      "file": "extreme_2048x2048x512_d1pct.bin",
+      "median_a_over_b": 0.9771843704912985,
+      "slower_rounds": 6,
+      "round_ratios": [
+        0.9804286446747535,
+        0.9785095243899641,
+        0.973669317243826,
+        0.9770941132388443,
+        0.9772746277437526,
+        0.9739326711078548
+      ]
+    },
+    {
+      "mode": "natural",
+      "file": "uniform_2048x2048x512_d10.bin",
+      "median_a_over_b": 0.9825619977263279,
+      "slower_rounds": 6,
+      "round_ratios": [
+        0.9834755831108081,
+        0.9826395876094111,
+        0.9824844078432448,
+        0.9824204925796503,
+        0.9827206731143432,
+        0.9821232602813406
+      ]
+    },
+    {
+      "mode": "queued",
+      "file": "extreme_2048x2048x512_d1pct.bin",
+      "median_a_over_b": 0.9767734012100091,
+      "slower_rounds": 6,
+      "round_ratios": [
+        0.9762754030254307,
+        0.9766437864067327,
+        0.9760657805687196,
+        0.9775707942678038,
+        0.9769030160132854,
+        0.9784566394808905
+      ]
+    },
+    {
+      "mode": "queued",
+      "file": "uniform_2048x2048x512_d10.bin",
+      "median_a_over_b": 0.9826304561062404,
+      "slower_rounds": 6,
+      "round_ratios": [
+        0.981972976850768,
+        0.9841077061087165,
+        0.9822810467178517,
+        0.9828548298082557,
+        0.983100921064031,
+        0.9824060824042252
+      ]
+    }
+  ],
+  "decision": "Keep a2f226 rejected; ISA does not override all four slower N512 case/mode groups.",
+  "single_next_revision": {
+    "change": "Explicitly unswitch valid1 outside the carry loop into full and tail implementations; retain prefetch depth one and exact per-output p order.",
+    "rationale": "Directly removes per-item EXEC and accumulator phi-copy opportunities identified in the actual compiled loop.",
+    "do_not_combine": [
+      "deeper B prefetch",
+      "different row/tile geometry",
+      "FP64/reduction changes",
+      "changed acceptance thresholds"
+    ],
+    "required_codegen_checks": [
+      "no per-item valid1 EXEC/branch in full steady loop",
+      "verify new current/next SMEM/VMEM schedule rather than assume source order",
+      "recount exact full/tail cycle instructions and accumulator copies",
+      "inspect actual paired ELF resources then final standalone ELF if ever promoted"
+    ],
+    "required_validation": "New source identity, real correctness, independent paired diagnosis; no inherited speedup or promotion claim."
+  },
+  "limits": [
+    "Actual namespace-wrapped paired diagnostic ELF, not a final independent submission ELF.",
+    "Instruction count is path-specific static analysis, not dynamic instruction counters or a latency prediction.",
+    "Exact root cause is unproven without hardware profiling; delays, cache, clocks and compiler scheduling may all contribute.",
+    "No existing frozen scores, formal source or original artifacts changed."
+  ],
+  "evidence": [
+    {
+      "path": "logs/20261018T051531Z-448214dc-actual-ab-codegen/artifacts/build-receipt.json",
+      "sha256": "d20b1b60d6ebf57955990bb890cd971e82b68b995e6c1661d59a9dad6820fb8a"
+    },
+    {
+      "path": "logs/20261018T051531Z-448214dc-actual-ab-codegen/artifacts/commands.json",
+      "sha256": "e1e4148b4b827eeeb6a7ec29c91344c1e3f5dffb5c936e37ff725691688efd13"
+    },
+    {
+      "path": "logs/20261018T051531Z-448214dc-actual-ab-codegen/artifacts/compile_commands.json",
+      "sha256": "56ca38c7ff962d59cd9ffa1ac226ff98e75ca5585184eba9be5e3159937844d9"
+    },
+    {
+      "path": "logs/20261018T051531Z-448214dc-actual-ab-codegen/artifacts/extraction-receipt.json",
+      "sha256": "43c26901d49807dec48efe6d3e9f807948f42d76993c8b075f1599da8b59eb56"
+    },
+    {
+      "path": "logs/20261018T051531Z-448214dc-actual-ab-codegen/artifacts/flags-00.make",
+      "sha256": "30746ebce9e25daa323f9e8a9e5770dfaf21e7326204258dea92e553cba5c5c6"
+    },
+    {
+      "path": "logs/20261018T051531Z-448214dc-actual-ab-codegen/artifacts/gfx906-00-01.asm",
+      "sha256": "e127740036e5c97619d46674da9b4f6e9e1e51d319ff529a55e06bfa952ea805"
+    },
+    {
+      "path": "logs/20261018T051531Z-448214dc-actual-ab-codegen/artifacts/gfx906-00-01.notes",
+      "sha256": "edceaf67375833ecb3dc870e60972aee4d8b30bf0edb43b7eaeaf8b0a1e49a21"
+    },
+    {
+      "path": "logs/20261018T051531Z-448214dc-actual-ab-codegen/artifacts/gfx906-00-01.symbols",
+      "sha256": "9dc7b478576ffaf509f39cfdfa1514ad5e34bb780e5a122bd1691ed4e37feeda"
+    },
+    {
+      "path": "logs/20261018T051531Z-448214dc-actual-ab-codegen/artifacts/gfx906-01-01.asm",
+      "sha256": "72ddd763b053548ef5f3452491a4d2035abbd22b67a8b66c3588b99167d44bea"
+    },
+    {
+      "path": "logs/20261018T051531Z-448214dc-actual-ab-codegen/artifacts/gfx906-01-01.notes",
+      "sha256": "4318f782c46695333ed6013c3c7d387e4774b770c87fda57135ff06b924894fa"
+    },
+    {
+      "path": "logs/20261018T051531Z-448214dc-actual-ab-codegen/artifacts/gfx906-01-01.symbols",
+      "sha256": "ce3370d7918b88ab779339d2e4785652319d614fbdbaabcaacdccb547d14591b"
+    },
+    {
+      "path": "logs/20261018T051531Z-448214dc-actual-ab-codegen/artifacts/gfx906-02-01.asm",
+      "sha256": "69b4430b8091628c36d94c2b14aa3098c935087bbf8ea92ac27e820727626d44"
+    },
+    {
+      "path": "logs/20261018T051531Z-448214dc-actual-ab-codegen/artifacts/gfx906-02-01.notes",
+      "sha256": "4c429157e13b63c36b5f855ba2eee6ba755a73cff16a9f57e4781142424e8e9d"
+    },
+    {
+      "path": "logs/20261018T051531Z-448214dc-actual-ab-codegen/artifacts/gfx906-02-01.symbols",
+      "sha256": "88d10acb56cbbf82ec9ba0281a4a3a8d4cf98dd96aef695ee550389259a1343f"
+    }
+  ]
+}
