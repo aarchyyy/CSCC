@@ -13,13 +13,13 @@
 ## 2. P2_20261022
 
 - 源码：`1_源代码/solution_template.hip = 2fe7a85…`。
-- 提交根：`README.md`、`1_源代码/`、`2_编译脚本/Makefile`、`3_技术报告/report.pdf`、`5_性能建模与系统设计/`；严格 1–5，无 supporting。
+- 提交根：`1_源代码/`、`2_编译脚本/Makefile`、`3_技术报告/report.pdf`、`4_复现说明/README.md`、`5_性能建模与系统设计/`；严格 1–5，无 supporting。
 - `report.pdf`：194,495 字节，`%PDF-`，4 页；含 6 项基准表、吞吐列、合计 10.392→1.529 ms / 6.80x。
 - 证据：`supporting/7_验证证据/official_18x3_summary.json`、`stage3_run.log`（111/56）、`midwidth_revalidation.md` + `midwidth_full_raw.json`、`self_check.log`。
 - 严格布局自检（DCU）：`cd 2_编译脚本 && make` 通过；`cd supporting && bash run_all.sh` → **18/18 PASS**、`ALL PUBLIC TESTS PASSED`、退出 0；基准 0.132/0.081/0.126/0.012/0.500/0.681 ms。
 - `SHA256SUMS`：35 文件 0 FAILED；提交根无 ELF、无 supporting。
-- 完整包 ZIP：`P2_20261022.zip`，SHA256 `e7576f4b7a7b507e8acd54360113a2c236682a62807d10840790435225a87abc`，根 `P2_20261022/`。
-- 提交包 ZIP：`P2_20261022_submission.zip`，SHA256 `0abac4ecbbdbcaf7f42f296305c16d3a08c625e8c5adfa8ea255ba55bf670428`，根 `README.md` + `1/2/3/5`，12 文件；ZIP 内源码 `2fe7a85…`。
+- 完整包 ZIP：`P2_20261022.zip`，SHA256 `64b376a78a873921ff8ee5a01d688b5fdd412975e861188c50c81679513c16a7`，根 `P2_20261022/`。
+- 提交包 ZIP：`P2_20261022_submission.zip`，SHA256 `e9afcb890713cb77424307e089094171a04fbf5b1a3042b0f20ac7299cd29476`，根 `1/2/3/4/5`（8 个文件 + 5 个目录）；ZIP 内源码 `2fe7a85…`。
 
 ## 3. 结论与边界
 

@@ -12,7 +12,6 @@
 
 ```text
 P2_20261022/
-├── README.md                       # 第 4 项：复现说明
 ├── 1_源代码/                       # 第 1 项
 │   ├── solution_template.hip       # 参赛主算子（2fe7a85）
 │   ├── ns_spmm.h
@@ -21,10 +20,14 @@ P2_20261022/
 │   └── Makefile
 ├── 3_技术报告/                     # 第 3 项
 │   └── report.pdf                  # 4 页，含基准结果
+├── 4_复现说明/                     # 第 4 项
+│   └── README.md
 └── 5_性能建模与系统设计/            # 第 5 项（可选）
     ├── 性能建模与系统设计_Task3.md
     └── stage3_validate.hip
 ```
+
+本文件位于 `4_复现说明/`，即模板第 4 项；提交 ZIP 根为 `1/2/3/4/5`，不另设根 README。
 
 `supporting/` 是外部复现/证据材料，不属于提交 ZIP：包含数据集、benchmark JSON、Stage3/midwidth 证据、`report.md`、历史 d429 报告、官方 `run_all`/`CMakeLists` 参考。
 
@@ -64,6 +67,8 @@ P2_20261022/
 - 结论：保留 midwidth 窗口；不是“全局最优/唯一可行”的证明，只是在已测面板上更稳的整包选择。
 
 ## 四、复现
+
+从包根执行：
 
 ```bash
 cd 2_编译脚本

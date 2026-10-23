@@ -22,15 +22,15 @@
 ├── P1_20261022.zip                 # 根 P1_20261022/，含 supporting
 ├── P1_20261022_submission.zip      # 根 submission/
 ├── P2_20261022/
-│   ├── README.md                   # 第 4 项：复现说明
 │   ├── 1_源代码/
 │   ├── 2_编译脚本/Makefile
 │   ├── 3_技术报告/report.pdf
+│   ├── 4_复现说明/README.md        # 第 4 项：复现说明
 │   ├── 5_性能建模与系统设计/
 │   ├── supporting/                 # 数据集/基准/证据/历史/参考脚本
 │   └── SHA256SUMS
 ├── P2_20261022.zip                 # 根 P2_20261022/，含 supporting
-├── P2_20261022_submission.zip      # 根 README + 1/2/3/5
+├── P2_20261022_submission.zip      # 根 1/2/3/4/5
 ├── SELF_VERIFY.md
 └── archive/                        # 旧 2610221800 版本
 ```
