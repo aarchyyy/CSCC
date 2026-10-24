@@ -1,0 +1,17 @@
+{
+  "command": [
+    "/opt/dtk/bin/hipcc",
+    "-O3",
+    "-shared",
+    "-fPIC",
+    "-fno-fast-math",
+    "-ffp-contract=off",
+    "--offload-arch=gfx906:sramecc+:xnack-",
+    "/root/private_data/p1-round3-20261024/candidate/rope_exact.hip",
+    "-o",
+    "/root/private_data/p1-round3-20261024/candidate/rope_exact.so"
+  ],
+  "source_sha256": "8a2d9c9e03063d91fb45eb128e053a09b4e4587d73ab1c14bb1b887c888de423",
+  "library_sha256": "e556465312f76c15082776e9ee7a6de8b73f9e8d9944ad0652293622c7f87fe5",
+  "arch": "gfx906:sramecc+:xnack-"
+}
