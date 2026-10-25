@@ -3,7 +3,7 @@
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-DATA_DIR="$(cd "$SCRIPT_DIR/../数据集" && pwd)"
+DATA_DIR="$(cd "$SCRIPT_DIR/5_评测数据集" && pwd)"
 BUILD_DIR="${BUILD_DIR:-$SCRIPT_DIR/build}"
 BENCH_ITERS="${BENCH_ITERS:-50}"
 

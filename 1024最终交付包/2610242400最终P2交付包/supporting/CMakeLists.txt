@@ -14,25 +14,27 @@ endif()
 
 find_package(HIP REQUIRED)
 
+set(SRC_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../1_源代码")
+
 # DTK 25.04 提供传统 hip_add_executable；标准 ROCm/CMake 环境可退回原生 HIP。
 if(COMMAND hip_add_executable)
     hip_add_executable(test_spmm
-        solution_template.hip
-        test_spmm.hip
+        ${SRC_DIR}/solution_template.hip
+        ${SRC_DIR}/test_spmm.hip
     )
 else()
     enable_language(HIP)
     set(CMAKE_HIP_STANDARD 17)
     set(CMAKE_HIP_STANDARD_REQUIRED ON)
     set_source_files_properties(
-        solution_template.hip
-        test_spmm.hip
+        ${SRC_DIR}/solution_template.hip
+        ${SRC_DIR}/test_spmm.hip
         PROPERTIES LANGUAGE HIP
     )
     add_executable(test_spmm
-        solution_template.hip
-        test_spmm.hip
+        ${SRC_DIR}/solution_template.hip
+        ${SRC_DIR}/test_spmm.hip
     )
 endif()
 
-target_include_directories(test_spmm PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
+target_include_directories(test_spmm PRIVATE ${SRC_DIR} ${CMAKE_CURRENT_SOURCE_DIR})
