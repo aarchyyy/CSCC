@@ -1,13 +1,16 @@
 {
-  "status": "BYTE_IDENTICAL_REGISTERED_TESTED_PRODUCTION",
-  "selected": "rope",
+  "variant": "round3-integrated-chunked-prefill-rope-exact-v3",
   "files": {
-    "candidate_support.py": "ef6f661dd107d72f28fbc3fe345acc8a154577026e50c019374e105519fbdf17",
-    "native_027.py": "027d859684cdba2de8f8987db06493953cae4fc1391c66162eb44879d0788369",
-    "rope_exact.build.json": "50863241dd8007c17af6e4797815aa7bce4c2b88a8f96a97de7aae94de6115d8",
-    "rope_exact.hip": "ff7f5df1fef059d1af8c783ecc38d8f9b061d6d4c7f722ea26fe06c0d3e2a8fd",
-    "rope_exact.py": "b457f8fd25da21a32b477b9e6965ff8e213676f3da6f08b2a6dc5170caad9f02",
-    "rope_exact.so": "1d7ca6c4d1cc91acc2c319a21c7bcdacf18c41963946af33d6cd49bef7ca4932",
-    "submission.py": "6921871189594600b66753d8d6c0704c182ff5c50c9374b191254cb8ff305a00"
-  }
+    "candidate_support.py": "142eb62d652bdba73b009166d9349bc151c2ee1ee1f51501d2f1efc00e99b14d",
+    "native_027.py": "0e47389d18afc428e1ea1c533640d6c7a1eee5886765353c77d2883252fa5223",
+    "rope_exact.build.json": "a441492fc7d5c782669156ddf0d659acced88e709227f245e947991585ff7d52",
+    "rope_exact.hip": "60ef6e2e38513a10f0f8c36507e88ba9a351a68d5fbd24c855d7d3b4c1d7f8fa",
+    "rope_exact.py": "187bf05a45bbb374cbd7376e81dde471e8228e8bf605a1319749594528845269",
+    "rope_exact.so": "480f9ff2c861e1770814c1ff810e692fda31e800345feb1c2c1e5ba3bd799a69",
+    "submission.py": "6921871189594600b66753d8d6c0704c182ff5c50c9374b191254cb8ff305a00",
+    "kernels/build.sh": "57e8c931f1f95b294cc1ca0f4e48d234ce506f7abec7ef2b73006a4c79df84ce",
+    "kernels/rope_exact.hip": "60ef6e2e38513a10f0f8c36507e88ba9a351a68d5fbd24c855d7d3b4c1d7f8fa"
+  },
+  "unchanged_entry_sha256": "6921871189594600b66753d8d6c0704c182ff5c50c9374b191254cb8ff305a00",
+  "note": "\u5bf9\u9f50 2026-10-29 \u8d5b\u9898\u7ec4\u300a\u7b2c\u4e00\u9898_2\u300b\u66f4\u65b0\uff1a\u77ed\u6587\u672c\uff08A/B \u96c6\uff09\u5168\u91cf\u652f\u6301 256-token \u9884\u7b97\u4e0b\u76f4\u63a5\u547d\u4e2d\u53cc\u8def\u5e38\u9a7b\u9759\u6001 HIP Graph\uff08PREFIX_GRAPH_CAPACITY=300\uff09\uff1b\u957f\u6587\u672c\uff088K~32K\uff09\u539f\u751f 1024-token \u5206\u5757\u9884\u586b\u5145\uff0c\u4e2d\u95f4\u5757\u8df3\u8fc7 lm_head \u6d88\u9664\u591a\u4f59 GEMM \u4e0e\u5f20\u91cf\u5206\u914d\uff0c\u65e0 padding \u8def\u5f84\u4e0b\u6d88\u9664 4D \u63a9\u7801\u5206\u914d\uff0c\u5355\u8bf7\u6c42\u540e\u5373\u65f6\u56de\u6536\u663e\u5b58\uff0c\u5f7b\u5e95\u6d88\u9664 16GB DCU \u663e\u5b58 OOM \u98ce\u9669\u5e76\u63d0\u5347\u957f\u6587\u672c\u541e\u5410\u3002"
 }

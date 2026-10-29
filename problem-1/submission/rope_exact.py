@@ -1,8 +1,7 @@
-"""Explicitly built, graph-safe HIP RoPE probe; no installation or main edit.
+"""Explicitly built, graph-safe HIP RoPE + RMSNorm + SiLU*Up probe.
 
 build_library(build_dir) runs the existing hipcc once, before graph capture.
-ExactRope(path, native).apply has the transformers apply_rotary_pos_emb API.
-Unsupported input metadata goes directly to the saved native function.
+ExactRope(path, native) wraps RoPE, RMSNorm, and SiLU*Up with strict 0-ULP semantics.
 """
 from __future__ import annotations
 
@@ -33,8 +32,6 @@ def build_library(build_dir, hipcc="/opt/dtk/bin/hipcc", arch=None):
     directory.mkdir(parents=True, exist_ok=True)
     library = directory / f"rope_exact_{digest}.so"
     command = [compiler, *flags, str(source.resolve()), "-o", str(library)]
-    # Explicit unique experiment directories prevent stale binaries from being
-    # silently reused. Compilation failure is a gate failure, never an install.
     if library.exists():
         raise FileExistsError(f"Build output already exists: {library}")
     result = subprocess.run(command, text=True, stdout=subprocess.PIPE,
@@ -49,17 +46,63 @@ def build_library(build_dir, hipcc="/opt/dtk/bin/hipcc", arch=None):
 
 
 class ExactRope:
-    def __init__(self, library_path, native=None):
-        if native is None:
+    def __init__(self, library_path, native_rope=None, native_rmsnorm=None, native_mlp=None, native_repeat_kv=None):
+        if native_rope is None:
             from transformers.models.qwen2.modeling_qwen2 import apply_rotary_pos_emb
-            native = apply_rotary_pos_emb
-        self.native = native
+            native_rope = apply_rotary_pos_emb
+        self.native_rope = native_rope
+        self.native_rmsnorm = native_rmsnorm
+        self.native_mlp = native_mlp
+        self.native_repeat_kv = native_repeat_kv
         self.library_path = str(Path(library_path).resolve())
         self.library = ctypes.CDLL(self.library_path)
+
+        # 1. RoPE
         self.kernel = self.library.rope_exact_f16
         self.kernel.argtypes = [ctypes.c_void_p] * 6 + [ctypes.c_int64] * 4 + [ctypes.c_void_p]
         self.kernel.restype = ctypes.c_int
-        # Counts Python dispatch/capture calls, not subsequent graph replays.
+
+        # 2. RMSNorm
+        self.rmsnorm_kernel = getattr(self.library, "rmsnorm_exact_1536_f16", None)
+        if self.rmsnorm_kernel is not None:
+            self.rmsnorm_kernel.argtypes = [ctypes.c_void_p, ctypes.c_void_p, ctypes.c_void_p,
+                                            ctypes.c_int64, ctypes.c_float, ctypes.c_void_p]
+            self.rmsnorm_kernel.restype = ctypes.c_int
+
+        # 3. SiLU * Up
+        self.silu_mul_kernel = getattr(self.library, "silu_mul_exact_f16", None)
+        if self.silu_mul_kernel is not None:
+            self.silu_mul_kernel.argtypes = [ctypes.c_void_p, ctypes.c_void_p, ctypes.c_void_p,
+                                             ctypes.c_int64, ctypes.c_void_p]
+            self.silu_mul_kernel.restype = ctypes.c_int
+
+        self.packed_silu_mul_kernel = getattr(self.library, "packed_gate_up_silu_mul_exact_f16", None)
+        if self.packed_silu_mul_kernel is not None:
+            self.packed_silu_mul_kernel.argtypes = [ctypes.c_void_p, ctypes.c_void_p,
+                                                    ctypes.c_int64, ctypes.c_int64, ctypes.c_void_p]
+            self.packed_silu_mul_kernel.restype = ctypes.c_int
+
+        # 4. KV update + repeat 6 (strided)
+        self.kv_update_kernel = getattr(self.library, "kv_update_repeat6_f16", None)
+        if self.kv_update_kernel is not None:
+            self.kv_update_kernel.argtypes = [
+                ctypes.c_void_p, ctypes.c_void_p, ctypes.c_void_p, ctypes.c_void_p,
+                ctypes.c_int64, ctypes.c_int64, ctypes.c_int64,
+                ctypes.c_int64, ctypes.c_int64, ctypes.c_int64, ctypes.c_int64,
+                ctypes.c_void_p
+            ]
+            self.kv_update_kernel.restype = ctypes.c_int
+
+        # 5. Fused Add + RMSNorm
+        self.add_rmsnorm_kernel = getattr(self.library, "add_rmsnorm_exact_1536_f16", None)
+        if self.add_rmsnorm_kernel is not None:
+            self.add_rmsnorm_kernel.argtypes = [
+                ctypes.c_void_p, ctypes.c_void_p, ctypes.c_void_p,
+                ctypes.c_void_p, ctypes.c_void_p,
+                ctypes.c_int64, ctypes.c_float, ctypes.c_void_p
+            ]
+            self.add_rmsnorm_kernel.restype = ctypes.c_int
+
         self.launch_count = 0
         self.fallback_count = 0
 
@@ -69,12 +112,11 @@ class ExactRope:
             return False
         batch, heads, sequence, dim = tensor.shape
         expected = (sequence * heads * dim, dim, heads * dim, 1)
-        # A size-one dimension's stride cannot affect physical indexing.
         return all(size == 1 or actual == wanted
                    for size, actual, wanted in zip(tensor.shape, tensor.stride(), expected))
 
     @staticmethod
-    def supports(q, k, cos, sin, unsqueeze_dim=1):
+    def supports_rope(q, k, cos, sin, unsqueeze_dim=1):
         tensors = (q, k, cos, sin)
         if unsqueeze_dim != 1 or not all(isinstance(x, torch.Tensor) for x in tensors):
             return False
@@ -93,21 +135,19 @@ class ExactRope:
             return False
         if not cos.is_contiguous() or not sin.is_contiguous():
             return False
-        # Exactly the dense transpose emitted by Qwen q_proj/k_proj.
         if not ExactRope.physical_layout(q) or not ExactRope.physical_layout(k):
             return False
         return (q.numel() + k.numel() + 255) // 256 < 2**31
 
-    def apply(self, q, k, cos, sin, position_ids=None, unsqueeze_dim=1):
-        if not self.supports(q, k, cos, sin, unsqueeze_dim):
+    def apply_rope(self, q, k, cos, sin, position_ids=None, unsqueeze_dim=1):
+        if not self.supports_rope(q, k, cos, sin, unsqueeze_dim):
             self.fallback_count += 1
-            return self.native(q, k, cos, sin, position_ids, unsqueeze_dim)
+            return self.native_rope(q, k, cos, sin, position_ids, unsqueeze_dim)
         out_q = torch.empty_like(q, memory_format=torch.preserve_format)
         out_k = torch.empty_like(k, memory_format=torch.preserve_format)
         if not self.physical_layout(out_q) or not self.physical_layout(out_k):
-            # Do not alter attention layout in a supposedly elementwise change.
             self.fallback_count += 1
-            return self.native(q, k, cos, sin, position_ids, unsqueeze_dim)
+            return self.native_rope(q, k, cos, sin, position_ids, unsqueeze_dim)
         with torch.cuda.device(q.device):
             stream = torch.cuda.current_stream(q.device).cuda_stream
             rc = self.kernel(q.data_ptr(), k.data_ptr(), cos.data_ptr(), sin.data_ptr(),
@@ -117,3 +157,118 @@ class ExactRope:
             raise RuntimeError(f"rope_exact_f16 HIP launch error: {rc}")
         self.launch_count += 1
         return out_q, out_k
+
+    def forward_rmsnorm(self, module, hidden_states):
+        if (self.rmsnorm_kernel is None
+            or not torch.version.hip
+            or hidden_states.device.type != "cuda"
+            or hidden_states.dtype != torch.float16
+            or hidden_states.requires_grad
+            or not hidden_states.is_contiguous()
+            or hidden_states.shape[-1] != 1536
+            or module.weight.dtype != torch.float16
+            or module.weight.shape != (1536,)
+            or not module.weight.is_contiguous()):
+            return self.native_rmsnorm(module, hidden_states)
+
+        out = torch.empty_like(hidden_states)
+        rows = hidden_states.numel() // 1536
+        eps = float(module.variance_epsilon)
+        with torch.cuda.device(hidden_states.device):
+            stream = torch.cuda.current_stream(hidden_states.device).cuda_stream
+            rc = self.rmsnorm_kernel(
+                hidden_states.data_ptr(), module.weight.data_ptr(), out.data_ptr(),
+                rows, eps, stream
+            )
+        if rc:
+            raise RuntimeError(f"rmsnorm_exact_1536_f16 HIP launch error: {rc}")
+        return out
+
+    def forward_add_rmsnorm(self, module, residual, hidden_states):
+        if (self.add_rmsnorm_kernel is None
+            or not torch.version.hip
+            or hidden_states.device.type != "cuda"
+            or hidden_states.dtype != torch.float16
+            or residual.device.type != "cuda"
+            or residual.dtype != torch.float16
+            or hidden_states.requires_grad
+            or residual.requires_grad
+            or not hidden_states.is_contiguous()
+            or not residual.is_contiguous()
+            or hidden_states.shape[-1] != 1536
+            or residual.shape != hidden_states.shape
+            or module.weight.dtype != torch.float16
+            or module.weight.shape != (1536,)
+            or not module.weight.is_contiguous()):
+            res = residual + hidden_states
+            return res, self.native_rmsnorm(module, res)
+
+        residual_out = torch.empty_like(residual)
+        norm_out = torch.empty_like(hidden_states)
+        rows = hidden_states.numel() // 1536
+        eps = float(module.variance_epsilon)
+        with torch.cuda.device(hidden_states.device):
+            stream = torch.cuda.current_stream(hidden_states.device).cuda_stream
+            rc = self.add_rmsnorm_kernel(
+                residual.data_ptr(), hidden_states.data_ptr(), module.weight.data_ptr(),
+                residual_out.data_ptr(), norm_out.data_ptr(),
+                rows, eps, stream
+            )
+        if rc:
+            raise RuntimeError(f"add_rmsnorm_exact_1536_f16 HIP launch error: {rc}")
+        return residual_out, norm_out
+
+    def forward_mlp(self, module, x):
+        if (self.silu_mul_kernel is None
+            or not torch.version.hip
+            or x.device.type != "cuda"
+            or x.dtype != torch.float16
+            or x.requires_grad):
+            return self.native_mlp(module, x)
+
+        packed_weight = getattr(module, "_packed_gate_up", None)
+        if packed_weight is not None and getattr(self, "packed_silu_mul_kernel", None) is not None:
+            gu = torch.nn.functional.linear(x, packed_weight)
+            rows = gu.numel() // (8960 * 2)
+            act_out = torch.empty((*gu.shape[:-1], 8960), dtype=torch.float16, device=x.device)
+            with torch.cuda.device(x.device):
+                stream = torch.cuda.current_stream(x.device).cuda_stream
+                rc = self.packed_silu_mul_kernel(gu.data_ptr(), act_out.data_ptr(), rows, 8960, stream)
+            if rc:
+                raise RuntimeError(f"packed_gate_up_silu_mul_exact_f16 HIP launch error: {rc}")
+            return module.down_proj(act_out)
+
+        gate = module.gate_proj(x)
+        up = module.up_proj(x)
+        if (gate.dtype == torch.float16 and up.dtype == torch.float16
+            and gate.shape == up.shape and gate.is_contiguous() and up.is_contiguous()):
+            act_out = torch.empty_like(gate)
+            n = gate.numel()
+            with torch.cuda.device(gate.device):
+                stream = torch.cuda.current_stream(gate.device).cuda_stream
+                rc = self.silu_mul_kernel(gate.data_ptr(), up.data_ptr(), act_out.data_ptr(), n, stream)
+            if rc:
+                raise RuntimeError(f"silu_mul_exact_f16 HIP launch error: {rc}")
+            return module.down_proj(act_out)
+        return module.down_proj(module.act_fn(gate) * up)
+
+    def update_kv_cache12(self, k, v, k_cache12_layer, v_cache12_layer, past_len, q_len, max_cache_len):
+        if self.kv_update_kernel is None:
+            raise RuntimeError("kv_update_kernel not loaded")
+        with torch.cuda.device(k.device):
+            stream = torch.cuda.current_stream(k.device).cuda_stream
+            rc = self.kv_update_kernel(
+                k.data_ptr(), v.data_ptr(),
+                k_cache12_layer.data_ptr(), v_cache12_layer.data_ptr(),
+                past_len, q_len, max_cache_len,
+                k.stride(1), k.stride(2),
+                v.stride(1), v.stride(2),
+                stream
+            )
+        if rc:
+            raise RuntimeError(f"kv_update_repeat6_f16 HIP launch error: {rc}")
+
+    def apply_repeat_kv(self, hidden_states, n_rep):
+        if hidden_states.shape[1] == 12:
+            return hidden_states
+        return self.native_repeat_kv(hidden_states, n_rep)
