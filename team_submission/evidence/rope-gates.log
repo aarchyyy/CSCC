@@ -1,0 +1,49 @@
+NATIVE_027_SHA: 57bf32af8b98cbf933d5f8e863dfe4e83c638052aab98d93ec2643f61cc43b96
+FROZEN_SHA_MATCHED_OK
+LOCK_ACQUIRED 2026-10-24T14:17:39Z
+=== [2/5] Setup Isolated Candidate and Control Packages ===
+=== Building candidate RoPE HIP library ===
+Compiling /root/private_data/p1-round3-20261024/candidate/rope_exact.hip -> /root/private_data/p1-round3-20261024/candidate/rope_exact.so ...
+Built /root/private_data/p1-round3-20261024/candidate/rope_exact.so (SHA: e556465312f76c15082776e9ee7a6de8b73f9e8d9944ad0652293622c7f87fe5) successfully.
+=== [3/5] DCU 44-Gate Test on Candidate (Zero-Copy KV View + Fast-RoPE) ===
+NATIVE_027_SHA: 57bf32af8b98cbf933d5f8e863dfe4e83c638052aab98d93ec2643f61cc43b96
+FROZEN_SHA_MATCHED_OK
+LOCK_ACQUIRED 2026-10-24T14:18:55Z
+=== [2/5] Setup Isolated Candidate and Control Packages ===
+=== Building candidate RoPE HIP library ===
+bash: /opt/conda/lib/libtinfo.so.6: no version information available (required by bash)
+Compiling /root/private_data/p1-round3-20261024/candidate/rope_exact.hip -> /root/private_data/p1-round3-20261024/candidate/rope_exact.so ...
+/opt/dtk/bin/hipcc: /opt/conda/lib/libtinfo.so.6: no version information available (required by /opt/dtk/bin/hipcc)
+/opt/dtk-25.04/llvm/bin/clang-offload-bundler: /opt/conda/lib/libtinfo.so.6: no version information available (required by /opt/dtk-25.04/llvm/bin/clang-offload-bundler)
+/opt/dtk-25.04/llvm/bin/dcc: /opt/conda/lib/libtinfo.so.6: no version information available (required by /opt/dtk-25.04/llvm/bin/dcc)
+/opt/dtk-25.04/llvm/bin/clang-offload-bundler: /opt/conda/lib/libtinfo.so.6: no version information available (required by /opt/dtk-25.04/llvm/bin/clang-offload-bundler)
+/opt/dtk-25.04/llvm/bin/lld: /opt/conda/lib/libtinfo.so.6: no version information available (required by /opt/dtk-25.04/llvm/bin/lld)
+/opt/dtk-25.04/llvm/bin/clang-offload-bundler: /opt/conda/lib/libtinfo.so.6: no version information available (required by /opt/dtk-25.04/llvm/bin/clang-offload-bundler)
+/opt/dtk-25.04/llvm/bin/dcc: /opt/conda/lib/libtinfo.so.6: no version information available (required by /opt/dtk-25.04/llvm/bin/dcc)
+Built /root/private_data/p1-round3-20261024/candidate/rope_exact.so (SHA: e556465312f76c15082776e9ee7a6de8b73f9e8d9944ad0652293622c7f87fe5) successfully.
+=== [3/5] DCU 44-Gate Test on Candidate (Zero-Copy KV View + Fast-RoPE) ===
+CANDIDATE_44_GATES_PASSED_OK
+=== [4/5] 3-Round Alternating Matched evaluate.py (Candidate vs Control) ===
+EVAL_START candidate_1 (candidate_pkg) 2026-10-24T14:24:59Z
+VERIFIED candidate_1: 10/10 PASS, TTFT=35.39ms, TPOT=22.05ms, Prefill=296.67 tok/s, Decode=57.02 tok/s
+EVAL_START control_1 (control_pkg) 2026-10-24T14:29:20Z
+VERIFIED control_1: 10/10 PASS, TTFT=38.32ms, TPOT=26.88ms, Prefill=274.02 tok/s, Decode=51.65 tok/s
+EVAL_START control_2 (control_pkg) 2026-10-24T14:34:30Z
+VERIFIED control_2: 10/10 PASS, TTFT=39.20ms, TPOT=27.77ms, Prefill=267.88 tok/s, Decode=51.36 tok/s
+EVAL_START candidate_2 (candidate_pkg) 2026-10-24T14:39:40Z
+VERIFIED candidate_2: 10/10 PASS, TTFT=34.84ms, TPOT=22.03ms, Prefill=301.34 tok/s, Decode=57.30 tok/s
+EVAL_START candidate_3 (candidate_pkg) 2026-10-24T14:44:02Z
+VERIFIED candidate_3: 10/10 PASS, TTFT=35.30ms, TPOT=22.05ms, Prefill=297.44 tok/s, Decode=56.93 tok/s
+EVAL_START control_3 (control_pkg) 2026-10-24T14:48:23Z
+VERIFIED control_3: 10/10 PASS, TTFT=38.94ms, TPOT=27.90ms, Prefill=269.67 tok/s, Decode=51.28 tok/s
+=== [5/5] Analyze Matched Pairs Performance & Summary ===
+================================================================================
+METRIC                       CONTROL (median)   CANDIDATE (median) RATIO / SPEEDUP 
+--------------------------------------------------------------------------------
+TTFT (ms)                    38.94              35.30              1.1030          x
+TPOT (ms)                    27.77              22.05              1.2592          x
+Prefill (tokens/s)           269.67             297.44             1.1030          x
+Decode (tokens/s)            51.36              57.02              1.1101          x
+================================================================================
+P1_INTEGRATED_EVALUATION_SUCCESS
+P1_EVAL_ALL_COMPLETE 2026-10-24T14:53:32Z
