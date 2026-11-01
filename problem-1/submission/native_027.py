@@ -485,7 +485,6 @@ class BatchedGreedyRunner:
             raise ValueError("TOKEN_SEMANTICS must be legacy_baseline or standard")
         # Resolve a local profile once. Do not mutate the caller's environment;
         # explicit overrides retain the corresponding original generation path.
-        legacy = self.semantics == 'legacy_baseline'
         graph_config = {
             'PREFIX_GRAPH': os.environ.get('PREFIX_GRAPH', '1'),
             'PREFIX_GRAPH_LANES': os.environ.get('PREFIX_GRAPH_LANES', '2'),
@@ -731,7 +730,14 @@ class BatchedGreedyRunner:
         past = DynamicCache()
         sdpa_backends = [SDPBackend.MATH]
         if os.environ.get("FAST_SDPA", "0") == "1":
-            sdpa_backends = [SDPBackend.MATH, SDPBackend.EFFICIENT, SDPBackend.FLASH_ATTENTION]
+            backends = [SDPBackend.MATH]
+            if hasattr(SDPBackend, "FLASH_ATTENTION"):
+                backends.append(SDPBackend.FLASH_ATTENTION)
+            if hasattr(SDPBackend, "EFFICIENT_ATTENTION"):
+                backends.append(SDPBackend.EFFICIENT_ATTENTION)
+            elif hasattr(SDPBackend, "EFFICIENT"):
+                backends.append(SDPBackend.EFFICIENT)
+            sdpa_backends = backends
         with sdpa_kernel(sdpa_backends):
             chunk_size = getattr(self, "prefill_chunk_size", 1024)
             if width <= chunk_size:
