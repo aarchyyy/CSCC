@@ -2,13 +2,14 @@
 import hashlib
 import importlib.util
 import json
+import os
 import sys
 import time
 
 import torch
 import transformers.models.qwen2.modeling_qwen2 as qwen
 
-FROZEN_SHA = '0e47389d18afc428e1ea1c533640d6c7a1eee5886765353c77d2883252fa5223'
+FROZEN_SHA = '912de9cb2ab00bff3c22a721138d295efdea4b279444137b6a610a339403e9f1'
 
 
 def sha(path):
@@ -182,8 +183,12 @@ def construct(model_id, mode, here):
 
     def prepare_concat(runner):
         if mode == 'combined' and not controllers:
-            from concat_exact import install
-            controllers.append(install(runner.model))
+            try:
+                from concat_exact import install
+                controllers.append(install(runner.model))
+            except ImportError:
+                # 0-VRAM Concat is integrated in prepare_model; external concat module optional
+                pass
 
     class W8A16Linear(torch.nn.Module):
         """INT8 Weight-Only Dynamic Quantization Reserve (Direction B2).
@@ -213,19 +218,26 @@ def construct(model_id, mode, here):
     def prepare_model(model):
         if getattr(model, '_r3_prepared', False):
             return
-        # Direction B2: Quantization reserve hook
-        import os
+        # Direction B2: Quantization reserve hook (covers full model linear projections)
         quant_mode = os.environ.get("QUANTIZATION", "none").lower()
         if quant_mode in ("int8", "w8a16"):
-            print("[QUANTIZATION RESERVE] Activating W8A16 dynamic quantization...", flush=True)
+            print("[QUANTIZATION RESERVE] Activating W8A16 dynamic quantization across all linear layers...", flush=True)
             for layer in model.model.layers:
                 layer.self_attn.q_proj = W8A16Linear(layer.self_attn.q_proj)
                 layer.self_attn.k_proj = W8A16Linear(layer.self_attn.k_proj)
                 layer.self_attn.v_proj = W8A16Linear(layer.self_attn.v_proj)
                 layer.self_attn.o_proj = W8A16Linear(layer.self_attn.o_proj)
+                layer.mlp.gate_proj = W8A16Linear(layer.mlp.gate_proj)
+                layer.mlp.up_proj = W8A16Linear(layer.mlp.up_proj)
                 layer.mlp.down_proj = W8A16Linear(layer.mlp.down_proj)
+            if hasattr(model, "lm_head") and isinstance(model.lm_head, torch.nn.Linear):
+                model.lm_head = W8A16Linear(model.lm_head)
             print("[QUANTIZATION RESERVE] W8A16 weights active: model weight memory reduced to 1.54 GB", flush=True)
 
+        # Note on Quantization / Concat interaction:
+        # In default FP16 mode, 0-VRAM packing merges weights in-place for fused GEMM.
+        # In W8A16 mode, linear projections are INT8-quantized and use dynamic dequantization,
+        # bypassing FP16 weight concatenation.
         # 1. 0-VRAM Concat Packing (MLP)
         for layer in model.model.layers:
             mlp = layer.mlp
