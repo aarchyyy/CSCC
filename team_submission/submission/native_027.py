@@ -8,6 +8,7 @@ from contextlib import contextmanager
 import math
 import os
 from pathlib import Path
+import queue
 import threading
 import time
 from types import SimpleNamespace
@@ -97,6 +98,7 @@ class ExactPrefixGraph:
         self.token = torch.zeros((1, 1), dtype=torch.long, device=self.device)
         self.position = torch.zeros(1, dtype=torch.long, device=self.device)
         self.token_history = torch.zeros(capacity, dtype=torch.long, device=self.device)
+        self.host_first_token = torch.zeros(1, dtype=torch.long, pin_memory=True)
         self.graphs = {}
 
     def _step(self, past_length):
@@ -176,13 +178,15 @@ class ExactPrefixGraph:
             self.token.copy_(out.logits[:, -1:].argmax(-1))
             self.position.fill_(width)
             del out
+            if self.device.type == "cuda":
+                self.host_first_token.copy_(self.token.view(1), non_blocking=True)
             self.runner._sync()
             ttft = time.perf_counter() - start
             tokens = []
             if self.runner.semantics == 'standard':
-                tokens.append(int(self.token.item()))
+                tokens.append(int(self.host_first_token[0].item() if self.device.type == "cuda" else self.token.item()))
             eos_id = self.runner.tokenizer.eos_token_id
-            CHUNK = int(os.environ.get("REPLAY_CHUNK", "32"))
+            CHUNK = int(os.environ.get("REPLAY_CHUNK", "8"))
             step = 0
             while step < steps:
                 if tokens and tokens[-1] == eos_id:
@@ -212,6 +216,7 @@ class PrefillGraphBank:
         self.graph, self.max_width = graph, max_width
         self.owner_thread_id = threading.get_ident() if owner_thread_id is None else owner_thread_id
         self.inputs, self.host_inputs, self.positions, self.graphs = {}, {}, {}, {}
+        self.host_first_token = torch.zeros(1, dtype=torch.long, pin_memory=True)
         self.original_generate = graph.generate_encoded
 
     def _owner(self):
@@ -284,6 +289,8 @@ class PrefillGraphBank:
             with sdpa_kernel(SDPBackend.MATH):
                 self.inputs[width].copy_(host_buf, non_blocking=True)
                 self.graphs[width].replay()
+                if g.device.type == "cuda":
+                    self.host_first_token.copy_(g.token.view(1), non_blocking=True)
                 g.runner._sync()
                 ttft = time.perf_counter() - start
         else:
@@ -295,6 +302,8 @@ class PrefillGraphBank:
             with sdpa_kernel(SDPBackend.MATH):
                 self.inputs[width].copy_(ids)
                 self.graphs[width].replay()
+                if g.device.type == "cuda":
+                    self.host_first_token.copy_(g.token.view(1), non_blocking=True)
                 g.runner._sync()
                 ttft = time.perf_counter() - start
         return ttft, start, width
@@ -313,9 +322,9 @@ class PrefillGraphBank:
             raise RuntimeError('Existing decode graph initialization is incomplete')
         with sdpa_kernel(SDPBackend.MATH):
             ttft, start, width = self._prefill(encoded)
-            tokens = [int(g.token.item())] if g.runner.semantics == 'standard' else []
+            tokens = [int(self.host_first_token[0].item() if g.device.type == "cuda" else g.token.item())] if g.runner.semantics == 'standard' else []
             eos_id = g.runner.tokenizer.eos_token_id
-            CHUNK = int(os.environ.get("REPLAY_CHUNK", "32"))
+            CHUNK = int(os.environ.get("REPLAY_CHUNK", "8"))
             step = 0
             while step < steps:
                 if tokens and tokens[-1] == eos_id:
@@ -420,14 +429,21 @@ class ExactPrefixGraphPool:
                 yield
 
     @torch.inference_mode()
-    def _worker(self, lane_index, indexed, count):
+    def _worker(self, lane_index, work_queue, count):
         lane = self.lanes[lane_index]
         if threading.get_ident() != lane.capture_thread_id:
             raise RuntimeError('Request moved away from its retained capture thread')
         with self._lane_context(lane):
             bank = getattr(lane, 'prefill_bank', None)
             generator = bank.generate_encoded if bank is not None else lane.graph.generate_encoded
-            return [(index, generator(ids, count)) for index, ids in indexed]
+            results = []
+            while True:
+                try:
+                    index, ids = work_queue.get_nowait()
+                except queue.Empty:
+                    break
+                results.append((index, generator(ids, count)))
+            return results
 
     def generate_encoded(self, encoded, count):
         # Serialize API calls, while allowing the two lanes inside one batch
@@ -446,7 +462,10 @@ class ExactPrefixGraphPool:
             # The backend flags are process-global. Every worker must finish
             # before this outer context restores the previous settings.
             with sdpa_kernel(SDPBackend.MATH):
-                futures = [self.executors[i].submit(self._worker, i, supported[i::active], count)
+                work_queue = queue.SimpleQueue()
+                for item in supported:
+                    work_queue.put(item)
+                futures = [self.executors[i].submit(self._worker, i, work_queue, count)
                            for i in range(active)]
                 wait(futures)
                 for future in futures:

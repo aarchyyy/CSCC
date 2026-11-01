@@ -9,7 +9,7 @@ import time
 import torch
 import transformers.models.qwen2.modeling_qwen2 as qwen
 
-FROZEN_SHA = '912de9cb2ab00bff3c22a721138d295efdea4b279444137b6a610a339403e9f1'
+FROZEN_SHA = 'bd8b9845766b22bc871f2c0e4ead8980a5fbaa29225f2214504ca13572855c4e'
 
 
 def sha(path):
@@ -247,21 +247,22 @@ def construct(model_id, mode, here):
                 mlp.gate_proj.weight = torch.nn.Parameter(packed.narrow(0, 0, 8960), requires_grad=False)
                 mlp.up_proj.weight = torch.nn.Parameter(packed.narrow(0, 8960, 8960), requires_grad=False)
 
-        # 2. 0-VRAM QKV Attention Packing
-        for layer in model.model.layers:
-            attn = layer.self_attn
-            if hasattr(attn.q_proj, 'weight') and hasattr(attn.k_proj, 'weight') and hasattr(attn.v_proj, 'weight'):
-                packed_qkv = torch.cat((attn.q_proj.weight.data, attn.k_proj.weight.data, attn.v_proj.weight.data), dim=0)
-                attn._packed_qkv_weight = packed_qkv
-                attn.q_proj.weight = torch.nn.Parameter(packed_qkv.narrow(0, 0, 1536), requires_grad=False)
-                attn.k_proj.weight = torch.nn.Parameter(packed_qkv.narrow(0, 1536, 256), requires_grad=False)
-                attn.v_proj.weight = torch.nn.Parameter(packed_qkv.narrow(0, 1792, 256), requires_grad=False)
-                if getattr(attn.q_proj, 'bias', None) is not None:
-                    packed_b = torch.cat((attn.q_proj.bias.data, attn.k_proj.bias.data, attn.v_proj.bias.data), dim=0)
-                    attn._packed_qkv_bias = packed_b
-                    attn.q_proj.bias = torch.nn.Parameter(packed_b.narrow(0, 0, 1536), requires_grad=False)
-                    attn.k_proj.bias = torch.nn.Parameter(packed_b.narrow(0, 1536, 256), requires_grad=False)
-                    attn.v_proj.bias = torch.nn.Parameter(packed_b.narrow(0, 1792, 256), requires_grad=False)
+        # 2. 0-VRAM QKV Attention Packing (reserve)
+        if os.environ.get("FUSED_QKV", "0") == "1":
+            for layer in model.model.layers:
+                attn = layer.self_attn
+                if hasattr(attn.q_proj, 'weight') and hasattr(attn.k_proj, 'weight') and hasattr(attn.v_proj, 'weight'):
+                    packed_qkv = torch.cat((attn.q_proj.weight.data, attn.k_proj.weight.data, attn.v_proj.weight.data), dim=0)
+                    attn._packed_qkv_weight = packed_qkv
+                    attn.q_proj.weight = torch.nn.Parameter(packed_qkv.narrow(0, 0, 1536), requires_grad=False)
+                    attn.k_proj.weight = torch.nn.Parameter(packed_qkv.narrow(0, 1536, 256), requires_grad=False)
+                    attn.v_proj.weight = torch.nn.Parameter(packed_qkv.narrow(0, 1792, 256), requires_grad=False)
+                    if getattr(attn.q_proj, 'bias', None) is not None:
+                        packed_b = torch.cat((attn.q_proj.bias.data, attn.k_proj.bias.data, attn.v_proj.bias.data), dim=0)
+                        attn._packed_qkv_bias = packed_b
+                        attn.q_proj.bias = torch.nn.Parameter(packed_b.narrow(0, 0, 1536), requires_grad=False)
+                        attn.k_proj.bias = torch.nn.Parameter(packed_b.narrow(0, 1536, 256), requires_grad=False)
+                        attn.v_proj.bias = torch.nn.Parameter(packed_b.narrow(0, 1792, 256), requires_grad=False)
         import gc
         gc.collect()
         if torch.cuda.is_available():

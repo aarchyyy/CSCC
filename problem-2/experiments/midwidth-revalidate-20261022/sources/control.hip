@@ -1,0 +1,1034 @@
+// EXPERIMENT: wave64 scalar CSR aligned paths + guarded FP64 wide scalar split.
+// Original implementation for this competition; register tiling, fp32.
+// Shape/alignment dispatch combines independently measured paths:
+// small aligned multiples-of-four: original vector4+p4;
+// small scalar fallback: original 32-strided Regs2+p4;
+// wide aligned multiples-of-four: two float4 accumulators, p1;
+// other wide inputs: 32-lane cooperative CSR reads, strided Regs8, original p order.
+// Each output consumes CSR terms in the original p order; no input caching.
+// Experimental aligned N>=128 path: whole-wave row readfirstlane scalarization.
+#include <hip/hip_runtime.h>
+#include <cstddef>
+#include <cstdint>
+#include "ns_spmm.h"
+
+namespace {
+constexpr int Group = 32;
+constexpr int Rows = 8;
+
+typedef float float4_v __attribute__((ext_vector_type(4)));
+
+__device__ __forceinline__ void store_nt(float* ptr, float4 val) {
+    float4_v v = {val.x, val.y, val.z, val.w};
+    __builtin_nontemporal_store(v, reinterpret_cast<float4_v*>(ptr));
+    return;
+}
+
+// Experimental replacement only for the wide scalar fallback.
+// This is a new kernel so the three retained official paths do not acquire LDS.
+// All CTAs of this replacement still pay its static LDS allocation, even when
+// the runtime degree test rejects splitting; this requires real-card auditing.
+__device__ __forceinline__ void fp64_split_original_coop_row(
+    int N, int begin, int end, size_t row, size_t first, bool valid_row,
+    const int* __restrict__ ci, const float* __restrict__ val,
+    const float* __restrict__ B, float* __restrict__ C) {
+    const int lane = int(threadIdx.x);
+    float acc[8] = {};
+    for (int base = begin; base < end; ) {
+        const int count = end - base < Group ? end - base : Group;
+        const bool active = lane < count;
+        const int c = active ? ci[base + lane] : 0;
+        const float w = active ? val[base + lane] : 0.f;
+        for (int k = 0; k < count; ++k) {
+            const int column = __shfl(c, k, Group);
+            const float weight = __shfl(w, k, Group);
+            const size_t b = size_t(column) * size_t(N);
+            #pragma unroll
+            for (int q = 0; q < 8; ++q) {
+                const size_t j = first + size_t(q) * Group;
+                if (j < size_t(N)) acc[q] += weight * B[b + j];
+            }
+        }
+        base += count;
+    }
+    if (valid_row) {
+        #pragma unroll
+        for (int q = 0; q < 8; ++q) {
+            const size_t j = first + size_t(q) * Group;
+            if (j < size_t(N)) C[row * size_t(N) + j] = acc[q];
+        }
+    }
+    return;
+}
+
+__device__ __forceinline__ bool fp64_split_select_owner(
+    const int* lengths, int& owner, int& maximum) {
+    owner = 0;
+    maximum = lengths[0];
+    int second = 0;
+    #pragma unroll
+    for (int r = 1; r < Rows; ++r) {
+        const int n = lengths[r];
+        if (n > maximum) {
+            second = maximum;
+            maximum = n;
+            owner = r;
+        } else if (n > second) second = n;
+    }
+    return maximum >= 1024 && int64_t(maximum) >= int64_t(second) * 4;
+}
+
+template<int Regs>
+__global__ void csr_fp64_heavy_wide8(
+    int M, int N, const int* __restrict__ rp, const int* __restrict__ ci,
+    const float* __restrict__ val, const float* __restrict__ B,
+    float* __restrict__ C) {
+    static_assert(Regs == 8, "experimental FP64 split uses Regs8");
+    const size_t group_begin = size_t(blockIdx.x) * Rows;
+    const size_t row = group_begin + threadIdx.y;
+    const int lane = int(threadIdx.x);
+    const size_t first = size_t(blockIdx.y) * (Group * Regs) + lane;
+    const bool valid_row = row < size_t(M);
+    const int begin = valid_row ? rp[row] : 0;
+    const int end = valid_row ? rp[row + 1] : 0;
+    __shared__ int lengths[Rows];
+    __shared__ double partial[Regs][Rows][Group];
+    // One conservative absolute sum covers this lane's eight output columns.
+    // It is at least the absolute term sum needed for each individual output.
+    __shared__ double absolute_sum[Rows][Group];
+
+    // A CTA cannot contain a >=1024 row if its complete current nnz is <1024.
+    // Whole-CTA rejection precedes the first barrier; no pointer/length cache.
+    const size_t group_end = group_begin + Rows < size_t(M)
+        ? group_begin + Rows : size_t(M);
+    if (rp[group_end] - rp[group_begin] < 1024) {
+        fp64_split_original_coop_row(N, begin, end, row, first, valid_row,
+                                    ci, val, B, C);
+        return;
+    }
+    if (lane == 0) lengths[threadIdx.y] = end - begin;
+    __syncthreads();
+    int owner = 0, maximum = 0;
+    const bool split = fp64_split_select_owner(lengths, owner, maximum);
+    if (!split) {
+        fp64_split_original_coop_row(N, begin, end, row, first, valid_row,
+                                    ci, val, B, C);
+        return; // Uniform decision; this branch has no later barrier.
+    }
+    // Other seven row slots keep the original float32 CSR addition order.
+    // Width-32 shuffles remain confined to a full logical row group.
+    if (int(threadIdx.y) != owner)
+        fp64_split_original_coop_row(N, begin, end, row, first, valid_row,
+                                    ci, val, B, C);
+
+    const size_t long_row = group_begin + size_t(owner);
+    const int long_begin = rp[long_row];
+    const int part_begin = int(size_t(long_begin)
+        + size_t(maximum) * size_t(threadIdx.y) / Rows);
+    const int part_end = int(size_t(long_begin)
+        + size_t(maximum) * (size_t(threadIdx.y) + 1) / Rows);
+    double acc[Regs] = {};
+    double magnitude = 0.0;
+    for (int base = part_begin; base < part_end; ) {
+        const int count = part_end - base < Group ? part_end - base : Group;
+        const bool active = lane < count;
+        const int c = active ? ci[base + lane] : 0;
+        const float w = active ? val[base + lane] : 0.f;
+        for (int k = 0; k < count; ++k) {
+            const int column = __shfl(c, k, Group);
+            const float weight = __shfl(w, k, Group);
+            const size_t b = size_t(column) * size_t(N);
+            #pragma unroll
+            for (int q = 0; q < Regs; ++q) {
+                const size_t j = first + size_t(q) * Group;
+                if (j < size_t(N)) {
+                    // Convert both operands before multiplication. Products of
+                    // finite float32 values are exact, normal, finite double.
+                    const double product = double(weight) * double(B[b + j]);
+                    acc[q] += product;
+                    magnitude += __builtin_fabs(product);
+                }
+            }
+        }
+        base += count;
+    }
+    #pragma unroll
+    for (int q = 0; q < Regs; ++q)
+        partial[q][threadIdx.y][lane] = acc[q];
+    absolute_sum[threadIdx.y][lane] = magnitude;
+    // All 256 threads, including M tails and N tails, publish and arrive here.
+    __syncthreads();
+    if (int(threadIdx.y) != owner) return; // No subsequent CTA barrier.
+
+    double magnitude_total = 0.0;
+    #pragma unroll
+    for (int segment = 0; segment < Rows; ++segment)
+        magnitude_total += absolute_sum[segment][lane];
+    // For degree<=INT_MAX, n*DBL_EPS<=4.77e-7. The factor four
+    // conservatively covers both summation trees and the rounding of this
+    // positive absolute-sum estimate (details in fp64-heavy-review.md).
+    constexpr double DoubleEpsilon = 0x1p-52;
+    constexpr double FloatUnitRoundoff = 0x1p-24;
+    constexpr double FloatMinSubnormal = 0x1p-149;
+    const double difference_bound =
+        4.0 * DoubleEpsilon * double(maximum) * magnitude_total;
+    bool recompute[Regs] = {};
+    bool needs_recompute = false;
+    #pragma unroll
+    for (int q = 0; q < Regs; ++q) {
+        const size_t j = first + size_t(q) * Group;
+        if (j < size_t(N)) {
+            double total = 0.0;
+            #pragma unroll
+            for (int segment = 0; segment < Rows; ++segment)
+                total += partial[q][segment][lane];
+            // Bound |float(split)-float(sequential double)|, including both
+            // float32 roundings and subnormals. This absolute gate is stricter
+            // than public atol=1e-3, so it needs no whole-matrix max norm.
+            const double bound = difference_bound + FloatUnitRoundoff
+                * (2.0 * __builtin_fabs(total) + difference_bound)
+                + FloatMinSubnormal;
+            if (bound <= 0.0005) {
+                C[long_row * size_t(N) + j] = float(total);
+            } else {
+                recompute[q] = true;
+                needs_recompute = true;
+            }
+        }
+        acc[q] = 0.0;
+    }
+    if (needs_recompute) {
+        // Rare cancellation/large-magnitude outputs use the checker's exact
+        // original CSR p order in double, not the unsafe original fp32 split.
+        // No shuffles here: the per-output decision may differ between lanes.
+        const int long_end = long_begin + maximum;
+        for (int p = long_begin; p < long_end; ++p) {
+            const double weight = double(val[p]);
+            const size_t b = size_t(ci[p]) * size_t(N);
+            #pragma unroll
+            for (int q = 0; q < Regs; ++q) {
+                const size_t j = first + size_t(q) * Group;
+                if (recompute[q]) acc[q] += weight * double(B[b + j]);
+            }
+        }
+        #pragma unroll
+        for (int q = 0; q < Regs; ++q) {
+            const size_t j = first + size_t(q) * Group;
+            if (recompute[q]) C[long_row * size_t(N) + j] = float(acc[q]);
+        }
+    }
+}
+
+template<int Regs>
+__global__ void csr_coop_wide8(
+    int M, int N, const int* __restrict__ rp, const int* __restrict__ ci,
+    const float* __restrict__ val, const float* __restrict__ B,
+    float* __restrict__ C) {
+    static_assert(Regs == 8, "wide cooperative kernel uses Regs8");
+    const size_t row = size_t(blockIdx.x) * Rows + threadIdx.y;
+    const int lane = int(threadIdx.x);
+    const size_t first = size_t(blockIdx.y) * (Group * Regs) + lane;
+    const bool valid_row = row < size_t(M);
+    const int begin = valid_row ? rp[row] : 0;
+    const int end = valid_row ? rp[row+1] : 0;
+    float acc[Regs] = {};
+    // Every lane in each logical group participates, including output tails.
+    for (int base=begin; base<end; ) {
+        const int count = end-base < Group ? end-base : Group;
+        const bool active = lane<count;
+        const int c = active ? ci[base+lane] : 0;
+        const float w = active ? val[base+lane] : 0.f;
+        for (int k=0;k<count;++k) {
+            const int column = __shfl(c,k,Group);
+            const float weight = __shfl(w,k,Group);
+            const size_t b=size_t(column)*size_t(N);
+            #pragma unroll
+            for(int q=0;q<Regs;++q) {
+                const size_t j=first+size_t(q)*Group;
+                if(j<size_t(N)) acc[q]+=weight*B[b+j];
+            }
+        }
+        base += count;
+    }
+    if (valid_row) {
+        #pragma unroll
+        for (int q=0; q<Regs; ++q) {
+            const size_t j=first+size_t(q)*Group;
+            if (j < size_t(N)) C[row*size_t(N)+j]=acc[q];
+        }
+    }
+}
+
+template<int Regs>
+__global__ void csr_register_tile(
+    int M, int N, const int* __restrict__ rp, const int* __restrict__ ci,
+    const float* __restrict__ val, const float* __restrict__ B,
+    float* __restrict__ C) {
+    const size_t row = size_t(blockIdx.x) * Rows + threadIdx.y;
+    if (row >= size_t(M)) return;
+    const size_t first = size_t(blockIdx.y) * (Group * Regs) + threadIdx.x;
+    float acc[Regs] = {};
+    if constexpr (Regs == 2) {
+        const int end = rp[row + 1];
+        int p = rp[row];
+        const size_t j0 = first;
+        const size_t j1 = first + Group;
+        const bool valid0 = j0 < size_t(N);
+        const bool valid1 = j1 < size_t(N);
+        if (valid0) {
+            for (; end - p >= 4; p += 4) {
+                const float w0 = val[p];
+                const size_t b0 = size_t(ci[p]) * size_t(N);
+                acc[0] += w0 * B[b0 + j0];
+                if (valid1) acc[1] += w0 * B[b0 + j1];
+
+                const float w1 = val[p + 1];
+                const size_t b1 = size_t(ci[p + 1]) * size_t(N);
+                acc[0] += w1 * B[b1 + j0];
+                if (valid1) acc[1] += w1 * B[b1 + j1];
+
+                const float w2 = val[p + 2];
+                const size_t b2 = size_t(ci[p + 2]) * size_t(N);
+                acc[0] += w2 * B[b2 + j0];
+                if (valid1) acc[1] += w2 * B[b2 + j1];
+
+                const float w3 = val[p + 3];
+                const size_t b3 = size_t(ci[p + 3]) * size_t(N);
+                acc[0] += w3 * B[b3 + j0];
+                if (valid1) acc[1] += w3 * B[b3 + j1];
+            }
+            for (; p < end; ++p) {
+                const float a = val[p];
+                const size_t b = size_t(ci[p]) * size_t(N);
+                acc[0] += a * B[b + j0];
+                if (valid1) acc[1] += a * B[b + j1];
+            }
+        }
+        if (valid0) C[row * size_t(N) + j0] = acc[0];
+        if (valid1) C[row * size_t(N) + j1] = acc[1];
+        return;
+    } else {
+        for (int p = rp[row]; p < rp[row + 1]; ++p) {
+            const float a = val[p];
+            const size_t b = size_t(ci[p]) * size_t(N);
+            #pragma unroll
+            for (int q = 0; q < Regs; ++q) {
+                const size_t j = first + q * Group;
+                if (j < size_t(N)) acc[q] += a * B[b + j];
+            }
+        }
+    }
+    #pragma unroll
+    for (int q = 0; q < Regs; ++q) {
+        const size_t j = first + q * Group;
+        if (j < size_t(N)) C[row * size_t(N) + j] = acc[q];
+    }
+}
+
+// Host dispatch guarantees both base-pointer alignment and N divisible by 4.
+// Therefore every B/C row starts aligned, and j<N implies all four columns fit.
+__global__ void csr_vector4_tile(
+    int M, int N, const int* __restrict__ rp, const int* __restrict__ ci,
+    const float* __restrict__ val, const float* __restrict__ B,
+    float* __restrict__ C) {
+    const size_t row = size_t(blockIdx.x) * Rows + threadIdx.y;
+    const size_t j = (size_t(blockIdx.y) * Group + threadIdx.x) * 4;
+    if (row >= size_t(M) || j >= size_t(N)) return;
+    float4 acc{0.f, 0.f, 0.f, 0.f};
+    const int end = rp[row + 1];
+    int p = rp[row];
+    // Issue four independent dense-row loads; retain the original p addition order.
+    // Valid CSR ensures end>=p>=0, so end-p>=4 also protects p+1/p+2/p+3.
+    for (; end - p >= 4; p += 4) {
+        const float w0 = val[p];
+        const float w1 = val[p + 1];
+        const float w2 = val[p + 2];
+        const float w3 = val[p + 3];
+        const size_t b0 = size_t(ci[p]) * size_t(N);
+        const float4 d0 = *reinterpret_cast<const float4*>(B + b0 + j);
+        acc.x += w0 * d0.x;
+        acc.y += w0 * d0.y;
+        acc.z += w0 * d0.z;
+        acc.w += w0 * d0.w;
+
+        const size_t b1 = size_t(ci[p + 1]) * size_t(N);
+        const float4 d1 = *reinterpret_cast<const float4*>(B + b1 + j);
+        acc.x += w1 * d1.x;
+        acc.y += w1 * d1.y;
+        acc.z += w1 * d1.z;
+        acc.w += w1 * d1.w;
+
+        const size_t b2 = size_t(ci[p + 2]) * size_t(N);
+        const float4 d2 = *reinterpret_cast<const float4*>(B + b2 + j);
+        acc.x += w2 * d2.x;
+        acc.y += w2 * d2.y;
+        acc.z += w2 * d2.z;
+        acc.w += w2 * d2.w;
+
+        const size_t b3 = size_t(ci[p + 3]) * size_t(N);
+        const float4 d3 = *reinterpret_cast<const float4*>(B + b3 + j);
+        acc.x += w3 * d3.x;
+        acc.y += w3 * d3.y;
+        acc.z += w3 * d3.z;
+        acc.w += w3 * d3.w;
+    }
+    for (; p < end; ++p) {
+        const float a = val[p];
+        const size_t b = size_t(ci[p]) * size_t(N) + j;
+        const float4 dense = *reinterpret_cast<const float4*>(B + b);
+        acc.x += a * dense.x;
+        acc.y += a * dense.y;
+        acc.z += a * dense.z;
+        acc.w += a * dense.w;
+    }
+    store_nt(C + row * size_t(N) + j, acc);
+}
+
+// Host dispatch guarantees aligned B/C and an N stride divisible by four.
+// Each group is tested separately: every issued float4 is complete and aligned.
+__global__ void csr_dual4_p1(
+    int M, int N, const int* __restrict__ rp, const int* __restrict__ ci,
+    const float* __restrict__ val, const float* __restrict__ B,
+    float* __restrict__ C) {
+    const size_t row = size_t(blockIdx.x) * Rows + threadIdx.y;
+    const size_t j0 = size_t(blockIdx.y) * (Group * 8) + size_t(threadIdx.x) * 4;
+    const size_t j1 = j0 + Group * 4;
+    if (row >= size_t(M) || j0 >= size_t(N)) return;
+    const bool valid1 = j1 < size_t(N);
+    float4 acc0{0.f, 0.f, 0.f, 0.f};
+    float4 acc1{0.f, 0.f, 0.f, 0.f};
+    const int end = rp[row + 1];
+    int p = rp[row];
+    if (valid1) {
+        for (; end - p >= 4; p += 4) {
+            const float w0 = val[p];
+            const float w1 = val[p + 1];
+            const float w2 = val[p + 2];
+            const float w3 = val[p + 3];
+
+            const size_t b0 = size_t(ci[p]) * size_t(N);
+            const float4 d0_0 = *reinterpret_cast<const float4*>(B + b0 + j0);
+            const float4 d0_1 = *reinterpret_cast<const float4*>(B + b0 + j1);
+            acc0.x += w0 * d0_0.x;
+            acc0.y += w0 * d0_0.y;
+            acc0.z += w0 * d0_0.z;
+            acc0.w += w0 * d0_0.w;
+            acc1.x += w0 * d0_1.x;
+            acc1.y += w0 * d0_1.y;
+            acc1.z += w0 * d0_1.z;
+            acc1.w += w0 * d0_1.w;
+
+            const size_t b1 = size_t(ci[p + 1]) * size_t(N);
+            const float4 d1_0 = *reinterpret_cast<const float4*>(B + b1 + j0);
+            const float4 d1_1 = *reinterpret_cast<const float4*>(B + b1 + j1);
+            acc0.x += w1 * d1_0.x;
+            acc0.y += w1 * d1_0.y;
+            acc0.z += w1 * d1_0.z;
+            acc0.w += w1 * d1_0.w;
+            acc1.x += w1 * d1_1.x;
+            acc1.y += w1 * d1_1.y;
+            acc1.z += w1 * d1_1.z;
+            acc1.w += w1 * d1_1.w;
+
+            const size_t b2 = size_t(ci[p + 2]) * size_t(N);
+            const float4 d2_0 = *reinterpret_cast<const float4*>(B + b2 + j0);
+            const float4 d2_1 = *reinterpret_cast<const float4*>(B + b2 + j1);
+            acc0.x += w2 * d2_0.x;
+            acc0.y += w2 * d2_0.y;
+            acc0.z += w2 * d2_0.z;
+            acc0.w += w2 * d2_0.w;
+            acc1.x += w2 * d2_1.x;
+            acc1.y += w2 * d2_1.y;
+            acc1.z += w2 * d2_1.z;
+            acc1.w += w2 * d2_1.w;
+
+            const size_t b3 = size_t(ci[p + 3]) * size_t(N);
+            const float4 d3_0 = *reinterpret_cast<const float4*>(B + b3 + j0);
+            const float4 d3_1 = *reinterpret_cast<const float4*>(B + b3 + j1);
+            acc0.x += w3 * d3_0.x;
+            acc0.y += w3 * d3_0.y;
+            acc0.z += w3 * d3_0.z;
+            acc0.w += w3 * d3_0.w;
+            acc1.x += w3 * d3_1.x;
+            acc1.y += w3 * d3_1.y;
+            acc1.z += w3 * d3_1.z;
+            acc1.w += w3 * d3_1.w;
+        }
+        for (; p < end; ++p) {
+            const float w0 = val[p];
+            const size_t b0 = size_t(ci[p]) * size_t(N);
+            const float4 d0 = *reinterpret_cast<const float4*>(B + b0 + j0);
+            const float4 d1 = *reinterpret_cast<const float4*>(B + b0 + j1);
+            acc0.x += w0 * d0.x;
+            acc0.y += w0 * d0.y;
+            acc0.z += w0 * d0.z;
+            acc0.w += w0 * d0.w;
+            acc1.x += w0 * d1.x;
+            acc1.y += w0 * d1.y;
+            acc1.z += w0 * d1.z;
+            acc1.w += w0 * d1.w;
+        }
+    } else {
+        for (; end - p >= 4; p += 4) {
+            const float w0 = val[p];
+            const float w1 = val[p + 1];
+            const float w2 = val[p + 2];
+            const float w3 = val[p + 3];
+
+            const size_t b0 = size_t(ci[p]) * size_t(N);
+            const float4 d0 = *reinterpret_cast<const float4*>(B + b0 + j0);
+            acc0.x += w0 * d0.x;
+            acc0.y += w0 * d0.y;
+            acc0.z += w0 * d0.z;
+            acc0.w += w0 * d0.w;
+
+            const size_t b1 = size_t(ci[p + 1]) * size_t(N);
+            const float4 d1 = *reinterpret_cast<const float4*>(B + b1 + j0);
+            acc0.x += w1 * d1.x;
+            acc0.y += w1 * d1.y;
+            acc0.z += w1 * d1.z;
+            acc0.w += w1 * d1.w;
+
+            const size_t b2 = size_t(ci[p + 2]) * size_t(N);
+            const float4 d2 = *reinterpret_cast<const float4*>(B + b2 + j0);
+            acc0.x += w2 * d2.x;
+            acc0.y += w2 * d2.y;
+            acc0.z += w2 * d2.z;
+            acc0.w += w2 * d2.w;
+
+            const size_t b3 = size_t(ci[p + 3]) * size_t(N);
+            const float4 d3 = *reinterpret_cast<const float4*>(B + b3 + j0);
+            acc0.x += w3 * d3.x;
+            acc0.y += w3 * d3.y;
+            acc0.z += w3 * d3.z;
+            acc0.w += w3 * d3.w;
+        }
+        for (; p < end; ++p) {
+            const float w0 = val[p];
+            const size_t b0 = size_t(ci[p]) * size_t(N);
+            const float4 d0 = *reinterpret_cast<const float4*>(B + b0 + j0);
+            acc0.x += w0 * d0.x;
+            acc0.y += w0 * d0.y;
+            acc0.z += w0 * d0.z;
+            acc0.w += w0 * d0.w;
+        }
+    }
+    store_nt(C + row * size_t(N) + j0, acc0);
+    if (valid1) store_nt(C + row * size_t(N) + j1, acc1);
+}
+
+// Experimental whole-wave row scalarization, with no value broadcast rewrite.
+// Scalarizing only the known-uniform row lets the compiler propagate uniform
+// CSR addresses naturally. All mathematical accumulation expressions stay intact.
+__global__ void csr_wave64_scalar_vector4(
+    int M, int N, const int* __restrict__ rp, const int* __restrict__ ci,
+    const float* __restrict__ val, const float* __restrict__ B,
+    float* __restrict__ C) {
+    // blockDim.x=64: threadIdx.y is constant throughout each wave64.
+    // Its maximum row is M+3 <= INT_MAX+3, so uint32_t preserves the index.
+    const unsigned int row_index = blockIdx.x * 4u + threadIdx.y;
+    const size_t row = size_t(__builtin_amdgcn_readfirstlane(row_index));
+    if (row >= size_t(M)) return;
+    const size_t j = (size_t(blockIdx.y) * 64 + threadIdx.x) * 4;
+    if (j >= size_t(N)) return;
+    float4 acc{0.f, 0.f, 0.f, 0.f};
+    const int end = rp[row + 1];
+    int p = rp[row];
+    // Issue four independent dense-row loads; retain the original p addition order.
+    // Valid CSR ensures end>=p>=0, so end-p>=4 also protects p+1/p+2/p+3.
+    for (; end - p >= 4; p += 4) {
+        const float w0 = val[p];
+        const float w1 = val[p + 1];
+        const float w2 = val[p + 2];
+        const float w3 = val[p + 3];
+        const size_t b0 = size_t(ci[p]) * size_t(N);
+        const float4 d0 = *reinterpret_cast<const float4*>(B + b0 + j);
+        acc.x += w0 * d0.x;
+        acc.y += w0 * d0.y;
+        acc.z += w0 * d0.z;
+        acc.w += w0 * d0.w;
+
+        const size_t b1 = size_t(ci[p + 1]) * size_t(N);
+        const float4 d1 = *reinterpret_cast<const float4*>(B + b1 + j);
+        acc.x += w1 * d1.x;
+        acc.y += w1 * d1.y;
+        acc.z += w1 * d1.z;
+        acc.w += w1 * d1.w;
+
+        const size_t b2 = size_t(ci[p + 2]) * size_t(N);
+        const float4 d2 = *reinterpret_cast<const float4*>(B + b2 + j);
+        acc.x += w2 * d2.x;
+        acc.y += w2 * d2.y;
+        acc.z += w2 * d2.z;
+        acc.w += w2 * d2.w;
+
+        const size_t b3 = size_t(ci[p + 3]) * size_t(N);
+        const float4 d3 = *reinterpret_cast<const float4*>(B + b3 + j);
+        acc.x += w3 * d3.x;
+        acc.y += w3 * d3.y;
+        acc.z += w3 * d3.z;
+        acc.w += w3 * d3.w;
+    }
+    for (; p < end; ++p) {
+        const float a = val[p];
+        const size_t b = size_t(ci[p]) * size_t(N) + j;
+        const float4 dense = *reinterpret_cast<const float4*>(B + b);
+        acc.x += a * dense.x;
+        acc.y += a * dense.y;
+        acc.z += a * dense.z;
+        acc.w += a * dense.w;
+    }
+    store_nt(C + row * size_t(N) + j, acc);
+}
+
+__global__ void csr_wave64_scalar_dual4(
+    int M, int N, const int* __restrict__ rp, const int* __restrict__ ci,
+    const float* __restrict__ val, const float* __restrict__ B,
+    float* __restrict__ C) {
+    // readfirstlane runs before column masking and never mixes two CSR rows.
+    const unsigned int row_index = blockIdx.x * 4u + threadIdx.y;
+    const size_t row = size_t(__builtin_amdgcn_readfirstlane(row_index));
+    if (row >= size_t(M)) return;
+    const size_t j0 = size_t(blockIdx.y) * 512 + size_t(threadIdx.x) * 4;
+    const size_t j1 = j0 + 256;
+    if (j0 >= size_t(N)) return;
+    const bool valid1 = j1 < size_t(N);
+    float4 acc0{0.f, 0.f, 0.f, 0.f};
+    float4 acc1{0.f, 0.f, 0.f, 0.f};
+    const int end = rp[row + 1];
+    int p = rp[row];
+    if (valid1) {
+        for (; end - p >= 4; p += 4) {
+            const float w0 = val[p];
+            const float w1 = val[p + 1];
+            const float w2 = val[p + 2];
+            const float w3 = val[p + 3];
+
+            const size_t b0 = size_t(ci[p]) * size_t(N);
+            const float4 d0_0 = *reinterpret_cast<const float4*>(B + b0 + j0);
+            const float4 d0_1 = *reinterpret_cast<const float4*>(B + b0 + j1);
+            acc0.x += w0 * d0_0.x;
+            acc0.y += w0 * d0_0.y;
+            acc0.z += w0 * d0_0.z;
+            acc0.w += w0 * d0_0.w;
+            acc1.x += w0 * d0_1.x;
+            acc1.y += w0 * d0_1.y;
+            acc1.z += w0 * d0_1.z;
+            acc1.w += w0 * d0_1.w;
+
+            const size_t b1 = size_t(ci[p + 1]) * size_t(N);
+            const float4 d1_0 = *reinterpret_cast<const float4*>(B + b1 + j0);
+            const float4 d1_1 = *reinterpret_cast<const float4*>(B + b1 + j1);
+            acc0.x += w1 * d1_0.x;
+            acc0.y += w1 * d1_0.y;
+            acc0.z += w1 * d1_0.z;
+            acc0.w += w1 * d1_0.w;
+            acc1.x += w1 * d1_1.x;
+            acc1.y += w1 * d1_1.y;
+            acc1.z += w1 * d1_1.z;
+            acc1.w += w1 * d1_1.w;
+
+            const size_t b2 = size_t(ci[p + 2]) * size_t(N);
+            const float4 d2_0 = *reinterpret_cast<const float4*>(B + b2 + j0);
+            const float4 d2_1 = *reinterpret_cast<const float4*>(B + b2 + j1);
+            acc0.x += w2 * d2_0.x;
+            acc0.y += w2 * d2_0.y;
+            acc0.z += w2 * d2_0.z;
+            acc0.w += w2 * d2_0.w;
+            acc1.x += w2 * d2_1.x;
+            acc1.y += w2 * d2_1.y;
+            acc1.z += w2 * d2_1.z;
+            acc1.w += w2 * d2_1.w;
+
+            const size_t b3 = size_t(ci[p + 3]) * size_t(N);
+            const float4 d3_0 = *reinterpret_cast<const float4*>(B + b3 + j0);
+            const float4 d3_1 = *reinterpret_cast<const float4*>(B + b3 + j1);
+            acc0.x += w3 * d3_0.x;
+            acc0.y += w3 * d3_0.y;
+            acc0.z += w3 * d3_0.z;
+            acc0.w += w3 * d3_0.w;
+            acc1.x += w3 * d3_1.x;
+            acc1.y += w3 * d3_1.y;
+            acc1.z += w3 * d3_1.z;
+            acc1.w += w3 * d3_1.w;
+        }
+        for (; p < end; ++p) {
+            const float w0 = val[p];
+            const size_t b0 = size_t(ci[p]) * size_t(N);
+            const float4 d0 = *reinterpret_cast<const float4*>(B + b0 + j0);
+            const float4 d1 = *reinterpret_cast<const float4*>(B + b0 + j1);
+            acc0.x += w0 * d0.x;
+            acc0.y += w0 * d0.y;
+            acc0.z += w0 * d0.z;
+            acc0.w += w0 * d0.w;
+            acc1.x += w0 * d1.x;
+            acc1.y += w0 * d1.y;
+            acc1.z += w0 * d1.z;
+            acc1.w += w0 * d1.w;
+        }
+    } else {
+        for (; end - p >= 4; p += 4) {
+            const float w0 = val[p];
+            const float w1 = val[p + 1];
+            const float w2 = val[p + 2];
+            const float w3 = val[p + 3];
+
+            const size_t b0 = size_t(ci[p]) * size_t(N);
+            const float4 d0 = *reinterpret_cast<const float4*>(B + b0 + j0);
+            acc0.x += w0 * d0.x;
+            acc0.y += w0 * d0.y;
+            acc0.z += w0 * d0.z;
+            acc0.w += w0 * d0.w;
+
+            const size_t b1 = size_t(ci[p + 1]) * size_t(N);
+            const float4 d1 = *reinterpret_cast<const float4*>(B + b1 + j0);
+            acc0.x += w1 * d1.x;
+            acc0.y += w1 * d1.y;
+            acc0.z += w1 * d1.z;
+            acc0.w += w1 * d1.w;
+
+            const size_t b2 = size_t(ci[p + 2]) * size_t(N);
+            const float4 d2 = *reinterpret_cast<const float4*>(B + b2 + j0);
+            acc0.x += w2 * d2.x;
+            acc0.y += w2 * d2.y;
+            acc0.z += w2 * d2.z;
+            acc0.w += w2 * d2.w;
+
+            const size_t b3 = size_t(ci[p + 3]) * size_t(N);
+            const float4 d3 = *reinterpret_cast<const float4*>(B + b3 + j0);
+            acc0.x += w3 * d3.x;
+            acc0.y += w3 * d3.y;
+            acc0.z += w3 * d3.z;
+            acc0.w += w3 * d3.w;
+        }
+        for (; p < end; ++p) {
+            const float w0 = val[p];
+            const size_t b0 = size_t(ci[p]) * size_t(N);
+            const float4 d0 = *reinterpret_cast<const float4*>(B + b0 + j0);
+            acc0.x += w0 * d0.x;
+            acc0.y += w0 * d0.y;
+            acc0.z += w0 * d0.z;
+            acc0.w += w0 * d0.w;
+        }
+    }
+    store_nt(C + row * size_t(N) + j0, acc0);
+    if (valid1) store_nt(C + row * size_t(N) + j1, acc1);
+}
+
+__global__ void csr_wave64_scalar_quad4(
+    int M, int N, const int* __restrict__ rp, const int* __restrict__ ci,
+    const float* __restrict__ val, const float* __restrict__ B,
+    float* __restrict__ C) {
+    const unsigned int row_index = blockIdx.x * 4u + threadIdx.y;
+    const size_t row = size_t(__builtin_amdgcn_readfirstlane(row_index));
+    if (row >= size_t(M)) return;
+    const size_t j0 = size_t(blockIdx.y) * 1024 + size_t(threadIdx.x) * 4;
+    const size_t j1 = j0 + 256;
+    const size_t j2 = j0 + 512;
+    const size_t j3 = j0 + 768;
+    if (j0 >= size_t(N)) return;
+    const bool valid1 = j1 < size_t(N);
+    const bool valid2 = j2 < size_t(N);
+    const bool valid3 = j3 < size_t(N);
+    float4 acc0{0.f, 0.f, 0.f, 0.f};
+    float4 acc1{0.f, 0.f, 0.f, 0.f};
+    float4 acc2{0.f, 0.f, 0.f, 0.f};
+    float4 acc3{0.f, 0.f, 0.f, 0.f};
+    const int end = rp[row + 1];
+    int p = rp[row];
+
+    if (valid3) {
+        for (; end - p >= 4; p += 4) {
+            const float w0 = val[p];
+            const float w1 = val[p + 1];
+            const float w2 = val[p + 2];
+            const float w3 = val[p + 3];
+
+            const size_t b0 = size_t(ci[p]) * size_t(N);
+            const float4 d0_0 = *reinterpret_cast<const float4*>(B + b0 + j0);
+            const float4 d0_1 = *reinterpret_cast<const float4*>(B + b0 + j1);
+            const float4 d0_2 = *reinterpret_cast<const float4*>(B + b0 + j2);
+            const float4 d0_3 = *reinterpret_cast<const float4*>(B + b0 + j3);
+            acc0.x += w0 * d0_0.x; acc0.y += w0 * d0_0.y; acc0.z += w0 * d0_0.z; acc0.w += w0 * d0_0.w;
+            acc1.x += w0 * d0_1.x; acc1.y += w0 * d0_1.y; acc1.z += w0 * d0_1.z; acc1.w += w0 * d0_1.w;
+            acc2.x += w0 * d0_2.x; acc2.y += w0 * d0_2.y; acc2.z += w0 * d0_2.z; acc2.w += w0 * d0_2.w;
+            acc3.x += w0 * d0_3.x; acc3.y += w0 * d0_3.y; acc3.z += w0 * d0_3.z; acc3.w += w0 * d0_3.w;
+
+            const size_t b1 = size_t(ci[p + 1]) * size_t(N);
+            const float4 d1_0 = *reinterpret_cast<const float4*>(B + b1 + j0);
+            const float4 d1_1 = *reinterpret_cast<const float4*>(B + b1 + j1);
+            const float4 d1_2 = *reinterpret_cast<const float4*>(B + b1 + j2);
+            const float4 d1_3 = *reinterpret_cast<const float4*>(B + b1 + j3);
+            acc0.x += w1 * d1_0.x; acc0.y += w1 * d1_0.y; acc0.z += w1 * d1_0.z; acc0.w += w1 * d1_0.w;
+            acc1.x += w1 * d1_1.x; acc1.y += w1 * d1_1.y; acc1.z += w1 * d1_1.z; acc1.w += w1 * d1_1.w;
+            acc2.x += w1 * d1_2.x; acc2.y += w1 * d1_2.y; acc2.z += w1 * d1_2.z; acc2.w += w1 * d1_2.w;
+            acc3.x += w1 * d1_3.x; acc3.y += w1 * d1_3.y; acc3.z += w1 * d1_3.z; acc3.w += w1 * d1_3.w;
+
+            const size_t b2 = size_t(ci[p + 2]) * size_t(N);
+            const float4 d2_0 = *reinterpret_cast<const float4*>(B + b2 + j0);
+            const float4 d2_1 = *reinterpret_cast<const float4*>(B + b2 + j1);
+            const float4 d2_2 = *reinterpret_cast<const float4*>(B + b2 + j2);
+            const float4 d2_3 = *reinterpret_cast<const float4*>(B + b2 + j3);
+            acc0.x += w2 * d2_0.x; acc0.y += w2 * d2_0.y; acc0.z += w2 * d2_0.z; acc0.w += w2 * d2_0.w;
+            acc1.x += w2 * d2_1.x; acc1.y += w2 * d2_1.y; acc1.z += w2 * d2_1.z; acc1.w += w2 * d2_1.w;
+            acc2.x += w2 * d2_2.x; acc2.y += w2 * d2_2.y; acc2.z += w2 * d2_2.z; acc2.w += w2 * d2_2.w;
+            acc3.x += w2 * d2_3.x; acc3.y += w2 * d2_3.y; acc3.z += w2 * d2_3.z; acc3.w += w2 * d2_3.w;
+
+            const size_t b3 = size_t(ci[p + 3]) * size_t(N);
+            const float4 d3_0 = *reinterpret_cast<const float4*>(B + b3 + j0);
+            const float4 d3_1 = *reinterpret_cast<const float4*>(B + b3 + j1);
+            const float4 d3_2 = *reinterpret_cast<const float4*>(B + b3 + j2);
+            const float4 d3_3 = *reinterpret_cast<const float4*>(B + b3 + j3);
+            acc0.x += w3 * d3_0.x; acc0.y += w3 * d3_0.y; acc0.z += w3 * d3_0.z; acc0.w += w3 * d3_0.w;
+            acc1.x += w3 * d3_1.x; acc1.y += w3 * d3_1.y; acc1.z += w3 * d3_1.z; acc1.w += w3 * d3_1.w;
+            acc2.x += w3 * d3_2.x; acc2.y += w3 * d3_2.y; acc2.z += w3 * d3_2.z; acc2.w += w3 * d3_2.w;
+            acc3.x += w3 * d3_3.x; acc3.y += w3 * d3_3.y; acc3.z += w3 * d3_3.z; acc3.w += w3 * d3_3.w;
+        }
+        for (; p < end; ++p) {
+            const float w0 = val[p];
+            const size_t b0 = size_t(ci[p]) * size_t(N);
+            const float4 d0 = *reinterpret_cast<const float4*>(B + b0 + j0);
+            const float4 d1 = *reinterpret_cast<const float4*>(B + b0 + j1);
+            const float4 d2 = *reinterpret_cast<const float4*>(B + b0 + j2);
+            const float4 d3 = *reinterpret_cast<const float4*>(B + b0 + j3);
+            acc0.x += w0 * d0.x; acc0.y += w0 * d0.y; acc0.z += w0 * d0.z; acc0.w += w0 * d0.w;
+            acc1.x += w0 * d1.x; acc1.y += w0 * d1.y; acc1.z += w0 * d1.z; acc1.w += w0 * d1.w;
+            acc2.x += w0 * d2.x; acc2.y += w0 * d2.y; acc2.z += w0 * d2.z; acc2.w += w0 * d2.w;
+            acc3.x += w0 * d3.x; acc3.y += w0 * d3.y; acc3.z += w0 * d3.z; acc3.w += w0 * d3.w;
+        }
+    } else {
+        for (; end - p >= 4; p += 4) {
+            const float w0 = val[p];
+            const float w1 = val[p + 1];
+            const float w2 = val[p + 2];
+            const float w3 = val[p + 3];
+
+            const size_t b0 = size_t(ci[p]) * size_t(N);
+            const float4 d0_0 = *reinterpret_cast<const float4*>(B + b0 + j0);
+            acc0.x += w0 * d0_0.x; acc0.y += w0 * d0_0.y; acc0.z += w0 * d0_0.z; acc0.w += w0 * d0_0.w;
+            if (valid1) { const float4 d = *reinterpret_cast<const float4*>(B + b0 + j1); acc1.x += w0 * d.x; acc1.y += w0 * d.y; acc1.z += w0 * d.z; acc1.w += w0 * d.w; }
+            if (valid2) { const float4 d = *reinterpret_cast<const float4*>(B + b0 + j2); acc2.x += w0 * d.x; acc2.y += w0 * d.y; acc2.z += w0 * d.z; acc2.w += w0 * d.w; }
+
+            const size_t b1 = size_t(ci[p + 1]) * size_t(N);
+            const float4 d1_0 = *reinterpret_cast<const float4*>(B + b1 + j0);
+            acc0.x += w1 * d1_0.x; acc0.y += w1 * d1_0.y; acc0.z += w1 * d1_0.z; acc0.w += w1 * d1_0.w;
+            if (valid1) { const float4 d = *reinterpret_cast<const float4*>(B + b1 + j1); acc1.x += w1 * d.x; acc1.y += w1 * d.y; acc1.z += w1 * d.z; acc1.w += w1 * d.w; }
+            if (valid2) { const float4 d = *reinterpret_cast<const float4*>(B + b1 + j2); acc2.x += w1 * d.x; acc2.y += w1 * d.y; acc2.z += w1 * d.z; acc2.w += w1 * d.w; }
+
+            const size_t b2 = size_t(ci[p + 2]) * size_t(N);
+            const float4 d2_0 = *reinterpret_cast<const float4*>(B + b2 + j0);
+            acc0.x += w2 * d2_0.x; acc0.y += w2 * d2_0.y; acc0.z += w2 * d2_0.z; acc0.w += w2 * d2_0.w;
+            if (valid1) { const float4 d = *reinterpret_cast<const float4*>(B + b2 + j1); acc1.x += w2 * d.x; acc1.y += w2 * d.y; acc1.z += w2 * d.z; acc1.w += w2 * d.w; }
+            if (valid2) { const float4 d = *reinterpret_cast<const float4*>(B + b2 + j2); acc2.x += w2 * d.x; acc2.y += w2 * d.y; acc2.z += w2 * d.z; acc2.w += w2 * d.w; }
+
+            const size_t b3 = size_t(ci[p + 3]) * size_t(N);
+            const float4 d3_0 = *reinterpret_cast<const float4*>(B + b3 + j0);
+            acc0.x += w3 * d3_0.x; acc0.y += w3 * d3_0.y; acc0.z += w3 * d3_0.z; acc0.w += w3 * d3_0.w;
+            if (valid1) { const float4 d = *reinterpret_cast<const float4*>(B + b3 + j1); acc1.x += w3 * d.x; acc1.y += w3 * d.y; acc1.z += w3 * d.z; acc1.w += w3 * d.w; }
+            if (valid2) { const float4 d = *reinterpret_cast<const float4*>(B + b3 + j2); acc2.x += w3 * d.x; acc2.y += w3 * d.y; acc2.z += w3 * d.z; acc2.w += w3 * d.w; }
+        }
+        for (; p < end; ++p) {
+            const float w0 = val[p];
+            const size_t b0 = size_t(ci[p]) * size_t(N);
+            const float4 d0 = *reinterpret_cast<const float4*>(B + b0 + j0);
+            acc0.x += w0 * d0.x; acc0.y += w0 * d0.y; acc0.z += w0 * d0.z; acc0.w += w0 * d0.w;
+            if (valid1) { const float4 d = *reinterpret_cast<const float4*>(B + b0 + j1); acc1.x += w0 * d.x; acc1.y += w0 * d.y; acc1.z += w0 * d.z; acc1.w += w0 * d.w; }
+            if (valid2) { const float4 d = *reinterpret_cast<const float4*>(B + b0 + j2); acc2.x += w0 * d.x; acc2.y += w0 * d.y; acc2.z += w0 * d.z; acc2.w += w0 * d.w; }
+        }
+    }
+    store_nt(C + row * size_t(N) + j0, acc0);
+    if (valid1) store_nt(C + row * size_t(N) + j1, acc1);
+    if (valid2) store_nt(C + row * size_t(N) + j2, acc2);
+    if (valid3) store_nt(C + row * size_t(N) + j3, acc3);
+}
+
+}
+template<int Regs> void launch_registers(int M, int N, const int* rp, const int* ci,
+        const float* val, const float* B, float* C, hipStream_t stream) {
+    const dim3 grid((size_t(M) + Rows - 1) / Rows,
+                   (size_t(N) + Group * Regs - 1) / (Group * Regs));
+    const dim3 block(Group, Rows);
+    hipLaunchKernelGGL((csr_register_tile<Regs>), grid, block, 0, stream,
+                       M, N, rp, ci, val, B, C);
+    return;
+}
+void launch_dual4(int M, int N, const int* rp, const int* ci,
+        const float* val, const float* B, float* C, hipStream_t stream) {
+    const dim3 grid((size_t(M) + Rows - 1) / Rows,
+                   (size_t(N) + 256 - 1) / 256);
+    const dim3 block(Group, Rows);
+    hipLaunchKernelGGL(csr_dual4_p1, grid, block, 0, stream,
+                       M, N, rp, ci, val, B, C);
+    return;
+}
+// Wide scalar fallback only; all lanes participate in width-32 CSR broadcasts.
+void launch_coop_wide8(int M, int N, const int* rp, const int* ci,
+        const float* val, const float* B, float* C, hipStream_t stream) {
+    const dim3 grid((size_t(M) + Rows - 1) / Rows,
+                   (size_t(N) + Group * 8 - 1) / (Group * 8));
+    const dim3 block(Group, Rows);
+    hipLaunchKernelGGL((csr_fp64_heavy_wide8<8>), grid, block, 0, stream,
+                       M, N, rp, ci, val, B, C);
+    return;
+}
+extern "C" void ns_spmm(int M, int N, int K, const int* rp, const int* ci,
+                         const float* val, const float* B, float* C, hipStream_t stream) {
+    if (M <= 0 || N <= 0) return;
+    const bool aligned4 = (((reinterpret_cast<std::uintptr_t>(B) |
+                             reinterpret_cast<std::uintptr_t>(C)) & 15u) |
+                           (static_cast<unsigned int>(N) & 3u)) == 0;
+    if (aligned4 && N >= 128 && (N <= 256 || N >= 512)) {
+        const dim3 block(64, 4);
+        if (N <= 256) {
+            const dim3 grid((size_t(M) + 3) / 4,
+                           (size_t(N) + 255) / 256);
+            hipLaunchKernelGGL(csr_wave64_scalar_vector4, grid, block, 0, stream,
+                               M, N, rp, ci, val, B, C);
+        } else if (N >= 1024) {
+            const dim3 grid((size_t(M) + 3) / 4,
+                           (size_t(N) + 1023) / 1024);
+            hipLaunchKernelGGL(csr_wave64_scalar_quad4, grid, block, 0, stream,
+                               M, N, rp, ci, val, B, C);
+        } else {
+            const dim3 grid((size_t(M) + 3) / 4,
+                           (size_t(N) + 511) / 512);
+            hipLaunchKernelGGL(csr_wave64_scalar_dual4, grid, block, 0, stream,
+                               M, N, rp, ci, val, B, C);
+        }
+        return;
+    }
+    if (aligned4 && N <= 256) {
+        const dim3 grid((size_t(M) + Rows - 1) / Rows,
+                       (size_t(N) + Group * 4 - 1) / (Group * 4));
+        const dim3 block(Group, Rows);
+        hipLaunchKernelGGL(csr_vector4_tile, grid, block, 0, stream,
+                           M, N, rp, ci, val, B, C);
+        return;
+    }
+    if (aligned4 && N > 256) {
+        launch_dual4(M, N, rp, ci, val, B, C, stream);
+        return;
+    }
+    // Safe scalar paths: wide Regs8+p1 or small Regs2+p4, without vector alignment assumptions.
+    if (N > 256) launch_coop_wide8(M, N, rp, ci, val, B, C, stream);
+    else launch_registers<2>(M, N, rp, ci, val, B, C, stream);
+    return;
+}
+// ---------------------------------------------------------------------------
+// Fused-Mask GEMM: C[M x N] = sum_{k: mask[k]==1} W[M x K][:, k] * B[k, :]
+// ---------------------------------------------------------------------------
+__global__ void kernel_fused_mask_vector4(
+    int M, int N, int K,
+    const float* __restrict__ W,
+    const float* __restrict__ B,
+    const unsigned int* __restrict__ mask_words,
+    float* __restrict__ C) {
+    const unsigned int row_index = blockIdx.x * 4u + threadIdx.y;
+    const size_t row = size_t(__builtin_amdgcn_readfirstlane(row_index));
+    if (row >= size_t(M)) return;
+    const size_t j = (size_t(blockIdx.y) * 64 + threadIdx.x) * 4;
+    if (j >= size_t(N)) return;
+
+    float4 acc{0.f, 0.f, 0.f, 0.f};
+    const int num_words = (K + 31) / 32;
+    const size_t w_row = row * size_t(K);
+    const bool valid4 = j + 3 < size_t(N);
+
+    if (valid4) {
+        for (int w = 0; w < num_words; ++w) {
+            const unsigned int mask = __builtin_amdgcn_readfirstlane(mask_words[w]);
+            if (mask == 0u) continue;
+            unsigned int m = mask;
+            while (m != 0u) {
+                const int bit = __builtin_ctz(m);
+                const int k = w * 32 + bit;
+                m &= (m - 1u);
+                if (k < K) {
+                    const float w_val = W[w_row + k];
+                    const size_t b_base = size_t(k) * size_t(N);
+                    const float4 b_val = *reinterpret_cast<const float4*>(B + b_base + j);
+                    acc.x += w_val * b_val.x;
+                    acc.y += w_val * b_val.y;
+                    acc.z += w_val * b_val.z;
+                    acc.w += w_val * b_val.w;
+                }
+            }
+        }
+        store_nt(C + row * size_t(N) + j, acc);
+    } else {
+        for (int w = 0; w < num_words; ++w) {
+            const unsigned int mask = __builtin_amdgcn_readfirstlane(mask_words[w]);
+            if (mask == 0u) continue;
+            unsigned int m = mask;
+            while (m != 0u) {
+                const int bit = __builtin_ctz(m);
+                const int k = w * 32 + bit;
+                m &= (m - 1u);
+                if (k < K) {
+                    const float w_val = W[w_row + k];
+                    const size_t b_base = size_t(k) * size_t(N);
+                    for (int q = 0; q < 4 && j + q < size_t(N); ++q) {
+                        reinterpret_cast<float*>(&acc)[q] += w_val * B[b_base + j + q];
+                    }
+                }
+            }
+        }
+        for (int q = 0; q < 4 && j + q < size_t(N); ++q) {
+            C[row * size_t(N) + j + q] = (reinterpret_cast<const float*>(&acc))[q];
+        }
+    }
+}
+
+__global__ void kernel_fused_mask_scalar(
+    int M, int N, int K,
+    const float* __restrict__ W,
+    const float* __restrict__ B,
+    const unsigned int* __restrict__ mask_words,
+    float* __restrict__ C) {
+    const size_t row = size_t(blockIdx.x) * blockDim.y + threadIdx.y;
+    if (row >= size_t(M)) return;
+    const size_t j = size_t(blockIdx.y) * blockDim.x + threadIdx.x;
+    if (j >= size_t(N)) return;
+
+    float acc = 0.f;
+    const int num_words = (K + 31) / 32;
+    const size_t w_row = row * size_t(K);
+
+    for (int w = 0; w < num_words; ++w) {
+        const unsigned int mask = __builtin_amdgcn_readfirstlane(mask_words[w]);
+        if (mask == 0u) continue;
+        unsigned int m = mask;
+        while (m != 0u) {
+            const int bit = __builtin_ctz(m);
+            const int k = w * 32 + bit;
+            m &= (m - 1u);
+            if (k < K) {
+                acc += W[w_row + k] * B[size_t(k) * size_t(N) + j];
+            }
+        }
+    }
+    C[row * size_t(N) + j] = acc;
+}
+
+extern "C" void ns_spmm_fused_mask(int M, int N, int K,
+                                   const float* W, const float* B,
+                                   const unsigned int* mask_words,
+                                   float* C, hipStream_t stream) {
+    if (M <= 0 || N <= 0 || K <= 0 || !W || !B || !mask_words || !C) return;
+    const bool aligned = (((reinterpret_cast<std::uintptr_t>(B) |
+                            reinterpret_cast<std::uintptr_t>(C)) & 15u) |
+                          (static_cast<unsigned int>(N) & 3u)) == 0;
+    if (aligned && N >= 4) {
+        const dim3 block(64, 4);
+        const dim3 grid((size_t(M) + 3) / 4,
+                       (size_t(N) + 255) / 256);
+        hipLaunchKernelGGL(kernel_fused_mask_vector4, grid, block, 0, stream,
+                           M, N, K, W, B, mask_words, C);
+    } else {
+        const dim3 block(32, 8);
+        const dim3 grid((size_t(M) + 7) / 8,
+                       (size_t(N) + 31) / 32);
+        hipLaunchKernelGGL(kernel_fused_mask_scalar, grid, block, 0, stream,
+                           M, N, K, W, B, mask_words, C);
+    }
+}
