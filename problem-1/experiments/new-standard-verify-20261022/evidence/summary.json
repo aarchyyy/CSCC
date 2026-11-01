@@ -1,0 +1,53 @@
+{
+  "rounds": [
+    {
+      "ttft_ms": 39.790599420666695,
+      "tpot_ms": 28.470488511187238,
+      "prefill_tokens_per_sec": 263.8814230716626,
+      "decode_tokens_per_sec": 49.442124005782944,
+      "batch_size": 10
+    },
+    {
+      "ttft_ms": 42.525647627189755,
+      "tpot_ms": 30.884657228937535,
+      "prefill_tokens_per_sec": 246.9098199761826,
+      "decode_tokens_per_sec": 49.47090480257133,
+      "batch_size": 10
+    },
+    {
+      "ttft_ms": 40.91740217991173,
+      "tpot_ms": 29.430521441271573,
+      "prefill_tokens_per_sec": 256.61453172985017,
+      "decode_tokens_per_sec": 48.31037967903991,
+      "batch_size": 10
+    }
+  ],
+  "medians": {
+    "ttft_ms": 40.91740217991173,
+    "tpot_ms": 29.430521441271573,
+    "prefill_tokens_per_sec": 256.61453172985017,
+    "decode_tokens_per_sec": 49.442124005782944
+  },
+  "ranges": {
+    "ttft_ms": {
+      "min": 39.790599420666695,
+      "max": 42.525647627189755,
+      "range_over_median_pct": 6.684315378814112
+    },
+    "tpot_ms": {
+      "min": 28.470488511187238,
+      "max": 30.884657228937535,
+      "range_over_median_pct": 8.202942386079553
+    },
+    "prefill_tokens_per_sec": {
+      "min": 246.9098199761826,
+      "max": 263.8814230716626,
+      "range_over_median_pct": 6.613656280910378
+    },
+    "decode_tokens_per_sec": {
+      "min": 48.31037967903991,
+      "max": 49.47090480257133,
+      "range_over_median_pct": 2.3472396197940077
+    }
+  }
+}

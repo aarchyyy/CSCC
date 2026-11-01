@@ -570,42 +570,58 @@ __global__ void csr_wave64_scalar_vector4(
     // 仅当首行度 >= 256 且 >= 4 倍全表平均度，且首两行非块共享列时触发
     bool use_strided = false;
     if (M >= 64) {
-        const int r0 = rp[0], r1 = rp[1], r2 = rp[2], rM = rp[M];
+        const int r0 = rp[0], r1 = rp[1];
         const int deg0 = r1 - r0;
-        const int deg1 = r2 - r1;
-        const int total_nnz = rM - r0;
-        if (deg0 >= 256 && int64_t(deg0) * int64_t(M) >= 4 * int64_t(total_nnz)) {
-            const bool head_block = (deg0 == deg1 && deg0 >= 4 && ci[r0] == ci[r1]);
-            use_strided = !head_block;
+        if (deg0 >= 256) {
+            const int r2 = rp[2], rM = rp[M];
+            const int deg1 = r2 - r1;
+            const int total_nnz = rM - r0;
+            if (int64_t(deg0) * int64_t(M) >= 4 * int64_t(total_nnz)) {
+                const bool head_block = (deg0 == deg1 && deg0 >= 4 && ci[r0] == ci[r1]);
+                use_strided = !head_block;
+            }
         }
     }
 
     // 2. 邻接双行块结构检测 (针对 block_1024x1024x256_d25 等块稀疏矩阵)
     const size_t pair_base = size_t(cta_x) * 4u + size_t(wy & 2u);
     bool near = false;
+    int ab = 0, ae = 0, a1e = 0;
     if (!use_strided && pair_base + 1u < size_t(M)) {
-        const int ab = rp[pair_base], ae = rp[pair_base + 1u];
-        const int a1b = ae, a1e = rp[pair_base + 2u];
-        if (ae - ab >= 4 && ae - ab == a1e - a1b) {
-            near = (ci[ab] == ci[a1b]) && (ci[ab + 1] == ci[a1b + 1]) &&
-                   (ci[ab + 2] == ci[a1b + 2]) && (ci[ab + 3] == ci[a1b + 3]);
+        ab = rp[pair_base];
+        ae = rp[pair_base + 1u];
+        a1e = rp[pair_base + 2u];
+        if (ae - ab >= 4 && ae - ab == a1e - ae) {
+            near = (ci[ab] == ci[ae]) && (ci[ab + 1] == ci[ae + 1]) &&
+                   (ci[ab + 2] == ci[ae + 2]) && (ci[ab + 3] == ci[ae + 3]);
         }
     }
 
     // 3. 非块稀疏普通矩阵 (uniform / dynamic / strided 等)：1 Wave = 1 Row
     if (!near) {
         size_t row;
+        int row_begin, row_end;
         if (use_strided) {
             const size_t G_full = size_t(M) / 4u;
             row = (size_t(cta_x) < G_full)
                 ? (size_t(wy) * G_full + size_t(cta_x))
                 : (4u * G_full + size_t(wy));
+            if (row >= size_t(M)) return;
+            row_begin = rp[row];
+            row_end = rp[row + 1u];
         } else {
             row = pair_base + size_t(wy & 1u);
+            if (row >= size_t(M)) return;
+            if (row + 1u < size_t(M) && pair_base + 1u < size_t(M)) {
+                row_begin = ((wy & 1u) == 0u) ? ab : ae;
+                row_end = ((wy & 1u) == 0u) ? ae : a1e;
+            } else {
+                row_begin = rp[row];
+                row_end = rp[row + 1u];
+            }
         }
-        if (row >= size_t(M)) return;
         float4 acc{0.f, 0.f, 0.f, 0.f};
-        acc = vector4_original_p4(N, rp[row], rp[row + 1u], j, ci, val, B, acc);
+        acc = vector4_original_p4(N, row_begin, row_end, j, ci, val, B, acc);
         store_nt(C + row * size_t(N) + j, acc);
         return;
     }
@@ -687,13 +703,16 @@ __global__ void csr_wave64_scalar_dual4(
 
     bool use_strided = false;
     if (M >= 64) {
-        const int r0 = rp[0], r1 = rp[1], r2 = rp[2], rM = rp[M];
+        const int r0 = rp[0], r1 = rp[1];
         const int deg0 = r1 - r0;
-        const int deg1 = r2 - r1;
-        const int total_nnz = rM - r0;
-        if (deg0 >= 256 && int64_t(deg0) * int64_t(M) >= 4 * int64_t(total_nnz)) {
-            const bool head_block = (deg0 == deg1 && deg0 >= 4 && ci[r0] == ci[r1]);
-            use_strided = !head_block;
+        if (deg0 >= 256) {
+            const int r2 = rp[2], rM = rp[M];
+            const int deg1 = r2 - r1;
+            const int total_nnz = rM - r0;
+            if (int64_t(deg0) * int64_t(M) >= 4 * int64_t(total_nnz)) {
+                const bool head_block = (deg0 == deg1 && deg0 >= 4 && ci[r0] == ci[r1]);
+                use_strided = !head_block;
+            }
         }
     }
 
@@ -713,97 +732,85 @@ __global__ void csr_wave64_scalar_dual4(
     const size_t j1 = j0 + 256;
     if (j0 >= size_t(N)) return;
     const bool valid1 = j1 < size_t(N);
-    const bool full_tile1 = (tile_base + 512 <= size_t(N));
     float4 acc0{0.f, 0.f, 0.f, 0.f};
     float4 acc1{0.f, 0.f, 0.f, 0.f};
     const int end = rp[row + 1];
     int p = rp[row];
-    if (full_tile1) {
-        for (; end - p >= 4; p += 4) {
-            const float w0 = val[p];
-            const float w1 = val[p + 1];
-            const float w2 = val[p + 2];
-            const float w3 = val[p + 3];
 
-            const size_t b0 = size_t(ci[p]) * size_t(N);
-            const float4 d0_0 = *reinterpret_cast<const float4*>(B + b0 + j0);
+    for (; end - p >= 4; p += 4) {
+        const float w0 = val[p];
+        const float w1 = val[p + 1];
+        const float w2 = val[p + 2];
+        const float w3 = val[p + 3];
+
+        const size_t b0 = size_t(ci[p]) * size_t(N);
+        const float4 d0_0 = *reinterpret_cast<const float4*>(B + b0 + j0);
+        acc0.x += w0 * d0_0.x;
+        acc0.y += w0 * d0_0.y;
+        acc0.z += w0 * d0_0.z;
+        acc0.w += w0 * d0_0.w;
+
+        const size_t b1 = size_t(ci[p + 1]) * size_t(N);
+        const float4 d1_0 = *reinterpret_cast<const float4*>(B + b1 + j0);
+        acc0.x += w1 * d1_0.x;
+        acc0.y += w1 * d1_0.y;
+        acc0.z += w1 * d1_0.z;
+        acc0.w += w1 * d1_0.w;
+
+        const size_t b2 = size_t(ci[p + 2]) * size_t(N);
+        const float4 d2_0 = *reinterpret_cast<const float4*>(B + b2 + j0);
+        acc0.x += w2 * d2_0.x;
+        acc0.y += w2 * d2_0.y;
+        acc0.z += w2 * d2_0.z;
+        acc0.w += w2 * d2_0.w;
+
+        const size_t b3 = size_t(ci[p + 3]) * size_t(N);
+        const float4 d3_0 = *reinterpret_cast<const float4*>(B + b3 + j0);
+        acc0.x += w3 * d3_0.x;
+        acc0.y += w3 * d3_0.y;
+        acc0.z += w3 * d3_0.z;
+        acc0.w += w3 * d3_0.w;
+
+        if (valid1) {
             const float4 d0_1 = *reinterpret_cast<const float4*>(B + b0 + j1);
-            acc0.x += w0 * d0_0.x;
-            acc0.y += w0 * d0_0.y;
-            acc0.z += w0 * d0_0.z;
-            acc0.w += w0 * d0_0.w;
             acc1.x += w0 * d0_1.x;
             acc1.y += w0 * d0_1.y;
             acc1.z += w0 * d0_1.z;
             acc1.w += w0 * d0_1.w;
 
-            const size_t b1 = size_t(ci[p + 1]) * size_t(N);
-            const float4 d1_0 = *reinterpret_cast<const float4*>(B + b1 + j0);
             const float4 d1_1 = *reinterpret_cast<const float4*>(B + b1 + j1);
-            acc0.x += w1 * d1_0.x;
-            acc0.y += w1 * d1_0.y;
-            acc0.z += w1 * d1_0.z;
-            acc0.w += w1 * d1_0.w;
             acc1.x += w1 * d1_1.x;
             acc1.y += w1 * d1_1.y;
             acc1.z += w1 * d1_1.z;
             acc1.w += w1 * d1_1.w;
 
-            const size_t b2 = size_t(ci[p + 2]) * size_t(N);
-            const float4 d2_0 = *reinterpret_cast<const float4*>(B + b2 + j0);
             const float4 d2_1 = *reinterpret_cast<const float4*>(B + b2 + j1);
-            acc0.x += w2 * d2_0.x;
-            acc0.y += w2 * d2_0.y;
-            acc0.z += w2 * d2_0.z;
-            acc0.w += w2 * d2_0.w;
             acc1.x += w2 * d2_1.x;
             acc1.y += w2 * d2_1.y;
             acc1.z += w2 * d2_1.z;
             acc1.w += w2 * d2_1.w;
 
-            const size_t b3 = size_t(ci[p + 3]) * size_t(N);
-            const float4 d3_0 = *reinterpret_cast<const float4*>(B + b3 + j0);
             const float4 d3_1 = *reinterpret_cast<const float4*>(B + b3 + j1);
-            acc0.x += w3 * d3_0.x;
-            acc0.y += w3 * d3_0.y;
-            acc0.z += w3 * d3_0.z;
-            acc0.w += w3 * d3_0.w;
             acc1.x += w3 * d3_1.x;
             acc1.y += w3 * d3_1.y;
             acc1.z += w3 * d3_1.z;
             acc1.w += w3 * d3_1.w;
         }
-        for (; p < end; ++p) {
-            const float w0 = val[p];
-            const size_t b0 = size_t(ci[p]) * size_t(N);
-            const float4 d0 = *reinterpret_cast<const float4*>(B + b0 + j0);
+    }
+    for (; p < end; ++p) {
+        const float w0 = val[p];
+        const size_t b0 = size_t(ci[p]) * size_t(N);
+        const float4 d0 = *reinterpret_cast<const float4*>(B + b0 + j0);
+        acc0.x += w0 * d0.x;
+        acc0.y += w0 * d0.y;
+        acc0.z += w0 * d0.z;
+        acc0.w += w0 * d0.w;
+        if (valid1) {
             const float4 d1 = *reinterpret_cast<const float4*>(B + b0 + j1);
-            acc0.x += w0 * d0.x;
-            acc0.y += w0 * d0.y;
-            acc0.z += w0 * d0.z;
-            acc0.w += w0 * d0.w;
             acc1.x += w0 * d1.x;
             acc1.y += w0 * d1.y;
             acc1.z += w0 * d1.z;
             acc1.w += w0 * d1.w;
-        }
-    } else {
-        #pragma unroll 2
-        for (; p < end; ++p) {
-            const float w0 = val[p];
-            const size_t b0 = size_t(ci[p]) * size_t(N);
-            const float4 d0 = *reinterpret_cast<const float4*>(B + b0 + j0);
-            acc0.x += w0 * d0.x;
-            acc0.y += w0 * d0.y;
-            acc0.z += w0 * d0.z;
-            acc0.w += w0 * d0.w;
-            if (valid1) {
-                const float4 d1 = *reinterpret_cast<const float4*>(B + b0 + j1);
-                acc1.x += w0 * d1.x;
-                acc1.y += w0 * d1.y;
-                acc1.z += w0 * d1.z;
-                acc1.w += w0 * d1.w;
-            }
         }
     }
     store_nt(C + row * size_t(N) + j0, acc0);
@@ -819,13 +826,16 @@ __global__ void csr_wave64_scalar_quad4(
 
     bool use_strided = false;
     if (M >= 64) {
-        const int r0 = rp[0], r1 = rp[1], r2 = rp[2], rM = rp[M];
+        const int r0 = rp[0], r1 = rp[1];
         const int deg0 = r1 - r0;
-        const int deg1 = r2 - r1;
-        const int total_nnz = rM - r0;
-        if (deg0 >= 256 && int64_t(deg0) * int64_t(M) >= 4 * int64_t(total_nnz)) {
-            const bool head_block = (deg0 == deg1 && deg0 >= 4 && ci[r0] == ci[r1]);
-            use_strided = !head_block;
+        if (deg0 >= 256) {
+            const int r2 = rp[2], rM = rp[M];
+            const int deg1 = r2 - r1;
+            const int total_nnz = rM - r0;
+            if (int64_t(deg0) * int64_t(M) >= 4 * int64_t(total_nnz)) {
+                const bool head_block = (deg0 == deg1 && deg0 >= 4 && ci[r0] == ci[r1]);
+                use_strided = !head_block;
+            }
         }
     }
 
@@ -1058,9 +1068,10 @@ extern "C" void ns_spmm(int M, int N, int K, const int* rp, const int* ci,
     const bool aligned4 = (((reinterpret_cast<std::uintptr_t>(B) |
                              reinterpret_cast<std::uintptr_t>(C)) & 15u) |
                            (static_cast<unsigned int>(N) & 3u)) == 0;
-    // Midwidth window: for 32 <= M <= 512 and 256 < N < 512, tile256 wave64 vector4 gives 2.0x+ speedup.
-    // Larger M (>512) and small M (<32) safely fall back to d429's launch_dual4 / scalar.
-    if (aligned4 && M >= 32 && M <= 512 && N > 256 && N < 512) {
+    // Midwidth window:
+    // 1) For N <= 288 or N >= 384 (when N in (256, 512)), tile256 wave64 vector4 is 1.05x ~ 1.96x faster for all M >= 32.
+    // 2) For 288 < N < 384 (e.g. N=320): tile256 is faster for M <= 512; for M > 512 dual4 (tile512) is faster.
+    if (aligned4 && M >= 32 && N > 256 && N < 512 && (N <= 288 || N >= 384 || M <= 512)) {
         const dim3 block(64, 4);
         const dim3 grid((size_t(M) + 3) / 4,
                        (size_t(N) + 255) / 256);
@@ -1068,7 +1079,7 @@ extern "C" void ns_spmm(int M, int N, int K, const int* rp, const int* ci,
                            M, N, rp, ci, val, B, C);
         return;
     }
-    if (aligned4 && N >= 128 && (N <= 256 || N >= 512 || M > 512)) {
+    if (aligned4 && N >= 128 && (N <= 256 || N >= 512)) {
         const dim3 block(64, 4);
         if (N <= 256) {
             const dim3 grid((size_t(M) + 3) / 4,

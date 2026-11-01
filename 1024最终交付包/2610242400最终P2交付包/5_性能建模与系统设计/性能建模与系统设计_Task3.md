@@ -28,10 +28,10 @@ flowchart TD
     CheckAlign -- "No (非对齐路径)" --> Fallback{"N > 256 ?"}
     
     CheckN -- "N >= 1024" --> K1["1. csr_wave64_scalar_quad4<br>(Block 64x4, Tile 1024, 4-Vector Stream)"]
-    CheckN -- "512 <= N < 1024" --> K2["2. csr_wave64_scalar_dual4<br>(Block 64x4, Tile 512, 2-Vector Stream)"]
-    CheckN -- "128 <= N <= 256 或 (32<=M<=512 && 256<N<512)" --> K3["3. csr_wave64_scalar_vector4<br>(Block 64x4, Tile 256, Wave64 Scalarization)"]
+    CheckN -- "512 <= N < 1024" --> K2["2. csr_wave64_scalar_dual4<br>(Block 64x4, Tile 512, 24 VGPRs, 10 waves/SIMD 满占用)"]
+    CheckN -- "128 <= N <= 256 或<br>(M>=32 && 256<N<512 && (N<=288 || N>=384 || M<=512))" --> K3["3. csr_wave64_scalar_vector4<br>(Block 64x4, Tile 256, Multi-CTA 空间并行)"]
     CheckN -- "N < 128 (如 N=16, 32, 40, 64)" --> K4["4. csr_vector4_tile<br>(Block 32x8, Tile 128, 细粒度高占用)"]
-    CheckN -- "256 < N < 512 且 (M<32 或 M>512)" --> K5["5. csr_dual4_p1<br>(Block 32x8, Tile 256, 双向量展开)"]
+    CheckN -- "256 < N < 512 且<br>(M<32 或 (288<N<384 且 M>512))" --> K5["5. csr_dual4_p1<br>(Block 32x8, Tile 256, 单遍扫描双向量展开)"]
     
     Fallback -- "Yes" --> K6A["6a. csr_fp64_heavy_wide8<br>(误差界保护孤立重行分段归约)"]
     Fallback -- "No" --> K6B["6b. csr_register_tile<2><br>(交织流水化标量保护分支)"]

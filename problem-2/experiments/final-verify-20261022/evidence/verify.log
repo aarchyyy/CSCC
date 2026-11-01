@@ -1,0 +1,59 @@
+P2_FINAL_VERIFY_START 2026-10-22T10:13:44Z
+BASE=/root/private_data/p2-final-verify-20261022
+HOST=cgrp-rd5juhy3-7655ddb6f5-kk5gh
+SHA_OK solution_template.hip 2fe7a85ae88b85499b0e877dc63907af5b1491e169f11d9f17986de6fad697bd
+SHA_OK CMakeLists.txt 16854971592e6722b1649be6b0289bb1d16dc45b116767b82a87d232ab62bd1a
+SHA_OK ns_spmm.h 4408483f08a7f928b860cf7d72c9126ba8e6646aa555944fb514d5774262e51d
+SHA_OK test_spmm.hip 55836285e19014db9b88190a81b72cb7b712f8646610637ec6b67e330d94c965
+SHA_OK run_all.sh 9f78e1efc05e670a8efa37a3eb37a6c899946dc23a06163fc9d3ee153bd51b7b
+DATE_UTC=2026-10-22T10:13:45Z
+HOST=cgrp-rd5juhy3-7655ddb6f5-kk5gh
+dcc version: 24.10.0-0
+clang version 15.0.0
+Target: x86_64-unknown-linux-gnu
+cmake version 3.26.3
+torch 2.4.1
+hip 6.1.25065
+device Z200SM_80
+
+============================ System Management Interface =============================
+======================================================================================
+DCU[0]		: Card Series:		 Z200SM_80
+DCU[0]		: Card Vendor:		 Chengdu Higon IC Design Co.Ltd
+======================================================================================
+======================================================================================
+DCU[0]		: DCU use (%): 0.0
+======================================================================================
+======================================================================================
+DCU[0]		: fclk clock level: 0 (1250Mhz)
+DCU[0]		: mclk clock level: 0 (800Mhz)
+DCU[0]		: sclk clock level: 1 (1000Mhz)
+DCU[0]		: socclk clock level: 0 (971Mhz)
+DCU[0]		: pcie clock level 1 (8.0GT/s, x16 308Mhz)
+======================================================================================
+======================================================================================
+DCU[0]		: vram Total Memory (MiB): 16368
+DCU[0]		: vram Total Used Memory (MiB): 2
+======================================================================================
+=================================== End of SMI Log ===================================
+
+LOCK_ACQUIRED 2026-10-22T10:13:51Z
+P2_OFFICIAL_START run-1 2026-10-22T10:13:51Z
+P2_OFFICIAL_END run-1 rc=0 2026-10-22T10:14:17Z
+OFFICIAL_JSON /root/private_data/p2-final-verify-20261022/official/run-1.json pass_lines 18 benchmarks 6
+OFFICIAL_BENCH [{"case": "block_1024x1024x256_d25.bin", "ns_spmm_ms": 0.132, "baseline_ms": 1.061, "speedup": 8.05}, {"case": "extreme_2048x2048x512_d1pct.bin", "ns_spmm_ms": 0.081, "baseline_ms": 0.497, "speedup": 6.16}, {"case": "longtail_1024x1024x256_d5.bin", "ns_spmm_ms": 0.126, "baseline_ms": 1.926, "speedup": 15.25}, {"case": "misaligned_250x130x40_d30.bin", "ns_spmm_ms": 0.012, "baseline_ms": 0.034, "speedup": 2.77}, {"case": "uniform_1024x1024x256_d50.bin", "ns_spmm_ms": 0.5, "baseline_ms": 2.105, "speedup": 4.21}, {"case": "uniform_2048x2048x512_d10.bin", "ns_spmm_ms": 0.682, "baseline_ms": 4.764, "speedup": 6.98}]
+P2_OFFICIAL_START run-2 2026-10-22T10:14:17Z
+P2_OFFICIAL_END run-2 rc=0 2026-10-22T10:14:41Z
+OFFICIAL_JSON /root/private_data/p2-final-verify-20261022/official/run-2.json pass_lines 18 benchmarks 6
+OFFICIAL_BENCH [{"case": "block_1024x1024x256_d25.bin", "ns_spmm_ms": 0.129, "baseline_ms": 1.059, "speedup": 8.18}, {"case": "extreme_2048x2048x512_d1pct.bin", "ns_spmm_ms": 0.081, "baseline_ms": 0.495, "speedup": 6.14}, {"case": "longtail_1024x1024x256_d5.bin", "ns_spmm_ms": 0.126, "baseline_ms": 1.926, "speedup": 15.32}, {"case": "misaligned_250x130x40_d30.bin", "ns_spmm_ms": 0.012, "baseline_ms": 0.034, "speedup": 2.79}, {"case": "uniform_1024x1024x256_d50.bin", "ns_spmm_ms": 0.5, "baseline_ms": 2.107, "speedup": 4.21}, {"case": "uniform_2048x2048x512_d10.bin", "ns_spmm_ms": 0.682, "baseline_ms": 4.747, "speedup": 6.96}]
+P2_OFFICIAL_START run-3 2026-10-22T10:14:42Z
+P2_OFFICIAL_END run-3 rc=0 2026-10-22T10:15:06Z
+OFFICIAL_JSON /root/private_data/p2-final-verify-20261022/official/run-3.json pass_lines 18 benchmarks 6
+OFFICIAL_BENCH [{"case": "block_1024x1024x256_d25.bin", "ns_spmm_ms": 0.125, "baseline_ms": 1.062, "speedup": 8.51}, {"case": "extreme_2048x2048x512_d1pct.bin", "ns_spmm_ms": 0.081, "baseline_ms": 0.498, "speedup": 6.17}, {"case": "longtail_1024x1024x256_d5.bin", "ns_spmm_ms": 0.127, "baseline_ms": 1.932, "speedup": 15.27}, {"case": "misaligned_250x130x40_d30.bin", "ns_spmm_ms": 0.012, "baseline_ms": 0.033, "speedup": 2.76}, {"case": "uniform_1024x1024x256_d50.bin", "ns_spmm_ms": 0.5, "baseline_ms": 2.111, "speedup": 4.22}, {"case": "uniform_2048x2048x512_d10.bin", "ns_spmm_ms": 0.682, "baseline_ms": 4.737, "speedup": 6.95}]
+P2_STAGE3_START 2026-10-22T10:15:06Z
+P2_STAGE3_COMPILE rc=0 2026-10-22T10:15:16Z
+P2_STAGE3_END rc=0 2026-10-22T10:15:20Z
+VALIDATION_PASS static_cases=111 dynamic_frames=56 default_suite=1
+STAGE3_PASS_LINES 370
+P2_SUMMARY {"official_runs": [{"all_public_passed": true, "correctness_pass_lines": 18, "benchmarks": [{"case": "block_1024x1024x256_d25.bin", "ns_spmm_ms": 0.132, "baseline_ms": 1.061, "speedup": 8.05}, {"case": "extreme_2048x2048x512_d1pct.bin", "ns_spmm_ms": 0.081, "baseline_ms": 0.497, "speedup": 6.16}, {"case": "longtail_1024x1024x256_d5.bin", "ns_spmm_ms": 0.126, "baseline_ms": 1.926, "speedup": 15.25}, {"case": "misaligned_250x130x40_d30.bin", "ns_spmm_ms": 0.012, "baseline_ms": 0.034, "speedup": 2.77}, {"case": "uniform_1024x1024x256_d50.bin", "ns_spmm_ms": 0.5, "baseline_ms": 2.105, "speedup": 4.21}, {"case": "uniform_2048x2048x512_d10.bin", "ns_spmm_ms": 0.682, "baseline_ms": 4.764, "speedup": 6.98}]}, {"all_public_passed": true, "correctness_pass_lines": 18, "benchmarks": [{"case": "block_1024x1024x256_d25.bin", "ns_spmm_ms": 0.129, "baseline_ms": 1.059, "speedup": 8.18}, {"case": "extreme_2048x2048x512_d1pct.bin", "ns_spmm_ms": 0.081, "baseline_ms": 0.495, "speedup": 6.14}, {"case": "longtail_1024x1024x256_d5.bin", "ns_spmm_ms": 0.126, "baseline_ms": 1.926, "speedup": 15.32}, {"case": "misaligned_250x130x40_d30.bin", "ns_spmm_ms": 0.012, "baseline_ms": 0.034, "speedup": 2.79}, {"case": "uniform_1024x1024x256_d50.bin", "ns_spmm_ms": 0.5, "baseline_ms": 2.107, "speedup": 4.21}, {"case": "uniform_2048x2048x512_d10.bin", "ns_spmm_ms": 0.682, "baseline_ms": 4.747, "speedup": 6.96}]}, {"all_public_passed": true, "correctness_pass_lines": 18, "benchmarks": [{"case": "block_1024x1024x256_d25.bin", "ns_spmm_ms": 0.125, "baseline_ms": 1.062, "speedup": 8.51}, {"case": "extreme_2048x2048x512_d1pct.bin", "ns_spmm_ms": 0.081, "baseline_ms": 0.498, "speedup": 6.17}, {"case": "longtail_1024x1024x256_d5.bin", "ns_spmm_ms": 0.127, "baseline_ms": 1.932, "speedup": 15.27}, {"case": "misaligned_250x130x40_d30.bin", "ns_spmm_ms": 0.012, "baseline_ms": 0.033, "speedup": 2.76}, {"case": "uniform_1024x1024x256_d50.bin", "ns_spmm_ms": 0.5, "baseline_ms": 2.111, "speedup": 4.22}, {"case": "uniform_2048x2048x512_d10.bin", "ns_spmm_ms": 0.682, "baseline_ms": 4.737, "speedup": 6.95}]}], "stage3": {"validation_pass": true, "run_exit": "0"}}
+P2_FINAL_VERIFY_DONE 2026-10-22T10:15:20Z

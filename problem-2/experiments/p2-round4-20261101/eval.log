@@ -1,0 +1,26 @@
+SHA_OK control.hip 2fe7a85ae88b85499b0e877dc63907af5b1491e169f11d9f17986de6fad697bd
+SHA_OK candidate.hip f1ff276f0fb146b102e0c1c34b76241095dfd5363c25845132fde0a5a170953c
+LOCK_ACQUIRED 2026-11-01T09:41:15Z
+=== [2/6] Official Public Test (18/18 Correctness + 6 Static Benchmarks) ===
+OFFICIAL_ALL_PUBLIC_TESTS_PASSED
+=== [3/6] Stage3 Stress Validation (370 Comprehensive Items) ===
+STAGE3_VALIDATION_PASS count=370
+=== [4/6] Build R5 Matched Benchmark for candidate & control ===
+MATCHED_BUILD_OK candidate
+MATCHED_BUILD_OK control
+=== [5/6] Run Matched Pairs on Target Cases ===
+=========================================================================
+CASE                             CONTROL (ms)   CANDIDATE (ms) SPEEDUP   
+-------------------------------------------------------------------------
+wmh20_n260_uniform.bin           0.0241         0.0230         1.050     x
+wmh21_n320_uniform.bin           0.0777         0.0775         1.002     x
+wmh22_n384_longtail.bin          0.2730         0.1404         1.945     x
+misaligned_250x130x40_d30.bin    0.0119         0.0119         0.999     x
+longtail_1024x1024x256_d5.bin    0.1213         0.1215         0.998     x
+block_1024x1024x256_d25.bin      0.1242         0.1005         1.235     x
+uniform_1024x1024x256_d50.bin    0.4964         0.4977         0.997     x
+-------------------------------------------------------------------------
+GEOMETRIC MEAN                   -              -              1.141     x
+=========================================================================
+P2_ROUND2_EVALUATION_SUCCESS
+P2_EVAL_ALL_COMPLETE 2026-11-01T09:42:22Z

@@ -1,0 +1,42 @@
+{
+  "all_public_passed": true,
+  "correctness_pass_lines": 18,
+  "benchmarks": [
+    {
+      "case": "block_1024x1024x256_d25.bin",
+      "ns_spmm_ms": 0.132,
+      "baseline_ms": 1.061,
+      "speedup": 8.05
+    },
+    {
+      "case": "extreme_2048x2048x512_d1pct.bin",
+      "ns_spmm_ms": 0.081,
+      "baseline_ms": 0.497,
+      "speedup": 6.16
+    },
+    {
+      "case": "longtail_1024x1024x256_d5.bin",
+      "ns_spmm_ms": 0.126,
+      "baseline_ms": 1.926,
+      "speedup": 15.25
+    },
+    {
+      "case": "misaligned_250x130x40_d30.bin",
+      "ns_spmm_ms": 0.012,
+      "baseline_ms": 0.034,
+      "speedup": 2.77
+    },
+    {
+      "case": "uniform_1024x1024x256_d50.bin",
+      "ns_spmm_ms": 0.5,
+      "baseline_ms": 2.105,
+      "speedup": 4.21
+    },
+    {
+      "case": "uniform_2048x2048x512_d10.bin",
+      "ns_spmm_ms": 0.682,
+      "baseline_ms": 4.764,
+      "speedup": 6.98
+    }
+  ]
+}

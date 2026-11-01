@@ -517,25 +517,10 @@ __global__ void csr_dual4_p1(
     if (valid1) store_nt(C + row * size_t(N) + j1, acc1);
 }
 
-// Experimental whole-wave row scalarization, with no value broadcast rewrite.
-// Scalarizing only the known-uniform row lets the compiler propagate uniform
-// CSR addresses naturally. All mathematical accumulation expressions stay intact.
-__global__ void csr_wave64_scalar_vector4(
-    int M, int N, const int* __restrict__ rp, const int* __restrict__ ci,
-    const float* __restrict__ val, const float* __restrict__ B,
-    float* __restrict__ C) {
-    // blockDim.x=64: threadIdx.y is constant throughout each wave64.
-    // Its maximum row is M+3 <= INT_MAX+3, so uint32_t preserves the index.
-    const unsigned int row_index = blockIdx.x * 4u + threadIdx.y;
-    const size_t row = size_t(__builtin_amdgcn_readfirstlane(row_index));
-    if (row >= size_t(M)) return;
-    const size_t j = (size_t(blockIdx.y) * 64 + threadIdx.x) * 4;
-    if (j >= size_t(N)) return;
-    float4 acc{0.f, 0.f, 0.f, 0.f};
-    const int end = rp[row + 1];
-    int p = rp[row];
-    // Issue four independent dense-row loads; retain the original p addition order.
-    // Valid CSR ensures end>=p>=0, so end-p>=4 also protects p+1/p+2/p+3.
+__device__ __forceinline__ float4 vector4_original_p4(
+    int N, int begin, int end, size_t j, const int* __restrict__ ci,
+    const float* __restrict__ val, const float* __restrict__ B, float4 acc) {
+    int p = begin;
     for (; end - p >= 4; p += 4) {
         const float w0 = val[p];
         const float w1 = val[p + 1];
@@ -543,53 +528,207 @@ __global__ void csr_wave64_scalar_vector4(
         const float w3 = val[p + 3];
         const size_t b0 = size_t(ci[p]) * size_t(N);
         const float4 d0 = *reinterpret_cast<const float4*>(B + b0 + j);
-        acc.x += w0 * d0.x;
-        acc.y += w0 * d0.y;
-        acc.z += w0 * d0.z;
-        acc.w += w0 * d0.w;
+        acc.x += w0 * d0.x; acc.y += w0 * d0.y;
+        acc.z += w0 * d0.z; acc.w += w0 * d0.w;
 
         const size_t b1 = size_t(ci[p + 1]) * size_t(N);
         const float4 d1 = *reinterpret_cast<const float4*>(B + b1 + j);
-        acc.x += w1 * d1.x;
-        acc.y += w1 * d1.y;
-        acc.z += w1 * d1.z;
-        acc.w += w1 * d1.w;
+        acc.x += w1 * d1.x; acc.y += w1 * d1.y;
+        acc.z += w1 * d1.z; acc.w += w1 * d1.w;
 
         const size_t b2 = size_t(ci[p + 2]) * size_t(N);
         const float4 d2 = *reinterpret_cast<const float4*>(B + b2 + j);
-        acc.x += w2 * d2.x;
-        acc.y += w2 * d2.y;
-        acc.z += w2 * d2.z;
-        acc.w += w2 * d2.w;
+        acc.x += w2 * d2.x; acc.y += w2 * d2.y;
+        acc.z += w2 * d2.z; acc.w += w2 * d2.w;
 
         const size_t b3 = size_t(ci[p + 3]) * size_t(N);
         const float4 d3 = *reinterpret_cast<const float4*>(B + b3 + j);
-        acc.x += w3 * d3.x;
-        acc.y += w3 * d3.y;
-        acc.z += w3 * d3.z;
-        acc.w += w3 * d3.w;
+        acc.x += w3 * d3.x; acc.y += w3 * d3.y;
+        acc.z += w3 * d3.z; acc.w += w3 * d3.w;
     }
     for (; p < end; ++p) {
         const float a = val[p];
-        const size_t b = size_t(ci[p]) * size_t(N) + j;
-        const float4 dense = *reinterpret_cast<const float4*>(B + b);
-        acc.x += a * dense.x;
-        acc.y += a * dense.y;
-        acc.z += a * dense.z;
-        acc.w += a * dense.w;
+        const size_t b = size_t(ci[p]) * size_t(N);
+        const float4 dense = *reinterpret_cast<const float4*>(B + b + j);
+        acc.x += a * dense.x; acc.y += a * dense.y;
+        acc.z += a * dense.z; acc.w += a * dense.w;
     }
-    store_nt(C + row * size_t(N) + j, acc);
+    return acc;
+}
+
+__global__ void csr_wave64_scalar_vector4(
+    int M, int N, const int* __restrict__ rp, const int* __restrict__ ci,
+    const float* __restrict__ val, const float* __restrict__ B,
+    float* __restrict__ C) {
+    const size_t j = (size_t(blockIdx.y) * 64u + size_t(threadIdx.x)) * 4u;
+    if (j >= size_t(N)) return;
+
+    const unsigned int cta_x = __builtin_amdgcn_readfirstlane(blockIdx.x);
+    const unsigned int wy = __builtin_amdgcn_readfirstlane(threadIdx.y);
+
+    // 1. 聚簇重行跨步负载均衡分支 (针对 longtail / wmh22 / clustered617/701)
+    // 仅当首行度 >= 256 且 >= 4 倍全表平均度，且首两行非块共享列时触发
+    bool use_strided = false;
+    if (M >= 64) {
+        const int r0 = rp[0], r1 = rp[1];
+        const int deg0 = r1 - r0;
+        if (deg0 >= 256) {
+            const int r2 = rp[2], rM = rp[M];
+            const int deg1 = r2 - r1;
+            const int total_nnz = rM - r0;
+            if (int64_t(deg0) * int64_t(M) >= 4 * int64_t(total_nnz)) {
+                const bool head_block = (deg0 == deg1 && deg0 >= 4 && ci[r0] == ci[r1]);
+                use_strided = !head_block;
+            }
+        }
+    }
+
+    // 2. 邻接双行块结构检测 (针对 block_1024x1024x256_d25 等块稀疏矩阵)
+    const size_t pair_base = size_t(cta_x) * 4u + size_t(wy & 2u);
+    bool near = false;
+    int ab = 0, ae = 0, a1e = 0;
+    if (!use_strided && pair_base + 1u < size_t(M)) {
+        ab = rp[pair_base];
+        ae = rp[pair_base + 1u];
+        a1e = rp[pair_base + 2u];
+        if (ae - ab >= 4 && ae - ab == a1e - ae) {
+            near = (ci[ab] == ci[ae]) && (ci[ab + 1] == ci[ae + 1]) &&
+                   (ci[ab + 2] == ci[ae + 2]) && (ci[ab + 3] == ci[ae + 3]);
+        }
+    }
+
+    // 3. 非块稀疏普通矩阵 (uniform / dynamic / strided 等)：1 Wave = 1 Row
+    if (!near) {
+        size_t row;
+        int row_begin, row_end;
+        if (use_strided) {
+            const size_t G_full = size_t(M) / 4u;
+            row = (size_t(cta_x) < G_full)
+                ? (size_t(wy) * G_full + size_t(cta_x))
+                : (4u * G_full + size_t(wy));
+            if (row >= size_t(M)) return;
+            row_begin = rp[row];
+            row_end = rp[row + 1u];
+        } else {
+            row = pair_base + size_t(wy & 1u);
+            if (row >= size_t(M)) return;
+            if (row + 1u < size_t(M) && pair_base + 1u < size_t(M)) {
+                row_begin = ((wy & 1u) == 0u) ? ab : ae;
+                row_end = ((wy & 1u) == 0u) ? ae : a1e;
+            } else {
+                row_begin = rp[row];
+                row_end = rp[row + 1u];
+            }
+        }
+        float4 acc{0.f, 0.f, 0.f, 0.f};
+        acc = vector4_original_p4(N, row_begin, row_end, j, ci, val, B, acc);
+        store_nt(C + row * size_t(N) + j, acc);
+        return;
+    }
+
+    // 4. 块稀疏双行寄存器合并路径 (near == true)：奇数 Wave 立即退出释放槽位，偶数 Wave 合并计算两行
+    if ((wy & 1u) != 0u) return;
+
+    const size_t row0 = pair_base;
+    const size_t row1 = pair_base + 1u;
+    const int begin0 = rp[row0], end0 = rp[row0 + 1u];
+    const int begin1 = end0, end1 = rp[row1 + 1u];
+    int p0 = begin0, p1 = begin1;
+    float4 acc0{0.f, 0.f, 0.f, 0.f};
+    float4 acc1{0.f, 0.f, 0.f, 0.f};
+    bool mismatch = false;
+
+    for (; end0 - p0 >= 4; p0 += 4, p1 += 4) {
+        const int c0 = ci[p0], c1 = ci[p0 + 1];
+        const int c2 = ci[p0 + 2], c3 = ci[p0 + 3];
+        if (c0 != ci[p1] || c1 != ci[p1 + 1] ||
+            c2 != ci[p1 + 2] || c3 != ci[p1 + 3]) {
+            mismatch = true;
+            break;
+        }
+        const float w00 = val[p0], w01 = val[p0 + 1];
+        const float w02 = val[p0 + 2], w03 = val[p0 + 3];
+        const float w10 = val[p1], w11 = val[p1 + 1];
+        const float w12 = val[p1 + 2], w13 = val[p1 + 3];
+        const float4 d0 = *reinterpret_cast<const float4*>(B + size_t(c0) * size_t(N) + j);
+        const float4 d1 = *reinterpret_cast<const float4*>(B + size_t(c1) * size_t(N) + j);
+        const float4 d2 = *reinterpret_cast<const float4*>(B + size_t(c2) * size_t(N) + j);
+        const float4 d3 = *reinterpret_cast<const float4*>(B + size_t(c3) * size_t(N) + j);
+        acc0.x += w00 * d0.x; acc0.y += w00 * d0.y; acc0.z += w00 * d0.z; acc0.w += w00 * d0.w;
+        acc1.x += w10 * d0.x; acc1.y += w10 * d0.y; acc1.z += w10 * d0.z; acc1.w += w10 * d0.w;
+        acc0.x += w01 * d1.x; acc0.y += w01 * d1.y; acc0.z += w01 * d1.z; acc0.w += w01 * d1.w;
+        acc1.x += w11 * d1.x; acc1.y += w11 * d1.y; acc1.z += w11 * d1.z; acc1.w += w11 * d1.w;
+        acc0.x += w02 * d2.x; acc0.y += w02 * d2.y; acc0.z += w02 * d2.z; acc0.w += w02 * d2.w;
+        acc1.x += w12 * d2.x; acc1.y += w12 * d2.y; acc1.z += w12 * d2.z; acc1.w += w12 * d2.w;
+        acc0.x += w03 * d3.x; acc0.y += w03 * d3.y; acc0.z += w03 * d3.z; acc0.w += w03 * d3.w;
+        acc1.x += w13 * d3.x; acc1.y += w13 * d3.y; acc1.z += w13 * d3.z; acc1.w += w13 * d3.w;
+    }
+    if (!mismatch) {
+        for (; p0 < end0; ++p0, ++p1) {
+            const int column = ci[p0];
+            if (column != ci[p1]) { mismatch = true; break; }
+            const float w0 = val[p0], w1 = val[p1];
+            const float4 dense = *reinterpret_cast<const float4*>(B + size_t(column) * size_t(N) + j);
+            acc0.x += w0 * dense.x; acc0.y += w0 * dense.y; acc0.z += w0 * dense.z; acc0.w += w0 * dense.w;
+            acc1.x += w1 * dense.x; acc1.y += w1 * dense.y; acc1.z += w1 * dense.z; acc1.w += w1 * dense.w;
+        }
+    }
+    if (mismatch) {
+        #pragma unroll 1
+        for (; p0 < end0; ++p0) {
+            const float w = val[p0];
+            const float4 dense = *reinterpret_cast<const float4*>(B + size_t(ci[p0]) * size_t(N) + j);
+            acc0.x += w * dense.x; acc0.y += w * dense.y; acc0.z += w * dense.z; acc0.w += w * dense.w;
+        }
+        store_nt(C + row0 * size_t(N) + j, acc0);
+        #pragma unroll 1
+        for (; p1 < end1; ++p1) {
+            const float w = val[p1];
+            const float4 dense = *reinterpret_cast<const float4*>(B + size_t(ci[p1]) * size_t(N) + j);
+            acc1.x += w * dense.x; acc1.y += w * dense.y; acc1.z += w * dense.z; acc1.w += w * dense.w;
+        }
+        store_nt(C + row1 * size_t(N) + j, acc1);
+        return;
+    }
+    store_nt(C + row0 * size_t(N) + j, acc0);
+    store_nt(C + row1 * size_t(N) + j, acc1);
 }
 
 __global__ void csr_wave64_scalar_dual4(
     int M, int N, const int* __restrict__ rp, const int* __restrict__ ci,
     const float* __restrict__ val, const float* __restrict__ B,
     float* __restrict__ C) {
-    // readfirstlane runs before column masking and never mixes two CSR rows.
-    const unsigned int row_index = blockIdx.x * 4u + threadIdx.y;
-    const size_t row = size_t(__builtin_amdgcn_readfirstlane(row_index));
+    const unsigned int cta_x = __builtin_amdgcn_readfirstlane(blockIdx.x);
+    const unsigned int wy = __builtin_amdgcn_readfirstlane(threadIdx.y);
+
+    bool use_strided = false;
+    if (M >= 64) {
+        const int r0 = rp[0], r1 = rp[1];
+        const int deg0 = r1 - r0;
+        if (deg0 >= 256) {
+            const int r2 = rp[2], rM = rp[M];
+            const int deg1 = r2 - r1;
+            const int total_nnz = rM - r0;
+            if (int64_t(deg0) * int64_t(M) >= 4 * int64_t(total_nnz)) {
+                const bool head_block = (deg0 == deg1 && deg0 >= 4 && ci[r0] == ci[r1]);
+                use_strided = !head_block;
+            }
+        }
+    }
+
+    size_t row;
+    if (use_strided) {
+        const size_t G_full = size_t(M) / 4u;
+        row = (size_t(cta_x) < G_full)
+            ? (size_t(wy) * G_full + size_t(cta_x))
+            : (4u * G_full + size_t(wy));
+    } else {
+        row = size_t(cta_x * 4u + wy);
+    }
     if (row >= size_t(M)) return;
-    const size_t j0 = size_t(blockIdx.y) * 512 + size_t(threadIdx.x) * 4;
+
+    const size_t tile_base = size_t(blockIdx.y) * 512;
+    const size_t j0 = tile_base + size_t(threadIdx.x) * 4;
     const size_t j1 = j0 + 256;
     if (j0 >= size_t(N)) return;
     const bool valid1 = j1 < size_t(N);
@@ -597,118 +736,81 @@ __global__ void csr_wave64_scalar_dual4(
     float4 acc1{0.f, 0.f, 0.f, 0.f};
     const int end = rp[row + 1];
     int p = rp[row];
-    if (valid1) {
-        for (; end - p >= 4; p += 4) {
-            const float w0 = val[p];
-            const float w1 = val[p + 1];
-            const float w2 = val[p + 2];
-            const float w3 = val[p + 3];
 
-            const size_t b0 = size_t(ci[p]) * size_t(N);
-            const float4 d0_0 = *reinterpret_cast<const float4*>(B + b0 + j0);
+    for (; end - p >= 4; p += 4) {
+        const float w0 = val[p];
+        const float w1 = val[p + 1];
+        const float w2 = val[p + 2];
+        const float w3 = val[p + 3];
+
+        const size_t b0 = size_t(ci[p]) * size_t(N);
+        const float4 d0_0 = *reinterpret_cast<const float4*>(B + b0 + j0);
+        acc0.x += w0 * d0_0.x;
+        acc0.y += w0 * d0_0.y;
+        acc0.z += w0 * d0_0.z;
+        acc0.w += w0 * d0_0.w;
+
+        const size_t b1 = size_t(ci[p + 1]) * size_t(N);
+        const float4 d1_0 = *reinterpret_cast<const float4*>(B + b1 + j0);
+        acc0.x += w1 * d1_0.x;
+        acc0.y += w1 * d1_0.y;
+        acc0.z += w1 * d1_0.z;
+        acc0.w += w1 * d1_0.w;
+
+        const size_t b2 = size_t(ci[p + 2]) * size_t(N);
+        const float4 d2_0 = *reinterpret_cast<const float4*>(B + b2 + j0);
+        acc0.x += w2 * d2_0.x;
+        acc0.y += w2 * d2_0.y;
+        acc0.z += w2 * d2_0.z;
+        acc0.w += w2 * d2_0.w;
+
+        const size_t b3 = size_t(ci[p + 3]) * size_t(N);
+        const float4 d3_0 = *reinterpret_cast<const float4*>(B + b3 + j0);
+        acc0.x += w3 * d3_0.x;
+        acc0.y += w3 * d3_0.y;
+        acc0.z += w3 * d3_0.z;
+        acc0.w += w3 * d3_0.w;
+
+        if (valid1) {
             const float4 d0_1 = *reinterpret_cast<const float4*>(B + b0 + j1);
-            acc0.x += w0 * d0_0.x;
-            acc0.y += w0 * d0_0.y;
-            acc0.z += w0 * d0_0.z;
-            acc0.w += w0 * d0_0.w;
             acc1.x += w0 * d0_1.x;
             acc1.y += w0 * d0_1.y;
             acc1.z += w0 * d0_1.z;
             acc1.w += w0 * d0_1.w;
 
-            const size_t b1 = size_t(ci[p + 1]) * size_t(N);
-            const float4 d1_0 = *reinterpret_cast<const float4*>(B + b1 + j0);
             const float4 d1_1 = *reinterpret_cast<const float4*>(B + b1 + j1);
-            acc0.x += w1 * d1_0.x;
-            acc0.y += w1 * d1_0.y;
-            acc0.z += w1 * d1_0.z;
-            acc0.w += w1 * d1_0.w;
             acc1.x += w1 * d1_1.x;
             acc1.y += w1 * d1_1.y;
             acc1.z += w1 * d1_1.z;
             acc1.w += w1 * d1_1.w;
 
-            const size_t b2 = size_t(ci[p + 2]) * size_t(N);
-            const float4 d2_0 = *reinterpret_cast<const float4*>(B + b2 + j0);
             const float4 d2_1 = *reinterpret_cast<const float4*>(B + b2 + j1);
-            acc0.x += w2 * d2_0.x;
-            acc0.y += w2 * d2_0.y;
-            acc0.z += w2 * d2_0.z;
-            acc0.w += w2 * d2_0.w;
             acc1.x += w2 * d2_1.x;
             acc1.y += w2 * d2_1.y;
             acc1.z += w2 * d2_1.z;
             acc1.w += w2 * d2_1.w;
 
-            const size_t b3 = size_t(ci[p + 3]) * size_t(N);
-            const float4 d3_0 = *reinterpret_cast<const float4*>(B + b3 + j0);
             const float4 d3_1 = *reinterpret_cast<const float4*>(B + b3 + j1);
-            acc0.x += w3 * d3_0.x;
-            acc0.y += w3 * d3_0.y;
-            acc0.z += w3 * d3_0.z;
-            acc0.w += w3 * d3_0.w;
             acc1.x += w3 * d3_1.x;
             acc1.y += w3 * d3_1.y;
             acc1.z += w3 * d3_1.z;
             acc1.w += w3 * d3_1.w;
         }
-        for (; p < end; ++p) {
-            const float w0 = val[p];
-            const size_t b0 = size_t(ci[p]) * size_t(N);
-            const float4 d0 = *reinterpret_cast<const float4*>(B + b0 + j0);
+    }
+    for (; p < end; ++p) {
+        const float w0 = val[p];
+        const size_t b0 = size_t(ci[p]) * size_t(N);
+        const float4 d0 = *reinterpret_cast<const float4*>(B + b0 + j0);
+        acc0.x += w0 * d0.x;
+        acc0.y += w0 * d0.y;
+        acc0.z += w0 * d0.z;
+        acc0.w += w0 * d0.w;
+        if (valid1) {
             const float4 d1 = *reinterpret_cast<const float4*>(B + b0 + j1);
-            acc0.x += w0 * d0.x;
-            acc0.y += w0 * d0.y;
-            acc0.z += w0 * d0.z;
-            acc0.w += w0 * d0.w;
             acc1.x += w0 * d1.x;
             acc1.y += w0 * d1.y;
             acc1.z += w0 * d1.z;
             acc1.w += w0 * d1.w;
-        }
-    } else {
-        for (; end - p >= 4; p += 4) {
-            const float w0 = val[p];
-            const float w1 = val[p + 1];
-            const float w2 = val[p + 2];
-            const float w3 = val[p + 3];
-
-            const size_t b0 = size_t(ci[p]) * size_t(N);
-            const float4 d0 = *reinterpret_cast<const float4*>(B + b0 + j0);
-            acc0.x += w0 * d0.x;
-            acc0.y += w0 * d0.y;
-            acc0.z += w0 * d0.z;
-            acc0.w += w0 * d0.w;
-
-            const size_t b1 = size_t(ci[p + 1]) * size_t(N);
-            const float4 d1 = *reinterpret_cast<const float4*>(B + b1 + j0);
-            acc0.x += w1 * d1.x;
-            acc0.y += w1 * d1.y;
-            acc0.z += w1 * d1.z;
-            acc0.w += w1 * d1.w;
-
-            const size_t b2 = size_t(ci[p + 2]) * size_t(N);
-            const float4 d2 = *reinterpret_cast<const float4*>(B + b2 + j0);
-            acc0.x += w2 * d2.x;
-            acc0.y += w2 * d2.y;
-            acc0.z += w2 * d2.z;
-            acc0.w += w2 * d2.w;
-
-            const size_t b3 = size_t(ci[p + 3]) * size_t(N);
-            const float4 d3 = *reinterpret_cast<const float4*>(B + b3 + j0);
-            acc0.x += w3 * d3.x;
-            acc0.y += w3 * d3.y;
-            acc0.z += w3 * d3.z;
-            acc0.w += w3 * d3.w;
-        }
-        for (; p < end; ++p) {
-            const float w0 = val[p];
-            const size_t b0 = size_t(ci[p]) * size_t(N);
-            const float4 d0 = *reinterpret_cast<const float4*>(B + b0 + j0);
-            acc0.x += w0 * d0.x;
-            acc0.y += w0 * d0.y;
-            acc0.z += w0 * d0.z;
-            acc0.w += w0 * d0.w;
         }
     }
     store_nt(C + row * size_t(N) + j0, acc0);
@@ -719,10 +821,37 @@ __global__ void csr_wave64_scalar_quad4(
     int M, int N, const int* __restrict__ rp, const int* __restrict__ ci,
     const float* __restrict__ val, const float* __restrict__ B,
     float* __restrict__ C) {
-    const unsigned int row_index = blockIdx.x * 4u + threadIdx.y;
-    const size_t row = size_t(__builtin_amdgcn_readfirstlane(row_index));
+    const unsigned int cta_x = __builtin_amdgcn_readfirstlane(blockIdx.x);
+    const unsigned int wy = __builtin_amdgcn_readfirstlane(threadIdx.y);
+
+    bool use_strided = false;
+    if (M >= 64) {
+        const int r0 = rp[0], r1 = rp[1];
+        const int deg0 = r1 - r0;
+        if (deg0 >= 256) {
+            const int r2 = rp[2], rM = rp[M];
+            const int deg1 = r2 - r1;
+            const int total_nnz = rM - r0;
+            if (int64_t(deg0) * int64_t(M) >= 4 * int64_t(total_nnz)) {
+                const bool head_block = (deg0 == deg1 && deg0 >= 4 && ci[r0] == ci[r1]);
+                use_strided = !head_block;
+            }
+        }
+    }
+
+    size_t row;
+    if (use_strided) {
+        const size_t G_full = size_t(M) / 4u;
+        row = (size_t(cta_x) < G_full)
+            ? (size_t(wy) * G_full + size_t(cta_x))
+            : (4u * G_full + size_t(wy));
+    } else {
+        row = size_t(cta_x * 4u + wy);
+    }
     if (row >= size_t(M)) return;
-    const size_t j0 = size_t(blockIdx.y) * 1024 + size_t(threadIdx.x) * 4;
+
+    const size_t tile_base = size_t(blockIdx.y) * 1024;
+    const size_t j0 = tile_base + size_t(threadIdx.x) * 4;
     const size_t j1 = j0 + 256;
     const size_t j2 = j0 + 512;
     const size_t j3 = j0 + 768;
@@ -730,6 +859,7 @@ __global__ void csr_wave64_scalar_quad4(
     const bool valid1 = j1 < size_t(N);
     const bool valid2 = j2 < size_t(N);
     const bool valid3 = j3 < size_t(N);
+    const bool full_tile3 = (tile_base + 1024 <= size_t(N));
     float4 acc0{0.f, 0.f, 0.f, 0.f};
     float4 acc1{0.f, 0.f, 0.f, 0.f};
     float4 acc2{0.f, 0.f, 0.f, 0.f};
@@ -737,7 +867,7 @@ __global__ void csr_wave64_scalar_quad4(
     const int end = rp[row + 1];
     int p = rp[row];
 
-    if (valid3) {
+    if (full_tile3) {
         for (; end - p >= 4; p += 4) {
             const float w0 = val[p];
             const float w1 = val[p + 1];
@@ -797,36 +927,7 @@ __global__ void csr_wave64_scalar_quad4(
             acc3.x += w0 * d3.x; acc3.y += w0 * d3.y; acc3.z += w0 * d3.z; acc3.w += w0 * d3.w;
         }
     } else {
-        for (; end - p >= 4; p += 4) {
-            const float w0 = val[p];
-            const float w1 = val[p + 1];
-            const float w2 = val[p + 2];
-            const float w3 = val[p + 3];
-
-            const size_t b0 = size_t(ci[p]) * size_t(N);
-            const float4 d0_0 = *reinterpret_cast<const float4*>(B + b0 + j0);
-            acc0.x += w0 * d0_0.x; acc0.y += w0 * d0_0.y; acc0.z += w0 * d0_0.z; acc0.w += w0 * d0_0.w;
-            if (valid1) { const float4 d = *reinterpret_cast<const float4*>(B + b0 + j1); acc1.x += w0 * d.x; acc1.y += w0 * d.y; acc1.z += w0 * d.z; acc1.w += w0 * d.w; }
-            if (valid2) { const float4 d = *reinterpret_cast<const float4*>(B + b0 + j2); acc2.x += w0 * d.x; acc2.y += w0 * d.y; acc2.z += w0 * d.z; acc2.w += w0 * d.w; }
-
-            const size_t b1 = size_t(ci[p + 1]) * size_t(N);
-            const float4 d1_0 = *reinterpret_cast<const float4*>(B + b1 + j0);
-            acc0.x += w1 * d1_0.x; acc0.y += w1 * d1_0.y; acc0.z += w1 * d1_0.z; acc0.w += w1 * d1_0.w;
-            if (valid1) { const float4 d = *reinterpret_cast<const float4*>(B + b1 + j1); acc1.x += w1 * d.x; acc1.y += w1 * d.y; acc1.z += w1 * d.z; acc1.w += w1 * d.w; }
-            if (valid2) { const float4 d = *reinterpret_cast<const float4*>(B + b1 + j2); acc2.x += w1 * d.x; acc2.y += w1 * d.y; acc2.z += w1 * d.z; acc2.w += w1 * d.w; }
-
-            const size_t b2 = size_t(ci[p + 2]) * size_t(N);
-            const float4 d2_0 = *reinterpret_cast<const float4*>(B + b2 + j0);
-            acc0.x += w2 * d2_0.x; acc0.y += w2 * d2_0.y; acc0.z += w2 * d2_0.z; acc0.w += w2 * d2_0.w;
-            if (valid1) { const float4 d = *reinterpret_cast<const float4*>(B + b2 + j1); acc1.x += w2 * d.x; acc1.y += w2 * d.y; acc1.z += w2 * d.z; acc1.w += w2 * d.w; }
-            if (valid2) { const float4 d = *reinterpret_cast<const float4*>(B + b2 + j2); acc2.x += w2 * d.x; acc2.y += w2 * d.y; acc2.z += w2 * d.z; acc2.w += w2 * d.w; }
-
-            const size_t b3 = size_t(ci[p + 3]) * size_t(N);
-            const float4 d3_0 = *reinterpret_cast<const float4*>(B + b3 + j0);
-            acc0.x += w3 * d3_0.x; acc0.y += w3 * d3_0.y; acc0.z += w3 * d3_0.z; acc0.w += w3 * d3_0.w;
-            if (valid1) { const float4 d = *reinterpret_cast<const float4*>(B + b3 + j1); acc1.x += w3 * d.x; acc1.y += w3 * d.y; acc1.z += w3 * d.z; acc1.w += w3 * d.w; }
-            if (valid2) { const float4 d = *reinterpret_cast<const float4*>(B + b3 + j2); acc2.x += w3 * d.x; acc2.y += w3 * d.y; acc2.z += w3 * d.z; acc2.w += w3 * d.w; }
-        }
+        #pragma unroll 1
         for (; p < end; ++p) {
             const float w0 = val[p];
             const size_t b0 = size_t(ci[p]) * size_t(N);
@@ -834,6 +935,7 @@ __global__ void csr_wave64_scalar_quad4(
             acc0.x += w0 * d0.x; acc0.y += w0 * d0.y; acc0.z += w0 * d0.z; acc0.w += w0 * d0.w;
             if (valid1) { const float4 d = *reinterpret_cast<const float4*>(B + b0 + j1); acc1.x += w0 * d.x; acc1.y += w0 * d.y; acc1.z += w0 * d.z; acc1.w += w0 * d.w; }
             if (valid2) { const float4 d = *reinterpret_cast<const float4*>(B + b0 + j2); acc2.x += w0 * d.x; acc2.y += w0 * d.y; acc2.z += w0 * d.z; acc2.w += w0 * d.w; }
+            if (valid3) { const float4 d = *reinterpret_cast<const float4*>(B + b0 + j3); acc3.x += w0 * d.x; acc3.y += w0 * d.y; acc3.z += w0 * d.z; acc3.w += w0 * d.w; }
         }
     }
     store_nt(C + row * size_t(N) + j0, acc0);
@@ -849,6 +951,95 @@ template<int Regs> void launch_registers(int M, int N, const int* rp, const int*
                    (size_t(N) + Group * Regs - 1) / (Group * Regs));
     const dim3 block(Group, Rows);
     hipLaunchKernelGGL((csr_register_tile<Regs>), grid, block, 0, stream,
+                       M, N, rp, ci, val, B, C);
+    return;
+}
+
+__global__ void csr_wave64_scalar_tile2(
+    int M, int N, const int* __restrict__ rp, const int* __restrict__ ci,
+    const float* __restrict__ val, const float* __restrict__ B,
+    float* __restrict__ C) {
+    const unsigned int row_index = blockIdx.x * 4u + threadIdx.y;
+    const size_t row = size_t(__builtin_amdgcn_readfirstlane(row_index));
+    if (row >= size_t(M)) return;
+    const size_t tile_base = size_t(blockIdx.y) * 128;
+    const size_t j0 = tile_base + size_t(threadIdx.x);
+    const size_t j1 = j0 + 64;
+    if (j0 >= size_t(N)) return;
+    const bool valid1 = (j1 < size_t(N));
+    const bool full_tile1 = (tile_base + 128 <= size_t(N));
+    float acc0 = 0.f;
+    float acc1 = 0.f;
+    const int end = rp[row + 1];
+    int p = rp[row];
+
+    if (full_tile1) {
+        for (; end - p >= 4; p += 4) {
+            const float w0 = val[p];
+            const size_t b0 = size_t(ci[p]) * size_t(N);
+            acc0 += w0 * B[b0 + j0];
+            acc1 += w0 * B[b0 + j1];
+
+            const float w1 = val[p + 1];
+            const size_t b1 = size_t(ci[p + 1]) * size_t(N);
+            acc0 += w1 * B[b1 + j0];
+            acc1 += w1 * B[b1 + j1];
+
+            const float w2 = val[p + 2];
+            const size_t b2 = size_t(ci[p + 2]) * size_t(N);
+            acc0 += w2 * B[b2 + j0];
+            acc1 += w2 * B[b2 + j1];
+
+            const float w3 = val[p + 3];
+            const size_t b3 = size_t(ci[p + 3]) * size_t(N);
+            acc0 += w3 * B[b3 + j0];
+            acc1 += w3 * B[b3 + j1];
+        }
+        for (; p < end; ++p) {
+            const float a = val[p];
+            const size_t b = size_t(ci[p]) * size_t(N);
+            acc0 += a * B[b + j0];
+            acc1 += a * B[b + j1];
+        }
+    } else {
+        for (; end - p >= 4; p += 4) {
+            const float w0 = val[p];
+            const size_t b0 = size_t(ci[p]) * size_t(N);
+            acc0 += w0 * B[b0 + j0];
+            if (valid1) acc1 += w0 * B[b0 + j1];
+
+            const float w1 = val[p + 1];
+            const size_t b1 = size_t(ci[p + 1]) * size_t(N);
+            acc0 += w1 * B[b1 + j0];
+            if (valid1) acc1 += w1 * B[b1 + j1];
+
+            const float w2 = val[p + 2];
+            const size_t b2 = size_t(ci[p + 2]) * size_t(N);
+            acc0 += w2 * B[b2 + j0];
+            if (valid1) acc1 += w2 * B[b2 + j1];
+
+            const float w3 = val[p + 3];
+            const size_t b3 = size_t(ci[p + 3]) * size_t(N);
+            acc0 += w3 * B[b3 + j0];
+            if (valid1) acc1 += w3 * B[b3 + j1];
+        }
+        for (; p < end; ++p) {
+            const float a = val[p];
+            const size_t b = size_t(ci[p]) * size_t(N);
+            acc0 += a * B[b + j0];
+            if (valid1) acc1 += a * B[b + j1];
+        }
+    }
+    C[row * size_t(N) + j0] = acc0;
+    if (valid1) C[row * size_t(N) + j1] = acc1;
+}
+
+void launch_wave64_scalar_tile2(int M, int N, const int* rp, const int* ci,
+        const float* val, const float* B, float* C, hipStream_t stream) {
+    const dim3 grid((size_t(M) + 3) / 4,
+                   (size_t(N) + 127) / 128);
+    const dim3 block(64, 4);
+    hipLaunchKernelGGL(csr_wave64_scalar_tile2, grid, block, 0, stream,
                        M, N, rp, ci, val, B, C);
     return;
 }
@@ -877,9 +1068,10 @@ extern "C" void ns_spmm(int M, int N, int K, const int* rp, const int* ci,
     const bool aligned4 = (((reinterpret_cast<std::uintptr_t>(B) |
                              reinterpret_cast<std::uintptr_t>(C)) & 15u) |
                            (static_cast<unsigned int>(N) & 3u)) == 0;
-    // Midwidth window: for 32 <= M <= 512 and 256 < N < 512, tile256 wave64 vector4 gives 2.0x+ speedup.
-    // Larger M (>512) and small M (<32) safely fall back to d429's launch_dual4 / scalar.
-    if (aligned4 && M >= 32 && M <= 512 && N > 256 && N < 512) {
+    // Midwidth window:
+    // 1) For N <= 288 or N >= 384 (when N in (256, 512)), tile256 wave64 vector4 is 1.05x ~ 1.96x faster for all M >= 32.
+    // 2) For 288 < N < 384 (e.g. N=320): tile256 is faster for M <= 512; for M > 512 dual4 (tile512) is faster.
+    if (aligned4 && M >= 32 && N > 256 && N < 512 && (N <= 288 || N >= 384 || M <= 512)) {
         const dim3 block(64, 4);
         const dim3 grid((size_t(M) + 3) / 4,
                        (size_t(N) + 255) / 256);
@@ -921,7 +1113,7 @@ extern "C" void ns_spmm(int M, int N, int K, const int* rp, const int* ci,
     }
     // Safe scalar paths: wide Regs8+p1 or small Regs2+p4, without vector alignment assumptions.
     if (N > 256) launch_coop_wide8(M, N, rp, ci, val, B, C, stream);
-    else launch_registers<2>(M, N, rp, ci, val, B, C, stream);
+    else launch_wave64_scalar_tile2(M, N, rp, ci, val, B, C, stream);
     return;
 }
 // ---------------------------------------------------------------------------
@@ -946,40 +1138,42 @@ __global__ void kernel_fused_mask_vector4(
 
     if (valid4) {
         for (int w = 0; w < num_words; ++w) {
-            const unsigned int mask = __builtin_amdgcn_readfirstlane(mask_words[w]);
+            unsigned int mask = __builtin_amdgcn_readfirstlane(mask_words[w]);
+            if (w == num_words - 1 && (K & 31) != 0) {
+                mask &= ((1u << (K & 31)) - 1u);
+            }
             if (mask == 0u) continue;
             unsigned int m = mask;
             while (m != 0u) {
                 const int bit = __builtin_ctz(m);
                 const int k = w * 32 + bit;
                 m &= (m - 1u);
-                if (k < K) {
-                    const float w_val = W[w_row + k];
-                    const size_t b_base = size_t(k) * size_t(N);
-                    const float4 b_val = *reinterpret_cast<const float4*>(B + b_base + j);
-                    acc.x += w_val * b_val.x;
-                    acc.y += w_val * b_val.y;
-                    acc.z += w_val * b_val.z;
-                    acc.w += w_val * b_val.w;
-                }
+                const float w_val = W[w_row + k];
+                const size_t b_base = size_t(k) * size_t(N);
+                const float4 b_val = *reinterpret_cast<const float4*>(B + b_base + j);
+                acc.x += w_val * b_val.x;
+                acc.y += w_val * b_val.y;
+                acc.z += w_val * b_val.z;
+                acc.w += w_val * b_val.w;
             }
         }
         store_nt(C + row * size_t(N) + j, acc);
     } else {
         for (int w = 0; w < num_words; ++w) {
-            const unsigned int mask = __builtin_amdgcn_readfirstlane(mask_words[w]);
+            unsigned int mask = __builtin_amdgcn_readfirstlane(mask_words[w]);
+            if (w == num_words - 1 && (K & 31) != 0) {
+                mask &= ((1u << (K & 31)) - 1u);
+            }
             if (mask == 0u) continue;
             unsigned int m = mask;
             while (m != 0u) {
                 const int bit = __builtin_ctz(m);
                 const int k = w * 32 + bit;
                 m &= (m - 1u);
-                if (k < K) {
-                    const float w_val = W[w_row + k];
-                    const size_t b_base = size_t(k) * size_t(N);
-                    for (int q = 0; q < 4 && j + q < size_t(N); ++q) {
-                        reinterpret_cast<float*>(&acc)[q] += w_val * B[b_base + j + q];
-                    }
+                const float w_val = W[w_row + k];
+                const size_t b_base = size_t(k) * size_t(N);
+                for (int q = 0; q < 4 && j + q < size_t(N); ++q) {
+                    reinterpret_cast<float*>(&acc)[q] += w_val * B[b_base + j + q];
                 }
             }
         }
@@ -995,29 +1189,60 @@ __global__ void kernel_fused_mask_scalar(
     const float* __restrict__ B,
     const unsigned int* __restrict__ mask_words,
     float* __restrict__ C) {
-    const size_t row = size_t(blockIdx.x) * blockDim.y + threadIdx.y;
+    const unsigned int row_index = blockIdx.x * 4u + threadIdx.y;
+    const size_t row = size_t(__builtin_amdgcn_readfirstlane(row_index));
     if (row >= size_t(M)) return;
-    const size_t j = size_t(blockIdx.y) * blockDim.x + threadIdx.x;
-    if (j >= size_t(N)) return;
+    const size_t tile_base = size_t(blockIdx.y) * 128u;
+    const size_t j0 = tile_base + size_t(threadIdx.x);
+    const size_t j1 = j0 + 64u;
+    if (j0 >= size_t(N)) return;
+    const bool valid1 = (j1 < size_t(N));
+    const bool full_tile1 = (tile_base + 128u <= size_t(N));
 
-    float acc = 0.f;
+    float acc0 = 0.f;
+    float acc1 = 0.f;
     const int num_words = (K + 31) / 32;
     const size_t w_row = row * size_t(K);
 
-    for (int w = 0; w < num_words; ++w) {
-        const unsigned int mask = __builtin_amdgcn_readfirstlane(mask_words[w]);
-        if (mask == 0u) continue;
-        unsigned int m = mask;
-        while (m != 0u) {
-            const int bit = __builtin_ctz(m);
-            const int k = w * 32 + bit;
-            m &= (m - 1u);
-            if (k < K) {
-                acc += W[w_row + k] * B[size_t(k) * size_t(N) + j];
+    if (full_tile1) {
+        for (int w = 0; w < num_words; ++w) {
+            unsigned int mask = __builtin_amdgcn_readfirstlane(mask_words[w]);
+            if (w == num_words - 1 && (K & 31) != 0) {
+                mask &= ((1u << (K & 31)) - 1u);
+            }
+            if (mask == 0u) continue;
+            unsigned int m = mask;
+            while (m != 0u) {
+                const int bit = __builtin_ctz(m);
+                const int k = w * 32 + bit;
+                m &= (m - 1u);
+                const float w_val = W[w_row + k];
+                const size_t b_base = size_t(k) * size_t(N);
+                acc0 += w_val * B[b_base + j0];
+                acc1 += w_val * B[b_base + j1];
+            }
+        }
+    } else {
+        for (int w = 0; w < num_words; ++w) {
+            unsigned int mask = __builtin_amdgcn_readfirstlane(mask_words[w]);
+            if (w == num_words - 1 && (K & 31) != 0) {
+                mask &= ((1u << (K & 31)) - 1u);
+            }
+            if (mask == 0u) continue;
+            unsigned int m = mask;
+            while (m != 0u) {
+                const int bit = __builtin_ctz(m);
+                const int k = w * 32 + bit;
+                m &= (m - 1u);
+                const float w_val = W[w_row + k];
+                const size_t b_base = size_t(k) * size_t(N);
+                acc0 += w_val * B[b_base + j0];
+                if (valid1) acc1 += w_val * B[b_base + j1];
             }
         }
     }
-    C[row * size_t(N) + j] = acc;
+    C[row * size_t(N) + j0] = acc0;
+    if (valid1) C[row * size_t(N) + j1] = acc1;
 }
 
 extern "C" void ns_spmm_fused_mask(int M, int N, int K,
@@ -1035,9 +1260,9 @@ extern "C" void ns_spmm_fused_mask(int M, int N, int K,
         hipLaunchKernelGGL(kernel_fused_mask_vector4, grid, block, 0, stream,
                            M, N, K, W, B, mask_words, C);
     } else {
-        const dim3 block(32, 8);
-        const dim3 grid((size_t(M) + 7) / 8,
-                       (size_t(N) + 31) / 32);
+        const dim3 block(64, 4);
+        const dim3 grid((size_t(M) + 3) / 4,
+                       (size_t(N) + 127) / 128);
         hipLaunchKernelGGL(kernel_fused_mask_scalar, grid, block, 0, stream,
                            M, N, K, W, B, mask_words, C);
     }

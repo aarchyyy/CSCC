@@ -1,0 +1,8 @@
+{
+  "purpose": "P1 RoPE new-standard final correctness verification",
+  "scope": "official updated evaluator e9c68a17 + schema2 reference 56a0a5c9; adapted candidate 2b5836cd/41832356; production untouched",
+  "gates": ["gate_updated.py --mode adapted"],
+  "evaluations": ["round-1", "round-2", "round-3"],
+  "shared_lock": "/root/private_data/p2-workspace-20261008/.p2-test.lock",
+  "note": "No legacy runs; official final semantics are standard."
+}
