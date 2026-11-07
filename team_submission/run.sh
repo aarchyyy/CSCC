@@ -5,6 +5,11 @@ TEAM_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 # 自动探测官方评测器目录 (若未显式预设 CONTEST_CODE_DIR)
 if [[ -z "${CONTEST_CODE_DIR:-}" ]]; then
     for candidate in \
+        "/root/第一题_4/code" \
+        "/root/private_data/第一题_4/code" \
+        "/work/home/[REDACTED_USER]/第一题_4/code" \
+        "$TEAM_ROOT/../../第一题_4/code" \
+        "$TEAM_ROOT/../第一题_4/code" \
         "/root/private_data/第一题_3/code" \
         "/work/home/[REDACTED_USER]/第一题_3/code" \
         "$TEAM_ROOT/../../第一题_3/code" \

@@ -345,8 +345,8 @@ class PrefillGraphBank:
 
 
 class ExactPrefixGraphPool:
-    """Two retained capture threads; immutable weights, separate lane state."""
-    def __init__(self, runner, capacity, clear_kv, prefill_graph=False):
+    """Retained capture threads; immutable weights, separate lane state."""
+    def __init__(self, runner, capacity, clear_kv, prefill_graph=False, num_lanes=None):
         if type(prefill_graph) is not bool:
             raise TypeError('prefill_graph must be bool')
         if prefill_graph and (capacity < 192 or clear_kv):
@@ -360,32 +360,33 @@ class ExactPrefixGraphPool:
         self.prefill_graph, self.prefill_setup = prefill_graph, None
         self._lock = threading.Lock()
         self._closed = False
+        if num_lanes is None:
+            num_lanes = int(os.environ.get('PREFIX_GRAPH_LANES', '4'))
+        self.num_lanes = num_lanes
         self.executors = [ThreadPoolExecutor(max_workers=1, thread_name_prefix=f'prefix-lane-{i}')
-                          for i in range(2)]
+                          for i in range(num_lanes)]
         runner._sync()
         started = time.perf_counter()
         try:
-            # Captures must not overlap. Keep BOTH threads alive so their
+            # Captures must not overlap. Keep ALL threads alive so their
             # thread-local native BLAS handles are not returned to the pool.
             with sdpa_kernel(SDPBackend.MATH):
                 for i, executor in enumerate(self.executors):
-                    lane = executor.submit(self._initialize_lane, runner, capacity, clear_kv, i).result()
+                    lane = executor.submit(self._initialize_lane, runner, capacity, clear_kv, i, num_lanes).result()
                     self.lanes.append(lane)
-            if len({lane.capture_thread_id for lane in self.lanes}) != 2:
+            if len({lane.capture_thread_id for lane in self.lanes}) != num_lanes:
                 raise RuntimeError('Graph lanes require distinct retained capture threads')
-            self.setup = dict(lanes=2, shapes_per_lane=capacity - 1,
+            self.setup = dict(lanes=num_lanes, shapes_per_lane=capacity - 1,
                               setup_s=time.perf_counter() - started,
                               capture_thread_ids=[lane.capture_thread_id for lane in self.lanes],
                               lane_setup=[lane.graph.setup for lane in self.lanes])
             print(f'PREFIX GRAPH LANES INITIALIZATION: {self.setup}', flush=True)
             if prefill_graph:
-                # Preserve the verified capture order: BOTH old decode lanes
-                # complete first, then capture the two generic prefill banks.
                 prefill_started = time.perf_counter()
                 with sdpa_kernel(SDPBackend.MATH):
                     setup = [executor.submit(self._initialize_prefill_bank, i).result()
                              for i, executor in enumerate(self.executors)]
-                self.prefill_setup = dict(lanes=2, shapes_per_lane=64,
+                self.prefill_setup = dict(lanes=num_lanes, shapes_per_lane=64,
                     setup_s=time.perf_counter() - prefill_started,
                     capture_thread_ids=[lane.capture_thread_id for lane in self.lanes], lane_setup=setup)
                 print(f'PREFIX PREFILL GRAPH INITIALIZATION: {self.prefill_setup}', flush=True)
@@ -395,13 +396,14 @@ class ExactPrefixGraphPool:
 
     @staticmethod
     @torch.inference_mode()
-    def _initialize_lane(runner, capacity, clear_kv, lane_index):
+    def _initialize_lane(runner, capacity, clear_kv, lane_index, total_lanes=None):
+        total_lanes = total_lanes or 2
         with torch.cuda.device(runner.device):
             stream = torch.cuda.Stream(device=runner.device)
             proxy = SimpleNamespace(model=runner.model, tokenizer=runner.tokenizer,
                                     semantics=runner.semantics, device=runner.device,
                                     _sync=stream.synchronize)
-            print(f'PREFIX GRAPH LANE {lane_index + 1}/2; thread={threading.get_ident()}', flush=True)
+            print(f'PREFIX GRAPH LANE {lane_index + 1}/{total_lanes}; thread={threading.get_ident()}', flush=True)
             with torch.cuda.stream(stream):
                 graph = ExactPrefixGraph(proxy, capacity, clear_kv)
                 graph.capture()
@@ -456,7 +458,7 @@ class ExactPrefixGraphPool:
                 target = supported if self.lanes[0].graph.supports(ids, count) else dynamic
                 target.append((index, ids))
             rows = [None] * len(encoded)
-            active = min(2, len(supported))
+            active = min(len(self.lanes), len(supported))
             self.runner.last_batch_stats.update(graph_requests=len(supported),
                                                 dynamic_single_requests=len(dynamic), graph_lanes=active)
             # The backend flags are process-global. Every worker must finish
@@ -506,12 +508,13 @@ class BatchedGreedyRunner:
         # explicit overrides retain the corresponding original generation path.
         graph_config = {
             'PREFIX_GRAPH': os.environ.get('PREFIX_GRAPH', '1'),
-            'PREFIX_GRAPH_LANES': os.environ.get('PREFIX_GRAPH_LANES', '2'),
+            'PREFIX_GRAPH_LANES': os.environ.get('PREFIX_GRAPH_LANES', '4'),
             'PREFIX_GRAPH_CAPACITY': os.environ.get('PREFIX_GRAPH_CAPACITY', '300'),
             'PREFIX_CLEAR_KV': os.environ.get('PREFIX_CLEAR_KV', '0'),
         }
+        lanes_count = int(graph_config['PREFIX_GRAPH_LANES'])
         prefill_supported = (graph_config['PREFIX_GRAPH'] == '1'
-                             and graph_config['PREFIX_GRAPH_LANES'] == '2'
+                             and lanes_count >= 2
                              and int(graph_config['PREFIX_GRAPH_CAPACITY']) >= 192
                              and graph_config['PREFIX_CLEAR_KV'] == '0')
         prefill = os.environ.get('PREFIX_PREFILL_GRAPH', '1' if prefill_supported else '0')
@@ -521,7 +524,7 @@ class BatchedGreedyRunner:
         self.prefix_prefill_graph = prefill == '1'
         if self.prefix_prefill_graph and not prefill_supported:
             raise ValueError('PREFIX_PREFILL_GRAPH=1 requires PREFIX_GRAPH=1, '
-                             'PREFIX_GRAPH_LANES=2, PREFIX_GRAPH_CAPACITY>=192, PREFIX_CLEAR_KV=0')
+                             'PREFIX_GRAPH_LANES>=2, PREFIX_GRAPH_CAPACITY>=192, PREFIX_CLEAR_KV=0')
         self.max_batch_size = int(os.environ.get("MAX_BATCH_SIZE", "4"))
         self.max_batch_tokens = int(os.environ.get("MAX_BATCH_TOKENS", "4096"))
         # Direction B1: Prefill chunk size resolution with priority:
@@ -591,21 +594,22 @@ class BatchedGreedyRunner:
             clear = graph_config['PREFIX_CLEAR_KV']
             if clear not in ('0', '1'):
                 raise ValueError('PREFIX_CLEAR_KV must be 0 or 1')
-            lanes = graph_config['PREFIX_GRAPH_LANES']
-            if lanes == '1':
+            lanes = int(graph_config['PREFIX_GRAPH_LANES'])
+            if lanes == 1:
                 self.prefix_graph = ExactPrefixGraph(self, capacity, clear_kv=clear == '1')
                 self.prefix_graph.capture()
-            elif lanes == '2':
+            elif lanes >= 2:
                 self.prefix_graph_pool = ExactPrefixGraphPool(self, capacity, clear_kv=clear == '1',
-                                                              prefill_graph=self.prefix_prefill_graph)
+                                                              prefill_graph=self.prefix_prefill_graph,
+                                                              num_lanes=lanes)
             else:
-                raise ValueError('PREFIX_GRAPH_LANES must be 1 or 2')
+                raise ValueError('PREFIX_GRAPH_LANES must be positive integer')
         print(f"Runner: PyTorch math SDPA; semantics={self.semantics}; "
               f"max_batch_size={self.max_batch_size}; "
               f"max_batch_tokens={self.max_batch_tokens}; "
               f"batch_replay={self.batch_replay}; replay_rtol={self.replay_rtol}; "
               f"prefix_graph={self.prefix_graph is not None or self.prefix_graph_pool is not None}; "
-              f"prefix_graph_lanes={2 if self.prefix_graph_pool is not None else int(self.prefix_graph is not None)}; "
+              f"prefix_graph_lanes={len(self.prefix_graph_pool.lanes) if self.prefix_graph_pool is not None else int(self.prefix_graph is not None)}; "
               f"prefix_prefill_graph={self.prefix_prefill_graph}; "
               f"prefix_clear_kv={getattr(self.prefix_graph_pool or self.prefix_graph, 'clear_kv', None)}", flush=True)
 
