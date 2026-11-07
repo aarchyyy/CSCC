@@ -521,30 +521,77 @@ __device__ __forceinline__ float4 vector4_original_p4(
     int N, int begin, int end, size_t j, const int* __restrict__ ci,
     const float* __restrict__ val, const float* __restrict__ B, float4 acc) {
     int p = begin;
-    for (; end - p >= 4; p += 4) {
-        const float w0 = val[p];
-        const float w1 = val[p + 1];
-        const float w2 = val[p + 2];
-        const float w3 = val[p + 3];
+    for (; end - p >= 16; p += 16) {
+        const float w0 = val[p], w1 = val[p + 1], w2 = val[p + 2], w3 = val[p + 3];
+        const float w4 = val[p + 4], w5 = val[p + 5], w6 = val[p + 6], w7 = val[p + 7];
+        const float w8 = val[p + 8], w9 = val[p + 9], w10 = val[p + 10], w11 = val[p + 11];
+        const float w12 = val[p + 12], w13 = val[p + 13], w14 = val[p + 14], w15 = val[p + 15];
+
         const size_t b0 = size_t(ci[p]) * size_t(N);
-        const float4 d0 = *reinterpret_cast<const float4*>(B + b0 + j);
-        acc.x += w0 * d0.x; acc.y += w0 * d0.y;
-        acc.z += w0 * d0.z; acc.w += w0 * d0.w;
-
         const size_t b1 = size_t(ci[p + 1]) * size_t(N);
-        const float4 d1 = *reinterpret_cast<const float4*>(B + b1 + j);
-        acc.x += w1 * d1.x; acc.y += w1 * d1.y;
-        acc.z += w1 * d1.z; acc.w += w1 * d1.w;
-
         const size_t b2 = size_t(ci[p + 2]) * size_t(N);
-        const float4 d2 = *reinterpret_cast<const float4*>(B + b2 + j);
-        acc.x += w2 * d2.x; acc.y += w2 * d2.y;
-        acc.z += w2 * d2.z; acc.w += w2 * d2.w;
-
         const size_t b3 = size_t(ci[p + 3]) * size_t(N);
+        const size_t b4 = size_t(ci[p + 4]) * size_t(N);
+        const size_t b5 = size_t(ci[p + 5]) * size_t(N);
+        const size_t b6 = size_t(ci[p + 6]) * size_t(N);
+        const size_t b7 = size_t(ci[p + 7]) * size_t(N);
+        const size_t b8 = size_t(ci[p + 8]) * size_t(N);
+        const size_t b9 = size_t(ci[p + 9]) * size_t(N);
+        const size_t b10 = size_t(ci[p + 10]) * size_t(N);
+        const size_t b11 = size_t(ci[p + 11]) * size_t(N);
+        const size_t b12 = size_t(ci[p + 12]) * size_t(N);
+        const size_t b13 = size_t(ci[p + 13]) * size_t(N);
+        const size_t b14 = size_t(ci[p + 14]) * size_t(N);
+        const size_t b15 = size_t(ci[p + 15]) * size_t(N);
+
+        const float4 d0 = *reinterpret_cast<const float4*>(B + b0 + j);
+        const float4 d1 = *reinterpret_cast<const float4*>(B + b1 + j);
+        const float4 d2 = *reinterpret_cast<const float4*>(B + b2 + j);
         const float4 d3 = *reinterpret_cast<const float4*>(B + b3 + j);
-        acc.x += w3 * d3.x; acc.y += w3 * d3.y;
-        acc.z += w3 * d3.z; acc.w += w3 * d3.w;
+        const float4 d4 = *reinterpret_cast<const float4*>(B + b4 + j);
+        const float4 d5 = *reinterpret_cast<const float4*>(B + b5 + j);
+        const float4 d6 = *reinterpret_cast<const float4*>(B + b6 + j);
+        const float4 d7 = *reinterpret_cast<const float4*>(B + b7 + j);
+        const float4 d8 = *reinterpret_cast<const float4*>(B + b8 + j);
+        const float4 d9 = *reinterpret_cast<const float4*>(B + b9 + j);
+        const float4 d10 = *reinterpret_cast<const float4*>(B + b10 + j);
+        const float4 d11 = *reinterpret_cast<const float4*>(B + b11 + j);
+        const float4 d12 = *reinterpret_cast<const float4*>(B + b12 + j);
+        const float4 d13 = *reinterpret_cast<const float4*>(B + b13 + j);
+        const float4 d14 = *reinterpret_cast<const float4*>(B + b14 + j);
+        const float4 d15 = *reinterpret_cast<const float4*>(B + b15 + j);
+
+        acc.x += w0 * d0.x; acc.y += w0 * d0.y; acc.z += w0 * d0.z; acc.w += w0 * d0.w;
+        acc.x += w1 * d1.x; acc.y += w1 * d1.y; acc.z += w1 * d1.z; acc.w += w1 * d1.w;
+        acc.x += w2 * d2.x; acc.y += w2 * d2.y; acc.z += w2 * d2.z; acc.w += w2 * d2.w;
+        acc.x += w3 * d3.x; acc.y += w3 * d3.y; acc.z += w3 * d3.z; acc.w += w3 * d3.w;
+        acc.x += w4 * d4.x; acc.y += w4 * d4.y; acc.z += w4 * d4.z; acc.w += w4 * d4.w;
+        acc.x += w5 * d5.x; acc.y += w5 * d5.y; acc.z += w5 * d5.z; acc.w += w5 * d5.w;
+        acc.x += w6 * d6.x; acc.y += w6 * d6.y; acc.z += w6 * d6.z; acc.w += w6 * d6.w;
+        acc.x += w7 * d7.x; acc.y += w7 * d7.y; acc.z += w7 * d7.z; acc.w += w7 * d7.w;
+        acc.x += w8 * d8.x; acc.y += w8 * d8.y; acc.z += w8 * d8.z; acc.w += w8 * d8.w;
+        acc.x += w9 * d9.x; acc.y += w9 * d9.y; acc.z += w9 * d9.z; acc.w += w9 * d9.w;
+        acc.x += w10 * d10.x; acc.y += w10 * d10.y; acc.z += w10 * d10.z; acc.w += w10 * d10.w;
+        acc.x += w11 * d11.x; acc.y += w11 * d11.y; acc.z += w11 * d11.z; acc.w += w11 * d11.w;
+        acc.x += w12 * d12.x; acc.y += w12 * d12.y; acc.z += w12 * d12.z; acc.w += w12 * d12.w;
+        acc.x += w13 * d13.x; acc.y += w13 * d13.y; acc.z += w13 * d13.z; acc.w += w13 * d13.w;
+        acc.x += w14 * d14.x; acc.y += w14 * d14.y; acc.z += w14 * d14.z; acc.w += w14 * d14.w;
+        acc.x += w15 * d15.x; acc.y += w15 * d15.y; acc.z += w15 * d15.z; acc.w += w15 * d15.w;
+    }
+    for (; end - p >= 4; p += 4) {
+        const float w0 = val[p], w1 = val[p + 1], w2 = val[p + 2], w3 = val[p + 3];
+        const size_t b0 = size_t(ci[p]) * size_t(N);
+        const size_t b1 = size_t(ci[p + 1]) * size_t(N);
+        const size_t b2 = size_t(ci[p + 2]) * size_t(N);
+        const size_t b3 = size_t(ci[p + 3]) * size_t(N);
+        const float4 d0 = *reinterpret_cast<const float4*>(B + b0 + j);
+        const float4 d1 = *reinterpret_cast<const float4*>(B + b1 + j);
+        const float4 d2 = *reinterpret_cast<const float4*>(B + b2 + j);
+        const float4 d3 = *reinterpret_cast<const float4*>(B + b3 + j);
+        acc.x += w0 * d0.x; acc.y += w0 * d0.y; acc.z += w0 * d0.z; acc.w += w0 * d0.w;
+        acc.x += w1 * d1.x; acc.y += w1 * d1.y; acc.z += w1 * d1.z; acc.w += w1 * d1.w;
+        acc.x += w2 * d2.x; acc.y += w2 * d2.y; acc.z += w2 * d2.z; acc.w += w2 * d2.w;
+        acc.x += w3 * d3.x; acc.y += w3 * d3.y; acc.z += w3 * d3.z; acc.w += w3 * d3.w;
     }
     for (; p < end; ++p) {
         const float a = val[p];
@@ -692,6 +739,139 @@ __global__ void csr_wave64_scalar_vector4(
     }
     store_nt(C + row0 * size_t(N) + j, acc0);
     store_nt(C + row1 * size_t(N) + j, acc1);
+}
+
+
+__global__ void csr_wave64_scalar_dual4_full(
+    int M, int N, const int* __restrict__ rp, const int* __restrict__ ci,
+    const float* __restrict__ val, const float* __restrict__ B,
+    float* __restrict__ C) {
+    const unsigned int cta_x = __builtin_amdgcn_readfirstlane(blockIdx.x);
+    const unsigned int wy = __builtin_amdgcn_readfirstlane(threadIdx.y);
+
+    bool use_strided = false;
+    if (M >= 64) {
+        const int r0 = rp[0], r1 = rp[1];
+        const int deg0 = r1 - r0;
+        if (deg0 >= 256) {
+            const int r2 = rp[2], rM = rp[M];
+            const int deg1 = r2 - r1;
+            const int total_nnz = rM - r0;
+            if (int64_t(deg0) * int64_t(M) >= 4 * int64_t(total_nnz)) {
+                const bool head_block = (deg0 == deg1 && deg0 >= 4 && ci[r0] == ci[r1]);
+                use_strided = !head_block;
+            }
+        }
+    }
+
+    size_t row;
+    if (use_strided) {
+        const size_t G_full = size_t(M) / 4u;
+        row = (size_t(cta_x) < G_full)
+            ? (size_t(wy) * G_full + size_t(cta_x))
+            : (4u * G_full + size_t(wy));
+    } else {
+        row = size_t(cta_x * 4u + wy);
+    }
+    if (row >= size_t(M)) return;
+
+    const size_t tile_base = size_t(blockIdx.y) * 512;
+    const size_t j0 = tile_base + size_t(threadIdx.x) * 4;
+    const size_t j1 = j0 + 256;
+    float4 acc0{0.f, 0.f, 0.f, 0.f};
+    float4 acc1{0.f, 0.f, 0.f, 0.f};
+    const int end = rp[row + 1];
+    int p = rp[row];
+
+    for (; end - p >= 8; p += 8) {
+        const float w0 = val[p], w1 = val[p + 1], w2 = val[p + 2], w3 = val[p + 3];
+        const float w4 = val[p + 4], w5 = val[p + 5], w6 = val[p + 6], w7 = val[p + 7];
+
+        const size_t b0 = size_t(ci[p]) * size_t(N);
+        const size_t b1 = size_t(ci[p + 1]) * size_t(N);
+        const size_t b2 = size_t(ci[p + 2]) * size_t(N);
+        const size_t b3 = size_t(ci[p + 3]) * size_t(N);
+        const size_t b4 = size_t(ci[p + 4]) * size_t(N);
+        const size_t b5 = size_t(ci[p + 5]) * size_t(N);
+        const size_t b6 = size_t(ci[p + 6]) * size_t(N);
+        const size_t b7 = size_t(ci[p + 7]) * size_t(N);
+
+        const float4 d0_0 = *reinterpret_cast<const float4*>(B + b0 + j0);
+        const float4 d0_1 = *reinterpret_cast<const float4*>(B + b0 + j1);
+        const float4 d1_0 = *reinterpret_cast<const float4*>(B + b1 + j0);
+        const float4 d1_1 = *reinterpret_cast<const float4*>(B + b1 + j1);
+        const float4 d2_0 = *reinterpret_cast<const float4*>(B + b2 + j0);
+        const float4 d2_1 = *reinterpret_cast<const float4*>(B + b2 + j1);
+        const float4 d3_0 = *reinterpret_cast<const float4*>(B + b3 + j0);
+        const float4 d3_1 = *reinterpret_cast<const float4*>(B + b3 + j1);
+        const float4 d4_0 = *reinterpret_cast<const float4*>(B + b4 + j0);
+        const float4 d4_1 = *reinterpret_cast<const float4*>(B + b4 + j1);
+        const float4 d5_0 = *reinterpret_cast<const float4*>(B + b5 + j0);
+        const float4 d5_1 = *reinterpret_cast<const float4*>(B + b5 + j1);
+        const float4 d6_0 = *reinterpret_cast<const float4*>(B + b6 + j0);
+        const float4 d6_1 = *reinterpret_cast<const float4*>(B + b6 + j1);
+        const float4 d7_0 = *reinterpret_cast<const float4*>(B + b7 + j0);
+        const float4 d7_1 = *reinterpret_cast<const float4*>(B + b7 + j1);
+
+        acc0.x += w0 * d0_0.x; acc0.y += w0 * d0_0.y; acc0.z += w0 * d0_0.z; acc0.w += w0 * d0_0.w;
+        acc1.x += w0 * d0_1.x; acc1.y += w0 * d0_1.y; acc1.z += w0 * d0_1.z; acc1.w += w0 * d0_1.w;
+        acc0.x += w1 * d1_0.x; acc0.y += w1 * d1_0.y; acc0.z += w1 * d1_0.z; acc0.w += w1 * d1_0.w;
+        acc1.x += w1 * d1_1.x; acc1.y += w1 * d1_1.y; acc1.z += w1 * d1_1.z; acc1.w += w1 * d1_1.w;
+        acc0.x += w2 * d2_0.x; acc0.y += w2 * d2_0.y; acc0.z += w2 * d2_0.z; acc0.w += w2 * d2_0.w;
+        acc1.x += w2 * d2_1.x; acc1.y += w2 * d2_1.y; acc1.z += w2 * d2_1.z; acc1.w += w2 * d2_1.w;
+        acc0.x += w3 * d3_0.x; acc0.y += w3 * d3_0.y; acc0.z += w3 * d3_0.z; acc0.w += w3 * d3_0.w;
+        acc1.x += w3 * d3_1.x; acc1.y += w3 * d3_1.y; acc1.z += w3 * d3_1.z; acc1.w += w3 * d3_1.w;
+        acc0.x += w4 * d4_0.x; acc0.y += w4 * d4_0.y; acc0.z += w4 * d4_0.z; acc0.w += w4 * d4_0.w;
+        acc1.x += w4 * d4_1.x; acc1.y += w4 * d4_1.y; acc1.z += w4 * d4_1.z; acc1.w += w4 * d4_1.w;
+        acc0.x += w5 * d5_0.x; acc0.y += w5 * d5_0.y; acc0.z += w5 * d5_0.z; acc0.w += w5 * d5_0.w;
+        acc1.x += w5 * d5_1.x; acc1.y += w5 * d5_1.y; acc1.z += w5 * d5_1.z; acc1.w += w5 * d5_1.w;
+        acc0.x += w6 * d6_0.x; acc0.y += w6 * d6_0.y; acc0.z += w6 * d6_0.z; acc0.w += w6 * d6_0.w;
+        acc1.x += w6 * d6_1.x; acc1.y += w6 * d6_1.y; acc1.z += w6 * d6_1.z; acc1.w += w6 * d6_1.w;
+        acc0.x += w7 * d7_0.x; acc0.y += w7 * d7_0.y; acc0.z += w7 * d7_0.z; acc0.w += w7 * d7_0.w;
+        acc1.x += w7 * d7_1.x; acc1.y += w7 * d7_1.y; acc1.z += w7 * d7_1.z; acc1.w += w7 * d7_1.w;
+    }
+    for (; end - p >= 4; p += 4) {
+        const float w0 = val[p];
+        const float w1 = val[p + 1];
+        const float w2 = val[p + 2];
+        const float w3 = val[p + 3];
+
+        const size_t b0 = size_t(ci[p]) * size_t(N);
+        const size_t b1 = size_t(ci[p + 1]) * size_t(N);
+        const size_t b2 = size_t(ci[p + 2]) * size_t(N);
+        const size_t b3 = size_t(ci[p + 3]) * size_t(N);
+
+        const float4 d0_0 = *reinterpret_cast<const float4*>(B + b0 + j0);
+        const float4 d0_1 = *reinterpret_cast<const float4*>(B + b0 + j1);
+        const float4 d1_0 = *reinterpret_cast<const float4*>(B + b1 + j0);
+        const float4 d1_1 = *reinterpret_cast<const float4*>(B + b1 + j1);
+        const float4 d2_0 = *reinterpret_cast<const float4*>(B + b2 + j0);
+        const float4 d2_1 = *reinterpret_cast<const float4*>(B + b2 + j1);
+        const float4 d3_0 = *reinterpret_cast<const float4*>(B + b3 + j0);
+        const float4 d3_1 = *reinterpret_cast<const float4*>(B + b3 + j1);
+
+        acc0.x += w0 * d0_0.x; acc0.y += w0 * d0_0.y; acc0.z += w0 * d0_0.z; acc0.w += w0 * d0_0.w;
+        acc1.x += w0 * d0_1.x; acc1.y += w0 * d0_1.y; acc1.z += w0 * d0_1.z; acc1.w += w0 * d0_1.w;
+
+        acc0.x += w1 * d1_0.x; acc0.y += w1 * d1_0.y; acc0.z += w1 * d1_0.z; acc0.w += w1 * d1_0.w;
+        acc1.x += w1 * d1_1.x; acc1.y += w1 * d1_1.y; acc1.z += w1 * d1_1.z; acc1.w += w1 * d1_1.w;
+
+        acc0.x += w2 * d2_0.x; acc0.y += w2 * d2_0.y; acc0.z += w2 * d2_0.z; acc0.w += w2 * d2_0.w;
+        acc1.x += w2 * d2_1.x; acc1.y += w2 * d2_1.y; acc1.z += w2 * d2_1.z; acc1.w += w2 * d2_1.w;
+
+        acc0.x += w3 * d3_0.x; acc0.y += w3 * d3_0.y; acc0.z += w3 * d3_0.z; acc0.w += w3 * d3_0.w;
+        acc1.x += w3 * d3_1.x; acc1.y += w3 * d3_1.y; acc1.z += w3 * d3_1.z; acc1.w += w3 * d3_1.w;
+    }
+    for (; p < end; ++p) {
+        const float w0 = val[p];
+        const size_t b0 = size_t(ci[p]) * size_t(N);
+        const float4 d0 = *reinterpret_cast<const float4*>(B + b0 + j0);
+        const float4 d1 = *reinterpret_cast<const float4*>(B + b0 + j1);
+        acc0.x += w0 * d0.x; acc0.y += w0 * d0.y; acc0.z += w0 * d0.z; acc0.w += w0 * d0.w;
+        acc1.x += w0 * d1.x; acc1.y += w0 * d1.y; acc1.z += w0 * d1.z; acc1.w += w0 * d1.w;
+    }
+    store_nt(C + row * size_t(N) + j0, acc0);
+    store_nt(C + row * size_t(N) + j1, acc1);
 }
 
 __global__ void csr_wave64_scalar_dual4(
@@ -1094,8 +1274,13 @@ extern "C" void ns_spmm(int M, int N, int K, const int* rp, const int* ci,
         } else {
             const dim3 grid((size_t(M) + 3) / 4,
                            (size_t(N) + 511) / 512);
-            hipLaunchKernelGGL(csr_wave64_scalar_dual4, grid, block, 0, stream,
-                               M, N, rp, ci, val, B, C);
+            if ((N & 511) == 0) {
+                hipLaunchKernelGGL(csr_wave64_scalar_dual4_full, grid, block, 0, stream,
+                                   M, N, rp, ci, val, B, C);
+            } else {
+                hipLaunchKernelGGL(csr_wave64_scalar_dual4, grid, block, 0, stream,
+                                   M, N, rp, ci, val, B, C);
+            }
         }
         return;
     }

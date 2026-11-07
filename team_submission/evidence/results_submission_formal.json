@@ -11,8 +11,8 @@
     "attention_backend": "sdpa_math",
     "logits_validation": "every_forward_finite"
   },
-  "submission": "/root/private_data/team_submission/submission",
-  "model": "/root/private_data/第一题/(小)第一题/code/models/Qwen2.5-1.5B-Instruct",
+  "submission": "/root/test_1101_opt/261101最终P1交付包/submission",
+  "model": "/root/models/Qwen2.5-1.5B-Instruct",
   "fingerprint": {
     "model": {
       "model_id": "Qwen/Qwen2.5-1.5B-Instruct",
@@ -29,13 +29,13 @@
       }
     },
     "device": {
-      "name": "Z200SM_80",
-      "gfx_arch": "gfx906:sramecc+:xnack-",
-      "total_memory_bytes": 17163091968
+      "name": "BW",
+      "gfx_arch": "gfx936:sramecc+:xnack-",
+      "total_memory_bytes": 68702699520
     },
     "software": {
       "python": "3.10.16",
-      "os": "Linux-5.15.0-153-generic-x86_64-with-glibc2.35",
+      "os": "Linux-5.10.134-17.1.3.sga8.x86_64-x86_64-with-glibc2.35",
       "torch": "2.4.1",
       "hip": "6.1.25065",
       "packages": {
@@ -49,7 +49,7 @@
       "dtk_version_files": {
         "/opt/dtk/.info/version-dev": "25.04"
       },
-      "hy_smi": "Version 1.10.1 (Mar  4 2025 07:40:54 4424e5ba9e40753500b04c4b50e79ca9d85f9c7d)"
+      "hy_smi": "Version 1.24.0 (Mar 23 2026 12:58:40 f983f5e26ce8d43542a5c35c53779d81a4856922)"
     }
   },
   "environment_differences": {
@@ -60,13 +60,13 @@
     "schema_version": 1,
     "a_rule": "exact",
     "c_rule": "position_rate",
-    "min_position_match_rate": 0.9,
-    "note": "仅供学生练习，90%不是正式比赛阈值。可自行调整本文件中的C集阈值；不得修改A集严格一致要求。正式阈值以组委会后续公布为准。"
+    "min_position_match_rate": 0.98,
+    "note": "仅供学生练习，98%暂定练习阈值。可自行调整本文件中的C集阈值；不得修改A集严格一致要求。正式阈值以组委会后续公布为准。"
   },
-  "policy_sha256": "78391376c5bdc2e3a22ac48ddbe97848370651e548dc94788a1b88e3abed7462",
+  "policy_sha256": "0e393b6eb9df65754bc69eb5138a3eefe5445bb2e78de78ade32eecae363dfc1",
   "reference_files_sha256": {
-    "A": "a7c5bca7866622635bac7596863398682d8933c8eebc68acb4f949222f959c08",
-    "C": "f0dd44e9f3a3149e1146b78c2ddb172d0e39e1f4e029a7b35811d0dd4f1c2c69"
+    "A": "e1069f45a3c36795341241736fdb6260d794bc55a3f4ea1c26d3f5e5d788ec89",
+    "C": "56ca81d3a493b7c5a81abab57bb5e6946fda4a1fa9d9d1ab1753a3821d016351"
   },
   "input_counts": {
     "A": 10,
@@ -348,14 +348,14 @@
         }
       },
       "performance": {
-        "ttft_ms": 28.932396601885557,
-        "tpot_ms": 22.085194631534463,
-        "prefill_tokens_per_sec": 362.91497536418063,
-        "decode_tokens_per_sec": 57.106999936355294,
+        "ttft_ms": 11.30959871225059,
+        "tpot_ms": 11.392041478561712,
+        "prefill_tokens_per_sec": 928.4149037601458,
+        "decode_tokens_per_sec": 129.92749516615308,
         "batch_size": 10,
         "sequential_samples": 10,
         "throughput_definition": "输出token总数/含prefill的批处理总墙钟时间",
-        "c_process_peak_allocated_mb": 5680.76220703125
+        "c_process_peak_allocated_mb": 7229.23974609375
       },
       "kv_cache_oom": false
     },
@@ -633,14 +633,14 @@
         }
       },
       "performance": {
-        "ttft_ms": 52.18836236745119,
-        "tpot_ms": 22.22312481306932,
-        "prefill_tokens_per_sec": 201.1942801743983,
-        "decode_tokens_per_sec": 56.13132177460153,
+        "ttft_ms": 11.344429105520248,
+        "tpot_ms": 11.429786435237117,
+        "prefill_tokens_per_sec": 925.5644248233394,
+        "decode_tokens_per_sec": 120.85740784485296,
         "batch_size": 10,
         "sequential_samples": 10,
         "throughput_definition": "输出token总数/含prefill的批处理总墙钟时间",
-        "c_process_peak_allocated_mb": 5680.76220703125
+        "c_process_peak_allocated_mb": 7229.23974609375
       },
       "kv_cache_oom": false
     },
@@ -918,24 +918,24 @@
         }
       },
       "performance": {
-        "ttft_ms": 29.187867045402527,
-        "tpot_ms": 22.000156524499843,
-        "prefill_tokens_per_sec": 359.73851681820264,
-        "decode_tokens_per_sec": 56.355086286254995,
+        "ttft_ms": 11.338991788215935,
+        "tpot_ms": 11.502095510379649,
+        "prefill_tokens_per_sec": 926.0082550648058,
+        "decode_tokens_per_sec": 129.9768649767051,
         "batch_size": 10,
         "sequential_samples": 10,
         "throughput_definition": "输出token总数/含prefill的批处理总墙钟时间",
-        "c_process_peak_allocated_mb": 5680.76220703125
+        "c_process_peak_allocated_mb": 7229.23974609375
       },
       "kv_cache_oom": false
     }
   ],
   "performance_median": {
-    "ttft_ms": 29.187867045402527,
-    "tpot_ms": 22.085194631534463,
-    "prefill_tokens_per_sec": 359.73851681820264,
-    "decode_tokens_per_sec": 56.355086286254995,
-    "c_process_peak_allocated_mb": 5680.76220703125
+    "ttft_ms": 11.338991788215935,
+    "tpot_ms": 11.429786435237117,
+    "prefill_tokens_per_sec": 926.0082550648058,
+    "decode_tokens_per_sec": 129.92749516615308,
+    "c_process_peak_allocated_mb": 7229.23974609375
   },
   "memory_note": "进程PyTorch峰值已分配显存，包含权重/激活等，不等于KV cache独占显存；外部运行时分配可能不可见"
 }

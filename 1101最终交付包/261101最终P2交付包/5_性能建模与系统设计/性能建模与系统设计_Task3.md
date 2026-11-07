@@ -16,9 +16,9 @@
 
 ## 2. 自适应分派器（Adaptive Dispatcher）深度解析
 
-### 2.1 六大专用微内核架构矩阵
+### 2.1 七大专用微内核架构矩阵（1107 Round 5 终极版，SHA256: `34809c8f...`）
 
-在 [`problem-2/第二题/测试代码/solution_template.hip`](第二题/测试代码/solution_template.hip) 中，自适应分派器根据矩阵维度与内存对齐属性，精确路由到 6 种硬件特化内核：
+在 [`problem-2/第二题/测试代码/solution_template.hip`](第二题/测试代码/solution_template.hip) 中，自适应分派器根据矩阵维度与内存对齐属性，精确路由到 7 种硬件特化内核：
 
 ```mermaid
 flowchart TD
@@ -28,8 +28,9 @@ flowchart TD
     CheckAlign -- "No (非对齐路径)" --> Fallback{"N > 256 ?"}
     
     CheckN -- "N >= 1024" --> K1["1. csr_wave64_scalar_quad4<br>(Block 64x4, Tile 1024, 4-Vector Stream)"]
-    CheckN -- "512 <= N < 1024" --> K2["2. csr_wave64_scalar_dual4<br>(Block 64x4, Tile 512, 24 VGPRs, 10 waves/SIMD 满占用)"]
-    CheckN -- "128 <= N <= 256 或<br>(M>=32 && 256<N<512 && (N<=288 || N>=384 || M<=512))" --> K3["3. csr_wave64_scalar_vector4<br>(Block 64x4, Tile 256, Multi-CTA 空间并行)"]
+    CheckN -- "N == 512" --> K2A["2a. csr_wave64_scalar_dual4_full<br>(Block 64x4, Tile 512, 24 VGPRs, 零分支 offset:1024 成对加载)"]
+    CheckN -- "512 < N < 1024" --> K2B["2b. csr_wave64_scalar_dual4<br>(Block 64x4, Tile 512, 24 VGPRs, 10 waves/SIMD 满占用)"]
+    CheckN -- "128 <= N <= 256 或<br>(M>=32 && 256<N<512 && (N<=288 || N>=384 || M<=512))" --> K3["3. csr_wave64_scalar_vector4<br>(Block 64x4, Tile 256, Burst Unroll-16, 29 VGPRs, Multi-CTA)"]
     CheckN -- "N < 128 (如 N=16, 32, 40, 64)" --> K4["4. csr_vector4_tile<br>(Block 32x8, Tile 128, 细粒度高占用)"]
     CheckN -- "256 < N < 512 且<br>(M<32 或 (288<N<384 且 M>512))" --> K5["5. csr_dual4_p1<br>(Block 32x8, Tile 256, 单遍扫描双向量展开)"]
     

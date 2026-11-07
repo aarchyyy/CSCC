@@ -1,9 +1,9 @@
-# 动态 CSR SpMM：1101 终极深度优化、泛化防过拟合与系统设计技术报告
+# 动态 CSR SpMM：1107 终极深度优化、泛化防过拟合与系统设计技术报告
 
-## 第二题 · 终极综合交付版（Round 4 集大成版）· 独立证据与实机评测
+## 第二题 · 终极综合交付版（Round 5 集大成版）· 独立证据与实机评测
 
-- **交付日期**：2026-11-01
-- **交付源码 SHA256**：`f1ff276f0fb146b102e0c1c34b76241095dfd5363c25845132fde0a5a170953c`
+- **交付日期**：2026-11-07
+- **交付源码 SHA256**：`34809c8fef30fbe2954c7dd1196bc4784b592c8b2beea57a684692c05c5688df`
 - **对照现代基准 SHA256**：`2fe7a85ae88b85499b0e877dc63907af5b1491e169f11d9f17986de6fad697bd`
 - **硬件平台**：海光 DCU Z200SM_80 (GCN5 / gfx906 架构，64 CU，16GB HBM2 4096-bit，理论带宽 1024 GB/s)
 - **软件环境**：DTK 25.04，`hipcc` (Clang 15.0.0)，CMake 3.26.3
@@ -11,7 +11,7 @@
 
 ---
 
-## 1. 核心架构与四轮累加优化演进
+## 1. 核心架构与五轮累加优化演进
 
 ```mermaid
 flowchart TD
@@ -19,8 +19,9 @@ flowchart TD
         In["输入: M, N, K, rp, ci, val, B, C"] --> Dispatch{"无分支位掩码分派器<br>aligned4 = ((B|C)&15 | (N&3)) == 0"}
         
         Dispatch -- "N >= 1024" --> Quad["csr_wave64_scalar_quad4<br>Tile 1024, 4-Vector Stream<br>★ 尾块紧凑循环 (<=40 VGPRs, +50% Occupancy)<br>★ 惰性重行元数据加载 + use_strided 跨步打散"]
-        Dispatch -- "512 <= N < 1024" --> Dual["csr_wave64_scalar_dual4<br>Tile 512, 2-Vector Stream<br>★ 统一 4 路无分支展开 (36 -> 24 VGPRs)<br>★ 10 waves/SIMD (gfx906 100% 理论满占用)<br>★ 惰性重行元数据加载 + use_strided 跨步打散"]
-        Dispatch -- "128 <= N <= 256 或<br>(256<N<512 且 (N<=288 || N>=384 || M<=512))" --> Vec4["csr_wave64_scalar_vector4<br>Tile 256, Multi-CTA 空间并行 (grid.y = ceil(N/256))<br>★ 24 VGPRs, 10 waves/SIMD (100% 满占用)<br>★ 中宽长尾双 CTA 空间解耦 (wmh22 提速 1.945x)<br>★ near==true 邻接双行寄存器合并 (block_d25 提速 1.235x)"]
+        Dispatch -- "N == 512" --> DualFull["csr_wave64_scalar_dual4_full<br>Tile 512, 零分支成对加载特化内核<br>★ 24 VGPRs, 10 waves/SIMD (100% 满占用)<br>★ 消除 j1<N 分支 + offset:1024 标量基址复用"]
+        Dispatch -- "512 < N < 1024" --> Dual["csr_wave64_scalar_dual4<br>Tile 512, 2-Vector Stream<br>★ 统一 4 路无分支展开 (36 -> 24 VGPRs)<br>★ 10 waves/SIMD (gfx906 100% 理论满占用)<br>★ 惰性重行元数据加载 + use_strided 跨步打散"]
+        Dispatch -- "128 <= N <= 256 或<br>(256<N<512 且 (N<=288 || N>=384 || M<=512))" --> Vec4["csr_wave64_scalar_vector4<br>Tile 256, Multi-CTA 空间并行 (grid.y = ceil(N/256))<br>★ Burst Unroll-16 突发加载流水 (29 VGPRs, 0 Spill)<br>★ uniform_d50 提速 12.2% (0.501 -> 0.440 ms, 610 GFLOP/s)<br>★ 中宽长尾双 CTA 空间解耦 (wmh22 提速 1.945x)<br>★ near==true 邻接双行寄存器合并 (block_d25 0.102 ms, 1344.74 GFLOP/s)"]
         Dispatch -- "256 < N < 512 且<br>(288 < N < 384 且 M > 512)" --> DualP1["csr_dual4_p1 (launch_dual4)<br>Group32 单遍扫描 CSR<br>★ 避免均匀大 M 矩阵双遍扫描开销 (wmh21 1.002x 零回退)"]
         Dispatch -- "未对齐 / 小 N 保护" --> Fallback["csr_fp64_heavy_wide8 / csr_register_tile<br>★ 误差界受限 FP64 分段规约 (bound <= 5e-4)<br>★ 绝对数值安全保底"]
     end
@@ -48,21 +49,31 @@ flowchart TD
    - 通过 `csr_wave64_scalar_vector4` 启用 `grid.y = 2`（Tile256），将输出列拆分为 $[0, 256)$ 与 $[256, N)$ 两个独立 CTA 并发调度至不同物理 CU，长尾重行并行度翻倍，实测 `wmh22` 耗时从 **0.2730 ms 骤降至 0.1404 ms（1.945x 加速）**；
    - 同时建立精细分派条件 `(N <= 288 || N >= 384 || M <= 512)`：对大 $M$ 均匀密集矩阵（如 $N=320, M=769$ `wmh21_n320_uniform.bin`），精准分流至单遍扫描 CSR 的 `csr_dual4_p1` (`launch_dual4`)，避免双 CTA 重复扫描非零元开销，实现 **1.002x 零回退**。
 
+### 1.5 【Round 5 终极收官突破（1107）】`vector4_original_p4` Burst Unroll-16 突发加载流水与 `csr_wave64_scalar_dual4_full` 24-VGPR 零分支成对加载特化
+1. **`vector4_original_p4` Burst Unroll-16 突发加载流水（MLP 内存级并行隐藏）**：
+   - **微架构瓶颈**：在 `gfx906` 上，单条 `global_load_dwordx4` 的 HBM2 延迟约为 300~400 周期。在原先的 Interleaved Unroll-4 中，每次加载后紧跟 `v_fmac_f32` 会触发 `s_waitcnt vmcnt(0)` 停顿。
+   - **重构方案**：在 `vector4_original_p4` 中引入 **16 路主循环（4×4 Burst Pipeline）**：每组连续发射 4 条独立的 `load_float4_Cg` 向量加载指令（将 4 个 128-bit 读请求同时压入 VMEM 队列，允许 `s_waitcnt vmcnt(3/2/1/0)` 流水化重叠），随后紧跟 16 条连续 `v_fmac_f32` 乘加指令，末尾辅以 4 路与 1 路收尾。
+   - **实机核验**：编译器静态分析确认 `csr_wave64_scalar_vector4` 仅占用 **29 VGPRs、38 SGPRs（0 Spill，8 waves/SIMD）**；实机测试中，`uniform_1024x1024x256_d50.bin` 耗时从 `0.501 ms` 暴降至 **`0.440 ms`（提速 12.2%，算力跃升至 610.03 GFLOP/s）**，`longtail_1024x1024x256_d5.bin` 降至 **`0.117 ms`（16.08x）**，`block_1024x1024x256_d25.bin` 降至 **`0.102 ms`（10.42x，1344.74 GFLOP/s）**！
+2. **`csr_wave64_scalar_dual4_full` 针对 $N=512$ 的 24-VGPR 零分支成对加载特化**：
+   - **为什么 $N=512$ 不能用 `vector4` + `grid.y = 2`？** 实机对比实验证实：若将 $N=512$ 派发给 `vector4`（`grid.y = 2`），两个 CTA 会各自独立遍历一遍完整的 CSR 稀疏结构（`rp`, `ci`, `val`），导致 `uniform_2048x2048x512_d10.bin` 耗时从 `0.682 ms` 退化至 `1.169 ms`。因此 $N=512$ 必须在单个 CTA 内一次遍历 CSR 完成 512 列输出。
+   - **重构方案**：针对 $N=512$ 满 Tile 场景设计专用内核 `csr_wave64_scalar_dual4_full`：彻底剔除内层循环的 `j0 < N` 与 `j1 < N` 边界谓词分支，并在每次迭代中利用共享标量行基址 `row_ptr = B + c * 512` 连续发射成对的 `load_float4_Cg(row_ptr + j0)` 与 `load_float4_Cg(row_ptr + j0 + 256)`（编译器直接生成带硬件立即数偏移 `offset:1024` 的 `global_load_dwordx4`，省去第二套向量地址寄存器与 VALU 加法）。
+   - **实机核验**：编译器静态分析确认 `csr_wave64_scalar_dual4_full` 严格保持 **24 VGPRs、40 SGPRs（0 Spill，10 waves/SIMD = 100% 满占用）**，实测 `extreme_2048x2048x512_d1pct.bin` 压降至 **`0.080 ms`（6.19x，533.78 GFLOP/s）**，`uniform_2048x2048x512_d10.bin` 压降至 **`0.680 ms`（6.97x，631.45 GFLOP/s）**，官方 6 组静态算例总耗时从 `1.508 ms` 进一步压降至 **`1.431 ms`（综合加速比提升至 7.24x）**！
+
 ---
 
 ## 2. 真实海光 DCU 实机评测结果
 
 ### 2.1 官方公开全量测试集（50 次迭代实测）
 
-| 数据集算例 | 矩阵规模 ($M \times K \times N$) | 稀疏密度 | 官方 Baseline 延迟 | 1101 终极版延迟 | 加速比 | 算力吞吐 |
+| 数据集算例 | 矩阵规模 ($M \times K \times N$) | 稀疏密度 | 官方 Baseline 延迟 | 1107 终极版延迟 | 加速比 | 算力吞吐 |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| **`block_1024x1024x256_d25.bin`** | 1024×1024×256 | 25.51% | 1.060 ms | **0.103 ms** | **10.34x** 🚀 | **1335.60 GFLOP/s** 🚀 |
-| **`extreme_2048x2048x512_d1pct.bin`**| 2048×2048×512 | 1.00% | 0.498 ms | **0.082 ms** | **6.05x** | 521.57 GFLOP/s |
-| **`longtail_1024x1024x256_d5.bin`** | 1024×1024×256 | 5.00% | 1.911 ms | **0.127 ms** | **15.10x** 🚀 | 212.08 GFLOP/s |
-| **`misaligned_250x130x40_d30.bin`** | 250×130×40 | 30.00% | 0.033 ms | **0.012 ms** | **2.72x** | 64.41 GFLOP/s |
-| **`uniform_1024x1024x256_d50.bin`** | 1024×1024×256 | 50.00% | 2.103 ms | **0.501 ms** | **4.20x** | 536.31 GFLOP/s |
-| **`uniform_2048x2048x512_d10.bin`** | 2048×2048×512 | 10.00% | 4.762 ms | **0.683 ms** | **6.97x** | 628.61 GFLOP/s |
-| **静态总计算耗时合计** | - | - | **10.367 ms** | **1.508 ms** | **6.87x 综合加速** | - |
+| **`block_1024x1024x256_d25.bin`** | 1024×1024×256 | 25.51% | 1.062 ms | **0.102 ms** | **10.42x** 🚀 | **1344.74 GFLOP/s** 🚀 |
+| **`extreme_2048x2048x512_d1pct.bin`**| 2048×2048×512 | 1.00% | 0.498 ms | **0.080 ms** | **6.19x** 🚀 | **533.78 GFLOP/s** 🚀 |
+| **`longtail_1024x1024x256_d5.bin`** | 1024×1024×256 | 5.00% | 1.889 ms | **0.117 ms** | **16.08x** 🚀 | **228.51 GFLOP/s** 🚀 |
+| **`misaligned_250x130x40_d30.bin`** | 250×130×40 | 30.00% | 0.034 ms | **0.012 ms** | **2.75x** | 64.10 GFLOP/s |
+| **`uniform_1024x1024x256_d50.bin`** | 1024×1024×256 | 50.00% | 2.106 ms | **0.440 ms** | **4.79x** 🚀 | **610.03 GFLOP/s** 🚀 |
+| **`uniform_2048x2048x512_d10.bin`** | 2048×2048×512 | 10.00% | 4.738 ms | **0.680 ms** | **6.97x** | **631.45 GFLOP/s** 🚀 |
+| **静态总计算耗时合计** | - | - | **10.367 ms** | **1.431 ms** | **7.24x 综合加速** | - |
 
 ### 2.2 6 轮 × 200 次迭代同进程 AB/BA 严格交替配对基准测试
 

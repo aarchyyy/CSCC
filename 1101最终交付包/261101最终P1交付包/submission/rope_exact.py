@@ -227,7 +227,9 @@ class ExactRope:
             return self.native_mlp(module, x)
 
         packed_weight = getattr(module, "_packed_gate_up", None)
-        if packed_weight is not None and getattr(self, "packed_silu_mul_kernel", None) is not None:
+        if (packed_weight is not None
+            and getattr(self, "packed_silu_mul_kernel", None) is not None
+            and x.numel() == 1536):
             gu = torch.nn.functional.linear(x, packed_weight)
             rows = gu.numel() // (8960 * 2)
             act_out = torch.empty((*gu.shape[:-1], 8960), dtype=torch.float16, device=x.device)

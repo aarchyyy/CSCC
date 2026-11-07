@@ -9,7 +9,7 @@ import time
 import torch
 import transformers.models.qwen2.modeling_qwen2 as qwen
 
-FROZEN_SHA = 'bd8b9845766b22bc871f2c0e4ead8980a5fbaa29225f2214504ca13572855c4e'
+FROZEN_SHA = 'f1ea4efee5055819072b168f61f91b40b274fae0e633f3d496c7740a7d6d6cb5'
 
 
 def sha(path):
@@ -79,7 +79,11 @@ def construct(model_id, mode, here):
     ):
         packed_w = getattr(self, '_packed_qkv_weight', None)
         fused_enabled = os.environ.get("FUSED_QKV", "1") == "1"
-        if packed_w is not None and fused_enabled and hidden_states.dtype == torch.float16 and not output_attentions:
+        if (packed_w is not None
+            and fused_enabled
+            and hidden_states.dtype == torch.float16
+            and not output_attentions
+            and hidden_states.shape[1] == 1):
             bsz, q_len, _ = hidden_states.size()
             packed_b = getattr(self, '_packed_qkv_bias', None)
             qkv = torch.nn.functional.linear(hidden_states, packed_w, packed_b)
@@ -247,8 +251,8 @@ def construct(model_id, mode, here):
                 mlp.gate_proj.weight = torch.nn.Parameter(packed.narrow(0, 0, 8960), requires_grad=False)
                 mlp.up_proj.weight = torch.nn.Parameter(packed.narrow(0, 8960, 8960), requires_grad=False)
 
-        # 2. 0-VRAM QKV Attention Packing (reserve)
-        if os.environ.get("FUSED_QKV", "0") == "1":
+        # 2. 0-VRAM QKV Attention Packing (Decode M=1 GEMV专属融合)
+        if os.environ.get("FUSED_QKV", "1") == "1":
             for layer in model.model.layers:
                 attn = layer.self_attn
                 if hasattr(attn.q_proj, 'weight') and hasattr(attn.k_proj, 'weight') and hasattr(attn.v_proj, 'weight'):

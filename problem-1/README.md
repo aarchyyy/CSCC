@@ -1,4 +1,25 @@
-# Problem 1
+# Problem 1：Qwen2.5-1.5B 大模型端到端推理极致优化
+
+## 2026-11-07：1107 十一向深度融合终极交付版（对齐《第一题_4》BW & 《第一题_3》Z200）
+
+- **最新正式交付目录**：[`../1107最终交付包/261107最终P1交付包/`](../1107最终交付包/261107最终P1交付包/) 与 [`../team_submission/`](../team_submission/)（标准提交压缩包：[`P1_20261107_submission.zip`](../1107最终交付包/P1_20261107_submission.zip)）
+- **核心代码 SHA256 指纹**：
+  - `submission.py`: `6921871189594600b66753d8d6c0704c182ff5c50c9374b191254cb8ff305a00`
+  - `candidate_support.py`: `4e7e981ce5c654d7de162bf02469175831ea038903838d59ce4c35cfe2c3dc18`
+  - `native_027.py`: `f1ea4efee5055819072b168f61f91b40b274fae0e633f3d496c7740a7d6d6cb5`
+  - `rope_exact.py`: `2697e22ac987a8556beed005fa090dee724707b9acbe4abd00bfa6bbc63a7536`
+  - `rope_exact.hip`: `60ef6e2e38513a10f0f8c36507e88ba9a351a68d5fbd24c855d7d3b4c1d7f8fa`
+- **四大收官突破**：
+  1. **4 路常驻并发 Graph Pool (`PREFIX_GRAPH_LANES=4`) + `queue.SimpleQueue` 动态工作窃取**；
+  2. **Decode 专属 0-VRAM QKV 融合与 Gate-Up 视图重绑**（规避 `gfx936` 2D Tile 归约非结合律，100% 保持 0-ULP，每 token 砍掉 84 次 GEMV）；
+  3. **单步 RoPE + 12-Head KV-Cache 广播原位写入单核融合 (`rope_kv_update_repeat6_decode_f16`)**（每 token 省去 28 次 Kernel Launch）；
+  4. **32.5K 自适应分块预填充 + 中间块 `lm_head` 旁路 + 0 冗余 Mask + `REPLAY_CHUNK=8` Pinned 异步 D2H**。
+- **双平台实机 Formal 三轮中位数权威成绩**：
+  - **《第一题_4》BW (`gfx936`, 64GB)**：Decode **129.93 tokens/s (4.07x)**，TPOT **11.43 ms (2.75x)**，Prefill **926.01 tokens/s (2.90x)**，TTFT **11.34 ms (2.90x)**，C 集峰值显存 **7229.24 MB (0 OOM)**；A 集单条/批量 **10/10 0-ULP Bit-Exact**，C 集 **4/4 100% 位置匹配率（1.000 >= 0.98）**。
+  - **《第一题_3》Z200 (`gfx906`, 16GB)**：Decode **56.36 tokens/s (2.64x)**，TPOT **22.08 ms (2.12x)**，Prefill **359.74 tokens/s (1.78x)**，TTFT **29.19 ms**，峰值显存 **5680.76 MB**。
+- **学习与答辩材料**：从 [`study/README.md`](study/README.md) 与 [`study/模拟答辩.md`](study/模拟答辩.md) 开始。
+
+---
 
 ## deepseek 2026-10-22：新口径复核与最终包更新
 

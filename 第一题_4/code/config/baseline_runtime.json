@@ -1,0 +1,8 @@
+{
+  "implementation": "hf_sdpa_math_chunked_prefill_v2",
+  "prefill_chunk_size": 1024,
+  "cache_type": "DynamicCache",
+  "num_logits_to_keep": 1,
+  "attention_backend": "sdpa_math",
+  "logits_validation": "every_forward_finite"
+}
