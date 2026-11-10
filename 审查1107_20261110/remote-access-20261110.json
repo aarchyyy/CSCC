@@ -1,0 +1,29 @@
+{
+  "observed_at": "2026-11-10 Asia/Shanghai",
+  "checks": [
+    {
+      "check": "authorized_account_and_allocations",
+      "returncode": 0,
+      "elapsed_s": 1.08103609085083,
+      "stdout": "wh-login03\nuid=36772(scnuz0kitg) gid=36772(scnuz0kitg) groups=36772(scnuz0kitg),39(video),2002(sothisai)\n             JOBID PARTITION      NAME           USER           ST       TIME  NODES NODELIST(REASON)\n",
+      "stderr": "** WARNING: connection is not using a post-quantum key exchange algorithm.\n** This session may be vulnerable to \"store now, decrypt later\" attacks.\n** The server may need to be upgraded. See https://openssh.com/pq.html\nNo resources found in account-1501687613687808-95ca83b5 namespace.\n"
+    },
+    {
+      "check": "user_instance_service",
+      "returncode": 0,
+      "elapsed_s": 0.14647817611694336,
+      "stdout": "HTTP/1.1 502 Bad Gateway\nServer: nginx/1.26.3\nDate: Tue, 10 Nov 2026 06:24:41 GMT\nContent-Type: text/html\nContent-Length: 1542\nConnection: keep-alive\nETag: \"6968bad7-606\"\n\n",
+      "stderr": "  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current\n                                 Dload  Upload   Total   Spent    Left  Speed\n\n  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0\n  0  1542    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0\n"
+    }
+  ],
+  "earlier_instance_ssh": "ssh -J scnet-new -i /Users/renfate/Downloads/InstanceKey.txt -o IdentitiesOnly=yes -o BatchMode=yes -o ConnectTimeout=15 -o StrictHostKeyChecking=accept-new root@173.4.65.8: channel 0 open failed: connect failed: Connection timed out; exit 255",
+  "gpu_inference_executed": false,
+  "scope_correction": "The scnet-new account queried initially is the Wuhan/scnuz0kitg account; no pods there does not establish status of the current Zhengzhou/BW instance.",
+  "additional_observations": [
+    "2026-11-10 after user restoration: HTTP root and /lab GET returned502; project tools/remote_cli.py ping returned502.",
+    "Current InstanceKey account label identifies Zhengzhou account. Original key was not changed; a mode0600 temporary copy was used without displaying key contents.",
+    "SSH to zzhpc.scnet.cn resolved realIP42.228.13.143:65032 closed during handshake; exact instance SSH mapping was not supplied.",
+    "Native browser showed existing E-Shell for instance id254238b9b1f042bab6ec7b209cff77b8, cluster20091, internalIP173.4.65.8 and worker-0 shell. Therefore the instance was not proven stopped. No audit command was confirmed executed through that UI.",
+    "A separate E-Shell tab was opened; native screenshot capture later failed, so no GPU result was inferred from it."
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "torch_version": "2.4.1",
+  "results": [
+    {
+      "stage": "prefill",
+      "raised": true,
+      "error_type": "FloatingPointError",
+      "error": "Non-finite model logits"
+    },
+    {
+      "stage": "decode",
+      "raised": true,
+      "error_type": "FloatingPointError",
+      "error": "Non-finite model logits"
+    },
+    {
+      "kind": "qkv_patch_dispatch",
+      "sdpa_class_defines_own_forward": true,
+      "sdpa_forward_changed_by_base_patch": false,
+      "sdpa_forward_same_as_before": true
+    }
+  ]
+}

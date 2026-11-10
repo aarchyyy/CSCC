@@ -1,0 +1,125 @@
+{
+  "started_unix": 1794317717.4616055,
+  "pid": 2959,
+  "original_submission_zip_sha256": "92129ab90e92f7d30ccb8cd61071efc782797e98290b70da95faff738fcdfc01",
+  "team_files_before_build": {
+    "probe_finite_and_dispatch.py": "4b33eeca8466dd08fdc7b8721a70e51575683f4effe6f1c646219da21a54b3d5",
+    "run.sh": "c3450f23765958e717e6272201e7a4b3de5bfeeddaed7d70d5d8159cd43daea8",
+    "submission/candidate_support.py": "5e32c3badc8fa3a111af008b059d82752bf9f2fdbbcd06809a86f5dda7888b95",
+    "submission/kernels/build.sh": "8f3553b2ac2363dc1f866f990027f5b824e695d76e4ca0648e1c96e1cca1dcde",
+    "submission/kernels/rope_exact.hip": "60ef6e2e38513a10f0f8c36507e88ba9a351a68d5fbd24c855d7d3b4c1d7f8fa",
+    "submission/native_027.py": "4e047ab25a0ccc2bb41335ea8d0b19d877d6c0bc5cb4be2de2763bdff02b0437",
+    "submission/rope_exact.build.json": "5683acea01494df6fb08cb45a1181ba62da38123cb0177db4e6f2540073fc820",
+    "submission/rope_exact.hip": "60ef6e2e38513a10f0f8c36507e88ba9a351a68d5fbd24c855d7d3b4c1d7f8fa",
+    "submission/rope_exact.py": "2697e22ac987a8556beed005fa090dee724707b9acbe4abd00bfa6bbc63a7536",
+    "submission/rope_exact.so": "6e363b11c8110574eea0a2cfe5e9c9eb05d0d14723eea2173c13b366e8cf43ff",
+    "submission/source-manifest.json": "438854498828d6e4ff879e16c4a0912595d0327f1ca999ef6871f2bd21322301",
+    "submission/submission.py": "6921871189594600b66753d8d6c0704c182ff5c50c9374b191254cb8ff305a00"
+  },
+  "official_files_before": {
+    "baseline/baseline.py": "658d689f24792b8847c244795acbb9d1ce055fadf7df5a19f4a0873e24f47ae6",
+    "baseline/chunked_qwen.py": "9baa4e45d3ed5f69985c458c3191d472be4c6f4c2a662518b0f51fd8846b54cb",
+    "baseline/numerics.py": "f18840312434990cace9f5415ffeb82dbed882e913d7a9fee794802bd500842a",
+    "check_env.py": "555f59ebfd2df0eef497fbe4222b98044f625e155b9958436fdd40e60870d9b9",
+    "config/baseline_runtime.json": "7edc463ce4671002ebf78231528275182c1b93548907f360a2819ddaec375241",
+    "config/evaluation_policy.json": "913b2eeceeedc57054984d3be9ca785dea31ce186a8d671f49a288c301a35bab",
+    "config/model_integrity.json": "1423087060603e0bca4cb6b7f528e467c6770a0285b487bc2edc11923a8555bf",
+    "config/model_origin.json": "4d220dcbe96534e1fe64ba3f629946d11845e718cb5e78ad8879855112b3779c",
+    "config/practice_policy.json": "938c72c6715b2c3b11ea659b1cf291d9b9d77a22c157d0b95b630ce30a9c658f",
+    "contest.py": "c1f6a394a9bbd19579746361b78f6a3495d7bdec554fea670dc6dec35df579c2",
+    "data/dataset_A_correctness.jsonl": "462a47891418dc9aa03e7248c05ef32ba99b7502599e9dceeb7c5f44ce923a80",
+    "data/dataset_A_reference.json": "e1069f45a3c36795341241736fdb6260d794bc55a3f4ea1c26d3f5e5d788ec89",
+    "data/dataset_B_throughput.jsonl": "c84238385a39605c7085b241b44fe76e26c3fec4dd64e2e885fb0006c5f17b86",
+    "data/dataset_C_longcontext.jsonl": "f8e36dab377fddbfc5dc2ab039e8c66b74dc4cb0f40e1f54c44bc3b5a5a07e05",
+    "data/dataset_C_manifest.json": "dc984933a86c93d5d82a20aff6700f405b3256d6995e59e273725f16805fb0f5",
+    "data/dataset_C_reference.json": "56ca81d3a493b7c5a81abab57bb5e6946fda4a1fa9d9d1ab1753a3821d016351",
+    "data/generate_data.py": "974cee97e795f8b5868127cb2272e28160911217b53c8994f56ceb15f458db25",
+    "data/longcontext_seeds.jsonl": "059dbd2a65cc614bba311adf6b3b20ccb792ec347c00bde8c50e65671d7613af",
+    "eval/evaluate.py": "89b505a233ccafa4a956fcb43afce8edbd77c486a202c6f7a986cf4bdbd9719a",
+    "eval/metrics.py": "a9fb0ed61571d8fdf21ed8d182629ab51dd75779f5a7276b4cbbb4eebffe784d",
+    "kernels/bindings.cpp": "27a09ba3c1fb4d4bc3eb0e1d33e367ff2ed0fa4bba4d7d07221a5aa1c1b925e4",
+    "kernels/fused_ops.py": "42c9e0a52d96204577af3e20b37dff87bfdc0d016e56e780cd743403a45d0529",
+    "kernels/rmsnorm_fused.hip": "70d89b85e4f4fc3ffc80334c0f10dfb19a97108668395cbdd64562120397a627",
+    "kernels/rope_fused.hip": "633bbd105555da10c1035bbf66b82d341df49a20f257535606ac689bdd1bc448",
+    "kernels/silu_mul_fused.hip": "03f08b08156eb1893284e1ff1852cd640e73b8c92879d4df8910b1c4015bb6cc",
+    "models/README.md": "c399cde99f389af4b5e9e5dcd122c89ccc8a95d9bde0a444822fd97bf8cdd544",
+    "progress.py": "874bc0e5f938ec6fbb546ffa7d569bab55af57aa9e9f3435aaa88e84418d5570",
+    "requirements.txt": "1bba29fa508026b66290f3a9a815a3439af87f4e7be79115f5d17bdd7db5db35",
+    "run.sh": "70d95a79cb81f03c9d8245343e231b4e665faac37b3b7515326d8f8960b80104",
+    "submission/example_submission.py": "e6393d5ec55c8b98ea8319880411d264ad1b5b6758a7babc461302d828e9c1a5",
+    "submission/submission.py": "10de241d88c368ddbdf49314c617e514c745233af36a42cff5f79c0a99ce24ac",
+    "tests/test_chunked_qwen.py": "008a60d9f90022beb3025a64e542d4a493070a7bf62cd74a345056608adde334",
+    "tests/test_contract.py": "ed3db5c2881ce944e6fc4b3e668e07a2743016c3efcd957552505e05a122ab2f",
+    "tests/test_numerics.py": "e0961f160d564ed12fa513d543d2aa006d1320ff73c993ca97578f8c89db0c78",
+    "tools/check_model_output.py": "cd3567af7386e6a1ea6ef0befcb577d471ffd937669825b7cbd4b2149d2179c6",
+    "tools/dump_env.py": "ae5f8078fa6592b185c0838fff93c9a5405160937dc1ba92fe9b07ab4d6ee447",
+    "tools/dump_reference.py": "8f3681ba0240fee09d8a1240ca9d0f4090b341871ebd783e62cee55a24954757"
+  },
+  "cleared_submission_variables": {
+    "TOKEN_SEMANTICS": null,
+    "PREFIX_GRAPH": null,
+    "PREFIX_GRAPH_LANES": null,
+    "PREFIX_GRAPH_CAPACITY": null,
+    "PREFIX_CLEAR_KV": null,
+    "PREFIX_PREFILL_GRAPH": null,
+    "MAX_BATCH_SIZE": null,
+    "MAX_BATCH_TOKENS": null,
+    "PREFILL_CHUNK_SIZE": null,
+    "BATCH_REPLAY": null,
+    "BATCH_REPLAY_RTOL": null,
+    "BATCH_REPLAY_LOG": null,
+    "FAST_SDPA": null,
+    "REPLAY_CHUNK": null,
+    "QUANTIZATION": null,
+    "FUSED_QKV": null,
+    "OFFLOAD_ARCH": null,
+    "HIPCC": null
+  },
+  "cpu_thread_environment": {
+    "OMP_NUM_THREADS": null,
+    "MKL_NUM_THREADS": null,
+    "OPENBLAS_NUM_THREADS": null
+  },
+  "model_verification": {
+    "status": "EXACT_MODEL_VERIFIED",
+    "model_path": "/public/home/xdzs2026_b0113/models/Qwen2.5-1.5B-Instruct-989aa798",
+    "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+    "files": [
+      {
+        "name": "config.json",
+        "sha256": "98d2ff8cc47488d08a2b0b3acf4eb99ef210779b42bd48605f6b8e36acdbf670",
+        "size": 660
+      },
+      {
+        "name": "generation_config.json",
+        "sha256": "e558847a8b4402616f1273797b015104dc266fe4b520056fca88823ba8f8ebe6",
+        "size": 242
+      },
+      {
+        "name": "tokenizer_config.json",
+        "sha256": "5b5d4f65d0acd3b2d56a35b56d374a36cbc1c8fa5cf3b3febbbfabf22f359583",
+        "size": 7305
+      },
+      {
+        "name": "tokenizer.json",
+        "sha256": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+        "size": 7031645
+      },
+      {
+        "name": "vocab.json",
+        "sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910",
+        "size": 2776833
+      },
+      {
+        "name": "merges.txt",
+        "sha256": "599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3",
+        "size": 1671839
+      },
+      {
+        "name": "model.safetensors",
+        "sha256": "dd924a11b4c220f385b51ffa522daea7c9f3d850e31b162bb5661df483c6d3ee",
+        "size": 3087467144
+      }
+    ]
+  }
+}

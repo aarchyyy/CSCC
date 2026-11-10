@@ -1,0 +1,22 @@
+{"case": 1, "operator_family": "RoPE", "seed": 110710, "status": "PASS", "mismatch_elements": {"q": 0, "k": 0}, "max_ulp_distance": {"q": 0, "k": 0}}
+{"case": 2, "operator_family": "RoPE", "seed": 110711, "status": "PASS", "mismatch_elements": {"q": 0, "k": 0}, "max_ulp_distance": {"q": 0, "k": 0}}
+{"case": 3, "operator_family": "RoPE", "seed": 110712, "status": "PASS", "mismatch_elements": {"q": 0, "k": 0}, "max_ulp_distance": {"q": 0, "k": 0}}
+{"case": 4, "operator_family": "RMSNorm", "seed": 110713, "status": "PASS", "mismatch_elements": {"norm": 0}, "max_ulp_distance": {"norm": 0}}
+{"case": 5, "operator_family": "Add+RMSNorm", "seed": 110713, "status": "PASS", "mismatch_elements": {"residual": 0, "norm": 0}, "max_ulp_distance": {"residual": 0, "norm": 0}}
+{"case": 6, "operator_family": "RMSNorm", "seed": 110714, "status": "PASS", "mismatch_elements": {"norm": 0}, "max_ulp_distance": {"norm": 0}}
+{"case": 7, "operator_family": "Add+RMSNorm", "seed": 110714, "status": "PASS", "mismatch_elements": {"residual": 0, "norm": 0}, "max_ulp_distance": {"residual": 0, "norm": 0}}
+{"case": 8, "operator_family": "RMSNorm", "seed": 110715, "status": "PASS", "mismatch_elements": {"norm": 0}, "max_ulp_distance": {"norm": 0}}
+{"case": 9, "operator_family": "Add+RMSNorm", "seed": 110715, "status": "PASS", "mismatch_elements": {"residual": 0, "norm": 0}, "max_ulp_distance": {"residual": 0, "norm": 0}}
+{"case": 10, "operator_family": "RMSNorm", "seed": 110716, "status": "PASS", "mismatch_elements": {"norm": 0}, "max_ulp_distance": {"norm": 0}}
+{"case": 11, "operator_family": "Add+RMSNorm", "seed": 110716, "status": "PASS", "mismatch_elements": {"residual": 0, "norm": 0}, "max_ulp_distance": {"residual": 0, "norm": 0}}
+{"case": 12, "operator_family": "RMSNorm", "seed": 110717, "status": "PASS", "mismatch_elements": {"norm": 0}, "max_ulp_distance": {"norm": 0}}
+{"case": 13, "operator_family": "Add+RMSNorm", "seed": 110717, "status": "PASS", "mismatch_elements": {"residual": 0, "norm": 0}, "max_ulp_distance": {"residual": 0, "norm": 0}}
+{"case": 14, "operator_family": "RMSNorm", "seed": 110718, "status": "PASS", "mismatch_elements": {"norm": 0}, "max_ulp_distance": {"norm": 0}}
+{"case": 15, "operator_family": "Add+RMSNorm", "seed": 110718, "status": "PASS", "mismatch_elements": {"residual": 0, "norm": 0}, "max_ulp_distance": {"residual": 0, "norm": 0}}
+{"case": 16, "operator_family": "SiLU*Up", "seed": 110719, "status": "PASS", "mismatch_elements": {"separate_inputs": 0, "packed_inputs": 0}, "max_ulp_distance": {"separate_inputs": 0, "packed_inputs": 0}}
+{"case": 17, "operator_family": "SiLU*Up", "seed": 110720, "status": "PASS", "mismatch_elements": {"separate_inputs": 0, "packed_inputs": 0}, "max_ulp_distance": {"separate_inputs": 0, "packed_inputs": 0}}
+{"case": 18, "operator_family": "KV-update+repeat6", "seed": 110721, "status": "PASS", "mismatch_elements": {"key_cache": 0, "value_cache": 0}, "max_ulp_distance": {"key_cache": 0, "value_cache": 0}}
+{"case": 19, "operator_family": "KV-update+repeat6", "seed": 110722, "status": "PASS", "mismatch_elements": {"key_cache": 0, "value_cache": 0}, "max_ulp_distance": {"key_cache": 0, "value_cache": 0}}
+{"case": 20, "operator_family": "KV-update+repeat6", "seed": 110723, "status": "PASS", "mismatch_elements": {"key_cache": 0, "value_cache": 0}, "max_ulp_distance": {"key_cache": 0, "value_cache": 0}}
+{"case": 21, "operator_family": "KV-update+repeat6", "seed": 110724, "status": "PASS", "mismatch_elements": {"key_cache": 0, "value_cache": 0}, "max_ulp_distance": {"key_cache": 0, "value_cache": 0}}
+{"status": "FINITE_SAMPLES_BITWISE_PASS_NOT_GLOBAL_0ULP", "case_count": 21, "out": "/root/audit_1107_20261110/remote_bundle/hip-operator-finite.json", "elapsed_s": 4.45937967300415}

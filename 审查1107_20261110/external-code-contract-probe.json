@@ -1,0 +1,100 @@
+{
+  "external_mixed_prompt_routes": [
+    {
+      "prompt_len": 6,
+      "max_new_tokens": 20,
+      "graph_supported": true
+    },
+    {
+      "prompt_len": 35,
+      "max_new_tokens": 20,
+      "graph_supported": true
+    },
+    {
+      "prompt_len": 4,
+      "max_new_tokens": 20,
+      "graph_supported": true
+    },
+    {
+      "prompt_len": 6,
+      "max_new_tokens": 256,
+      "graph_supported": true
+    },
+    {
+      "prompt_len": 35,
+      "max_new_tokens": 256,
+      "graph_supported": true
+    },
+    {
+      "prompt_len": 4,
+      "max_new_tokens": 256,
+      "graph_supported": true
+    }
+  ],
+  "external_rope_layouts": [
+    {
+      "name": "q",
+      "shape": [
+        1,
+        12,
+        32,
+        128
+      ],
+      "stride": [
+        49152,
+        4096,
+        128,
+        1
+      ],
+      "custom_kernel_layout_supported": false
+    },
+    {
+      "name": "k",
+      "shape": [
+        1,
+        2,
+        32,
+        128
+      ],
+      "stride": [
+        8192,
+        4096,
+        128,
+        1
+      ],
+      "custom_kernel_layout_supported": false
+    }
+  ],
+  "zero_budget_output": {
+    "official_token_validation": "rejected",
+    "error": "tokens必须为非空列表，且不能超过生成长度预算"
+  },
+  "normal_256_token_output": {
+    "official_token_validation": "accepted"
+  },
+  "zero_replay_chunk": {
+    "terminated": false,
+    "stopped_by_cpu_audit_timeout": true,
+    "error": "REPLAY_CHUNK=0 did not progress in original loop"
+  },
+  "dynamic_fallback_budget": {
+    "configured_max_batch_tokens": 4096,
+    "calls": [
+      {
+        "input_lengths": [
+          2000,
+          2000,
+          2000,
+          2000
+        ],
+        "padded_tokens_plus_output_budget": 9024
+      }
+    ],
+    "gpu_or_model_executed": false
+  },
+  "plain_import_resolution": {
+    "origin": "/Users/renfate/Desktop/先导杯/CSCC/1107最终交付包/261107最终P1交付包/submission/rope_exact.so",
+    "loader_type": "ExtensionFileLoader",
+    "module_executed": false
+  }
+}

@@ -1,0 +1,1247 @@
+{
+  "status": "FINITE_SAMPLES_BITWISE_PASS_NOT_GLOBAL_0ULP",
+  "scope": "Finite-sample BW HIP operator audit; no model load or implementation patching.\n\nCompares the CURRENT isolated HIP library with installed, unpatched HF/PyTorch\nFP16 references. This is new audit evidence, not a recreation of a historical\ntest, not an all-domain 0-ULP claim, and not end-to-end model acceptance.\n",
+  "base_seed": 110710,
+  "cases": [
+    {
+      "operator_family": "RoPE",
+      "seed": 110710,
+      "details": {
+        "batch": 1,
+        "sequence": 1,
+        "q_heads": 12,
+        "kv_heads": 2,
+        "head_dim": 128,
+        "phase": "random FP32 phase duplicated across two halves, cos/sin rounded to FP16"
+      },
+      "comparisons": {
+        "q": {
+          "shape": [
+            1,
+            12,
+            1,
+            128
+          ],
+          "numel": 1536,
+          "dtype": "torch.float16",
+          "actual_stride": [
+            1536,
+            128,
+            1536,
+            1
+          ],
+          "reference_stride": [
+            1536,
+            128,
+            128,
+            1
+          ],
+          "mismatch_elements": 0,
+          "max_abs_error": 0.0,
+          "max_ulp_distance": 0,
+          "examples": [],
+          "bitwise_equal": true
+        },
+        "k": {
+          "shape": [
+            1,
+            2,
+            1,
+            128
+          ],
+          "numel": 256,
+          "dtype": "torch.float16",
+          "actual_stride": [
+            256,
+            128,
+            256,
+            1
+          ],
+          "reference_stride": [
+            256,
+            128,
+            128,
+            1
+          ],
+          "mismatch_elements": 0,
+          "max_abs_error": 0.0,
+          "max_ulp_distance": 0,
+          "examples": [],
+          "bitwise_equal": true
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "operator_family": "RoPE",
+      "seed": 110711,
+      "details": {
+        "batch": 1,
+        "sequence": 7,
+        "q_heads": 12,
+        "kv_heads": 2,
+        "head_dim": 128,
+        "phase": "random FP32 phase duplicated across two halves, cos/sin rounded to FP16"
+      },
+      "comparisons": {
+        "q": {
+          "shape": [
+            1,
+            12,
+            7,
+            128
+          ],
+          "numel": 10752,
+          "dtype": "torch.float16",
+          "actual_stride": [
+            10752,
+            128,
+            1536,
+            1
+          ],
+          "reference_stride": [
+            10752,
+            128,
+            1536,
+            1
+          ],
+          "mismatch_elements": 0,
+          "max_abs_error": 0.0,
+          "max_ulp_distance": 0,
+          "examples": [],
+          "bitwise_equal": true
+        },
+        "k": {
+          "shape": [
+            1,
+            2,
+            7,
+            128
+          ],
+          "numel": 1792,
+          "dtype": "torch.float16",
+          "actual_stride": [
+            1792,
+            128,
+            256,
+            1
+          ],
+          "reference_stride": [
+            1792,
+            128,
+            256,
+            1
+          ],
+          "mismatch_elements": 0,
+          "max_abs_error": 0.0,
+          "max_ulp_distance": 0,
+          "examples": [],
+          "bitwise_equal": true
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "operator_family": "RoPE",
+      "seed": 110712,
+      "details": {
+        "batch": 2,
+        "sequence": 65,
+        "q_heads": 12,
+        "kv_heads": 2,
+        "head_dim": 128,
+        "phase": "random FP32 phase duplicated across two halves, cos/sin rounded to FP16"
+      },
+      "comparisons": {
+        "q": {
+          "shape": [
+            2,
+            12,
+            65,
+            128
+          ],
+          "numel": 199680,
+          "dtype": "torch.float16",
+          "actual_stride": [
+            99840,
+            128,
+            1536,
+            1
+          ],
+          "reference_stride": [
+            99840,
+            128,
+            1536,
+            1
+          ],
+          "mismatch_elements": 0,
+          "max_abs_error": 0.0,
+          "max_ulp_distance": 0,
+          "examples": [],
+          "bitwise_equal": true
+        },
+        "k": {
+          "shape": [
+            2,
+            2,
+            65,
+            128
+          ],
+          "numel": 33280,
+          "dtype": "torch.float16",
+          "actual_stride": [
+            16640,
+            128,
+            256,
+            1
+          ],
+          "reference_stride": [
+            16640,
+            128,
+            256,
+            1
+          ],
+          "mismatch_elements": 0,
+          "max_abs_error": 0.0,
+          "max_ulp_distance": 0,
+          "examples": [],
+          "bitwise_equal": true
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "operator_family": "RMSNorm",
+      "seed": 110713,
+      "details": {
+        "rows": 1,
+        "width": 1536,
+        "eps": 1e-06,
+        "weight_distribution": "FP16(1 + FP16_Normal(0,1)*0.05)"
+      },
+      "comparisons": {
+        "norm": {
+          "shape": [
+            1,
+            1536
+          ],
+          "numel": 1536,
+          "dtype": "torch.float16",
+          "actual_stride": [
+            1536,
+            1
+          ],
+          "reference_stride": [
+            1536,
+            1
+          ],
+          "mismatch_elements": 0,
+          "max_abs_error": 0.0,
+          "max_ulp_distance": 0,
+          "examples": [],
+          "bitwise_equal": true
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "operator_family": "Add+RMSNorm",
+      "seed": 110713,
+      "details": {
+        "rows": 1,
+        "width": 1536,
+        "eps": 1e-06,
+        "residual_rounding": "FP16 addition before independent native RMSNorm"
+      },
+      "comparisons": {
+        "residual": {
+          "shape": [
+            1,
+            1536
+          ],
+          "numel": 1536,
+          "dtype": "torch.float16",
+          "actual_stride": [
+            1536,
+            1
+          ],
+          "reference_stride": [
+            1536,
+            1
+          ],
+          "mismatch_elements": 0,
+          "max_abs_error": 0.0,
+          "max_ulp_distance": 0,
+          "examples": [],
+          "bitwise_equal": true
+        },
+        "norm": {
+          "shape": [
+            1,
+            1536
+          ],
+          "numel": 1536,
+          "dtype": "torch.float16",
+          "actual_stride": [
+            1536,
+            1
+          ],
+          "reference_stride": [
+            1536,
+            1
+          ],
+          "mismatch_elements": 0,
+          "max_abs_error": 0.0,
+          "max_ulp_distance": 0,
+          "examples": [],
+          "bitwise_equal": true
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "operator_family": "RMSNorm",
+      "seed": 110714,
+      "details": {
+        "rows": 2,
+        "width": 1536,
+        "eps": 1e-06,
+        "weight_distribution": "FP16(1 + FP16_Normal(0,1)*0.05)"
+      },
+      "comparisons": {
+        "norm": {
+          "shape": [
+            2,
+            1536
+          ],
+          "numel": 3072,
+          "dtype": "torch.float16",
+          "actual_stride": [
+            1536,
+            1
+          ],
+          "reference_stride": [
+            1536,
+            1
+          ],
+          "mismatch_elements": 0,
+          "max_abs_error": 0.0,
+          "max_ulp_distance": 0,
+          "examples": [],
+          "bitwise_equal": true
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "operator_family": "Add+RMSNorm",
+      "seed": 110714,
+      "details": {
+        "rows": 2,
+        "width": 1536,
+        "eps": 1e-06,
+        "residual_rounding": "FP16 addition before independent native RMSNorm"
+      },
+      "comparisons": {
+        "residual": {
+          "shape": [
+            2,
+            1536
+          ],
+          "numel": 3072,
+          "dtype": "torch.float16",
+          "actual_stride": [
+            1536,
+            1
+          ],
+          "reference_stride": [
+            1536,
+            1
+          ],
+          "mismatch_elements": 0,
+          "max_abs_error": 0.0,
+          "max_ulp_distance": 0,
+          "examples": [],
+          "bitwise_equal": true
+        },
+        "norm": {
+          "shape": [
+            2,
+            1536
+          ],
+          "numel": 3072,
+          "dtype": "torch.float16",
+          "actual_stride": [
+            1536,
+            1
+          ],
+          "reference_stride": [
+            1536,
+            1
+          ],
+          "mismatch_elements": 0,
+          "max_abs_error": 0.0,
+          "max_ulp_distance": 0,
+          "examples": [],
+          "bitwise_equal": true
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "operator_family": "RMSNorm",
+      "seed": 110715,
+      "details": {
+        "rows": 3,
+        "width": 1536,
+        "eps": 1e-06,
+        "weight_distribution": "FP16(1 + FP16_Normal(0,1)*0.05)"
+      },
+      "comparisons": {
+        "norm": {
+          "shape": [
+            3,
+            1536
+          ],
+          "numel": 4608,
+          "dtype": "torch.float16",
+          "actual_stride": [
+            1536,
+            1
+          ],
+          "reference_stride": [
+            1536,
+            1
+          ],
+          "mismatch_elements": 0,
+          "max_abs_error": 0.0,
+          "max_ulp_distance": 0,
+          "examples": [],
+          "bitwise_equal": true
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "operator_family": "Add+RMSNorm",
+      "seed": 110715,
+      "details": {
+        "rows": 3,
+        "width": 1536,
+        "eps": 1e-06,
+        "residual_rounding": "FP16 addition before independent native RMSNorm"
+      },
+      "comparisons": {
+        "residual": {
+          "shape": [
+            3,
+            1536
+          ],
+          "numel": 4608,
+          "dtype": "torch.float16",
+          "actual_stride": [
+            1536,
+            1
+          ],
+          "reference_stride": [
+            1536,
+            1
+          ],
+          "mismatch_elements": 0,
+          "max_abs_error": 0.0,
+          "max_ulp_distance": 0,
+          "examples": [],
+          "bitwise_equal": true
+        },
+        "norm": {
+          "shape": [
+            3,
+            1536
+          ],
+          "numel": 4608,
+          "dtype": "torch.float16",
+          "actual_stride": [
+            1536,
+            1
+          ],
+          "reference_stride": [
+            1536,
+            1
+          ],
+          "mismatch_elements": 0,
+          "max_abs_error": 0.0,
+          "max_ulp_distance": 0,
+          "examples": [],
+          "bitwise_equal": true
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "operator_family": "RMSNorm",
+      "seed": 110716,
+      "details": {
+        "rows": 4,
+        "width": 1536,
+        "eps": 1e-06,
+        "weight_distribution": "FP16(1 + FP16_Normal(0,1)*0.05)"
+      },
+      "comparisons": {
+        "norm": {
+          "shape": [
+            4,
+            1536
+          ],
+          "numel": 6144,
+          "dtype": "torch.float16",
+          "actual_stride": [
+            1536,
+            1
+          ],
+          "reference_stride": [
+            1536,
+            1
+          ],
+          "mismatch_elements": 0,
+          "max_abs_error": 0.0,
+          "max_ulp_distance": 0,
+          "examples": [],
+          "bitwise_equal": true
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "operator_family": "Add+RMSNorm",
+      "seed": 110716,
+      "details": {
+        "rows": 4,
+        "width": 1536,
+        "eps": 1e-06,
+        "residual_rounding": "FP16 addition before independent native RMSNorm"
+      },
+      "comparisons": {
+        "residual": {
+          "shape": [
+            4,
+            1536
+          ],
+          "numel": 6144,
+          "dtype": "torch.float16",
+          "actual_stride": [
+            1536,
+            1
+          ],
+          "reference_stride": [
+            1536,
+            1
+          ],
+          "mismatch_elements": 0,
+          "max_abs_error": 0.0,
+          "max_ulp_distance": 0,
+          "examples": [],
+          "bitwise_equal": true
+        },
+        "norm": {
+          "shape": [
+            4,
+            1536
+          ],
+          "numel": 6144,
+          "dtype": "torch.float16",
+          "actual_stride": [
+            1536,
+            1
+          ],
+          "reference_stride": [
+            1536,
+            1
+          ],
+          "mismatch_elements": 0,
+          "max_abs_error": 0.0,
+          "max_ulp_distance": 0,
+          "examples": [],
+          "bitwise_equal": true
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "operator_family": "RMSNorm",
+      "seed": 110717,
+      "details": {
+        "rows": 5,
+        "width": 1536,
+        "eps": 1e-06,
+        "weight_distribution": "FP16(1 + FP16_Normal(0,1)*0.05)"
+      },
+      "comparisons": {
+        "norm": {
+          "shape": [
+            5,
+            1536
+          ],
+          "numel": 7680,
+          "dtype": "torch.float16",
+          "actual_stride": [
+            1536,
+            1
+          ],
+          "reference_stride": [
+            1536,
+            1
+          ],
+          "mismatch_elements": 0,
+          "max_abs_error": 0.0,
+          "max_ulp_distance": 0,
+          "examples": [],
+          "bitwise_equal": true
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "operator_family": "Add+RMSNorm",
+      "seed": 110717,
+      "details": {
+        "rows": 5,
+        "width": 1536,
+        "eps": 1e-06,
+        "residual_rounding": "FP16 addition before independent native RMSNorm"
+      },
+      "comparisons": {
+        "residual": {
+          "shape": [
+            5,
+            1536
+          ],
+          "numel": 7680,
+          "dtype": "torch.float16",
+          "actual_stride": [
+            1536,
+            1
+          ],
+          "reference_stride": [
+            1536,
+            1
+          ],
+          "mismatch_elements": 0,
+          "max_abs_error": 0.0,
+          "max_ulp_distance": 0,
+          "examples": [],
+          "bitwise_equal": true
+        },
+        "norm": {
+          "shape": [
+            5,
+            1536
+          ],
+          "numel": 7680,
+          "dtype": "torch.float16",
+          "actual_stride": [
+            1536,
+            1
+          ],
+          "reference_stride": [
+            1536,
+            1
+          ],
+          "mismatch_elements": 0,
+          "max_abs_error": 0.0,
+          "max_ulp_distance": 0,
+          "examples": [],
+          "bitwise_equal": true
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "operator_family": "RMSNorm",
+      "seed": 110718,
+      "details": {
+        "rows": 17,
+        "width": 1536,
+        "eps": 1e-06,
+        "weight_distribution": "FP16(1 + FP16_Normal(0,1)*0.05)"
+      },
+      "comparisons": {
+        "norm": {
+          "shape": [
+            17,
+            1536
+          ],
+          "numel": 26112,
+          "dtype": "torch.float16",
+          "actual_stride": [
+            1536,
+            1
+          ],
+          "reference_stride": [
+            1536,
+            1
+          ],
+          "mismatch_elements": 0,
+          "max_abs_error": 0.0,
+          "max_ulp_distance": 0,
+          "examples": [],
+          "bitwise_equal": true
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "operator_family": "Add+RMSNorm",
+      "seed": 110718,
+      "details": {
+        "rows": 17,
+        "width": 1536,
+        "eps": 1e-06,
+        "residual_rounding": "FP16 addition before independent native RMSNorm"
+      },
+      "comparisons": {
+        "residual": {
+          "shape": [
+            17,
+            1536
+          ],
+          "numel": 26112,
+          "dtype": "torch.float16",
+          "actual_stride": [
+            1536,
+            1
+          ],
+          "reference_stride": [
+            1536,
+            1
+          ],
+          "mismatch_elements": 0,
+          "max_abs_error": 0.0,
+          "max_ulp_distance": 0,
+          "examples": [],
+          "bitwise_equal": true
+        },
+        "norm": {
+          "shape": [
+            17,
+            1536
+          ],
+          "numel": 26112,
+          "dtype": "torch.float16",
+          "actual_stride": [
+            1536,
+            1
+          ],
+          "reference_stride": [
+            1536,
+            1
+          ],
+          "mismatch_elements": 0,
+          "max_abs_error": 0.0,
+          "max_ulp_distance": 0,
+          "examples": [],
+          "bitwise_equal": true
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "operator_family": "SiLU*Up",
+      "seed": 110719,
+      "details": {
+        "rows": 1,
+        "intermediate_width": 8960,
+        "tested_exports": [
+          "silu_mul_exact_f16",
+          "packed_gate_up_silu_mul_exact_f16"
+        ]
+      },
+      "comparisons": {
+        "separate_inputs": {
+          "shape": [
+            1,
+            8960
+          ],
+          "numel": 8960,
+          "dtype": "torch.float16",
+          "actual_stride": [
+            8960,
+            1
+          ],
+          "reference_stride": [
+            8960,
+            1
+          ],
+          "mismatch_elements": 0,
+          "max_abs_error": 0.0,
+          "max_ulp_distance": 0,
+          "examples": [],
+          "bitwise_equal": true
+        },
+        "packed_inputs": {
+          "shape": [
+            1,
+            8960
+          ],
+          "numel": 8960,
+          "dtype": "torch.float16",
+          "actual_stride": [
+            8960,
+            1
+          ],
+          "reference_stride": [
+            8960,
+            1
+          ],
+          "mismatch_elements": 0,
+          "max_abs_error": 0.0,
+          "max_ulp_distance": 0,
+          "examples": [],
+          "bitwise_equal": true
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "operator_family": "SiLU*Up",
+      "seed": 110720,
+      "details": {
+        "rows": 3,
+        "intermediate_width": 8960,
+        "tested_exports": [
+          "silu_mul_exact_f16",
+          "packed_gate_up_silu_mul_exact_f16"
+        ]
+      },
+      "comparisons": {
+        "separate_inputs": {
+          "shape": [
+            3,
+            8960
+          ],
+          "numel": 26880,
+          "dtype": "torch.float16",
+          "actual_stride": [
+            8960,
+            1
+          ],
+          "reference_stride": [
+            8960,
+            1
+          ],
+          "mismatch_elements": 0,
+          "max_abs_error": 0.0,
+          "max_ulp_distance": 0,
+          "examples": [],
+          "bitwise_equal": true
+        },
+        "packed_inputs": {
+          "shape": [
+            3,
+            8960
+          ],
+          "numel": 26880,
+          "dtype": "torch.float16",
+          "actual_stride": [
+            8960,
+            1
+          ],
+          "reference_stride": [
+            8960,
+            1
+          ],
+          "mismatch_elements": 0,
+          "max_abs_error": 0.0,
+          "max_ulp_distance": 0,
+          "examples": [],
+          "bitwise_equal": true
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "operator_family": "KV-update+repeat6",
+      "seed": 110721,
+      "details": {
+        "layout": "BHSD_contiguous",
+        "past": 0,
+        "q_len": 1,
+        "cache_capacity": 32,
+        "source_heads": 2,
+        "destination_heads": 12,
+        "head_dim": 128,
+        "k_input_stride": [
+          256,
+          128,
+          128,
+          1
+        ],
+        "v_input_stride": [
+          256,
+          128,
+          128,
+          1
+        ],
+        "comparison_includes_untouched_cache_sentinels": true
+      },
+      "comparisons": {
+        "key_cache": {
+          "shape": [
+            12,
+            32,
+            128
+          ],
+          "numel": 49152,
+          "dtype": "torch.float16",
+          "actual_stride": [
+            4096,
+            128,
+            1
+          ],
+          "reference_stride": [
+            4096,
+            128,
+            1
+          ],
+          "mismatch_elements": 0,
+          "max_abs_error": 0.0,
+          "max_ulp_distance": 0,
+          "examples": [],
+          "bitwise_equal": true
+        },
+        "value_cache": {
+          "shape": [
+            12,
+            32,
+            128
+          ],
+          "numel": 49152,
+          "dtype": "torch.float16",
+          "actual_stride": [
+            4096,
+            128,
+            1
+          ],
+          "reference_stride": [
+            4096,
+            128,
+            1
+          ],
+          "mismatch_elements": 0,
+          "max_abs_error": 0.0,
+          "max_ulp_distance": 0,
+          "examples": [],
+          "bitwise_equal": true
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "operator_family": "KV-update+repeat6",
+      "seed": 110722,
+      "details": {
+        "layout": "BHSD_contiguous",
+        "past": 5,
+        "q_len": 7,
+        "cache_capacity": 32,
+        "source_heads": 2,
+        "destination_heads": 12,
+        "head_dim": 128,
+        "k_input_stride": [
+          1792,
+          896,
+          128,
+          1
+        ],
+        "v_input_stride": [
+          1792,
+          896,
+          128,
+          1
+        ],
+        "comparison_includes_untouched_cache_sentinels": true
+      },
+      "comparisons": {
+        "key_cache": {
+          "shape": [
+            12,
+            32,
+            128
+          ],
+          "numel": 49152,
+          "dtype": "torch.float16",
+          "actual_stride": [
+            4096,
+            128,
+            1
+          ],
+          "reference_stride": [
+            4096,
+            128,
+            1
+          ],
+          "mismatch_elements": 0,
+          "max_abs_error": 0.0,
+          "max_ulp_distance": 0,
+          "examples": [],
+          "bitwise_equal": true
+        },
+        "value_cache": {
+          "shape": [
+            12,
+            32,
+            128
+          ],
+          "numel": 49152,
+          "dtype": "torch.float16",
+          "actual_stride": [
+            4096,
+            128,
+            1
+          ],
+          "reference_stride": [
+            4096,
+            128,
+            1
+          ],
+          "mismatch_elements": 0,
+          "max_abs_error": 0.0,
+          "max_ulp_distance": 0,
+          "examples": [],
+          "bitwise_equal": true
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "operator_family": "KV-update+repeat6",
+      "seed": 110723,
+      "details": {
+        "layout": "BSHD_transpose_strided",
+        "past": 0,
+        "q_len": 1,
+        "cache_capacity": 32,
+        "source_heads": 2,
+        "destination_heads": 12,
+        "head_dim": 128,
+        "k_input_stride": [
+          256,
+          128,
+          256,
+          1
+        ],
+        "v_input_stride": [
+          256,
+          128,
+          256,
+          1
+        ],
+        "comparison_includes_untouched_cache_sentinels": true
+      },
+      "comparisons": {
+        "key_cache": {
+          "shape": [
+            12,
+            32,
+            128
+          ],
+          "numel": 49152,
+          "dtype": "torch.float16",
+          "actual_stride": [
+            4096,
+            128,
+            1
+          ],
+          "reference_stride": [
+            4096,
+            128,
+            1
+          ],
+          "mismatch_elements": 0,
+          "max_abs_error": 0.0,
+          "max_ulp_distance": 0,
+          "examples": [],
+          "bitwise_equal": true
+        },
+        "value_cache": {
+          "shape": [
+            12,
+            32,
+            128
+          ],
+          "numel": 49152,
+          "dtype": "torch.float16",
+          "actual_stride": [
+            4096,
+            128,
+            1
+          ],
+          "reference_stride": [
+            4096,
+            128,
+            1
+          ],
+          "mismatch_elements": 0,
+          "max_abs_error": 0.0,
+          "max_ulp_distance": 0,
+          "examples": [],
+          "bitwise_equal": true
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "operator_family": "KV-update+repeat6",
+      "seed": 110724,
+      "details": {
+        "layout": "BSHD_transpose_strided",
+        "past": 5,
+        "q_len": 7,
+        "cache_capacity": 32,
+        "source_heads": 2,
+        "destination_heads": 12,
+        "head_dim": 128,
+        "k_input_stride": [
+          1792,
+          128,
+          256,
+          1
+        ],
+        "v_input_stride": [
+          1792,
+          128,
+          256,
+          1
+        ],
+        "comparison_includes_untouched_cache_sentinels": true
+      },
+      "comparisons": {
+        "key_cache": {
+          "shape": [
+            12,
+            32,
+            128
+          ],
+          "numel": 49152,
+          "dtype": "torch.float16",
+          "actual_stride": [
+            4096,
+            128,
+            1
+          ],
+          "reference_stride": [
+            4096,
+            128,
+            1
+          ],
+          "mismatch_elements": 0,
+          "max_abs_error": 0.0,
+          "max_ulp_distance": 0,
+          "examples": [],
+          "bitwise_equal": true
+        },
+        "value_cache": {
+          "shape": [
+            12,
+            32,
+            128
+          ],
+          "numel": 49152,
+          "dtype": "torch.float16",
+          "actual_stride": [
+            4096,
+            128,
+            1
+          ],
+          "reference_stride": [
+            4096,
+            128,
+            1
+          ],
+          "mismatch_elements": 0,
+          "max_abs_error": 0.0,
+          "max_ulp_distance": 0,
+          "examples": [],
+          "bitwise_equal": true
+        }
+      },
+      "status": "PASS"
+    }
+  ],
+  "started_unix_s": 1794316073.2170327,
+  "command_argv": [
+    "hip_operator_finite_probe.py",
+    "--root",
+    "/root/audit_1107_20261110/remote_bundle",
+    "--out",
+    "hip-operator-finite.json"
+  ],
+  "script_sha256": "fa8803f3831f721b24bb74678837d2246945d1bfe11c172ae7a81ad740c9546f",
+  "environment": {
+    "torch": "2.4.1",
+    "hip": "6.1.25065",
+    "transformers": "4.46.3",
+    "device": "BW",
+    "arch": "gfx936:sramecc+:xnack-",
+    "memory_bytes": 68702699520
+  },
+  "source_sha256_before": {
+    "team_submission/submission/rope_exact.py": "2697e22ac987a8556beed005fa090dee724707b9acbe4abd00bfa6bbc63a7536",
+    "team_submission/submission/rope_exact.hip": "60ef6e2e38513a10f0f8c36507e88ba9a351a68d5fbd24c855d7d3b4c1d7f8fa",
+    "team_submission/submission/kernels/rope_exact.hip": "60ef6e2e38513a10f0f8c36507e88ba9a351a68d5fbd24c855d7d3b4c1d7f8fa",
+    "hip-build-probe/rope_exact.so": "6e363b11c8110574eea0a2cfe5e9c9eb05d0d14723eea2173c13b366e8cf43ff"
+  },
+  "library_build_metadata": {
+    "command": [
+      "/opt/dtk/bin/hipcc",
+      "-O3",
+      "-shared",
+      "-fPIC",
+      "-fno-fast-math",
+      "-ffp-contract=off",
+      "--offload-arch=gfx936:sramecc+:xnack-",
+      "kernels/rope_exact.hip",
+      "-o",
+      "rope_exact.so"
+    ],
+    "source_sha256": "60ef6e2e38513a10f0f8c36507e88ba9a351a68d5fbd24c855d7d3b4c1d7f8fa",
+    "library_sha256": "6e363b11c8110574eea0a2cfe5e9c9eb05d0d14723eea2173c13b366e8cf43ff",
+    "arch": "gfx936:sramecc+:xnack-"
+  },
+  "reference_source": {
+    "apply_rotary_pos_emb": {
+      "source": "def apply_rotary_pos_emb(q, k, cos, sin, position_ids=None, unsqueeze_dim=1):\n    \"\"\"Applies Rotary Position Embedding to the query and key tensors.\n\n    Args:\n        q (`torch.Tensor`): The query tensor.\n        k (`torch.Tensor`): The key tensor.\n        cos (`torch.Tensor`): The cosine part of the rotary embedding.\n        sin (`torch.Tensor`): The sine part of the rotary embedding.\n        position_ids (`torch.Tensor`, *optional*):\n            Deprecated and unused.\n        unsqueeze_dim (`int`, *optional*, defaults to 1):\n            The 'unsqueeze_dim' argument specifies the dimension along which to unsqueeze cos[position_ids] and\n            sin[position_ids] so that they can be properly broadcasted to the dimensions of q and k. For example, note\n            that cos[position_ids] and sin[position_ids] have the shape [batch_size, seq_len, head_dim]. Then, if q and\n            k have the shape [batch_size, heads, seq_len, head_dim], then setting unsqueeze_dim=1 makes\n            cos[position_ids] and sin[position_ids] broadcastable to the shapes of q and k. Similarly, if q and k have\n            the shape [batch_size, seq_len, heads, head_dim], then set unsqueeze_dim=2.\n    Returns:\n        `tuple(torch.Tensor)` comprising of the query and key tensors rotated using the Rotary Position Embedding.\n    \"\"\"\n    cos = cos.unsqueeze(unsqueeze_dim)\n    sin = sin.unsqueeze(unsqueeze_dim)\n    q_embed = (q * cos) + (rotate_half(q) * sin)\n    k_embed = (k * cos) + (rotate_half(k) * sin)\n    return q_embed, k_embed\n",
+      "source_sha256": "d1e7d21b55bc5ca988047b17ea15ac7d674428b30073c3e101eb782180a58a25",
+      "file": "/opt/conda/lib/python3.10/site-packages/transformers/models/qwen2/modeling_qwen2.py",
+      "file_sha256": "4568d588b45dd28152d97c37300a5e227589bc70b9fef5224af29977ecf6abdc"
+    },
+    "Qwen2RMSNorm.forward": {
+      "source": "    def forward(self, hidden_states):\n        input_dtype = hidden_states.dtype\n        hidden_states = hidden_states.to(torch.float32)\n        variance = hidden_states.pow(2).mean(-1, keepdim=True)\n        hidden_states = hidden_states * torch.rsqrt(variance + self.variance_epsilon)\n        return self.weight * hidden_states.to(input_dtype)\n",
+      "source_sha256": "7d352cd525210579aabf6191da9bfc1b1086878c303fb1ea8b8ea21d0e081342",
+      "file": "/opt/conda/lib/python3.10/site-packages/transformers/models/qwen2/modeling_qwen2.py",
+      "file_sha256": "4568d588b45dd28152d97c37300a5e227589bc70b9fef5224af29977ecf6abdc"
+    },
+    "repeat_kv": {
+      "source": "def repeat_kv(hidden_states: torch.Tensor, n_rep: int) -> torch.Tensor:\n    \"\"\"\n    This is the equivalent of torch.repeat_interleave(x, dim=1, repeats=n_rep). The hidden states go from (batch,\n    num_key_value_heads, seqlen, head_dim) to (batch, num_attention_heads, seqlen, head_dim)\n    \"\"\"\n    batch, num_key_value_heads, slen, head_dim = hidden_states.shape\n    if n_rep == 1:\n        return hidden_states\n    hidden_states = hidden_states[:, :, None, :, :].expand(batch, num_key_value_heads, n_rep, slen, head_dim)\n    return hidden_states.reshape(batch, num_key_value_heads * n_rep, slen, head_dim)\n",
+      "source_sha256": "e9b1ad4a8df3194d5b12f94567c3a2dfed2c0d9833af1b8f775e5875575ff9c4",
+      "file": "/opt/conda/lib/python3.10/site-packages/transformers/models/qwen2/modeling_qwen2.py",
+      "file_sha256": "4568d588b45dd28152d97c37300a5e227589bc70b9fef5224af29977ecf6abdc"
+    }
+  },
+  "silu_reference": "torch.nn.functional.silu(gate) * up; each operation retains FP16 output rounding",
+  "comparison": {
+    "authoritative": "Exact uint16 FP16 storage bits after contiguous copy; signed zeros remain distinct",
+    "max_abs_error": "max(abs(actual.float() - expected.float()))",
+    "max_ulp_distance": "Map uint16 bits to ordered integers: sign ? 65535-bits : bits+32768; absolute difference. -0/+0 are one step apart.",
+    "finite_values_required": true
+  },
+  "source_sha256_after": {
+    "team_submission/submission/rope_exact.py": "2697e22ac987a8556beed005fa090dee724707b9acbe4abd00bfa6bbc63a7536",
+    "team_submission/submission/rope_exact.hip": "60ef6e2e38513a10f0f8c36507e88ba9a351a68d5fbd24c855d7d3b4c1d7f8fa",
+    "team_submission/submission/kernels/rope_exact.hip": "60ef6e2e38513a10f0f8c36507e88ba9a351a68d5fbd24c855d7d3b4c1d7f8fa",
+    "hip-build-probe/rope_exact.so": "6e363b11c8110574eea0a2cfe5e9c9eb05d0d14723eea2173c13b366e8cf43ff"
+  },
+  "sources_unchanged": true,
+  "operator_family_count": 5,
+  "case_count": 21,
+  "elapsed_s": 4.45937967300415
+}

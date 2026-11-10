@@ -9,7 +9,7 @@ import time
 import torch
 import transformers.models.qwen2.modeling_qwen2 as qwen
 
-FROZEN_SHA = 'f1ea4efee5055819072b168f61f91b40b274fae0e633f3d496c7740a7d6d6cb5'
+FROZEN_SHA = '4e047ab25a0ccc2bb41335ea8d0b19d877d6c0bc5cb4be2de2763bdff02b0437'
 
 
 def sha(path):
@@ -196,9 +196,8 @@ def construct(model_id, mode, here):
 
     class W8A16Linear(torch.nn.Module):
         """INT8 Weight-Only Dynamic Quantization Reserve (Direction B2).
-        Halves linear projection weights from 3.08 GB to 1.54 GB.
         Activated via QUANTIZATION=int8 or QUANTIZATION=w8a16.
-        Default QUANTIZATION=none preserves 100% FP16 0-ULP bit-exactness for Dataset A.
+        It dequantizes weights to the input dtype before matmul.
         """
         def __init__(self, original_linear: torch.nn.Linear):
             super().__init__()
@@ -236,7 +235,7 @@ def construct(model_id, mode, here):
                 layer.mlp.down_proj = W8A16Linear(layer.mlp.down_proj)
             if hasattr(model, "lm_head") and isinstance(model.lm_head, torch.nn.Linear):
                 model.lm_head = W8A16Linear(model.lm_head)
-            print("[QUANTIZATION RESERVE] W8A16 weights active: model weight memory reduced to 1.54 GB", flush=True)
+            print("[QUANTIZATION RESERVE] INT8 weight storage active; linear operations dequantize before matmul", flush=True)
 
         # Note on Quantization / Concat interaction:
         # In default FP16 mode, 0-VRAM packing merges weights in-place for fused GEMM.
@@ -310,7 +309,7 @@ def construct(model_id, mode, here):
         rope_build=build, rope_capture_dispatches=operator.launch_count,
         rope_capture_fallbacks=operator.fallback_count,
         concat_preparation=controllers[0].preparation if controllers else None,
-        scope='Generic setup before original capture. Original generate/batch and official timers unchanged.')
+        scope='Generic setup before capture; finite checks run inside inference timing.')
     runner._final_rope_operator = operator
     runner._final_concat_controllers = controllers
     original_close = runner.close

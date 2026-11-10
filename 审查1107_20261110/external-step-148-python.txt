@@ -1,0 +1,76 @@
+import torch, importlib.util, sys
+import torch.nn.functional as F
+
+spec = importlib.util.spec_from_file_location("rope_py", "/root/audit_1107_20261110/remote_bundle/team_submission/submission/rope_exact.py")
+rope_module = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(rope_module)
+
+from transformers.models.qwen2.modeling_qwen2 import apply_rotary_pos_emb, Qwen2RMSNorm, repeat_kv
+
+device = torch.device("cuda:0")
+lib_path = "/root/audit_1107_20261110/remote_bundle/team_submission/submission/rope_exact.so"
+op = rope_module.ExactRope(lib_path)
+
+print("=== Testing Custom HIP Operators against PyTorch Reference on BW DCU ===")
+
+# 1. Test RoPE
+batch, seq, heads, dim = 1, 32, 12, 128
+k_heads = 2
+torch.manual_seed(42)
+q = torch.randn(batch, heads, seq, dim, dtype=torch.float16, device=device)
+k = torch.randn(batch, k_heads, seq, dim, dtype=torch.float16, device=device)
+cos = torch.randn(batch, seq, dim, dtype=torch.float16, device=device)
+sin = torch.randn(batch, seq, dim, dtype=torch.float16, device=device)
+pos_ids = torch.arange(seq, device=device).unsqueeze(0)
+
+ref_q, ref_k = apply_rotary_pos_emb(q, k, cos, sin, pos_ids)
+hip_q, hip_k = op.apply_rope(q, k, cos, sin, pos_ids)
+
+q_diff = (ref_q - hip_q).abs().max().item()
+k_diff = (ref_k - hip_k).abs().max().item()
+print(f"1. RoPE max diff: q={q_diff}, k={k_diff}, exact={q_diff == 0.0 and k_diff == 0.0}")
+
+# 2. Test RMSNorm (dim=1536)
+rows = 16
+x = torch.randn(rows, 1536, dtype=torch.float16, device=device)
+norm = Qwen2RMSNorm(1536, eps=1e-6).to(device).to(torch.float16)
+ref_norm = norm(x)
+hip_norm = op.forward_rmsnorm(norm, x)
+norm_diff = (ref_norm - hip_norm).abs().max().item()
+print(f"2. RMSNorm max diff: {norm_diff}, exact={norm_diff == 0.0}")
+
+# 3. Test Packed SiLU*Up (inter=8960)
+gu = torch.randn(rows, 8960 * 2, dtype=torch.float16, device=device)
+ref_act = F.silu(gu[..., :8960]) * gu[..., 8960:]
+act_out = torch.empty((rows, 8960), dtype=torch.float16, device=device)
+stream = torch.cuda.current_stream(device).cuda_stream
+op.packed_silu_mul_kernel(gu.data_ptr(), act_out.data_ptr(), rows, 8960, stream)
+torch.cuda.synchronize()
+act_diff = (ref_act - act_out).abs().max().item()
+print(f"3. Packed SiLU*Up max diff: {act_diff}, exact={act_diff == 0.0}")
+
+# 4. Test KV Cache Update + Repeat 6
+max_cache_len = 300
+k_cache = torch.zeros(1, 12, max_cache_len, 128, dtype=torch.float16, device=device)
+v_cache = torch.zeros(1, 12, max_cache_len, 128, dtype=torch.float16, device=device)
+k_in = torch.randn(1, 2, 1, 128, dtype=torch.float16, device=device)
+v_in = torch.randn(1, 2, 1, 128, dtype=torch.float16, device=device)
+past_len = 10
+q_len = 1
+op.update_kv_cache12(k_in[0], v_in[0], k_cache[0], v_cache[0], past_len, q_len, max_cache_len)
+torch.cuda.synchronize()
+ref_k_rep = k_in.repeat_interleave(6, dim=1)
+ref_v_rep = v_in.repeat_interleave(6, dim=1)
+kv_diff_k = (k_cache[:, :, past_len:past_len+q_len, :] - ref_k_rep).abs().max().item()
+kv_diff_v = (v_cache[:, :, past_len:past_len+q_len, :] - ref_v_rep).abs().max().item()
+print(f"4. KV update repeat6 max diff: k={kv_diff_k}, v={kv_diff_v}, exact={kv_diff_k == 0.0 and kv_diff_v == 0.0}")
+
+# 5. Test Add + RMSNorm
+res = torch.randn(rows, 1536, dtype=torch.float16, device=device)
+h = torch.randn(rows, 1536, dtype=torch.float16, device=device)
+ref_res_out = res + h
+ref_norm_out = norm(ref_res_out)
+hip_res_out, hip_norm_out = op.forward_add_rmsnorm(norm, res, h)
+res_diff = (ref_res_out - hip_res_out).abs().max().item()
+norm_add_diff = (ref_norm_out - hip_norm_out).abs().max().item()
+print(f"5. Add + RMSNorm max diff: res={res_diff}, norm={norm_add_diff}, exact={res_diff == 0.0 and norm_add_diff == 0.0}")

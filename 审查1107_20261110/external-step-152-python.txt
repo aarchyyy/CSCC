@@ -1,0 +1,55 @@
+import sys
+sys.path.insert(0, "/root/audit_1107_20261110/remote_bundle/team_submission/submission")
+import submission
+
+model_path = "/public/home/xdzs2026_b0113/models/Qwen2.5-1.5B-Instruct-989aa798"
+runner = submission.create_runner(model_path)
+
+print("=== Testing Contract & Edge Cases on Real Qwen2.5-1.5B Runner ===")
+
+# 1. Normal prompt
+res = runner.generate("你好", max_new_tokens=10)
+print("1. Normal generate tokens:", res["tokens"], "prompt_len:", res["prompt_len"], "ttft_s:", res["ttft_s"], "total_s:", res["total_s"])
+assert len(res["tokens"]) <= 10
+assert res["ttft_s"] > 0 and res["total_s"] >= res["ttft_s"]
+assert res["prompt_len"] == len(runner.tokenizer("你好")["input_ids"])
+
+# 2. max_new_tokens = 0
+try:
+    res0 = runner.generate("你好", max_new_tokens=0)
+    print("2. max_new_tokens=0:", res0)
+except Exception as e:
+    print("2. max_new_tokens=0 error:", type(e), e)
+
+# 3. Empty prompt
+try:
+    res_empty = runner.generate("", max_new_tokens=10)
+    print("3. Empty prompt result:", res_empty)
+except Exception as e:
+    print("3. Empty prompt error (expected ValueError):", type(e), e)
+
+# 4. Context overflow (>32768)
+try:
+    long_prompt = "a " * 32800
+    res_overflow = runner.generate(long_prompt, max_new_tokens=10)
+    print("4. Overflow result:", res_overflow)
+except Exception as e:
+    print("4. Overflow error (expected ValueError):", type(e), e)
+
+# 5. Batch with mixed lengths
+prompts = [
+    "一加一等于几？",
+    "请详细介绍海光 DCU 的体系结构，包括计算单元 CU、片上内存组织、显存控制器以及与主流 GPGPU 架构的核心差异。",
+    "写一首诗。"
+]
+batch_res = runner.generate_batch(prompts, max_new_tokens=20)
+print("5. Batch mixed lengths:")
+for i, r in enumerate(batch_res):
+    print("   [", i, "] prompt_len:", r["prompt_len"], "tokens:", len(r["tokens"]), "text:", repr(r["text"][:30]))
+assert len(batch_res) == len(prompts)
+for i, p in enumerate(prompts):
+    expected_len = len(runner.tokenizer(p)["input_ids"])
+    assert batch_res[i]["prompt_len"] == expected_len
+
+runner.close()
+print("=== Contract & Edge Cases Tests Finished Successfully! ===")

@@ -1,0 +1,37 @@
+{
+  "diagnostic_only": true,
+  "model_constructed_by_probe": false,
+  "gpu_api_called_by_probe": false,
+  "torch_version": "2.4.1",
+  "transformers_version": "4.46.3",
+  "qwen_module_path": "/opt/conda/lib/python3.10/site-packages/transformers/models/qwen2/modeling_qwen2.py",
+  "qwen_module_sha256": "4568d588b45dd28152d97c37300a5e227589bc70b9fef5224af29977ecf6abdc",
+  "base_attention": {
+    "class": "transformers.models.qwen2.modeling_qwen2.Qwen2Attention",
+    "mro": [
+      "transformers.models.qwen2.modeling_qwen2.Qwen2Attention",
+      "torch.nn.modules.module.Module",
+      "builtins.object"
+    ],
+    "defines_own_forward": true,
+    "forward_owner": "transformers.models.qwen2.modeling_qwen2.Qwen2Attention",
+    "forward_qualname": "Qwen2Attention.forward",
+    "forward_source_file": "/opt/conda/lib/python3.10/site-packages/transformers/models/qwen2/modeling_qwen2.py",
+    "forward_source_line": 278
+  },
+  "mapped_sdpa": {
+    "class": "transformers.models.qwen2.modeling_qwen2.Qwen2SdpaAttention",
+    "mro": [
+      "transformers.models.qwen2.modeling_qwen2.Qwen2SdpaAttention",
+      "transformers.models.qwen2.modeling_qwen2.Qwen2Attention",
+      "torch.nn.modules.module.Module",
+      "builtins.object"
+    ],
+    "defines_own_forward": true,
+    "forward_owner": "transformers.models.qwen2.modeling_qwen2.Qwen2SdpaAttention",
+    "forward_qualname": "Qwen2SdpaAttention.forward",
+    "forward_source_file": "/opt/conda/lib/python3.10/site-packages/transformers/models/qwen2/modeling_qwen2.py",
+    "forward_source_line": 473
+  },
+  "sdpa_has_separate_forward": true
+}

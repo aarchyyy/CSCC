@@ -1,0 +1,35 @@
+{
+  "task": "Complete original 1107 P1 live audit against top-level 第一题_4, without editing original package/official files",
+  "remote_client": "/Users/renfate/Desktop/先导杯/tools/remote_cli.py",
+  "remote_root": "/root/audit_1107_20261110/remote_bundle",
+  "model_path": "/public/home/xdzs2026_b0113/models/Qwen2.5-1.5B-Instruct-989aa798",
+  "model_manifest_source": "第一题_4/code/config/model_integrity.json",
+  "model_download_pid": 788,
+  "model_download_log": "model-fetch-parallel.log",
+  "model_expected_size": 3087467144,
+  "model_expected_sha256": "dd924a11b4c220f385b51ffa522daea7c9f3d850e31b162bb5661df483c6d3ee",
+  "pending_run_script": "run_original_audit.py",
+  "planned_evaluation": "default wrapper must ERROR due null policy; then original wrapper --formal --policy canonical practice0.9 with3rounds",
+  "completed_live": [
+    "remote connection Agent446 ready",
+    "BW gfx93664GB torch2.4.1 transformers4.46.3 HIP6.1.25065",
+    "device+software fingerprint no differences",
+    "real CPU torch NaN-injection into original dynamic method silently returns256tokens",
+    "installed SDPA forward independent from patched base",
+    "original HIP compiles, combinedRoPEKVsymbolabsent"
+  ],
+  "wuhan_model_verified_all7_hashes": true,
+  "original_local_files_changed": false,
+  "main_report": "审查汇报.md",
+  "do_not_claim": [
+    "true Qwen outputs passed before results",
+    "formal contest acceptance while policy null",
+    "GPU NaN fault from CPU injected-model probe"
+  ],
+  "model_verification": "COMPLETE_ALL7_EXACT_SHA256",
+  "watcher_pid": 699,
+  "live_audit_controller_pid": 796,
+  "live_evaluation_pid": 913,
+  "phase": "Original wrapper default rejected null formal policy as expected; practice formal3rounds running graph initialization",
+  "remote_live_result_dir": "/root/audit_1107_20261110/remote_bundle/live-audit"
+}

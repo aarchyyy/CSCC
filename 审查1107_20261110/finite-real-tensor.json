@@ -1,0 +1,43 @@
+{
+  "torch_version": "2.4.1",
+  "results": [
+    {
+      "stage": "prefill",
+      "raised": false,
+      "tokens_len": 256,
+      "first_tokens": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "model_calls": 256
+    },
+    {
+      "stage": "decode",
+      "raised": false,
+      "tokens_len": 256,
+      "first_tokens": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "model_calls": 256
+    },
+    {
+      "kind": "qkv_patch_dispatch",
+      "sdpa_class_defines_own_forward": true,
+      "sdpa_forward_changed_by_base_patch": false,
+      "sdpa_forward_same_as_before": true
+    }
+  ]
+}

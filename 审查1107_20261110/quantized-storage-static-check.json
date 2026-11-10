@@ -1,0 +1,13 @@
+{
+  "kind": "static_matrix_storage_estimate_not_measured_vram",
+  "tie_word_embeddings": true,
+  "hidden_size": 1536,
+  "layers": 28,
+  "vocab_size": 151936,
+  "original_unique_matrix_elements": 1543569408,
+  "unquantized_embedding_fp16_bytes": 466747392,
+  "quantized_layer_plus_lm_head_int8_bytes": 1543569408,
+  "fp16_original_unique_matrix_bytes": 3087138816,
+  "w8a16_matrix_bytes_excluding_scales_norms_biases_temporaries": 2010316800,
+  "note": "lm_head replacement adds an INT8 copy while FP16 tied original is still referenced by embed_tokens; no GPU measurement"
+}

@@ -1,0 +1,53 @@
+[
+  {
+    "args": [],
+    "exit_code": 0,
+    "pass": true
+  },
+  {
+    "args": [
+      "--policy",
+      "temporary.json"
+    ],
+    "exit_code": 0,
+    "pass": true
+  },
+  {
+    "args": [
+      "--formal",
+      "--policy",
+      "temporary.json"
+    ],
+    "exit_code": 0,
+    "pass": true
+  },
+  {
+    "args": [
+      "--prepare-reference"
+    ],
+    "exit_code": 2,
+    "pass": true
+  },
+  {
+    "args": [
+      "--quick"
+    ],
+    "exit_code": 2,
+    "pass": true
+  },
+  {
+    "args": [
+      "--refresh-local-reference"
+    ],
+    "exit_code": 2,
+    "pass": true
+  },
+  {
+    "args": [
+      "--submission",
+      "other"
+    ],
+    "exit_code": 2,
+    "pass": true
+  }
+]

@@ -19,6 +19,11 @@ from transformers import AutoModelForCausalLM, AutoTokenizer
 from transformers.cache_utils import Cache, DynamicCache, StaticCache
 
 
+def require_finite_logits(logits):
+    if not bool(torch.isfinite(logits).all().item()):
+        raise FloatingPointError("Non-finite model logits")
+
+
 class ExactPrefixCache(Cache):
     DEFAULT_OPERATOR = None
 
@@ -98,6 +103,8 @@ class ExactPrefixGraph:
         self.token = torch.zeros((1, 1), dtype=torch.long, device=self.device)
         self.position = torch.zeros(1, dtype=torch.long, device=self.device)
         self.token_history = torch.zeros(capacity, dtype=torch.long, device=self.device)
+        self.finite_history = torch.ones(capacity, dtype=torch.bool, device=self.device)
+        self.prefill_finite = torch.ones((), dtype=torch.bool, device=self.device)
         self.host_first_token = torch.zeros(1, dtype=torch.long, pin_memory=True)
         self.graphs = {}
 
@@ -107,6 +114,7 @@ class ExactPrefixGraph:
                          position_ids=self.position.view(1, 1),
                          cache_position=self.position, past_key_values=self.cache,
                          use_cache=True, num_logits_to_keep=1)
+        self.finite_history[past_length].copy_(torch.isfinite(out.logits).all())
         self.token.copy_(out.logits[:, -1:].argmax(-1))
         self.token_history[past_length].copy_(self.token.view(()))
         self.position.add_(1)
@@ -175,6 +183,7 @@ class ExactPrefixGraph:
             out = self.model(input_ids=ids, attention_mask=None,
                              position_ids=positions.unsqueeze(0), cache_position=positions,
                              past_key_values=self.cache, use_cache=True, num_logits_to_keep=1)
+            require_finite_logits(out.logits)
             self.token.copy_(out.logits[:, -1:].argmax(-1))
             self.position.fill_(width)
             del out
@@ -187,6 +196,8 @@ class ExactPrefixGraph:
                 tokens.append(int(self.host_first_token[0].item() if self.device.type == "cuda" else self.token.item()))
             eos_id = self.runner.tokenizer.eos_token_id
             CHUNK = int(os.environ.get("REPLAY_CHUNK", "8"))
+            if CHUNK <= 0:
+                raise ValueError("REPLAY_CHUNK must be positive")
             step = 0
             while step < steps:
                 if tokens and tokens[-1] == eos_id:
@@ -195,6 +206,9 @@ class ExactPrefixGraph:
                 for s in range(step, chunk_end):
                     self.graphs[width + s].replay()
                 chunk_tokens = self.token_history[width + step : width + chunk_end].tolist()
+                finite = self.finite_history[width + step : width + chunk_end].tolist()
+                if not all(finite):
+                    raise FloatingPointError("Non-finite model logits in graph decode")
                 for t in chunk_tokens:
                     tokens.append(t)
                     if t == eos_id:
@@ -228,6 +242,7 @@ class PrefillGraphBank:
         out = g.model(input_ids=self.inputs[width], attention_mask=None,
                       position_ids=self.positions[width].unsqueeze(0), cache_position=self.positions[width],
                       past_key_values=g.cache, use_cache=True, num_logits_to_keep=1)
+        g.prefill_finite.copy_(torch.isfinite(out.logits).all())
         g.token.copy_(out.logits[:, -1:].argmax(-1))
         g.position.fill_(width)
         del out
@@ -306,6 +321,9 @@ class PrefillGraphBank:
                     self.host_first_token.copy_(g.token.view(1), non_blocking=True)
                 g.runner._sync()
                 ttft = time.perf_counter() - start
+        if not bool(g.prefill_finite.item()):
+            raise FloatingPointError("Non-finite model logits in graph prefill")
+        ttft = time.perf_counter() - start
         return ttft, start, width
 
     @torch.inference_mode()
@@ -325,6 +343,8 @@ class PrefillGraphBank:
             tokens = [int(self.host_first_token[0].item() if g.device.type == "cuda" else g.token.item())] if g.runner.semantics == 'standard' else []
             eos_id = g.runner.tokenizer.eos_token_id
             CHUNK = int(os.environ.get("REPLAY_CHUNK", "8"))
+            if CHUNK <= 0:
+                raise ValueError("REPLAY_CHUNK must be positive")
             step = 0
             while step < steps:
                 if tokens and tokens[-1] == eos_id:
@@ -333,6 +353,9 @@ class PrefillGraphBank:
                 for s in range(step, chunk_end):
                     g.graphs[width + s].replay()
                 chunk_tokens = g.token_history[width + step : width + chunk_end].tolist()
+                finite = g.finite_history[width + step : width + chunk_end].tolist()
+                if not all(finite):
+                    raise FloatingPointError("Non-finite model logits in graph decode")
                 for t in chunk_tokens:
                     tokens.append(t)
                     if t == eos_id:
@@ -482,13 +505,21 @@ class ExactPrefixGraphPool:
                 # No dynamic forward overlaps captured library resources.
                 # Dynamic requests are batched up to max_batch_size for improved throughput.
                 if dynamic:
-                    batch_cap = self.runner.max_batch_size
-                    for chunk_idx in range(0, len(dynamic), batch_cap):
-                        chunk_items = dynamic[chunk_idx:chunk_idx + batch_cap]
-                        chunk_encoded = [ids for _, ids in chunk_items]
-                        chunk_res = self.runner._generate_chunk(chunk_encoded, count)
-                        for (idx, _), res in zip(chunk_items, chunk_res):
-                            rows[idx] = res
+                    ordered = sorted(dynamic, key=lambda row: len(row[1]))
+                    chunk_items = []
+                    extra = count + (self.runner.semantics == "legacy_baseline")
+                    def flush_dynamic():
+                        if chunk_items:
+                            chunk_res = self.runner._generate_chunk([ids for _, ids in chunk_items], count)
+                            for (idx, _), res in zip(chunk_items, chunk_res):
+                                rows[idx] = res
+                    for row in ordered:
+                        cost = (len(chunk_items) + 1) * (len(row[1]) + extra)
+                        if chunk_items and (len(chunk_items) >= self.runner.max_batch_size or cost > self.runner.max_batch_tokens):
+                            flush_dynamic()
+                            chunk_items = []
+                        chunk_items.append(row)
+                    flush_dynamic()
             return rows
 
     def close(self):
@@ -527,6 +558,8 @@ class BatchedGreedyRunner:
                              'PREFIX_GRAPH_LANES>=2, PREFIX_GRAPH_CAPACITY>=192, PREFIX_CLEAR_KV=0')
         self.max_batch_size = int(os.environ.get("MAX_BATCH_SIZE", "4"))
         self.max_batch_tokens = int(os.environ.get("MAX_BATCH_TOKENS", "4096"))
+        if self.max_batch_size <= 0 or self.max_batch_tokens <= 0:
+            raise ValueError("Batch limits must be positive")
         # Direction B1: Prefill chunk size resolution with priority:
         # 1. Explicit env override (PREFILL_CHUNK_SIZE)
         # 2. Baseline runtime config (config/baseline_runtime.json)
@@ -627,8 +660,8 @@ class BatchedGreedyRunner:
 
     @torch.inference_mode()
     def generate_batch(self, prompts: List[str], max_new_tokens: int = 256) -> List[Dict]:
-        if type(max_new_tokens) is not int or max_new_tokens < 0:
-            raise ValueError("max_new_tokens must be a non-negative integer")
+        if type(max_new_tokens) is not int or max_new_tokens <= 0:
+            raise ValueError("max_new_tokens must be a positive integer")
         if not prompts:
             return []
         if not all(isinstance(p, str) for p in prompts):
@@ -771,41 +804,31 @@ class BatchedGreedyRunner:
                                  cache_position=prefill_cache_position,
                                  num_logits_to_keep=1)
                 past = out.past_key_values
+                require_finite_logits(out.logits)
                 next_ids = out.logits[:, -1:].argmax(-1)
             else:
-                # Optimized chunked prefill:
-                # Intermediate chunks bypass lm_head to avoid computing logits and allocating tensors.
-                # Only the terminal chunk computes logits for the first token.
-                backbone = getattr(self.model, "model", self.model)
+                # Match the baseline's per-chunk logits validity check.
                 for chunk_start in range(0, width, chunk_size):
                     chunk_end = min(chunk_start + chunk_size, width)
                     chunk_ids = ids[:, chunk_start:chunk_end]
                     chunk_mask = mask_buffer[:, :chunk_end] if has_padding else None
                     chunk_positions = positions[:, chunk_start:chunk_end]
                     chunk_cache_pos = prefill_cache_position[chunk_start:chunk_end]
-                    if chunk_end < width:
-                        intermediate = backbone(
-                            input_ids=chunk_ids,
-                            attention_mask=chunk_mask,
-                            position_ids=chunk_positions,
-                            cache_position=chunk_cache_pos,
-                            past_key_values=past,
-                            use_cache=True,
-                        )
-                        past = intermediate.past_key_values
-                        del intermediate
-                    else:
-                        out = self.model(
-                            input_ids=chunk_ids,
-                            attention_mask=chunk_mask,
-                            position_ids=chunk_positions,
-                            cache_position=chunk_cache_pos,
-                            past_key_values=past,
-                            use_cache=True,
-                            num_logits_to_keep=1,
-                        )
-                        past = out.past_key_values
+                    out = self.model(
+                        input_ids=chunk_ids,
+                        attention_mask=chunk_mask,
+                        position_ids=chunk_positions,
+                        cache_position=chunk_cache_pos,
+                        past_key_values=past,
+                        use_cache=True,
+                        num_logits_to_keep=1,
+                    )
+                    past = out.past_key_values
+                    require_finite_logits(out.logits)
+                    if chunk_end == width:
                         next_ids = out.logits[:, -1:].argmax(-1)
+                    else:
+                        del out
             self._sync()
             ttft = time.perf_counter() - start
             if self.semantics == "standard":
@@ -827,6 +850,7 @@ class BatchedGreedyRunner:
                                  cache_position=decode_cache_position,
                                  use_cache=True, num_logits_to_keep=1)
                 past = out.past_key_values
+                require_finite_logits(out.logits)
                 next_ids = out.logits[:, -1:].argmax(-1)
                 record(next_ids, out.logits)
                 decode_positions.add_(1)

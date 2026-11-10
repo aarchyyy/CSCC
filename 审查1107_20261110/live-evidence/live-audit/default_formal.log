@@ -1,0 +1,16 @@
+==> 检查 HIP 编译器: /opt/dtk/bin/hipcc
+==> 开始编译 rope_exact.hip (arch=gfx936:sramecc+:xnack-) -> /root/audit_1107_20261110/remote_bundle/team_submission/submission/rope_exact.so ...
+==> 编译成功: /root/audit_1107_20261110/remote_bundle/team_submission/submission/rope_exact.so
+PyTorch: 2.4.1 Transformers: 4.46.3
+HIP: 6.1.25065 DCU visible: True
+/root/audit_1107_20261110/remote_bundle/official_code/baseline/numerics.py:44: UserWarning: 1Torch was not compiled with memory efficient attention. (Triggered internally at /home/pytorch/aten/src/ATen/native/transformers/hip/sdp_utils.cpp:627.)
+  actual = torch.nn.functional.scaled_dot_product_attention(q, k, v, is_causal=True)
+SDPA math numerical probe: PASS（与FP32对照最大误差=0）
+Device: BW
+Visible memory GiB: 63.98
+Baseline prefill chunk: 1024 tokens
+Baseline attention: sdpa_math （强制非Flash math）
+Model: /public/home/xdzs2026_b0113/models/Qwen2.5-1.5B-Instruct-989aa798
+ENVIRONMENT PASS（完整权重SHA256在参考生成/评测时核验）
+==> 模式: formal；提交: /root/audit_1107_20261110/remote_bundle/team_submission/submission；A/C均最多生成256 token
+STATUS: ERROR — ValueError: C集阈值尚未确定：请组委会修改config/evaluation_policy.json中的min_position_match_rate

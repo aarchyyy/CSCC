@@ -1,0 +1,158 @@
+PREFIX GRAPH LANE 1/4; thread=139946350343744
+/opt/conda/lib/python3.10/site-packages/transformers/models/qwen2/modeling_qwen2.py:544: UserWarning: 1Torch was not compiled with memory efficient attention. (Triggered internally at /home/pytorch/aten/src/ATen/native/transformers/hip/sdp_utils.cpp:627.)
+  attn_output = torch.nn.functional.scaled_dot_product_attention(
+Prefix graph setup: 1/299 shapes
+Prefix graph setup: 32/299 shapes
+Prefix graph setup: 64/299 shapes
+Prefix graph setup: 96/299 shapes
+Prefix graph setup: 128/299 shapes
+Prefix graph setup: 160/299 shapes
+Prefix graph setup: 192/299 shapes
+Prefix graph setup: 224/299 shapes
+Prefix graph setup: 256/299 shapes
+Prefix graph setup: 288/299 shapes
+Prefix graph setup: 299/299 shapes
+PREFIX GRAPH INITIALIZATION: {'shapes': 299, 'setup_s': 67.70582308480516, 'reserved_before_bytes': 3441426432, 'reserved_after_bytes': 4070572032, 'free_after_bytes': 62555099136}
+PREFIX GRAPH LANE 2/4; thread=139946197251648
+Prefix graph setup: 1/299 shapes
+Prefix graph setup: 32/299 shapes
+Prefix graph setup: 64/299 shapes
+Prefix graph setup: 96/299 shapes
+Prefix graph setup: 128/299 shapes
+Prefix graph setup: 160/299 shapes
+Prefix graph setup: 192/299 shapes
+Prefix graph setup: 224/299 shapes
+Prefix graph setup: 256/299 shapes
+Prefix graph setup: 288/299 shapes
+Prefix graph setup: 299/299 shapes
+PREFIX GRAPH INITIALIZATION: {'shapes': 299, 'setup_s': 63.46722041582689, 'reserved_before_bytes': 4135583744, 'reserved_after_bytes': 4762632192, 'free_after_bytes': 60272259072}
+PREFIX GRAPH LANE 3/4; thread=139945977022016
+Prefix graph setup: 1/299 shapes
+Prefix graph setup: 32/299 shapes
+Prefix graph setup: 64/299 shapes
+Prefix graph setup: 96/299 shapes
+Prefix graph setup: 128/299 shapes
+Prefix graph setup: 160/299 shapes
+Prefix graph setup: 192/299 shapes
+Prefix graph setup: 224/299 shapes
+Prefix graph setup: 256/299 shapes
+Prefix graph setup: 288/299 shapes
+Prefix graph setup: 299/299 shapes
+PREFIX GRAPH INITIALIZATION: {'shapes': 299, 'setup_s': 66.27988602872938, 'reserved_before_bytes': 4827643904, 'reserved_after_bytes': 5454692352, 'free_after_bytes': 57989447680}
+PREFIX GRAPH LANE 4/4; thread=139945985414720
+Prefix graph setup: 1/299 shapes
+Prefix graph setup: 32/299 shapes
+Prefix graph setup: 64/299 shapes
+Prefix graph setup: 96/299 shapes
+Prefix graph setup: 128/299 shapes
+Prefix graph setup: 160/299 shapes
+Prefix graph setup: 192/299 shapes
+Prefix graph setup: 224/299 shapes
+Prefix graph setup: 256/299 shapes
+Prefix graph setup: 288/299 shapes
+Prefix graph setup: 299/299 shapes
+PREFIX GRAPH INITIALIZATION: {'shapes': 299, 'setup_s': 69.87562139006332, 'reserved_before_bytes': 5519704064, 'reserved_after_bytes': 6146752512, 'free_after_bytes': 55706640384}
+PREFIX GRAPH LANES INITIALIZATION: {'lanes': 4, 'shapes_per_lane': 299, 'setup_s': 267.39435318112373, 'capture_thread_ids': [139946350343744, 139946197251648, 139945977022016, 139945985414720], 'lane_setup': [{'shapes': 299, 'setup_s': 67.70582308480516, 'reserved_before_bytes': 3441426432, 'reserved_after_bytes': 4070572032, 'free_after_bytes': 62555099136}, {'shapes': 299, 'setup_s': 63.46722041582689, 'reserved_before_bytes': 4135583744, 'reserved_after_bytes': 4762632192, 'free_after_bytes': 60272259072}, {'shapes': 299, 'setup_s': 66.27988602872938, 'reserved_before_bytes': 4827643904, 'reserved_after_bytes': 5454692352, 'free_after_bytes': 57989447680}, {'shapes': 299, 'setup_s': 69.87562139006332, 'reserved_before_bytes': 5519704064, 'reserved_after_bytes': 6146752512, 'free_after_bytes': 55706640384}]}
+Prefill graph setup: 1/64; thread=139946350343744
+Prefill graph setup: 16/64; thread=139946350343744
+Prefill graph setup: 32/64; thread=139946350343744
+Prefill graph setup: 48/64; thread=139946350343744
+Prefill graph setup: 64/64; thread=139946350343744
+Prefill graph setup: 1/64; thread=139946197251648
+Prefill graph setup: 16/64; thread=139946197251648
+Prefill graph setup: 32/64; thread=139946197251648
+Prefill graph setup: 48/64; thread=139946197251648
+Prefill graph setup: 64/64; thread=139946197251648
+Prefill graph setup: 1/64; thread=139945977022016
+Prefill graph setup: 16/64; thread=139945977022016
+Prefill graph setup: 32/64; thread=139945977022016
+Prefill graph setup: 48/64; thread=139945977022016
+Prefill graph setup: 64/64; thread=139945977022016
+Prefill graph setup: 1/64; thread=139945985414720
+Prefill graph setup: 16/64; thread=139945985414720
+Prefill graph setup: 32/64; thread=139945985414720
+Prefill graph setup: 48/64; thread=139945985414720
+Prefill graph setup: 64/64; thread=139945985414720
+PREFIX PREFILL GRAPH INITIALIZATION: {'lanes': 4, 'shapes_per_lane': 64, 'setup_s': 67.92756224656478, 'capture_thread_ids': [139946350343744, 139946197251648, 139945977022016, 139945985414720], 'lane_setup': [{'shapes': 64, 'generic_width_min': 1, 'generic_width_max': 64, 'setup_s': 16.501689221244305, 'capture_thread_id': 139946350343744, 'reserved_before_bytes': 6146752512, 'reserved_after_bytes': 6469713920, 'free_after_bytes': 55300489216}, {'shapes': 64, 'generic_width_min': 1, 'generic_width_max': 64, 'setup_s': 16.867367688100785, 'capture_thread_id': 139946197251648, 'reserved_before_bytes': 6469713920, 'reserved_after_bytes': 6792675328, 'free_after_bytes': 54896742400}, {'shapes': 64, 'generic_width_min': 1, 'generic_width_max': 64, 'setup_s': 17.094652654603124, 'capture_thread_id': 139945977022016, 'reserved_before_bytes': 6792675328, 'reserved_after_bytes': 7115636736, 'free_after_bytes': 54493020160}, {'shapes': 64, 'generic_width_min': 1, 'generic_width_max': 64, 'setup_s': 17.45860717399046, 'capture_thread_id': 139945985414720, 'reserved_before_bytes': 7115636736, 'reserved_after_bytes': 7438598144, 'free_after_bytes': 54089285632}]}
+Runner: PyTorch math SDPA; semantics=standard; max_batch_size=4; max_batch_tokens=4096; batch_replay=True; replay_rtol=0.002; prefix_graph=True; prefix_graph_lanes=4; prefix_prefill_graph=True; prefix_clear_kv=False
+FINAL_CANDIDATE_SETUP {"mode": "rope", "native_sha256": "4e047ab25a0ccc2bb41335ea8d0b19d877d6c0bc5cb4be2de2763bdff02b0437", "initialization_s": 336.8523489199579, "rope_build": {"command": ["/opt/dtk/bin/hipcc", "-O3", "-shared", "-fPIC", "-fno-fast-math", "-ffp-contract=off", "--offload-arch=gfx936:sramecc+:xnack-", "kernels/rope_exact.hip", "-o", "rope_exact.so"], "source_sha256": "60ef6e2e38513a10f0f8c36507e88ba9a351a68d5fbd24c855d7d3b4c1d7f8fa", "library_sha256": "6e363b11c8110574eea0a2cfe5e9c9eb05d0d14723eea2173c13b366e8cf43ff", "arch": "gfx936:sramecc+:xnack-"}, "rope_capture_dispatches": 162624, "rope_capture_fallbacks": 0, "concat_preparation": null, "scope": "Generic setup before capture; finite checks run inside inference timing."}
+{
+  "diagnostic_only": true,
+  "default_graph_pool": true,
+  "max_new_tokens": 16,
+  "submission_native_sha256": "4e047ab25a0ccc2bb41335ea8d0b19d877d6c0bc5cb4be2de2763bdff02b0437",
+  "submission_support_sha256": "5e32c3badc8fa3a111af008b059d82752bf9f2fdbbcd06809a86f5dda7888b95",
+  "device": "BW",
+  "arch": "gfx936:sramecc+:xnack-",
+  "torch": "2.4.1",
+  "batch_stats": {
+    "requests": 4,
+    "replayed": 0,
+    "prefill_replays": 0,
+    "decode_replays": 0,
+    "graph_requests": 2,
+    "dynamic_single_requests": 2,
+    "graph_lanes": 2,
+    "prefill_graph_requests": 2,
+    "prefill_eager_requests": 0,
+    "prefill_dynamic_requests": 2
+  },
+  "checks": [
+    {
+      "index": 0,
+      "prompt_sha256": "670d9743542cae3ea7ebe36af56bd53648b0a1126162e78d81a32934a711302e",
+      "prompt_len": 1,
+      "reported_len": 1,
+      "single_len": 16,
+      "batch_len": 16,
+      "exact_single_batch": true,
+      "prompt_len_correct": true
+    },
+    {
+      "index": 1,
+      "prompt_sha256": "74d98abf9950c55698ace79b780994034892b3dc151f785b631d389929ad3c53",
+      "prompt_len": 560,
+      "reported_len": 560,
+      "single_len": 16,
+      "batch_len": 16,
+      "exact_single_batch": true,
+      "prompt_len_correct": true
+    },
+    {
+      "index": 2,
+      "prompt_sha256": "3f88ba9be76c3fed5175073e95e8fc06ee5befb2152896d8ca4bd624ad4506db",
+      "prompt_len": 8,
+      "reported_len": 8,
+      "single_len": 16,
+      "batch_len": 16,
+      "exact_single_batch": true,
+      "prompt_len_correct": true
+    },
+    {
+      "index": 3,
+      "prompt_sha256": "c7ffab19d758c8eac257b6393015da8896b725b8e50148879ec8572956bb9740",
+      "prompt_len": 720,
+      "reported_len": 720,
+      "single_len": 16,
+      "batch_len": 16,
+      "exact_single_batch": true,
+      "prompt_len_correct": true
+    }
+  ],
+  "dispatch_expected_graph2_dynamic2": true,
+  "split_batch_sizes": [
+    [
+      560
+    ],
+    [
+      720
+    ]
+  ],
+  "split_single_batch_equal": [
+    true,
+    true,
+    true,
+    true
+  ],
+  "all_checks_pass": true
+}

@@ -1,0 +1,32 @@
+{
+  "status": "LIVE_AUDIT_COMPLETED",
+  "stages": [
+    {
+      "stage": "default_formal",
+      "command": [
+        "bash",
+        "/root/audit_1107_20261110/remote_bundle/team_submission/run.sh"
+      ],
+      "exit_code": 2,
+      "wall_s": 15.993892431259155,
+      "result_status": "ERROR",
+      "error": "C集阈值尚未确定：请组委会修改config/evaluation_policy.json中的min_position_match_rate"
+    },
+    {
+      "stage": "practice_formal_3rounds",
+      "command": [
+        "bash",
+        "/root/audit_1107_20261110/remote_bundle/team_submission/run.sh",
+        "--formal",
+        "--policy",
+        "/root/audit_1107_20261110/remote_bundle/official_code/config/practice_policy.json"
+      ],
+      "exit_code": 0,
+      "wall_s": 962.8381178379059,
+      "result_status": "PASS"
+    }
+  ],
+  "submission_sources_changed": [],
+  "official_files_unchanged": true,
+  "note": "practice policy remains temporary; this is not final contest acceptance"
+}
