@@ -1,47 +1,28 @@
 # CSCC 先导杯竞赛仓库
 
-> **平台环境**：海光 DCU BW（`gfx936` 架构，64GB HBM2）与海光 DCU Z200SM_80（GCN5 / `gfx906` 架构，64 CU，16GB HBM2 4096-bit，理论峰值带宽 1024 GB/s）  
-> **基础软件**：DTK 25.04，HIP 6.1.25065，PyTorch 2.4.1 (ROCm)，CMake 3.26.3，Python 3.10.16
+本仓库包含第一题大模型推理与第二题稀疏矩阵乘实现。以下第一题说明依据 20261111 候选及其证据更新；第二题保留历史资料，本次未复核或更新。
 
----
+## 第一题 Qwen2.5 1.5B 推理
 
-## 🏆 1107 终极交付成果总览（P1 Round 6 十一向融合 + P2 Round 5 100% 满占用与突发流水综合版）
+- 当前工作目录：[team_submission](team_submission/)；题包规则：[第一题_4](第一题_4/)。
+- 使用指定原始模型，运行时加载 FP16；默认不启用量化。短请求使用四通道 Graph、QKV 合并投影及单 token MLP GEMV 与激活融合；长请求走动态分块路径。
+- BW `gfx936` 上，封装包使用 **0.98 练习策略**完成三轮：A 单条和批量每轮各 10/10，C 四条位置匹配率每轮为 1.0，无 OOM。Decode 三轮为 169.28、169.00、186.19 token/s，中位数 169.28；TTFT 11.292 ms、TPOT 8.300 ms、Prefill 929.86 token/s。证据：[封装包验证](team_submission/evidence/delivery_package_validation.json)。
+- 同模型同权重的八轮交替消融（每组四轮）中，原 MLP 与融合 MLP 的 Decode 中位数为 137.74 → 169.22 token/s、TPOT 为 10.21 → 8.37 ms；仅覆盖公开 B 集 10 条。第 3、5 条输出在对照与候选之间分叉；不能据此声称所有输入逐 token 一致。[消融证据](team_submission/evidence/mlp_paired_b.json)
+- 正式 C 阈值尚未公布，上述练习 PASS 不等于正式验收或排名。默认 `REPLAY_CHUNK=8` 每块检查非有限 logits，异常步后同块仍可能执行后续步骤；其与题面“异常立即停止”的符合性尚待处理或组委会明确。`REPLAY_CHUNK=1` 的完整正确性和性能尚未验收。
+- 真实模型 Decode 注入 NaN/Inf 可触发错误；模拟模型另验证预填充及 EOS 过冲检查，有限测试不代表对任意输入已证明正确。
 
-针对最新赛题规范（《第一题_4》BW 64GB、《第一题_3》Z200 16GB、《4_提交规范.md》与《第二题/赛题说明.md》），本项目完成了第一题（Round 6 十一向深度融合：4 路常驻并发 Graph Pool、Decode 专属 0-VRAM QKV 融合与单核 RoPE+KV 广播）与第二题（Round 5 `vector4_original_p4` Burst Unroll-16 突发加载流水 + `csr_wave64_scalar_dual4_full` 24-VGPR 100% Occupancy 零分支成对加载 + 双 CTA 长尾空间并发 + `wmh` 防过拟合盲测体系）的终极收官优化。所有交付物已严格按照官方目录规范打包归档于 [**`1107最终交付包/`**](1107最终交付包/)（同时同步更新 [`1101最终交付包/`](1101最终交付包/) 与 [`team_submission/`](team_submission/)）：
+### 第一题复现
 
-| 赛题 | 1107 最终交付包路径 | 核心技术方案（全周期累加融合） | 实测权威性能提升 (海光 DCU 实机) | 正确性与防过拟合门禁 |
-| :--- | :--- | :--- | :--- | :--- |
-| **第一题：大模型推理极致优化 (Qwen2.5-1.5B)** | [**`1107最终交付包/261107最终P1交付包/`**](1107最终交付包/261107最终P1交付包/)<br>（标准提交包：[`P1_20261107_submission.zip`](1107最终交付包/P1_20261107_submission.zip)） | 十一向深度融合：**4 路并发 HIP Graph (`PREFIX_GRAPH_LANES=4`)** + **Decode 专属 0-VRAM QKV/Gate-Up 融合** + **单核融合 RoPE+KV (`rope_kv_update_repeat6_decode_f16`)** + `REPLAY_CHUNK=8` Pinned 异步 D2H + `SimpleQueue` 动态窃取 + 64-lane 蝶式规约 Add-RMSNorm (`60ef6e2e...`) | **《第一题_4》BW 实测**：**Decode 129.93 tok/s (4.07x vs 基线 31.92)**；**TPOT 11.43 ms (2.75x)**；**Prefill 926.01 tok/s (2.90x)**；**TTFT 11.34 ms (2.90x)**；显存 **7229.24 MB**<br>**《第一题_3》Z200 实测**：**Decode 56.36 tok/s (2.64x)**；**TPOT 22.08 ms (2.12x)**；**Prefill 359.74 tok/s (1.78x)**；显存 **5680.76 MB** | **A 集单条/批量 10/10 绝对完全一致（match_rate=1.0，0-ULP 漂移）**；**C 集 4/4 100% 匹配（1.000 >= 0.98），0 OOM**；99/99 门禁全绿 |
-| **第二题：神经-符号动态稀疏矩阵乘 (SpMM)** | [**`1107最终交付包/261107最终P2交付包/`**](1107最终交付包/261107最终P2交付包/)<br>（纯净提交包：[`P2_20261107_submission.zip`](1107最终交付包/P2_20261107_submission.zip)） | Wave64 标量化 + **Burst Unroll-16 突发加载流水 (29 VGPRs)** + **`dual4_full` 24-VGPR 100% Occupancy (10 waves/SIMD) 零分支 `offset:1024` 成对加载** + 邻接双行寄存器合并 + 长尾双 CTA 空间并发 (`34809c8f...`) | **官方静态总耗时压降至 1.431 ms (vs 基线 10.367 ms，7.24x 综合加速)**；`uniform_d50` **0.440 ms (4.79x, 610.03 GFLOP/s, 提速 12.2%)**；`block_d25` **0.102 ms (10.42x，1344.74 GFLOP/s)**；`longtail_d5` **0.117 ms (16.08x)**；`wmh22` 长尾盲测 **1.945x 提速** | **官方 18/18 项全量 PASS**；Stage3 工业级压力（含 `wmh01`~`wmh24` 防过拟合盲测集）**370/370 项 100% PASS** |
+使用组委会提供的完整评测**工作副本**与指定模型目录，不在学生包中携带评测器或参考。正式 C 阈值未公布时不能宣称正式通过。
 
----
+```bash
+export CONTEST_CODE_DIR=/组委会提供的完整评测工作目录/code
+export MODEL_PATH=/组委会指定的模型目录/Qwen2.5-1.5B-Instruct
+cd team_submission
+bash run.sh
+```
 
-## 赛题一：大模型端到端推理优化（Qwen2.5-1.5B-Instruct，对齐《第一题_4》&《第一题_3》）
-
-- **最新标准提交目录**：[`team_submission/`](team_submission/) 与 [`1107最终交付包/261107最终P1交付包/`](1107最终交付包/261107最终P1交付包/)
-- **赛题与实验目录**：[`第一题_3/`](第一题_3/) · [`problem-1/`](problem-1/)
-- **答辩与学习资料**：[`problem-1/study/模拟答辩.md`](problem-1/study/模拟答辩.md) · [`problem-1/study/学习路径.md`](problem-1/study/学习路径.md) · [`problem-1/study/README.md`](problem-1/study/README.md)
-
-### 1. 十一向深度融合技术突破（1107 Round 6 终极版）
-1. **4 路常驻并发 HIP Graph (`PREFIX_GRAPH_LANES=4`) 与 `queue.SimpleQueue` 动态工作窃取（1107 新增）**：4 条独立常驻 HIP Stream 通道并发工作窃取，压榨 HBM 带宽，每条通道均为独立 `batch=1` 静态图（Capacity=300），100% 保证 0-ULP 精度，将 BW 实机 Decode 吞吐推升至 **129.93 tokens/s (4.07x)**。
-2. **Decode 专属 0-VRAM QKV 融合与 Gate-Up 视图重绑（1107 新增）**：通过 `UntypedStorage` 视图重绑实现 **0 字节额外显存增长**的 `(2048, 1536)` QKV 与 `(17920, 1536)` Gate-Up 权重连续化；针对 `gfx936` 2D Tile 归约非结合律，仅在 `q_len == 1`（Decode GEMV）启用合并投影，每生成 1 个 token 直接砍掉 84 次 GEMV 发射并严守 0-ULP 精度。
-3. **单步 RoPE 旋转与 12-Head KV-Cache 广播单核融合 (`rope_kv_update_repeat6_decode_f16`，1107 新增）**：单核完成 12 个 Q 头与 2 个 K 头的 Bit-Exact RoPE 旋转，并直接将 K/V 以 6 倍 GQA 广播原位写入 12-Head KV Cache，每生成 1 个 token 省去 28 次 Kernel Launch 与中间显存读写，将 BW TPOT 压至 **11.43 ms (2.75x)**。
-4. **Post-Attention 残差累加与 RMSNorm 原位融合 (`add_rmsnorm_exact_1536_f16`)**：单 Wave 64 线程 `__shfl_down` 蝶式规约，严格遵循 PyTorch FP32 树形规约顺序（0-ULP 逐位对齐）。
-5. **32K 长文本中间分块 Logits 旁路（方向 A1）与 0 冗余 Mask（方向 A2）**：分块 Prefill 前 31 个中间块跳过 `lm_head` 投影（净省 14.5 GB 权重读取流量）；单请求无 Padding 路径下直通 `attention_mask=None`。
-6. **`REPLAY_CHUNK = 8` 细粒度切片与 Pinned Host 非阻塞异步 D2H**：消除跨切片 EOS 冗余等待与同步阻塞气泡。
-
-### 2. 实测权威性能对照（海光 DCU BW & Z200 实机 3 轮正式评测中位数）
-
-| 评测维度 (权重) | 《第一题_4》BW 基线 | 《第一题_3》Z200 1107 实测 | **《第一题_4》BW 1107 终极版实测** | **相对 BW 官方基线提升** |
-| :--- | :--- | :--- | :--- | :--- |
-| **Decode 吞吐 (45%)** | 31.92 tok/s | 56.36 tok/s (2.64x) | **129.93 tokens/s** 🚀 | **4.07x (+307.05%)** 🚀 |
-| **TPOT 逐词延迟 (15%)** | 31.42 ms | 22.08 ms (2.12x) | **11.43 ms** 🚀 | **2.75x (-63.62%)** 🚀 |
-| **Prefill 吞吐 (25%)** | 319.16 tok/s | 359.74 tok/s (1.78x) | **926.01 tokens/s** 🚀 | **2.90x (+190.14%)** 🚀 |
-| **TTFT 首字延迟 (15%)** | 32.87 ms | 29.19 ms (1.61x) | **11.34 ms** 🚀 | **2.90x (-65.50%)** 🚀 |
-| **长文本峰值显存 (红线)** | 5565.29 MB | 5680.76 MB | **7229.24 MB (4-Lane, 0 OOM)** 🛡️ | **16GB / 64GB 双平台绝对安全** 🛡️ |
-| **A 组 / C 组精度** | PASS | 10/10 0-ULP | **A 集 10/10 0-ULP，C 集 1.000 匹配率** | **100% 严守正确性红线** |
-
----
+本地练习若使用 `--policy "$CONTEST_CODE_DIR/config/practice_policy.json"`，所得结果仅是练习结果。模型加载、图捕获与构建开销应单独记录，不能与请求计时混淆。
 
 ## 赛题二：基于海光 DCU 的神经-符号动态稀疏矩阵乘（SpMM）
 
@@ -77,14 +58,9 @@
 
 ---
 
-## ⚡ 一键复现指南（DCU 实机验证）
+## 历史第二题复现说明
 
-### 第一题复现（对齐《第一题_4》&《4_提交规范.md》）：
-```bash
-cd 1107最终交付包/261107最终P1交付包/
-bash run.sh --quick   # 快速验证契约门禁与 0-ULP 正确性
-bash run.sh           # 完整正式评测（生成 evidence/results_submission_formal.json）
-```
+以下命令及历史成绩本次未复核，请先核对第二题版本和环境。
 
 ### 第二题复现（对齐《第二题/赛题说明.md》）：
 ```bash
