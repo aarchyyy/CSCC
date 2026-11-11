@@ -33,3 +33,5 @@
 `paired_mlp.py` 将同一 QKV 模型与同一权重用于 MLP 候选和原 MLP 两套 Graph，按 ABBA BAAB 顺序交替八轮、每组四轮，结果 `evidence/mlp_paired_b.json` 与 `.log`，退出码 0。中位数（原 MLP→候选）：TTFT 11.4239→11.5658 ms（+1.24%）、TPOT 10.2119→8.3680 ms（-18.06%）、Prefill 919.1279→907.8508 token/s（-1.23%）、Decode 137.7437→169.2165 token/s（+22.85%）。两组内部单条/批量输出各自稳定，组间 B 集第 3、5 条不同，单条和批量均分别在从 0 开始的第 136、68 个输出 token 首次分叉；两条长度均为 256。B 集当前用于性能及结构检查，不能据此将组间不同等同于违反 A 集严格规则；但这是真实数值差异，不可宣称逐 token 与原 MLP 全部一致。仅有 10 条公开 B 样例，不外推正式成绩。
 
 `mlp_entry_candidate/` 是基于上述候选的工程入口副本，增加 `run.sh` 自动编译 MLP 源码以及源文件、二进制、架构核验；直接 `create_runner` 且尚无构建产物时仍可在临时目录构建。以隔离的官方工作副本和 0.98 练习策略，执行 `bash run.sh --policy ...` 三轮：退出码 0，A 单条/批量每轮 10/10、C 四条每轮位置匹配率 1.0、无 OOM，环境差异为空。三轮 Decode 分别为 168.9744、185.8987、186.0780 token/s，中位数 185.8987 token/s，存在轮次波动，不能与之前其他进程的值当成交替消融。入口源码和 BW 测试源码的 SHA-256 核对一致。结果、日志和构建哈希分别为 `evidence/mlp_entry_formal3_098.json`、`evidence/mlp_entry_gate.log`、`evidence/mlp_entry_build.json`。正式 C 阈值未公布，该工程副本仍不是最终提交包。
+
+`mlp_direct_entry_probe.py` 在无 MLP 预编译产物的临时副本上直接调用 `create_runner`，关闭 Graph，仅以一条 A 样例生成 4 个 token，确认临时源码构建和内核调用，4 个 token 与参考一致；退出码 0。记录见 `evidence/mlp_direct_entry_probe.json` 与 `.log`。这是入口烟雾测试，不能替代三轮完整门禁。
