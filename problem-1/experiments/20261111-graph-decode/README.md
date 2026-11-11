@@ -11,3 +11,5 @@
 四轮交替消融见 `evidence/packed_paired_b.json`。对照与候选分别两轮，B 单条和批量 token 均完全相同；Decode 中位数 142.2364 → 141.9605 token/s，TPOT 10.1968 → 10.3089 ms，TTFT 11.3938 → 11.5819 ms，Prefill 921.5636 → 906.6635 token/s。样本有限，不能断言小幅差异稳定；没有观察到收益，因此不作为提速版采用。
 
 `paired_chunk.py` 使用同一 QKV Graph 交替比较 REPLAY_CHUNK 8 与 16，原始结果见 `evidence/chunk_paired_b.json`。B 单条和批量 token 完全一致；Decode 中位数 142.0762 → 142.0531 token/s，TPOT 10.2505 → 10.3369 ms，未见收益，因此不采用 16。该筛查不替代正式正确性门禁。
+
+`profile_qkv.py` 对真实 QKV 四通道 Graph、B 集前四条执行设备事件诊断，结果见 `evidence/qkv_profile.json`。四条均生成 256 token，四条均走 Graph。输出中多个矩阵乘类事件各出现 28,560 次，另有 PostGSU 和 RMSNorm 等事件；仅根据内核名不能准确映射每个模型层操作。该值为 profiler 记录的累计设备时间，受多流重叠和剖析开销影响，不是墙钟占比，不作为评分或加速比。
