@@ -13,3 +13,5 @@
 `paired_chunk.py` 使用同一 QKV Graph 交替比较 REPLAY_CHUNK 8 与 16，原始结果见 `evidence/chunk_paired_b.json`。B 单条和批量 token 完全一致；Decode 中位数 142.0762 → 142.0531 token/s，TPOT 10.2505 → 10.3369 ms，未见收益，因此不采用 16。该筛查不替代正式正确性门禁。
 
 `profile_qkv.py` 对真实 QKV 四通道 Graph、B 集前四条执行设备事件诊断，结果见 `evidence/qkv_profile.json`。四条均生成 256 token，四条均走 Graph。输出中多个矩阵乘类事件各出现 28,560 次，另有 PostGSU 和 RMSNorm 等事件；仅根据内核名不能准确映射每个模型层操作。该值为 profiler 记录的累计设备时间，受多流重叠和剖析开销影响，不是墙钟占比，不作为评分或加速比。
+
+`profile_linear_shapes.py` 用相同数据类型和单 token 线性层形状的合成张量逐项捕获 Graph，每项回放五次。结果 `evidence/linear_shape_profile.json` 显示，gate/up 投影和 down 投影的主内核名称分别与上述真实剖析前两项一致；QKV、attention output 也各匹配一个高频内核。名称匹配是诊断线索，不是运行时调用链证明；合成单流计时不能用于推断模型端到端收益。
