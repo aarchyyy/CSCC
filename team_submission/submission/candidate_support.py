@@ -1,9 +1,12 @@
 """Production setup for the bounded RoPE/concat variants; no timed overrides."""
 import hashlib
+import ctypes
 import importlib.util
 import json
 import os
+import subprocess
 import sys
+import tempfile
 import time
 
 import torch
@@ -50,6 +53,8 @@ def construct(model_id, mode, here):
     original_repeat_kv = qwen.repeat_kv
     original_decoder_forward = qwen.Qwen2DecoderLayer.forward
     original_attn_forward = qwen.Qwen2Attention.forward
+    original_sdpa_forward = qwen.Qwen2SdpaAttention.forward
+    qkv_dispatches = 0
 
     operator = ExactRope(
         here / 'rope_exact.so',
@@ -58,6 +63,64 @@ def construct(model_id, mode, here):
         native_mlp=original_mlp,
         native_repeat_kv=original_repeat_kv,
     )
+
+    # Independent MLP GEMV experiment: compile source for this device before
+    # graph capture and only select it for a single contiguous FP16 token.
+    source = here / 'mlp_gemv_probe.hip'
+    architecture = torch.cuda.get_device_properties(0).gcnArchName
+    if not architecture.startswith('gfx') or any(c not in 'abcdefghijklmnopqrstuvwxyz0123456789_:+-' for c in architecture):
+        raise ValueError(f'Unexpected DCU architecture: {architecture!r}')
+    prepared_library = here / 'mlp_gemv.so'
+    prepared_meta = here / 'mlp_gemv.build.json'
+    if prepared_library.exists() or prepared_meta.exists():
+        if not prepared_library.is_file() or not prepared_meta.is_file():
+            raise RuntimeError('Incomplete MLP build artifacts')
+        build_info = json.loads(prepared_meta.read_text())
+        if (build_info.get('source_sha256') != sha(source)
+                or build_info.get('library_sha256') != sha(prepared_library)
+                or build_info.get('arch') != architecture):
+            raise RuntimeError('MLP build artifacts do not match source or DCU architecture')
+        mlp_library_path = str(prepared_library)
+        command = ['prebuilt_by_run_sh']
+    else:
+        # Also permit a direct create_runner entry without invoking run.sh.
+        mlp_build_dir = tempfile.TemporaryDirectory(prefix='qwen_mlp_gemv_')
+        mlp_library_path = os.path.join(mlp_build_dir.name, 'mlp_gemv.so')
+        command = ['/opt/dtk/bin/hipcc', '-O3', '-shared', '-fPIC', '-fno-fast-math',
+                   '-ffp-contract=off', f'--offload-arch={architecture}', str(source), '-o', mlp_library_path]
+        result = subprocess.run(command, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+        if result.returncode:
+            raise RuntimeError(f'MLP HIP compilation failed: {result.stdout}')
+        operator._mlp_build_dir = mlp_build_dir
+    operator._mlp_library = ctypes.CDLL(mlp_library_path)
+    mlp_kernel = operator._mlp_library.run_mlp_gemv
+    mlp_kernel.argtypes = [ctypes.c_void_p] * 4
+    mlp_kernel.restype = ctypes.c_int
+    original_forward_mlp = operator.forward_mlp
+    operator._mlp_probe_dispatches = 0
+
+    def mlp_probe_forward(module, x):
+        weight = getattr(module, '_packed_gate_up', None)
+        if not (torch.version.hip and x.device.type == 'cuda' and x.dtype == torch.float16
+                and not x.requires_grad and x.is_contiguous() and x.numel() == 1536
+                and x.shape[-1] == 1536 and isinstance(weight, torch.Tensor)
+                and weight.device == x.device and weight.dtype == torch.float16
+                and weight.is_contiguous() and tuple(weight.shape) == (17920, 1536)):
+            return original_forward_mlp(module, x)
+        output = torch.empty((*x.shape[:-1], 8960), device=x.device, dtype=x.dtype)
+        with torch.cuda.device(x.device):
+            rc = mlp_kernel(x.data_ptr(), weight.data_ptr(), output.data_ptr(),
+                            torch.cuda.current_stream(x.device).cuda_stream)
+        if rc:
+            raise RuntimeError(f'MLP GEMV HIP launch failed: {rc}')
+        operator._mlp_probe_dispatches += 1
+        return module.down_proj(output)
+
+    operator.forward_mlp = mlp_probe_forward
+    operator._mlp_baseline_forward = original_forward_mlp
+    operator._mlp_probe_forward = mlp_probe_forward
+    print('MLP_GEMV_EXPERIMENT', json.dumps({'source_sha256': sha(source), 'arch': architecture,
+                                             'command': command}, ensure_ascii=False), flush=True)
 
     def patched_rmsnorm(self, hidden_states):
         return operator.forward_rmsnorm(self, hidden_states)
@@ -134,6 +197,53 @@ def construct(model_id, mode, here):
             position_embeddings=position_embeddings, **kwargs
         )
 
+    def patched_sdpa_forward(
+        self, hidden_states, attention_mask=None, position_ids=None,
+        past_key_value=None, output_attentions=False, use_cache=False,
+        cache_position=None, position_embeddings=None,
+    ):
+        """Use a packed projection only for supported one-token SDPA calls."""
+        nonlocal qkv_dispatches
+        packed_w = getattr(self, '_packed_qkv_weight', None)
+        if not (packed_w is not None and os.environ.get('FUSED_QKV', '1') == '1'
+                and hidden_states.dtype == torch.float16
+                and not output_attentions and hidden_states.shape[1] == 1
+                and position_embeddings is not None):
+            return original_sdpa_forward(
+                self, hidden_states, attention_mask=attention_mask,
+                position_ids=position_ids, past_key_value=past_key_value,
+                output_attentions=output_attentions, use_cache=use_cache,
+                cache_position=cache_position, position_embeddings=position_embeddings,
+            )
+        qkv_dispatches += 1  # Python dispatches during eager calls and graph capture, not graph replay.
+        bsz, q_len, _ = hidden_states.size()
+        qkv = torch.nn.functional.linear(hidden_states, packed_w, getattr(self, '_packed_qkv_bias', None))
+        query_states = qkv[..., :1536].view(bsz, q_len, self.num_heads, self.head_dim).transpose(1, 2)
+        key_states = qkv[..., 1536:1792].view(bsz, q_len, self.num_key_value_heads, self.head_dim).transpose(1, 2)
+        value_states = qkv[..., 1792:2048].view(bsz, q_len, self.num_key_value_heads, self.head_dim).transpose(1, 2)
+        cos, sin = position_embeddings
+        query_states, key_states = qwen.apply_rotary_pos_emb(query_states, key_states, cos, sin)
+        if past_key_value is not None:
+            cache_kwargs = {'sin': sin, 'cos': cos, 'cache_position': cache_position}
+            key_states, value_states = past_key_value.update(key_states, value_states, self.layer_idx, cache_kwargs)
+        key_states = qwen.repeat_kv(key_states, self.num_key_value_groups)
+        value_states = qwen.repeat_kv(value_states, self.num_key_value_groups)
+        causal_mask = attention_mask
+        if attention_mask is not None:
+            causal_mask = causal_mask[:, :, :, :key_states.shape[-2]]
+        if query_states.device.type == 'cuda' and attention_mask is not None:
+            query_states = query_states.contiguous()
+            key_states = key_states.contiguous()
+            value_states = value_states.contiguous()
+        is_causal = True if causal_mask is None and q_len > 1 else False
+        attn_output = torch.nn.functional.scaled_dot_product_attention(
+            query_states, key_states, value_states, attn_mask=causal_mask,
+            dropout_p=self.attention_dropout if self.training else 0.0,
+            is_causal=is_causal,
+        )
+        attn_output = attn_output.transpose(1, 2).contiguous().view(bsz, q_len, self.hidden_size)
+        return self.o_proj(attn_output), None, past_key_value
+
     def patched_decoder_forward(
         self,
         hidden_states: torch.Tensor,
@@ -181,6 +291,7 @@ def construct(model_id, mode, here):
     qwen.repeat_kv = operator.apply_repeat_kv
     qwen.Qwen2DecoderLayer.forward = patched_decoder_forward
     qwen.Qwen2Attention.forward = patched_attn_forward
+    qwen.Qwen2SdpaAttention.forward = patched_sdpa_forward
     native.ExactPrefixCache.DEFAULT_OPERATOR = operator
 
     controllers = []
@@ -301,6 +412,7 @@ def construct(model_id, mode, here):
         qwen.repeat_kv = original_repeat_kv
         qwen.Qwen2DecoderLayer.forward = original_decoder_forward
         qwen.Qwen2Attention.forward = original_attn_forward
+        qwen.Qwen2SdpaAttention.forward = original_sdpa_forward
         for controller in controllers:
             controller.close_restore()
         raise
@@ -308,10 +420,12 @@ def construct(model_id, mode, here):
         mode=mode, native_sha256=FROZEN_SHA, initialization_s=time.perf_counter()-started,
         rope_build=build, rope_capture_dispatches=operator.launch_count,
         rope_capture_fallbacks=operator.fallback_count,
+        qkv_python_dispatches_during_setup=qkv_dispatches,
         concat_preparation=controllers[0].preparation if controllers else None,
         scope='Generic setup before capture; finite checks run inside inference timing.')
     runner._final_rope_operator = operator
     runner._final_concat_controllers = controllers
+    runner._qkv_python_dispatches = lambda: qkv_dispatches
     original_close = runner.close
 
     def close():
@@ -325,6 +439,7 @@ def construct(model_id, mode, here):
         qwen.repeat_kv = original_repeat_kv
         qwen.Qwen2DecoderLayer.forward = original_decoder_forward
         qwen.Qwen2Attention.forward = original_attn_forward
+        qwen.Qwen2SdpaAttention.forward = original_sdpa_forward
 
     runner.close = close
     print('FINAL_CANDIDATE_SETUP ' + json.dumps(runner._final_candidate_metadata), flush=True)
