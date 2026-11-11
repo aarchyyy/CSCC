@@ -29,3 +29,5 @@
 `mlp_real_nonfinite_probe.py` 在临时插桩副本中，将实时设备标志捕获进真实模型 Graph，在真实融合 MLP 的 Decode 投影后注入 NaN 或 Inf；正常输入成功生成，两个异常均由 Graph Decode 有限值检查触发 `FloatingPointError`，退出码 0。见 `evidence/mlp_real_nonfinite_probe.json` 和 `.log`。它检验具体注入位置，不证明所有非有限场景或 EOS 过冲路径。
 
 另运行 `probe_packed.py mlp_candidate/submission/native_027.py`，对候选的真实 Graph 执行代码使用模拟模型注入，结果 `evidence/mlp_native_nonfinite_probe.json`：正常值通过，prefill NaN、decode NaN/Inf、EOS 后同块过冲 NaN 均报错，捕获的 prefill 非有限标志和回放异常检查通过，退出码 0。此项为模拟模型测试，与前述真实模型注入测试分别记录。
+
+`paired_mlp.py` 将同一 QKV 模型与同一权重用于 MLP 候选和原 MLP 两套 Graph，按 ABBA BAAB 顺序交替八轮、每组四轮，结果 `evidence/mlp_paired_b.json` 与 `.log`，退出码 0。中位数（原 MLP→候选）：TTFT 11.4239→11.5658 ms（+1.24%）、TPOT 10.2119→8.3680 ms（-18.06%）、Prefill 919.1279→907.8508 token/s（-1.23%）、Decode 137.7437→169.2165 token/s（+22.85%）。两组内部单条/批量输出各自稳定，组间 B 集第 3、5 条不同，单条和批量均分别在从 0 开始的第 136、68 个输出 token 首次分叉；两条长度均为 256。B 集当前用于性能及结构检查，不能据此将组间不同等同于违反 A 集严格规则；但这是真实数值差异，不可宣称逐 token 与原 MLP 全部一致。仅有 10 条公开 B 样例，不外推正式成绩。
