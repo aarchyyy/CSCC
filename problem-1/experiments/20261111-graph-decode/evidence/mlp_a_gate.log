@@ -1,0 +1,82 @@
+MLP_GEMV_EXPERIMENT {"source_sha256": "e77e638d653a22452008c445eea6eebd46200b3736bc4ebea0ed956e93bffcf3", "arch": "gfx936:sramecc+:xnack-", "command": ["/opt/dtk/bin/hipcc", "-O3", "-shared", "-fPIC", "-fno-fast-math", "-ffp-contract=off", "--offload-arch=gfx936:sramecc+:xnack-", "/public/home/xdzs2026_b0113/codex_opt_20261111/mlp_candidate/submission/mlp_gemv_probe.hip", "-o", "/tmp/qwen_mlp_gemv_b8hpan6y/mlp_gemv.so"]}
+PREFIX GRAPH LANE 1/4; thread=140655990928960
+/public/home/xdzs2026_b0113/codex_opt_20261111/mlp_candidate/submission/candidate_support.py:225: UserWarning: 1Torch was not compiled with memory efficient attention. (Triggered internally at /home/pytorch/aten/src/ATen/native/transformers/hip/sdp_utils.cpp:627.)
+  attn_output = torch.nn.functional.scaled_dot_product_attention(
+Prefix graph setup: 1/299 shapes
+Prefix graph setup: 32/299 shapes
+Prefix graph setup: 64/299 shapes
+Prefix graph setup: 96/299 shapes
+Prefix graph setup: 128/299 shapes
+Prefix graph setup: 160/299 shapes
+Prefix graph setup: 192/299 shapes
+Prefix graph setup: 224/299 shapes
+Prefix graph setup: 256/299 shapes
+Prefix graph setup: 288/299 shapes
+Prefix graph setup: 299/299 shapes
+PREFIX GRAPH INITIALIZATION: {'shapes': 299, 'setup_s': 63.59269488276914, 'reserved_before_bytes': 3441426432, 'reserved_after_bytes': 4070572032, 'free_after_bytes': 62555086848}
+PREFIX GRAPH LANE 2/4; thread=140655837836864
+Prefix graph setup: 1/299 shapes
+Prefix graph setup: 32/299 shapes
+Prefix graph setup: 64/299 shapes
+Prefix graph setup: 96/299 shapes
+Prefix graph setup: 128/299 shapes
+Prefix graph setup: 160/299 shapes
+Prefix graph setup: 192/299 shapes
+Prefix graph setup: 224/299 shapes
+Prefix graph setup: 256/299 shapes
+Prefix graph setup: 288/299 shapes
+Prefix graph setup: 299/299 shapes
+PREFIX GRAPH INITIALIZATION: {'shapes': 299, 'setup_s': 59.73343759868294, 'reserved_before_bytes': 4135583744, 'reserved_after_bytes': 4762632192, 'free_after_bytes': 60272259072}
+PREFIX GRAPH LANE 3/4; thread=140655617607232
+Prefix graph setup: 1/299 shapes
+Prefix graph setup: 32/299 shapes
+Prefix graph setup: 64/299 shapes
+Prefix graph setup: 96/299 shapes
+Prefix graph setup: 128/299 shapes
+Prefix graph setup: 160/299 shapes
+Prefix graph setup: 192/299 shapes
+Prefix graph setup: 224/299 shapes
+Prefix graph setup: 256/299 shapes
+Prefix graph setup: 288/299 shapes
+Prefix graph setup: 299/299 shapes
+PREFIX GRAPH INITIALIZATION: {'shapes': 299, 'setup_s': 61.87237658305094, 'reserved_before_bytes': 4827643904, 'reserved_after_bytes': 5454692352, 'free_after_bytes': 57989451776}
+PREFIX GRAPH LANE 4/4; thread=140655625999936
+Prefix graph setup: 1/299 shapes
+Prefix graph setup: 32/299 shapes
+Prefix graph setup: 64/299 shapes
+Prefix graph setup: 96/299 shapes
+Prefix graph setup: 128/299 shapes
+Prefix graph setup: 160/299 shapes
+Prefix graph setup: 192/299 shapes
+Prefix graph setup: 224/299 shapes
+Prefix graph setup: 256/299 shapes
+Prefix graph setup: 288/299 shapes
+Prefix graph setup: 299/299 shapes
+PREFIX GRAPH INITIALIZATION: {'shapes': 299, 'setup_s': 64.26427961792797, 'reserved_before_bytes': 5519704064, 'reserved_after_bytes': 6146752512, 'free_after_bytes': 55706636288}
+PREFIX GRAPH LANES INITIALIZATION: {'lanes': 4, 'shapes_per_lane': 299, 'setup_s': 249.52598314732313, 'capture_thread_ids': [140655990928960, 140655837836864, 140655617607232, 140655625999936], 'lane_setup': [{'shapes': 299, 'setup_s': 63.59269488276914, 'reserved_before_bytes': 3441426432, 'reserved_after_bytes': 4070572032, 'free_after_bytes': 62555086848}, {'shapes': 299, 'setup_s': 59.73343759868294, 'reserved_before_bytes': 4135583744, 'reserved_after_bytes': 4762632192, 'free_after_bytes': 60272259072}, {'shapes': 299, 'setup_s': 61.87237658305094, 'reserved_before_bytes': 4827643904, 'reserved_after_bytes': 5454692352, 'free_after_bytes': 57989451776}, {'shapes': 299, 'setup_s': 64.26427961792797, 'reserved_before_bytes': 5519704064, 'reserved_after_bytes': 6146752512, 'free_after_bytes': 55706636288}]}
+Prefill graph setup: 1/64; thread=140655990928960
+Prefill graph setup: 16/64; thread=140655990928960
+Prefill graph setup: 32/64; thread=140655990928960
+Prefill graph setup: 48/64; thread=140655990928960
+Prefill graph setup: 64/64; thread=140655990928960
+Prefill graph setup: 1/64; thread=140655837836864
+Prefill graph setup: 16/64; thread=140655837836864
+Prefill graph setup: 32/64; thread=140655837836864
+Prefill graph setup: 48/64; thread=140655837836864
+Prefill graph setup: 64/64; thread=140655837836864
+Prefill graph setup: 1/64; thread=140655617607232
+Prefill graph setup: 16/64; thread=140655617607232
+Prefill graph setup: 32/64; thread=140655617607232
+Prefill graph setup: 48/64; thread=140655617607232
+Prefill graph setup: 64/64; thread=140655617607232
+Prefill graph setup: 1/64; thread=140655625999936
+Prefill graph setup: 16/64; thread=140655625999936
+Prefill graph setup: 32/64; thread=140655625999936
+Prefill graph setup: 48/64; thread=140655625999936
+Prefill graph setup: 64/64; thread=140655625999936
+PREFIX PREFILL GRAPH INITIALIZATION: {'lanes': 4, 'shapes_per_lane': 64, 'setup_s': 67.39067335193977, 'capture_thread_ids': [140655990928960, 140655837836864, 140655617607232, 140655625999936], 'lane_setup': [{'shapes': 64, 'generic_width_min': 1, 'generic_width_max': 64, 'setup_s': 16.435435188934207, 'capture_thread_id': 140655990928960, 'reserved_before_bytes': 6146752512, 'reserved_after_bytes': 6469713920, 'free_after_bytes': 55300485120}, {'shapes': 64, 'generic_width_min': 1, 'generic_width_max': 64, 'setup_s': 16.83161862194538, 'capture_thread_id': 140655837836864, 'reserved_before_bytes': 6469713920, 'reserved_after_bytes': 6792675328, 'free_after_bytes': 54896738304}, {'shapes': 64, 'generic_width_min': 1, 'generic_width_max': 64, 'setup_s': 16.826130079105496, 'capture_thread_id': 140655617607232, 'reserved_before_bytes': 6792675328, 'reserved_after_bytes': 7115636736, 'free_after_bytes': 54493003776}, {'shapes': 64, 'generic_width_min': 1, 'generic_width_max': 64, 'setup_s': 17.292158029973507, 'capture_thread_id': 140655625999936, 'reserved_before_bytes': 7115636736, 'reserved_after_bytes': 7438598144, 'free_after_bytes': 54089265152}]}
+Runner: PyTorch math SDPA; semantics=standard; max_batch_size=4; max_batch_tokens=4096; batch_replay=True; replay_rtol=0.002; prefix_graph=True; prefix_graph_lanes=4; prefix_prefill_graph=True; prefix_clear_kv=False
+FINAL_CANDIDATE_SETUP {"mode": "rope", "native_sha256": "4e047ab25a0ccc2bb41335ea8d0b19d877d6c0bc5cb4be2de2763bdff02b0437", "initialization_s": 318.3283351464197, "rope_build": {"command": ["/opt/dtk/bin/hipcc", "-O3", "-shared", "-fPIC", "-fno-fast-math", "-ffp-contract=off", "--offload-arch=gfx936:sramecc+:xnack-", "kernels/rope_exact.hip", "-o", "rope_exact.so"], "source_sha256": "60ef6e2e38513a10f0f8c36507e88ba9a351a68d5fbd24c855d7d3b4c1d7f8fa", "library_sha256": "6e363b11c8110574eea0a2cfe5e9c9eb05d0d14723eea2173c13b366e8cf43ff", "arch": "gfx936:sramecc+:xnack-"}, "rope_capture_dispatches": 162624, "rope_capture_fallbacks": 0, "qkv_python_dispatches_during_setup": 134400, "concat_preparation": null, "scope": "Generic setup before capture; finite checks run inside inference timing."}
+A_SINGLE {"rule": "exact", "total": 10, "exact_match_rate": 1.0, "mean_position_match_rate": 1.0, "minimum_observed_position_match_rate": 1.0, "passed": true, "samples": [{"input_sha256": "e01eca82abb0ec482ac2b747c1fb90c0873fb24ac68a1eaa6fd5e60791ff1146", "exact": true, "matching_prefix_tokens": 256, "position_match_rate": 1.0, "first_divergence_index": null, "reference_length": 256, "generated_length": 256, "passed": true}, {"input_sha256": "0e63ed906590896db79b6262621edcd4130f9152829a72f6a5c50be338c6b2b8", "exact": true, "matching_prefix_tokens": 256, "position_match_rate": 1.0, "first_divergence_index": null, "reference_length": 256, "generated_length": 256, "passed": true}, {"input_sha256": "848af0d8d52f4cf611a6eec536e94b9cbbb1dde0ddaaf3e9a3e946840ac8cf5b", "exact": true, "matching_prefix_tokens": 256, "position_match_rate": 1.0, "first_divergence_index": null, "reference_length": 256, "generated_length": 256, "passed": true}, {"input_sha256": "d93c06814644496c161d4376cdd9d9e313124bd589abbf5812345fe3ce6d7f3d", "exact": true, "matching_prefix_tokens": 256, "position_match_rate": 1.0, "first_divergence_index": null, "reference_length": 256, "generated_length": 256, "passed": true}, {"input_sha256": "24c58e03826509fed2fbd4fd18746b839ff5d5298c76ed0b30d9d5fd88e24e3e", "exact": true, "matching_prefix_tokens": 256, "position_match_rate": 1.0, "first_divergence_index": null, "reference_length": 256, "generated_length": 256, "passed": true}, {"input_sha256": "48fd846b3fee4689086401c90855f700a3f53a7684ae50a2f180806264d84672", "exact": true, "matching_prefix_tokens": 256, "position_match_rate": 1.0, "first_divergence_index": null, "reference_length": 256, "generated_length": 256, "passed": true}, {"input_sha256": "dcc32e328a3b4442b21b24684873fc0eb173404b7b430ab9340d0e475b3047d6", "exact": true, "matching_prefix_tokens": 256, "position_match_rate": 1.0, "first_divergence_index": null, "reference_length": 256, "generated_length": 256, "passed": true}, {"input_sha256": "7718fec4e013059d2054fb7f1846d34750a2a3a3bf68228b22deffb8fd19de3d", "exact": true, "matching_prefix_tokens": 256, "position_match_rate": 1.0, "first_divergence_index": null, "reference_length": 256, "generated_length": 256, "passed": true}, {"input_sha256": "0c1e3c7598571b03f5a96f64dc5033d02ee3b14bbe819aa5a2d4be1acbe29a82", "exact": true, "matching_prefix_tokens": 256, "position_match_rate": 1.0, "first_divergence_index": null, "reference_length": 256, "generated_length": 256, "passed": true}, {"input_sha256": "50f52c913db3b8b8fb20fafd3b6711af04175ea098ae1b29f7914747bcb71b93", "exact": true, "matching_prefix_tokens": 256, "position_match_rate": 1.0, "first_divergence_index": null, "reference_length": 256, "generated_length": 256, "passed": true}]}
+A_BATCH {"rule": "exact", "total": 10, "exact_match_rate": 1.0, "mean_position_match_rate": 1.0, "minimum_observed_position_match_rate": 1.0, "passed": true, "samples": [{"input_sha256": "e01eca82abb0ec482ac2b747c1fb90c0873fb24ac68a1eaa6fd5e60791ff1146", "exact": true, "matching_prefix_tokens": 256, "position_match_rate": 1.0, "first_divergence_index": null, "reference_length": 256, "generated_length": 256, "passed": true}, {"input_sha256": "0e63ed906590896db79b6262621edcd4130f9152829a72f6a5c50be338c6b2b8", "exact": true, "matching_prefix_tokens": 256, "position_match_rate": 1.0, "first_divergence_index": null, "reference_length": 256, "generated_length": 256, "passed": true}, {"input_sha256": "848af0d8d52f4cf611a6eec536e94b9cbbb1dde0ddaaf3e9a3e946840ac8cf5b", "exact": true, "matching_prefix_tokens": 256, "position_match_rate": 1.0, "first_divergence_index": null, "reference_length": 256, "generated_length": 256, "passed": true}, {"input_sha256": "d93c06814644496c161d4376cdd9d9e313124bd589abbf5812345fe3ce6d7f3d", "exact": true, "matching_prefix_tokens": 256, "position_match_rate": 1.0, "first_divergence_index": null, "reference_length": 256, "generated_length": 256, "passed": true}, {"input_sha256": "24c58e03826509fed2fbd4fd18746b839ff5d5298c76ed0b30d9d5fd88e24e3e", "exact": true, "matching_prefix_tokens": 256, "position_match_rate": 1.0, "first_divergence_index": null, "reference_length": 256, "generated_length": 256, "passed": true}, {"input_sha256": "48fd846b3fee4689086401c90855f700a3f53a7684ae50a2f180806264d84672", "exact": true, "matching_prefix_tokens": 256, "position_match_rate": 1.0, "first_divergence_index": null, "reference_length": 256, "generated_length": 256, "passed": true}, {"input_sha256": "dcc32e328a3b4442b21b24684873fc0eb173404b7b430ab9340d0e475b3047d6", "exact": true, "matching_prefix_tokens": 256, "position_match_rate": 1.0, "first_divergence_index": null, "reference_length": 256, "generated_length": 256, "passed": true}, {"input_sha256": "7718fec4e013059d2054fb7f1846d34750a2a3a3bf68228b22deffb8fd19de3d", "exact": true, "matching_prefix_tokens": 256, "position_match_rate": 1.0, "first_divergence_index": null, "reference_length": 256, "generated_length": 256, "passed": true}, {"input_sha256": "0c1e3c7598571b03f5a96f64dc5033d02ee3b14bbe819aa5a2d4be1acbe29a82", "exact": true, "matching_prefix_tokens": 256, "position_match_rate": 1.0, "first_divergence_index": null, "reference_length": 256, "generated_length": 256, "passed": true}, {"input_sha256": "50f52c913db3b8b8fb20fafd3b6711af04175ea098ae1b29f7914747bcb71b93", "exact": true, "matching_prefix_tokens": 256, "position_match_rate": 1.0, "first_divergence_index": null, "reference_length": 256, "generated_length": 256, "passed": true}]}
+MLP_CAPTURE_DISPATCHES 134400

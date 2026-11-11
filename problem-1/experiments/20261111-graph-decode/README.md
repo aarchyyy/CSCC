@@ -21,3 +21,5 @@
 独立进程八轮复测 `paired_lanes_repeat.py`（ABBA BAAB，四通道与六通道各四轮）和日志见 `evidence/lanes_repeat_b.json`、`evidence/lanes_repeat_b.log`，进程退出码 0。B 单条及批量输出在八轮完全相同。四通道→六通道中位数：Decode 142.0151→136.6286 token/s（-3.79%）、TTFT 11.5055→11.4607 ms、TPOT 10.3418→10.3585 ms、Prefill 912.6077→916.2012 token/s。六通道第一轮 146.253、后三轮约 136.6 token/s，存在波动；复测未复现首次 +2.47%，因此不采用六通道。不对正式数据或其他设备外推。
 
 `mlp_gemv_probe.hip` 是尚未接入模型的 gate/up GEMV 与 SwiGLU 融合原型。`mlp_gemv_probe.py` 使用原始模型第 0 层权重（文件 BF16，加载为 FP16）和一组合成输入，在单流 Graph 上进行 ABBA BAAB 共八轮、每轮 100 次回放。结果见 `evidence/mlp_gemv_probe.json`：现有方案与原型的每次回放中位数为 0.148842→0.089210 ms（约 -40.1%）；8,960 个输出有 14 个数值不同，最大绝对差 0.0001220703125，均有限。只是算子筛查，不能据此推断端到端性能、官方 A/C 正确性或正式合法性；需接入独立候选并通过验证后再判断。
+
+`mlp_candidate/` 为独立整网接入候选：运行时从 HIP 源构建，并在兼容的单 token FP16 MLP 分支启用，其余情况回退原实现。`mlp_a_gate.py` 使用题包的输入身份核验、输出验证和 A 集严格判定：BW 上 A 单条和批量各 10/10、两者输出一致，环境指纹差异为空；Graph 构建期间记录 134,400 次 Python 捕获调用（不是实际回放内核次数），证据为 `evidence/mlp_a_gate.json` 和 `.log`。这是 A 集初筛，不证明 C、异常门禁或正式验收。
