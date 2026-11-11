@@ -1,0 +1,72 @@
+{
+  "mode": "qkv",
+  "order": [
+    "control",
+    "candidate",
+    "candidate",
+    "control"
+  ],
+  "notes": "Same model, graph pools retained in one process and executed serially; no external GPU work intended.",
+  "candidate_native_sha256": "4e047ab25a0ccc2bb41335ea8d0b19d877d6c0bc5cb4be2de2763bdff02b0437",
+  "candidate_support_sha256": "465fea9c0d0022a37eec83eaa8a6ab2260601dfed58b66c1fa397f56666c88f7",
+  "b_data_sha256": "c84238385a39605c7085b241b44fe76e26c3fec4dd64e2e885fb0006c5f17b86",
+  "runs": [
+    {
+      "label": "control",
+      "ttft_ms": 11.427170783281326,
+      "tpot_ms": 11.368985603946975,
+      "prefill_tokens_per_sec": 918.8626125516706,
+      "decode_tokens_per_sec": 120.46598811836569,
+      "batch_wall_s": 21.25081145297736,
+      "wall_s": 50.388185262680054
+    },
+    {
+      "label": "candidate",
+      "ttft_ms": 11.621972499415278,
+      "tpot_ms": 10.430909450184188,
+      "prefill_tokens_per_sec": 903.4610949671644,
+      "decode_tokens_per_sec": 142.13741238720934,
+      "batch_wall_s": 18.010740149300545,
+      "wall_s": 44.76083517074585
+    },
+    {
+      "label": "candidate",
+      "ttft_ms": 11.607486242428422,
+      "tpot_ms": 10.418484995287715,
+      "prefill_tokens_per_sec": 904.5886232989648,
+      "decode_tokens_per_sec": 133.24359461951326,
+      "batch_wall_s": 19.21293107792735,
+      "wall_s": 45.93154788017273
+    },
+    {
+      "label": "control",
+      "ttft_ms": 11.525843106210232,
+      "tpot_ms": 11.371219093893087,
+      "prefill_tokens_per_sec": 910.9962632011277,
+      "decode_tokens_per_sec": 129.64953188751022,
+      "batch_wall_s": 19.745539862196892,
+      "wall_s": 48.88823127746582
+    }
+  ],
+  "setup_dispatches": 134400,
+  "all_seq_tokens_identical": false,
+  "all_batch_tokens_identical": false,
+  "median": {
+    "ttft_ms": {
+      "control": 11.476506944745779,
+      "candidate": 11.61472937092185
+    },
+    "tpot_ms": {
+      "control": 11.370102348920032,
+      "candidate": 10.42469722273595
+    },
+    "prefill_tokens_per_sec": {
+      "control": 914.9294378763991,
+      "candidate": 904.0248591330646
+    },
+    "decode_tokens_per_sec": {
+      "control": 125.05776000293795,
+      "candidate": 137.6905035033613
+    }
+  }
+}

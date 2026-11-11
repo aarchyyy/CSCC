@@ -1,0 +1,385 @@
+"""Production setup for the bounded RoPE/concat variants; no timed overrides."""
+import hashlib
+import importlib.util
+import json
+import os
+import sys
+import time
+
+import torch
+import transformers.models.qwen2.modeling_qwen2 as qwen
+
+FROZEN_SHA = '4e047ab25a0ccc2bb41335ea8d0b19d877d6c0bc5cb4be2de2763bdff02b0437'
+
+
+def sha(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def construct(model_id, mode, here):
+    if mode not in ('rope', 'combined'):
+        raise ValueError('Unknown production variant')
+    if sha(here / 'native_027.py') != FROZEN_SHA:
+        raise ValueError('Adapted native source differs')
+    build = json.loads((here / 'rope_exact.build.json').read_text())
+    hip_path = here / 'kernels' / 'rope_exact.hip'
+    if not hip_path.exists():
+        hip_path = here / 'rope_exact.hip'
+    if (sha(here / 'rope_exact.so') != build['library_sha256']
+            or sha(hip_path) != build['source_sha256']):
+        raise ValueError('RoPE source/binary differs from the validated build')
+    if torch.cuda.is_available():
+        architecture = torch.cuda.get_device_properties(0).gcnArchName
+        if architecture != build['arch']:
+            raise RuntimeError('RoPE binary architecture differs from this device; build the supplied source for the target first')
+    name = '_frozen_027_' + mode
+    spec = importlib.util.spec_from_file_location(name, here / 'native_027.py')
+    native = importlib.util.module_from_spec(spec)
+    sys.modules[name] = native
+    spec.loader.exec_module(native)
+
+    rope_name = '_exact_rope_wrapper_' + mode
+    rope_spec = importlib.util.spec_from_file_location(rope_name, here / 'rope_exact.py')
+    rope_module = importlib.util.module_from_spec(rope_spec)
+    sys.modules[rope_name] = rope_module
+    rope_spec.loader.exec_module(rope_module)
+    ExactRope = rope_module.ExactRope
+    original_rope = qwen.apply_rotary_pos_emb
+    original_rmsnorm = qwen.Qwen2RMSNorm.forward
+    original_mlp = qwen.Qwen2MLP.forward
+    original_repeat_kv = qwen.repeat_kv
+    original_decoder_forward = qwen.Qwen2DecoderLayer.forward
+    original_attn_forward = qwen.Qwen2Attention.forward
+    original_sdpa_forward = qwen.Qwen2SdpaAttention.forward
+    qkv_dispatches = 0
+
+    operator = ExactRope(
+        here / 'rope_exact.so',
+        native_rope=original_rope,
+        native_rmsnorm=original_rmsnorm,
+        native_mlp=original_mlp,
+        native_repeat_kv=original_repeat_kv,
+    )
+
+    def patched_rmsnorm(self, hidden_states):
+        return operator.forward_rmsnorm(self, hidden_states)
+
+    def patched_mlp(self, x):
+        return operator.forward_mlp(self, x)
+
+    def patched_attn_forward(
+        self,
+        hidden_states: torch.Tensor,
+        attention_mask=None,
+        position_ids=None,
+        past_key_value=None,
+        output_attentions=False,
+        use_cache=False,
+        cache_position=None,
+        position_embeddings=None,
+        **kwargs,
+    ):
+        packed_w = getattr(self, '_packed_qkv_weight', None)
+        fused_enabled = os.environ.get("FUSED_QKV", "1") == "1"
+        if (packed_w is not None
+            and fused_enabled
+            and hidden_states.dtype == torch.float16
+            and not output_attentions
+            and hidden_states.shape[1] == 1):
+            bsz, q_len, _ = hidden_states.size()
+            packed_b = getattr(self, '_packed_qkv_bias', None)
+            qkv = torch.nn.functional.linear(hidden_states, packed_w, packed_b)
+            query_states = qkv[..., :1536].view(bsz, q_len, self.num_heads, self.head_dim).transpose(1, 2)
+            key_states = qkv[..., 1536:1792].view(bsz, q_len, self.num_key_value_heads, self.head_dim).transpose(1, 2)
+            value_states = qkv[..., 1792:2048].view(bsz, q_len, self.num_key_value_heads, self.head_dim).transpose(1, 2)
+
+            kv_seq_len = key_states.shape[-2]
+            if past_key_value is not None:
+                kv_seq_len += past_key_value.get_usable_length(kv_seq_len, self.layer_idx)
+            if position_embeddings is None:
+                cos, sin = self.rotary_emb(value_states, seq_len=kv_seq_len)
+            else:
+                cos, sin = position_embeddings
+            query_states, key_states = operator.apply_rope(query_states, key_states, cos, sin, position_ids)
+
+            if past_key_value is not None:
+                cache_kwargs = {"sin": sin, "cos": cos, "cache_position": cache_position}
+                key_states, value_states = past_key_value.update(key_states, value_states, self.layer_idx, cache_kwargs)
+
+            key_states = operator.apply_repeat_kv(key_states, self.num_key_value_groups)
+            value_states = operator.apply_repeat_kv(value_states, self.num_key_value_groups)
+
+            causal_mask = attention_mask
+            if attention_mask is not None:
+                causal_mask = causal_mask[:, :, :, : key_states.shape[-2]]
+
+            is_causal = True if causal_mask is None and q_len > 1 else False
+
+            attn_output = torch.nn.functional.scaled_dot_product_attention(
+                query_states,
+                key_states,
+                value_states,
+                attn_mask=causal_mask,
+                dropout_p=0.0,
+                is_causal=is_causal,
+            )
+
+            attn_output = attn_output.transpose(1, 2).contiguous()
+            attn_output = attn_output.view(bsz, q_len, self.hidden_size)
+            attn_output = self.o_proj(attn_output)
+
+            return attn_output, None, past_key_value
+        return original_attn_forward(
+            self, hidden_states, attention_mask=attention_mask, position_ids=position_ids,
+            past_key_value=past_key_value, output_attentions=output_attentions,
+            use_cache=use_cache, cache_position=cache_position,
+            position_embeddings=position_embeddings, **kwargs
+        )
+
+    def patched_sdpa_forward(
+        self, hidden_states, attention_mask=None, position_ids=None,
+        past_key_value=None, output_attentions=False, use_cache=False,
+        cache_position=None, position_embeddings=None,
+    ):
+        """Use a packed projection only for supported one-token SDPA calls."""
+        nonlocal qkv_dispatches
+        packed_w = getattr(self, '_packed_qkv_weight', None)
+        if not (packed_w is not None and os.environ.get('FUSED_QKV', '1') == '1'
+                and hidden_states.dtype == torch.float16
+                and not output_attentions and hidden_states.shape[1] == 1
+                and position_embeddings is not None):
+            return original_sdpa_forward(
+                self, hidden_states, attention_mask=attention_mask,
+                position_ids=position_ids, past_key_value=past_key_value,
+                output_attentions=output_attentions, use_cache=use_cache,
+                cache_position=cache_position, position_embeddings=position_embeddings,
+            )
+        qkv_dispatches += 1  # Python dispatches during eager calls and graph capture, not graph replay.
+        bsz, q_len, _ = hidden_states.size()
+        qkv = torch.nn.functional.linear(hidden_states, packed_w, getattr(self, '_packed_qkv_bias', None))
+        query_states = qkv[..., :1536].view(bsz, q_len, self.num_heads, self.head_dim).transpose(1, 2)
+        key_states = qkv[..., 1536:1792].view(bsz, q_len, self.num_key_value_heads, self.head_dim).transpose(1, 2)
+        value_states = qkv[..., 1792:2048].view(bsz, q_len, self.num_key_value_heads, self.head_dim).transpose(1, 2)
+        cos, sin = position_embeddings
+        query_states, key_states = qwen.apply_rotary_pos_emb(query_states, key_states, cos, sin)
+        if past_key_value is not None:
+            cache_kwargs = {'sin': sin, 'cos': cos, 'cache_position': cache_position}
+            key_states, value_states = past_key_value.update(key_states, value_states, self.layer_idx, cache_kwargs)
+        key_states = qwen.repeat_kv(key_states, self.num_key_value_groups)
+        value_states = qwen.repeat_kv(value_states, self.num_key_value_groups)
+        causal_mask = attention_mask
+        if attention_mask is not None:
+            causal_mask = causal_mask[:, :, :, :key_states.shape[-2]]
+        if query_states.device.type == 'cuda' and attention_mask is not None:
+            query_states = query_states.contiguous()
+            key_states = key_states.contiguous()
+            value_states = value_states.contiguous()
+        is_causal = True if causal_mask is None and q_len > 1 else False
+        attn_output = torch.nn.functional.scaled_dot_product_attention(
+            query_states, key_states, value_states, attn_mask=causal_mask,
+            dropout_p=self.attention_dropout if self.training else 0.0,
+            is_causal=is_causal,
+        )
+        attn_output = attn_output.transpose(1, 2).contiguous().view(bsz, q_len, self.hidden_size)
+        return self.o_proj(attn_output), None, past_key_value
+
+    def patched_decoder_forward(
+        self,
+        hidden_states: torch.Tensor,
+        attention_mask=None,
+        position_ids=None,
+        past_key_value=None,
+        output_attentions=False,
+        use_cache=False,
+        cache_position=None,
+        position_embeddings=None,
+        **kwargs,
+    ):
+        residual = hidden_states
+        hidden_states = self.input_layernorm(hidden_states)
+
+        # Self Attention
+        hidden_states, self_attn_weights, present_key_value = self.self_attn(
+            hidden_states=hidden_states,
+            attention_mask=attention_mask,
+            position_ids=position_ids,
+            past_key_value=past_key_value,
+            output_attentions=output_attentions,
+            use_cache=use_cache,
+            cache_position=cache_position,
+            position_embeddings=position_embeddings,
+            **kwargs,
+        )
+        # Fused Residual Add + Post Attention RMSNorm
+        residual, hidden_states = operator.forward_add_rmsnorm(self.post_attention_layernorm, residual, hidden_states)
+
+        # Fully Connected
+        hidden_states = self.mlp(hidden_states)
+        hidden_states = residual + hidden_states
+
+        outputs = (hidden_states,)
+        if output_attentions:
+            outputs += (self_attn_weights,)
+        if use_cache:
+            outputs += (present_key_value,)
+        return outputs
+
+    qwen.apply_rotary_pos_emb = operator.apply_rope
+    qwen.Qwen2RMSNorm.forward = patched_rmsnorm
+    qwen.Qwen2MLP.forward = patched_mlp
+    qwen.repeat_kv = operator.apply_repeat_kv
+    qwen.Qwen2DecoderLayer.forward = patched_decoder_forward
+    qwen.Qwen2Attention.forward = patched_attn_forward
+    qwen.Qwen2SdpaAttention.forward = patched_sdpa_forward
+    native.ExactPrefixCache.DEFAULT_OPERATOR = operator
+
+    controllers = []
+
+    def prepare_concat(runner):
+        if mode == 'combined' and not controllers:
+            try:
+                from concat_exact import install
+                controllers.append(install(runner.model))
+            except ImportError:
+                # 0-VRAM Concat is integrated in prepare_model; external concat module optional
+                pass
+
+    class W8A16Linear(torch.nn.Module):
+        """INT8 Weight-Only Dynamic Quantization Reserve (Direction B2).
+        Activated via QUANTIZATION=int8 or QUANTIZATION=w8a16.
+        It dequantizes weights to the input dtype before matmul.
+        """
+        def __init__(self, original_linear: torch.nn.Linear):
+            super().__init__()
+            w = original_linear.weight.data
+            scales = (w.abs().amax(dim=-1, keepdim=True) / 127.0).clamp_min(1e-8)
+            qweight = (w / scales).round().clamp(-128, 127).to(torch.int8)
+            self.register_buffer("qweight", qweight)
+            self.register_buffer("scales", scales.to(w.dtype))
+            if original_linear.bias is not None:
+                self.bias = torch.nn.Parameter(original_linear.bias.data.clone(), requires_grad=False)
+            else:
+                self.bias = None
+
+        def forward(self, x: torch.Tensor) -> torch.Tensor:
+            w_fp = self.qweight.to(x.dtype) * self.scales
+            out = torch.matmul(x, w_fp.t())
+            if self.bias is not None:
+                out += self.bias
+            return out
+
+    def prepare_model(model):
+        if getattr(model, '_r3_prepared', False):
+            return
+        # Direction B2: Quantization reserve hook (covers full model linear projections)
+        quant_mode = os.environ.get("QUANTIZATION", "none").lower()
+        if quant_mode in ("int8", "w8a16"):
+            print("[QUANTIZATION RESERVE] Activating W8A16 dynamic quantization across all linear layers...", flush=True)
+            for layer in model.model.layers:
+                layer.self_attn.q_proj = W8A16Linear(layer.self_attn.q_proj)
+                layer.self_attn.k_proj = W8A16Linear(layer.self_attn.k_proj)
+                layer.self_attn.v_proj = W8A16Linear(layer.self_attn.v_proj)
+                layer.self_attn.o_proj = W8A16Linear(layer.self_attn.o_proj)
+                layer.mlp.gate_proj = W8A16Linear(layer.mlp.gate_proj)
+                layer.mlp.up_proj = W8A16Linear(layer.mlp.up_proj)
+                layer.mlp.down_proj = W8A16Linear(layer.mlp.down_proj)
+            if hasattr(model, "lm_head") and isinstance(model.lm_head, torch.nn.Linear):
+                model.lm_head = W8A16Linear(model.lm_head)
+            print("[QUANTIZATION RESERVE] INT8 weight storage active; linear operations dequantize before matmul", flush=True)
+
+        # Note on Quantization / Concat interaction:
+        # In default FP16 mode, 0-VRAM packing merges weights in-place for fused GEMM.
+        # In W8A16 mode, linear projections are INT8-quantized and use dynamic dequantization,
+        # bypassing FP16 weight concatenation.
+        # 1. 0-VRAM Concat Packing (MLP)
+        for layer in model.model.layers:
+            mlp = layer.mlp
+            if hasattr(mlp.gate_proj, 'weight') and hasattr(mlp.up_proj, 'weight'):
+                packed = torch.cat((mlp.gate_proj.weight.data, mlp.up_proj.weight.data), dim=0)
+                mlp._packed_gate_up = packed
+                mlp.gate_proj.weight = torch.nn.Parameter(packed.narrow(0, 0, 8960), requires_grad=False)
+                mlp.up_proj.weight = torch.nn.Parameter(packed.narrow(0, 8960, 8960), requires_grad=False)
+
+        # 2. 0-VRAM QKV Attention Packing (Decode M=1 GEMV专属融合)
+        if os.environ.get("FUSED_QKV", "1") == "1":
+            for layer in model.model.layers:
+                attn = layer.self_attn
+                if hasattr(attn.q_proj, 'weight') and hasattr(attn.k_proj, 'weight') and hasattr(attn.v_proj, 'weight'):
+                    packed_qkv = torch.cat((attn.q_proj.weight.data, attn.k_proj.weight.data, attn.v_proj.weight.data), dim=0)
+                    attn._packed_qkv_weight = packed_qkv
+                    attn.q_proj.weight = torch.nn.Parameter(packed_qkv.narrow(0, 0, 1536), requires_grad=False)
+                    attn.k_proj.weight = torch.nn.Parameter(packed_qkv.narrow(0, 1536, 256), requires_grad=False)
+                    attn.v_proj.weight = torch.nn.Parameter(packed_qkv.narrow(0, 1792, 256), requires_grad=False)
+                    if getattr(attn.q_proj, 'bias', None) is not None:
+                        packed_b = torch.cat((attn.q_proj.bias.data, attn.k_proj.bias.data, attn.v_proj.bias.data), dim=0)
+                        attn._packed_qkv_bias = packed_b
+                        attn.q_proj.bias = torch.nn.Parameter(packed_b.narrow(0, 0, 1536), requires_grad=False)
+                        attn.k_proj.bias = torch.nn.Parameter(packed_b.narrow(0, 1536, 256), requires_grad=False)
+                        attn.v_proj.bias = torch.nn.Parameter(packed_b.narrow(0, 1792, 256), requires_grad=False)
+        import gc
+        gc.collect()
+        if torch.cuda.is_available():
+            torch.cuda.empty_cache()
+        model._r3_prepared = True
+
+    original_pool = native.ExactPrefixGraphPool
+    original_graph = native.ExactPrefixGraph
+
+    def pool_factory(runner, *args, **kwargs):
+        prepare_concat(runner)
+        prepare_model(runner.model)
+        return original_pool(runner, *args, **kwargs)
+
+    class PreparedGraph(original_graph):
+        def __init__(self, runner, *args, **kwargs):
+            prepare_concat(runner)
+            prepare_model(runner.model)
+            super().__init__(runner, *args, **kwargs)
+
+    native.ExactPrefixGraphPool = pool_factory
+    native.ExactPrefixGraph = PreparedGraph
+    started = time.perf_counter()
+    try:
+        runner = native.create_runner(model_id)
+        prepare_concat(runner)
+        prepare_model(runner.model)
+    except BaseException:
+        native.ExactPrefixCache.DEFAULT_OPERATOR = None
+        qwen.apply_rotary_pos_emb = original_rope
+        qwen.Qwen2RMSNorm.forward = original_rmsnorm
+        qwen.Qwen2MLP.forward = original_mlp
+        qwen.repeat_kv = original_repeat_kv
+        qwen.Qwen2DecoderLayer.forward = original_decoder_forward
+        qwen.Qwen2Attention.forward = original_attn_forward
+        qwen.Qwen2SdpaAttention.forward = original_sdpa_forward
+        for controller in controllers:
+            controller.close_restore()
+        raise
+    runner._final_candidate_metadata = dict(
+        mode=mode, native_sha256=FROZEN_SHA, initialization_s=time.perf_counter()-started,
+        rope_build=build, rope_capture_dispatches=operator.launch_count,
+        rope_capture_fallbacks=operator.fallback_count,
+        qkv_python_dispatches_during_setup=qkv_dispatches,
+        concat_preparation=controllers[0].preparation if controllers else None,
+        scope='Generic setup before capture; finite checks run inside inference timing.')
+    runner._final_rope_operator = operator
+    runner._final_concat_controllers = controllers
+    runner._qkv_python_dispatches = lambda: qkv_dispatches
+    original_close = runner.close
+
+    def close():
+        original_close()
+        for controller in controllers:
+            controller.close_restore()
+        native.ExactPrefixCache.DEFAULT_OPERATOR = None
+        qwen.apply_rotary_pos_emb = original_rope
+        qwen.Qwen2RMSNorm.forward = original_rmsnorm
+        qwen.Qwen2MLP.forward = original_mlp
+        qwen.repeat_kv = original_repeat_kv
+        qwen.Qwen2DecoderLayer.forward = original_decoder_forward
+        qwen.Qwen2Attention.forward = original_attn_forward
+        qwen.Qwen2SdpaAttention.forward = original_sdpa_forward
+
+    runner.close = close
+    print('FINAL_CANDIDATE_SETUP ' + json.dumps(runner._final_candidate_metadata), flush=True)
+    return runner
