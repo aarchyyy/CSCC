@@ -1,7 +1,7 @@
 {
-  "variant": "1107-finite-check-repair-20261110",
+  "variant": "experiment-20261112-mlp-entry-candidate",
   "files": {
-    "candidate_support.py": "5e32c3badc8fa3a111af008b059d82752bf9f2fdbbcd06809a86f5dda7888b95",
+    "candidate_support.py": "4691c4884ebbd052b0a66f430b4708be27208b5f264ad7fcd175fc48c2f0c2d9",
     "native_027.py": "4e047ab25a0ccc2bb41335ea8d0b19d877d6c0bc5cb4be2de2763bdff02b0437",
     "rope_exact.build.json": "5683acea01494df6fb08cb45a1181ba62da38123cb0177db4e6f2540073fc820",
     "rope_exact.hip": "60ef6e2e38513a10f0f8c36507e88ba9a351a68d5fbd24c855d7d3b4c1d7f8fa",
@@ -9,8 +9,9 @@
     "rope_exact.so": "6e363b11c8110574eea0a2cfe5e9c9eb05d0d14723eea2173c13b366e8cf43ff",
     "submission.py": "6921871189594600b66753d8d6c0704c182ff5c50c9374b191254cb8ff305a00",
     "kernels/build.sh": "8f3553b2ac2363dc1f866f990027f5b824e695d76e4ca0648e1c96e1cca1dcde",
-    "kernels/rope_exact.hip": "60ef6e2e38513a10f0f8c36507e88ba9a351a68d5fbd24c855d7d3b4c1d7f8fa"
+    "kernels/build_mlp.sh": "6f97077323a1912561c8a2c451a002c28e37072eb0e7fddafc3295d308775390",
+    "kernels/rope_exact.hip": "60ef6e2e38513a10f0f8c36507e88ba9a351a68d5fbd24c855d7d3b4c1d7f8fa",
+    "mlp_gemv_probe.hip": "e77e638d653a22452008c445eea6eebd46200b3736bc4ebea0ed956e93bffcf3"
   },
-  "unchanged_entry_sha256": "6921871189594600b66753d8d6c0704c182ff5c50c9374b191254cb8ff305a00",
-  "note": "修复版源文件清单；实际正确性与性能以对应哈希绑定的实测结果为准。"
+  "note": "Isolated engineering candidate; run.sh builds both HIP libraries. BW three-round entry validation completed with 0.98 practice policy; not formal acceptance."
 }
