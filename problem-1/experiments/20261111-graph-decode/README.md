@@ -25,3 +25,5 @@
 `mlp_candidate/` 为独立整网接入候选：运行时从 HIP 源构建，并在兼容的单 token FP16 MLP 分支启用，其余情况回退原实现。`mlp_a_gate.py` 使用题包的输入身份核验、输出验证和 A 集严格判定：BW 上 A 单条和批量各 10/10、两者输出一致，环境指纹差异为空；Graph 构建期间记录 134,400 次 Python 捕获调用（不是实际回放内核次数），证据为 `evidence/mlp_a_gate.json` 和 `.log`。这是 A 集初筛，不证明 C、异常门禁或正式验收。
 
 `evidence/mlp_formal3_098.json` 和 `.log` 使用官方评测器的三轮模式与题包 0.98 练习策略，状态 PASS，A 单条/批量每轮 10/10、C 每轮四条位置匹配率均为 1.0、无 OOM、环境指纹差异为空。中位数 TTFT 11.3364 ms、TPOT 8.3089 ms、Prefill 926.2229 token/s、Decode 169.3340 token/s；C PyTorch 进程峰值约 5797.74 MiB。此前 QKV 候选独立三轮的 Decode 中位数为 142.0912 token/s，两次并非交替对照，不能把差值作为稳健加速比。练习 C 阈值不代表正式阈值，异常注入和交替消融尚待验证。
+
+`mlp_real_nonfinite_probe.py` 在临时插桩副本中，将实时设备标志捕获进真实模型 Graph，在真实融合 MLP 的 Decode 投影后注入 NaN 或 Inf；正常输入成功生成，两个异常均由 Graph Decode 有限值检查触发 `FloatingPointError`，退出码 0。见 `evidence/mlp_real_nonfinite_probe.json` 和 `.log`。它检验具体注入位置，不证明所有非有限场景或 EOS 过冲路径。
