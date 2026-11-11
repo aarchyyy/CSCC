@@ -6,4 +6,6 @@
 
 后续只在独立副本优化，必须保留 EOS 后同块已执行步骤的有限值检查、实际耗时与正确性检查，完成验证和备份后才推进下一项。
 
-`packed_candidate/` 在 QKV 基线上将 Graph Decode 的 token 和非有限标志合并传输。`packed_probe.json` 记录真实 Graph 的模拟模型 NaN、Inf 和 EOS 过冲注入；`evidence/packed_formal3_098.json` 记录 0.98 练习策略下三轮 A/B/C 门禁通过，A 单条/批量与 C 均为 1.0，无 OOM。此时交替性能消融仍在运行，不将其称为已证实加速或正式交付。
+`packed_candidate/` 在 QKV 基线上将 Graph Decode 的 token 和非有限标志合并传输。`packed_probe.json` 记录真实 Graph 的模拟模型 NaN、Inf 和 EOS 过冲注入；`evidence/packed_formal3_098.json` 记录 0.98 练习策略下三轮 A/B/C 门禁通过，A 单条/批量与 C 均为 1.0，无 OOM。
+
+四轮交替消融见 `evidence/packed_paired_b.json`。对照与候选分别两轮，B 单条和批量 token 均完全相同；Decode 中位数 142.2364 → 141.9605 token/s，TPOT 10.1968 → 10.3089 ms，TTFT 11.3938 → 11.5819 ms，Prefill 921.5636 → 906.6635 token/s。样本有限，不能断言小幅差异稳定；没有观察到收益，因此不作为提速版采用。
