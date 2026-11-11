@@ -17,3 +17,5 @@
 `profile_linear_shapes.py` 用相同数据类型和单 token 线性层形状的合成张量逐项捕获 Graph，每项回放五次。结果 `evidence/linear_shape_profile.json` 显示，gate/up 投影和 down 投影的主内核名称分别与上述真实剖析前两项一致；QKV、attention output 也各匹配一个高频内核。名称匹配是诊断线索，不是运行时调用链证明；合成单流计时不能用于推断模型端到端收益。
 
 `paired_lanes.py` 在同进程和同一套六条已捕获 Graph 上交替使用前四条或全部六条，ABBA 各两轮，见 `evidence/lanes_paired_b.json`；四轮 B 集单条与批量输出均相同。四通道→六通道中位数：Decode 133.5277→136.8219 token/s（+2.47%），TTFT 11.3402→11.5737 ms，TPOT 10.2030→10.4069 ms，Prefill 925.9100→907.2318 token/s。单条理论上同走第一条 Graph，但存在约 2% 波动；两轮不足以证明吞吐差异稳定。六通道完整 Decode 捕获约 395.2 秒、Prefill 捕获约 113.5 秒，本次实验不构成四通道与六通道分别独立初始化成本的对照。仅为筛查，不作为已验收方案。
+
+独立进程八轮复测 `paired_lanes_repeat.py`（ABBA BAAB，四通道与六通道各四轮）和日志见 `evidence/lanes_repeat_b.json`、`evidence/lanes_repeat_b.log`，进程退出码 0。B 单条及批量输出在八轮完全相同。四通道→六通道中位数：Decode 142.0151→136.6286 token/s（-3.79%）、TTFT 11.5055→11.4607 ms、TPOT 10.3418→10.3585 ms、Prefill 912.6077→916.2012 token/s。六通道第一轮 146.253、后三轮约 136.6 token/s，存在波动；复测未复现首次 +2.47%，因此不采用六通道。不对正式数据或其他设备外推。

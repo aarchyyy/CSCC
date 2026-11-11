@@ -1,0 +1,122 @@
+PREFIX GRAPH LANE 1/6; thread=140115441612352
+/public/home/xdzs2026_b0113/codex_opt_20261111/qkv_candidate/submission/candidate_support.py:178: UserWarning: 1Torch was not compiled with memory efficient attention. (Triggered internally at /home/pytorch/aten/src/ATen/native/transformers/hip/sdp_utils.cpp:627.)
+  attn_output = torch.nn.functional.scaled_dot_product_attention(
+Prefix graph setup: 1/299 shapes
+Prefix graph setup: 32/299 shapes
+Prefix graph setup: 64/299 shapes
+Prefix graph setup: 96/299 shapes
+Prefix graph setup: 128/299 shapes
+Prefix graph setup: 160/299 shapes
+Prefix graph setup: 192/299 shapes
+Prefix graph setup: 224/299 shapes
+Prefix graph setup: 256/299 shapes
+Prefix graph setup: 288/299 shapes
+Prefix graph setup: 299/299 shapes
+PREFIX GRAPH INITIALIZATION: {'shapes': 299, 'setup_s': 65.16401444002986, 'reserved_before_bytes': 3441426432, 'reserved_after_bytes': 4070572032, 'free_after_bytes': 62555103232}
+PREFIX GRAPH LANE 2/6; thread=140115288520256
+Prefix graph setup: 1/299 shapes
+Prefix graph setup: 32/299 shapes
+Prefix graph setup: 64/299 shapes
+Prefix graph setup: 96/299 shapes
+Prefix graph setup: 128/299 shapes
+Prefix graph setup: 160/299 shapes
+Prefix graph setup: 192/299 shapes
+Prefix graph setup: 224/299 shapes
+Prefix graph setup: 256/299 shapes
+Prefix graph setup: 288/299 shapes
+Prefix graph setup: 299/299 shapes
+PREFIX GRAPH INITIALIZATION: {'shapes': 299, 'setup_s': 60.926571073941886, 'reserved_before_bytes': 4135583744, 'reserved_after_bytes': 4762632192, 'free_after_bytes': 60272283648}
+PREFIX GRAPH LANE 3/6; thread=140115068290624
+Prefix graph setup: 1/299 shapes
+Prefix graph setup: 32/299 shapes
+Prefix graph setup: 64/299 shapes
+Prefix graph setup: 96/299 shapes
+Prefix graph setup: 128/299 shapes
+Prefix graph setup: 160/299 shapes
+Prefix graph setup: 192/299 shapes
+Prefix graph setup: 224/299 shapes
+Prefix graph setup: 256/299 shapes
+Prefix graph setup: 288/299 shapes
+Prefix graph setup: 299/299 shapes
+PREFIX GRAPH INITIALIZATION: {'shapes': 299, 'setup_s': 63.279858123045415, 'reserved_before_bytes': 4827643904, 'reserved_after_bytes': 5454692352, 'free_after_bytes': 57989464064}
+PREFIX GRAPH LANE 4/6; thread=140115076683328
+Prefix graph setup: 1/299 shapes
+Prefix graph setup: 32/299 shapes
+Prefix graph setup: 64/299 shapes
+Prefix graph setup: 96/299 shapes
+Prefix graph setup: 128/299 shapes
+Prefix graph setup: 160/299 shapes
+Prefix graph setup: 192/299 shapes
+Prefix graph setup: 224/299 shapes
+Prefix graph setup: 256/299 shapes
+Prefix graph setup: 288/299 shapes
+Prefix graph setup: 299/299 shapes
+PREFIX GRAPH INITIALIZATION: {'shapes': 299, 'setup_s': 65.6149149890989, 'reserved_before_bytes': 5519704064, 'reserved_after_bytes': 6146752512, 'free_after_bytes': 55706640384}
+PREFIX GRAPH LANE 5/6; thread=140115085076032
+Prefix graph setup: 1/299 shapes
+Prefix graph setup: 32/299 shapes
+Prefix graph setup: 64/299 shapes
+Prefix graph setup: 96/299 shapes
+Prefix graph setup: 128/299 shapes
+Prefix graph setup: 160/299 shapes
+Prefix graph setup: 192/299 shapes
+Prefix graph setup: 224/299 shapes
+Prefix graph setup: 256/299 shapes
+Prefix graph setup: 288/299 shapes
+Prefix graph setup: 299/299 shapes
+PREFIX GRAPH INITIALIZATION: {'shapes': 299, 'setup_s': 68.39516306621954, 'reserved_before_bytes': 6211764224, 'reserved_after_bytes': 6838812672, 'free_after_bytes': 53423837184}
+PREFIX GRAPH LANE 6/6; thread=140087006328384
+Prefix graph setup: 1/299 shapes
+Prefix graph setup: 32/299 shapes
+Prefix graph setup: 64/299 shapes
+Prefix graph setup: 96/299 shapes
+Prefix graph setup: 128/299 shapes
+Prefix graph setup: 160/299 shapes
+Prefix graph setup: 192/299 shapes
+Prefix graph setup: 224/299 shapes
+Prefix graph setup: 256/299 shapes
+Prefix graph setup: 288/299 shapes
+Prefix graph setup: 299/299 shapes
+PREFIX GRAPH INITIALIZATION: {'shapes': 299, 'setup_s': 70.66178055899218, 'reserved_before_bytes': 6903824384, 'reserved_after_bytes': 7530872832, 'free_after_bytes': 51141021696}
+PREFIX GRAPH LANES INITIALIZATION: {'lanes': 6, 'shapes_per_lane': 299, 'setup_s': 394.1375463451259, 'capture_thread_ids': [140115441612352, 140115288520256, 140115068290624, 140115076683328, 140115085076032, 140087006328384], 'lane_setup': [{'shapes': 299, 'setup_s': 65.16401444002986, 'reserved_before_bytes': 3441426432, 'reserved_after_bytes': 4070572032, 'free_after_bytes': 62555103232}, {'shapes': 299, 'setup_s': 60.926571073941886, 'reserved_before_bytes': 4135583744, 'reserved_after_bytes': 4762632192, 'free_after_bytes': 60272283648}, {'shapes': 299, 'setup_s': 63.279858123045415, 'reserved_before_bytes': 4827643904, 'reserved_after_bytes': 5454692352, 'free_after_bytes': 57989464064}, {'shapes': 299, 'setup_s': 65.6149149890989, 'reserved_before_bytes': 5519704064, 'reserved_after_bytes': 6146752512, 'free_after_bytes': 55706640384}, {'shapes': 299, 'setup_s': 68.39516306621954, 'reserved_before_bytes': 6211764224, 'reserved_after_bytes': 6838812672, 'free_after_bytes': 53423837184}, {'shapes': 299, 'setup_s': 70.66178055899218, 'reserved_before_bytes': 6903824384, 'reserved_after_bytes': 7530872832, 'free_after_bytes': 51141021696}]}
+Prefill graph setup: 1/64; thread=140115441612352
+Prefill graph setup: 16/64; thread=140115441612352
+Prefill graph setup: 32/64; thread=140115441612352
+Prefill graph setup: 48/64; thread=140115441612352
+Prefill graph setup: 64/64; thread=140115441612352
+Prefill graph setup: 1/64; thread=140115288520256
+Prefill graph setup: 16/64; thread=140115288520256
+Prefill graph setup: 32/64; thread=140115288520256
+Prefill graph setup: 48/64; thread=140115288520256
+Prefill graph setup: 64/64; thread=140115288520256
+Prefill graph setup: 1/64; thread=140115068290624
+Prefill graph setup: 16/64; thread=140115068290624
+Prefill graph setup: 32/64; thread=140115068290624
+Prefill graph setup: 48/64; thread=140115068290624
+Prefill graph setup: 64/64; thread=140115068290624
+Prefill graph setup: 1/64; thread=140115076683328
+Prefill graph setup: 16/64; thread=140115076683328
+Prefill graph setup: 32/64; thread=140115076683328
+Prefill graph setup: 48/64; thread=140115076683328
+Prefill graph setup: 64/64; thread=140115076683328
+Prefill graph setup: 1/64; thread=140115085076032
+Prefill graph setup: 16/64; thread=140115085076032
+Prefill graph setup: 32/64; thread=140115085076032
+Prefill graph setup: 48/64; thread=140115085076032
+Prefill graph setup: 64/64; thread=140115085076032
+Prefill graph setup: 1/64; thread=140087006328384
+Prefill graph setup: 16/64; thread=140087006328384
+Prefill graph setup: 32/64; thread=140087006328384
+Prefill graph setup: 48/64; thread=140087006328384
+Prefill graph setup: 64/64; thread=140087006328384
+PREFIX PREFILL GRAPH INITIALIZATION: {'lanes': 6, 'shapes_per_lane': 64, 'setup_s': 113.60749645903707, 'capture_thread_ids': [140115441612352, 140115288520256, 140115068290624, 140115076683328, 140115085076032, 140087006328384], 'lane_setup': [{'shapes': 64, 'generic_width_min': 1, 'generic_width_max': 64, 'setup_s': 18.492482020985335, 'capture_thread_id': 140115441612352, 'reserved_before_bytes': 7530872832, 'reserved_after_bytes': 7853834240, 'free_after_bytes': 50734874624}, {'shapes': 64, 'generic_width_min': 1, 'generic_width_max': 64, 'setup_s': 18.76762290718034, 'capture_thread_id': 140115288520256, 'reserved_before_bytes': 7853834240, 'reserved_after_bytes': 8176795648, 'free_after_bytes': 50331144192}, {'shapes': 64, 'generic_width_min': 1, 'generic_width_max': 64, 'setup_s': 18.994622085243464, 'capture_thread_id': 140115068290624, 'reserved_before_bytes': 8176795648, 'reserved_after_bytes': 8499757056, 'free_after_bytes': 49927417856}, {'shapes': 64, 'generic_width_min': 1, 'generic_width_max': 64, 'setup_s': 18.787746640387923, 'capture_thread_id': 140115076683328, 'reserved_before_bytes': 8499757056, 'reserved_after_bytes': 8822718464, 'free_after_bytes': 49523683328}, {'shapes': 64, 'generic_width_min': 1, 'generic_width_max': 64, 'setup_s': 19.40802908781916, 'capture_thread_id': 140115085076032, 'reserved_before_bytes': 8822718464, 'reserved_after_bytes': 9145679872, 'free_after_bytes': 49119961088}, {'shapes': 64, 'generic_width_min': 1, 'generic_width_max': 64, 'setup_s': 19.149326724000275, 'capture_thread_id': 140087006328384, 'reserved_before_bytes': 9145679872, 'reserved_after_bytes': 9468641280, 'free_after_bytes': 48716226560}]}
+Runner: PyTorch math SDPA; semantics=standard; max_batch_size=4; max_batch_tokens=4096; batch_replay=True; replay_rtol=0.002; prefix_graph=True; prefix_graph_lanes=6; prefix_prefill_graph=True; prefix_clear_kv=False
+FINAL_CANDIDATE_SETUP {"mode": "rope", "native_sha256": "4e047ab25a0ccc2bb41335ea8d0b19d877d6c0bc5cb4be2de2763bdff02b0437", "initialization_s": 509.27547027915716, "rope_build": {"command": ["/opt/dtk/bin/hipcc", "-O3", "-shared", "-fPIC", "-fno-fast-math", "-ffp-contract=off", "--offload-arch=gfx936:sramecc+:xnack-", "kernels/rope_exact.hip", "-o", "rope_exact.so"], "source_sha256": "60ef6e2e38513a10f0f8c36507e88ba9a351a68d5fbd24c855d7d3b4c1d7f8fa", "library_sha256": "6e363b11c8110574eea0a2cfe5e9c9eb05d0d14723eea2173c13b366e8cf43ff", "arch": "gfx936:sramecc+:xnack-"}, "rope_capture_dispatches": 243936, "rope_capture_fallbacks": 0, "qkv_python_dispatches_during_setup": 201600, "concat_preparation": null, "scope": "Generic setup before capture; finite checks run inside inference timing."}
+PAIRED_RUN lanes control 1
+PAIRED_RUN lanes candidate 2
+PAIRED_RUN lanes candidate 3
+PAIRED_RUN lanes control 4
+PAIRED_RUN lanes candidate 5
+PAIRED_RUN lanes control 6
+PAIRED_RUN lanes control 7
+PAIRED_RUN lanes candidate 8
