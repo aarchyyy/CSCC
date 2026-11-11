@@ -1,0 +1,55 @@
+{
+  "note": "Real layer-0 gate/up weights, one synthetic fixed input; single stream, Graph CUDA-event timing. Isolated screening, not end-to-end correctness or score.",
+  "source_sha256": "e77e638d653a22452008c445eea6eebd46200b3736bc4ebea0ed956e93bffcf3",
+  "weight_shape": [
+    17920,
+    1536
+  ],
+  "input_seed": 112026,
+  "comparison": {
+    "same_count": 8946,
+    "total": 8960,
+    "max_abs": 0.0001220703125,
+    "mean_abs": 2.5431758032823382e-08,
+    "finite_baseline": true,
+    "finite_candidate": true
+  },
+  "samples": [
+    {
+      "name": "baseline",
+      "ms_per_replay": 0.14930548667907714
+    },
+    {
+      "name": "candidate",
+      "ms_per_replay": 0.08925113677978516
+    },
+    {
+      "name": "candidate",
+      "ms_per_replay": 0.08764795303344726
+    },
+    {
+      "name": "baseline",
+      "ms_per_replay": 0.14877429962158203
+    },
+    {
+      "name": "candidate",
+      "ms_per_replay": 0.08916794776916503
+    },
+    {
+      "name": "baseline",
+      "ms_per_replay": 0.14890870094299316
+    },
+    {
+      "name": "baseline",
+      "ms_per_replay": 0.14856470108032227
+    },
+    {
+      "name": "candidate",
+      "ms_per_replay": 0.08963193893432617
+    }
+  ],
+  "median_ms_per_replay": {
+    "baseline": 0.1488415002822876,
+    "candidate": 0.0892095422744751
+  }
+}

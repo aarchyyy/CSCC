@@ -19,3 +19,5 @@
 `paired_lanes.py` 在同进程和同一套六条已捕获 Graph 上交替使用前四条或全部六条，ABBA 各两轮，见 `evidence/lanes_paired_b.json`；四轮 B 集单条与批量输出均相同。四通道→六通道中位数：Decode 133.5277→136.8219 token/s（+2.47%），TTFT 11.3402→11.5737 ms，TPOT 10.2030→10.4069 ms，Prefill 925.9100→907.2318 token/s。单条理论上同走第一条 Graph，但存在约 2% 波动；两轮不足以证明吞吐差异稳定。六通道完整 Decode 捕获约 395.2 秒、Prefill 捕获约 113.5 秒，本次实验不构成四通道与六通道分别独立初始化成本的对照。仅为筛查，不作为已验收方案。
 
 独立进程八轮复测 `paired_lanes_repeat.py`（ABBA BAAB，四通道与六通道各四轮）和日志见 `evidence/lanes_repeat_b.json`、`evidence/lanes_repeat_b.log`，进程退出码 0。B 单条及批量输出在八轮完全相同。四通道→六通道中位数：Decode 142.0151→136.6286 token/s（-3.79%）、TTFT 11.5055→11.4607 ms、TPOT 10.3418→10.3585 ms、Prefill 912.6077→916.2012 token/s。六通道第一轮 146.253、后三轮约 136.6 token/s，存在波动；复测未复现首次 +2.47%，因此不采用六通道。不对正式数据或其他设备外推。
+
+`mlp_gemv_probe.hip` 是尚未接入模型的 gate/up GEMV 与 SwiGLU 融合原型。`mlp_gemv_probe.py` 使用原始模型第 0 层权重（文件 BF16，加载为 FP16）和一组合成输入，在单流 Graph 上进行 ABBA BAAB 共八轮、每轮 100 次回放。结果见 `evidence/mlp_gemv_probe.json`：现有方案与原型的每次回放中位数为 0.148842→0.089210 ms（约 -40.1%）；8,960 个输出有 14 个数值不同，最大绝对差 0.0001220703125，均有限。只是算子筛查，不能据此推断端到端性能、官方 A/C 正确性或正式合法性；需接入独立候选并通过验证后再判断。
