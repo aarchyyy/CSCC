@@ -27,3 +27,5 @@
 `evidence/mlp_formal3_098.json` 和 `.log` 使用官方评测器的三轮模式与题包 0.98 练习策略，状态 PASS，A 单条/批量每轮 10/10、C 每轮四条位置匹配率均为 1.0、无 OOM、环境指纹差异为空。中位数 TTFT 11.3364 ms、TPOT 8.3089 ms、Prefill 926.2229 token/s、Decode 169.3340 token/s；C PyTorch 进程峰值约 5797.74 MiB。此前 QKV 候选独立三轮的 Decode 中位数为 142.0912 token/s，两次并非交替对照，不能把差值作为稳健加速比。练习 C 阈值不代表正式阈值，异常注入和交替消融尚待验证。
 
 `mlp_real_nonfinite_probe.py` 在临时插桩副本中，将实时设备标志捕获进真实模型 Graph，在真实融合 MLP 的 Decode 投影后注入 NaN 或 Inf；正常输入成功生成，两个异常均由 Graph Decode 有限值检查触发 `FloatingPointError`，退出码 0。见 `evidence/mlp_real_nonfinite_probe.json` 和 `.log`。它检验具体注入位置，不证明所有非有限场景或 EOS 过冲路径。
+
+另运行 `probe_packed.py mlp_candidate/submission/native_027.py`，对候选的真实 Graph 执行代码使用模拟模型注入，结果 `evidence/mlp_native_nonfinite_probe.json`：正常值通过，prefill NaN、decode NaN/Inf、EOS 后同块过冲 NaN 均报错，捕获的 prefill 非有限标志和回放异常检查通过，退出码 0。此项为模拟模型测试，与前述真实模型注入测试分别记录。

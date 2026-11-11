@@ -1,0 +1,47 @@
+{
+  "dynamic_batch_sizes": [
+    [
+      10
+    ],
+    [
+      2000
+    ],
+    [
+      2000
+    ],
+    [
+      5000
+    ]
+  ],
+  "batch_order_preserved": true,
+  "normal": {
+    "raised": false,
+    "tokens": [
+      1,
+      1,
+      1
+    ]
+  },
+  "prefill_nan": {
+    "raised": true,
+    "type": "FloatingPointError",
+    "message": "Non-finite model logits"
+  },
+  "decode_nan": {
+    "raised": true,
+    "type": "FloatingPointError",
+    "message": "Non-finite model logits in graph decode"
+  },
+  "eos_overshoot_nan": {
+    "raised": true,
+    "type": "FloatingPointError",
+    "message": "Non-finite model logits in graph decode"
+  },
+  "decode_inf": {
+    "raised": true,
+    "type": "FloatingPointError",
+    "message": "Non-finite model logits in graph decode"
+  },
+  "captured_prefill_flag_on_nan": false,
+  "captured_prefill_replay_raises": true
+}
