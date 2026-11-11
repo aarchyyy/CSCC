@@ -1,0 +1,266 @@
+[完整模型指纹核验] 开始
+[完整模型指纹核验] 本阶段结束，已用时3.0s
+MLP_GEMV_EXPERIMENT {"source_sha256": "e77e638d653a22452008c445eea6eebd46200b3736bc4ebea0ed956e93bffcf3", "arch": "gfx936:sramecc+:xnack-", "command": ["/opt/dtk/bin/hipcc", "-O3", "-shared", "-fPIC", "-fno-fast-math", "-ffp-contract=off", "--offload-arch=gfx936:sramecc+:xnack-", "/public/home/xdzs2026_b0113/codex_opt_20261111/mlp_candidate/submission/mlp_gemv_probe.hip", "-o", "/tmp/qwen_mlp_gemv_k7oz856v/mlp_gemv.so"]}
+PREFIX GRAPH LANE 1/4; thread=140670717130304
+/public/home/xdzs2026_b0113/codex_opt_20261111/mlp_candidate/submission/candidate_support.py:225: UserWarning: 1Torch was not compiled with memory efficient attention. (Triggered internally at /home/pytorch/aten/src/ATen/native/transformers/hip/sdp_utils.cpp:627.)
+  attn_output = torch.nn.functional.scaled_dot_product_attention(
+Prefix graph setup: 1/299 shapes
+Prefix graph setup: 32/299 shapes
+Prefix graph setup: 64/299 shapes
+Prefix graph setup: 96/299 shapes
+Prefix graph setup: 128/299 shapes
+Prefix graph setup: 160/299 shapes
+Prefix graph setup: 192/299 shapes
+Prefix graph setup: 224/299 shapes
+Prefix graph setup: 256/299 shapes
+Prefix graph setup: 288/299 shapes
+Prefix graph setup: 299/299 shapes
+PREFIX GRAPH INITIALIZATION: {'shapes': 299, 'setup_s': 63.95232860883698, 'reserved_before_bytes': 3441426432, 'reserved_after_bytes': 4070572032, 'free_after_bytes': 62555103232}
+PREFIX GRAPH LANE 2/4; thread=140670564038208
+Prefix graph setup: 1/299 shapes
+Prefix graph setup: 32/299 shapes
+Prefix graph setup: 64/299 shapes
+Prefix graph setup: 96/299 shapes
+Prefix graph setup: 128/299 shapes
+Prefix graph setup: 160/299 shapes
+Prefix graph setup: 192/299 shapes
+Prefix graph setup: 224/299 shapes
+Prefix graph setup: 256/299 shapes
+Prefix graph setup: 288/299 shapes
+Prefix graph setup: 299/299 shapes
+PREFIX GRAPH INITIALIZATION: {'shapes': 299, 'setup_s': 59.73205988993868, 'reserved_before_bytes': 4135583744, 'reserved_after_bytes': 4762632192, 'free_after_bytes': 60272283648}
+PREFIX GRAPH LANE 3/4; thread=140670343808576
+Prefix graph setup: 1/299 shapes
+Prefix graph setup: 32/299 shapes
+Prefix graph setup: 64/299 shapes
+Prefix graph setup: 96/299 shapes
+Prefix graph setup: 128/299 shapes
+Prefix graph setup: 160/299 shapes
+Prefix graph setup: 192/299 shapes
+Prefix graph setup: 224/299 shapes
+Prefix graph setup: 256/299 shapes
+Prefix graph setup: 288/299 shapes
+Prefix graph setup: 299/299 shapes
+PREFIX GRAPH INITIALIZATION: {'shapes': 299, 'setup_s': 62.10033360682428, 'reserved_before_bytes': 4827643904, 'reserved_after_bytes': 5454692352, 'free_after_bytes': 57989476352}
+PREFIX GRAPH LANE 4/4; thread=140670352201280
+Prefix graph setup: 1/299 shapes
+Prefix graph setup: 32/299 shapes
+Prefix graph setup: 64/299 shapes
+Prefix graph setup: 96/299 shapes
+Prefix graph setup: 128/299 shapes
+Prefix graph setup: 160/299 shapes
+Prefix graph setup: 192/299 shapes
+Prefix graph setup: 224/299 shapes
+Prefix graph setup: 256/299 shapes
+Prefix graph setup: 288/299 shapes
+Prefix graph setup: 299/299 shapes
+PREFIX GRAPH INITIALIZATION: {'shapes': 299, 'setup_s': 64.02006930438802, 'reserved_before_bytes': 5519704064, 'reserved_after_bytes': 6146752512, 'free_after_bytes': 55706664960}
+PREFIX GRAPH LANES INITIALIZATION: {'lanes': 4, 'shapes_per_lane': 299, 'setup_s': 249.87007949035615, 'capture_thread_ids': [140670717130304, 140670564038208, 140670343808576, 140670352201280], 'lane_setup': [{'shapes': 299, 'setup_s': 63.95232860883698, 'reserved_before_bytes': 3441426432, 'reserved_after_bytes': 4070572032, 'free_after_bytes': 62555103232}, {'shapes': 299, 'setup_s': 59.73205988993868, 'reserved_before_bytes': 4135583744, 'reserved_after_bytes': 4762632192, 'free_after_bytes': 60272283648}, {'shapes': 299, 'setup_s': 62.10033360682428, 'reserved_before_bytes': 4827643904, 'reserved_after_bytes': 5454692352, 'free_after_bytes': 57989476352}, {'shapes': 299, 'setup_s': 64.02006930438802, 'reserved_before_bytes': 5519704064, 'reserved_after_bytes': 6146752512, 'free_after_bytes': 55706664960}]}
+Prefill graph setup: 1/64; thread=140670717130304
+Prefill graph setup: 16/64; thread=140670717130304
+Prefill graph setup: 32/64; thread=140670717130304
+Prefill graph setup: 48/64; thread=140670717130304
+Prefill graph setup: 64/64; thread=140670717130304
+Prefill graph setup: 1/64; thread=140670564038208
+Prefill graph setup: 16/64; thread=140670564038208
+Prefill graph setup: 32/64; thread=140670564038208
+Prefill graph setup: 48/64; thread=140670564038208
+Prefill graph setup: 64/64; thread=140670564038208
+Prefill graph setup: 1/64; thread=140670343808576
+Prefill graph setup: 16/64; thread=140670343808576
+Prefill graph setup: 32/64; thread=140670343808576
+Prefill graph setup: 48/64; thread=140670343808576
+Prefill graph setup: 64/64; thread=140670343808576
+Prefill graph setup: 1/64; thread=140670352201280
+Prefill graph setup: 16/64; thread=140670352201280
+Prefill graph setup: 32/64; thread=140670352201280
+Prefill graph setup: 48/64; thread=140670352201280
+Prefill graph setup: 64/64; thread=140670352201280
+PREFIX PREFILL GRAPH INITIALIZATION: {'lanes': 4, 'shapes_per_lane': 64, 'setup_s': 67.7870827880688, 'capture_thread_ids': [140670717130304, 140670564038208, 140670343808576, 140670352201280], 'lane_setup': [{'shapes': 64, 'generic_width_min': 1, 'generic_width_max': 64, 'setup_s': 16.46090057492256, 'capture_thread_id': 140670717130304, 'reserved_before_bytes': 6146752512, 'reserved_after_bytes': 6469713920, 'free_after_bytes': 55300513792}, {'shapes': 64, 'generic_width_min': 1, 'generic_width_max': 64, 'setup_s': 16.93447073874995, 'capture_thread_id': 140670564038208, 'reserved_before_bytes': 6469713920, 'reserved_after_bytes': 6792675328, 'free_after_bytes': 54896771072}, {'shapes': 64, 'generic_width_min': 1, 'generic_width_max': 64, 'setup_s': 17.110216420609504, 'capture_thread_id': 140670343808576, 'reserved_before_bytes': 6792675328, 'reserved_after_bytes': 7115636736, 'free_after_bytes': 54493028352}, {'shapes': 64, 'generic_width_min': 1, 'generic_width_max': 64, 'setup_s': 17.27689036494121, 'capture_thread_id': 140670352201280, 'reserved_before_bytes': 7115636736, 'reserved_after_bytes': 7438598144, 'free_after_bytes': 54089297920}]}
+Runner: PyTorch math SDPA; semantics=standard; max_batch_size=4; max_batch_tokens=4096; batch_replay=True; replay_rtol=0.002; prefix_graph=True; prefix_graph_lanes=4; prefix_prefill_graph=True; prefix_clear_kv=False
+FINAL_CANDIDATE_SETUP {"mode": "rope", "native_sha256": "4e047ab25a0ccc2bb41335ea8d0b19d877d6c0bc5cb4be2de2763bdff02b0437", "initialization_s": 319.0484516508877, "rope_build": {"command": ["/opt/dtk/bin/hipcc", "-O3", "-shared", "-fPIC", "-fno-fast-math", "-ffp-contract=off", "--offload-arch=gfx936:sramecc+:xnack-", "kernels/rope_exact.hip", "-o", "rope_exact.so"], "source_sha256": "60ef6e2e38513a10f0f8c36507e88ba9a351a68d5fbd24c855d7d3b4c1d7f8fa", "library_sha256": "6e363b11c8110574eea0a2cfe5e9c9eb05d0d14723eea2173c13b366e8cf43ff", "arch": "gfx936:sramecc+:xnack-"}, "rope_capture_dispatches": 162624, "rope_capture_fallbacks": 0, "qkv_python_dispatches_during_setup": 134400, "concat_preparation": null, "scope": "Generic setup before capture; finite checks run inside inference timing."}
+==> 评测轮次 1/3
+[1/5 A单条正确性 1/10] 开始
+[1/5 A单条正确性 1/10] 本阶段结束，已用时2.2s
+[1/5 A单条正确性 2/10] 开始
+[1/5 A单条正确性 2/10] 本阶段结束，已用时2.2s
+[1/5 A单条正确性 3/10] 开始
+[1/5 A单条正确性 3/10] 本阶段结束，已用时2.1s
+[1/5 A单条正确性 4/10] 开始
+[1/5 A单条正确性 4/10] 本阶段结束，已用时2.1s
+[1/5 A单条正确性 5/10] 开始
+[1/5 A单条正确性 5/10] 本阶段结束，已用时2.1s
+[1/5 A单条正确性 6/10] 开始
+[1/5 A单条正确性 6/10] 本阶段结束，已用时2.1s
+[1/5 A单条正确性 7/10] 开始
+[1/5 A单条正确性 7/10] 本阶段结束，已用时2.1s
+[1/5 A单条正确性 8/10] 开始
+[1/5 A单条正确性 8/10] 本阶段结束，已用时2.1s
+[1/5 A单条正确性 9/10] 开始
+[1/5 A单条正确性 9/10] 本阶段结束，已用时2.1s
+[1/5 A单条正确性 10/10] 开始
+[1/5 A单条正确性 10/10] 本阶段结束，已用时2.1s
+[2/5 A批量正确性] 开始
+[2/5 A批量正确性] 本阶段结束，已用时13.8s
+[3/5 B顺序性能 1/10] 开始
+[3/5 B顺序性能 1/10] 本阶段结束，已用时2.1s
+[3/5 B顺序性能 2/10] 开始
+[3/5 B顺序性能 2/10] 本阶段结束，已用时2.2s
+[3/5 B顺序性能 3/10] 开始
+[3/5 B顺序性能 3/10] 本阶段结束，已用时2.2s
+[3/5 B顺序性能 4/10] 开始
+[3/5 B顺序性能 4/10] 本阶段结束，已用时2.2s
+[3/5 B顺序性能 5/10] 开始
+[3/5 B顺序性能 5/10] 本阶段结束，已用时2.1s
+[3/5 B顺序性能 6/10] 开始
+[3/5 B顺序性能 6/10] 本阶段结束，已用时2.1s
+[3/5 B顺序性能 7/10] 开始
+[3/5 B顺序性能 7/10] 本阶段结束，已用时2.1s
+[3/5 B顺序性能 8/10] 开始
+[3/5 B顺序性能 8/10] 本阶段结束，已用时2.1s
+[3/5 B顺序性能 9/10] 开始
+[3/5 B顺序性能 9/10] 本阶段结束，已用时2.1s
+[3/5 B顺序性能 10/10] 开始
+[3/5 B顺序性能 10/10] 本阶段结束，已用时2.1s
+[4/5 B批处理吞吐 10条] 开始
+[4/5 B批处理吞吐 10条] 仍在运行，已用时15.0s
+[4/5 B批处理吞吐 10条] 本阶段结束，已用时15.1s
+[5/5 C长上下文正确性与显存 1/4] 开始
+[5/5 C长上下文正确性与显存 1/4] 仍在运行，已用时15.0s
+[5/5 C长上下文正确性与显存 1/4] 本阶段结束，已用时18.4s
+[5/5 C长上下文正确性与显存 2/4] 开始
+[5/5 C长上下文正确性与显存 2/4] 仍在运行，已用时15.0s
+[5/5 C长上下文正确性与显存 2/4] 本阶段结束，已用时19.8s
+[5/5 C长上下文正确性与显存 3/4] 开始
+[5/5 C长上下文正确性与显存 3/4] 仍在运行，已用时15.0s
+[5/5 C长上下文正确性与显存 3/4] 本阶段结束，已用时21.1s
+[5/5 C长上下文正确性与显存 4/4] 开始
+[5/5 C长上下文正确性与显存 4/4] 仍在运行，已用时15.0s
+[5/5 C长上下文正确性与显存 4/4] 本阶段结束，已用时24.0s
+==> 评测轮次 2/3
+[1/5 A单条正确性 1/10] 开始
+[1/5 A单条正确性 1/10] 本阶段结束，已用时2.1s
+[1/5 A单条正确性 2/10] 开始
+[1/5 A单条正确性 2/10] 本阶段结束，已用时2.1s
+[1/5 A单条正确性 3/10] 开始
+[1/5 A单条正确性 3/10] 本阶段结束，已用时2.1s
+[1/5 A单条正确性 4/10] 开始
+[1/5 A单条正确性 4/10] 本阶段结束，已用时2.1s
+[1/5 A单条正确性 5/10] 开始
+[1/5 A单条正确性 5/10] 本阶段结束，已用时2.1s
+[1/5 A单条正确性 6/10] 开始
+[1/5 A单条正确性 6/10] 本阶段结束，已用时2.1s
+[1/5 A单条正确性 7/10] 开始
+[1/5 A单条正确性 7/10] 本阶段结束，已用时2.1s
+[1/5 A单条正确性 8/10] 开始
+[1/5 A单条正确性 8/10] 本阶段结束，已用时2.1s
+[1/5 A单条正确性 9/10] 开始
+[1/5 A单条正确性 9/10] 本阶段结束，已用时2.1s
+[1/5 A单条正确性 10/10] 开始
+[1/5 A单条正确性 10/10] 本阶段结束，已用时2.1s
+[2/5 A批量正确性] 开始
+[2/5 A批量正确性] 本阶段结束，已用时13.8s
+[3/5 B顺序性能 1/10] 开始
+[3/5 B顺序性能 1/10] 本阶段结束，已用时2.1s
+[3/5 B顺序性能 2/10] 开始
+[3/5 B顺序性能 2/10] 本阶段结束，已用时2.1s
+[3/5 B顺序性能 3/10] 开始
+[3/5 B顺序性能 3/10] 本阶段结束，已用时2.1s
+[3/5 B顺序性能 4/10] 开始
+[3/5 B顺序性能 4/10] 本阶段结束，已用时2.1s
+[3/5 B顺序性能 5/10] 开始
+[3/5 B顺序性能 5/10] 本阶段结束，已用时2.2s
+[3/5 B顺序性能 6/10] 开始
+[3/5 B顺序性能 6/10] 本阶段结束，已用时2.1s
+[3/5 B顺序性能 7/10] 开始
+[3/5 B顺序性能 7/10] 本阶段结束，已用时2.1s
+[3/5 B顺序性能 8/10] 开始
+[3/5 B顺序性能 8/10] 本阶段结束，已用时2.1s
+[3/5 B顺序性能 9/10] 开始
+[3/5 B顺序性能 9/10] 本阶段结束，已用时2.1s
+[3/5 B顺序性能 10/10] 开始
+[3/5 B顺序性能 10/10] 本阶段结束，已用时2.1s
+[4/5 B批处理吞吐 10条] 开始
+[4/5 B批处理吞吐 10条] 仍在运行，已用时15.0s
+[4/5 B批处理吞吐 10条] 本阶段结束，已用时15.1s
+[5/5 C长上下文正确性与显存 1/4] 开始
+[5/5 C长上下文正确性与显存 1/4] 仍在运行，已用时15.0s
+[5/5 C长上下文正确性与显存 1/4] 本阶段结束，已用时18.4s
+[5/5 C长上下文正确性与显存 2/4] 开始
+[5/5 C长上下文正确性与显存 2/4] 仍在运行，已用时15.0s
+[5/5 C长上下文正确性与显存 2/4] 本阶段结束，已用时19.6s
+[5/5 C长上下文正确性与显存 3/4] 开始
+[5/5 C长上下文正确性与显存 3/4] 仍在运行，已用时15.0s
+[5/5 C长上下文正确性与显存 3/4] 本阶段结束，已用时21.7s
+[5/5 C长上下文正确性与显存 4/4] 开始
+[5/5 C长上下文正确性与显存 4/4] 仍在运行，已用时15.0s
+[5/5 C长上下文正确性与显存 4/4] 本阶段结束，已用时24.1s
+==> 评测轮次 3/3
+[1/5 A单条正确性 1/10] 开始
+[1/5 A单条正确性 1/10] 本阶段结束，已用时2.2s
+[1/5 A单条正确性 2/10] 开始
+[1/5 A单条正确性 2/10] 本阶段结束，已用时2.1s
+[1/5 A单条正确性 3/10] 开始
+[1/5 A单条正确性 3/10] 本阶段结束，已用时2.1s
+[1/5 A单条正确性 4/10] 开始
+[1/5 A单条正确性 4/10] 本阶段结束，已用时2.1s
+[1/5 A单条正确性 5/10] 开始
+[1/5 A单条正确性 5/10] 本阶段结束，已用时2.1s
+[1/5 A单条正确性 6/10] 开始
+[1/5 A单条正确性 6/10] 本阶段结束，已用时2.1s
+[1/5 A单条正确性 7/10] 开始
+[1/5 A单条正确性 7/10] 本阶段结束，已用时2.1s
+[1/5 A单条正确性 8/10] 开始
+[1/5 A单条正确性 8/10] 本阶段结束，已用时2.1s
+[1/5 A单条正确性 9/10] 开始
+[1/5 A单条正确性 9/10] 本阶段结束，已用时2.1s
+[1/5 A单条正确性 10/10] 开始
+[1/5 A单条正确性 10/10] 本阶段结束，已用时2.1s
+[2/5 A批量正确性] 开始
+[2/5 A批量正确性] 本阶段结束，已用时13.8s
+[3/5 B顺序性能 1/10] 开始
+[3/5 B顺序性能 1/10] 本阶段结束，已用时2.1s
+[3/5 B顺序性能 2/10] 开始
+[3/5 B顺序性能 2/10] 本阶段结束，已用时2.1s
+[3/5 B顺序性能 3/10] 开始
+[3/5 B顺序性能 3/10] 本阶段结束，已用时2.1s
+[3/5 B顺序性能 4/10] 开始
+[3/5 B顺序性能 4/10] 本阶段结束，已用时2.1s
+[3/5 B顺序性能 5/10] 开始
+[3/5 B顺序性能 5/10] 本阶段结束，已用时2.1s
+[3/5 B顺序性能 6/10] 开始
+[3/5 B顺序性能 6/10] 本阶段结束，已用时2.1s
+[3/5 B顺序性能 7/10] 开始
+[3/5 B顺序性能 7/10] 本阶段结束，已用时2.1s
+[3/5 B顺序性能 8/10] 开始
+[3/5 B顺序性能 8/10] 本阶段结束，已用时2.1s
+[3/5 B顺序性能 9/10] 开始
+[3/5 B顺序性能 9/10] 本阶段结束，已用时2.1s
+[3/5 B顺序性能 10/10] 开始
+[3/5 B顺序性能 10/10] 本阶段结束，已用时2.1s
+[4/5 B批处理吞吐 10条] 开始
+[4/5 B批处理吞吐 10条] 仍在运行，已用时15.0s
+[4/5 B批处理吞吐 10条] 本阶段结束，已用时15.1s
+[5/5 C长上下文正确性与显存 1/4] 开始
+[5/5 C长上下文正确性与显存 1/4] 仍在运行，已用时15.0s
+[5/5 C长上下文正确性与显存 1/4] 本阶段结束，已用时18.4s
+[5/5 C长上下文正确性与显存 2/4] 开始
+[5/5 C长上下文正确性与显存 2/4] 仍在运行，已用时15.0s
+[5/5 C长上下文正确性与显存 2/4] 本阶段结束，已用时19.7s
+[5/5 C长上下文正确性与显存 3/4] 开始
+[5/5 C长上下文正确性与显存 3/4] 仍在运行，已用时15.0s
+[5/5 C长上下文正确性与显存 3/4] 本阶段结束，已用时21.1s
+[5/5 C长上下文正确性与显存 4/4] 开始
+[5/5 C长上下文正确性与显存 4/4] 仍在运行，已用时15.0s
+[5/5 C长上下文正确性与显存 4/4] 本阶段结束，已用时23.5s
+{
+  "status": "PASS",
+  "performance_median": {
+    "ttft_ms": 11.33636450394988,
+    "tpot_ms": 8.308879714093957,
+    "prefill_tokens_per_sec": 926.2228641590988,
+    "decode_tokens_per_sec": 169.33396187776063,
+    "c_process_peak_allocated_mb": 5797.74169921875
+  },
+  "out": "/public/home/xdzs2026_b0113/codex_opt_20261111/mlp_formal3_098.json"
+}
