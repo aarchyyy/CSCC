@@ -9,3 +9,5 @@
 `packed_candidate/` 在 QKV 基线上将 Graph Decode 的 token 和非有限标志合并传输。`packed_probe.json` 记录真实 Graph 的模拟模型 NaN、Inf 和 EOS 过冲注入；`evidence/packed_formal3_098.json` 记录 0.98 练习策略下三轮 A/B/C 门禁通过，A 单条/批量与 C 均为 1.0，无 OOM。
 
 四轮交替消融见 `evidence/packed_paired_b.json`。对照与候选分别两轮，B 单条和批量 token 均完全相同；Decode 中位数 142.2364 → 141.9605 token/s，TPOT 10.1968 → 10.3089 ms，TTFT 11.3938 → 11.5819 ms，Prefill 921.5636 → 906.6635 token/s。样本有限，不能断言小幅差异稳定；没有观察到收益，因此不作为提速版采用。
+
+`paired_chunk.py` 使用同一 QKV Graph 交替比较 REPLAY_CHUNK 8 与 16，原始结果见 `evidence/chunk_paired_b.json`。B 单条和批量 token 完全一致；Decode 中位数 142.0762 → 142.0531 token/s，TPOT 10.2505 → 10.3369 ms，未见收益，因此不采用 16。该筛查不替代正式正确性门禁。
