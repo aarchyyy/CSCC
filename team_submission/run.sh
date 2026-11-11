@@ -17,5 +17,6 @@ while (($#)); do
 done
 cd "$TEAM_ROOT"
 bash "$TEAM_ROOT/submission/kernels/build.sh" "$TEAM_ROOT/submission"
+bash "$TEAM_ROOT/submission/kernels/build_mlp.sh" "$TEAM_ROOT/submission"
 export PYTHONPATH="$TEAM_ROOT/submission${PYTHONPATH:+:$PYTHONPATH}"
 exec bash "$CONTEST_CODE_DIR/run.sh" --formal --submission "$TEAM_ROOT/submission" ${ARGS[@]+"${ARGS[@]}"}
