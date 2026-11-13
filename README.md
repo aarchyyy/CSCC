@@ -1,38 +1,15 @@
 # CSCC 先导杯竞赛仓库
 
-本仓库包含先导杯第一题大模型端到端推理与第二题神经-符号动态稀疏矩阵乘（SpMM）的参赛实现、技术报告、复现脚本与实机评测证据。
+## 第一题：Qwen2.5-1.5B-Instruct 推理优化（20261114）
 
----
+- 当前优化分支的交付目录：[team_submission/](team_submission/)，[技术报告](team_submission/report.md)，规则来自[第一题_4](第一题_4/)。
+- 在原QKV/MLP融合上加入保持FMA累加和归约顺序的两项预加载，以及每步token/finite单次传回。默认并要求REPLAY_CHUNK=1，异常请求在下一模型前向前报错；EOS无单请求过冲。
+- BW/gfx936上，0.98练习策略三轮：A单条和批量每轮各10/10，C四条每轮位置匹配率1.0，无OOM。中位数Decode **195.78 token/s**、TPOT **7.827 ms**、TTFT **11.333 ms**、Prefill **926.48 token/s**。[完整结果](team_submission/evidence/strict_full3.json)
+- 同模型同权重12轮交替（每组4轮）：候选相对严格逐步检查原版，Decode **+5.99%**、TPOT **−8.23%**；相对原chunk8版本分别为 **+5.09%**、**−3.85%**，后者异常时序不同。所有B单条/批量完整输出逐token相同。[配对证据](team_submission/evidence/paired_safe.json)
+- 候选有一轮Decode降至177.62 token/s，原因未定位；不丢弃该轮。真实Qwen六项NaN/Inf注入均报错，前向计数恰停于目标。[报告边界](team_submission/report.md)
+- 正式C阈值仍为null，以上是练习验收，不代表正式通过、任意输入保证或排名。起点融合MLP相对旧“拼接线性+独立激活”对照的历史B分叉风险仍需保留；本轮未新增所测B输出差异。
 
-## 赛题一：大模型端到端推理优化（Qwen2.5-1.5B-Instruct）
-
-- **最新交付目录**：[`team_submission/`](team_submission/)（完整技术报告：[`team_submission/report.md`](team_submission/report.md)）
-- **题包与规则**：[`第一题_4/`](第一题_4/)
-- **测试环境**：海光 DCU BW 实例（Hygon `gfx936`，64 GiB 显存），DTK 25.04，PyTorch 2.4.1
-
-### 1. 实机性能对比（最新交付版 vs 官方基线）
-
-基于《第一题_4》官方评测工具与数据集，在 BW 实机上完成三轮正式评测（对应凭证 [`team_submission/evidence/delivery_package_validation.json`](team_submission/evidence/delivery_package_validation.json)，取三轮中位数）：
-
-| 评测指标 | 官方基线 (BW gfx936) | 最新交付版 (BW 实测中位数) | 加速比 / 变化幅度 | 指标说明 |
-| :--- | :--- | :--- | :--- | :--- |
-| **Decode 吞吐** | 31.92 tok/s | **169.28 tok/s** | **5.30x (+430.3%)** 🚀 | 单 Token 自回归解码吞吐 |
-| **TPOT 逐词延迟** | 31.42 ms | **8.30 ms** | **降低 73.6% (3.79x)** 🚀 | 端到端每词生成耗时 |
-| **Prefill 吞吐** | 319.16 tok/s | **929.86 tok/s** | **2.91x (+191.3%)** 🚀 | 提示词预填充吞吐 |
-| **TTFT 首字延迟** | 32.87 ms | **11.29 ms** | **降低 65.7% (2.91x)** 🚀 | 首 Token 响应时间 |
-| **C 集长文本显存** | ~5565 MB | **5797.74 MiB** | 安全常驻 (0 OOM) | 8K~32K 跨度长文本测试 |
-| **正确性验证** | Baseline | **A集 10/10 PASS，C集 1.000 (0.98策略 PASS)** | 离散输出对齐 | 官方评测契约门禁全绿 |
-
-### 2. 主要成果与核心架构
-
-1. **自研 MLP `gate_up_gemv_silu` 寄存器级深度融合内核**：针对单 Token 解码阶段（$M=1$）显存带宽受限瓶颈，编写专用 HIP 融合内核（`submission/mlp_gemv_probe.hip`），单个 Workgroup 协同完成点积，在寄存器内通过 Warp 蝶式规约计算 FP16 SiLU 激活与逐元素相乘，消除中间激活张量 `gu` 的显存写入与二次读取。
-2. **多通道前缀图池调度（ExactPrefixGraphPool）**：配置 4 条独立常驻图通道，在 Decode 阶段实施无 Python 解释器开销的图捕获与回放，有效消除小算子发射气泡。
-3. **QKV 权重连续重构与 Attention 重排**：模型初始化阶段将 Q、K、V 投影权重重构为连续内存视图，将三次独立的线性投影合并为单次组合投影，单步减少 2 次 GEMV 调用。
-4. **Exact-RoPE 算子融合与异常防护**：集成自研 HIP Exact-RoPE 内核；在端到端前向推理区间内严格落实 logits 有限性（NaN/Inf）检测与异常抛出契约。
-
-> **说明与边界**：官方正式策略 `evaluation_policy.json` 中 C 集阈值尚未公布（`null`），当前自测均基于 0.98 练习策略完成；A 集 10/10 证明离散序列匹配；分块重放（`REPLAY_CHUNK=8`）遇到 EOS 时存在剩余步数过冲开销。
-
-### 3. 一键复现命令
+复现：
 
 ```bash
 export CONTEST_CODE_DIR=/组委会提供的完整评测工作目录/code

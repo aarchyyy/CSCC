@@ -12,7 +12,7 @@ import time
 import torch
 import transformers.models.qwen2.modeling_qwen2 as qwen
 
-FROZEN_SHA = '4e047ab25a0ccc2bb41335ea8d0b19d877d6c0bc5cb4be2de2763bdff02b0437'
+FROZEN_SHA = 'f3ab09f7d533435f601ab04b0b4f8435d2a8ada92e5eb58378d3660bc08303b1'
 
 
 def sha(path):
@@ -20,6 +20,8 @@ def sha(path):
 
 
 def construct(model_id, mode, here):
+    if int(os.environ.get('REPLAY_CHUNK', '1')) != 1:
+        raise ValueError('Strict candidate requires REPLAY_CHUNK=1')
     if mode not in ('rope', 'combined'):
         raise ValueError('Unknown production variant')
     if sha(here / 'native_027.py') != FROZEN_SHA:

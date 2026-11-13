@@ -1,0 +1,68 @@
+{
+  "status": "PASS",
+  "scope": "Finite public sample practice validation; not formal acceptance or arbitrary-input proof",
+  "candidate_source_sha256": {
+    "native_027.py": "f3ab09f7d533435f601ab04b0b4f8435d2a8ada92e5eb58378d3660bc08303b1",
+    "candidate_support.py": "dab7ff3d0c2fc2b24be48a1ab582b872df4606f7bb964231d0afc994ec6a2ee9",
+    "mlp_gemv_probe.hip": "6a4e633186282a6f9c7658ebea5dfeeeddcea57129d919a82baaa935a5367403"
+  },
+  "full3_medians": {
+    "ttft_ms": 11.333189066499472,
+    "tpot_ms": 7.826542820160587,
+    "prefill_tokens_per_sec": 926.482381824693,
+    "decode_tokens_per_sec": 195.77576379568598,
+    "c_process_peak_allocated_mb": 5797.74951171875
+  },
+  "paired_medians": {
+    "ttft_ms": {
+      "candidate": 11.398672009818256,
+      "strict_control": 11.509338580071926,
+      "legacy_chunk8": 11.465254542417824
+    },
+    "tpot_ms": {
+      "candidate": 7.996574443691939,
+      "strict_control": 8.713274890209968,
+      "legacy_chunk8": 8.316899829398036
+    },
+    "prefill_tokens_per_sec": {
+      "candidate": 921.1646729211186,
+      "strict_control": 912.3059541927139,
+      "legacy_chunk8": 915.8220048318261
+    },
+    "decode_tokens_per_sec": {
+      "candidate": 195.2209477766073,
+      "strict_control": 184.18877882538965,
+      "legacy_chunk8": 185.7703306048972
+    },
+    "batch_wall_s": {
+      "candidate": 13.113349191844463,
+      "strict_control": 13.898784384597093,
+      "legacy_chunk8": 13.780459958128631
+    }
+  },
+  "paired_changes": {
+    "strict_control": {
+      "ttft_ms_relative_change": -0.009615371855102639,
+      "tpot_ms_relative_change": -0.08225385466987811,
+      "prefill_tokens_per_sec_relative_change": 0.009710249821008432,
+      "decode_tokens_per_sec_relative_change": 0.05989598835266774,
+      "batch_wall_s_relative_change": -0.05651107111374898
+    },
+    "legacy_chunk8": {
+      "ttft_ms_relative_change": -0.005807331390091153,
+      "tpot_ms_relative_change": -0.03851499865055863,
+      "prefill_tokens_per_sec_relative_change": 0.005833740684439537,
+      "decode_tokens_per_sec_relative_change": 0.050872586278645215,
+      "batch_wall_s_relative_change": -0.04840990564256609
+    }
+  },
+  "source_experiment_evidence_sha256": {
+    "strict_full3.json": "f1305550610e418f02e803f5729b28f7ac3d09e995b2c60907629b97164e80e9",
+    "paired_safe.json": "72040720c70c71e6f194224177e0e605624359afd8708afeab786bf523f730f6",
+    "strict-guard.json": "7bac23dd7b0632c9f9d48519b7ea0aa3ba414125fd74a4a38be4cb70900f3b7f",
+    "real_nonfinite_safe.json": "10a13dda4f2965959f66f2003c459ac3b741a202602176a92f9d15ac5d3183d4",
+    "gate_binding.json": "a0eccaa2e5c24f2b9931f7f7dcde2a8b7754e268f6dddfe0b904219fdcb33c02",
+    "mlp_screen.json": "83dd4c28bed069a22d96d9baf7d5b15e99202672b95b279012f52ce6dbbff074"
+  },
+  "note": "Original experiment hashes refer to the repository experiment directory. Final package real_nonfinite_safe.json omits test input IDs; actual packaged hashes are in manifest.json."
+}

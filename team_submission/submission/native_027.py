@@ -102,8 +102,11 @@ class ExactPrefixGraph:
         self.cache = ExactPrefixCache(storage, runner=runner)
         self.token = torch.zeros((1, 1), dtype=torch.long, device=self.device)
         self.position = torch.zeros(1, dtype=torch.long, device=self.device)
-        self.token_history = torch.zeros(capacity, dtype=torch.long, device=self.device)
-        self.finite_history = torch.ones(capacity, dtype=torch.bool, device=self.device)
+        # One contiguous result record per step: token ID and finite flag.
+        self.step_results = torch.zeros((capacity, 2), dtype=torch.long, device=self.device)
+        self.token_history = self.step_results[:, 0]
+        self.finite_history = self.step_results[:, 1]
+        self.host_step_result = torch.empty(2, dtype=torch.long, pin_memory=True)
         self.prefill_finite = torch.ones((), dtype=torch.bool, device=self.device)
         self.host_first_token = torch.zeros(1, dtype=torch.long, pin_memory=True)
         self.graphs = {}
@@ -195,9 +198,9 @@ class ExactPrefixGraph:
             if self.runner.semantics == 'standard':
                 tokens.append(int(self.host_first_token[0].item() if self.device.type == "cuda" else self.token.item()))
             eos_id = self.runner.tokenizer.eos_token_id
-            CHUNK = int(os.environ.get("REPLAY_CHUNK", "8"))
-            if CHUNK <= 0:
-                raise ValueError("REPLAY_CHUNK must be positive")
+            CHUNK = int(os.environ.get("REPLAY_CHUNK", "1"))
+            if CHUNK != 1:
+                raise ValueError("Strict finite checking requires REPLAY_CHUNK=1")
             step = 0
             while step < steps:
                 if tokens and tokens[-1] == eos_id:
@@ -205,10 +208,11 @@ class ExactPrefixGraph:
                 chunk_end = min(step + CHUNK, steps)
                 for s in range(step, chunk_end):
                     self.graphs[width + s].replay()
-                chunk_tokens = self.token_history[width + step : width + chunk_end].tolist()
-                finite = self.finite_history[width + step : width + chunk_end].tolist()
-                if not all(finite):
+                self.host_step_result.copy_(self.step_results[width + step], non_blocking=True)
+                torch.cuda.current_stream(self.device).synchronize()
+                if not int(self.host_step_result[1]):
                     raise FloatingPointError("Non-finite model logits in graph decode")
+                chunk_tokens = [int(self.host_step_result[0])]
                 for t in chunk_tokens:
                     tokens.append(t)
                     if t == eos_id:
@@ -342,9 +346,9 @@ class PrefillGraphBank:
             ttft, start, width = self._prefill(encoded)
             tokens = [int(self.host_first_token[0].item() if g.device.type == "cuda" else g.token.item())] if g.runner.semantics == 'standard' else []
             eos_id = g.runner.tokenizer.eos_token_id
-            CHUNK = int(os.environ.get("REPLAY_CHUNK", "8"))
-            if CHUNK <= 0:
-                raise ValueError("REPLAY_CHUNK must be positive")
+            CHUNK = int(os.environ.get("REPLAY_CHUNK", "1"))
+            if CHUNK != 1:
+                raise ValueError("Strict finite checking requires REPLAY_CHUNK=1")
             step = 0
             while step < steps:
                 if tokens and tokens[-1] == eos_id:
@@ -352,10 +356,11 @@ class PrefillGraphBank:
                 chunk_end = min(step + CHUNK, steps)
                 for s in range(step, chunk_end):
                     g.graphs[width + s].replay()
-                chunk_tokens = g.token_history[width + step : width + chunk_end].tolist()
-                finite = g.finite_history[width + step : width + chunk_end].tolist()
-                if not all(finite):
+                g.host_step_result.copy_(g.step_results[width + step], non_blocking=True)
+                torch.cuda.current_stream(g.device).synchronize()
+                if not int(g.host_step_result[1]):
                     raise FloatingPointError("Non-finite model logits in graph decode")
+                chunk_tokens = [int(g.host_step_result[0])]
                 for t in chunk_tokens:
                     tokens.append(t)
                     if t == eos_id:

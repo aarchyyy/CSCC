@@ -1,0 +1,70 @@
+{
+  "kind": "real_Qwen_lm_head_nonfinite_injection",
+  "status": "PASS",
+  "tests": [
+    {
+      "kind": "NaN",
+      "location": "prefill",
+      "target_forward": 1,
+      "observed_forwards": 1,
+      "raised_FloatingPointError": true,
+      "stopped_before_next_forward": true
+    },
+    {
+      "kind": "NaN",
+      "location": "first_decode",
+      "target_forward": 2,
+      "observed_forwards": 2,
+      "raised_FloatingPointError": true,
+      "stopped_before_next_forward": true
+    },
+    {
+      "kind": "NaN",
+      "location": "third_decode",
+      "target_forward": 4,
+      "observed_forwards": 4,
+      "raised_FloatingPointError": true,
+      "stopped_before_next_forward": true
+    },
+    {
+      "kind": "Inf",
+      "location": "prefill",
+      "target_forward": 1,
+      "observed_forwards": 1,
+      "raised_FloatingPointError": true,
+      "stopped_before_next_forward": true
+    },
+    {
+      "kind": "Inf",
+      "location": "first_decode",
+      "target_forward": 2,
+      "observed_forwards": 2,
+      "raised_FloatingPointError": true,
+      "stopped_before_next_forward": true
+    },
+    {
+      "kind": "Inf",
+      "location": "third_decode",
+      "target_forward": 4,
+      "observed_forwards": 4,
+      "raised_FloatingPointError": true,
+      "stopped_before_next_forward": true
+    }
+  ],
+  "notes": [
+    "Test-only hook; weights unchanged.",
+    "Counter counts model lm_head forwards, not all lower-level kernels.",
+    "Small graph/eager-prefill path; not a universal fault-location proof."
+  ],
+  "native_sha256": "f3ab09f7d533435f601ab04b0b4f8435d2a8ada92e5eb58378d3660bc08303b1",
+  "normal": {
+    "prompt_index": 0,
+    "output": {
+      "length": 5,
+      "sha256": "a19c0a5d4af2b4be7a7bb50ed9bed6d6a9fc5d3c6c5fe0efc07f3542ffd5aeb7"
+    },
+    "forward_count": 5
+  },
+  "redaction_note": "Removed the three-token test input from final package; all six failure counters retained.",
+  "raw_evidence_sha256": "10a13dda4f2965959f66f2003c459ac3b741a202602176a92f9d15ac5d3183d4"
+}
