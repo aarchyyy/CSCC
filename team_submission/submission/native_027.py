@@ -3,6 +3,7 @@ Graph lanes, metadata-only KV reset, generic prefill bank, unchanged math/RoPE.
 Legacy semantics remain explicitly selectable for an isolated compatibility check.
 """
 from __future__ import annotations
+from collections import deque
 from concurrent.futures import ThreadPoolExecutor, wait
 from contextlib import contextmanager
 import math
@@ -76,6 +77,20 @@ class ExactPrefixCache(Cache):
 
         return (self.key_cache12[layer_idx, :, :, :self.visible_length, :],
                 self.value_cache12[layer_idx, :, :, :self.visible_length, :])
+
+    def update_from_qkv(self, qkv, cos, sin, query_states, layer_idx):
+        op = getattr(self, 'operator', None) or self.DEFAULT_OPERATOR
+        if op is None and self.runner is not None:
+            op = getattr(self.runner, '_final_rope_operator', None)
+        if op is not None and getattr(op, 'rope_kv_update_kernel', None) is not None:
+            if op.rope_kv_update_cache12(
+                qkv, cos, sin, query_states,
+                self.key_cache12[layer_idx], self.value_cache12[layer_idx],
+                self.past_length, self.max_cache_len,
+            ):
+                return (self.key_cache12[layer_idx, :, :, :self.visible_length, :],
+                        self.value_cache12[layer_idx, :, :, :self.visible_length, :])
+        return None
 
     def reset(self, clear=True):
         if clear:
@@ -154,6 +169,8 @@ class ExactPrefixGraph:
             self.token.copy_(out.logits[:, -1:].argmax(-1))
             self.token_history[past_length].copy_(self.token.view(()))
             self.position.add_(1)
+        if self.device.type == 'cuda':
+            self.host_step_result.copy_(self.step_results[past_length], non_blocking=True)
 
     def memory_info(self):
         index = self.device.index if self.device.index is not None else torch.cuda.current_device()
@@ -166,8 +183,11 @@ class ExactPrefixGraph:
         self.runner._sync()
         start = time.perf_counter()
         reserved_before = torch.cuda.memory_reserved()
-        side = torch.cuda.Stream()
-        side.wait_stream(torch.cuda.current_stream())
+        current = torch.cuda.current_stream(self.device)
+        default = torch.cuda.default_stream(self.device)
+        side = current if current.cuda_stream != default.cuda_stream else torch.cuda.Stream()
+        if side is not current:
+            side.wait_stream(current)
         # Cover the configured context range, irrespective of prompts/datasets.
         for pos in range(1, self.capacity):
             if self.memory_info()[0] < 1024 ** 3:
@@ -219,39 +239,72 @@ class ExactPrefixGraph:
             out = self.model(input_ids=ids, attention_mask=None,
                              position_ids=positions.unsqueeze(0), cache_position=positions,
                              past_key_values=self.cache, use_cache=True, num_logits_to_keep=1)
-            require_finite_logits(out.logits)
-            self.token.copy_(out.logits[:, -1:].argmax(-1))
-            self.position.fill_(width)
-            del out
-            if self.device.type == "cuda":
-                self.host_first_token.copy_(self.token.view(1), non_blocking=True)
-            self.runner._sync()
+            flag = os.environ.get('FUSED_LOGITS', '1')
+            if flag not in ('0', '1'):
+                raise ValueError('FUSED_LOGITS must be 0 or 1')
+            if (flag == '1' and self.logits_reducer is not None
+                    and torch.version.hip and out.logits.device.type == 'cuda'
+                    and out.logits.device == self.token.device and out.logits.dtype == torch.float16
+                    and not out.logits.requires_grad and out.logits.is_contiguous()
+                    and tuple(out.logits.shape) == (1, 1, 151936)
+                    and self.logits_vocab_size == 151936):
+                reducer = self.logits_reducer
+                with torch.cuda.device(self.device):
+                    rc = reducer['run'](
+                        out.logits.data_ptr(), 151936,
+                        self.logits_partial_values.data_ptr(),
+                        self.logits_partial_indices.data_ptr(),
+                        self.logits_partial_finite.data_ptr(),
+                        self.token.data_ptr(), self.step_results[0].data_ptr(),
+                        self.position.data_ptr(), 1, width,
+                        torch.cuda.current_stream(self.device).cuda_stream)
+                if rc:
+                    raise RuntimeError(f'Fused eager prefill logits reduction HIP launch failed: {rc}')
+                del out
+                self.host_step_result.copy_(self.step_results[0], non_blocking=True)
+                self.runner._sync()
+                first_tok, prefill_fin = self.host_step_result.tolist()
+                if not prefill_fin:
+                    raise FloatingPointError("Non-finite model logits")
+            else:
+                require_finite_logits(out.logits)
+                self.token.copy_(out.logits[:, -1:].argmax(-1))
+                self.position.fill_(width)
+                del out
+                if self.device.type == "cuda":
+                    self.host_first_token.copy_(self.token.view(1), non_blocking=True)
+                self.runner._sync()
+                first_tok = int(self.host_first_token[0].item() if self.device.type == "cuda" else self.token.item())
             ttft = time.perf_counter() - start
             tokens = []
             if self.runner.semantics == 'standard':
-                tokens.append(int(self.host_first_token[0].item() if self.device.type == "cuda" else self.token.item()))
+                tokens.append(int(first_tok))
             eos_id = self.runner.tokenizer.eos_token_id
             CHUNK = int(os.environ.get("REPLAY_CHUNK", "1"))
             if CHUNK != 1:
                 raise ValueError("Strict finite checking requires REPLAY_CHUNK=1")
+            graphs = self.graphs
+            step_results = self.step_results
+            host_step_result = self.host_step_result
+            host_tolist = host_step_result.tolist
+            sync = self.runner._sync
+            append = tokens.append
             step = 0
             while step < steps:
                 if tokens and tokens[-1] == eos_id:
                     break
-                chunk_end = min(step + CHUNK, steps)
-                for s in range(step, chunk_end):
-                    self.graphs[width + s].replay()
-                self.host_step_result.copy_(self.step_results[width + step], non_blocking=True)
-                torch.cuda.current_stream(self.device).synchronize()
-                if not int(self.host_step_result[1]):
+                graphs[width + step].replay()
+                if self.device.type != 'cuda':
+                    host_step_result.copy_(step_results[width + step], non_blocking=True)
+                sync()
+                tok, fin = host_tolist()
+                if not fin:
                     raise FloatingPointError("Non-finite model logits in graph decode")
-                chunk_tokens = [int(self.host_step_result[0])]
-                for t in chunk_tokens:
-                    tokens.append(t)
-                    if t == eos_id:
-                        break
-                step = chunk_end
-            self.runner._sync()
+                append(tok)
+                if tok == eos_id:
+                    break
+                step += 1
+            sync()
             total = time.perf_counter() - start
         return dict(tokens=tokens, text=self.runner.tokenizer.decode(tokens, skip_special_tokens=True),
                     prompt_len=width, ttft_s=ttft, total_s=total)
@@ -266,7 +319,7 @@ class PrefillGraphBank:
             raise ValueError('Invalid generic prefill width bound')
         self.graph, self.max_width = graph, max_width
         self.owner_thread_id = threading.get_ident() if owner_thread_id is None else owner_thread_id
-        self.inputs, self.host_inputs, self.positions, self.graphs = {}, {}, {}, {}
+        self.inputs, self.host_inputs, self.host_np, self.positions, self.graphs = {}, {}, {}, {}, {}
         self.host_first_token = torch.zeros(1, dtype=torch.long, pin_memory=True)
         self.original_generate = graph.generate_encoded
 
@@ -279,9 +332,35 @@ class PrefillGraphBank:
         out = g.model(input_ids=self.inputs[width], attention_mask=None,
                       position_ids=self.positions[width].unsqueeze(0), cache_position=self.positions[width],
                       past_key_values=g.cache, use_cache=True, num_logits_to_keep=1)
-        g.prefill_finite.copy_(torch.isfinite(out.logits).all())
-        g.token.copy_(out.logits[:, -1:].argmax(-1))
-        g.position.fill_(width)
+        flag = os.environ.get('FUSED_LOGITS', '1')
+        if flag not in ('0', '1'):
+            raise ValueError('FUSED_LOGITS must be 0 or 1')
+        if (flag == '1' and g.logits_reducer is not None
+                and torch.version.hip and out.logits.device.type == 'cuda'
+                and out.logits.device == g.token.device and out.logits.dtype == torch.float16
+                and not out.logits.requires_grad and out.logits.is_contiguous()
+                and tuple(out.logits.shape) == (1, 1, 151936)
+                and g.logits_vocab_size == 151936):
+            reducer = g.logits_reducer
+            with torch.cuda.device(g.device):
+                rc = reducer['run'](
+                    out.logits.data_ptr(), 151936,
+                    g.logits_partial_values.data_ptr(),
+                    g.logits_partial_indices.data_ptr(),
+                    g.logits_partial_finite.data_ptr(),
+                    g.token.data_ptr(), g.step_results[0].data_ptr(),
+                    g.position.data_ptr(), 1, width,
+                    torch.cuda.current_stream(g.device).cuda_stream)
+            if rc:
+                raise RuntimeError(f'Fused prefill logits reduction HIP launch failed: {rc}')
+            reducer['dispatches'] += 1
+        else:
+            g.finite_history[0].copy_(torch.isfinite(out.logits).all())
+            g.token.copy_(out.logits[:, -1:].argmax(-1))
+            g.token_history[0].copy_(g.token.view(()))
+            g.position.fill_(width)
+        if g.device.type == 'cuda':
+            g.host_step_result.copy_(g.step_results[0], non_blocking=True)
         del out
 
     @torch.inference_mode()
@@ -293,14 +372,22 @@ class PrefillGraphBank:
         g.runner._sync()
         start = time.perf_counter()
         reserved_before = torch.cuda.memory_reserved()
-        side = torch.cuda.Stream(device=g.device)
-        side.wait_stream(torch.cuda.current_stream())
+        current = torch.cuda.current_stream(g.device)
+        default = torch.cuda.default_stream(g.device)
+        side = current if current.cuda_stream != default.cuda_stream else torch.cuda.Stream(device=g.device)
+        if side is not current:
+            side.wait_stream(current)
         for width in range(1, self.max_width + 1):
             if g.memory_info()[0] < 1024 ** 3:
                 raise RuntimeError(f'Prefill graph memory budget reached after {len(self.graphs)} shapes')
             with torch.cuda.stream(side), sdpa_kernel(SDPBackend.MATH):
                 self.inputs[width] = torch.zeros((1, width), dtype=torch.long, device=g.device)
-                self.host_inputs[width] = torch.zeros((1, width), dtype=torch.long, pin_memory=True)
+                host_t = torch.zeros((1, width), dtype=torch.long, pin_memory=True)
+                self.host_inputs[width] = host_t
+                try:
+                    self.host_np[width] = host_t.numpy()[0]
+                except Exception:
+                    self.host_np[width] = None
                 self.positions[width] = torch.arange(width, device=g.device)
                 for _ in range(3):
                     g.cache.reset(clear=False)
@@ -333,7 +420,11 @@ class PrefillGraphBank:
         g = self.graph
         host_buf = self.host_inputs.get(width)
         if host_buf is not None:
-            host_buf[0] = torch.tensor(encoded, dtype=torch.long)
+            host_np = self.host_np.get(width)
+            if host_np is not None:
+                host_np[:] = encoded
+            else:
+                host_buf[0] = torch.tensor(encoded, dtype=torch.long)
             g.runner._sync()
             start = time.perf_counter()
             g.cache.reset(clear=False)
@@ -341,10 +432,7 @@ class PrefillGraphBank:
             with sdpa_kernel(SDPBackend.MATH):
                 self.inputs[width].copy_(host_buf, non_blocking=True)
                 self.graphs[width].replay()
-                if g.device.type == "cuda":
-                    self.host_first_token.copy_(g.token.view(1), non_blocking=True)
                 g.runner._sync()
-                ttft = time.perf_counter() - start
         else:
             ids = torch.tensor([encoded], dtype=torch.long, device=g.device)
             g.runner._sync()
@@ -354,14 +442,15 @@ class PrefillGraphBank:
             with sdpa_kernel(SDPBackend.MATH):
                 self.inputs[width].copy_(ids)
                 self.graphs[width].replay()
-                if g.device.type == "cuda":
-                    self.host_first_token.copy_(g.token.view(1), non_blocking=True)
                 g.runner._sync()
-                ttft = time.perf_counter() - start
-        if not bool(g.prefill_finite.item()):
+        if g.device.type == "cuda":
+            first_tok, prefill_fin = g.host_step_result.tolist()
+        else:
+            first_tok, prefill_fin = g.step_results[0].tolist()
+        if not prefill_fin:
             raise FloatingPointError("Non-finite model logits in graph prefill")
         ttft = time.perf_counter() - start
-        return ttft, start, width
+        return ttft, start, width, int(first_tok)
 
     @torch.inference_mode()
     def generate_encoded(self, encoded, count):
@@ -376,30 +465,34 @@ class PrefillGraphBank:
         if any(pos not in g.graphs for pos in range(width, width + steps)):
             raise RuntimeError('Existing decode graph initialization is incomplete')
         with sdpa_kernel(SDPBackend.MATH):
-            ttft, start, width = self._prefill(encoded)
-            tokens = [int(self.host_first_token[0].item() if g.device.type == "cuda" else g.token.item())] if g.runner.semantics == 'standard' else []
+            ttft, start, width, first_tok = self._prefill(encoded)
+            tokens = [first_tok] if g.runner.semantics == 'standard' else []
             eos_id = g.runner.tokenizer.eos_token_id
             CHUNK = int(os.environ.get("REPLAY_CHUNK", "1"))
             if CHUNK != 1:
                 raise ValueError("Strict finite checking requires REPLAY_CHUNK=1")
+            graphs = g.graphs
+            step_results = g.step_results
+            host_step_result = g.host_step_result
+            host_tolist = host_step_result.tolist
+            sync = g.runner._sync
+            append = tokens.append
             step = 0
             while step < steps:
                 if tokens and tokens[-1] == eos_id:
                     break
-                chunk_end = min(step + CHUNK, steps)
-                for s in range(step, chunk_end):
-                    g.graphs[width + s].replay()
-                g.host_step_result.copy_(g.step_results[width + step], non_blocking=True)
-                torch.cuda.current_stream(g.device).synchronize()
-                if not int(g.host_step_result[1]):
+                graphs[width + step].replay()
+                if g.device.type != 'cuda':
+                    host_step_result.copy_(step_results[width + step], non_blocking=True)
+                sync()
+                tok, fin = host_tolist()
+                if not fin:
                     raise FloatingPointError("Non-finite model logits in graph decode")
-                chunk_tokens = [int(g.host_step_result[0])]
-                for t in chunk_tokens:
-                    tokens.append(t)
-                    if t == eos_id:
-                        break
-                step = chunk_end
-            g.runner._sync()
+                append(tok)
+                if tok == eos_id:
+                    break
+                step += 1
+            sync()
             total = time.perf_counter() - start
         return dict(tokens=tokens, text=g.runner.tokenizer.decode(tokens, skip_special_tokens=True),
                     prompt_len=width, ttft_s=ttft, total_s=total)
@@ -429,11 +522,17 @@ class ExactPrefixGraphPool:
         runner._sync()
         started = time.perf_counter()
         try:
+            # Allocate lane streams consecutively before any graph capture to prevent
+            # HIP hardware queue aliasing across pairs of worker lanes.
+            with torch.cuda.device(runner.device):
+                pre_streams = [torch.cuda.Stream(device=runner.device) for _ in range(num_lanes)]
             # Captures must not overlap. Keep ALL threads alive so their
             # thread-local native BLAS handles are not returned to the pool.
             with sdpa_kernel(SDPBackend.MATH):
                 for i, executor in enumerate(self.executors):
-                    lane = executor.submit(self._initialize_lane, runner, capacity, clear_kv, i, num_lanes).result()
+                    lane = executor.submit(
+                        self._initialize_lane, runner, capacity, clear_kv, i, num_lanes, pre_streams[i]
+                    ).result()
                     self.lanes.append(lane)
             if len({lane.capture_thread_id for lane in self.lanes}) != num_lanes:
                 raise RuntimeError('Graph lanes require distinct retained capture threads')
@@ -457,10 +556,11 @@ class ExactPrefixGraphPool:
 
     @staticmethod
     @torch.inference_mode()
-    def _initialize_lane(runner, capacity, clear_kv, lane_index, total_lanes=None):
+    def _initialize_lane(runner, capacity, clear_kv, lane_index, total_lanes=None, stream=None):
         total_lanes = total_lanes or 2
         with torch.cuda.device(runner.device):
-            stream = torch.cuda.Stream(device=runner.device)
+            if stream is None:
+                stream = torch.cuda.Stream(device=runner.device)
             proxy = SimpleNamespace(model=runner.model, tokenizer=runner.tokenizer,
                                     semantics=runner.semantics, device=runner.device,
                                     _sync=stream.synchronize)
@@ -491,6 +591,23 @@ class ExactPrefixGraphPool:
             with torch.cuda.device(lane.graph.device), torch.cuda.stream(lane.stream):
                 yield
 
+    @staticmethod
+    def _next_work(lane_index, work_queue):
+        if hasattr(work_queue, 'get_nowait'):
+            try:
+                return work_queue.get_nowait()
+            except queue.Empty:
+                return None
+        lane_queues, queue_lock = work_queue
+        with queue_lock:
+            own = lane_queues[lane_index]
+            if own:
+                return own.popleft()
+            donor = max(lane_queues, key=len, default=None)
+            if donor:
+                return donor.pop()
+            return None
+
     @torch.inference_mode()
     def _worker(self, lane_index, work_queue, count):
         lane = self.lanes[lane_index]
@@ -501,15 +618,15 @@ class ExactPrefixGraphPool:
             generator = bank.generate_encoded if bank is not None else lane.graph.generate_encoded
             results = []
             while True:
-                try:
-                    index, ids = work_queue.get_nowait()
-                except queue.Empty:
+                item = self._next_work(lane_index, work_queue)
+                if item is None:
                     break
+                index, ids = item
                 results.append((index, generator(ids, count)))
             return results
 
     def generate_encoded(self, encoded, count):
-        # Serialize API calls, while allowing the two lanes inside one batch
+        # Serialize API calls, while allowing the lanes inside one batch
         # to overlap. Shared graph/cache state must never serve two API calls.
         with self._lock:
             if self._closed:
@@ -525,15 +642,17 @@ class ExactPrefixGraphPool:
             # The backend flags are process-global. Every worker must finish
             # before this outer context restores the previous settings.
             with sdpa_kernel(SDPBackend.MATH):
-                work_queue = queue.SimpleQueue()
-                for item in supported:
-                    work_queue.put(item)
-                futures = [self.executors[i].submit(self._worker, i, work_queue, count)
-                           for i in range(active)]
-                wait(futures)
-                for future in futures:
-                    for index, row in future.result():
-                        rows[index] = row
+                if active > 0:
+                    lane_queues = [deque() for _ in range(active)]
+                    for pos, item in enumerate(supported):
+                        lane_queues[pos % active].append(item)
+                    work_queue = (lane_queues, threading.Lock())
+                    futures = [self.executors[i].submit(self._worker, i, work_queue, count)
+                               for i in range(active)]
+                    wait(futures)
+                    for future in futures:
+                        for index, row in future.result():
+                            rows[index] = row
                 if getattr(self, 'prefill_graph', False):
                     # Deterministic dispatch counts are aggregated on the API
                     # thread after request timers finish, without worker races.

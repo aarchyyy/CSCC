@@ -103,6 +103,16 @@ class ExactRope:
             ]
             self.add_rmsnorm_kernel.restype = ctypes.c_int
 
+        # 6. Fused single-token Q/K RoPE + KV Cache Repeat6 Update
+        self.rope_kv_update_kernel = getattr(self.library, "rope_kv_update_repeat6_f16", None)
+        if self.rope_kv_update_kernel is not None:
+            self.rope_kv_update_kernel.argtypes = [
+                ctypes.c_void_p, ctypes.c_void_p, ctypes.c_void_p,
+                ctypes.c_void_p, ctypes.c_void_p, ctypes.c_void_p,
+                ctypes.c_int64, ctypes.c_int64, ctypes.c_void_p
+            ]
+            self.rope_kv_update_kernel.restype = ctypes.c_int
+
         self.launch_count = 0
         self.fallback_count = 0
 
@@ -269,6 +279,34 @@ class ExactRope:
             )
         if rc:
             raise RuntimeError(f"kv_update_repeat6_f16 HIP launch error: {rc}")
+
+    def rope_kv_update_cache12(self, qkv, cos, sin, out_q, k_cache12_layer, v_cache12_layer, past_len, max_cache_len):
+        """Fused 0-ULP Q/K RoPE + GQA 2->12 KV cache update for single-token decode."""
+        if (self.rope_kv_update_kernel is None
+            or not torch.version.hip
+            or qkv.device.type != "cuda"
+            or qkv.dtype != torch.float16
+            or cos.dtype != torch.float16 or sin.dtype != torch.float16
+            or out_q.dtype != torch.float16
+            or qkv.shape != (1, 1, 2048)
+            or cos.shape != (1, 1, 128) or sin.shape != (1, 1, 128)
+            or out_q.shape != (1, 12, 1, 128)
+            or not qkv.is_contiguous()
+            or not cos.is_contiguous() or not sin.is_contiguous()
+            or not out_q.is_contiguous()
+            or cos.device != qkv.device or sin.device != qkv.device or out_q.device != qkv.device):
+            return False
+        with torch.cuda.device(qkv.device):
+            stream = torch.cuda.current_stream(qkv.device).cuda_stream
+            rc = self.rope_kv_update_kernel(
+                qkv.data_ptr(), cos.data_ptr(), sin.data_ptr(), out_q.data_ptr(),
+                k_cache12_layer.data_ptr(), v_cache12_layer.data_ptr(),
+                past_len, max_cache_len, stream
+            )
+        if rc:
+            raise RuntimeError(f"rope_kv_update_repeat6_f16 HIP launch error: {rc}")
+        self.launch_count += 1
+        return True
 
     def apply_repeat_kv(self, hidden_states, n_rep):
         if hidden_states.shape[1] == 12:

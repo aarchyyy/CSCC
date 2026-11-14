@@ -7,12 +7,14 @@ import os
 import subprocess
 import sys
 import tempfile
+import threading
 import time
+import weakref
 
 import torch
 import transformers.models.qwen2.modeling_qwen2 as qwen
 
-FROZEN_SHA = 'c01dcacb83f8eb9962c590c1a84ac8ff8a5309b3c11a8df4aedd88f62e6b82ec'
+FROZEN_SHA = 'bf99db331cf8f828651d0d19479c057affdf66b85edc4df125938470513eb6ae'
 
 
 def sha(path):
@@ -22,6 +24,10 @@ def sha(path):
 def construct(model_id, mode, here):
     if os.environ.get('FUSED_LOGITS', '1') not in ('0', '1'):
         raise ValueError('FUSED_LOGITS must be 0 or 1')
+    if os.environ.get('FUSED_ROPE_KV', '1') not in ('0', '1'):
+        raise ValueError('FUSED_ROPE_KV must be 0 or 1')
+    if os.environ.get('FUSED_CROSS_NORM', '1') not in ('0', '1'):
+        raise ValueError('FUSED_CROSS_NORM must be 0 or 1')
     if int(os.environ.get('REPLAY_CHUNK', '1')) != 1:
         raise ValueError('Strict candidate requires REPLAY_CHUNK=1')
     if mode not in ('rope', 'combined'):
@@ -152,6 +158,14 @@ def construct(model_id, mode, here):
                                              'command': command}, ensure_ascii=False), flush=True)
 
     def patched_rmsnorm(self, hidden_states):
+        tls = getattr(self, '_cross_norm_tls', None)
+        if tls is not None:
+            pending = getattr(tls, 'pending', None)
+            if pending is not None:
+                tls.pending = None
+                ref, norm_out = pending
+                if ref() is hidden_states and norm_out.shape == hidden_states.shape:
+                    return norm_out
         return operator.forward_rmsnorm(self, hidden_states)
 
     def patched_mlp(self, x):
@@ -247,16 +261,27 @@ def construct(model_id, mode, here):
         qkv_dispatches += 1  # Python dispatches during eager calls and graph capture, not graph replay.
         bsz, q_len, _ = hidden_states.size()
         qkv = torch.nn.functional.linear(hidden_states, packed_w, getattr(self, '_packed_qkv_bias', None))
-        query_states = qkv[..., :1536].view(bsz, q_len, self.num_heads, self.head_dim).transpose(1, 2)
-        key_states = qkv[..., 1536:1792].view(bsz, q_len, self.num_key_value_heads, self.head_dim).transpose(1, 2)
-        value_states = qkv[..., 1792:2048].view(bsz, q_len, self.num_key_value_heads, self.head_dim).transpose(1, 2)
         cos, sin = position_embeddings
-        query_states, key_states = qwen.apply_rotary_pos_emb(query_states, key_states, cos, sin)
-        if past_key_value is not None:
-            cache_kwargs = {'sin': sin, 'cos': cos, 'cache_position': cache_position}
-            key_states, value_states = past_key_value.update(key_states, value_states, self.layer_idx, cache_kwargs)
-        key_states = qwen.repeat_kv(key_states, self.num_key_value_groups)
-        value_states = qwen.repeat_kv(value_states, self.num_key_value_groups)
+        used_fused_rope_kv = False
+        if (os.environ.get('FUSED_ROPE_KV', '1') == '1'
+                and bsz == 1 and q_len == 1
+                and past_key_value is not None
+                and hasattr(past_key_value, 'update_from_qkv')):
+            query_states = torch.empty((1, 12, 1, 128), dtype=torch.float16, device=hidden_states.device)
+            kv_pair = past_key_value.update_from_qkv(qkv, cos, sin, query_states, self.layer_idx)
+            if kv_pair is not None:
+                key_states, value_states = kv_pair
+                used_fused_rope_kv = True
+        if not used_fused_rope_kv:
+            query_states = qkv[..., :1536].view(bsz, q_len, self.num_heads, self.head_dim).transpose(1, 2)
+            key_states = qkv[..., 1536:1792].view(bsz, q_len, self.num_key_value_heads, self.head_dim).transpose(1, 2)
+            value_states = qkv[..., 1792:2048].view(bsz, q_len, self.num_key_value_heads, self.head_dim).transpose(1, 2)
+            query_states, key_states = qwen.apply_rotary_pos_emb(query_states, key_states, cos, sin)
+            if past_key_value is not None:
+                cache_kwargs = {'sin': sin, 'cos': cos, 'cache_position': cache_position}
+                key_states, value_states = past_key_value.update(key_states, value_states, self.layer_idx, cache_kwargs)
+            key_states = qwen.repeat_kv(key_states, self.num_key_value_groups)
+            value_states = qwen.repeat_kv(value_states, self.num_key_value_groups)
         causal_mask = attention_mask
         if attention_mask is not None:
             causal_mask = causal_mask[:, :, :, :key_states.shape[-2]]
@@ -305,7 +330,25 @@ def construct(model_id, mode, here):
 
         # Fully Connected
         hidden_states = self.mlp(hidden_states)
-        hidden_states = residual + hidden_states
+        next_norm = getattr(self, '_next_layernorm', None)
+        if (next_norm is not None
+                and os.environ.get('FUSED_CROSS_NORM', '1') == '1'
+                and torch.version.hip
+                and hidden_states.device.type == 'cuda'
+                and hidden_states.dtype == torch.float16
+                and residual.dtype == torch.float16
+                and hidden_states.shape == residual.shape
+                and hidden_states.shape[-1] == 1536
+                and hidden_states.is_contiguous()
+                and residual.is_contiguous()
+                and not hidden_states.requires_grad
+                and not residual.requires_grad):
+            hidden_states, norm_out = operator.forward_add_rmsnorm(next_norm, residual, hidden_states)
+            tls = getattr(next_norm, '_cross_norm_tls', None)
+            if tls is not None:
+                tls.pending = (weakref.ref(hidden_states), norm_out)
+        else:
+            hidden_states = residual + hidden_states
 
         outputs = (hidden_states,)
         if output_attentions:
@@ -406,6 +449,12 @@ def construct(model_id, mode, here):
                         attn.q_proj.bias = torch.nn.Parameter(packed_b.narrow(0, 0, 1536), requires_grad=False)
                         attn.k_proj.bias = torch.nn.Parameter(packed_b.narrow(0, 1536, 256), requires_grad=False)
                         attn.v_proj.bias = torch.nn.Parameter(packed_b.narrow(0, 1792, 256), requires_grad=False)
+        # 3. Cross-layer Post-MLP Add + Next RMSNorm wiring
+        layers = list(model.model.layers)
+        for idx, layer in enumerate(layers):
+            layer._next_layernorm = layers[idx + 1].input_layernorm if idx + 1 < len(layers) else model.model.norm
+            layer.input_layernorm._cross_norm_tls = threading.local()
+        model.model.norm._cross_norm_tls = threading.local()
         import gc
         gc.collect()
         if torch.cuda.is_available():
@@ -460,6 +509,13 @@ def construct(model_id, mode, here):
     original_close = runner.close
 
     def close():
+        for layer in runner.model.model.layers:
+            tls = getattr(layer.input_layernorm, '_cross_norm_tls', None)
+            if tls is not None:
+                tls.pending = None
+        norm_tls = getattr(runner.model.model.norm, '_cross_norm_tls', None)
+        if norm_tls is not None:
+            norm_tls.pending = None
         original_close()
         for controller in controllers:
             controller.close_restore()

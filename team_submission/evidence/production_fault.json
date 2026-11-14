@@ -1,30 +1,28 @@
 {
   "status": "SCREEN_PASS",
-  "kind": "production_source_fault_binding_probe",
+  "kind": "exact_fusion_fault_and_step_probe",
   "notes": [
-    "The same first token, position and valid KV prefix are restored/reused before every measured replay.",
-    "Fault/source binding run only; one replay per timing sample is NOT performance evidence.",
-    "Fixed-step timing includes the two identical restore operations, excludes Host D2H and EOS scheduling.",
-    "Warm repeated-input micro-screen, not TTFT/TPOT, multi-token generation, batch throughput, or an official score.",
-    "Standalone unit reduction gate must pass separately. This script does not replace A/B/C whole-model gates."
+    "Control sets FUSED_LOGITS=1, FUSED_ROPE_KV=0, FUSED_CROSS_NORM=0; candidate sets all to 1.",
+    "Assert check verifies device step_results[width] matches pinned host_step_result via in-graph D2H copy.",
+    "Non-finite probe checks both ExactPrefixGraph and PrefillGraphBank across prefill/first_decode/third_decode."
   ],
-  "script_sha256": "7a941bacd7203180c3afb8ce5a7f15cb8c563fe164796179435d91cd2ace80af",
+  "script_sha256": "4fbd92508e0eb9d6980c4103e148939a88cc2dd3676d1cb9d012bae7e6f1ce97",
   "model_path": "/public/home/xdzs2026_b0113/models/Qwen2.5-1.5B-Instruct-989aa798",
   "sources": {
-    "candidate_support.py": "6cb42760249222ea7c5d1fa5ef4ca6a665433be51291f581827b7a04486a152b",
+    "candidate_support.py": "96a454de6cd43615b600b3f2ae8b56f1d08b4c7b51e8c735d11fbf188cc07669",
     "kernels/build.sh": "8f3553b2ac2363dc1f866f990027f5b824e695d76e4ca0648e1c96e1cca1dcde",
     "kernels/build_mlp.sh": "6f97077323a1912561c8a2c451a002c28e37072eb0e7fddafc3295d308775390",
-    "kernels/rope_exact.hip": "60ef6e2e38513a10f0f8c36507e88ba9a351a68d5fbd24c855d7d3b4c1d7f8fa",
+    "kernels/rope_exact.hip": "74d56830512517f66cab4891a0c5bdcfe26e2f8a6261a0f9a7c5e6789d0b9f77",
     "logits_reduce.hip": "11be3e992b1d05ef5e47e2645d37b69b06d33edce66627f92c3600189e66f814",
     "mlp_gemv.build.json": "7230b36fa50c8a05536f3be7caeba88b5ad09713126d2197a2d2850ef517744a",
     "mlp_gemv.so": "c53ede5f397d17d3e8520486d5aa670f06205b926f5c98c34b36aa8643b4cd13",
     "mlp_gemv_probe.hip": "6a4e633186282a6f9c7658ebea5dfeeeddcea57129d919a82baaa935a5367403",
-    "native_027.py": "c01dcacb83f8eb9962c590c1a84ac8ff8a5309b3c11a8df4aedd88f62e6b82ec",
-    "rope_exact.build.json": "5683acea01494df6fb08cb45a1181ba62da38123cb0177db4e6f2540073fc820",
-    "rope_exact.hip": "60ef6e2e38513a10f0f8c36507e88ba9a351a68d5fbd24c855d7d3b4c1d7f8fa",
-    "rope_exact.py": "2697e22ac987a8556beed005fa090dee724707b9acbe4abd00bfa6bbc63a7536",
-    "rope_exact.so": "6e363b11c8110574eea0a2cfe5e9c9eb05d0d14723eea2173c13b366e8cf43ff",
-    "source-manifest.json": "a47225291ae9c5f326e4c283e15482ff5a8dc542809ca0b268a6e297ea5872a1",
+    "native_027.py": "bf99db331cf8f828651d0d19479c057affdf66b85edc4df125938470513eb6ae",
+    "rope_exact.build.json": "003ceaddd44ce0df2eeab264d898d74ce9c35d3638c79fa2eac57701a43d1a2f",
+    "rope_exact.hip": "74d56830512517f66cab4891a0c5bdcfe26e2f8a6261a0f9a7c5e6789d0b9f77",
+    "rope_exact.py": "94205caaf40f54ab93f6fe11eaa2520f7bfcfb40ff256bf3a00d443e67ddc7f2",
+    "rope_exact.so": "42d720225ab49285c17a3a6274fa99e127bd003f66cc584dfaa93fb85bb771f1",
+    "source-manifest.json": "736672306120755c263165cec9ffce31e41f70b21cb62297a71c93351beb4563",
     "submission.py": "6921871189594600b66753d8d6c0704c182ff5c50c9374b191254cb8ff305a00"
   },
   "model_weights_sha256": {
@@ -33,13 +31,13 @@
   "torch": "2.4.1",
   "hip": "6.1.25065",
   "arch": "gfx936:sramecc+:xnack-",
-  "replays_per_sample": 1,
+  "replays_per_sample": 20,
   "captures": {
     "control": {
       "capacity": 64,
       "captured_shapes": 1,
       "past_length": 8,
-      "reducer_dispatch_delta": 0
+      "reducer_dispatch_delta": 9
     },
     "candidate": {
       "capacity": 64,
@@ -52,9 +50,10 @@
     {
       "turn": 0,
       "label": "control",
-      "ms_per_step": 7.543513774871826,
+      "ms_per_step": 7.629637145996094,
       "comparison_after_sample": {
         "token_equal": true,
+        "host_step_result_equal": true,
         "finite_equal_and_true": true,
         "position_equal": true,
         "position_after": 9,
@@ -64,9 +63,10 @@
     {
       "turn": 1,
       "label": "candidate",
-      "ms_per_step": 7.3843159675598145,
+      "ms_per_step": 7.2008209228515625,
       "comparison_after_sample": {
         "token_equal": true,
+        "host_step_result_equal": true,
         "finite_equal_and_true": true,
         "position_equal": true,
         "position_after": 9,
@@ -76,9 +76,10 @@
     {
       "turn": 2,
       "label": "candidate",
-      "ms_per_step": 7.382874011993408,
+      "ms_per_step": 7.211093139648438,
       "comparison_after_sample": {
         "token_equal": true,
+        "host_step_result_equal": true,
         "finite_equal_and_true": true,
         "position_equal": true,
         "position_after": 9,
@@ -88,9 +89,10 @@
     {
       "turn": 3,
       "label": "control",
-      "ms_per_step": 7.440155982971191,
+      "ms_per_step": 7.615589141845703,
       "comparison_after_sample": {
         "token_equal": true,
+        "host_step_result_equal": true,
         "finite_equal_and_true": true,
         "position_equal": true,
         "position_after": 9,
@@ -100,9 +102,10 @@
     {
       "turn": 4,
       "label": "candidate",
-      "ms_per_step": 7.389433860778809,
+      "ms_per_step": 7.192700958251953,
       "comparison_after_sample": {
         "token_equal": true,
+        "host_step_result_equal": true,
         "finite_equal_and_true": true,
         "position_equal": true,
         "position_after": 9,
@@ -112,9 +115,10 @@
     {
       "turn": 5,
       "label": "control",
-      "ms_per_step": 7.487195014953613,
+      "ms_per_step": 7.608660888671875,
       "comparison_after_sample": {
         "token_equal": true,
+        "host_step_result_equal": true,
         "finite_equal_and_true": true,
         "position_equal": true,
         "position_after": 9,
@@ -124,9 +128,10 @@
     {
       "turn": 6,
       "label": "control",
-      "ms_per_step": 7.507195949554443,
+      "ms_per_step": 7.618348693847656,
       "comparison_after_sample": {
         "token_equal": true,
+        "host_step_result_equal": true,
         "finite_equal_and_true": true,
         "position_equal": true,
         "position_after": 9,
@@ -136,9 +141,10 @@
     {
       "turn": 7,
       "label": "candidate",
-      "ms_per_step": 7.372156143188477,
+      "ms_per_step": 7.198996734619141,
       "comparison_after_sample": {
         "token_equal": true,
+        "host_step_result_equal": true,
         "finite_equal_and_true": true,
         "position_equal": true,
         "position_after": 9,
@@ -159,19 +165,19 @@
       "-fno-fast-math",
       "-ffp-contract=off",
       "--offload-arch=gfx936:sramecc+:xnack-",
-      "/public/home/xdzs2026_b0113/20261114-blueprint/logits_production/submission/logits_reduce.hip",
+      "/public/home/xdzs2026_b0113/20261114-exact-fusion/candidate/submission/logits_reduce.hip",
       "-o",
-      "/tmp/qwen_logits_reduce_kvgp9lj1/logits_reduce.so"
+      "/tmp/qwen_logits_reduce_xd1yuayd/logits_reduce.so"
     ]
   },
   "input": {
     "self_prompt_index": 0,
     "self_prompt_utf8_sha256": "31780c1ca9b54ecb8230b269025233e2daaa4549623f436cfd503535a3f38c44",
-    "prefix_width": 8,
-    "synthetic_prefix_construction": "first up to8 tokens of self-authored prompt"
+    "prefix_width": 8
   },
   "step_comparison": {
     "token_equal": true,
+    "host_step_result_equal": true,
     "finite_equal_and_true": true,
     "position_equal": true,
     "position_after": 9,
@@ -190,12 +196,10 @@
   "fixed_step_result": {
     "status": "PASS",
     "median_ms": {
-      "control": 7.497195482254028,
-      "candidate": 7.383594989776611
+      "control": 7.6169689178466795,
+      "candidate": 7.199908828735351
     },
-    "relative_change": -0.015152398352998975,
-    "promising_for_full_model_gate": true,
-    "recommendation": "Consider full gate; this is only a fixed-step screen."
+    "relative_change": -0.05475407522461462
   },
   "nonfinite_probe": {
     "status": "PASS",
@@ -250,15 +254,69 @@
         "stopped_before_next_forward": true
       }
     ],
+    "prefill_bank_tests": [
+      {
+        "kind": "NaN",
+        "location": "prefill",
+        "target_forward": 1,
+        "observed_forwards": 1,
+        "raised_FloatingPointError": true,
+        "stopped_before_next_forward": true
+      },
+      {
+        "kind": "NaN",
+        "location": "first_decode",
+        "target_forward": 2,
+        "observed_forwards": 2,
+        "raised_FloatingPointError": true,
+        "stopped_before_next_forward": true
+      },
+      {
+        "kind": "NaN",
+        "location": "third_decode",
+        "target_forward": 4,
+        "observed_forwards": 4,
+        "raised_FloatingPointError": true,
+        "stopped_before_next_forward": true
+      },
+      {
+        "kind": "Inf",
+        "location": "prefill",
+        "target_forward": 1,
+        "observed_forwards": 1,
+        "raised_FloatingPointError": true,
+        "stopped_before_next_forward": true
+      },
+      {
+        "kind": "Inf",
+        "location": "first_decode",
+        "target_forward": 2,
+        "observed_forwards": 2,
+        "raised_FloatingPointError": true,
+        "stopped_before_next_forward": true
+      },
+      {
+        "kind": "Inf",
+        "location": "third_decode",
+        "target_forward": 4,
+        "observed_forwards": 4,
+        "raised_FloatingPointError": true,
+        "stopped_before_next_forward": true
+      }
+    ],
     "notes": [
-      "Test-only lm_head hook. Small cap16 graph and eager prefill.",
-      "Counter measures model lm_head forwards, not lower-level kernels.",
-      "No weight edits; no encoded input or generated token list persisted."
+      "Test-only lm_head hook across ExactPrefixGraph (cap=16) and PrefillGraphBank (cap=192, max_width=8).",
+      "Validates NaN/Inf injection at prefill, first_decode, and third_decode."
     ],
     "capture_dispatches": 60,
+    "self_prompt_index": 0,
     "normal": {
-      "self_prompt_index": 0,
-      "prefix_width": 3,
+      "generated_count": 5,
+      "output_sha256": "65e975d1042d4cf70df2b09bed323488b60bb8cd1021f0879c96f055245dfa12",
+      "observed_forwards": 5
+    },
+    "prefill_bank_capture_dispatches": 32,
+    "prefill_bank_normal": {
       "generated_count": 5,
       "output_sha256": "65e975d1042d4cf70df2b09bed323488b60bb8cd1021f0879c96f055245dfa12",
       "observed_forwards": 5

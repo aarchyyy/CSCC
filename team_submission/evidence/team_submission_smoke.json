@@ -3,28 +3,75 @@
   "status": "PASS",
   "formal": true,
   "quick": false,
-  "validation_scope": "official helper functions, practice0.98; not formal acceptance",
-  "submission": "/public/home/xdzs2026_b0113/20261114-blueprint/logits_production/submission",
+  "baseline_prefill_execution": {
+    "implementation": "hf_sdpa_math_chunked_prefill_v2",
+    "prefill_chunk_size": 1024,
+    "cache_type": "DynamicCache",
+    "num_logits_to_keep": 1,
+    "attention_backend": "sdpa_math",
+    "logits_validation": "every_forward_finite"
+  },
+  "submission": "/public/home/xdzs2026_b0113/20261114-exact-fusion/team_submission_verify/submission",
   "model": "/public/home/xdzs2026_b0113/models/Qwen2.5-1.5B-Instruct-989aa798",
-  "flags": {
-    "PREFIX_GRAPH": "1",
-    "PREFIX_PREFILL_GRAPH": "1",
-    "PREFIX_GRAPH_LANES": "4",
-    "PREFIX_GRAPH_CAPACITY": "300",
-    "PREFIX_CLEAR_KV": "0",
-    "TOKEN_SEMANTICS": "standard",
-    "REPLAY_CHUNK": "1",
-    "QUANTIZATION": "none",
-    "FUSED_QKV": "1",
-    "FAST_SDPA": "0",
-    "PREFILL_CHUNK_SIZE": "1024",
-    "PREFILL_QKV": "0",
-    "PREFILL_MLP": "0",
-    "DOWN_GEMV": "0",
-    "O_GEMV": "0",
-    "HF_HUB_OFFLINE": "1",
-    "TRANSFORMERS_OFFLINE": "1",
-    "FUSED_LOGITS": "<unset; production default1>"
+  "fingerprint": {
+    "model": {
+      "model_id": "Qwen/Qwen2.5-1.5B-Instruct",
+      "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+      "revision_source": "本地原始下载缓存元数据；各文件metadata记录一致，使用时另对全部文件做SHA256核验",
+      "files_sha256": {
+        "config.json": "98d2ff8cc47488d08a2b0b3acf4eb99ef210779b42bd48605f6b8e36acdbf670",
+        "generation_config.json": "e558847a8b4402616f1273797b015104dc266fe4b520056fca88823ba8f8ebe6",
+        "tokenizer_config.json": "5b5d4f65d0acd3b2d56a35b56d374a36cbc1c8fa5cf3b3febbbfabf22f359583",
+        "tokenizer.json": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+        "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910",
+        "merges.txt": "599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3",
+        "model.safetensors": "dd924a11b4c220f385b51ffa522daea7c9f3d850e31b162bb5661df483c6d3ee"
+      }
+    },
+    "device": {
+      "name": "BW",
+      "gfx_arch": "gfx936:sramecc+:xnack-",
+      "total_memory_bytes": 68702699520
+    },
+    "software": {
+      "python": "3.10.16",
+      "os": "Linux-5.10.134-17.1.3.sga8.x86_64-x86_64-with-glibc2.35",
+      "torch": "2.4.1",
+      "hip": "6.1.25065",
+      "packages": {
+        "transformers": "4.46.3",
+        "vllm": "0.6.2+das.opt3.dtk2504",
+        "flash-attn": "2.6.1+das.opt4.dtk2504",
+        "tokenizers": "0.20.3"
+      },
+      "hipcc": "dcc version: 24.10.0-0\nclang version 15.0.0\nTarget: x86_64-unknown-linux-gnu\nThread model: posix\nInstalledDir: /opt/dtk-25.04/llvm/bin",
+      "dtk_root": "/opt/dtk",
+      "dtk_version_files": {
+        "/opt/dtk/.info/version-dev": "25.04"
+      },
+      "hy_smi": "Version 1.24.0 (Mar 23 2026 12:58:40 f983f5e26ce8d43542a5c35c53779d81a4856922)"
+    }
+  },
+  "environment_differences": {
+    "A": [],
+    "C": []
+  },
+  "policy": {
+    "schema_version": 1,
+    "a_rule": "exact",
+    "c_rule": "position_rate",
+    "min_position_match_rate": 0.98,
+    "note": "仅供学生练习，98%为本地暂定练习阈值；不得修改A集严格一致要求。正式阈值以组委会后续公布为准。"
+  },
+  "policy_sha256": "938c72c6715b2c3b11ea659b1cf291d9b9d77a22c157d0b95b630ce30a9c658f",
+  "reference_files_sha256": {
+    "A": "e1069f45a3c36795341241736fdb6260d794bc55a3f4ea1c26d3f5e5d788ec89",
+    "C": "56ca81d3a493b7c5a81abab57bb5e6946fda4a1fa9d9d1ab1753a3821d016351"
+  },
+  "input_counts": {
+    "A": 10,
+    "B": 10,
+    "C": 4
   },
   "runs": [
     {
@@ -301,10 +348,10 @@
         }
       },
       "performance": {
-        "ttft_ms": 11.4523037802428,
-        "tpot_ms": 7.773315861054203,
-        "prefill_tokens_per_sec": 916.8460950288719,
-        "decode_tokens_per_sec": 179.1533950204851,
+        "ttft_ms": 11.240642238408327,
+        "tpot_ms": 7.454869440921089,
+        "prefill_tokens_per_sec": 934.1103272660333,
+        "decode_tokens_per_sec": 242.30460953042217,
         "batch_size": 10,
         "sequential_samples": 10,
         "throughput_definition": "输出token总数/含prefill的批处理总墙钟时间",
@@ -586,14 +633,14 @@
         }
       },
       "performance": {
-        "ttft_ms": 11.515186820179224,
-        "tpot_ms": 7.817804471900065,
-        "prefill_tokens_per_sec": 911.8393095976342,
-        "decode_tokens_per_sec": 197.0511252166642,
+        "ttft_ms": 11.186712048947811,
+        "tpot_ms": 7.423404419758156,
+        "prefill_tokens_per_sec": 938.6135938832535,
+        "decode_tokens_per_sec": 242.54498667230143,
         "batch_size": 10,
         "sequential_samples": 10,
         "throughput_definition": "输出token总数/含prefill的批处理总墙钟时间",
-        "c_process_peak_allocated_mb": 5797.77880859375
+        "c_process_peak_allocated_mb": 5798.77880859375
       },
       "kv_cache_oom": false
     },
@@ -871,325 +918,24 @@
         }
       },
       "performance": {
-        "ttft_ms": 11.272429348900914,
-        "tpot_ms": 7.733925712459228,
-        "prefill_tokens_per_sec": 931.4762306337961,
-        "decode_tokens_per_sec": 178.60882419533206,
+        "ttft_ms": 11.319478275254369,
+        "tpot_ms": 7.467699903520007,
+        "prefill_tokens_per_sec": 927.6045895996957,
+        "decode_tokens_per_sec": 242.94262850331316,
         "batch_size": 10,
         "sequential_samples": 10,
         "throughput_definition": "输出token总数/含prefill的批处理总墙钟时间",
-        "c_process_peak_allocated_mb": 5798.77685546875
+        "c_process_peak_allocated_mb": 5797.77880859375
       },
       "kv_cache_oom": false
     }
   ],
   "performance_median": {
-    "ttft_ms": 11.4523037802428,
-    "tpot_ms": 7.773315861054203,
-    "prefill_tokens_per_sec": 916.8460950288719,
-    "decode_tokens_per_sec": 179.1533950204851,
+    "ttft_ms": 11.240642238408327,
+    "tpot_ms": 7.454869440921089,
+    "prefill_tokens_per_sec": 934.1103272660333,
+    "decode_tokens_per_sec": 242.54498667230143,
     "c_process_peak_allocated_mb": 5797.77880859375
   },
-  "memory_note": "Candidate-only process PyTorch peak allocated before control pool construction; includes weights/activations and excludes some runtime allocations.",
-  "binding": {
-    "script_sha256": "f7bd5561860b8ebadd85223a9b010a61f4441dc5004872cc6499167ae76c92c0",
-    "sources": {
-      "candidate": {
-        "candidate_support.py": "6cb42760249222ea7c5d1fa5ef4ca6a665433be51291f581827b7a04486a152b",
-        "kernels/build.sh": "8f3553b2ac2363dc1f866f990027f5b824e695d76e4ca0648e1c96e1cca1dcde",
-        "kernels/build_mlp.sh": "6f97077323a1912561c8a2c451a002c28e37072eb0e7fddafc3295d308775390",
-        "kernels/rope_exact.hip": "60ef6e2e38513a10f0f8c36507e88ba9a351a68d5fbd24c855d7d3b4c1d7f8fa",
-        "logits_reduce.hip": "11be3e992b1d05ef5e47e2645d37b69b06d33edce66627f92c3600189e66f814",
-        "mlp_gemv.build.json": "7230b36fa50c8a05536f3be7caeba88b5ad09713126d2197a2d2850ef517744a",
-        "mlp_gemv.so": "c53ede5f397d17d3e8520486d5aa670f06205b926f5c98c34b36aa8643b4cd13",
-        "mlp_gemv_probe.hip": "6a4e633186282a6f9c7658ebea5dfeeeddcea57129d919a82baaa935a5367403",
-        "native_027.py": "c01dcacb83f8eb9962c590c1a84ac8ff8a5309b3c11a8df4aedd88f62e6b82ec",
-        "rope_exact.build.json": "5683acea01494df6fb08cb45a1181ba62da38123cb0177db4e6f2540073fc820",
-        "rope_exact.hip": "60ef6e2e38513a10f0f8c36507e88ba9a351a68d5fbd24c855d7d3b4c1d7f8fa",
-        "rope_exact.py": "2697e22ac987a8556beed005fa090dee724707b9acbe4abd00bfa6bbc63a7536",
-        "rope_exact.so": "6e363b11c8110574eea0a2cfe5e9c9eb05d0d14723eea2173c13b366e8cf43ff",
-        "source-manifest.json": "a47225291ae9c5f326e4c283e15482ff5a8dc542809ca0b268a6e297ea5872a1",
-        "submission.py": "6921871189594600b66753d8d6c0704c182ff5c50c9374b191254cb8ff305a00"
-      },
-      "control": {
-        "candidate_support.py": "dab7ff3d0c2fc2b24be48a1ab582b872df4606f7bb964231d0afc994ec6a2ee9",
-        "kernels/build.sh": "8f3553b2ac2363dc1f866f990027f5b824e695d76e4ca0648e1c96e1cca1dcde",
-        "kernels/build_mlp.sh": "6f97077323a1912561c8a2c451a002c28e37072eb0e7fddafc3295d308775390",
-        "kernels/rope_exact.hip": "60ef6e2e38513a10f0f8c36507e88ba9a351a68d5fbd24c855d7d3b4c1d7f8fa",
-        "mlp_gemv.build.json": "7230b36fa50c8a05536f3be7caeba88b5ad09713126d2197a2d2850ef517744a",
-        "mlp_gemv.so": "c53ede5f397d17d3e8520486d5aa670f06205b926f5c98c34b36aa8643b4cd13",
-        "mlp_gemv_probe.hip": "6a4e633186282a6f9c7658ebea5dfeeeddcea57129d919a82baaa935a5367403",
-        "native_027.py": "f3ab09f7d533435f601ab04b0b4f8435d2a8ada92e5eb58378d3660bc08303b1",
-        "rope_exact.build.json": "5683acea01494df6fb08cb45a1181ba62da38123cb0177db4e6f2540073fc820",
-        "rope_exact.hip": "60ef6e2e38513a10f0f8c36507e88ba9a351a68d5fbd24c855d7d3b4c1d7f8fa",
-        "rope_exact.py": "2697e22ac987a8556beed005fa090dee724707b9acbe4abd00bfa6bbc63a7536",
-        "rope_exact.so": "6e363b11c8110574eea0a2cfe5e9c9eb05d0d14723eea2173c13b366e8cf43ff",
-        "source-manifest.json": "25285e6deeb80a3c662e651e05f3ecad264ef2e4511cce649fe6ca481eac8687",
-        "submission.py": "6921871189594600b66753d8d6c0704c182ff5c50c9374b191254cb8ff305a00"
-      }
-    },
-    "official_sources": {
-      "eval/evaluate.py": "89b505a233ccafa4a956fcb43afce8edbd77c486a202c6f7a986cf4bdbd9719a",
-      "eval/metrics.py": "a9fb0ed61571d8fdf21ed8d182629ab51dd75779f5a7276b4cbbb4eebffe784d",
-      "contest.py": "c1f6a394a9bbd19579746361b78f6a3495d7bdec554fea670dc6dec35df579c2",
-      "config/practice_policy.json": "938c72c6715b2c3b11ea659b1cf291d9b9d77a22c157d0b95b630ce30a9c658f",
-      "config/evaluation_policy.json": "913b2eeceeedc57054984d3be9ca785dea31ce186a8d671f49a288c301a35bab",
-      "data/dataset_A_correctness.jsonl": "462a47891418dc9aa03e7248c05ef32ba99b7502599e9dceeb7c5f44ce923a80",
-      "data/dataset_B_throughput.jsonl": "c84238385a39605c7085b241b44fe76e26c3fec4dd64e2e885fb0006c5f17b86",
-      "data/dataset_C_longcontext.jsonl": "f8e36dab377fddbfc5dc2ab039e8c66b74dc4cb0f40e1f54c44bc3b5a5a07e05",
-      "data/dataset_A_reference.json": "e1069f45a3c36795341241736fdb6260d794bc55a3f4ea1c26d3f5e5d788ec89",
-      "data/dataset_C_reference.json": "56ca81d3a493b7c5a81abab57bb5e6946fda4a1fa9d9d1ab1753a3821d016351"
-    },
-    "arch": "gfx936:sramecc+:xnack-",
-    "torch": "2.4.1",
-    "hip": "6.1.25065",
-    "sources_after_full3": {
-      "candidate_support.py": "6cb42760249222ea7c5d1fa5ef4ca6a665433be51291f581827b7a04486a152b",
-      "kernels/build.sh": "8f3553b2ac2363dc1f866f990027f5b824e695d76e4ca0648e1c96e1cca1dcde",
-      "kernels/build_mlp.sh": "6f97077323a1912561c8a2c451a002c28e37072eb0e7fddafc3295d308775390",
-      "kernels/rope_exact.hip": "60ef6e2e38513a10f0f8c36507e88ba9a351a68d5fbd24c855d7d3b4c1d7f8fa",
-      "logits_reduce.hip": "11be3e992b1d05ef5e47e2645d37b69b06d33edce66627f92c3600189e66f814",
-      "mlp_gemv.build.json": "7230b36fa50c8a05536f3be7caeba88b5ad09713126d2197a2d2850ef517744a",
-      "mlp_gemv.so": "c53ede5f397d17d3e8520486d5aa670f06205b926f5c98c34b36aa8643b4cd13",
-      "mlp_gemv_probe.hip": "6a4e633186282a6f9c7658ebea5dfeeeddcea57129d919a82baaa935a5367403",
-      "native_027.py": "c01dcacb83f8eb9962c590c1a84ac8ff8a5309b3c11a8df4aedd88f62e6b82ec",
-      "rope_exact.build.json": "5683acea01494df6fb08cb45a1181ba62da38123cb0177db4e6f2540073fc820",
-      "rope_exact.hip": "60ef6e2e38513a10f0f8c36507e88ba9a351a68d5fbd24c855d7d3b4c1d7f8fa",
-      "rope_exact.py": "2697e22ac987a8556beed005fa090dee724707b9acbe4abd00bfa6bbc63a7536",
-      "rope_exact.so": "6e363b11c8110574eea0a2cfe5e9c9eb05d0d14723eea2173c13b366e8cf43ff",
-      "source-manifest.json": "a47225291ae9c5f326e4c283e15482ff5a8dc542809ca0b268a6e297ea5872a1",
-      "submission.py": "6921871189594600b66753d8d6c0704c182ff5c50c9374b191254cb8ff305a00"
-    }
-  },
-  "fingerprint": {
-    "model": {
-      "model_id": "Qwen/Qwen2.5-1.5B-Instruct",
-      "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
-      "revision_source": "本地原始下载缓存元数据；各文件metadata记录一致，使用时另对全部文件做SHA256核验",
-      "files_sha256": {
-        "config.json": "98d2ff8cc47488d08a2b0b3acf4eb99ef210779b42bd48605f6b8e36acdbf670",
-        "generation_config.json": "e558847a8b4402616f1273797b015104dc266fe4b520056fca88823ba8f8ebe6",
-        "tokenizer_config.json": "5b5d4f65d0acd3b2d56a35b56d374a36cbc1c8fa5cf3b3febbbfabf22f359583",
-        "tokenizer.json": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
-        "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910",
-        "merges.txt": "599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3",
-        "model.safetensors": "dd924a11b4c220f385b51ffa522daea7c9f3d850e31b162bb5661df483c6d3ee"
-      }
-    },
-    "device": {
-      "name": "BW",
-      "gfx_arch": "gfx936:sramecc+:xnack-",
-      "total_memory_bytes": 68702699520
-    },
-    "software": {
-      "python": "3.10.16",
-      "os": "Linux-5.10.134-17.1.3.sga8.x86_64-x86_64-with-glibc2.35",
-      "torch": "2.4.1",
-      "hip": "6.1.25065",
-      "packages": {
-        "transformers": "4.46.3",
-        "vllm": "0.6.2+das.opt3.dtk2504",
-        "flash-attn": "2.6.1+das.opt4.dtk2504",
-        "tokenizers": "0.20.3"
-      },
-      "hipcc": "dcc version: 24.10.0-0\nclang version 15.0.0\nTarget: x86_64-unknown-linux-gnu\nThread model: posix\nInstalledDir: /opt/dtk-25.04/llvm/bin",
-      "dtk_root": "/opt/dtk",
-      "dtk_version_files": {
-        "/opt/dtk/.info/version-dev": "25.04"
-      },
-      "hy_smi": "Version 1.24.0 (Mar 23 2026 12:58:40 f983f5e26ce8d43542a5c35c53779d81a4856922)"
-    }
-  },
-  "environment_differences": {
-    "A": [],
-    "C": []
-  },
-  "baseline_prefill_execution": {
-    "implementation": "hf_sdpa_math_chunked_prefill_v2",
-    "prefill_chunk_size": 1024,
-    "cache_type": "DynamicCache",
-    "num_logits_to_keep": 1,
-    "attention_backend": "sdpa_math",
-    "logits_validation": "every_forward_finite"
-  },
-  "policy": {
-    "schema_version": 1,
-    "a_rule": "exact",
-    "c_rule": "position_rate",
-    "min_position_match_rate": 0.98,
-    "note": "仅供学生练习，98%为本地暂定练习阈值；不得修改A集严格一致要求。正式阈值以组委会后续公布为准。"
-  },
-  "policy_sha256": "938c72c6715b2c3b11ea659b1cf291d9b9d77a22c157d0b95b630ce30a9c658f",
-  "reference_files_sha256": {
-    "A": "e1069f45a3c36795341241736fdb6260d794bc55a3f4ea1c26d3f5e5d788ec89",
-    "C": "56ca81d3a493b7c5a81abab57bb5e6946fda4a1fa9d9d1ab1753a3821d016351"
-  },
-  "input_counts": {
-    "A": 10,
-    "B": 10,
-    "C": 4
-  },
-  "actual_build": {
-    "reducer": {
-      "source_sha256": "11be3e992b1d05ef5e47e2645d37b69b06d33edce66627f92c3600189e66f814",
-      "library_sha256": "ad64d449c6803fb9dffb3b2a84a5fda45bc2be9dde7d208664e5521b7386655c",
-      "arch": "gfx936:sramecc+:xnack-",
-      "command": [
-        "/opt/dtk/bin/hipcc",
-        "-O3",
-        "-std=c++17",
-        "-shared",
-        "-fPIC",
-        "-fno-fast-math",
-        "-ffp-contract=off",
-        "--offload-arch=gfx936:sramecc+:xnack-",
-        "/public/home/xdzs2026_b0113/20261114-blueprint/logits_production/submission/logits_reduce.hip",
-        "-o",
-        "/tmp/qwen_logits_reduce_kg_a3aw0/logits_reduce.so"
-      ]
-    },
-    "actual_reducer_library_sha256": "ad64d449c6803fb9dffb3b2a84a5fda45bc2be9dde7d208664e5521b7386655c",
-    "actual_mlp_library_sha256": "c53ede5f397d17d3e8520486d5aa670f06205b926f5c98c34b36aa8643b4cd13",
-    "actual_rope_library_sha256": "6e363b11c8110574eea0a2cfe5e9c9eb05d0d14723eea2173c13b366e8cf43ff",
-    "candidate_setup": {
-      "mode": "rope",
-      "native_sha256": "c01dcacb83f8eb9962c590c1a84ac8ff8a5309b3c11a8df4aedd88f62e6b82ec",
-      "initialization_s": 320.601829981897,
-      "rope_build": {
-        "command": [
-          "/opt/dtk/bin/hipcc",
-          "-O3",
-          "-shared",
-          "-fPIC",
-          "-fno-fast-math",
-          "-ffp-contract=off",
-          "--offload-arch=gfx936:sramecc+:xnack-",
-          "kernels/rope_exact.hip",
-          "-o",
-          "rope_exact.so"
-        ],
-        "source_sha256": "60ef6e2e38513a10f0f8c36507e88ba9a351a68d5fbd24c855d7d3b4c1d7f8fa",
-        "library_sha256": "6e363b11c8110574eea0a2cfe5e9c9eb05d0d14723eea2173c13b366e8cf43ff",
-        "arch": "gfx936:sramecc+:xnack-"
-      },
-      "rope_capture_dispatches": 162624,
-      "rope_capture_fallbacks": 0,
-      "qkv_python_dispatches_during_setup": 134400,
-      "logits_reduce_build": {
-        "source_sha256": "11be3e992b1d05ef5e47e2645d37b69b06d33edce66627f92c3600189e66f814",
-        "library_sha256": "ad64d449c6803fb9dffb3b2a84a5fda45bc2be9dde7d208664e5521b7386655c",
-        "arch": "gfx936:sramecc+:xnack-",
-        "command": [
-          "/opt/dtk/bin/hipcc",
-          "-O3",
-          "-std=c++17",
-          "-shared",
-          "-fPIC",
-          "-fno-fast-math",
-          "-ffp-contract=off",
-          "--offload-arch=gfx936:sramecc+:xnack-",
-          "/public/home/xdzs2026_b0113/20261114-blueprint/logits_production/submission/logits_reduce.hip",
-          "-o",
-          "/tmp/qwen_logits_reduce_kg_a3aw0/logits_reduce.so"
-        ]
-      },
-      "logits_python_dispatches_during_setup": 4784,
-      "concat_preparation": null,
-      "scope": "Generic setup before capture; finite checks run inside inference timing."
-    },
-    "candidate_pool_setup": {
-      "lanes": 4,
-      "shapes_per_lane": 299,
-      "setup_s": 250.38394528394565,
-      "capture_thread_ids": [
-        140245754443328,
-        140245601351232,
-        140245381121600,
-        140245389514304
-      ],
-      "lane_setup": [
-        {
-          "shapes": 299,
-          "setup_s": 64.35012827720493,
-          "reserved_before_bytes": 3441426432,
-          "reserved_after_bytes": 4070572032,
-          "free_after_bytes": 62574817280
-        },
-        {
-          "shapes": 299,
-          "setup_s": 60.06308427127078,
-          "reserved_before_bytes": 4135583744,
-          "reserved_after_bytes": 4762632192,
-          "free_after_bytes": 60307726336
-        },
-        {
-          "shapes": 299,
-          "setup_s": 62.36101991077885,
-          "reserved_before_bytes": 4827643904,
-          "reserved_after_bytes": 5454692352,
-          "free_after_bytes": 58040655872
-        },
-        {
-          "shapes": 299,
-          "setup_s": 63.54196054907516,
-          "reserved_before_bytes": 5519704064,
-          "reserved_after_bytes": 6146752512,
-          "free_after_bytes": 55773573120
-        }
-      ]
-    },
-    "candidate_prefill_setup": {
-      "lanes": 4,
-      "shapes_per_lane": 64,
-      "setup_s": 68.66153796995059,
-      "capture_thread_ids": [
-        140245754443328,
-        140245601351232,
-        140245381121600,
-        140245389514304
-      ],
-      "lane_setup": [
-        {
-          "shapes": 64,
-          "generic_width_min": 1,
-          "generic_width_max": 64,
-          "setup_s": 16.689982746262103,
-          "capture_thread_id": 140245754443328,
-          "reserved_before_bytes": 6146752512,
-          "reserved_after_bytes": 6469713920,
-          "free_after_bytes": 55363395584
-        },
-        {
-          "shapes": 64,
-          "generic_width_min": 1,
-          "generic_width_max": 64,
-          "setup_s": 17.091958743985742,
-          "capture_thread_id": 140245601351232,
-          "reserved_before_bytes": 6469713920,
-          "reserved_after_bytes": 6792675328,
-          "free_after_bytes": 54959661056
-        },
-        {
-          "shapes": 64,
-          "generic_width_min": 1,
-          "generic_width_max": 64,
-          "setup_s": 17.351966910995543,
-          "capture_thread_id": 140245381121600,
-          "reserved_before_bytes": 6792675328,
-          "reserved_after_bytes": 7115636736,
-          "free_after_bytes": 54555938816
-        },
-        {
-          "shapes": 64,
-          "generic_width_min": 1,
-          "generic_width_max": 64,
-          "setup_s": 17.52290269965306,
-          "capture_thread_id": 140245389514304,
-          "reserved_before_bytes": 7115636736,
-          "reserved_after_bytes": 7438598144,
-          "free_after_bytes": 54152204288
-        }
-      ]
-    }
-  }
+  "memory_note": "进程PyTorch峰值已分配显存，包含权重/激活等，不等于KV cache独占显存；外部运行时分配可能不可见"
 }

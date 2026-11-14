@@ -283,6 +283,56 @@ __global__ __launch_bounds__(BW) void add_rmsnorm_exact_1536_kernel(
     return;
 }
 
+// 6. 【P1-Opt-5】0-ULP 融合 Single-Token Q/K RoPE + KV Cache 写入与 2->12 头 GQA 广播
+__global__ __launch_bounds__(256) void rope_kv_update_repeat6_f16_kernel(
+    const __half* __restrict__ qkv,
+    const __half* __restrict__ cos,
+    const __half* __restrict__ sin,
+    __half* __restrict__ out_q,
+    __half* __restrict__ k_cache12,
+    __half* __restrict__ v_cache12,
+    int64_t past_len,
+    int64_t max_cache_len)
+{
+    constexpr int64_t half_dim = 64;
+    if (blockIdx.x < 6) {
+        const int64_t idx = static_cast<int64_t>(blockIdx.x) * 256 + threadIdx.x;
+        const int64_t d = idx & 127;
+        const int64_t partner = (d < half_dim) ? (idx + half_dim) : (idx - half_dim);
+        const float x = __half2float(qkv[idx]);
+        const float rx = (d < half_dim) ? -__half2float(qkv[partner]) : __half2float(qkv[partner]);
+        const float c = __half2float(cos[d]);
+        const float sn = __half2float(sin[d]);
+        const __half term1 = __float2half_rn(x * c);
+        const __half term2 = __float2half_rn(rx * sn);
+        out_q[idx] = __float2half_rn(__half2float(term1) + __half2float(term2));
+    } else {
+        const int64_t k_idx = static_cast<int64_t>(threadIdx.x);
+        const int64_t d = k_idx & 127;
+        const int64_t h2 = k_idx >> 7;
+        const int64_t k_base = 1536 + (h2 << 7);
+        const int64_t partner = (d < half_dim) ? (k_base + d + half_dim) : (k_base + d - half_dim);
+        const float x = __half2float(qkv[k_base + d]);
+        const float rx = (d < half_dim) ? -__half2float(qkv[partner]) : __half2float(qkv[partner]);
+        const float c = __half2float(cos[d]);
+        const float sn = __half2float(sin[d]);
+        const __half term1 = __float2half_rn(x * c);
+        const __half term2 = __float2half_rn(rx * sn);
+        const __half k_rot = __float2half_rn(__half2float(term1) + __half2float(term2));
+        const __half v_val = qkv[1792 + k_idx];
+        const int64_t stride_h = max_cache_len * 128;
+
+        #pragma unroll
+        for (int r = 0; r < 6; ++r) {
+            const int64_t h12 = h2 * 6 + r;
+            const int64_t out_idx = h12 * stride_h + past_len * 128 + d;
+            k_cache12[out_idx] = k_rot;
+            v_cache12[out_idx] = v_val;
+        }
+    }
+    return;
+}
+
 extern "C" {
 
 int rope_exact_f16(
@@ -397,6 +447,21 @@ int add_rmsnorm_exact_1536_f16(
             static_cast<const __half*>(w), static_cast<__half*>(residual_out),
             static_cast<__half*>(norm_out), eps);
     }
+    return static_cast<int>(hipGetLastError());
+}
+
+int rope_kv_update_repeat6_f16(
+    const void* qkv, const void* cos, const void* sin,
+    void* out_q, void* k_cache12, void* v_cache12,
+    int64_t past_len, int64_t max_cache_len,
+    hipStream_t stream)
+{
+    hipLaunchKernelGGL(
+        rope_kv_update_repeat6_f16_kernel, dim3(7), dim3(256), 0, stream,
+        static_cast<const __half*>(qkv), static_cast<const __half*>(cos),
+        static_cast<const __half*>(sin), static_cast<__half*>(out_q),
+        static_cast<__half*>(k_cache12), static_cast<__half*>(v_cache12),
+        past_len, max_cache_len);
     return static_cast<int>(hipGetLastError());
 }
 
