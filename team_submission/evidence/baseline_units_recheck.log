@@ -1,0 +1,33 @@
+=== Test 1: CUDAGraph pinned D2H copy_ capture probe ===
+CUDAGraph D2H copy capture SUCCESS: h_dst=[12346, 1], expected=[12346, 1]
+=== Creating runner (PREFIX_GRAPH=0) ===
+LOGITS_REDUCE_EXPERIMENT {"source_sha256": "11be3e992b1d05ef5e47e2645d37b69b06d33edce66627f92c3600189e66f814", "library_sha256": "ad64d449c6803fb9dffb3b2a84a5fda45bc2be9dde7d208664e5521b7386655c", "arch": "gfx936:sramecc+:xnack-", "command": ["/opt/dtk/bin/hipcc", "-O3", "-std=c++17", "-shared", "-fPIC", "-fno-fast-math", "-ffp-contract=off", "--offload-arch=gfx936:sramecc+:xnack-", "/public/home/xdzs2026_b0113/20261114-exact-fusion/candidate/submission/logits_reduce.hip", "-o", "/tmp/qwen_logits_reduce_ds89wxk4/logits_reduce.so"]}
+MLP_GEMV_EXPERIMENT {"source_sha256": "6a4e633186282a6f9c7658ebea5dfeeeddcea57129d919a82baaa935a5367403", "arch": "gfx936:sramecc+:xnack-", "command": ["prebuilt_by_run_sh"]}
+Runner: PyTorch math SDPA; semantics=standard; max_batch_size=4; max_batch_tokens=4096; batch_replay=True; replay_rtol=0.002; prefix_graph=False; prefix_graph_lanes=0; prefix_prefill_graph=False; prefix_clear_kv=None
+FINAL_CANDIDATE_SETUP {"mode": "rope", "native_sha256": "bf99db331cf8f828651d0d19479c057affdf66b85edc4df125938470513eb6ae", "initialization_s": 1.437353640794754, "rope_build": {"command": ["/opt/dtk/bin/hipcc", "-O3", "-shared", "-fPIC", "-fno-fast-math", "-ffp-contract=off", "--offload-arch=gfx936:sramecc+:xnack-", "kernels/rope_exact.hip", "-o", "rope_exact.so"], "source_sha256": "74d56830512517f66cab4891a0c5bdcfe26e2f8a6261a0f9a7c5e6789d0b9f77", "library_sha256": "42d720225ab49285c17a3a6274fa99e127bd003f66cc584dfaa93fb85bb771f1", "arch": "gfx936:sramecc+:xnack-"}, "rope_capture_dispatches": 0, "rope_capture_fallbacks": 0, "qkv_python_dispatches_during_setup": 0, "logits_reduce_build": {"source_sha256": "11be3e992b1d05ef5e47e2645d37b69b06d33edce66627f92c3600189e66f814", "library_sha256": "ad64d449c6803fb9dffb3b2a84a5fda45bc2be9dde7d208664e5521b7386655c", "arch": "gfx936:sramecc+:xnack-", "command": ["/opt/dtk/bin/hipcc", "-O3", "-std=c++17", "-shared", "-fPIC", "-fno-fast-math", "-ffp-contract=off", "--offload-arch=gfx936:sramecc+:xnack-", "/public/home/xdzs2026_b0113/20261114-exact-fusion/candidate/submission/logits_reduce.hip", "-o", "/tmp/qwen_logits_reduce_ds89wxk4/logits_reduce.so"]}, "logits_python_dispatches_during_setup": 0, "concat_preparation": null, "scope": "Generic setup before capture; finite checks run inside inference timing."}
+=== Test 2: rope_kv_update_repeat6_f16 bitwise equality ===
+PASS: rope_kv_update_repeat6_f16 0-ULP bitwise exact across all past_len
+=== Test 3: Real model forward 0-ULP bitwise equality (Decode + Prefill + Cross-Norm + Fused RoPE-KV) ===
+/public/home/xdzs2026_b0113/20261114-exact-fusion/candidate/submission/candidate_support.py:293: UserWarning: 1Torch was not compiled with memory efficient attention. (Triggered internally at /home/pytorch/aten/src/ATen/native/transformers/hip/sdp_utils.cpp:627.)
+  attn_output = torch.nn.functional.scaled_dot_product_attention(
+PASS: Real Qwen2.5-1.5B logits & KV cache 0-ULP bitwise identical (width=1,17,64)
+=== Test 4: Small ExactPrefixGraph + PrefillGraphBank (cap=24, width<=8) + Nonfinite injection on PrefillBank ===
+Prefix graph setup: 1/23 shapes
+Prefix graph setup: 23/23 shapes
+PREFIX GRAPH INITIALIZATION: {'shapes': 23, 'setup_s': 4.295170278754085, 'reserved_before_bytes': 3451912192, 'reserved_after_bytes': 3474980864, 'free_after_bytes': 63120990208}
+Prefill graph setup: 1/8; thread=140562254174016
+Prefill graph setup: 8/8; thread=140562254174016
+Prefix graph setup: 1/23 shapes
+Prefix graph setup: 23/23 shapes
+PREFIX GRAPH INITIALIZATION: {'shapes': 23, 'setup_s': 4.6129366480745375, 'reserved_before_bytes': 3493855232, 'reserved_after_bytes': 3542089728, 'free_after_bytes': 62988398592}
+Prefill graph setup: 1/8; thread=140562254174016
+Prefill graph setup: 8/8; thread=140562254174016
+PASS: PrefillGraphBank + ExactPrefixGraph tokens exact match (10 tokens)
+Prefix graph setup: 1/15 shapes
+Prefix graph setup: 15/15 shapes
+PREFIX GRAPH INITIALIZATION: {'shapes': 15, 'setup_s': 2.8385514738038182, 'reserved_before_bytes': 3560964096, 'reserved_after_bytes': 3592421376, 'free_after_bytes': 62879797248}
+Prefill graph setup: 1/8; thread=140562254174016
+Prefill graph setup: 8/8; thread=140562254174016
+PASS: PrefillGraphBank raised FloatingPointError cleanly at prefill (obs=1)
+PASS: PrefillGraphBank raised FloatingPointError cleanly at first_decode (obs=2)
+ALL UNIT TESTS PASSED!

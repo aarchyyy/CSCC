@@ -1,14 +1,14 @@
 # CSCC 先导杯竞赛仓库
 
-## 第一题：Qwen2.5-1.5B-Instruct 推理优化（20261114，精确结果规约）
+## 第一题：Qwen2.5-1.5B-Instruct 推理优化（20261114，精确融合）
 
-- 当前优化分支的交付目录：[team_submission/](team_submission/)，[技术报告](team_submission/report.md)，规则来自[第一题_4](第一题_4/)。
-- 保留此前QKV/MLP融合、保序预加载、每步token/finite单次传回；新增Decode的argmax/finite两级HIP比较规约，不改变模型浮点累加路径。默认并要求REPLAY_CHUNK=1，异常请求在下一模型前向前报错；EOS无单请求过冲。
-- BW/gfx936，0.98练习策略完整三轮：A单条/批量每轮各10/10，C四条每轮位置匹配率1.0，无OOM。独立三轮中位数Decode **179.15 token/s**、TPOT **7.773 ms**、TTFT **11.452 ms**、Prefill **916.85 token/s**。[完整结果](team_submission/evidence/logits_full3.json)
-- 同模型同权重八轮ABBA BAAB、每组4轮：相对df93243原规约，Decode **177.60→196.60 token/s（+10.70%）**，TPOT **7.979→7.886 ms（−1.17%）**，全部B单条/批量完整输出一致。[配对凭证](team_submission/evidence/paired_logits.json)
-- 固定真实模型单步耗时 **−1.23%**；批量收益更大且独立三轮Decode为 **179.15/197.05/178.61**，原因未定位，不宣称稳定10.70%。168组、45组FP16边界和最终源码六项真实NaN/Inf故障探针通过。[报告与边界](team_submission/report.md)
-- o_proj、down_proj及短Prefill候选均未接入，见[本轮验证结论](problem-1/experiments/20261114-blueprint/本轮验证结论.md)。[标准目录ZIP](problem-1/experiments/20261114-blueprint/P1精确结果规约交付包_20261114.zip)已校验与顶层逐文件一致。
-- 正式C阈值仍为null，以上是练习验收，不代表正式通过、任意输入保证或排名。起点融合MLP相对旧“拼接线性+独立激活”对照的历史B分叉风险仍需保留；本轮未新增所测B输出差异。
+- 已验证推理基底为 `c384103` / `p1-exact-fusion-20261114`；[交付目录](team_submission/)、[技术报告](team_submission/report.md)。后续审查及隔离候选在 `p1-exact-review-opt-20261114`，不能混为已接入成果。
+- 当前启用通道流预分配、图内D2H、RoPE/KV写回融合、跨层Add+RMSNorm以及此前精确结果规约；保持FP16、MATH、standard和REPLAY_CHUNK=1。
+- 三轮0.98练习：A单条/批量每轮各10/10，C四条每轮位置匹配率1.0，无OOM。中位数Decode **242.48 token/s**、TPOT **7.4578 ms**、TTFT **11.1488 ms**、Prefill **941.81 token/s**。[当前三轮凭证](team_submission/evidence/exact_fusion_full3.json)
+- 同模型八轮ABBA BAAB：相对fdc8638，Decode **178.75→241.21（+34.94%）**、TPOT **7.9895→7.6661 ms（−4.05%）**，完整B输出一致；这是多项修改的组合收益。[配对凭证](team_submission/evidence/paired_exact_fusion.json)
+- 隔离run.sh端到端另三轮通过，Decode中位数242.54；两类Graph共12项真实NaN/Inf故障探针均在目标前向报错。[入口凭证](team_submission/evidence/team_submission_smoke.json)
+- 流创建顺序相关的并发退化有性能证据，尚无直接AQL队列映射证据；不把“硬件碰撞”写成唯一已证实根因。正式C阈值仍为null，以上为练习验收，继承MLP历史分叉风险仍在，不保证任意输入正确或排名。
+- 早期蓝图ZIP为历史版本，当前成果以本目录源码及对应指纹为准。后续审查见[审查实验目录](problem-1/experiments/20261114-exact-review/)。
 
 复现：
 

@@ -1,4 +1,4 @@
-# 第一题推理优化交付报告（20261114，队列冲突消除与精确融合）
+# 第一题推理优化交付报告（20261114，并发调度与精确融合）
 
 ## 方法与接口
 
@@ -6,8 +6,8 @@
 
 在保留 `fdc8638` 验证过的单 token `gate_up_gemv_silu`（`mlp_gemv_probe.hip`）、Packed QKV 权重布局与 Decode `run_logits_reduce`（`logits_reduce.hip`）的基础上，本版本新增四项保持数值语义的设计：
 
-1. **硬件 AQL 队列碰撞消除与波次均衡调度**（`native_027.py`）：
-   - 原 `ExactPrefixGraphPool` 在每个通道工作线程内部交错申请 `lane_stream` 与临时 `side` 流，触发 `GPU_MAX_HW_QUEUES=4` 硬件队列混叠，导致 `(Lane 0, Lane 2)` 与 `(Lane 1, Lane 3)` 并发串行化（`13.0s` vs `14.3s` 双峰抖动）。
+1. **通道流预分配与波次均衡调度**（`native_027.py`）：
+   - 原 `ExactPrefixGraphPool` 在每个通道工作线程内部交错申请 `lane_stream` 与临时 `side` 流，诊断观察到部分通道配对近似串行及批量耗时双峰（约`13.0s`与`14.3s`）。流创建顺序与该现象相关，硬件队列复用是原因假设；现有凭证未直接追踪AQL队列映射，不能将其断言为已证实的唯一根因。
    - `ExactPrefixGraphPool.__init__` 现连续预分配 `pre_streams`，`ExactPrefixGraph.capture` 与 `PrefillGraphBank.capture` 直接复用非默认当前通道流；批调度在 `ExactPrefixGraphPool.generate_encoded` 与 `_next_work` 中采用按 `pos % active` 轮转的每通道 `deque` 与加锁尾部窃取。
 2. **图内固定内存 D2H 拷贝与 Prefill 路径统一**（`native_027.py`）：
    - `ExactPrefixGraph._step` 及 `ExactPrefixGraph`/`PrefillGraphBank.generate_encoded` 在 CUDAGraph 内直接捕获 `host_step_result.copy_(step_results[pos], non_blocking=True)`，仍严格维持 `REPLAY_CHUNK=1` 逐帧同步检查 `finite` 并立即在下一轮前向之前拦截非有限 logits，无 EOS 后 Decode 过冲。
@@ -29,7 +29,7 @@
 
 - **单元测试与 0-ULP 对照**：独立测试显示 `rope_kv_update_repeat6_f16` 在 `past_len=0,1,17,63` 下与拆分手写路径 `0-ULP` 逐位一致；真实 `Qwen2.5-1.5B-Instruct` 前向（`width=1,17,64`，含 Cross-Norm 与 Fused RoPE-KV）logits 与 KV Cache `0-ULP` 逐位一致；固定单步 `ABBA BAAB` 8 轮对比 `step_results` 与图内拷贝 `host_step_result` 均逐位一致。
 - **对抗性非有限 logits 注入**（`evidence/production_fault.json`）：通过测试专用 `lm_head` forward hook 分别在 `prefill (target=1)`、`first_decode (target=2)`、`third_decode (target=4)` 注入 `NaN` 与 `Inf`，`ExactPrefixGraph`（6/6 用例）与 `PrefillGraphBank`（6/6 用例）共 12 项注入全部在下一轮前向之前抛出 `FloatingPointError`（`observed_forwards == target_forward`）。
-- **三轮 `practice_policy.json` 全量门禁**（`evidence/exact_fusion_full3.json`）：调用未修改的官方 `eval.evaluate.run_once` 与 `final_status`（`formal=True`，配合练习策略 `min_position_match_rate = 0.98`）。三轮全部 `PASS`，每轮 `A` 单条 `10/10 exact`、`A` 批量 `10/10 exact`、`C` 长上下文 4/4 位置匹配率均 `1.0`、`kv_cache_oom = False`。注：**官方 `config/evaluation_policy.json` 仍为 `null`，上述结果为练习策略下自测通过，不替代正式赛阈值验收，亦不保证任意未测输入均无浮点边界差异**（历史 `mlp_gemv_probe.hip` 相对更早期纯 PyTorch 基线存在已知 B 序列分叉，详见 `evidence/history/history_mlp_paired_b_20261111.json`）。
+- **三轮 `practice_policy.json` 全量门禁**（`evidence/exact_fusion_full3.json`）：调用未修改的官方 `eval.evaluate.run_once` 与 `final_status`（`formal=True`，配合练习策略 `min_position_match_rate = 0.98`）。三轮全部 `PASS`，每轮 `A` 单条 `10/10 exact`、`A` 批量 `10/10 exact`、`C` 长上下文 4/4 位置匹配率均 `1.0`、`kv_cache_oom = False`。注：**官方 `config/evaluation_policy.json` 仍为 `null`，上述结果为练习策略下自测通过，不替代正式赛阈值验收，亦不保证任意未测输入均无浮点边界差异**（历史 `mlp_gemv_probe.hip` 相对旧“拼接线性投影+独立激活”对照存在已知 B 序列分叉，详见 `evidence/history/history_mlp_paired_b_20261111.json`）。
 
 ## 性能与配对对照
 
