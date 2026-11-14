@@ -1,0 +1,1 @@
+本目录仅保存c384103旧基底报告与历史证据，未复制旧运行源码；完整旧运行源码见仓库控制快照或Git c384103。旧manifest按旧包原布局解释，不用于证明本包新QKV。当前源码验收请看外层evidence/qkv_full3.json等及submission/source-manifest.json。

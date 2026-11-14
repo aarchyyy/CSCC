@@ -9,12 +9,13 @@ import sys
 import tempfile
 import threading
 import time
+from smallwidth_qkv import SmallQKV
 import weakref
 
 import torch
 import transformers.models.qwen2.modeling_qwen2 as qwen
 
-FROZEN_SHA = 'bf99db331cf8f828651d0d19479c057affdf66b85edc4df125938470513eb6ae'
+FROZEN_SHA = '8a6179a05e412a44d64ccff0391a448b1a883192bc78ef58ed78410f72b4f8ef'
 
 
 def sha(path):
@@ -151,6 +152,8 @@ def construct(model_id, mode, here):
                                'dispatches': 0}
     print('LOGITS_REDUCE_EXPERIMENT', json.dumps(logits_build), flush=True)
 
+    small_qkv = SmallQKV(here)
+    operator._small_qkv = small_qkv
     operator.forward_mlp = mlp_probe_forward
     operator._mlp_baseline_forward = original_forward_mlp
     operator._mlp_probe_forward = mlp_probe_forward
@@ -247,6 +250,9 @@ def construct(model_id, mode, here):
     ):
         """Use a packed projection only for supported one-token SDPA calls."""
         nonlocal qkv_dispatches
+        if small_qkv.supported(self, hidden_states, past_key_value, output_attentions, position_embeddings):
+            return small_qkv.forward(self, hidden_states, attention_mask, past_key_value,
+                                     cache_position, position_embeddings)
         packed_w = getattr(self, '_packed_qkv_weight', None)
         if not (packed_w is not None and os.environ.get('FUSED_QKV', '1') == '1'
                 and hidden_states.dtype == torch.float16
@@ -500,6 +506,7 @@ def construct(model_id, mode, here):
         rope_capture_fallbacks=operator.fallback_count,
         qkv_python_dispatches_during_setup=qkv_dispatches,
         logits_reduce_build=logits_build,
+        small_qkv_build=small_qkv.build,
         logits_python_dispatches_during_setup=operator._logits_reducer['dispatches'],
         concat_preparation=controllers[0].preparation if controllers else None,
         scope='Generic setup before capture; finite checks run inside inference timing.')

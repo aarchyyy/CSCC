@@ -427,22 +427,18 @@ class PrefillGraphBank:
                 host_buf[0] = torch.tensor(encoded, dtype=torch.long)
             g.runner._sync()
             start = time.perf_counter()
-            g.cache.reset(clear=False)
             g.cache.prepare(0, width)
-            with sdpa_kernel(SDPBackend.MATH):
-                self.inputs[width].copy_(host_buf, non_blocking=True)
-                self.graphs[width].replay()
-                g.runner._sync()
+            self.inputs[width].copy_(host_buf, non_blocking=True)
+            self.graphs[width].replay()
+            g.runner._sync()
         else:
             ids = torch.tensor([encoded], dtype=torch.long, device=g.device)
             g.runner._sync()
             start = time.perf_counter()
-            g.cache.reset(clear=False)
             g.cache.prepare(0, width)
-            with sdpa_kernel(SDPBackend.MATH):
-                self.inputs[width].copy_(ids)
-                self.graphs[width].replay()
-                g.runner._sync()
+            self.inputs[width].copy_(ids)
+            self.graphs[width].replay()
+            g.runner._sync()
         if g.device.type == "cuda":
             first_tok, prefill_fin = g.host_step_result.tolist()
         else:

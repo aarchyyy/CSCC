@@ -1,0 +1,32 @@
+{
+  "control_matches_top_runtime": {
+    "rope_exact.py": true,
+    "mlp_gemv.build.json": true,
+    "native_027.py": true,
+    "submission.py": true,
+    "mlp_gemv_probe.hip": true,
+    "rope_exact.hip": true,
+    "logits_reduce.hip": true,
+    "rope_exact.so": true,
+    "rope_exact.build.json": true,
+    "mlp_gemv.so": true,
+    "candidate_support.py": true,
+    "kernels/build_mlp.sh": true,
+    "kernels/rope_exact.hip": true,
+    "kernels/build.sh": true
+  },
+  "scope": "CPU source inspection, not GPU correctness",
+  "new_runtime_reads_official_data": false,
+  "selected_new_path": "initial batch1 M2..64 QKV+RoPE only",
+  "new_path_no_silent_torch_fallback": true,
+  "required_prefill_boundary_sync_retained": true,
+  "new_flash_mlp_down_o_hooks_enabled": false,
+  "reference_weight_or_token_arrays_in_shape_config": false,
+  "reviewed_new_runtime": {
+    "smallwidth_qkv.py": "a1dff76c18ffcf6c2d99c0907e7a6a6b8fe5f784aff90ed33609b07487c09216",
+    "smallwidth_qkv.hip": "174506fa462e5c7b794c60f8f11100b778d27b9914a0e761fbe49cfd212465da",
+    "smallwidth_config.json": "1a999892cdb9bd13d530926787629c852e6d3dc39cfc858a2af3fc0878cc20c8",
+    "candidate_support.py": "1530884fc3663202b95ad46a0da10cde07c45e6752fb0131ffaf92c7b806c7fa",
+    "native_027.py": "8a6179a05e412a44d64ccff0391a448b1a883192bc78ef58ed78410f72b4f8ef"
+  }
+}

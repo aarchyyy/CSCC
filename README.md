@@ -1,14 +1,13 @@
 # CSCC 先导杯竞赛仓库
 
-## 第一题：Qwen2.5-1.5B-Instruct 推理优化（20261114，精确融合）
+## 第一题：Qwen2.5-1.5B-Instruct 推理优化（20261115，小宽QKV）
 
-- 已验证推理基底为 `c384103` / `p1-exact-fusion-20261114`；[交付目录](team_submission/)、[技术报告](team_submission/report.md)。后续审查及隔离候选在 `p1-exact-review-opt-20261114`，不能混为已接入成果。
-- 当前启用通道流预分配、图内D2H、RoPE/KV写回融合、跨层Add+RMSNorm以及此前精确结果规约；保持FP16、MATH、standard和REPLAY_CHUNK=1。
-- 三轮0.98练习：A单条/批量每轮各10/10，C四条每轮位置匹配率1.0，无OOM。中位数Decode **242.48 token/s**、TPOT **7.4578 ms**、TTFT **11.1488 ms**、Prefill **941.81 token/s**。[当前三轮凭证](team_submission/evidence/exact_fusion_full3.json)
-- 同模型八轮ABBA BAAB：相对fdc8638，Decode **178.75→241.21（+34.94%）**、TPOT **7.9895→7.6661 ms（−4.05%）**，完整B输出一致；这是多项修改的组合收益。[配对凭证](team_submission/evidence/paired_exact_fusion.json)
-- 隔离run.sh端到端另三轮通过，Decode中位数242.54；两类Graph共12项真实NaN/Inf故障探针均在目标前向报错。[入口凭证](team_submission/evidence/team_submission_smoke.json)
-- 流创建顺序相关的并发退化有性能证据，尚无直接AQL队列映射证据；不把“硬件碰撞”写成唯一已证实根因。正式C阈值仍为null，以上为练习验收，继承MLP历史分叉风险仍在，不保证任意输入正确或排名。
-- 早期蓝图ZIP为历史版本，当前成果以本目录源码及对应指纹为准。后续审查见[审查实验目录](problem-1/experiments/20261114-exact-review/)。
+- 当前交付为 `p1-smallwidth-hip-20261114`，在 `c384103` 基底上接入初始 M=2..64 的原生 HIP QKV+RoPE及 Prefill Host精简。[交付目录](team_submission/)、[技术报告](team_submission/report.md)。
+- 独立三轮练习中位：TTFT **10.8808 ms**、Prefill **965.00 tok/s**、Decode **242.91 tok/s**、TPOT **7.4576 ms**。[凭证](team_submission/evidence/qkv_full3.json)
+- 相同模型八轮ABBA BAAB，相对c384103：TTFT **11.3865→11.0087 ms（−3.32%）**，Prefill **922.15→953.84 tok/s（+3.44%）**，TPOT **7.6400→7.5748 ms（−0.85%）**，Decode **241.559→241.484 tok/s（−0.03%，近持平）**。全部B完整输出一致；每组仅四轮。末尾汇总缺规则文件的原始错误与离线复算过程均保留。[配对凭证](team_submission/evidence/paired_qkv.json)
+- 实际run.sh重新编译后另三轮通过：TTFT **10.9421 ms**，Decode **242.74 tok/s**。六轮A单条/批量每轮各10/10 exact、C四条每轮position_rate均1.0，无OOM；12项NaN/Inf停机与256组边界激活检查通过。[入口凭证](team_submission/evidence/team_submission_smoke.json)
+- 新MLP/down/o虽然组件数值门禁通过，但收益不足，未启用；全注意力Flash替换A仅7/10，未启用。保留FP16、MATH、standard、REPLAY_CHUNK=1及每次前向finite检查。M64组件仍可能变慢，不保证任意长度收益。
+- 正式C阈值仍为null，以上是0.98练习验收；历史单token MLP边界风险仍需按未知输入审慎看待。历史c384103证据归档到evidence/history，不能混作新QKV的验收凭据。[研究与完整过程](problem-1/experiments/20261114-smallwidth-hip/硬核路线实测报告.md)
 
 复现：
 

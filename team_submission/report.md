@@ -1,68 +1,52 @@
-# 第一题推理优化交付报告（20261114，并发调度与精确融合）
+# 第一题推理优化交付报告（20261115，小宽QKV与Prefill）
 
-## 方法与接口
+## 实现与接口
 
-依据《第一题_4》，加载评测器传入的 `Qwen/Qwen2.5-1.5B-Instruct`（revision `989aa7980e4cf806f80c7fef2b1adb7bc71aa306`）本地原始 FP16 权重，使用 `SDPA MATH`、原文 tokenizer 编码与纯 `argmax`。首 token 来自 Prefill 末位；遇到 EOS 后终止生成，否则执行规定的 256 输出预算。默认 `QUANTIZATION=none`（不量化、不改权重）；源码中保留的 `W8A16Linear`（`QUANTIZATION=int8`/`w8a16`）仅作备用钩子，启用时为 INT8 存储并在前向前反量化为 FP16 矩阵乘，默认路径不激活。
+加载评测器传入的Qwen2.5-1.5B-Instruct原始FP16权重，revision为989aa7980e4cf806f80c7fef2b1adb7bc71aa306。默认QUANTIZATION=none，不量化、不改权重、不截断、不套chat模板；原文tokenizer、纯argmax、standard首token语义、EOS追加后停止，否则执行256输出预算。MATH注意力、完整KV和全局位置保持，C按原1024-token分块及每次前向logits有限值检查执行。
 
-在保留 `fdc8638` 验证过的单 token `gate_up_gemv_silu`（`mlp_gemv_probe.hip`）、Packed QKV 权重布局与 Decode `run_logits_reduce`（`logits_reduce.hip`）的基础上，本版本新增四项保持数值语义的设计：
+在c384103的四通道Graph、图内D2H、精确结果规约、Decode RoPE/KV融合与跨层Add+RMSNorm基础上，仅新增初始短Prefill的QKV+RoPE原生HIP及Host精简。此前单token MLP实现保留。源码中的备用W8A16量化钩子未启用，不作为本版本已验成果。
 
-1. **通道流预分配与波次均衡调度**（`native_027.py`）：
-   - 原 `ExactPrefixGraphPool` 在每个通道工作线程内部交错申请 `lane_stream` 与临时 `side` 流，诊断观察到部分通道配对近似串行及批量耗时双峰（约`13.0s`与`14.3s`）。流创建顺序与该现象相关，硬件队列复用是原因假设；现有凭证未直接追踪AQL队列映射，不能将其断言为已证实的唯一根因。
-   - `ExactPrefixGraphPool.__init__` 现连续预分配 `pre_streams`，`ExactPrefixGraph.capture` 与 `PrefillGraphBank.capture` 直接复用非默认当前通道流；批调度在 `ExactPrefixGraphPool.generate_encoded` 与 `_next_work` 中采用按 `pos % active` 轮转的每通道 `deque` 与加锁尾部窃取。
-2. **图内固定内存 D2H 拷贝与 Prefill 路径统一**（`native_027.py`）：
-   - `ExactPrefixGraph._step` 及 `ExactPrefixGraph`/`PrefillGraphBank.generate_encoded` 在 CUDAGraph 内直接捕获 `host_step_result.copy_(step_results[pos], non_blocking=True)`，仍严格维持 `REPLAY_CHUNK=1` 逐帧同步检查 `finite` 并立即在下一轮前向之前拦截非有限 logits，无 EOS 后 Decode 过冲。
-   - 统一将 `logits_reduce.hip`（`position_mode=1`）接入 `PrefillGraphBank._step` 与 `ExactPrefixGraph` eager prefill 尾部，单次 D2H 传回 `(first_tok, prefill_fin)`，并缓存 `PrefillGraphBank.host_np[width]` 避免重复 Host/Device 临时张量分配。
-3. **Decode 单 token Q/K RoPE + KV Cache Repeat6 写回融合**（`rope_exact.hip`、`rope_exact.py`、`native_027.py`、`candidate_support.py`）：
-   - `rope_kv_update_repeat6_f16_kernel`（对外 `rope_kv_update_repeat6_f16`）按原 `apply_rope` 与 `update_kv_cache12` 的相同 FP16 运算顺序计算 Q/K 旋转编码并写入 `out_q` 及 StaticCache `repeat=6` 展开后的 KV 存储区。默认开关 `FUSED_ROPE_KV=1`，`patched_sdpa_forward` 在 `bsz == 1, q_len == 1` 调用 `ExactPrefixCache.update_from_qkv`。
-4. **跨层 Post-MLP `Add + Next RMSNorm` 融合**（`candidate_support.py`、`rope_exact.hip`）：
-   - `prepare_model` 为 `model.model.layers[0..27]` 配置 `_next_layernorm`（末层连接 `model.model.norm`）与线程局部 `_cross_norm_tls`；默认开关 `FUSED_CROSS_NORM=1` 下，`patched_decoder_forward` 调用 `operator.forward_add_rmsnorm(next_norm, residual, hidden_states)`（底层 `add_rmsnorm_exact_1536_f16`）将残差相加与下一层 `input_layernorm` 合并执行，`patched_rmsnorm` 经 `weakref`、形状与连续性校验后复用缓存输出。
+`SmallQKV`（smallwidth_qkv.py）由candidate_support.prepare_model的实际Qwen2SdpaAttention.forward调用；初始batch1、M=2..64时，run_qkv_rope启动Q及KV两组HIP核，保持GSU（GlobalSplitU）分片与StaggerU的K遍历顺序、FP16舍入边界，输出Q/K/V为连续布局。随后仍更新原缓存、原mask并调用SDPA MATH，o_proj不变。此范围内不合dtype/布局直接报错，无Torch投影回退；Decode、长Prefill及范围外保留已验原路径。SMALL_QKV默认1。
+
+形状表smallwidth_config.json只含矩阵宏块、K顺序和分片参数，不含输入文本、答案、权重或参考token。硬件MMAC坐标由纯合成one-hot探针恢复；不读取评测文件、不生成参考、不缓存答案。
+
+PrefillGraphBank._prefill删除重复的后端上下文与紧邻prepare的元数据reset；图仍按MATH捕获，请求起止同步、完整工作及finite检查保留。没有以删除必要等待或挪动计时边界获取TTFT。新MLP/down/o实验核未启用；FlashAttention的A仅7/10 exact，拒绝替换。
 
 ## 环境与构建
 
-实测设备为海光 `BW` DCU（`gfx936:sramecc+:xnack-`，显存 `68702699520 B`），Linux `5.10.134-17.1.3.sga8.x86_64`，DTK `25.04`，HIP `6.1.25065`，Python `3.10.16`，PyTorch `2.4.1`，Transformers `4.46.3`，tokenizers `0.20.3`。模型权重 SHA256 与官方下载校验一致，详细指纹记录于 `evidence/exact_fusion_full3.json`。
+实测BW/gfx936:sramecc+:xnack-、80 CUs、64 GiB；DTK25.04/HIP6.1.25065、Python3.10.16、PyTorch2.4.1、Transformers4.46.3。模型权重SHA256 dd924a11b4c220f385b51ffa522daea7c9f3d850e31b162bb5661df483c6d3ee，完整环境与tokenizer指纹见qkv_full3.json。
 
-`run.sh` 仅接受 `--formal` 与 `--policy <路径>` 参数，自动拒绝 `--quick`、`--out` 等越权开关（实测退出码 `2`），执行 `submission/kernels/build.sh` 与 `submission/kernels/build_mlp.sh`（使用 `-O3 -fno-fast-math -ffp-contract=off --offload-arch=gfx936:sramecc+:xnack-`）构建 `rope_exact.so` 与 `mlp_gemv.so` 后调用外部受保护官方评测目录。`logits_reduce.hip` 在 `candidate_support.construct` 中于图捕获前按同编译参数编译至临时目录。`submission/candidate_support.py` 在初始化阶段校验 `FROZEN_SHA` 与 `rope_exact.build.json` / `mlp_gemv.build.json` 的源码与动态库 SHA256。
+run.sh仅接受--formal及--policy，使用外部受保护官方评测目录；先编译原rope_exact/MLP库，初始化阶段另将logits_reduce及smallwidth_qkv编译到临时目录。参数为-O3 -fno-fast-math -ffp-contract=off及实际gfx936架构；新QKV另设-std=c++17。模型加载、权重拼接与通用图捕获在官方请求计时外完成，初始化约299.85s。C进程PyTorch峰值已分配显存中位数5797.78MiB，不代表全部设备峰值。
 
-模型加载与四通道图池捕获在请求计时外完成（`exact_fusion_full3.json` 记录 `initialization_s = 306.66 s`）；`C` 进程 PyTorch 峰值已分配显存中位数为 `5797.78 MiB`（不含全部外部运行时分配）。
+## 正确性与数值边界
 
-## 正确性与边界验证
+M=2..64、四层真实激活的七类投影1764组逐位一致；融合版四类各252组，共1008组逐位一致。仅代表已测输入/平台，不是所有输入的形式化证明。工程接入后两类缓存20组Prefill及后续4步完整logits/KV逐位一致，官方A完整256预算10/10 exact。
 
-- **单元测试与 0-ULP 对照**：独立测试显示 `rope_kv_update_repeat6_f16` 在 `past_len=0,1,17,63` 下与拆分手写路径 `0-ULP` 逐位一致；真实 `Qwen2.5-1.5B-Instruct` 前向（`width=1,17,64`，含 Cross-Norm 与 Fused RoPE-KV）logits 与 KV Cache `0-ULP` 逐位一致；固定单步 `ABBA BAAB` 8 轮对比 `step_results` 与图内拷贝 `host_step_result` 均逐位一致。
-- **对抗性非有限 logits 注入**（`evidence/production_fault.json`）：通过测试专用 `lm_head` forward hook 分别在 `prefill (target=1)`、`first_decode (target=2)`、`third_decode (target=4)` 注入 `NaN` 与 `Inf`，`ExactPrefixGraph`（6/6 用例）与 `PrefillGraphBank`（6/6 用例）共 12 项注入全部在下一轮前向之前抛出 `FloatingPointError`（`observed_forwards == target_forward`）。
-- **三轮 `practice_policy.json` 全量门禁**（`evidence/exact_fusion_full3.json`）：调用未修改的官方 `eval.evaluate.run_once` 与 `final_status`（`formal=True`，配合练习策略 `min_position_match_rate = 0.98`）。三轮全部 `PASS`，每轮 `A` 单条 `10/10 exact`、`A` 批量 `10/10 exact`、`C` 长上下文 4/4 位置匹配率均 `1.0`、`kv_cache_oom = False`。注：**官方 `config/evaluation_policy.json` 仍为 `null`，上述结果为练习策略下自测通过，不替代正式赛阈值验收，亦不保证任意未测输入均无浮点边界差异**（历史 `mlp_gemv_probe.hip` 相对旧“拼接线性投影+独立激活”对照存在已知 B 序列分叉，详见 `evidence/history/history_mlp_paired_b_20261111.json`）。
+完整四通道三轮调用未修改官方run_once/final_status：每轮A单条和批量各10/10 exact，C四条position_rate均1.0，无OOM。真实lm_head NaN/Inf注入覆盖eager/捕获Prefill和首次/第三次Decode，共12项，均在目标前向后抛FloatingPointError，未执行下一步。
 
-## 性能与配对对照
+正式evaluation_policy.json的C阈值仍为null；本次为practice_policy.json=0.98的练习验收，不等同正式赛事通过。继承的旧单token MLP相对旧“拼接线性投影+独立激活”对照曾有B分叉；该历史不等同官方A失败，新改动须相对c384103无新增B分叉。不同卡型/软件栈及任意未测输入不能直接继承本次数值结论。
 
-### 独立三轮练习全量实测（`evidence/exact_fusion_full3.json`）
+另以真实权重测试256组零值、极小值及大值激活：所有有限元素逐位一致，非有限值位置/类别一致；NaN payload不作为可输出正确性的比较条件。该项不含官方输入，也不替代实际模型门禁。
 
-- `decode_tokens_per_sec`：`242.4774 / 242.4557 / 242.5394`，中位数 **242.48 tok/s**
-- `tpot_ms`：`7.4181 / 7.4578 / 7.5081`，中位数 **7.4578 ms**
-- `ttft_ms`：`11.1488 / 11.1324 / 11.2549`，中位数 **11.1488 ms**
-- `prefill_tokens_per_sec`：`941.8080 / 943.1891 / 932.9298`，中位数 **941.81 tok/s**
-- 补充 6 轮连续 `B_batch`（`evidence/verify_candidate_b_batch.json`）：耗时稳定在 `10.5298s ~ 10.5729s`（吞吐 `242.13 ~ 243.12 tok/s`，中位数 `242.81 tok/s`），未出现 `fdc8638` 的 `14.24s` 队列序列化长尾。
+## 性能与同场对照
 
-### 同模型 8 轮 `ABBA BAAB` 配对对照（候选 vs `fdc8638`，`evidence/paired_exact_fusion.json`）
+独立完整三轮中位数（evidence/qkv_full3.json）：
+- TTFT：10.8808 ms。
+- Prefill：965.00 tok/s。
+- Decode：242.91 tok/s。
+- TPOT：7.4576 ms。
 
-在同一已加载模型与相同权重上，先后捕获候选 4 通道图池与 `fdc8638` 对照 4 通道图池，按 `ABBA BAAB` 交替执行 8 轮完整 256 预算 `B` 单条与批量请求。全部 8 轮在内存中逐 token 比对完全一致（`seq_matches_first_control = True`、`batch_matches_first_control = True`、`seq_matches_batch = True`），四轮中位数如下：
+同一模型保留两套独立四通道图池，c384103控制与本版按ABBA BAAB交替八轮；B完整256预算单/批输出在内存逐token比较，八轮全部一致，仅存输出哈希。以下为每组四轮中位数（evidence/paired_qkv.json），不能与独立三轮混用：
+- TTFT：11.3865 → 11.0087 ms，下降3.32%。
+- Prefill：922.15 → 953.84 tok/s。
+- Decode：241.56 → 241.48 tok/s，变化-0.03%。
+- TPOT：7.6400 → 7.5748 ms，下降0.85%。
 
-- `decode_tokens_per_sec`：对照 **178.75 tok/s**（`178.63..196.77`） vs 候选 **241.21 tok/s**（`241.10..241.30`），提升 **+34.94%**
-- `batch_wall_s`：对照 **14.3214s**（`13.0101..14.3313`） vs 候选 **10.6132s**（`10.6093..10.6180`），下降 **-25.89%**
-- `tpot_ms`：对照 **7.9895 ms**（`7.9536..8.0989`） vs 候选 **7.6661 ms**（`7.6225..7.7057`），下降 **-4.05%**
-- `ttft_ms`：对照 **11.5099 ms**（`11.4715..11.6443`） vs 候选 **11.3395 ms**（`11.2955..11.3927`），下降 **-1.48%**
-- `prefill_tokens_per_sec`：对照 **912.26 tok/s** vs 候选 **925.98 tok/s**，提升 **+1.50%**
+八轮测量完成后，汇总因未上传远端admission_rule.json报错；原始FAIL记录已保留。finalize_paired.py核对完整8轮样本、源码、分派及测试前29e2973提交的规则，仅离线恢复汇总，没有改样本、重测或重选门槛。
 
-## 凭证与复现
+这是QKV与Host精简的组合对照，不将全部收益归因单个核；每组仅四轮，范围见原始凭证。新QKV在M64组件微基准中仍退化，不能保证所有长度都更快。Prefill25%+TTFT15%的权重不等于可按40%直接折算总分；未重构未知全场best或承诺排名。
 
-`evidence/` 保存 `exact_fusion_full3.json`、`paired_exact_fusion.json`、`production_fault.json`、`verify_candidate_b_batch.json`、`diag_batch_jitter.json`、`team_submission_smoke.json`、`logits_reduce_probe.json`、`subnormal_probe.json`、`test-source-manifest.json`、`verification.json`、`package_validation.json`、`manifest.json` 及 `evidence/history/`。
-
-实测主文件 SHA256：
-- `submission/native_027.py`: `bf99db331cf8f828651d0d19479c057affdf66b85edc4df125938470513eb6ae`
-- `submission/candidate_support.py`: `96a454de6cd43615b600b3f2ae8b56f1d08b4c7b51e8c735d11fbf188cc07669`
-- `submission/rope_exact.py`: `94205caaf40f54ab93f6fe11eaa2520f7bfcfb40ff256bf3a00d443e67ddc7f2`
-- `submission/rope_exact.hip` / `kernels/rope_exact.hip`: `74d56830512517f66cab4891a0c5bdcfe26e2f8a6261a0f9a7c5e6789d0b9f77`
-- `submission/rope_exact.so`: `42d720225ab49285c17a3a6274fa99e127bd003f66cc584dfaa93fb85bb771f1`
-- `submission/logits_reduce.hip`: `11be3e992b1d05ef5e47e2645d37b69b06d33edce66627f92c3600189e66f814`
-- `submission/mlp_gemv_probe.hip`: `6a4e633186282a6f9c7658ebea5dfeeeddcea57129d919a82baaa935a5367403`
+## 复现与凭证
 
 ```bash
 export CONTEST_CODE_DIR=/组委会提供的完整评测工作目录/code
@@ -71,6 +55,4 @@ cd team_submission
 bash run.sh --formal --policy "$CONTEST_CODE_DIR/config/practice_policy.json"
 ```
 
-已通过 `run.sh --formal --policy "$CONTEST_CODE_DIR/config/practice_policy.json"` 端到端复测（`evidence/team_submission_smoke.json`，SHA256 `6bb2816718cd569e5bdcfb5f7ba8178e5b54186b90af796004e2ac7e825eb3cb`）：`run.sh` 重新编译生成的 `rope_exact.so` / `mlp_gemv.so` 及 `.build.json` 哈希与预编译库完全一致；完整 3 轮 `status=PASS`（每轮 `A` 单/批量 `10/10 exact`、`C` 匹配率 `1.0`、`kv_cache_oom=False`），中位数：`decode_tokens_per_sec = 242.54 tok/s`、`tpot_ms = 7.4549 ms`、`ttft_ms = 11.2406 ms`、`prefill_tokens_per_sec = 934.11 tok/s`、`c_process_peak_allocated_mb = 5797.78 MiB`。
-
-正式阈值下发后，由组委会使用正式 `evaluation_policy.json` 复测。无 `--policy` 时使用官方默认正式规则（`null` 将拒绝运行，不应自行改阈值或生成参考）。
+不传--policy时使用官方正式策略；阈值为null时拒绝运行，不自行修改阈值或生成参考。evidence保存完整三轮、配对、异常及数值/微基准凭证；history/c384103明确为旧基底证据。test-source-manifest对应实测源码，source-manifest仅元数据在测试后更新并记录差值。独立run.sh包装入口重新编译后另三轮PASS：A单/批各10/10 exact、C四档均1.0，无OOM；TTFT 10.9421ms、Prefill 959.60tok/s、Decode 242.74tok/s、TPOT 7.4994ms。新QKV及原有库均与工程门禁构建字节相同，详见team_submission_smoke.json与smoke_verification.json。入口启动器未单独保存数值退出码，不冒称已采集；新鲜完整官方结果为PASS且日志无Traceback。

@@ -1,0 +1,18 @@
+{
+  "scope": "predeclared engineering gate, not official policy",
+  "required": "full3 A single/batch exact + C practice; no new B outputs; actual fault-stop tests; same-model paired TTFT improvement >1%; TPOT and Decode median no >2% regression",
+  "ttft_reduction_must_exceed": 0.01,
+  "max_tpot_increase": 0.02,
+  "max_decode_reduction": 0.02,
+  "source_base": "c384103",
+  "candidate_features": [
+    "initial short-prefill QKV+RoPE native MMAC",
+    "remove redundant Prefill backend context and metadata reset; required boundary sync retained"
+  ],
+  "not_enabled": [
+    "new MLP",
+    "new down",
+    "new o",
+    "FlashAttention"
+  ]
+}
