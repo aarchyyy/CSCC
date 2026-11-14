@@ -1,12 +1,13 @@
 # CSCC 先导杯竞赛仓库
 
-## 第一题：Qwen2.5-1.5B-Instruct 推理优化（20261114）
+## 第一题：Qwen2.5-1.5B-Instruct 推理优化（20261114，精确结果规约）
 
 - 当前优化分支的交付目录：[team_submission/](team_submission/)，[技术报告](team_submission/report.md)，规则来自[第一题_4](第一题_4/)。
-- 在原QKV/MLP融合上加入保持FMA累加和归约顺序的两项预加载，以及每步token/finite单次传回。默认并要求REPLAY_CHUNK=1，异常请求在下一模型前向前报错；EOS无单请求过冲。
-- BW/gfx936上，0.98练习策略三轮：A单条和批量每轮各10/10，C四条每轮位置匹配率1.0，无OOM。中位数Decode **195.78 token/s**、TPOT **7.827 ms**、TTFT **11.333 ms**、Prefill **926.48 token/s**。[完整结果](team_submission/evidence/strict_full3.json)
-- 同模型同权重12轮交替（每组4轮）：候选相对严格逐步检查原版，Decode **+5.99%**、TPOT **−8.23%**；相对原chunk8版本分别为 **+5.09%**、**−3.85%**，后者异常时序不同。所有B单条/批量完整输出逐token相同。[配对证据](team_submission/evidence/paired_safe.json)
-- 候选有一轮Decode降至177.62 token/s，原因未定位；不丢弃该轮。真实Qwen六项NaN/Inf注入均报错，前向计数恰停于目标。[报告边界](team_submission/report.md)
+- 保留此前QKV/MLP融合、保序预加载、每步token/finite单次传回；新增Decode的argmax/finite两级HIP比较规约，不改变模型浮点累加路径。默认并要求REPLAY_CHUNK=1，异常请求在下一模型前向前报错；EOS无单请求过冲。
+- BW/gfx936，0.98练习策略完整三轮：A单条/批量每轮各10/10，C四条每轮位置匹配率1.0，无OOM。独立三轮中位数Decode **179.15 token/s**、TPOT **7.773 ms**、TTFT **11.452 ms**、Prefill **916.85 token/s**。[完整结果](team_submission/evidence/logits_full3.json)
+- 同模型同权重八轮ABBA BAAB、每组4轮：相对df93243原规约，Decode **177.60→196.60 token/s（+10.70%）**，TPOT **7.979→7.886 ms（−1.17%）**，全部B单条/批量完整输出一致。[配对凭证](team_submission/evidence/paired_logits.json)
+- 固定真实模型单步耗时 **−1.23%**；批量收益更大且独立三轮Decode为 **179.15/197.05/178.61**，原因未定位，不宣称稳定10.70%。168组、45组FP16边界和最终源码六项真实NaN/Inf故障探针通过。[报告与边界](team_submission/report.md)
+- o_proj、down_proj及短Prefill候选均未接入，见[本轮验证结论](problem-1/experiments/20261114-blueprint/本轮验证结论.md)。[标准目录ZIP](problem-1/experiments/20261114-blueprint/P1精确结果规约交付包_20261114.zip)已校验与顶层逐文件一致。
 - 正式C阈值仍为null，以上是练习验收，不代表正式通过、任意输入保证或排名。起点融合MLP相对旧“拼接线性+独立激活”对照的历史B分叉风险仍需保留；本轮未新增所测B输出差异。
 
 复现：

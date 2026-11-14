@@ -12,7 +12,7 @@ import time
 import torch
 import transformers.models.qwen2.modeling_qwen2 as qwen
 
-FROZEN_SHA = 'f3ab09f7d533435f601ab04b0b4f8435d2a8ada92e5eb58378d3660bc08303b1'
+FROZEN_SHA = 'c01dcacb83f8eb9962c590c1a84ac8ff8a5309b3c11a8df4aedd88f62e6b82ec'
 
 
 def sha(path):
@@ -20,6 +20,8 @@ def sha(path):
 
 
 def construct(model_id, mode, here):
+    if os.environ.get('FUSED_LOGITS', '1') not in ('0', '1'):
+        raise ValueError('FUSED_LOGITS must be 0 or 1')
     if int(os.environ.get('REPLAY_CHUNK', '1')) != 1:
         raise ValueError('Strict candidate requires REPLAY_CHUNK=1')
     if mode not in ('rope', 'combined'):
@@ -117,6 +119,31 @@ def construct(model_id, mode, here):
             raise RuntimeError(f'MLP GEMV HIP launch failed: {rc}')
         operator._mlp_probe_dispatches += 1
         return module.down_proj(output)
+
+    # Isolated experiment: prepare this library before any Graph capture.
+    # Keep the CDLL and temporary-directory owner alive through the operator.
+    logits_source = here / 'logits_reduce.hip'
+    logits_build_dir = tempfile.TemporaryDirectory(prefix='qwen_logits_reduce_')
+    logits_library_path = os.path.join(logits_build_dir.name, 'logits_reduce.so')
+    logits_command = ['/opt/dtk/bin/hipcc', '-O3', '-std=c++17', '-shared', '-fPIC',
+                      '-fno-fast-math', '-ffp-contract=off',
+                      f'--offload-arch={architecture}', str(logits_source), '-o', logits_library_path]
+    logits_result = subprocess.run(logits_command, stdout=subprocess.PIPE,
+                                   stderr=subprocess.STDOUT, text=True)
+    if logits_result.returncode:
+        raise RuntimeError(f'Logits reduction HIP compilation failed: {logits_result.stdout}')
+    logits_library = ctypes.CDLL(logits_library_path)
+    logits_run = logits_library.run_logits_reduce
+    logits_run.argtypes = ([ctypes.c_void_p, ctypes.c_int] + [ctypes.c_void_p] * 6
+                          + [ctypes.c_int, ctypes.c_int64, ctypes.c_void_p])
+    logits_run.restype = ctypes.c_int
+    logits_build = {'source_sha256': sha(logits_source),
+                    'library_sha256': hashlib.sha256(open(logits_library_path, 'rb').read()).hexdigest(),
+                    'arch': architecture, 'command': logits_command}
+    operator._logits_reducer = {'run': logits_run, 'library': logits_library,
+                               'build_dir': logits_build_dir, 'build': logits_build,
+                               'dispatches': 0}
+    print('LOGITS_REDUCE_EXPERIMENT', json.dumps(logits_build), flush=True)
 
     operator.forward_mlp = mlp_probe_forward
     operator._mlp_baseline_forward = original_forward_mlp
@@ -423,6 +450,8 @@ def construct(model_id, mode, here):
         rope_build=build, rope_capture_dispatches=operator.launch_count,
         rope_capture_fallbacks=operator.fallback_count,
         qkv_python_dispatches_during_setup=qkv_dispatches,
+        logits_reduce_build=logits_build,
+        logits_python_dispatches_during_setup=operator._logits_reducer['dispatches'],
         concat_preparation=controllers[0].preparation if controllers else None,
         scope='Generic setup before capture; finite checks run inside inference timing.')
     runner._final_rope_operator = operator

@@ -1,0 +1,1605 @@
+{
+  "status": "PASS",
+  "scope": "Synthetic-logits standalone reduction and host-check probe; not a whole-model gate.",
+  "source_sha256": "11be3e992b1d05ef5e47e2645d37b69b06d33edce66627f92c3600189e66f814",
+  "script_sha256": "825b0844e77abfd015b1aab9d901196a8c053d5890b512f93017b729983d826f",
+  "library_sha256": "ad64d449c6803fb9dffb3b2a84a5fda45bc2be9dde7d208664e5521b7386655c",
+  "command": [
+    "/opt/dtk/bin/hipcc",
+    "-O3",
+    "-std=c++17",
+    "-shared",
+    "-fPIC",
+    "-fno-fast-math",
+    "-ffp-contract=off",
+    "--offload-arch=gfx936:sramecc+:xnack-",
+    "/public/home/xdzs2026_b0113/20261114-blueprint/logits_reduce/logits_reduce.hip",
+    "-o",
+    "/public/home/xdzs2026_b0113/20261114-blueprint/logits_reduce/logits_reduce.so"
+  ],
+  "arch": "gfx936:sramecc+:xnack-",
+  "torch": "2.4.1",
+  "hip": "6.1.25065",
+  "cases": [
+    {
+      "n": 1,
+      "name": "random",
+      "finite": true,
+      "token_equal_on_finite": true,
+      "host_raised_on_nonfinite": false,
+      "position_after": 14,
+      "passed": true
+    },
+    {
+      "n": 1,
+      "name": "all_equal",
+      "finite": true,
+      "token_equal_on_finite": true,
+      "host_raised_on_nonfinite": false,
+      "position_after": 14,
+      "passed": true
+    },
+    {
+      "n": 1,
+      "name": "first_last_tie",
+      "finite": true,
+      "token_equal_on_finite": true,
+      "host_raised_on_nonfinite": false,
+      "position_after": 14,
+      "passed": true
+    },
+    {
+      "n": 1,
+      "name": "half_extreme_tie",
+      "finite": true,
+      "token_equal_on_finite": true,
+      "host_raised_on_nonfinite": false,
+      "position_after": 14,
+      "passed": true
+    },
+    {
+      "n": 1,
+      "name": "signed_zero_ties",
+      "finite": true,
+      "token_equal_on_finite": true,
+      "host_raised_on_nonfinite": false,
+      "position_after": 14,
+      "passed": true
+    },
+    {
+      "n": 1,
+      "name": "nan_first",
+      "finite": false,
+      "token_equal_on_finite": null,
+      "host_raised_on_nonfinite": true,
+      "position_after": 14,
+      "passed": true
+    },
+    {
+      "n": 1,
+      "name": "nan_middle",
+      "finite": false,
+      "token_equal_on_finite": null,
+      "host_raised_on_nonfinite": true,
+      "position_after": 14,
+      "passed": true
+    },
+    {
+      "n": 1,
+      "name": "nan_last",
+      "finite": false,
+      "token_equal_on_finite": null,
+      "host_raised_on_nonfinite": true,
+      "position_after": 14,
+      "passed": true
+    },
+    {
+      "n": 1,
+      "name": "positive_inf",
+      "finite": false,
+      "token_equal_on_finite": null,
+      "host_raised_on_nonfinite": true,
+      "position_after": 14,
+      "passed": true
+    },
+    {
+      "n": 1,
+      "name": "negative_inf",
+      "finite": false,
+      "token_equal_on_finite": null,
+      "host_raised_on_nonfinite": true,
+      "position_after": 14,
+      "passed": true
+    },
+    {
+      "n": 1,
+      "name": "all_negative_inf",
+      "finite": false,
+      "token_equal_on_finite": null,
+      "host_raised_on_nonfinite": true,
+      "position_after": 14,
+      "passed": true
+    },
+    {
+      "n": 1,
+      "name": "all_nan",
+      "finite": false,
+      "token_equal_on_finite": null,
+      "host_raised_on_nonfinite": true,
+      "position_after": 14,
+      "passed": true
+    },
+    {
+      "n": 2,
+      "name": "random",
+      "finite": true,
+      "token_equal_on_finite": true,
+      "host_raised_on_nonfinite": false,
+      "position_after": 14,
+      "passed": true
+    },
+    {
+      "n": 2,
+      "name": "all_equal",
+      "finite": true,
+      "token_equal_on_finite": true,
+      "host_raised_on_nonfinite": false,
+      "position_after": 14,
+      "passed": true
+    },
+    {
+      "n": 2,
+      "name": "first_last_tie",
+      "finite": true,
+      "token_equal_on_finite": true,
+      "host_raised_on_nonfinite": false,
+      "position_after": 14,
+      "passed": true
+    },
+    {
+      "n": 2,
+      "name": "half_extreme_tie",
+      "finite": true,
+      "token_equal_on_finite": true,
+      "host_raised_on_nonfinite": false,
+      "position_after": 14,
+      "passed": true
+    },
+    {
+      "n": 2,
+      "name": "signed_zero_ties",
+      "finite": true,
+      "token_equal_on_finite": true,
+      "host_raised_on_nonfinite": false,
+      "position_after": 14,
+      "passed": true
+    },
+    {
+      "n": 2,
+      "name": "nan_first",
+      "finite": false,
+      "token_equal_on_finite": null,
+      "host_raised_on_nonfinite": true,
+      "position_after": 14,
+      "passed": true
+    },
+    {
+      "n": 2,
+      "name": "nan_middle",
+      "finite": false,
+      "token_equal_on_finite": null,
+      "host_raised_on_nonfinite": true,
+      "position_after": 14,
+      "passed": true
+    },
+    {
+      "n": 2,
+      "name": "nan_last",
+      "finite": false,
+      "token_equal_on_finite": null,
+      "host_raised_on_nonfinite": true,
+      "position_after": 14,
+      "passed": true
+    },
+    {
+      "n": 2,
+      "name": "positive_inf",
+      "finite": false,
+      "token_equal_on_finite": null,
+      "host_raised_on_nonfinite": true,
+      "position_after": 14,
+      "passed": true
+    },
+    {
+      "n": 2,
+      "name": "negative_inf",
+      "finite": false,
+      "token_equal_on_finite": null,
+      "host_raised_on_nonfinite": true,
+      "position_after": 14,
+      "passed": true
+    },
+    {
+      "n": 2,
+      "name": "all_negative_inf",
+      "finite": false,
+      "token_equal_on_finite": null,
+      "host_raised_on_nonfinite": true,
+      "position_after": 14,
+      "passed": true
+    },
+    {
+      "n": 2,
+      "name": "all_nan",
+      "finite": false,
+      "token_equal_on_finite": null,
+      "host_raised_on_nonfinite": true,
+      "position_after": 14,
+      "passed": true
+    },
+    {
+      "n": 31,
+      "name": "random",
+      "finite": true,
+      "token_equal_on_finite": true,
+      "host_raised_on_nonfinite": false,
+      "position_after": 14,
+      "passed": true
+    },
+    {
+      "n": 31,
+      "name": "all_equal",
+      "finite": true,
+      "token_equal_on_finite": true,
+      "host_raised_on_nonfinite": false,
+      "position_after": 14,
+      "passed": true
+    },
+    {
+      "n": 31,
+      "name": "first_last_tie",
+      "finite": true,
+      "token_equal_on_finite": true,
+      "host_raised_on_nonfinite": false,
+      "position_after": 14,
+      "passed": true
+    },
+    {
+      "n": 31,
+      "name": "half_extreme_tie",
+      "finite": true,
+      "token_equal_on_finite": true,
+      "host_raised_on_nonfinite": false,
+      "position_after": 14,
+      "passed": true
+    },
+    {
+      "n": 31,
+      "name": "signed_zero_ties",
+      "finite": true,
+      "token_equal_on_finite": true,
+      "host_raised_on_nonfinite": false,
+      "position_after": 14,
+      "passed": true
+    },
+    {
+      "n": 31,
+      "name": "nan_first",
+      "finite": false,
+      "token_equal_on_finite": null,
+      "host_raised_on_nonfinite": true,
+      "position_after": 14,
+      "passed": true
+    },
+    {
+      "n": 31,
+      "name": "nan_middle",
+      "finite": false,
+      "token_equal_on_finite": null,
+      "host_raised_on_nonfinite": true,
+      "position_after": 14,
+      "passed": true
+    },
+    {
+      "n": 31,
+      "name": "nan_last",
+      "finite": false,
+      "token_equal_on_finite": null,
+      "host_raised_on_nonfinite": true,
+      "position_after": 14,
+      "passed": true
+    },
+    {
+      "n": 31,
+      "name": "positive_inf",
+      "finite": false,
+      "token_equal_on_finite": null,
+      "host_raised_on_nonfinite": true,
+      "position_after": 14,
+      "passed": true
+    },
+    {
+      "n": 31,
+      "name": "negative_inf",
+      "finite": false,
+      "token_equal_on_finite": null,
+      "host_raised_on_nonfinite": true,
+      "position_after": 14,
+      "passed": true
+    },
+    {
+      "n": 31,
+      "name": "all_negative_inf",
+      "finite": false,
+      "token_equal_on_finite": null,
+      "host_raised_on_nonfinite": true,
+      "position_after": 14,
+      "passed": true
+    },
+    {
+      "n": 31,
+      "name": "all_nan",
+      "finite": false,
+      "token_equal_on_finite": null,
+      "host_raised_on_nonfinite": true,
+      "position_after": 14,
+      "passed": true
+    },
+    {
+      "n": 63,
+      "name": "random",
+      "finite": true,
+      "token_equal_on_finite": true,
+      "host_raised_on_nonfinite": false,
+      "position_after": 14,
+      "passed": true
+    },
+    {
+      "n": 63,
+      "name": "all_equal",
+      "finite": true,
+      "token_equal_on_finite": true,
+      "host_raised_on_nonfinite": false,
+      "position_after": 14,
+      "passed": true
+    },
+    {
+      "n": 63,
+      "name": "first_last_tie",
+      "finite": true,
+      "token_equal_on_finite": true,
+      "host_raised_on_nonfinite": false,
+      "position_after": 14,
+      "passed": true
+    },
+    {
+      "n": 63,
+      "name": "half_extreme_tie",
+      "finite": true,
+      "token_equal_on_finite": true,
+      "host_raised_on_nonfinite": false,
+      "position_after": 14,
+      "passed": true
+    },
+    {
+      "n": 63,
+      "name": "signed_zero_ties",
+      "finite": true,
+      "token_equal_on_finite": true,
+      "host_raised_on_nonfinite": false,
+      "position_after": 14,
+      "passed": true
+    },
+    {
+      "n": 63,
+      "name": "nan_first",
+      "finite": false,
+      "token_equal_on_finite": null,
+      "host_raised_on_nonfinite": true,
+      "position_after": 14,
+      "passed": true
+    },
+    {
+      "n": 63,
+      "name": "nan_middle",
+      "finite": false,
+      "token_equal_on_finite": null,
+      "host_raised_on_nonfinite": true,
+      "position_after": 14,
+      "passed": true
+    },
+    {
+      "n": 63,
+      "name": "nan_last",
+      "finite": false,
+      "token_equal_on_finite": null,
+      "host_raised_on_nonfinite": true,
+      "position_after": 14,
+      "passed": true
+    },
+    {
+      "n": 63,
+      "name": "positive_inf",
+      "finite": false,
+      "token_equal_on_finite": null,
+      "host_raised_on_nonfinite": true,
+      "position_after": 14,
+      "passed": true
+    },
+    {
+      "n": 63,
+      "name": "negative_inf",
+      "finite": false,
+      "token_equal_on_finite": null,
+      "host_raised_on_nonfinite": true,
+      "position_after": 14,
+      "passed": true
+    },
+    {
+      "n": 63,
+      "name": "all_negative_inf",
+      "finite": false,
+      "token_equal_on_finite": null,
+      "host_raised_on_nonfinite": true,
+      "position_after": 14,
+      "passed": true
+    },
+    {
+      "n": 63,
+      "name": "all_nan",
+      "finite": false,
+      "token_equal_on_finite": null,
+      "host_raised_on_nonfinite": true,
+      "position_after": 14,
+      "passed": true
+    },
+    {
+      "n": 64,
+      "name": "random",
+      "finite": true,
+      "token_equal_on_finite": true,
+      "host_raised_on_nonfinite": false,
+      "position_after": 14,
+      "passed": true
+    },
+    {
+      "n": 64,
+      "name": "all_equal",
+      "finite": true,
+      "token_equal_on_finite": true,
+      "host_raised_on_nonfinite": false,
+      "position_after": 14,
+      "passed": true
+    },
+    {
+      "n": 64,
+      "name": "first_last_tie",
+      "finite": true,
+      "token_equal_on_finite": true,
+      "host_raised_on_nonfinite": false,
+      "position_after": 14,
+      "passed": true
+    },
+    {
+      "n": 64,
+      "name": "half_extreme_tie",
+      "finite": true,
+      "token_equal_on_finite": true,
+      "host_raised_on_nonfinite": false,
+      "position_after": 14,
+      "passed": true
+    },
+    {
+      "n": 64,
+      "name": "signed_zero_ties",
+      "finite": true,
+      "token_equal_on_finite": true,
+      "host_raised_on_nonfinite": false,
+      "position_after": 14,
+      "passed": true
+    },
+    {
+      "n": 64,
+      "name": "nan_first",
+      "finite": false,
+      "token_equal_on_finite": null,
+      "host_raised_on_nonfinite": true,
+      "position_after": 14,
+      "passed": true
+    },
+    {
+      "n": 64,
+      "name": "nan_middle",
+      "finite": false,
+      "token_equal_on_finite": null,
+      "host_raised_on_nonfinite": true,
+      "position_after": 14,
+      "passed": true
+    },
+    {
+      "n": 64,
+      "name": "nan_last",
+      "finite": false,
+      "token_equal_on_finite": null,
+      "host_raised_on_nonfinite": true,
+      "position_after": 14,
+      "passed": true
+    },
+    {
+      "n": 64,
+      "name": "positive_inf",
+      "finite": false,
+      "token_equal_on_finite": null,
+      "host_raised_on_nonfinite": true,
+      "position_after": 14,
+      "passed": true
+    },
+    {
+      "n": 64,
+      "name": "negative_inf",
+      "finite": false,
+      "token_equal_on_finite": null,
+      "host_raised_on_nonfinite": true,
+      "position_after": 14,
+      "passed": true
+    },
+    {
+      "n": 64,
+      "name": "all_negative_inf",
+      "finite": false,
+      "token_equal_on_finite": null,
+      "host_raised_on_nonfinite": true,
+      "position_after": 14,
+      "passed": true
+    },
+    {
+      "n": 64,
+      "name": "all_nan",
+      "finite": false,
+      "token_equal_on_finite": null,
+      "host_raised_on_nonfinite": true,
+      "position_after": 14,
+      "passed": true
+    },
+    {
+      "n": 65,
+      "name": "random",
+      "finite": true,
+      "token_equal_on_finite": true,
+      "host_raised_on_nonfinite": false,
+      "position_after": 14,
+      "passed": true
+    },
+    {
+      "n": 65,
+      "name": "all_equal",
+      "finite": true,
+      "token_equal_on_finite": true,
+      "host_raised_on_nonfinite": false,
+      "position_after": 14,
+      "passed": true
+    },
+    {
+      "n": 65,
+      "name": "first_last_tie",
+      "finite": true,
+      "token_equal_on_finite": true,
+      "host_raised_on_nonfinite": false,
+      "position_after": 14,
+      "passed": true
+    },
+    {
+      "n": 65,
+      "name": "half_extreme_tie",
+      "finite": true,
+      "token_equal_on_finite": true,
+      "host_raised_on_nonfinite": false,
+      "position_after": 14,
+      "passed": true
+    },
+    {
+      "n": 65,
+      "name": "signed_zero_ties",
+      "finite": true,
+      "token_equal_on_finite": true,
+      "host_raised_on_nonfinite": false,
+      "position_after": 14,
+      "passed": true
+    },
+    {
+      "n": 65,
+      "name": "nan_first",
+      "finite": false,
+      "token_equal_on_finite": null,
+      "host_raised_on_nonfinite": true,
+      "position_after": 14,
+      "passed": true
+    },
+    {
+      "n": 65,
+      "name": "nan_middle",
+      "finite": false,
+      "token_equal_on_finite": null,
+      "host_raised_on_nonfinite": true,
+      "position_after": 14,
+      "passed": true
+    },
+    {
+      "n": 65,
+      "name": "nan_last",
+      "finite": false,
+      "token_equal_on_finite": null,
+      "host_raised_on_nonfinite": true,
+      "position_after": 14,
+      "passed": true
+    },
+    {
+      "n": 65,
+      "name": "positive_inf",
+      "finite": false,
+      "token_equal_on_finite": null,
+      "host_raised_on_nonfinite": true,
+      "position_after": 14,
+      "passed": true
+    },
+    {
+      "n": 65,
+      "name": "negative_inf",
+      "finite": false,
+      "token_equal_on_finite": null,
+      "host_raised_on_nonfinite": true,
+      "position_after": 14,
+      "passed": true
+    },
+    {
+      "n": 65,
+      "name": "all_negative_inf",
+      "finite": false,
+      "token_equal_on_finite": null,
+      "host_raised_on_nonfinite": true,
+      "position_after": 14,
+      "passed": true
+    },
+    {
+      "n": 65,
+      "name": "all_nan",
+      "finite": false,
+      "token_equal_on_finite": null,
+      "host_raised_on_nonfinite": true,
+      "position_after": 14,
+      "passed": true
+    },
+    {
+      "n": 255,
+      "name": "random",
+      "finite": true,
+      "token_equal_on_finite": true,
+      "host_raised_on_nonfinite": false,
+      "position_after": 14,
+      "passed": true
+    },
+    {
+      "n": 255,
+      "name": "all_equal",
+      "finite": true,
+      "token_equal_on_finite": true,
+      "host_raised_on_nonfinite": false,
+      "position_after": 14,
+      "passed": true
+    },
+    {
+      "n": 255,
+      "name": "first_last_tie",
+      "finite": true,
+      "token_equal_on_finite": true,
+      "host_raised_on_nonfinite": false,
+      "position_after": 14,
+      "passed": true
+    },
+    {
+      "n": 255,
+      "name": "half_extreme_tie",
+      "finite": true,
+      "token_equal_on_finite": true,
+      "host_raised_on_nonfinite": false,
+      "position_after": 14,
+      "passed": true
+    },
+    {
+      "n": 255,
+      "name": "signed_zero_ties",
+      "finite": true,
+      "token_equal_on_finite": true,
+      "host_raised_on_nonfinite": false,
+      "position_after": 14,
+      "passed": true
+    },
+    {
+      "n": 255,
+      "name": "nan_first",
+      "finite": false,
+      "token_equal_on_finite": null,
+      "host_raised_on_nonfinite": true,
+      "position_after": 14,
+      "passed": true
+    },
+    {
+      "n": 255,
+      "name": "nan_middle",
+      "finite": false,
+      "token_equal_on_finite": null,
+      "host_raised_on_nonfinite": true,
+      "position_after": 14,
+      "passed": true
+    },
+    {
+      "n": 255,
+      "name": "nan_last",
+      "finite": false,
+      "token_equal_on_finite": null,
+      "host_raised_on_nonfinite": true,
+      "position_after": 14,
+      "passed": true
+    },
+    {
+      "n": 255,
+      "name": "positive_inf",
+      "finite": false,
+      "token_equal_on_finite": null,
+      "host_raised_on_nonfinite": true,
+      "position_after": 14,
+      "passed": true
+    },
+    {
+      "n": 255,
+      "name": "negative_inf",
+      "finite": false,
+      "token_equal_on_finite": null,
+      "host_raised_on_nonfinite": true,
+      "position_after": 14,
+      "passed": true
+    },
+    {
+      "n": 255,
+      "name": "all_negative_inf",
+      "finite": false,
+      "token_equal_on_finite": null,
+      "host_raised_on_nonfinite": true,
+      "position_after": 14,
+      "passed": true
+    },
+    {
+      "n": 255,
+      "name": "all_nan",
+      "finite": false,
+      "token_equal_on_finite": null,
+      "host_raised_on_nonfinite": true,
+      "position_after": 14,
+      "passed": true
+    },
+    {
+      "n": 256,
+      "name": "random",
+      "finite": true,
+      "token_equal_on_finite": true,
+      "host_raised_on_nonfinite": false,
+      "position_after": 14,
+      "passed": true
+    },
+    {
+      "n": 256,
+      "name": "all_equal",
+      "finite": true,
+      "token_equal_on_finite": true,
+      "host_raised_on_nonfinite": false,
+      "position_after": 14,
+      "passed": true
+    },
+    {
+      "n": 256,
+      "name": "first_last_tie",
+      "finite": true,
+      "token_equal_on_finite": true,
+      "host_raised_on_nonfinite": false,
+      "position_after": 14,
+      "passed": true
+    },
+    {
+      "n": 256,
+      "name": "half_extreme_tie",
+      "finite": true,
+      "token_equal_on_finite": true,
+      "host_raised_on_nonfinite": false,
+      "position_after": 14,
+      "passed": true
+    },
+    {
+      "n": 256,
+      "name": "signed_zero_ties",
+      "finite": true,
+      "token_equal_on_finite": true,
+      "host_raised_on_nonfinite": false,
+      "position_after": 14,
+      "passed": true
+    },
+    {
+      "n": 256,
+      "name": "nan_first",
+      "finite": false,
+      "token_equal_on_finite": null,
+      "host_raised_on_nonfinite": true,
+      "position_after": 14,
+      "passed": true
+    },
+    {
+      "n": 256,
+      "name": "nan_middle",
+      "finite": false,
+      "token_equal_on_finite": null,
+      "host_raised_on_nonfinite": true,
+      "position_after": 14,
+      "passed": true
+    },
+    {
+      "n": 256,
+      "name": "nan_last",
+      "finite": false,
+      "token_equal_on_finite": null,
+      "host_raised_on_nonfinite": true,
+      "position_after": 14,
+      "passed": true
+    },
+    {
+      "n": 256,
+      "name": "positive_inf",
+      "finite": false,
+      "token_equal_on_finite": null,
+      "host_raised_on_nonfinite": true,
+      "position_after": 14,
+      "passed": true
+    },
+    {
+      "n": 256,
+      "name": "negative_inf",
+      "finite": false,
+      "token_equal_on_finite": null,
+      "host_raised_on_nonfinite": true,
+      "position_after": 14,
+      "passed": true
+    },
+    {
+      "n": 256,
+      "name": "all_negative_inf",
+      "finite": false,
+      "token_equal_on_finite": null,
+      "host_raised_on_nonfinite": true,
+      "position_after": 14,
+      "passed": true
+    },
+    {
+      "n": 256,
+      "name": "all_nan",
+      "finite": false,
+      "token_equal_on_finite": null,
+      "host_raised_on_nonfinite": true,
+      "position_after": 14,
+      "passed": true
+    },
+    {
+      "n": 257,
+      "name": "random",
+      "finite": true,
+      "token_equal_on_finite": true,
+      "host_raised_on_nonfinite": false,
+      "position_after": 14,
+      "passed": true
+    },
+    {
+      "n": 257,
+      "name": "all_equal",
+      "finite": true,
+      "token_equal_on_finite": true,
+      "host_raised_on_nonfinite": false,
+      "position_after": 14,
+      "passed": true
+    },
+    {
+      "n": 257,
+      "name": "first_last_tie",
+      "finite": true,
+      "token_equal_on_finite": true,
+      "host_raised_on_nonfinite": false,
+      "position_after": 14,
+      "passed": true
+    },
+    {
+      "n": 257,
+      "name": "half_extreme_tie",
+      "finite": true,
+      "token_equal_on_finite": true,
+      "host_raised_on_nonfinite": false,
+      "position_after": 14,
+      "passed": true
+    },
+    {
+      "n": 257,
+      "name": "signed_zero_ties",
+      "finite": true,
+      "token_equal_on_finite": true,
+      "host_raised_on_nonfinite": false,
+      "position_after": 14,
+      "passed": true
+    },
+    {
+      "n": 257,
+      "name": "nan_first",
+      "finite": false,
+      "token_equal_on_finite": null,
+      "host_raised_on_nonfinite": true,
+      "position_after": 14,
+      "passed": true
+    },
+    {
+      "n": 257,
+      "name": "nan_middle",
+      "finite": false,
+      "token_equal_on_finite": null,
+      "host_raised_on_nonfinite": true,
+      "position_after": 14,
+      "passed": true
+    },
+    {
+      "n": 257,
+      "name": "nan_last",
+      "finite": false,
+      "token_equal_on_finite": null,
+      "host_raised_on_nonfinite": true,
+      "position_after": 14,
+      "passed": true
+    },
+    {
+      "n": 257,
+      "name": "positive_inf",
+      "finite": false,
+      "token_equal_on_finite": null,
+      "host_raised_on_nonfinite": true,
+      "position_after": 14,
+      "passed": true
+    },
+    {
+      "n": 257,
+      "name": "negative_inf",
+      "finite": false,
+      "token_equal_on_finite": null,
+      "host_raised_on_nonfinite": true,
+      "position_after": 14,
+      "passed": true
+    },
+    {
+      "n": 257,
+      "name": "all_negative_inf",
+      "finite": false,
+      "token_equal_on_finite": null,
+      "host_raised_on_nonfinite": true,
+      "position_after": 14,
+      "passed": true
+    },
+    {
+      "n": 257,
+      "name": "all_nan",
+      "finite": false,
+      "token_equal_on_finite": null,
+      "host_raised_on_nonfinite": true,
+      "position_after": 14,
+      "passed": true
+    },
+    {
+      "n": 593,
+      "name": "random",
+      "finite": true,
+      "token_equal_on_finite": true,
+      "host_raised_on_nonfinite": false,
+      "position_after": 14,
+      "passed": true
+    },
+    {
+      "n": 593,
+      "name": "all_equal",
+      "finite": true,
+      "token_equal_on_finite": true,
+      "host_raised_on_nonfinite": false,
+      "position_after": 14,
+      "passed": true
+    },
+    {
+      "n": 593,
+      "name": "first_last_tie",
+      "finite": true,
+      "token_equal_on_finite": true,
+      "host_raised_on_nonfinite": false,
+      "position_after": 14,
+      "passed": true
+    },
+    {
+      "n": 593,
+      "name": "half_extreme_tie",
+      "finite": true,
+      "token_equal_on_finite": true,
+      "host_raised_on_nonfinite": false,
+      "position_after": 14,
+      "passed": true
+    },
+    {
+      "n": 593,
+      "name": "signed_zero_ties",
+      "finite": true,
+      "token_equal_on_finite": true,
+      "host_raised_on_nonfinite": false,
+      "position_after": 14,
+      "passed": true
+    },
+    {
+      "n": 593,
+      "name": "nan_first",
+      "finite": false,
+      "token_equal_on_finite": null,
+      "host_raised_on_nonfinite": true,
+      "position_after": 14,
+      "passed": true
+    },
+    {
+      "n": 593,
+      "name": "nan_middle",
+      "finite": false,
+      "token_equal_on_finite": null,
+      "host_raised_on_nonfinite": true,
+      "position_after": 14,
+      "passed": true
+    },
+    {
+      "n": 593,
+      "name": "nan_last",
+      "finite": false,
+      "token_equal_on_finite": null,
+      "host_raised_on_nonfinite": true,
+      "position_after": 14,
+      "passed": true
+    },
+    {
+      "n": 593,
+      "name": "positive_inf",
+      "finite": false,
+      "token_equal_on_finite": null,
+      "host_raised_on_nonfinite": true,
+      "position_after": 14,
+      "passed": true
+    },
+    {
+      "n": 593,
+      "name": "negative_inf",
+      "finite": false,
+      "token_equal_on_finite": null,
+      "host_raised_on_nonfinite": true,
+      "position_after": 14,
+      "passed": true
+    },
+    {
+      "n": 593,
+      "name": "all_negative_inf",
+      "finite": false,
+      "token_equal_on_finite": null,
+      "host_raised_on_nonfinite": true,
+      "position_after": 14,
+      "passed": true
+    },
+    {
+      "n": 593,
+      "name": "all_nan",
+      "finite": false,
+      "token_equal_on_finite": null,
+      "host_raised_on_nonfinite": true,
+      "position_after": 14,
+      "passed": true
+    },
+    {
+      "n": 594,
+      "name": "random",
+      "finite": true,
+      "token_equal_on_finite": true,
+      "host_raised_on_nonfinite": false,
+      "position_after": 14,
+      "passed": true
+    },
+    {
+      "n": 594,
+      "name": "all_equal",
+      "finite": true,
+      "token_equal_on_finite": true,
+      "host_raised_on_nonfinite": false,
+      "position_after": 14,
+      "passed": true
+    },
+    {
+      "n": 594,
+      "name": "first_last_tie",
+      "finite": true,
+      "token_equal_on_finite": true,
+      "host_raised_on_nonfinite": false,
+      "position_after": 14,
+      "passed": true
+    },
+    {
+      "n": 594,
+      "name": "half_extreme_tie",
+      "finite": true,
+      "token_equal_on_finite": true,
+      "host_raised_on_nonfinite": false,
+      "position_after": 14,
+      "passed": true
+    },
+    {
+      "n": 594,
+      "name": "signed_zero_ties",
+      "finite": true,
+      "token_equal_on_finite": true,
+      "host_raised_on_nonfinite": false,
+      "position_after": 14,
+      "passed": true
+    },
+    {
+      "n": 594,
+      "name": "nan_first",
+      "finite": false,
+      "token_equal_on_finite": null,
+      "host_raised_on_nonfinite": true,
+      "position_after": 14,
+      "passed": true
+    },
+    {
+      "n": 594,
+      "name": "nan_middle",
+      "finite": false,
+      "token_equal_on_finite": null,
+      "host_raised_on_nonfinite": true,
+      "position_after": 14,
+      "passed": true
+    },
+    {
+      "n": 594,
+      "name": "nan_last",
+      "finite": false,
+      "token_equal_on_finite": null,
+      "host_raised_on_nonfinite": true,
+      "position_after": 14,
+      "passed": true
+    },
+    {
+      "n": 594,
+      "name": "positive_inf",
+      "finite": false,
+      "token_equal_on_finite": null,
+      "host_raised_on_nonfinite": true,
+      "position_after": 14,
+      "passed": true
+    },
+    {
+      "n": 594,
+      "name": "negative_inf",
+      "finite": false,
+      "token_equal_on_finite": null,
+      "host_raised_on_nonfinite": true,
+      "position_after": 14,
+      "passed": true
+    },
+    {
+      "n": 594,
+      "name": "all_negative_inf",
+      "finite": false,
+      "token_equal_on_finite": null,
+      "host_raised_on_nonfinite": true,
+      "position_after": 14,
+      "passed": true
+    },
+    {
+      "n": 594,
+      "name": "all_nan",
+      "finite": false,
+      "token_equal_on_finite": null,
+      "host_raised_on_nonfinite": true,
+      "position_after": 14,
+      "passed": true
+    },
+    {
+      "n": 151935,
+      "name": "random",
+      "finite": true,
+      "token_equal_on_finite": true,
+      "host_raised_on_nonfinite": false,
+      "position_after": 14,
+      "passed": true
+    },
+    {
+      "n": 151935,
+      "name": "all_equal",
+      "finite": true,
+      "token_equal_on_finite": true,
+      "host_raised_on_nonfinite": false,
+      "position_after": 14,
+      "passed": true
+    },
+    {
+      "n": 151935,
+      "name": "first_last_tie",
+      "finite": true,
+      "token_equal_on_finite": true,
+      "host_raised_on_nonfinite": false,
+      "position_after": 14,
+      "passed": true
+    },
+    {
+      "n": 151935,
+      "name": "half_extreme_tie",
+      "finite": true,
+      "token_equal_on_finite": true,
+      "host_raised_on_nonfinite": false,
+      "position_after": 14,
+      "passed": true
+    },
+    {
+      "n": 151935,
+      "name": "signed_zero_ties",
+      "finite": true,
+      "token_equal_on_finite": true,
+      "host_raised_on_nonfinite": false,
+      "position_after": 14,
+      "passed": true
+    },
+    {
+      "n": 151935,
+      "name": "nan_first",
+      "finite": false,
+      "token_equal_on_finite": null,
+      "host_raised_on_nonfinite": true,
+      "position_after": 14,
+      "passed": true
+    },
+    {
+      "n": 151935,
+      "name": "nan_middle",
+      "finite": false,
+      "token_equal_on_finite": null,
+      "host_raised_on_nonfinite": true,
+      "position_after": 14,
+      "passed": true
+    },
+    {
+      "n": 151935,
+      "name": "nan_last",
+      "finite": false,
+      "token_equal_on_finite": null,
+      "host_raised_on_nonfinite": true,
+      "position_after": 14,
+      "passed": true
+    },
+    {
+      "n": 151935,
+      "name": "positive_inf",
+      "finite": false,
+      "token_equal_on_finite": null,
+      "host_raised_on_nonfinite": true,
+      "position_after": 14,
+      "passed": true
+    },
+    {
+      "n": 151935,
+      "name": "negative_inf",
+      "finite": false,
+      "token_equal_on_finite": null,
+      "host_raised_on_nonfinite": true,
+      "position_after": 14,
+      "passed": true
+    },
+    {
+      "n": 151935,
+      "name": "all_negative_inf",
+      "finite": false,
+      "token_equal_on_finite": null,
+      "host_raised_on_nonfinite": true,
+      "position_after": 14,
+      "passed": true
+    },
+    {
+      "n": 151935,
+      "name": "all_nan",
+      "finite": false,
+      "token_equal_on_finite": null,
+      "host_raised_on_nonfinite": true,
+      "position_after": 14,
+      "passed": true
+    },
+    {
+      "n": 151936,
+      "name": "random",
+      "finite": true,
+      "token_equal_on_finite": true,
+      "host_raised_on_nonfinite": false,
+      "position_after": 14,
+      "passed": true
+    },
+    {
+      "n": 151936,
+      "name": "all_equal",
+      "finite": true,
+      "token_equal_on_finite": true,
+      "host_raised_on_nonfinite": false,
+      "position_after": 14,
+      "passed": true
+    },
+    {
+      "n": 151936,
+      "name": "first_last_tie",
+      "finite": true,
+      "token_equal_on_finite": true,
+      "host_raised_on_nonfinite": false,
+      "position_after": 14,
+      "passed": true
+    },
+    {
+      "n": 151936,
+      "name": "half_extreme_tie",
+      "finite": true,
+      "token_equal_on_finite": true,
+      "host_raised_on_nonfinite": false,
+      "position_after": 14,
+      "passed": true
+    },
+    {
+      "n": 151936,
+      "name": "signed_zero_ties",
+      "finite": true,
+      "token_equal_on_finite": true,
+      "host_raised_on_nonfinite": false,
+      "position_after": 14,
+      "passed": true
+    },
+    {
+      "n": 151936,
+      "name": "nan_first",
+      "finite": false,
+      "token_equal_on_finite": null,
+      "host_raised_on_nonfinite": true,
+      "position_after": 14,
+      "passed": true
+    },
+    {
+      "n": 151936,
+      "name": "nan_middle",
+      "finite": false,
+      "token_equal_on_finite": null,
+      "host_raised_on_nonfinite": true,
+      "position_after": 14,
+      "passed": true
+    },
+    {
+      "n": 151936,
+      "name": "nan_last",
+      "finite": false,
+      "token_equal_on_finite": null,
+      "host_raised_on_nonfinite": true,
+      "position_after": 14,
+      "passed": true
+    },
+    {
+      "n": 151936,
+      "name": "positive_inf",
+      "finite": false,
+      "token_equal_on_finite": null,
+      "host_raised_on_nonfinite": true,
+      "position_after": 14,
+      "passed": true
+    },
+    {
+      "n": 151936,
+      "name": "negative_inf",
+      "finite": false,
+      "token_equal_on_finite": null,
+      "host_raised_on_nonfinite": true,
+      "position_after": 14,
+      "passed": true
+    },
+    {
+      "n": 151936,
+      "name": "all_negative_inf",
+      "finite": false,
+      "token_equal_on_finite": null,
+      "host_raised_on_nonfinite": true,
+      "position_after": 14,
+      "passed": true
+    },
+    {
+      "n": 151936,
+      "name": "all_nan",
+      "finite": false,
+      "token_equal_on_finite": null,
+      "host_raised_on_nonfinite": true,
+      "position_after": 14,
+      "passed": true
+    },
+    {
+      "n": 151937,
+      "name": "random",
+      "finite": true,
+      "token_equal_on_finite": true,
+      "host_raised_on_nonfinite": false,
+      "position_after": 14,
+      "passed": true
+    },
+    {
+      "n": 151937,
+      "name": "all_equal",
+      "finite": true,
+      "token_equal_on_finite": true,
+      "host_raised_on_nonfinite": false,
+      "position_after": 14,
+      "passed": true
+    },
+    {
+      "n": 151937,
+      "name": "first_last_tie",
+      "finite": true,
+      "token_equal_on_finite": true,
+      "host_raised_on_nonfinite": false,
+      "position_after": 14,
+      "passed": true
+    },
+    {
+      "n": 151937,
+      "name": "half_extreme_tie",
+      "finite": true,
+      "token_equal_on_finite": true,
+      "host_raised_on_nonfinite": false,
+      "position_after": 14,
+      "passed": true
+    },
+    {
+      "n": 151937,
+      "name": "signed_zero_ties",
+      "finite": true,
+      "token_equal_on_finite": true,
+      "host_raised_on_nonfinite": false,
+      "position_after": 14,
+      "passed": true
+    },
+    {
+      "n": 151937,
+      "name": "nan_first",
+      "finite": false,
+      "token_equal_on_finite": null,
+      "host_raised_on_nonfinite": true,
+      "position_after": 14,
+      "passed": true
+    },
+    {
+      "n": 151937,
+      "name": "nan_middle",
+      "finite": false,
+      "token_equal_on_finite": null,
+      "host_raised_on_nonfinite": true,
+      "position_after": 14,
+      "passed": true
+    },
+    {
+      "n": 151937,
+      "name": "nan_last",
+      "finite": false,
+      "token_equal_on_finite": null,
+      "host_raised_on_nonfinite": true,
+      "position_after": 14,
+      "passed": true
+    },
+    {
+      "n": 151937,
+      "name": "positive_inf",
+      "finite": false,
+      "token_equal_on_finite": null,
+      "host_raised_on_nonfinite": true,
+      "position_after": 14,
+      "passed": true
+    },
+    {
+      "n": 151937,
+      "name": "negative_inf",
+      "finite": false,
+      "token_equal_on_finite": null,
+      "host_raised_on_nonfinite": true,
+      "position_after": 14,
+      "passed": true
+    },
+    {
+      "n": 151937,
+      "name": "all_negative_inf",
+      "finite": false,
+      "token_equal_on_finite": null,
+      "host_raised_on_nonfinite": true,
+      "position_after": 14,
+      "passed": true
+    },
+    {
+      "n": 151937,
+      "name": "all_nan",
+      "finite": false,
+      "token_equal_on_finite": null,
+      "host_raised_on_nonfinite": true,
+      "position_after": 14,
+      "passed": true
+    }
+  ],
+  "position_modes": [
+    {
+      "mode": 0,
+      "observed": 14,
+      "passed": true
+    },
+    {
+      "mode": 1,
+      "observed": 71,
+      "passed": true
+    },
+    {
+      "mode": 2,
+      "observed": 13,
+      "passed": true
+    }
+  ],
+  "timing": {
+    "inner_unroll": 32,
+    "graph_replays": 16,
+    "samples": [
+      {
+        "turn": 0,
+        "label": "control",
+        "ms_per_call": 0.06641404330730438
+      },
+      {
+        "turn": 1,
+        "label": "candidate",
+        "ms_per_call": 0.013730310834944248
+      },
+      {
+        "turn": 2,
+        "label": "candidate",
+        "ms_per_call": 0.013738435693085194
+      },
+      {
+        "turn": 3,
+        "label": "control",
+        "ms_per_call": 0.06945465505123138
+      },
+      {
+        "turn": 4,
+        "label": "candidate",
+        "ms_per_call": 0.014856869354844093
+      },
+      {
+        "turn": 5,
+        "label": "control",
+        "ms_per_call": 0.07116621732711792
+      },
+      {
+        "turn": 6,
+        "label": "control",
+        "ms_per_call": 0.07097653299570084
+      },
+      {
+        "turn": 7,
+        "label": "candidate",
+        "ms_per_call": 0.014768118970096111
+      }
+    ],
+    "median_ms": {
+      "control": 0.07021559402346611,
+      "candidate": 0.014253277331590652
+    },
+    "note": "Warm synthetic data, device Event timing, D2H excluded equally. Does not predict model throughput."
+  }
+}

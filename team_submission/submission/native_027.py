@@ -109,6 +109,14 @@ class ExactPrefixGraph:
         self.host_step_result = torch.empty(2, dtype=torch.long, pin_memory=True)
         self.prefill_finite = torch.ones((), dtype=torch.bool, device=self.device)
         self.host_first_token = torch.zeros(1, dtype=torch.long, pin_memory=True)
+        # Shared only by the sequential steps of this lane. Other lanes get
+        # their own scratch arrays and pinned result buffer.
+        self.logits_reducer = getattr(ExactPrefixCache.DEFAULT_OPERATOR, '_logits_reducer', None)
+        self.logits_vocab_size = int(getattr(self.model.config, 'vocab_size', 151936))
+        partial_count = (self.logits_vocab_size - 1) // 256 + 1
+        self.logits_partial_values = torch.empty(partial_count, dtype=torch.float32, device=self.device)
+        self.logits_partial_indices = torch.empty(partial_count, dtype=torch.int32, device=self.device)
+        self.logits_partial_finite = torch.empty(partial_count, dtype=torch.int32, device=self.device)
         self.graphs = {}
 
     def _step(self, past_length):
@@ -117,10 +125,35 @@ class ExactPrefixGraph:
                          position_ids=self.position.view(1, 1),
                          cache_position=self.position, past_key_values=self.cache,
                          use_cache=True, num_logits_to_keep=1)
-        self.finite_history[past_length].copy_(torch.isfinite(out.logits).all())
-        self.token.copy_(out.logits[:, -1:].argmax(-1))
-        self.token_history[past_length].copy_(self.token.view(()))
-        self.position.add_(1)
+        flag = os.environ.get('FUSED_LOGITS', '1')
+        if flag not in ('0', '1'):
+            raise ValueError('FUSED_LOGITS must be 0 or 1')
+        if (flag == '1' and self.logits_reducer is not None
+                and torch.version.hip and out.logits.device.type == 'cuda'
+                and out.logits.device == self.token.device and out.logits.dtype == torch.float16
+                and not out.logits.requires_grad and out.logits.is_contiguous()
+                and tuple(out.logits.shape) == (1, 1, 151936)
+                and self.logits_vocab_size == 151936):
+            # The host still observes step_results and raises before another
+            # model forward. A false finite flag never becomes normal output.
+            reducer = self.logits_reducer
+            with torch.cuda.device(self.device):
+                rc = reducer['run'](
+                    out.logits.data_ptr(), 151936,
+                    self.logits_partial_values.data_ptr(),
+                    self.logits_partial_indices.data_ptr(),
+                    self.logits_partial_finite.data_ptr(),
+                    self.token.data_ptr(), self.step_results[past_length].data_ptr(),
+                    self.position.data_ptr(), 0, 0,
+                    torch.cuda.current_stream(self.device).cuda_stream)
+            if rc:
+                raise RuntimeError(f'Fused logits reduction HIP launch failed: {rc}')
+            reducer['dispatches'] += 1  # Eager/capture calls, not graph replays.
+        else:
+            self.finite_history[past_length].copy_(torch.isfinite(out.logits).all())
+            self.token.copy_(out.logits[:, -1:].argmax(-1))
+            self.token_history[past_length].copy_(self.token.view(()))
+            self.position.add_(1)
 
     def memory_info(self):
         index = self.device.index if self.device.index is not None else torch.cuda.current_device()
