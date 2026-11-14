@@ -6,7 +6,7 @@
 - 独立三轮练习中位：TTFT **10.8808 ms**、Prefill **965.00 tok/s**、Decode **242.91 tok/s**、TPOT **7.4576 ms**。[凭证](team_submission/evidence/qkv_full3.json)
 - 相同模型八轮ABBA BAAB，相对c384103：TTFT **11.3865→11.0087 ms（−3.32%）**，Prefill **922.15→953.84 tok/s（+3.44%）**，TPOT **7.6400→7.5748 ms（−0.85%）**，Decode **241.559→241.484 tok/s（−0.03%，近持平）**。全部B完整输出一致；每组仅四轮。末尾汇总缺规则文件的原始错误与离线复算过程均保留。[配对凭证](team_submission/evidence/paired_qkv.json)
 - 实际run.sh重新编译后另三轮通过：TTFT **10.9421 ms**，Decode **242.74 tok/s**。六轮A单条/批量每轮各10/10 exact、C四条每轮position_rate均1.0，无OOM；12项NaN/Inf停机与256组边界激活检查通过。[入口凭证](team_submission/evidence/team_submission_smoke.json)
-- 新MLP/down/o虽然组件数值门禁通过，但收益不足，未启用；全注意力Flash替换A仅7/10，未启用。保留FP16、MATH、standard、REPLAY_CHUNK=1及每次前向finite检查。M64组件仍可能变慢，不保证任意长度收益。
+- 新MLP/down/o虽然组件数值门禁通过，但收益不足，未启用；全注意力Flash替换A仅7/10，另仅短Prefill Flash也仅9/10，均未启用。保留FP16、MATH、standard、REPLAY_CHUNK=1及每次前向finite检查。M64组件仍可能变慢，不保证任意长度收益。
 - 正式C阈值仍为null，以上是0.98练习验收；历史单token MLP边界风险仍需按未知输入审慎看待。历史c384103证据归档到evidence/history，不能混作新QKV的验收凭据。[研究与完整过程](problem-1/experiments/20261114-smallwidth-hip/硬核路线实测报告.md)
 
 复现：

@@ -10,7 +10,7 @@
 
 形状表smallwidth_config.json只含矩阵宏块、K顺序和分片参数，不含输入文本、答案、权重或参考token。硬件MMAC坐标由纯合成one-hot探针恢复；不读取评测文件、不生成参考、不缓存答案。
 
-PrefillGraphBank._prefill删除重复的后端上下文与紧邻prepare的元数据reset；图仍按MATH捕获，请求起止同步、完整工作及finite检查保留。没有以删除必要等待或挪动计时边界获取TTFT。新MLP/down/o实验核未启用；FlashAttention的A仅7/10 exact，拒绝替换。
+PrefillGraphBank._prefill删除重复的后端上下文与紧邻prepare的元数据reset；图仍按MATH捕获，请求起止同步、完整工作及finite检查保留。没有以删除必要等待或挪动计时边界获取TTFT。新MLP/down/o实验核未启用；FlashAttention全替换的A为7/10 exact；另单独测试仅初始短Prefill使用Flash、Decode保留MATH，A仍仅9/10 exact（控制10/10，A索引8在0起第232位置分叉，实际Flash调用280次），均拒绝替换。
 
 ## 环境与构建
 
