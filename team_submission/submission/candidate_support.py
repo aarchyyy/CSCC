@@ -15,7 +15,7 @@ import weakref
 import torch
 import transformers.models.qwen2.modeling_qwen2 as qwen
 
-FROZEN_SHA = '8a6179a05e412a44d64ccff0391a448b1a883192bc78ef58ed78410f72b4f8ef'
+FROZEN_SHA = '2c4d4c4d57eacbfc4fdcedc04d585745e95495adeb88df472820225d6f708e8b'
 
 
 def sha(path):
@@ -111,6 +111,10 @@ def construct(model_id, mode, here):
     operator._mlp_probe_dispatches = 0
 
     def mlp_probe_forward(module, x):
+        if small_qkv.decode_mlp_supported(module, x):
+            return small_qkv.forward_decode_mlp(module, x)
+        if small_qkv.prefill_mlp_supported(module, x):
+            return small_qkv.forward_prefill_mlp(module, x)
         weight = getattr(module, '_packed_gate_up', None)
         if not (torch.version.hip and x.device.type == 'cuda' and x.dtype == torch.float16
                 and not x.requires_grad and x.is_contiguous() and x.numel() == 1536
@@ -144,10 +148,15 @@ def construct(model_id, mode, here):
     logits_run.argtypes = ([ctypes.c_void_p, ctypes.c_int] + [ctypes.c_void_p] * 6
                           + [ctypes.c_int, ctypes.c_int64, ctypes.c_void_p])
     logits_run.restype = ctypes.c_int
+    logits_run_batch = logits_library.run_logits_reduce_batch
+    logits_run_batch.argtypes = ([ctypes.c_void_p, ctypes.c_int, ctypes.c_int] + [ctypes.c_void_p] * 6
+                                + [ctypes.c_int, ctypes.c_int64, ctypes.c_void_p])
+    logits_run_batch.restype = ctypes.c_int
     logits_build = {'source_sha256': sha(logits_source),
                     'library_sha256': hashlib.sha256(open(logits_library_path, 'rb').read()).hexdigest(),
                     'arch': architecture, 'command': logits_command}
-    operator._logits_reducer = {'run': logits_run, 'library': logits_library,
+    operator._logits_reducer = {'run': logits_run, 'run_batch': logits_run_batch,
+                               'library': logits_library,
                                'build_dir': logits_build_dir, 'build': logits_build,
                                'dispatches': 0}
     print('LOGITS_REDUCE_EXPERIMENT', json.dumps(logits_build), flush=True)
@@ -253,6 +262,10 @@ def construct(model_id, mode, here):
         if small_qkv.supported(self, hidden_states, past_key_value, output_attentions, position_embeddings):
             return small_qkv.forward(self, hidden_states, attention_mask, past_key_value,
                                      cache_position, position_embeddings)
+        if small_qkv.decode_attn_supported(self, hidden_states, attention_mask, past_key_value,
+                                           output_attentions, cache_position, position_embeddings):
+            return small_qkv.forward_decode_attn(self, hidden_states, past_key_value,
+                                                 cache_position, position_embeddings)
         packed_w = getattr(self, '_packed_qkv_weight', None)
         if not (packed_w is not None and os.environ.get('FUSED_QKV', '1') == '1'
                 and hidden_states.dtype == torch.float16
@@ -461,6 +474,39 @@ def construct(model_id, mode, here):
             layer._next_layernorm = layers[idx + 1].input_layernorm if idx + 1 < len(layers) else model.model.norm
             layer.input_layernorm._cross_norm_tls = threading.local()
         model.model.norm._cross_norm_tls = threading.local()
+
+        # 4. 0-ULP Precomputed Exact RoPE Table (replaces 8 rotary_emb kernels/step with 1 HIP gather)
+        rot_mod = getattr(model.model, 'rotary_emb', None)
+        if rot_mod is not None and os.environ.get('FAST_ROPE_TABLE', '1') == '1':
+            dev = next(model.parameters()).device
+            if dev.type == 'cuda' and getattr(rot_mod, 'rope_type', 'default') in ('default', ''):
+                orig_rot_fwd = rot_mod.forward
+                max_pos = max(33792, int(getattr(model.config, 'max_position_embeddings', 32768)) + 1024)
+                with torch.inference_mode():
+                    dummy_x = torch.zeros((1, 1, 128), dtype=torch.float16, device=dev)
+                    all_pos = torch.arange(max_pos, dtype=torch.long, device=dev).unsqueeze(0)
+                    c_tab, s_tab = orig_rot_fwd(dummy_x, all_pos)
+                    c_tab = c_tab[0].contiguous()
+                    s_tab = s_tab[0].contiguous()
+
+                def fast_rotary_forward(x, position_ids, *r_args, **r_kwargs):
+                    if (not r_args and not r_kwargs
+                            and isinstance(x, torch.Tensor) and x.dtype == torch.float16
+                            and x.device == c_tab.device
+                            and isinstance(position_ids, torch.Tensor)
+                            and position_ids.dtype == torch.long
+                            and position_ids.device == c_tab.device):
+                        pos_contig = position_ids if position_ids.is_contiguous() else position_ids.contiguous()
+                        gathered = operator.gather_cos_sin(pos_contig, c_tab, s_tab)
+                        if gathered is not None:
+                            return gathered
+                    return orig_rot_fwd(x, position_ids, *r_args, **r_kwargs)
+
+                rot_mod._orig_forward = orig_rot_fwd
+                rot_mod._cos_table_exact = c_tab
+                rot_mod._sin_table_exact = s_tab
+                rot_mod.forward = fast_rotary_forward
+
         import gc
         gc.collect()
         if torch.cuda.is_available():
@@ -507,6 +553,10 @@ def construct(model_id, mode, here):
         qkv_python_dispatches_during_setup=qkv_dispatches,
         logits_reduce_build=logits_build,
         small_qkv_build=small_qkv.build,
+        small_qkv_prefill_attn_dispatches=small_qkv.dispatches,
+        small_qkv_prefill_mlp_dispatches=small_qkv.prefill_mlp_dispatches,
+        small_qkv_decode_attn_dispatches=small_qkv.decode_attn_dispatches,
+        small_qkv_decode_mlp_dispatches=small_qkv.decode_mlp_dispatches,
         logits_python_dispatches_during_setup=operator._logits_reducer['dispatches'],
         concat_preparation=controllers[0].preparation if controllers else None,
         scope='Generic setup before capture; finite checks run inside inference timing.')
@@ -523,6 +573,9 @@ def construct(model_id, mode, here):
         norm_tls = getattr(runner.model.model.norm, '_cross_norm_tls', None)
         if norm_tls is not None:
             norm_tls.pending = None
+        rot_mod = getattr(runner.model.model, 'rotary_emb', None)
+        if rot_mod is not None and hasattr(rot_mod, '_orig_forward'):
+            rot_mod.forward = rot_mod._orig_forward
         original_close()
         for controller in controllers:
             controller.close_restore()

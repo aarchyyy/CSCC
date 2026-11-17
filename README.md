@@ -1,13 +1,12 @@
 # CSCC 先导杯竞赛仓库
 
-## 第一题：Qwen2.5-1.5B-Instruct 推理优化（20261115，小宽QKV）
+## 第一题：Qwen2.5-1.5B-Instruct 推理优化（20261118，双头槽位KV与共享权重批解码）
 
-- 当前交付为 `p1-smallwidth-hip-20261114`，在 `c384103` 基底上接入初始 M=2..64 的原生 HIP QKV+RoPE及 Prefill Host精简。[交付目录](team_submission/)、[技术报告](team_submission/report.md)。
-- 独立三轮练习中位：TTFT **10.8808 ms**、Prefill **965.00 tok/s**、Decode **242.91 tok/s**、TPOT **7.4576 ms**。[凭证](team_submission/evidence/qkv_full3.json)
-- 相同模型八轮ABBA BAAB，相对c384103：TTFT **11.3865→11.0087 ms（−3.32%）**，Prefill **922.15→953.84 tok/s（+3.44%）**，TPOT **7.6400→7.5748 ms（−0.85%）**，Decode **241.559→241.484 tok/s（−0.03%，近持平）**。全部B完整输出一致；每组仅四轮。末尾汇总缺规则文件的原始错误与离线复算过程均保留。[配对凭证](team_submission/evidence/paired_qkv.json)
-- 实际run.sh重新编译后另三轮通过：TTFT **10.9421 ms**，Decode **242.74 tok/s**。六轮A单条/批量每轮各10/10 exact、C四条每轮position_rate均1.0，无OOM；12项NaN/Inf停机与256组边界激活检查通过。[入口凭证](team_submission/evidence/team_submission_smoke.json)
-- 新MLP/down/o虽然组件数值门禁通过，但收益不足，未启用；全注意力Flash替换A仅7/10，另仅短Prefill Flash也仅9/10，均未启用。保留FP16、MATH、standard、REPLAY_CHUNK=1及每次前向finite检查。M64组件仍可能变慢，不保证任意长度收益。
-- 正式C阈值仍为null，以上是0.98练习验收；历史单token MLP边界风险仍需按未知输入审慎看待。历史c384103证据归档到evidence/history，不能混作新QKV的验收凭据。[研究与完整过程](problem-1/experiments/20261114-smallwidth-hip/硬核路线实测报告.md)
+- **最新交付目录**：[`team_submission/`](team_submission/)、[`team_submission/report.md`](team_submission/report.md)，标准归档包 [`P1终极融合交付_20261118.zip`](P1终极融合交付_20261118.zip)。在 `13deb1b` 基底上演进为 16 槽位 2-Head KV 缓存、单图位置无关解码（每通道物理解码图 299→1）、初始短 Prefill（`M=2..64`）单核 QKV+RoPE+KV2 与因果 GQA2 SDPA、以及 `B=1..16` 共享权重批量解码（含 EOS 动态槽位紧缩、DPP 归约 `gate_up` 与 384-block Split-K `down_proj`）。
+- **独立三轮练习评测中位数**（[`team_submission/evidence/ultimate_full3.json`](team_submission/evidence/ultimate_full3.json)）：TTFT **7.3333 ms**、Prefill **1431.82 tok/s**、Decode **1151.67 tok/s**、TPOT **4.5760 ms**；全图池初始化约 **71.11 s**，长上下文 `C` 进程 PyTorch 峰值已分配显存中位数 **5905.39 MiB**。
+- **同模型 8 轮 `ABBA BAAB` 配对测试**（[`team_submission/evidence/paired_ultimate.json`](team_submission/evidence/paired_ultimate.json)，同一内存模型交替运行未修改 `13deb1b` 对照与本版）：TTFT **10.9303 → 7.4877 ms（−31.50%）**，Prefill **960.63 → 1402.31 tok/s（+45.98%）**，TPOT **7.5427 → 4.7123 ms（−37.53%）**，Decode **241.66 → 1127.85 tok/s（+366.71%，4.667x，批墙钟 10.5934 → 2.2698 s）**；10 条 B 单/批完整输出 8 轮哈希全部一致。
+- **实际 `run.sh` 从头重编译三轮复测与防御门禁**（[`team_submission/evidence/smoke_verification.json`](team_submission/evidence/smoke_verification.json)）：退出码 `0`，TTFT **7.3367 ms**、Prefill **1431.16 tok/s**、Decode **1151.72 tok/s**、TPOT **4.5416 ms**。累计六轮官方练习评测 `A` 单/批各 `10/10 exact`、`C` 四条（8K–32K）`position_match_rate` 均为 `1.0` 且无 OOM；通过 18 项真实 GPU 图捕获 `lm_head` `NaN`/`Inf` 立即停机检查、512 组真实权重边界激活校验及 5 项 CLI 负向参数拦截检查。
+- **合规与边界说明**：保持原始 FP16 权重（`QUANTIZATION=none`）、`SDPBackend.MATH`、`TOKEN_SEMANTICS=standard`、`REPLAY_CHUNK=1` 及每次前向 `isfinite` 检查；预留 `W8A16Linear`（INT8 存储 + FP16 动态反量化）与短 Prefill 自定义 MLP/`o_proj` 默认关闭。正式 `evaluation_policy.json` 的 C 阈值仍为 `null`，以上为 `practice_policy.json`（`0.98`）练习策略下的自测通过，不等同正式比赛最终验收；历史 `13deb1b` 与 `c384103` 凭证归档于 `team_submission/evidence/history/`。详见 [`problem-1/experiments/20261118-ultimate-opt/README.md`](problem-1/experiments/20261118-ultimate-opt/README.md)。
 
 复现：
 
@@ -17,7 +16,6 @@ export MODEL_PATH=/组委会指定的模型目录/Qwen2.5-1.5B-Instruct
 cd team_submission
 bash run.sh --formal --policy "$CONTEST_CODE_DIR/config/practice_policy.json"
 ```
-
 ---
 
 ## 赛题二：基于海光 DCU 的动态稀疏矩阵乘（SpMM）

@@ -1,29 +1,25 @@
 {
   "status": "PASS",
-  "scope": "GPU complete six practice rounds plus paired full B and real fault/edge tests; CPU layout/source/build/syntax audit",
-  "branch": "p1-smallwidth-hip-20261114",
-  "control_commit": "c384103",
+  "scope": "Six complete official practice rounds (3 full3 + 3 standalone run.sh smoke) + 8-round same-model ABBA BAAB paired B trial + 18-point real fault gate + 512-case real-weight edge gate + 5 negative CLI checks + 5-stage delivery-audit",
+  "branch": "p1-ultimate-opt-20261118",
+  "control_commit": "13deb1b",
   "runtime_files_match_gpu_tested_source": true,
-  "only_test_manifest_delta": "submission/source-manifest.json metadata only",
-  "new_qkv_actual_library_sha256": "4066ec2d0510ecb075d0a4b5b2f530ccdf4d68d8b9f0c2cef4f5edb075981c89",
-  "full3_sha256": "1f37ca0dffa3c73298aa31e51c9eabac6c11037126c0e0f65249fc1adb793c51",
-  "paired_sha256": "dfc500629e5f6eec9a03e9a7a6b697ce347a183bce90635cd7006f9fe13ed041",
-  "smoke_sha256": "e04ca883b2a8f08c5c84e8148bc10f9f0f728b259181b0ca7aa3ff05e68816e8",
+  "only_test_manifest_delta": null,
+  "small_qkv_actual_library_sha256": "b81a91eaa22e5702cfc74a5856e1ed72614b870db07f3259da5639ca25408ae6",
+  "logits_reduce_actual_library_sha256": "baeecd60eae8af8909f61637e249726d2ffbbb7f6cb379272026ab06d9861956",
+  "rope_exact_actual_library_sha256": "0411eb462e1128d33bae8150a95c3c25aaa8d3dab129884bfef81bf93d8d3c91",
+  "mlp_gemv_actual_library_sha256": "c53ede5f397d17d3e8520486d5aa670f06205b926f5c98c34b36aa8643b4cd13",
+  "full3_sha256": "110c2954d6e8f961cef40c2b7024640173e9bf1282f85555ae870704ef1d1755",
+  "paired_sha256": "fbb2222df0018176f0f0044db41ba1b9ed0b8be4321fdfc31cb909d3d1f7cb6d",
+  "fault_sha256": "d661f8db7bca5370dbbe7a7e1ea9a027a1b9b5c9b5ae0d1b7cdd7858497e79b7",
+  "edge_sha256": "747095213a7e7323a30a1d1f74fe2161a5e8e72a0d11e16aa13ffd291bdd7fac",
+  "smoke_sha256": "bb5eda10fa99d03ed6779bdab95986d8bea8d20e60d99d59adbc398c13bddd07",
+  "smoke_exit_code": 0,
+  "negative_cli_passed": true,
   "no_official_inputs_reference_tokens_weights_or_cache": true,
   "formal_c_threshold": null,
   "practice_threshold": 0.98,
-  "paired_admission_passed": true,
+  "paired_output_identity_passed": true,
   "source_manifest_matches_packaged_runtime": true,
-  "syntax": "PASS",
-  "prefill_only_flash_rejected": {
-    "candidate_A_exact": 9,
-    "control_A_exact": 10,
-    "total": 10,
-    "first_divergence": {
-      "A_index": 8,
-      "zero_based_output_index": 232
-    },
-    "flash_calls": 280,
-    "production_runtime_changed": false
-  }
+  "syntax": "PASS"
 }

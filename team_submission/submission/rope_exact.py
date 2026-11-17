@@ -68,6 +68,11 @@ class ExactRope:
             self.rmsnorm_kernel.argtypes = [ctypes.c_void_p, ctypes.c_void_p, ctypes.c_void_p,
                                             ctypes.c_int64, ctypes.c_float, ctypes.c_void_p]
             self.rmsnorm_kernel.restype = ctypes.c_int
+        self.rmsnorm_decode_kernel = getattr(self.library, "rmsnorm_decode_1536_f16", None)
+        if self.rmsnorm_decode_kernel is not None:
+            self.rmsnorm_decode_kernel.argtypes = [ctypes.c_void_p, ctypes.c_void_p, ctypes.c_void_p,
+                                                   ctypes.c_int64, ctypes.c_float, ctypes.c_void_p]
+            self.rmsnorm_decode_kernel.restype = ctypes.c_int
 
         # 3. SiLU * Up
         self.silu_mul_kernel = getattr(self.library, "silu_mul_exact_f16", None)
@@ -102,6 +107,14 @@ class ExactRope:
                 ctypes.c_int64, ctypes.c_float, ctypes.c_void_p
             ]
             self.add_rmsnorm_kernel.restype = ctypes.c_int
+        self.add_rmsnorm_decode_kernel = getattr(self.library, "add_rmsnorm_decode_1536_f16", None)
+        if self.add_rmsnorm_decode_kernel is not None:
+            self.add_rmsnorm_decode_kernel.argtypes = [
+                ctypes.c_void_p, ctypes.c_void_p, ctypes.c_void_p,
+                ctypes.c_void_p, ctypes.c_void_p,
+                ctypes.c_int64, ctypes.c_float, ctypes.c_void_p
+            ]
+            self.add_rmsnorm_decode_kernel.restype = ctypes.c_int
 
         # 6. Fused single-token Q/K RoPE + KV Cache Repeat6 Update
         self.rope_kv_update_kernel = getattr(self.library, "rope_kv_update_repeat6_f16", None)
@@ -112,6 +125,16 @@ class ExactRope:
                 ctypes.c_int64, ctypes.c_int64, ctypes.c_void_p
             ]
             self.rope_kv_update_kernel.restype = ctypes.c_int
+
+        # 7. Single-kernel RoPE Cos/Sin table gather
+        self.rope_gather_kernel = getattr(self.library, "rope_gather_cos_sin_f16", None)
+        if self.rope_gather_kernel is not None:
+            self.rope_gather_kernel.argtypes = [
+                ctypes.c_void_p, ctypes.c_void_p, ctypes.c_void_p,
+                ctypes.c_void_p, ctypes.c_void_p,
+                ctypes.c_int64, ctypes.c_int64, ctypes.c_void_p
+            ]
+            self.rope_gather_kernel.restype = ctypes.c_int
 
         self.launch_count = 0
         self.fallback_count = 0
@@ -184,9 +207,11 @@ class ExactRope:
         out = torch.empty_like(hidden_states)
         rows = hidden_states.numel() // 1536
         eps = float(module.variance_epsilon)
+        is_decode_seq1 = (hidden_states.ndim == 3 and hidden_states.shape[1] == 1 and self.rmsnorm_decode_kernel is not None)
+        kern = self.rmsnorm_decode_kernel if is_decode_seq1 else self.rmsnorm_kernel
         with torch.cuda.device(hidden_states.device):
             stream = torch.cuda.current_stream(hidden_states.device).cuda_stream
-            rc = self.rmsnorm_kernel(
+            rc = kern(
                 hidden_states.data_ptr(), module.weight.data_ptr(), out.data_ptr(),
                 rows, eps, stream
             )
@@ -217,9 +242,11 @@ class ExactRope:
         norm_out = torch.empty_like(hidden_states)
         rows = hidden_states.numel() // 1536
         eps = float(module.variance_epsilon)
+        is_decode_seq1 = (hidden_states.ndim == 3 and hidden_states.shape[1] == 1 and self.add_rmsnorm_decode_kernel is not None)
+        kern = self.add_rmsnorm_decode_kernel if is_decode_seq1 else self.add_rmsnorm_kernel
         with torch.cuda.device(hidden_states.device):
             stream = torch.cuda.current_stream(hidden_states.device).cuda_stream
-            rc = self.add_rmsnorm_kernel(
+            rc = kern(
                 residual.data_ptr(), hidden_states.data_ptr(), module.weight.data_ptr(),
                 residual_out.data_ptr(), norm_out.data_ptr(),
                 rows, eps, stream
@@ -312,3 +339,26 @@ class ExactRope:
         if hidden_states.shape[1] == 12:
             return hidden_states
         return self.native_repeat_kv(hidden_states, n_rep)
+
+    def gather_cos_sin(self, position_ids, cos_tab, sin_tab):
+        if (self.rope_gather_kernel is None
+                or not torch.version.hip
+                or position_ids.device.type != "cuda"
+                or position_ids.dtype != torch.long
+                or not position_ids.is_contiguous()
+                or cos_tab.device != position_ids.device):
+            return None
+        total = position_ids.numel()
+        out_shape = (*position_ids.shape, 128)
+        out_cos = torch.empty(out_shape, dtype=torch.float16, device=position_ids.device)
+        out_sin = torch.empty(out_shape, dtype=torch.float16, device=position_ids.device)
+        with torch.cuda.device(position_ids.device):
+            stream = torch.cuda.current_stream(position_ids.device).cuda_stream
+            rc = self.rope_gather_kernel(
+                position_ids.data_ptr(), cos_tab.data_ptr(), sin_tab.data_ptr(),
+                out_cos.data_ptr(), out_sin.data_ptr(),
+                total, cos_tab.shape[0], stream
+            )
+        if rc:
+            raise RuntimeError(f"rope_gather_cos_sin_f16 HIP launch error: {rc}")
+        return out_cos, out_sin

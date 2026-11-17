@@ -4,8 +4,8 @@
 #include <limits.h>
 #include <math.h>
 
-// Experiment only. Only comparisons and Boolean reductions: no floating sum.
-// DCU wave64. Scratch arrays contain ceil(N/256) float/int32/int32 entries.
+// Exact comparisons and Boolean reductions: no floating sum.
+// DCU wave64. Scratch arrays contain B * ceil(N/256) float/int32/int32 entries.
 namespace {
 constexpr int WG = 256;
 constexpr int WAVE = 64;
@@ -43,67 +43,118 @@ __device__ __forceinline__ State block_reduce(State a, float* sv, int* si, int* 
     return a;
 }
 
-__global__ __launch_bounds__(WG) void stage1(
-    const __half* __restrict__ logits, int n,
+__global__ __launch_bounds__(WG) void stage1_batch(
+    const __half* __restrict__ logits, int n, int partials,
     float* __restrict__ values, int* __restrict__ indices, int* __restrict__ finite) {
     __shared__ float sv[WG/WAVE];
     __shared__ int si[WG/WAVE], sf[WG/WAVE];
+    const int b = static_cast<int>(blockIdx.y);
     const int64_t offset = static_cast<int64_t>(blockIdx.x) * WG + threadIdx.x;
     State a = identity();
     if (offset < n) {
-        const float value = __half2float(logits[offset]);
+        const float value = __half2float(logits[static_cast<int64_t>(b) * n + offset]);
         const bool good = isfinite(value);
-        // A nonfinite token is never returned by an accepted inference request.
-        // NaN is replaced ONLY in this internal maximum reduction; finite=false
-        // is retained across every merge, and the caller MUST raise on false.
         a = {isnan(value) ? -INFINITY : value, static_cast<int>(offset), good ? 1 : 0};
     }
     a = block_reduce(a, sv, si, sf);
     if (threadIdx.x == 0) {
-        values[blockIdx.x] = a.value;
-        indices[blockIdx.x] = a.index;
-        finite[blockIdx.x] = a.finite;
+        const int64_t out_idx = static_cast<int64_t>(b) * partials + blockIdx.x;
+        values[out_idx] = a.value;
+        indices[out_idx] = a.index;
+        finite[out_idx] = a.finite;
     }
+    return;
 }
 
-__global__ __launch_bounds__(WG) void stage2(
+__global__ __launch_bounds__(WG) void stage1_vec4_batch(
+    const uint2* __restrict__ logits4, int n_vec4, int partials,
+    float* __restrict__ values, int* __restrict__ indices, int* __restrict__ finite) {
+    __shared__ float sv[WG/WAVE];
+    __shared__ int si[WG/WAVE], sf[WG/WAVE];
+    const int b = static_cast<int>(blockIdx.y);
+    const int64_t offset4 = static_cast<int64_t>(blockIdx.x) * WG + threadIdx.x;
+    State a = identity();
+    if (offset4 < n_vec4) {
+        uint2 raw = logits4[static_cast<int64_t>(b) * n_vec4 + offset4];
+        const __half* h = reinterpret_cast<const __half*>(&raw);
+        const int base_idx = static_cast<int>(offset4 << 2);
+        #pragma unroll
+        for (int k = 0; k < 4; ++k) {
+            const float v = __half2float(h[k]);
+            const bool good = isfinite(v);
+            State cur = {isnan(v) ? -INFINITY : v, base_idx + k, good ? 1 : 0};
+            a = merge(a, cur);
+        }
+    }
+    a = block_reduce(a, sv, si, sf);
+    if (threadIdx.x == 0) {
+        const int64_t out_idx = static_cast<int64_t>(b) * partials + blockIdx.x;
+        values[out_idx] = a.value;
+        indices[out_idx] = a.index;
+        finite[out_idx] = a.finite;
+    }
+    return;
+}
+
+__global__ __launch_bounds__(WG) void stage2_batch(
     const float* __restrict__ values, const int* __restrict__ indices,
     const int* __restrict__ finite, int partials,
-    int64_t* token, int64_t* result, int64_t* position,
+    int64_t* __restrict__ tokens, int64_t* __restrict__ results, int64_t* __restrict__ positions,
     int position_mode, int64_t new_position) {
     __shared__ float sv[WG/WAVE];
     __shared__ int si[WG/WAVE], sf[WG/WAVE];
+    const int b = static_cast<int>(blockIdx.x);
+    const int64_t base = static_cast<int64_t>(b) * partials;
     State a = identity();
     for (int i = threadIdx.x; i < partials; i += WG)
-        a = merge(a, State{values[i], indices[i], finite[i]});
+        a = merge(a, State{values[base + i], indices[base + i], finite[base + i]});
     a = block_reduce(a, sv, si, sf);
     if (threadIdx.x == 0) {
-        token[0] = static_cast<int64_t>(a.index);
-        result[0] = static_cast<int64_t>(a.index);
-        result[1] = static_cast<int64_t>(a.finite);
-        if (position_mode == 0) position[0] += 1;
-        else if (position_mode == 1) position[0] = new_position;
+        tokens[b] = static_cast<int64_t>(a.index);
+        results[b * 2 + 0] = static_cast<int64_t>(a.index);
+        results[b * 2 + 1] = static_cast<int64_t>(a.finite);
+        if (position_mode == 0) positions[b] += 1;
+        else if (position_mode == 1) positions[b] = new_position;
     }
+    return;
 }
 } // namespace
+
+extern "C" int run_logits_reduce_batch(
+    const void* logits, int batch, int n, void* values, void* indices, void* finite,
+    void* tokens, void* results, void* positions,
+    int position_mode, int64_t new_position, hipStream_t stream) {
+    if (!logits || batch <= 0 || n <= 0 || !values || !indices || !finite || !tokens || !results ||
+        !positions || position_mode < 0 || position_mode > 2)
+        return static_cast<int>(hipErrorInvalidValue);
+    int partials;
+    if ((n & 3) == 0 && (reinterpret_cast<uintptr_t>(logits) & 7) == 0) {
+        const int n_vec4 = n >> 2;
+        partials = (n_vec4 - 1) / WG + 1;
+        hipLaunchKernelGGL(stage1_vec4_batch, dim3(partials, batch), dim3(WG), 0, stream,
+                          static_cast<const uint2*>(logits), n_vec4, partials,
+                          static_cast<float*>(values), static_cast<int*>(indices), static_cast<int*>(finite));
+    } else {
+        partials = (n - 1) / WG + 1;
+        hipLaunchKernelGGL(stage1_batch, dim3(partials, batch), dim3(WG), 0, stream,
+                          static_cast<const __half*>(logits), n, partials,
+                          static_cast<float*>(values), static_cast<int*>(indices), static_cast<int*>(finite));
+    }
+    hipError_t error = hipGetLastError();
+    if (error != hipSuccess) return static_cast<int>(error);
+    hipLaunchKernelGGL(stage2_batch, dim3(batch), dim3(WG), 0, stream,
+                      static_cast<const float*>(values), static_cast<const int*>(indices),
+                      static_cast<const int*>(finite), partials,
+                      static_cast<int64_t*>(tokens), static_cast<int64_t*>(results),
+                      static_cast<int64_t*>(positions), position_mode, new_position);
+    return static_cast<int>(hipGetLastError());
+}
 
 extern "C" int run_logits_reduce(
     const void* logits, int n, void* values, void* indices, void* finite,
     void* token, void* result, void* position,
     int position_mode, int64_t new_position, hipStream_t stream) {
-    if (!logits || n <= 0 || !values || !indices || !finite || !token || !result ||
-        !position || position_mode < 0 || position_mode > 2)
-        return static_cast<int>(hipErrorInvalidValue);
-    const int partials = (n - 1) / WG + 1;
-    hipLaunchKernelGGL(stage1, dim3(partials), dim3(WG), 0, stream,
-                      static_cast<const __half*>(logits), n,
-                      static_cast<float*>(values), static_cast<int*>(indices), static_cast<int*>(finite));
-    hipError_t error = hipGetLastError();
-    if (error != hipSuccess) return static_cast<int>(error);
-    hipLaunchKernelGGL(stage2, dim3(1), dim3(WG), 0, stream,
-                      static_cast<const float*>(values), static_cast<const int*>(indices),
-                      static_cast<const int*>(finite), partials,
-                      static_cast<int64_t*>(token), static_cast<int64_t*>(result),
-                      static_cast<int64_t*>(position), position_mode, new_position);
-    return static_cast<int>(hipGetLastError());
+    return run_logits_reduce_batch(
+        logits, 1, n, values, indices, finite, token, result, position,
+        position_mode, new_position, stream);
 }

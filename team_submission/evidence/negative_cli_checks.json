@@ -1,0 +1,56 @@
+{
+  "status": "PASS",
+  "cases": [
+    {
+      "case": "reject_quick",
+      "args": [
+        "--quick"
+      ],
+      "returncode": 2,
+      "expected": 2,
+      "passed": true,
+      "output_tail": "不允许的参数: --quick"
+    },
+    {
+      "case": "reject_out",
+      "args": [
+        "--out",
+        "/tmp/illegal.json"
+      ],
+      "returncode": 2,
+      "expected": 2,
+      "passed": true,
+      "output_tail": "不允许的参数: --out"
+    },
+    {
+      "case": "reject_prepare_reference",
+      "args": [
+        "--prepare-reference"
+      ],
+      "returncode": 2,
+      "expected": 2,
+      "passed": true,
+      "output_tail": "不允许的参数: --prepare-reference"
+    },
+    {
+      "case": "reject_missing_policy_arg",
+      "args": [
+        "--policy"
+      ],
+      "returncode": 2,
+      "expected": 2,
+      "passed": true,
+      "output_tail": "缺少policy参数值"
+    },
+    {
+      "case": "reject_null_formal_policy",
+      "args": [
+        "--formal"
+      ],
+      "returncode": 2,
+      "expected": "!= 0",
+      "passed": true,
+      "output_tail": "24 tokens\nBaseline attention: sdpa_math （强制非Flash math）\nModel: /public/home/xdzs2026_b0113/models/Qwen2.5-1.5B-Instruct-989aa798\nENVIRONMENT PASS（完整权重SHA256在参考生成/评测时核验）\n==> 模式: formal；提交: /public/home/xdzs2026_b0113/20261118-ultimate-opt/delivery_candidate/team_submission/submission；A/C均最多生成256 token\nSTATUS: ERROR — ValueError: C集阈值尚未确定：请组委会修改config/evaluation_policy.json中的min_position_match_rate"
+    }
+  ]
+}
