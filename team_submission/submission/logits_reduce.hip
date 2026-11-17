@@ -5,7 +5,7 @@
 #include <math.h>
 
 // Exact comparisons and Boolean reductions: no floating sum.
-// DCU wave64. Scratch arrays contain B * ceil(N/256) float/int32/int32 entries.
+// DCU wave64. Scratch arrays contain B * ceil(N/1024) (vec4) or B * ceil(N/256) entries.
 namespace {
 constexpr int WG = 256;
 constexpr int WAVE = 64;
@@ -99,7 +99,8 @@ __global__ __launch_bounds__(WG) void stage1_vec4_batch(
 __global__ __launch_bounds__(WG) void stage2_batch(
     const float* __restrict__ values, const int* __restrict__ indices,
     const int* __restrict__ finite, int partials,
-    int64_t* __restrict__ tokens, int64_t* __restrict__ results, int64_t* __restrict__ positions,
+    int64_t* __restrict__ tokens, int64_t* __restrict__ results,
+    int64_t* __restrict__ host_results, int64_t* __restrict__ positions,
     int position_mode, int64_t new_position) {
     __shared__ float sv[WG/WAVE];
     __shared__ int si[WG/WAVE], sf[WG/WAVE];
@@ -110,19 +111,25 @@ __global__ __launch_bounds__(WG) void stage2_batch(
         a = merge(a, State{values[base + i], indices[base + i], finite[base + i]});
     a = block_reduce(a, sv, si, sf);
     if (threadIdx.x == 0) {
-        tokens[b] = static_cast<int64_t>(a.index);
-        results[b * 2 + 0] = static_cast<int64_t>(a.index);
-        results[b * 2 + 1] = static_cast<int64_t>(a.finite);
+        const int64_t tok = static_cast<int64_t>(a.index);
+        const int64_t fin = static_cast<int64_t>(a.finite);
+        tokens[b] = tok;
+        results[b * 2 + 0] = tok;
+        results[b * 2 + 1] = fin;
         if (position_mode == 0) positions[b] += 1;
         else if (position_mode == 1) positions[b] = new_position;
+        if (host_results != nullptr) {
+            __hip_atomic_store(&host_results[b * 2 + 0], tok, __ATOMIC_RELEASE, __HIP_MEMORY_SCOPE_SYSTEM);
+            __hip_atomic_store(&host_results[b * 2 + 1], fin, __ATOMIC_RELEASE, __HIP_MEMORY_SCOPE_SYSTEM);
+        }
     }
     return;
 }
 } // namespace
 
-extern "C" int run_logits_reduce_batch(
+extern "C" int run_logits_reduce_batch_uva(
     const void* logits, int batch, int n, void* values, void* indices, void* finite,
-    void* tokens, void* results, void* positions,
+    void* tokens, void* results, void* host_results, void* positions,
     int position_mode, int64_t new_position, hipStream_t stream) {
     if (!logits || batch <= 0 || n <= 0 || !values || !indices || !finite || !tokens || !results ||
         !positions || position_mode < 0 || position_mode > 2)
@@ -146,15 +153,34 @@ extern "C" int run_logits_reduce_batch(
                       static_cast<const float*>(values), static_cast<const int*>(indices),
                       static_cast<const int*>(finite), partials,
                       static_cast<int64_t*>(tokens), static_cast<int64_t*>(results),
+                      static_cast<int64_t*>(host_results),
                       static_cast<int64_t*>(positions), position_mode, new_position);
     return static_cast<int>(hipGetLastError());
+}
+
+extern "C" int run_logits_reduce_batch(
+    const void* logits, int batch, int n, void* values, void* indices, void* finite,
+    void* tokens, void* results, void* positions,
+    int position_mode, int64_t new_position, hipStream_t stream) {
+    return run_logits_reduce_batch_uva(
+        logits, batch, n, values, indices, finite, tokens, results, nullptr, positions,
+        position_mode, new_position, stream);
+}
+
+extern "C" int run_logits_reduce_uva(
+    const void* logits, int n, void* values, void* indices, void* finite,
+    void* token, void* result, void* host_result, void* position,
+    int position_mode, int64_t new_position, hipStream_t stream) {
+    return run_logits_reduce_batch_uva(
+        logits, 1, n, values, indices, finite, token, result, host_result, position,
+        position_mode, new_position, stream);
 }
 
 extern "C" int run_logits_reduce(
     const void* logits, int n, void* values, void* indices, void* finite,
     void* token, void* result, void* position,
     int position_mode, int64_t new_position, hipStream_t stream) {
-    return run_logits_reduce_batch(
-        logits, 1, n, values, indices, finite, token, result, position,
+    return run_logits_reduce_batch_uva(
+        logits, 1, n, values, indices, finite, token, result, nullptr, position,
         position_mode, new_position, stream);
 }

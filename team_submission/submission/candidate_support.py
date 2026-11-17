@@ -15,7 +15,7 @@ import weakref
 import torch
 import transformers.models.qwen2.modeling_qwen2 as qwen
 
-FROZEN_SHA = '2c4d4c4d57eacbfc4fdcedc04d585745e95495adeb88df472820225d6f708e8b'
+FROZEN_SHA = '683886a107a2371a7a63a8b60260d1c2094bd6ca0316fda23b61e8872fe25389'
 
 
 def sha(path):
@@ -148,14 +148,23 @@ def construct(model_id, mode, here):
     logits_run.argtypes = ([ctypes.c_void_p, ctypes.c_int] + [ctypes.c_void_p] * 6
                           + [ctypes.c_int, ctypes.c_int64, ctypes.c_void_p])
     logits_run.restype = ctypes.c_int
+    logits_run_uva = logits_library.run_logits_reduce_uva
+    logits_run_uva.argtypes = ([ctypes.c_void_p, ctypes.c_int] + [ctypes.c_void_p] * 7
+                              + [ctypes.c_int, ctypes.c_int64, ctypes.c_void_p])
+    logits_run_uva.restype = ctypes.c_int
     logits_run_batch = logits_library.run_logits_reduce_batch
     logits_run_batch.argtypes = ([ctypes.c_void_p, ctypes.c_int, ctypes.c_int] + [ctypes.c_void_p] * 6
                                 + [ctypes.c_int, ctypes.c_int64, ctypes.c_void_p])
     logits_run_batch.restype = ctypes.c_int
+    logits_run_batch_uva = logits_library.run_logits_reduce_batch_uva
+    logits_run_batch_uva.argtypes = ([ctypes.c_void_p, ctypes.c_int, ctypes.c_int] + [ctypes.c_void_p] * 7
+                                    + [ctypes.c_int, ctypes.c_int64, ctypes.c_void_p])
+    logits_run_batch_uva.restype = ctypes.c_int
     logits_build = {'source_sha256': sha(logits_source),
                     'library_sha256': hashlib.sha256(open(logits_library_path, 'rb').read()).hexdigest(),
                     'arch': architecture, 'command': logits_command}
-    operator._logits_reducer = {'run': logits_run, 'run_batch': logits_run_batch,
+    operator._logits_reducer = {'run': logits_run, 'run_uva': logits_run_uva,
+                               'run_batch': logits_run_batch, 'run_batch_uva': logits_run_batch_uva,
                                'library': logits_library,
                                'build_dir': logits_build_dir, 'build': logits_build,
                                'dispatches': 0}
@@ -332,42 +341,79 @@ def construct(model_id, mode, here):
         residual = hidden_states
         hidden_states = self.input_layernorm(hidden_states)
 
-        # Self Attention
-        hidden_states, self_attn_weights, present_key_value = self.self_attn(
-            hidden_states=hidden_states,
-            attention_mask=attention_mask,
-            position_ids=position_ids,
-            past_key_value=past_key_value,
-            output_attentions=output_attentions,
-            use_cache=use_cache,
-            cache_position=cache_position,
-            position_embeddings=position_embeddings,
-            **kwargs,
-        )
-        # Fused Residual Add + Post Attention RMSNorm
-        residual, hidden_states = operator.forward_add_rmsnorm(self.post_attention_layernorm, residual, hidden_states)
+        # Self Attention (+ optional fused PostGSU<4> + Residual Add + Post-Attn RMSNorm on decode)
+        if (not kwargs
+                and isinstance(self.self_attn, qwen.Qwen2SdpaAttention)
+                and 'forward' not in self.self_attn.__dict__
+                and not self.self_attn._forward_hooks
+                and not self.self_attn._forward_pre_hooks
+                and small_qkv.can_fuse_norm(self.post_attention_layernorm, residual, hidden_states)
+                and small_qkv.decode_attn_supported(
+                    self.self_attn, hidden_states, attention_mask, past_key_value,
+                    output_attentions, cache_position, position_embeddings)):
+            residual, hidden_states, self_attn_weights, present_key_value = small_qkv.forward_decode_attn(
+                self.self_attn, hidden_states, past_key_value, cache_position, position_embeddings,
+                residual=residual, norm_module=self.post_attention_layernorm,
+            )
+        else:
+            hidden_states, self_attn_weights, present_key_value = self.self_attn(
+                hidden_states=hidden_states,
+                attention_mask=attention_mask,
+                position_ids=position_ids,
+                past_key_value=past_key_value,
+                output_attentions=output_attentions,
+                use_cache=use_cache,
+                cache_position=cache_position,
+                position_embeddings=position_embeddings,
+                **kwargs,
+            )
+            # Fused Residual Add + Post Attention RMSNorm
+            residual, hidden_states = operator.forward_add_rmsnorm(self.post_attention_layernorm, residual, hidden_states)
 
-        # Fully Connected
-        hidden_states = self.mlp(hidden_states)
+        # Fully Connected (+ optional fused PostGSU<8> + Cross-Layer Residual Add + Next RMSNorm)
         next_norm = getattr(self, '_next_layernorm', None)
-        if (next_norm is not None
-                and os.environ.get('FUSED_CROSS_NORM', '1') == '1'
-                and torch.version.hip
-                and hidden_states.device.type == 'cuda'
-                and hidden_states.dtype == torch.float16
-                and residual.dtype == torch.float16
-                and hidden_states.shape == residual.shape
-                and hidden_states.shape[-1] == 1536
-                and hidden_states.is_contiguous()
-                and residual.is_contiguous()
-                and not hidden_states.requires_grad
-                and not residual.requires_grad):
-            hidden_states, norm_out = operator.forward_add_rmsnorm(next_norm, residual, hidden_states)
+        can_cross_fuse = (
+            next_norm is not None
+            and os.environ.get('FUSED_CROSS_NORM', '1') == '1'
+            and 'forward' not in self.mlp.__dict__
+            and not self.mlp._forward_hooks
+            and not self.mlp._forward_pre_hooks
+            and small_qkv.can_fuse_norm(next_norm, residual, hidden_states)
+        )
+        if can_cross_fuse and small_qkv.decode_mlp_supported(self.mlp, hidden_states):
+            hidden_states, norm_out = small_qkv.forward_decode_mlp(
+                self.mlp, hidden_states, residual=residual, norm_module=next_norm,
+            )
+            tls = getattr(next_norm, '_cross_norm_tls', None)
+            if tls is not None:
+                tls.pending = (weakref.ref(hidden_states), norm_out)
+        elif can_cross_fuse and small_qkv.prefill_mlp_supported(self.mlp, hidden_states):
+            hidden_states, norm_out = small_qkv.forward_prefill_mlp(
+                self.mlp, hidden_states, residual=residual, norm_module=next_norm,
+            )
             tls = getattr(next_norm, '_cross_norm_tls', None)
             if tls is not None:
                 tls.pending = (weakref.ref(hidden_states), norm_out)
         else:
-            hidden_states = residual + hidden_states
+            hidden_states = self.mlp(hidden_states)
+            if (next_norm is not None
+                    and os.environ.get('FUSED_CROSS_NORM', '1') == '1'
+                    and torch.version.hip
+                    and hidden_states.device.type == 'cuda'
+                    and hidden_states.dtype == torch.float16
+                    and residual.dtype == torch.float16
+                    and hidden_states.shape == residual.shape
+                    and hidden_states.shape[-1] == 1536
+                    and hidden_states.is_contiguous()
+                    and residual.is_contiguous()
+                    and not hidden_states.requires_grad
+                    and not residual.requires_grad):
+                hidden_states, norm_out = operator.forward_add_rmsnorm(next_norm, residual, hidden_states)
+                tls = getattr(next_norm, '_cross_norm_tls', None)
+                if tls is not None:
+                    tls.pending = (weakref.ref(hidden_states), norm_out)
+            else:
+                hidden_states = residual + hidden_states
 
         outputs = (hidden_states,)
         if output_attentions:
@@ -507,6 +553,22 @@ def construct(model_id, mode, here):
                 rot_mod._sin_table_exact = s_tab
                 rot_mod.forward = fast_rotary_forward
 
+        # 5. 0-ULP Zero-Spill Coalesced-LDS LM-Head (preserves nn.Module forward hooks)
+        lm_mod = getattr(model, 'lm_head', None)
+        if (quant_mode == 'none'
+                and isinstance(lm_mod, torch.nn.Linear)
+                and os.environ.get('FAST_LM_HEAD', '1') == '1'
+                and not hasattr(lm_mod, '_orig_forward')):
+            orig_lm_fwd = lm_mod.forward
+
+            def fast_lm_head_forward(x, *l_args, **l_kwargs):
+                if not l_args and not l_kwargs and small_qkv.lm_head_supported(lm_mod, x):
+                    return small_qkv.forward_lm_head(lm_mod, x)
+                return orig_lm_fwd(x, *l_args, **l_kwargs)
+
+            lm_mod._orig_forward = orig_lm_fwd
+            lm_mod.forward = fast_lm_head_forward
+
         import gc
         gc.collect()
         if torch.cuda.is_available():
@@ -557,6 +619,8 @@ def construct(model_id, mode, here):
         small_qkv_prefill_mlp_dispatches=small_qkv.prefill_mlp_dispatches,
         small_qkv_decode_attn_dispatches=small_qkv.decode_attn_dispatches,
         small_qkv_decode_mlp_dispatches=small_qkv.decode_mlp_dispatches,
+        small_qkv_fused_postgsu_norm_dispatches=small_qkv.fused_postgsu_norm_dispatches,
+        small_qkv_lm_head_dispatches=small_qkv.lm_head_dispatches,
         logits_python_dispatches_during_setup=operator._logits_reducer['dispatches'],
         concat_preparation=controllers[0].preparation if controllers else None,
         scope='Generic setup before capture; finite checks run inside inference timing.')
@@ -576,6 +640,9 @@ def construct(model_id, mode, here):
         rot_mod = getattr(runner.model.model, 'rotary_emb', None)
         if rot_mod is not None and hasattr(rot_mod, '_orig_forward'):
             rot_mod.forward = rot_mod._orig_forward
+        lm_mod = getattr(runner.model, 'lm_head', None)
+        if lm_mod is not None and hasattr(lm_mod, '_orig_forward'):
+            lm_mod.forward = lm_mod._orig_forward
         original_close()
         for controller in controllers:
             controller.close_restore()

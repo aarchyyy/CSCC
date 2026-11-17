@@ -50,7 +50,7 @@
       "returncode": 2,
       "expected": "!= 0",
       "passed": true,
-      "output_tail": "24 tokens\nBaseline attention: sdpa_math （强制非Flash math）\nModel: /public/home/xdzs2026_b0113/models/Qwen2.5-1.5B-Instruct-989aa798\nENVIRONMENT PASS（完整权重SHA256在参考生成/评测时核验）\n==> 模式: formal；提交: /public/home/xdzs2026_b0113/20261118-ultimate-opt/delivery_candidate/team_submission/submission；A/C均最多生成256 token\nSTATUS: ERROR — ValueError: C集阈值尚未确定：请组委会修改config/evaluation_policy.json中的min_position_match_rate"
+      "output_tail": "k: 1024 tokens\nBaseline attention: sdpa_math （强制非Flash math）\nModel: /public/home/xdzs2026_b0113/models/Qwen2.5-1.5B-Instruct-989aa798\nENVIRONMENT PASS（完整权重SHA256在参考生成/评测时核验）\n==> 模式: formal；提交: /public/home/xdzs2026_b0113/20261118-v4-apex/delivery_candidate/team_submission/submission；A/C均最多生成256 token\nSTATUS: ERROR — ValueError: C集阈值尚未确定：请组委会修改config/evaluation_policy.json中的min_position_match_rate"
     }
   ]
 }

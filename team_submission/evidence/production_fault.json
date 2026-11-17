@@ -1,26 +1,26 @@
 {
   "status": "PASS",
-  "kind": "candidate_v3_fault_and_step_probe",
-  "script_sha256": "4acec68d2ee223ccfbd34cfc9fa207bb6dddbce353bff8e789d49ec9798e7f1d",
+  "kind": "candidate_v4_fault_and_step_probe",
+  "script_sha256": "59950c47c70a3147c1cf686ac24e382e01267967dbe7df236d26ad6076f95f21",
   "model_path": "/public/home/xdzs2026_b0113/models/Qwen2.5-1.5B-Instruct-989aa798",
   "sources": {
-    "candidate_support.py": "d87e3b22cea302d08b2bb8353e7f34bd116a757d63a216877c3013141395599b",
+    "candidate_support.py": "1ff5e6366fbcca02e2bd613cc3527a7d7a5b585eb710b96a78bf208294d7e357",
     "kernels/build.sh": "8f3553b2ac2363dc1f866f990027f5b824e695d76e4ca0648e1c96e1cca1dcde",
     "kernels/build_mlp.sh": "6f97077323a1912561c8a2c451a002c28e37072eb0e7fddafc3295d308775390",
     "kernels/rope_exact.hip": "e8f05cf6e673ba715bcb7576632b81978aa9b4b15c98c1813da66b14a981afc7",
-    "logits_reduce.hip": "45bf93a09dfd3127e4b14df5a8ec6c503cc7fd2bcd930d942c4601585964f8f4",
+    "logits_reduce.hip": "bab34fd8c0fe2cade0b4b96b6f43e3ee7fb4ad737e7ed492f18a6fa7a8cbbb37",
     "mlp_gemv.build.json": "7230b36fa50c8a05536f3be7caeba88b5ad09713126d2197a2d2850ef517744a",
     "mlp_gemv.so": "c53ede5f397d17d3e8520486d5aa670f06205b926f5c98c34b36aa8643b4cd13",
     "mlp_gemv_probe.hip": "6a4e633186282a6f9c7658ebea5dfeeeddcea57129d919a82baaa935a5367403",
-    "native_027.py": "2c4d4c4d57eacbfc4fdcedc04d585745e95495adeb88df472820225d6f708e8b",
+    "native_027.py": "683886a107a2371a7a63a8b60260d1c2094bd6ca0316fda23b61e8872fe25389",
     "rope_exact.build.json": "0b794c5992d8c269a9924f02810da26ef887c6e4e6146b6ec020ca5dbd175a78",
     "rope_exact.hip": "e8f05cf6e673ba715bcb7576632b81978aa9b4b15c98c1813da66b14a981afc7",
     "rope_exact.py": "a92bd8deb9d6f2811f820899946e588cad182f5daf83200872b197a53e183af4",
     "rope_exact.so": "0411eb462e1128d33bae8150a95c3c25aaa8d3dab129884bfef81bf93d8d3c91",
     "smallwidth_config.json": "f3aa601abc37e95496b9316cfe0987b390677ffc4e583a090c83cb9f18a66b23",
-    "smallwidth_qkv.hip": "8858590cf57b9ef91c9e6999441affaa564ee4e7607df3565421c1e3f21c6e61",
-    "smallwidth_qkv.py": "f323fa18bdfdf9a1d05986f50deb06f738fe8935da2bb12128cadf8d0daaf68d",
-    "source-manifest.json": "82814e5261fffff1feeaf4b0f7b884d276ba420f61afc7ea3c76c3fab69d881e",
+    "smallwidth_qkv.hip": "f5b943eac5a0465c2db5eba6d099c633f0054bdde56ed4768a387faa70d44ded",
+    "smallwidth_qkv.py": "e1d8b580e8714c027225017329a5fa52d8d8382b91d972399e63ea8027f9a141",
+    "source-manifest.json": "9c592b3d00ab8585ad6695fed9b25089fe6fa79ae4b7204323fc4ec438bc3a07",
     "submission.py": "6921871189594600b66753d8d6c0704c182ff5c50c9374b191254cb8ff305a00"
   },
   "model_weights_sha256": {
@@ -32,15 +32,19 @@
   "replays_per_sample": 20,
   "logits_reducer_edge_checks": [
     {
-      "case": "neg_zero_tiebreak_b10",
+      "case": "neg_zero_tiebreak_b10_uva",
       "passed": true
     },
     {
-      "case": "single_nan_tail_element_b10",
+      "case": "single_nan_tail_element_b10_uva",
       "passed": true
     },
     {
-      "case": "single_neginf_b16",
+      "case": "single_neginf_b16_uva",
+      "passed": true
+    },
+    {
+      "case": "single_posinf_b1_uva",
       "passed": true
     }
   ],
@@ -52,7 +56,7 @@
       "decode_token_equal": true,
       "finite_true": true,
       "output_token_sha256": "0b9b9732b01e8a0441f4be15440de52b8a3f7e47728851a517628e5189b19012",
-      "median_step_ms": 4.309728508815169
+      "median_step_ms": 4.2671989649534225
     },
     {
       "sample_index": 1,
@@ -61,7 +65,7 @@
       "decode_token_equal": true,
       "finite_true": true,
       "output_token_sha256": "1611310c48dfc13f21d4e9b4ecdec50757dee5c61468d6abf70122c01debc109",
-      "median_step_ms": 4.329383373260498
+      "median_step_ms": 4.270203877240419
     },
     {
       "sample_index": 2,
@@ -70,7 +74,7 @@
       "decode_token_equal": true,
       "finite_true": true,
       "output_token_sha256": "d6e7e388458351e97bb8987d7798ab29d034d0a0fdfe24212cfafe0e07d57b18",
-      "median_step_ms": 4.315339028835297
+      "median_step_ms": 4.262924427166581
     }
   ],
   "fault_injections": [
@@ -203,8 +207,8 @@
   ],
   "candidate_setup": {
     "mode": "rope",
-    "native_sha256": "2c4d4c4d57eacbfc4fdcedc04d585745e95495adeb88df472820225d6f708e8b",
-    "initialization_s": 6.81704741390422,
+    "native_sha256": "683886a107a2371a7a63a8b60260d1c2094bd6ca0316fda23b61e8872fe25389",
+    "initialization_s": 6.825963399838656,
     "rope_build": {
       "command": [
         "/opt/dtk/bin/hipcc",
@@ -226,8 +230,8 @@
     "rope_capture_fallbacks": 0,
     "qkv_python_dispatches_during_setup": 0,
     "logits_reduce_build": {
-      "source_sha256": "45bf93a09dfd3127e4b14df5a8ec6c503cc7fd2bcd930d942c4601585964f8f4",
-      "library_sha256": "baeecd60eae8af8909f61637e249726d2ffbbb7f6cb379272026ab06d9861956",
+      "source_sha256": "bab34fd8c0fe2cade0b4b96b6f43e3ee7fb4ad737e7ed492f18a6fa7a8cbbb37",
+      "library_sha256": "c4dbb08af4cb71e9bf331bbd02d36755215784ccee99ef5093fb7c1296abff6e",
       "arch": "gfx936:sramecc+:xnack-",
       "command": [
         "/opt/dtk/bin/hipcc",
@@ -238,16 +242,16 @@
         "-fno-fast-math",
         "-ffp-contract=off",
         "--offload-arch=gfx936:sramecc+:xnack-",
-        "/public/home/xdzs2026_b0113/20261118-ultimate-opt/candidate/submission/logits_reduce.hip",
+        "/public/home/xdzs2026_b0113/20261118-v4-apex/candidate/submission/logits_reduce.hip",
         "-o",
-        "/tmp/qwen_logits_reduce_jikci7pe/logits_reduce.so"
+        "/tmp/qwen_logits_reduce_ow1eqpx1/logits_reduce.so"
       ]
     },
     "small_qkv_build": {
       "arch": "gfx936:sramecc+:xnack-",
-      "source_sha256": "8858590cf57b9ef91c9e6999441affaa564ee4e7607df3565421c1e3f21c6e61",
+      "source_sha256": "f5b943eac5a0465c2db5eba6d099c633f0054bdde56ed4768a387faa70d44ded",
       "config_sha256": "f3aa601abc37e95496b9316cfe0987b390677ffc4e583a090c83cb9f18a66b23",
-      "library_sha256": "b81a91eaa22e5702cfc74a5856e1ed72614b870db07f3259da5639ca25408ae6",
+      "library_sha256": "4cd75567c8616a47c521ad6fce2cf1b057bccef3e53fd55500fb17921b62319e",
       "command": [
         "/opt/dtk/bin/hipcc",
         "-O3",
@@ -257,37 +261,39 @@
         "-fno-fast-math",
         "-ffp-contract=off",
         "--offload-arch=gfx936:sramecc+:xnack-",
-        "/public/home/xdzs2026_b0113/20261118-ultimate-opt/candidate/submission/smallwidth_qkv.hip",
+        "/public/home/xdzs2026_b0113/20261118-v4-apex/candidate/submission/smallwidth_qkv.hip",
         "-o",
-        "/tmp/qwen_smallwidth_qkv_alcktsea/smallwidth_qkv.so"
+        "/tmp/qwen_smallwidth_qkv_v_jefy_g/smallwidth_qkv.so"
       ]
     },
     "small_qkv_prefill_attn_dispatches": 0,
     "small_qkv_prefill_mlp_dispatches": 0,
     "small_qkv_decode_attn_dispatches": 0,
     "small_qkv_decode_mlp_dispatches": 0,
+    "small_qkv_fused_postgsu_norm_dispatches": 0,
+    "small_qkv_lm_head_dispatches": 0,
     "logits_python_dispatches_during_setup": 0,
     "concat_preparation": null,
     "scope": "Generic setup before capture; finite checks run inside inference timing."
   },
   "sources_after": {
-    "candidate_support.py": "d87e3b22cea302d08b2bb8353e7f34bd116a757d63a216877c3013141395599b",
+    "candidate_support.py": "1ff5e6366fbcca02e2bd613cc3527a7d7a5b585eb710b96a78bf208294d7e357",
     "kernels/build.sh": "8f3553b2ac2363dc1f866f990027f5b824e695d76e4ca0648e1c96e1cca1dcde",
     "kernels/build_mlp.sh": "6f97077323a1912561c8a2c451a002c28e37072eb0e7fddafc3295d308775390",
     "kernels/rope_exact.hip": "e8f05cf6e673ba715bcb7576632b81978aa9b4b15c98c1813da66b14a981afc7",
-    "logits_reduce.hip": "45bf93a09dfd3127e4b14df5a8ec6c503cc7fd2bcd930d942c4601585964f8f4",
+    "logits_reduce.hip": "bab34fd8c0fe2cade0b4b96b6f43e3ee7fb4ad737e7ed492f18a6fa7a8cbbb37",
     "mlp_gemv.build.json": "7230b36fa50c8a05536f3be7caeba88b5ad09713126d2197a2d2850ef517744a",
     "mlp_gemv.so": "c53ede5f397d17d3e8520486d5aa670f06205b926f5c98c34b36aa8643b4cd13",
     "mlp_gemv_probe.hip": "6a4e633186282a6f9c7658ebea5dfeeeddcea57129d919a82baaa935a5367403",
-    "native_027.py": "2c4d4c4d57eacbfc4fdcedc04d585745e95495adeb88df472820225d6f708e8b",
+    "native_027.py": "683886a107a2371a7a63a8b60260d1c2094bd6ca0316fda23b61e8872fe25389",
     "rope_exact.build.json": "0b794c5992d8c269a9924f02810da26ef887c6e4e6146b6ec020ca5dbd175a78",
     "rope_exact.hip": "e8f05cf6e673ba715bcb7576632b81978aa9b4b15c98c1813da66b14a981afc7",
     "rope_exact.py": "a92bd8deb9d6f2811f820899946e588cad182f5daf83200872b197a53e183af4",
     "rope_exact.so": "0411eb462e1128d33bae8150a95c3c25aaa8d3dab129884bfef81bf93d8d3c91",
     "smallwidth_config.json": "f3aa601abc37e95496b9316cfe0987b390677ffc4e583a090c83cb9f18a66b23",
-    "smallwidth_qkv.hip": "8858590cf57b9ef91c9e6999441affaa564ee4e7607df3565421c1e3f21c6e61",
-    "smallwidth_qkv.py": "f323fa18bdfdf9a1d05986f50deb06f738fe8935da2bb12128cadf8d0daaf68d",
-    "source-manifest.json": "82814e5261fffff1feeaf4b0f7b884d276ba420f61afc7ea3c76c3fab69d881e",
+    "smallwidth_qkv.hip": "f5b943eac5a0465c2db5eba6d099c633f0054bdde56ed4768a387faa70d44ded",
+    "smallwidth_qkv.py": "e1d8b580e8714c027225017329a5fa52d8d8382b91d972399e63ea8027f9a141",
+    "source-manifest.json": "9c592b3d00ab8585ad6695fed9b25089fe6fa79ae4b7204323fc4ec438bc3a07",
     "submission.py": "6921871189594600b66753d8d6c0704c182ff5c50c9374b191254cb8ff305a00"
   }
 }

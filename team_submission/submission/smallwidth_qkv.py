@@ -1,6 +1,10 @@
 """Native gfx936 0-ULP operator suite for:
-1) Initial batch=1 FP16 short prefill M=2..64 (unified 72-WG QKV+RoPE+KV2 + causal GQA2 SDPA + 96-WG o_proj + 2-wave GateUpSiLU + 96-WG down_proj);
-2) Position-independent slot-mapped FP16 decode B=1..16 (fused QKV+RoPE+KV2 + ragged GQA2 SDPA + 96-WG o_proj + shared-weight GateUpSiLU + 96-WG down_proj).
+1) Initial batch=1 FP16 short prefill M=2..64 (unified 72-WG QKV+RoPE+KV2 + causal GQA2 SDPA +
+   M=2..32 0-ULP Coalesced-LDS GateUpSiLU & Split-8 Down_proj + fused PostGSU<8>+Add+RMSNorm);
+2) Position-independent slot-mapped FP16 decode B=1..16 (fused QKV+RoPE+KV2 + 512t prefetched GQA2 SDPA +
+   192-WG Coalesced-LDS Split-4 o_proj + fused PostGSU<4>+Add+RMSNorm +
+   560-WG Coalesced-LDS GateUpSiLU + 384-WG Coalesced-LDS Split-8 Down_proj + fused PostGSU<8>+Add+RMSNorm);
+3) Zero-spill 4-chunk unrolled Coalesced-LDS LM-Head ([M, 1536] x [151936, 1536]^T, M=1..16).
 
 No evaluation input/reference access, weight edits, or silent numerical drift.
 """
@@ -22,8 +26,12 @@ def sha(path):
 
 class SmallQKV:
     def __init__(self, here):
-        for env_name in ('SMALL_QKV', 'FAST_PREFILL_MLP', 'FAST_PREFILL_O', 'FAST_DECODE_OPS'):
-            if os.environ.get(env_name, '1') not in ('0', '1'):
+        for env_name in (
+            'SMALL_QKV', 'FAST_PREFILL_MLP', 'FAST_PREFILL_O',
+            'FAST_DECODE_OPS', 'DECODE_B1_DPP', 'FUSED_POSTGSU_NORM', 'FAST_LM_HEAD',
+        ):
+            default_val = '0' if env_name in ('FAST_PREFILL_O', 'DECODE_B1_DPP') else '1'
+            if os.environ.get(env_name, default_val) not in ('0', '1'):
                 raise ValueError(f'{env_name} must be 0 or 1')
         self.config = json.loads((here / 'smallwidth_config.json').read_text())
         arch = torch.cuda.get_device_properties(0).gcnArchName
@@ -37,7 +45,8 @@ class SmallQKV:
                     or ((p['o'] >> 24) & 15) != 1
                     or ((p['gate'] >> 24) & 15) != 1
                     or p['gate'] != p['up']
-                    or ((p['down'] >> 24) & 15) != 8):
+                    or ((p['down'] >> 24) & 15) != 8
+                    or (p['down'] & 255) < 2):
                 raise ValueError(f'Invalid small-width configuration at M={m}')
 
         self.build_dir = tempfile.TemporaryDirectory(prefix='qwen_smallwidth_qkv_')
@@ -58,31 +67,38 @@ class SmallQKV:
         self.run.argtypes = [ctypes.c_void_p] * 8 + [ctypes.c_int] * 4 + [ctypes.c_void_p]
         self.run.restype = ctypes.c_int
 
-        # 2. Full short-prefill attention block (QKV+RoPE+KV2 + Causal SDPA + 96-WG o_proj)
+        # 2. Full short-prefill attention block (QKV+RoPE+KV2 + Causal SDPA + optional o_proj)
         self.run_prefill_attn = self.library.run_prefill_attn_full
         self.run_prefill_attn.argtypes = [ctypes.c_void_p] * 12 + [ctypes.c_int] * 6 + [ctypes.c_void_p]
         self.run_prefill_attn.restype = ctypes.c_int
 
-        # 3. Full short-prefill MLP block (2-wave GateUpSiLU + 96-WG down_proj)
+        # 3. Full short-prefill 0-ULP Coalesced-LDS MLP block (+ optional fused PostGSU<8>+Add+RMSNorm)
         self.run_prefill_mlp = self.library.run_prefill_mlp_full
-        self.run_prefill_mlp.argtypes = [ctypes.c_void_p] * 5 + [ctypes.c_int] * 3 + [ctypes.c_void_p]
+        self.run_prefill_mlp.argtypes = [ctypes.c_void_p] * 9 + [ctypes.c_int] * 3 + [ctypes.c_float, ctypes.c_void_p]
         self.run_prefill_mlp.restype = ctypes.c_int
 
-        # 4. Full position-independent decode attention block (B=1..16)
+        # 4. Full position-independent decode attention block (+ optional fused PostGSU<4>+Add+RMSNorm)
         self.run_decode_attn = self.library.run_decode_attn_full
-        self.run_decode_attn.argtypes = [ctypes.c_void_p] * 13 + [ctypes.c_int] * 2 + [ctypes.c_void_p]
+        self.run_decode_attn.argtypes = [ctypes.c_void_p] * 17 + [ctypes.c_int] * 2 + [ctypes.c_float, ctypes.c_void_p]
         self.run_decode_attn.restype = ctypes.c_int
 
-        # 5. Full decode MLP block (B=1..16)
+        # 5. Full decode MLP block (+ optional fused PostGSU<8>+Add+RMSNorm)
         self.run_decode_mlp = self.library.run_decode_mlp_full
-        self.run_decode_mlp.argtypes = [ctypes.c_void_p] * 6 + [ctypes.c_int, ctypes.c_void_p]
+        self.run_decode_mlp.argtypes = [ctypes.c_void_p] * 9 + [ctypes.c_int] * 2 + [ctypes.c_float, ctypes.c_void_p]
         self.run_decode_mlp.restype = ctypes.c_int
+
+        # 6. Zero-spill 4-chunk unrolled Coalesced-LDS LM-Head (M=1..16)
+        self.run_lm_head = self.library.run_lm_head_k128
+        self.run_lm_head.argtypes = [ctypes.c_void_p] * 3 + [ctypes.c_int, ctypes.c_void_p]
+        self.run_lm_head.restype = ctypes.c_int
 
         self._tls = threading.local()
         self.dispatches = 0
         self.prefill_mlp_dispatches = 0
         self.decode_attn_dispatches = 0
         self.decode_mlp_dispatches = 0
+        self.fused_postgsu_norm_dispatches = 0
+        self.lm_head_dispatches = 0
         self.build = dict(
             arch=arch,
             source_sha256=sha(source),
@@ -100,10 +116,30 @@ class SmallQKV:
                 'q': torch.empty((64, 12, 128), dtype=torch.float16, device=device),
                 'attn': torch.empty((64, 1536), dtype=torch.float16, device=device),
                 'inter': torch.empty((64, 8960), dtype=torch.float16, device=device),
-                'part': torch.empty((8, 16, 1536), dtype=torch.float32, device=device),
+                'part': torch.empty((8, 64, 1536), dtype=torch.float32, device=device),
             }
             self._tls.bufs = bufs
         return bufs
+
+    def can_fuse_norm(self, norm_module, residual, hidden_states):
+        if os.environ.get('FUSED_POSTGSU_NORM', '1') != '1' or norm_module is None or residual is None:
+            return False
+        if getattr(norm_module, '_forward_hooks', None) or getattr(norm_module, '_forward_pre_hooks', None):
+            return False
+        nw = getattr(norm_module, 'weight', None)
+        return (
+            torch.version.hip and not torch.is_grad_enabled()
+            and isinstance(nw, torch.Tensor)
+            and nw.device == hidden_states.device and nw.dtype == torch.float16
+            and tuple(nw.shape) == (1536,)
+            and nw.is_contiguous() and nw.data_ptr() % 8 == 0
+            and isinstance(residual, torch.Tensor)
+            and residual.device == hidden_states.device and residual.dtype == torch.float16
+            and not residual.requires_grad and not hidden_states.requires_grad
+            and residual.ndim == 3
+            and residual.shape == hidden_states.shape and residual.shape[-1] == 1536
+            and residual.is_contiguous() and residual.data_ptr() % 8 == 0
+        )
 
     # ------------------------------------------------------------------
     # Short Prefill Attention (Batch = 1, M = 2..64, initial past_len=0)
@@ -137,8 +173,6 @@ class SmallQKV:
         if any(t.dtype != x.dtype or t.device != x.device or tuple(t.shape) != (1, m, 128) or not t.is_contiguous() for t in (cos, sin)):
             raise ValueError('Invalid rotary positions in selected small-width QKV path')
 
-        # Fast path when attention_mask is None (causal unpadded prefill):
-        # Directly run unified 72-WG QKV+RoPE+KV2 + causal GQA2 SDPA (+ optional 96-WG o_proj or Tensile o_proj)!
         if attention_mask is None:
             scratch = self._scratch(x.device)
             out = torch.empty((1, m, 1536), dtype=x.dtype, device=x.device)
@@ -177,7 +211,6 @@ class SmallQKV:
                 out = module.o_proj(out)
             return out, None, past
 
-        # Masked fallback (e.g. if caller ever passes custom attention_mask)
         query = torch.empty((1, 12, m, 128), dtype=x.dtype, device=x.device)
         key = torch.empty((1, 2, m, 128), dtype=x.dtype, device=x.device)
         value = torch.empty_like(key)
@@ -207,15 +240,15 @@ class SmallQKV:
         return module.o_proj(output), None, past
 
     # ------------------------------------------------------------------
-    # Short Prefill MLP (Batch = 1, M = 2..64)
+    # Short Prefill 0-ULP Coalesced-LDS MLP (Batch = 1, M = 2..32)
     # ------------------------------------------------------------------
     def prefill_mlp_supported(self, module, x):
-        if os.environ.get('FAST_PREFILL_MLP', '0') != '1':
+        if os.environ.get('FAST_PREFILL_MLP', '1') != '1':
             return False
         w_gu = getattr(module, '_packed_gate_up', None)
         w_d = getattr(module.down_proj, 'weight', None)
         return (
-            torch.version.hip and x.ndim == 3 and x.shape[0] == 1 and 2 <= x.shape[1] <= 64
+            torch.version.hip and x.ndim == 3 and x.shape[0] == 1 and 2 <= x.shape[1] <= 32
             and x.shape[2] == 1536 and x.dtype == torch.float16 and x.device.type == 'cuda'
             and not x.requires_grad and x.is_contiguous() and x.data_ptr() % 8 == 0
             and isinstance(w_gu, torch.Tensor) and w_gu.dtype == torch.float16
@@ -227,23 +260,32 @@ class SmallQKV:
             and getattr(module.down_proj, 'bias', None) is None
         )
 
-    def forward_prefill_mlp(self, module, x):
+    def forward_prefill_mlp(self, module, x, residual=None, norm_module=None):
         m = x.shape[1]
         w_gu = module._packed_gate_up
         w_d = module.down_proj.weight
         scratch = self._scratch(x.device)
-        out = torch.empty((1, m, 1536), dtype=x.dtype, device=x.device)
+        fused = (residual is not None and norm_module is not None)
+        out = torch.empty_like(residual) if fused else torch.empty((1, m, 1536), dtype=x.dtype, device=x.device)
+        norm_out = torch.empty_like(x) if fused else None
         p = self.parameters[str(m)]
         with torch.cuda.device(x.device):
             rc = self.run_prefill_mlp(
                 x.data_ptr(), w_gu.data_ptr(), w_d.data_ptr(),
-                scratch['inter'].data_ptr(), out.data_ptr(),
+                residual.data_ptr() if fused else 0,
+                norm_module.weight.data_ptr() if fused else 0,
+                scratch['inter'].data_ptr(), scratch['part'].data_ptr(),
+                out.data_ptr(), norm_out.data_ptr() if fused else 0,
                 m, p['gate'], p['down'],
+                float(norm_module.variance_epsilon) if fused else 0.0,
                 torch.cuda.current_stream(x.device).cuda_stream,
             )
         if rc:
             raise RuntimeError(f'Small-width prefill MLP HIP launch failed: {rc}')
         self.prefill_mlp_dispatches += 1
+        if fused:
+            self.fused_postgsu_norm_dispatches += 1
+            return out, norm_out
         return out
 
     # ------------------------------------------------------------------
@@ -280,7 +322,7 @@ class SmallQKV:
             and module.num_heads == 12 and module.num_key_value_heads == 2
         )
 
-    def forward_decode_attn(self, module, x, past, cache_position, positions):
+    def forward_decode_attn(self, module, x, past, cache_position, positions, residual=None, norm_module=None):
         bsz = x.shape[0]
         w = module._packed_qkv_weight
         b = getattr(module, '_packed_qkv_bias', None)
@@ -288,21 +330,30 @@ class SmallQKV:
         cos, sin = positions
         pos_ptr = cache_position.data_ptr() if cache_position is not None else past.d_positions.data_ptr()
         scratch = self._scratch(x.device)
-        out = torch.empty((bsz, 1, 1536), dtype=x.dtype, device=x.device)
+        fused = (residual is not None and norm_module is not None)
+        out = torch.empty_like(residual) if fused else torch.empty((bsz, 1, 1536), dtype=x.dtype, device=x.device)
+        norm_out = torch.empty_like(x) if fused else None
         with torch.cuda.device(x.device):
             rc = self.run_decode_attn(
                 x.data_ptr(), w.data_ptr(), 0 if b is None else b.data_ptr(), wo.data_ptr(),
                 cos.data_ptr(), sin.data_ptr(),
                 pos_ptr, past.d_slots.data_ptr(),
-                scratch['q'].data_ptr(), scratch['attn'].data_ptr(),
+                residual.data_ptr() if fused else 0,
+                norm_module.weight.data_ptr() if fused else 0,
+                scratch['q'].data_ptr(), scratch['attn'].data_ptr(), scratch['part'].data_ptr(),
                 past.key_cache2[module.layer_idx].data_ptr(),
                 past.value_cache2[module.layer_idx].data_ptr(),
-                out.data_ptr(), bsz, past.max_cache_len,
+                out.data_ptr(), norm_out.data_ptr() if fused else 0,
+                bsz, past.max_cache_len,
+                float(norm_module.variance_epsilon) if fused else 0.0,
                 torch.cuda.current_stream(x.device).cuda_stream,
             )
         if rc:
             raise RuntimeError(f'Decode full attention HIP launch failed: {rc}')
         self.decode_attn_dispatches += 1
+        if fused:
+            self.fused_postgsu_norm_dispatches += 1
+            return out, norm_out, None, past
         return out, None, past
 
     # ------------------------------------------------------------------
@@ -327,19 +378,64 @@ class SmallQKV:
             and getattr(module.down_proj, 'bias', None) is None
         )
 
-    def forward_decode_mlp(self, module, x):
+    def forward_decode_mlp(self, module, x, residual=None, norm_module=None):
         bsz = x.shape[0]
         w_gu = module._packed_gate_up
         w_d = module.down_proj.weight
         scratch = self._scratch(x.device)
-        out = torch.empty_like(x)
+        fused = (residual is not None and norm_module is not None)
+        out = torch.empty_like(residual) if fused else torch.empty_like(x)
+        norm_out = torch.empty_like(x) if fused else None
+        use_b1_dpp = 1 if os.environ.get('DECODE_B1_DPP', '0') == '1' else 0
         with torch.cuda.device(x.device):
             rc = self.run_decode_mlp(
                 x.data_ptr(), w_gu.data_ptr(), w_d.data_ptr(),
-                scratch['inter'].data_ptr(), scratch['part'].data_ptr(), out.data_ptr(), bsz,
+                residual.data_ptr() if fused else 0,
+                norm_module.weight.data_ptr() if fused else 0,
+                scratch['inter'].data_ptr(), scratch['part'].data_ptr(),
+                out.data_ptr(), norm_out.data_ptr() if fused else 0,
+                bsz, use_b1_dpp,
+                float(norm_module.variance_epsilon) if fused else 0.0,
                 torch.cuda.current_stream(x.device).cuda_stream,
             )
         if rc:
             raise RuntimeError(f'Decode full MLP HIP launch failed: {rc}')
         self.decode_mlp_dispatches += 1
+        if fused:
+            self.fused_postgsu_norm_dispatches += 1
+            return out, norm_out
+        return out
+
+    # ------------------------------------------------------------------
+    # Zero-Spill 4-Chunk Unrolled Coalesced-LDS LM-Head (M = 1..16)
+    # ------------------------------------------------------------------
+    def lm_head_supported(self, module, x):
+        if os.environ.get('FAST_LM_HEAD', '1') != '1':
+            return False
+        w = getattr(module, 'weight', None)
+        return (
+            torch.version.hip and not torch.is_grad_enabled()
+            and isinstance(x, torch.Tensor)
+            and x.device.type == 'cuda' and x.dtype == torch.float16
+            and not x.requires_grad and x.ndim >= 2 and x.shape[-1] == 1536
+            and 1 <= (x.numel() // 1536) <= 16
+            and isinstance(w, torch.Tensor) and w.device == x.device and w.dtype == torch.float16
+            and tuple(w.shape) == (151936, 1536)
+            and w.is_contiguous() and w.data_ptr() % 8 == 0
+            and getattr(module, 'bias', None) is None
+        )
+
+    def forward_lm_head(self, module, x):
+        x_c = x if (x.is_contiguous() and x.data_ptr() % 8 == 0) else x.contiguous()
+        rows = x_c.numel() // 1536
+        w = module.weight
+        out = torch.empty((*x.shape[:-1], 151936), dtype=x.dtype, device=x.device)
+        with torch.cuda.device(x.device):
+            rc = self.run_lm_head(
+                x_c.data_ptr(), w.data_ptr(), out.data_ptr(),
+                rows, torch.cuda.current_stream(x.device).cuda_stream,
+            )
+        if rc:
+            raise RuntimeError(f'Fast LM-head HIP launch failed: {rc}')
+        self.lm_head_dispatches += 1
         return out

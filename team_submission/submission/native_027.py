@@ -115,6 +115,10 @@ class ExactPrefixGraph:
         self.token_history = self.step_results[:, 0]
         self.finite_history = self.step_results[:, 1]
         self.host_step_result = torch.empty(2, dtype=torch.long, pin_memory=True)
+        try:
+            self.host_step_np = self.host_step_result.numpy()
+        except Exception:
+            self.host_step_np = None
         self.prefill_finite = torch.ones((), dtype=torch.bool, device=self.device)
         self.host_first_token = torch.zeros(1, dtype=torch.long, pin_memory=True)
         self.logits_reducer = getattr(ExactPrefixCache.DEFAULT_OPERATOR, '_logits_reducer', None)
@@ -145,26 +149,41 @@ class ExactPrefixGraph:
                 and tuple(out.logits.shape) == (1, 1, 151936)
                 and self.logits_vocab_size == 151936):
             reducer = self.logits_reducer
+            use_uva = ('run_uva' in reducer and self.device.type == 'cuda')
             with torch.cuda.device(self.device):
-                rc = reducer['run'](
-                    out.logits.data_ptr(), 151936,
-                    self.logits_partial_values.data_ptr(),
-                    self.logits_partial_indices.data_ptr(),
-                    self.logits_partial_finite.data_ptr(),
-                    self.token.data_ptr(), self.d_step_result.data_ptr(),
-                    self.position.data_ptr(), 0, 0,
-                    torch.cuda.current_stream(self.device).cuda_stream,
-                )
+                if use_uva:
+                    rc = reducer['run_uva'](
+                        out.logits.data_ptr(), 151936,
+                        self.logits_partial_values.data_ptr(),
+                        self.logits_partial_indices.data_ptr(),
+                        self.logits_partial_finite.data_ptr(),
+                        self.token.data_ptr(), self.d_step_result.data_ptr(),
+                        self.host_step_result.data_ptr(),
+                        self.position.data_ptr(), 0, 0,
+                        torch.cuda.current_stream(self.device).cuda_stream,
+                    )
+                else:
+                    rc = reducer['run'](
+                        out.logits.data_ptr(), 151936,
+                        self.logits_partial_values.data_ptr(),
+                        self.logits_partial_indices.data_ptr(),
+                        self.logits_partial_finite.data_ptr(),
+                        self.token.data_ptr(), self.d_step_result.data_ptr(),
+                        self.position.data_ptr(), 0, 0,
+                        torch.cuda.current_stream(self.device).cuda_stream,
+                    )
             if rc:
                 raise RuntimeError(f'Fused logits reduction HIP launch failed: {rc}')
             reducer['dispatches'] += 1
+            if not use_uva and self.device.type == 'cuda':
+                self.host_step_result.copy_(self.d_step_result, non_blocking=True)
         else:
             self.d_step_result[1].copy_(torch.isfinite(out.logits).all())
             self.token.copy_(out.logits[:, -1:].argmax(-1))
             self.d_step_result[0].copy_(self.token.view(()))
             self.position.add_(1)
-        if self.device.type == 'cuda':
-            self.host_step_result.copy_(self.d_step_result, non_blocking=True)
+            if self.device.type == 'cuda':
+                self.host_step_result.copy_(self.d_step_result, non_blocking=True)
 
     def _step(self, past_length):
         if os.environ.get('FAST_DECODE_OPS', '1') == '1' and self.capacity <= 1024:
@@ -314,22 +333,40 @@ class ExactPrefixGraph:
                     and tuple(out.logits.shape) == (1, 1, 151936)
                     and self.logits_vocab_size == 151936):
                 reducer = self.logits_reducer
+                use_uva = ('run_uva' in reducer and self.device.type == 'cuda')
                 with torch.cuda.device(self.device):
-                    rc = reducer['run'](
-                        out.logits.data_ptr(), 151936,
-                        self.logits_partial_values.data_ptr(),
-                        self.logits_partial_indices.data_ptr(),
-                        self.logits_partial_finite.data_ptr(),
-                        self.token.data_ptr(), self.d_step_result.data_ptr(),
-                        self.position.data_ptr(), 1, width,
-                        torch.cuda.current_stream(self.device).cuda_stream,
-                    )
+                    if use_uva:
+                        rc = reducer['run_uva'](
+                            out.logits.data_ptr(), 151936,
+                            self.logits_partial_values.data_ptr(),
+                            self.logits_partial_indices.data_ptr(),
+                            self.logits_partial_finite.data_ptr(),
+                            self.token.data_ptr(), self.d_step_result.data_ptr(),
+                            self.host_step_result.data_ptr(),
+                            self.position.data_ptr(), 1, width,
+                            torch.cuda.current_stream(self.device).cuda_stream,
+                        )
+                    else:
+                        rc = reducer['run'](
+                            out.logits.data_ptr(), 151936,
+                            self.logits_partial_values.data_ptr(),
+                            self.logits_partial_indices.data_ptr(),
+                            self.logits_partial_finite.data_ptr(),
+                            self.token.data_ptr(), self.d_step_result.data_ptr(),
+                            self.position.data_ptr(), 1, width,
+                            torch.cuda.current_stream(self.device).cuda_stream,
+                        )
                 if rc:
                     raise RuntimeError(f'Fused eager prefill logits reduction HIP launch failed: {rc}')
                 del out
-                self.host_step_result.copy_(self.d_step_result, non_blocking=True)
+                if not use_uva:
+                    self.host_step_result.copy_(self.d_step_result, non_blocking=True)
                 self.runner._sync()
-                first_tok, prefill_fin = self.host_step_result.tolist()
+                if self.host_step_np is not None:
+                    first_tok = int(self.host_step_np[0])
+                    prefill_fin = int(self.host_step_np[1])
+                else:
+                    first_tok, prefill_fin = self.host_step_result.tolist()
                 if not prefill_fin:
                     raise FloatingPointError("Non-finite model logits")
             else:
@@ -359,23 +396,38 @@ class ExactPrefixGraph:
         tokens = [int(first_tok)] if self.runner.semantics == 'standard' else []
         eos_id = self.runner.tokenizer.eos_token_id
         graphs = self.graphs
+        step_np = self.host_step_np
         host_tolist = self.host_step_result.tolist
         sync = self.runner._sync
         append = tokens.append
         with sdpa_kernel(SDPBackend.MATH):
             step = 0
-            while step < steps:
-                if tokens and tokens[-1] == eos_id:
-                    break
-                graphs[width + step].replay()
-                sync()
-                tok, fin = host_tolist()
-                if not fin:
-                    raise FloatingPointError("Non-finite model logits in graph decode")
-                append(tok)
-                if tok == eos_id:
-                    break
-                step += 1
+            if step_np is not None:
+                while step < steps:
+                    if tokens and tokens[-1] == eos_id:
+                        break
+                    graphs[width + step].replay()
+                    sync()
+                    if not step_np[1]:
+                        raise FloatingPointError("Non-finite model logits in graph decode")
+                    tok = int(step_np[0])
+                    append(tok)
+                    if tok == eos_id:
+                        break
+                    step += 1
+            else:
+                while step < steps:
+                    if tokens and tokens[-1] == eos_id:
+                        break
+                    graphs[width + step].replay()
+                    sync()
+                    tok, fin = host_tolist()
+                    if not fin:
+                        raise FloatingPointError("Non-finite model logits in graph decode")
+                    append(tok)
+                    if tok == eos_id:
+                        break
+                    step += 1
             sync()
             total = time.perf_counter() - start
         return dict(
@@ -404,6 +456,9 @@ class PrefillGraphBank:
 
     def _step(self, width):
         g = self.graph
+        host_in = self.host_inputs.get(width)
+        if host_in is not None:
+            self.inputs[width].copy_(host_in, non_blocking=True)
         out = g.model(
             input_ids=self.inputs[width], attention_mask=None,
             position_ids=self.positions[width].unsqueeze(0), cache_position=self.positions[width],
@@ -419,26 +474,41 @@ class PrefillGraphBank:
                 and tuple(out.logits.shape) == (1, 1, 151936)
                 and g.logits_vocab_size == 151936):
             reducer = g.logits_reducer
+            use_uva = ('run_uva' in reducer and g.device.type == 'cuda')
             with torch.cuda.device(g.device):
-                rc = reducer['run'](
-                    out.logits.data_ptr(), 151936,
-                    g.logits_partial_values.data_ptr(),
-                    g.logits_partial_indices.data_ptr(),
-                    g.logits_partial_finite.data_ptr(),
-                    g.token.data_ptr(), g.d_step_result.data_ptr(),
-                    g.position.data_ptr(), 1, width,
-                    torch.cuda.current_stream(g.device).cuda_stream,
-                )
+                if use_uva:
+                    rc = reducer['run_uva'](
+                        out.logits.data_ptr(), 151936,
+                        g.logits_partial_values.data_ptr(),
+                        g.logits_partial_indices.data_ptr(),
+                        g.logits_partial_finite.data_ptr(),
+                        g.token.data_ptr(), g.d_step_result.data_ptr(),
+                        g.host_step_result.data_ptr(),
+                        g.position.data_ptr(), 1, width,
+                        torch.cuda.current_stream(g.device).cuda_stream,
+                    )
+                else:
+                    rc = reducer['run'](
+                        out.logits.data_ptr(), 151936,
+                        g.logits_partial_values.data_ptr(),
+                        g.logits_partial_indices.data_ptr(),
+                        g.logits_partial_finite.data_ptr(),
+                        g.token.data_ptr(), g.d_step_result.data_ptr(),
+                        g.position.data_ptr(), 1, width,
+                        torch.cuda.current_stream(g.device).cuda_stream,
+                    )
             if rc:
                 raise RuntimeError(f'Fused prefill logits reduction HIP launch failed: {rc}')
             reducer['dispatches'] += 1
+            if not use_uva and g.device.type == 'cuda':
+                g.host_step_result.copy_(g.d_step_result, non_blocking=True)
         else:
             g.d_step_result[1].copy_(torch.isfinite(out.logits).all())
             g.token.copy_(out.logits[:, -1:].argmax(-1))
             g.d_step_result[0].copy_(g.token.view(()))
             g.position.fill_(width)
-        if g.device.type == 'cuda':
-            g.host_step_result.copy_(g.d_step_result, non_blocking=True)
+            if g.device.type == 'cuda':
+                g.host_step_result.copy_(g.d_step_result, non_blocking=True)
         del out
 
     @torch.inference_mode()
@@ -509,13 +579,16 @@ class PrefillGraphBank:
         if g.cache.host_slot != slot:
             g.cache.set_slot(slot)
         g.cache.prepare(0, width)
-        if host_buf is not None:
-            self.inputs[width].copy_(host_buf, non_blocking=True)
-        else:
+        if host_buf is None:
             self.inputs[width].copy_(torch.tensor([encoded], dtype=torch.long, device=g.device))
         self.graphs[width].replay()
         g.runner._sync()
-        first_tok, prefill_fin = g.host_step_result.tolist()
+        step_np = g.host_step_np
+        if step_np is not None:
+            first_tok = int(step_np[0])
+            prefill_fin = int(step_np[1])
+        else:
+            first_tok, prefill_fin = g.host_step_result.tolist()
         if not prefill_fin:
             raise FloatingPointError("Non-finite model logits in graph prefill")
         ttft = time.perf_counter() - start
@@ -542,11 +615,25 @@ class PrefillGraphBank:
             eos_id = g.runner.tokenizer.eos_token_id
             decode_graph = g.decode_graph
             graphs = g.graphs
+            step_np = g.host_step_np
             host_tolist = g.host_step_result.tolist
             sync = g.runner._sync
             append = tokens.append
             step = 0
-            if decode_graph is not None:
+            if decode_graph is not None and step_np is not None:
+                while step < steps:
+                    if tokens and tokens[-1] == eos_id:
+                        break
+                    decode_graph.replay()
+                    sync()
+                    if not step_np[1]:
+                        raise FloatingPointError("Non-finite model logits in graph decode")
+                    tok = int(step_np[0])
+                    append(tok)
+                    if tok == eos_id:
+                        break
+                    step += 1
+            elif decode_graph is not None:
                 while step < steps:
                     if tokens and tokens[-1] == eos_id:
                         break
@@ -708,6 +795,12 @@ class ExactPrefixGraphPool:
                 self.batch_cache.d_slots = self.d_batch_meta[2]
                 self.d_batch_results = torch.zeros((self.MAX_BATCH_SLOTS, 2), dtype=torch.long, device=device)
                 self.h_batch_results = torch.empty((self.MAX_BATCH_SLOTS, 2), dtype=torch.long, pin_memory=True)
+                try:
+                    self.h_batch_meta_np = self.h_batch_meta.numpy()
+                    self.h_batch_results_np = self.h_batch_results.numpy()
+                except Exception:
+                    self.h_batch_meta_np = None
+                    self.h_batch_results_np = None
 
                 vocab_size = int(getattr(self.runner.model.config, 'vocab_size', 151936))
                 partials = (vocab_size - 1) // 256 + 1
@@ -750,19 +843,36 @@ class ExactPrefixGraphPool:
         if (flag == '1' and reducer is not None and 'run_batch' in reducer
                 and out.logits.dtype == torch.float16 and out.logits.is_contiguous()
                 and tuple(out.logits.shape) == (bsz, 1, 151936)):
-            rc = reducer['run_batch'](
-                out.logits.data_ptr(), bsz, 151936,
-                self.b_partial_vals.data_ptr(),
-                self.b_partial_idxs.data_ptr(),
-                self.b_partial_fins.data_ptr(),
-                self.d_batch_meta[0].data_ptr(),
-                self.d_batch_results.data_ptr(),
-                self.d_batch_meta[1].data_ptr(),
-                0, 0,
-                torch.cuda.current_stream(self.runner.device).cuda_stream,
-            )
+            use_uva = ('run_batch_uva' in reducer and self.runner.device.type == 'cuda')
+            if use_uva:
+                rc = reducer['run_batch_uva'](
+                    out.logits.data_ptr(), bsz, 151936,
+                    self.b_partial_vals.data_ptr(),
+                    self.b_partial_idxs.data_ptr(),
+                    self.b_partial_fins.data_ptr(),
+                    self.d_batch_meta[0].data_ptr(),
+                    self.d_batch_results.data_ptr(),
+                    self.h_batch_results.data_ptr(),
+                    self.d_batch_meta[1].data_ptr(),
+                    0, 0,
+                    torch.cuda.current_stream(self.runner.device).cuda_stream,
+                )
+            else:
+                rc = reducer['run_batch'](
+                    out.logits.data_ptr(), bsz, 151936,
+                    self.b_partial_vals.data_ptr(),
+                    self.b_partial_idxs.data_ptr(),
+                    self.b_partial_fins.data_ptr(),
+                    self.d_batch_meta[0].data_ptr(),
+                    self.d_batch_results.data_ptr(),
+                    self.d_batch_meta[1].data_ptr(),
+                    0, 0,
+                    torch.cuda.current_stream(self.runner.device).cuda_stream,
+                )
             if rc:
                 raise RuntimeError(f'Batched logits reduction HIP launch failed: {rc}')
+            if not use_uva:
+                self.h_batch_results[:bsz].copy_(self.d_batch_results[:bsz], non_blocking=True)
         else:
             fin_all = torch.isfinite(out.logits).view(bsz, -1).all(dim=-1).to(torch.long)
             nxt = out.logits[:, -1, :].argmax(dim=-1)
@@ -770,7 +880,7 @@ class ExactPrefixGraphPool:
             self.d_batch_results[:bsz, 0].copy_(nxt)
             self.d_batch_results[:bsz, 1].copy_(fin_all)
             self.d_batch_meta[1, :bsz].add_(1)
-        self.h_batch_results[:bsz].copy_(self.d_batch_results[:bsz], non_blocking=True)
+            self.h_batch_results[:bsz].copy_(self.d_batch_results[:bsz], non_blocking=True)
 
     @staticmethod
     @torch.inference_mode()
@@ -920,6 +1030,7 @@ class ExactPrefixGraphPool:
         completed_at = [None] * W
         active_slots = []
         h_meta = self.h_batch_meta
+        h_meta_np = self.h_batch_meta_np
         for s in range(W):
             ftok = first_toks[s]
             if self.runner.semantics == 'standard':
@@ -928,18 +1039,28 @@ class ExactPrefixGraphPool:
                     completed_at[s] = ttfts[s]
                 else:
                     idx = len(active_slots)
-                    h_meta[0, idx] = ftok
-                    h_meta[1, idx] = widths[s]
-                    h_meta[2, idx] = s
+                    if h_meta_np is not None:
+                        h_meta_np[0, idx] = ftok
+                        h_meta_np[1, idx] = widths[s]
+                        h_meta_np[2, idx] = s
+                    else:
+                        h_meta[0, idx] = ftok
+                        h_meta[1, idx] = widths[s]
+                        h_meta[2, idx] = s
                     active_slots.append(s)
             else:
                 if steps <= 0:
                     completed_at[s] = ttfts[s]
                 else:
                     idx = len(active_slots)
-                    h_meta[0, idx] = ftok
-                    h_meta[1, idx] = widths[s]
-                    h_meta[2, idx] = s
+                    if h_meta_np is not None:
+                        h_meta_np[0, idx] = ftok
+                        h_meta_np[1, idx] = widths[s]
+                        h_meta_np[2, idx] = s
+                    else:
+                        h_meta[0, idx] = ftok
+                        h_meta[1, idx] = widths[s]
+                        h_meta[2, idx] = s
                     active_slots.append(s)
 
         if active_slots and steps > 0:
@@ -947,6 +1068,7 @@ class ExactPrefixGraphPool:
                 self.d_batch_meta.copy_(h_meta, non_blocking=True)
                 b_graphs = self.batch_decode_graphs
                 h_res = self.h_batch_results
+                h_res_np = self.h_batch_results_np
                 sync_batch = self.batch_stream.synchronize
 
                 for step in range(steps):
@@ -955,32 +1077,54 @@ class ExactPrefixGraphPool:
                         break
                     b_graphs[cur_b].replay()
                     sync_batch()
-                    res_list = h_res[:cur_b].tolist()
-                    for _, fin in res_list:
-                        if not fin:
-                            raise FloatingPointError("Non-finite model logits in batched graph decode")
 
                     any_eos = False
                     now_elapsed = None
                     next_active = []
-                    for row_i, (tok, _) in enumerate(res_list):
-                        s = active_slots[row_i]
-                        tokens[s].append(tok)
-                        if tok == eos_id:
-                            any_eos = True
-                            if now_elapsed is None:
-                                now_elapsed = time.perf_counter() - wave_start
-                            completed_at[s] = now_elapsed
-                        else:
-                            next_active.append((s, tok, widths[s] + step + 1))
+                    if h_res_np is not None:
+                        for row_i in range(cur_b):
+                            if not h_res_np[row_i, 1]:
+                                raise FloatingPointError("Non-finite model logits in batched graph decode")
+                        for row_i in range(cur_b):
+                            tok = int(h_res_np[row_i, 0])
+                            s = active_slots[row_i]
+                            tokens[s].append(tok)
+                            if tok == eos_id:
+                                any_eos = True
+                                if now_elapsed is None:
+                                    now_elapsed = time.perf_counter() - wave_start
+                                completed_at[s] = now_elapsed
+                            else:
+                                next_active.append((s, tok, widths[s] + step + 1))
+                    else:
+                        res_list = h_res[:cur_b].tolist()
+                        for _, fin in res_list:
+                            if not fin:
+                                raise FloatingPointError("Non-finite model logits in batched graph decode")
+                        for row_i, (tok, _) in enumerate(res_list):
+                            s = active_slots[row_i]
+                            tokens[s].append(tok)
+                            if tok == eos_id:
+                                any_eos = True
+                                if now_elapsed is None:
+                                    now_elapsed = time.perf_counter() - wave_start
+                                completed_at[s] = now_elapsed
+                            else:
+                                next_active.append((s, tok, widths[s] + step + 1))
 
                     if any_eos:
                         active_slots = [x[0] for x in next_active]
                         if active_slots and step + 1 < steps:
-                            for idx, (s, last_tok, next_pos) in enumerate(next_active):
-                                h_meta[0, idx] = last_tok
-                                h_meta[1, idx] = next_pos
-                                h_meta[2, idx] = s
+                            if h_meta_np is not None:
+                                for idx, (s, last_tok, next_pos) in enumerate(next_active):
+                                    h_meta_np[0, idx] = last_tok
+                                    h_meta_np[1, idx] = next_pos
+                                    h_meta_np[2, idx] = s
+                            else:
+                                for idx, (s, last_tok, next_pos) in enumerate(next_active):
+                                    h_meta[0, idx] = last_tok
+                                    h_meta[1, idx] = next_pos
+                                    h_meta[2, idx] = s
                             self.d_batch_meta.copy_(h_meta, non_blocking=True)
 
         self.batch_stream.synchronize()
