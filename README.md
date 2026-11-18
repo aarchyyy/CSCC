@@ -3,10 +3,21 @@
 ## 第一题：Qwen2.5-1.5B-Instruct 推理优化（20261118-v4.1，0-ULP 合并LDS矩阵核、融合归约归一化与UVA直写）
 
 - **最新交付目录**：[`team_submission/`](team_submission/)、[`team_submission/report.md`](team_submission/report.md)，标准归档包 [`P1终极融合交付_20261118.zip`](P1终极融合交付_20261118.zip)。在 16 槽位 2-Head KV 缓存、单图位置无关解码与 `B=1..16` 共享权重批解码架构上，进一步完成零溢出 4-Chunk 合并 LDS `v_mmac` 解码/短 Prefill MLP（`M=2..32`）、192-WG Split-4 `o_proj`、跨算子融合 `postgsu_add_rmsnorm_exact_1536_kernel`（每步解码省去 56 次核发射）、零溢出合并 LDS `lm_head_lds_k128_lb3_kernel` 以及图内 H2D + UVA 锁页主机直写。
-- **独立三轮练习评测中位数**（[`team_submission/evidence/ultimate_full3.json`](team_submission/evidence/ultimate_full3.json)）：TTFT **5.6565 ms**（较 v3 `70b0e6e` 再降 22.87%）、Prefill **1856.28 tok/s**（较 v3 +29.64%）、Decode **1883.18 tok/s**（较 v3 +63.52%）、TPOT **4.4863 ms**（较 v3 再降 1.96%）；全图池初始化约 **70.76 s**，长上下文 `C` 进程 PyTorch 峰值已分配显存中位数 **5916.64 MiB**。
-- **同模型 8 轮 `ABBA BAAB` 配对测试**（[`team_submission/evidence/paired_ultimate.json`](team_submission/evidence/paired_ultimate.json)，同一内存模型交替运行未修改 `13deb1b` 对照与本版）：TTFT **10.9069 → 5.8248 ms（−46.60%）**，Prefill **962.70 → 1802.64 tok/s（+87.25%，1.872x）**，TPOT **7.5678 → 4.6461 ms（−38.61%）**，Decode **241.72 → 1826.14 tok/s（+655.48%，7.555x，批墙钟 10.5907 → 1.4019 s）**；本版单/批 10/10 一致且 4 轮输出哈希完全确定。
-- **实际 `run.sh` 从头重编译三轮复测与防御门禁**（[`team_submission/evidence/smoke_verification.json`](team_submission/evidence/smoke_verification.json)）：退出码 `0`，TTFT **5.6432 ms**、Prefill **1860.64 tok/s**、Decode **1881.89 tok/s**、TPOT **4.4787 ms**。累计六轮官方练习评测 `A` 单/批各 `10/10 exact`、`C` 四条（8K–32K）`position_match_rate` 均为 `1.0` 且无 OOM；通过 18 项真实 GPU 图捕获 `lm_head` `NaN`/`Inf` 立即停机检查、512 组真实权重边界激活校验及 5 项 CLI 负向参数拦截检查。
-- **合规与边界说明**：保持原始 FP16 权重（`QUANTIZATION=none`）、`SDPBackend.MATH`、`TOKEN_SEMANTICS=standard`、`REPLAY_CHUNK=1` 及每次前向 `isfinite` 检查；预留 `W8A16Linear`（INT8 存储 + FP16 动态反量化）默认关闭。正式 `evaluation_policy.json` 的 C 阈值仍为 `null`，以上为 `practice_policy.json`（`0.98`）练习策略下的自测通过，不等同正式比赛最终验收；历史 `70b0e6e`（v3）、`13deb1b` 与 `c384103` 凭证归档于 `team_submission/evidence/history/`。详见 [`problem-1/experiments/20261118-v4-apex/README.md`](problem-1/experiments/20261118-v4-apex/README.md)。
+
+### 1. 实机性能对比（20261118-v4.1 vs 官方 Baseline & 前序版本）
+
+测试环境为海光 DCU BW（`gfx936`，80 CUs，64 GiB HBM2e，DTK 25.04）。下表汇集同环境官方 `BaselineRunner`（[`第一题_4/code/results_baseline_formal.json`](第一题_4/code/results_baseline_formal.json) 三轮中位数）、同日 `v3 (70b0e6e)` 与本版 `v4.1` 独立三轮练习评测中位数（[`team_submission/evidence/ultimate_full3.json`](team_submission/evidence/ultimate_full3.json)）：
+
+| 核心指标 | 评分权重 | 官方 Baseline (`BW` 三轮中位) | 前序 `v3 (70b0e6e)` | **最新 `v4.1` (`ultimate_full3`)** | **vs 官方 Baseline** | `run.sh` 重编译三轮中位 |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: |
+| **Decode 批吞吐** | 45% | 31.92 tok/s | 1,151.67 tok/s | **1,883.18 tok/s** | **58.99x (+5799.46%)** | 1,881.89 tok/s |
+| **Prefill 吞吐** | 25% | 319.55 tok/s | 1,431.82 tok/s | **1,856.28 tok/s** | **5.81x (+480.90%)** | 1,860.64 tok/s |
+| **TTFT（首字延迟）** | 15% | 32.8583 ms | 7.3333 ms | **5.6565 ms** | **5.81x (−82.79%)** | 5.6432 ms |
+| **TPOT（逐字延迟）** | 15% | 31.4165 ms | 4.5760 ms | **4.4863 ms** | **7.00x (−85.72%)** | 4.4787 ms |
+| **C 集进程峰值已分配显存** | 防 OOM | 5,565.29 MiB | — | **5,916.64 MiB**（0 OOM） | 含 16 槽共享池 | — |
+
+- **同模型 8 轮 `ABBA BAAB` 配对消融**（[`team_submission/evidence/paired_ultimate.json`](team_submission/evidence/paired_ultimate.json)，同一内存模型交替运行未修改 `13deb1b` 对照与本版）：TTFT **10.9069 → 5.8248 ms（−46.60%）**，Prefill **962.70 → 1,802.64 tok/s（+87.25%，1.872x）**，TPOT **7.5678 → 4.6461 ms（−38.61%）**，Decode **241.72 → 1,826.14 tok/s（+655.48%，7.555x，批墙钟 10.5907 → 1.4019 s）**；本版单/批 10/10 一致且 4 轮输出哈希完全确定。
+- **门禁、初始化与合规边界**：全图池初始化约 **70.76 s**（在请求计时外）。累计六轮官方练习评测（`ultimate_full3` + `smoke_verification` 退出码 `0`）`A` 单/批各 `10/10 exact`、`C` 四条（8K–32K）`position_match_rate` 均为 `1.0` 且无 OOM；通过 18 项真实 GPU 图捕获 `lm_head` `NaN`/`Inf` 立即停机检查、512 组真实权重边界激活校验及 5 项 CLI 负向参数拦截检查。保持原始 FP16 权重（`QUANTIZATION=none`）、`SDPBackend.MATH`、`TOKEN_SEMANTICS=standard`、`REPLAY_CHUNK=1` 及每次前向 `isfinite` 检查；预留 `W8A16Linear` 默认关闭。正式 `evaluation_policy.json` 的 C 阈值仍为 `null`，以上 `v4.1` 结果为 `practice_policy.json`（`0.98`）练习策略下的自测通过（`BaselineRunner` 来自同机早期独立运行，仅作跨时段对照），不等同正式比赛最终验收；历史 `70b0e6e`（v3）、`13deb1b` 与 `c384103` 凭证归档于 `team_submission/evidence/history/`。详见 [`problem-1/experiments/20261118-v4-apex/README.md`](problem-1/experiments/20261118-v4-apex/README.md)。
 
 复现：
 
