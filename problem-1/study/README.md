@@ -1,41 +1,31 @@
-# 第一题 study：从生成一个 token 到解释 1107 十一向融合终极优化
+# 第一题 study：从生成一个 token 到掌握 20261118-v4.1 全链路优化
 
-这套材料供你逐步学习、读代码和准备最终答辩。每个节点都有先备知识、源码入口、动手任务和通过标准。学习目标是自己能清晰讲出“数据怎样流动、代码为什么这样写、实测证据支持什么”，而不是死记硬背。
+本套材料供逐节点学习、对照真实源码走查数据流，并准备最终答辩。每个节点均绑定当前封板仓库 [`team_submission/`](../../team_submission/) 与 [`P1终极融合交付_20261118.zip`](../../P1终极融合交付_20261118.zip) 的实际文件、行号与实测 JSON 证据。
 
-## 学习对象（锚定 2026-11-07 终极交付版）
+## 学习对象（锚定 2026-11-18 v4.1 封板版）
 
-更新于 **2026-11-07**，全面对齐赛题组最新发布的《第一题_4》（BW 64GB）与《第一题_3》（Z200 16GB）评测标准及《4_提交规范.md》。标准交付包位于 [`team_submission/`](../../team_submission/) 与 [`1107最终交付包/261107最终P1交付包/`](../../1107最终交付包/261107最终P1交付包/)，完整文件 SHA-256 清单见 [`source-manifest.json`](../../team_submission/submission/source-manifest.json)：
+完整源码 SHA-256 清单见 [`source-manifest.json`](../../team_submission/submission/source-manifest.json)：
 - `submission.py`：`6921871189594600b66753d8d6c0704c182ff5c50c9374b191254cb8ff305a00`
-- `candidate_support.py`：`4e7e981ce5c654d7de162bf02469175831ea038903838d59ce4c35cfe2c3dc18`
-- `native_027.py`：`f1ea4efee5055819072b168f61f91b40b274fae0e633f3d496c7740a7d6d6cb5`
-- `rope_exact.py`：`2697e22ac987a8556beed005fa090dee724707b9acbe4abd00bfa6bbc63a7536`
-- `kernels/rope_exact.hip`：`60ef6e2e38513a10f0f8c36507e88ba9a351a68d5fbd24c855d7d3b4c1d7f8fa`
-- `rope_exact.so`：`6e363b11c8110574eea0a2cfe5e9c9eb05d0d14723eea2173c13b366e8cf43ff`
+- `candidate_support.py`：`1ff5e6366fbcca02e2bd613cc3527a7d7a5b585eb710b96a78bf208294d7e357`
+- `native_027.py`：`683886a107a2371a7a63a8b60260d1c2094bd6ca0316fda23b61e8872fe25389`
+- `smallwidth_qkv.hip`：`f5b943eac5a0465c2db5eba6d099c633f0054bdde56ed4768a387faa70d44ded`
+- `smallwidth_qkv.py`：`e1d8b580e8714c027225017329a5fa52d8d8382b91d972399e63ea8027f9a141`
+- `logits_reduce.hip`：`bab34fd8c0fe2cade0b4b96b6f43e3ee7fb4ad737e7ed492f18a6fa7a8cbbb37`
+- `kernels/rope_exact.hip`：`e8f05cf6e673ba715bcb7576632b81978aa9b4b15c98c1813da66b14a981afc7`
+- `rope_exact.py`：`a92bd8deb9d6f2811f820899946e588cad182f5daf83200872b197a53e183af4`
 
-实际调用链路为：
-[`submission.py`](../../team_submission/submission/submission.py) → [`candidate_support.py`](../../team_submission/submission/candidate_support.py)（注入 Decode 专属 0-VRAM QKV 融合与 Gate-Up 视图重绑、单步 RoPE+KV-Cache 广播单核融合 `rope_kv_update_repeat6_decode_f16`、Bit-Exact RoPE、Fused Add-RMSNorm、SiLU-Mul、W8A16 量化储备） → [`native_027.py`](../../team_submission/submission/native_027.py)（4 路常驻并发 HIP Graph `PREFIX_GRAPH_LANES=4`、容量 300、`REPLAY_CHUNK=8`、Pinned Host 非阻塞 D2H、`queue.SimpleQueue` 动态工作窃取、32.5K 分块 Prefill `lm_head` 旁路与 0-Mask）。
+真实执行调用链：
+[`submission.py`](../../team_submission/submission/submission.py) → [`candidate_support.py`](../../team_submission/submission/candidate_support.py)（校验源码/动态库哈希，针对 `gfx936` 编译加载 `smallwidth_qkv.hip` 与 `logits_reduce.hip`，显式替换 `Qwen2SdpaAttention.forward`、`Qwen2DecoderLayer.forward`、`Qwen2MLP.forward`、`Qwen2RMSNorm.forward`、`Qwen2RotaryEmbedding.forward` 与 `lm_head.forward`） → [`native_027.py`](../../team_submission/submission/native_027.py)（2-Head 16-Slot 共享 KV 池 `[28, 16, 2, 512, 128]`、4 路图内 H2D `PrefillGraphBank`、单图位置无关解码、`B=1..16` 共享权重批解码、UVA 锁页主机直写、`REPLAY_CHUNK=1` 零过冲以及 `C` 集 8K–32.5K `1024` 分块安全轨）。
 
-在海光 DCU 双平台实机上，官方 Formal 三轮完整评测中位数成绩（见 [`results_submission_formal.json`](../../team_submission/evidence/results_submission_formal.json)）为：
-- **状态**：`PASS`（A 集单条 10/10 0-ULP，A 集批量 10/10 0-ULP，C 集长文本 100% 匹配，0 OOM，`environment_differences` 为空）
-- **Decode 吞吐（45% 权重）**：**129.93 tokens/s**（BW `gfx936` 实测，较官方基线 31.92 tok/s 提升 **4.07x**；Z200 `gfx906` 实测 **56.36 tokens/s**，提升 **2.64x**）
-- **TPOT（15% 权重）**：**11.43 ms**（BW 实测，较基线 31.42 ms 加速 **2.75x**；Z200 实测 **22.08 ms**，加速 **2.12x**）
-- **Prefill 吞吐（25% 权重）**：**926.01 tokens/s**（BW 实测，较基线 319.16 tok/s 提升 **2.90x**；Z200 实测 **359.74 tokens/s**，提升 **1.78x**）
-- **TTFT（15% 权重）**：**11.34 ms**（BW 实测，较基线 32.87 ms 加速 **2.90x**；Z200 实测 **29.19 ms**）
-- **C 集进程峰值显存**：**7229.24 MB**（4-Lane 配置，2-Lane 下仅 **5680.76 MB**，在 16GB Z200 与 64GB BW 上均绝对安全，0 OOM）
+在海光 DCU BW（`gfx936`，80 CU，64 GiB HBM2e，DTK 25.04）实机上的练习策略自测成绩（`practice_policy.json=0.98`，正式 `evaluation_policy.json` C 阈值为 `null`）：
+- **独立三轮练习评测中位数**（[`ultimate_full3.json`](../../team_submission/evidence/ultimate_full3.json)）：**TTFT `5.6565 ms`**、**Prefill `1856.28 tok/s`**、**Decode 批吞吐 `1883.18 tok/s`**、**TPOT `4.4863 ms`**、长上下文进程峰值已分配显存 **`5916.64 MiB`**（无 OOM，`A` 单/批各 `10/10 exact`，`C` 位置匹配率 `1.0`）。
+- **同模型 8 轮 `ABBA BAAB` 配对测试**（[`paired_ultimate.json`](../../team_submission/evidence/paired_ultimate.json)，对照 `13deb1b`）：TTFT **`10.9069 -> 5.8248 ms`（`-46.60%`）**、Prefill **`962.70 -> 1802.64 tok/s`（`+87.25%`）**、TPOT **`7.5678 -> 4.6461 ms`（`-38.61%`）**、Decode **`241.72 -> 1826.14 tok/s`（`+655.48%`，`7.555x`）**。
+- **独立 `run.sh` 重编译三轮复测**（[`smoke_verification.json`](../../team_submission/evidence/smoke_verification.json)）：退出码 `0`，TTFT **`5.6432 ms`**、Prefill **`1860.64 tok/s`**、Decode **`1881.89 tok/s`**、TPOT **`4.4787 ms`**。
 
-## 从哪里开始
+## 阅读与演练顺序
 
-1. 先读 [学习路径](学习路径.md) 的节点 1~8，按顺序推进。
-2. 每个新术语查 [知识清单](知识清单.md)。
-3. 读代码时结合 [`team_submission/report.md`](../../team_submission/report.md) 与 [源码导读](源码导读.md)，按真实函数调用顺序追踪。
-4. 完成代码与指标节点后重点演练 [模拟答辩](模拟答辩.md)（含 28 道评委高频追问与白板推演）。
-5. 深入理解极限性能与数值边界请读 [优化极限与深度探索](优化极限与深度探索.md)。
-6. 用 [学习记录](学习记录.md) 自检掌握进度。
-
-## 完成学习的验收标准
-
-- 能从 `create_runner` 开始，沿源码追踪短文本（双路 HIP Graph + 动态工作窃取）与 32.5K 长文本（分块 Prefill + `lm_head` 旁路 + 0-Mask）两条执行轨。
-- 能解释为什么《第一题_3》统一为 `standard` 生成语义（Prefill 产出第 1 个 token，最多 255 步 Decode 凑满 256 预算）以及为什么 `PREFIX_GRAPH_CAPACITY` 必须扩至 300。
-- 能解释 `REPLAY_CHUNK = 8` 如何消除短句 EOS 后无效 Replay，以及 Pinned Host Buffer 如何消除同步 `.item()` 气泡。
-- 能解释 0-VRAM Gate-Up `.narrow()` 视图、64-lane 蝶式规约 Add+RMSNorm 与位级 Exact-RoPE 如何同时保证极致提速与 0-ULP 逐位对齐。
-- 能用 Roofline 模型推导 3.086 GB 权重在 22.08 ms 下的有效带宽（~140 GB/s，达硬件可持续总线极限的 85%~90%）。
+1. 先按 [学习路径](学习路径.md) 推进节点 1–8，随时对照 [知识清单](知识清单.md)。
+2. 对照 [源码导读](源码导读.md) 打开真实源码文件核对每一条控制流与形状。
+3. 完成 [练习与自测](练习与自测.md) 的手算题与只读 JSON 复算脚本，在 [学习记录](学习记录.md) 登记掌握进度。
+4. 深入阅读 [优化极限与深度探索](优化极限与深度探索.md)，掌握 `gfx936` Roofline 带宽模型与 `phase8c` 1-ULP 翻转证伪分析。
+5. 重点演练本目录 [模拟答辩](模拟答辩.md) 及仓库总库 [`../../模拟答辩_20261118/1_P1终极融合版模拟答辩_20261118.md`](../../模拟答辩_20261118/1_P1终极融合版模拟答辩_20261118.md)（40 道高频追问 + 4 道白板推演）。
