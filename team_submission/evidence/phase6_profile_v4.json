@@ -1,27 +1,28 @@
 {
   "script_sha256": "5c3dacaf100ef2f70b09028ba2a003816eceded391699e2955cfa8bb2a8608e9",
   "sources": {
-    "candidate_support.py": "1ff5e6366fbcca02e2bd613cc3527a7d7a5b585eb710b96a78bf208294d7e357",
+    "candidate_support.py": "755b591368745bec193db85c4e854045d26d8e5c438a91480a8d6cd85c6198a7",
     "kernels/build.sh": "8f3553b2ac2363dc1f866f990027f5b824e695d76e4ca0648e1c96e1cca1dcde",
-    "kernels/build_mlp.sh": "6f97077323a1912561c8a2c451a002c28e37072eb0e7fddafc3295d308775390",
+    "kernels/build_mlp.sh": "5adaa6432cbe32e4f5aa6f2ec46b7eb5eef78d3c0551f807606d8a3da5f4a252",
     "kernels/rope_exact.hip": "e8f05cf6e673ba715bcb7576632b81978aa9b4b15c98c1813da66b14a981afc7",
     "logits_reduce.hip": "bab34fd8c0fe2cade0b4b96b6f43e3ee7fb4ad737e7ed492f18a6fa7a8cbbb37",
     "mlp_gemv.build.json": "7230b36fa50c8a05536f3be7caeba88b5ad09713126d2197a2d2850ef517744a",
     "mlp_gemv.so": "c53ede5f397d17d3e8520486d5aa670f06205b926f5c98c34b36aa8643b4cd13",
     "mlp_gemv_probe.hip": "6a4e633186282a6f9c7658ebea5dfeeeddcea57129d919a82baaa935a5367403",
-    "native_027.py": "683886a107a2371a7a63a8b60260d1c2094bd6ca0316fda23b61e8872fe25389",
+    "native_027.py": "1c2f477a01ce27d13938925802edaf5364422f62cdbafec3e69481dca03c9f64",
     "rope_exact.build.json": "0b794c5992d8c269a9924f02810da26ef887c6e4e6146b6ec020ca5dbd175a78",
     "rope_exact.hip": "e8f05cf6e673ba715bcb7576632b81978aa9b4b15c98c1813da66b14a981afc7",
     "rope_exact.py": "a92bd8deb9d6f2811f820899946e588cad182f5daf83200872b197a53e183af4",
     "rope_exact.so": "0411eb462e1128d33bae8150a95c3c25aaa8d3dab129884bfef81bf93d8d3c91",
     "smallwidth_config.json": "f3aa601abc37e95496b9316cfe0987b390677ffc4e583a090c83cb9f18a66b23",
     "smallwidth_qkv.hip": "f5b943eac5a0465c2db5eba6d099c633f0054bdde56ed4768a387faa70d44ded",
-    "smallwidth_qkv.py": "e1d8b580e8714c027225017329a5fa52d8d8382b91d972399e63ea8027f9a141",
-    "source-manifest.json": "9c592b3d00ab8585ad6695fed9b25089fe6fa79ae4b7204323fc4ec438bc3a07",
+    "smallwidth_qkv.py": "c280585d39b3d696a8223b0fd4a7862c160f9a05e9ef51b6ee51315038c39789",
+    "source-manifest.json": "90ef6b63573ae50a99eac0bb7fd1f6e96a5c716302a3c7abba3c9ca2b562f647",
     "submission.py": "6921871189594600b66753d8d6c0704c182ff5c50c9374b191254cb8ff305a00"
   },
   "small_qkv_build": {
     "arch": "gfx936:sramecc+:xnack-",
+    "enabled": true,
     "source_sha256": "f5b943eac5a0465c2db5eba6d099c633f0054bdde56ed4768a387faa70d44ded",
     "config_sha256": "f3aa601abc37e95496b9316cfe0987b390677ffc4e583a090c83cb9f18a66b23",
     "library_sha256": "4cd75567c8616a47c521ad6fce2cf1b057bccef3e53fd55500fb17921b62319e",
@@ -34,115 +35,115 @@
       "-fno-fast-math",
       "-ffp-contract=off",
       "--offload-arch=gfx936:sramecc+:xnack-",
-      "/public/home/xdzs2026_b0113/20261118-v4-apex/candidate/submission/smallwidth_qkv.hip",
+      "/public/home/xdzs2026_b0113/20261122-p1-fix/candidate/submission/smallwidth_qkv.hip",
       "-o",
-      "/tmp/qwen_smallwidth_qkv_bncd6xa0/smallwidth_qkv.so"
+      "/tmp/qwen_smallwidth_qkv_ozwgdigi/smallwidth_qkv.so"
     ]
   },
   "prefill_m10": {
     "label": "prefill_m10",
-    "eager_ms": 11.552768480032682,
-    "graph_per_step_sync_ms": 4.029332287609577,
-    "graph_nosync_ms": 5.148649704642594,
+    "eager_ms": 11.309617711231112,
+    "graph_per_step_sync_ms": 4.03548595495522,
+    "graph_nosync_ms": 5.124622001312673,
     "total_gpu_kernels_per_step": 401.0,
-    "total_gpu_kernel_time_ms": 6.105437666666661,
+    "total_gpu_kernel_time_ms": 6.0764250000000075,
     "top_events": [
       {
         "name": "_Z27gu_mmac_lds_k128_lb4_kernelPKDF16_S0_P6__halfii",
         "count_3steps": 84,
         "count_per_step": 28.0,
-        "cuda_us_per_step": 1587.9990000000107,
+        "cuda_us_per_step": 1583.6793333333287,
         "cpu_us_per_step": 0.0
       },
       {
         "name": "_Z31down_split8_lds_k160_lb4_kernelPKDF16_S0_Pfii",
         "count_3steps": 84,
         "count_per_step": 28.0,
-        "cuda_us_per_step": 1142.2396666666511,
+        "cuda_us_per_step": 1136.5323333333556,
         "cpu_us_per_step": 0.0
       },
       {
         "name": "_Z40unified_prefill_qkv_rope_kv2_slot_kernelILi4EEvPKDF16_S1_S1_PK6__halfS4_PKlPS2_S7_S7_iiiii",
         "count_3steps": 84,
         "count_per_step": 28.0,
-        "cuda_us_per_step": 745.6533333333258,
+        "cuda_us_per_step": 744.1599999999889,
         "cpu_us_per_step": 0.0
       },
       {
         "name": "aten::mm",
         "count_3steps": 84,
         "count_per_step": 28.0,
-        "cuda_us_per_step": 634.9863333333439,
-        "cpu_us_per_step": 972.4413333333235
+        "cuda_us_per_step": 632.2133333333428,
+        "cpu_us_per_step": 967.4256666666556
       },
       {
         "name": "Cijk_Alik_Bljk_HBH_MT32x16x32_SE_AMAS3_BW_DTL0_BL1_DRB16_ALT_KME0_ETSP_EPS0_GRVW2_GSU1_ISA936_IU1_KME_GRCMn1_K1_KLA_LDL1_LRVW2_MAC_MMAC_BW1_",
         "count_3steps": 84,
         "count_per_step": 28.0,
-        "cuda_us_per_step": 634.9863333333439,
+        "cuda_us_per_step": 632.2133333333428,
         "cpu_us_per_step": 0.0
       },
       {
         "name": "_Z27lm_head_lds_k128_lb3_kernelPKDF16_S0_P6__halfi",
         "count_3steps": 3,
         "count_per_step": 1.0,
-        "cuda_us_per_step": 408.21333333333797,
+        "cuda_us_per_step": 407.57333333333855,
         "cpu_us_per_step": 0.0
       },
       {
         "name": "sdpa_causal_gqa2_prefill_slot_kernel(__half const*, __half const*, __half const*, long const*, __half*, int, int)",
         "count_3steps": 84,
         "count_per_step": 28.0,
-        "cuda_us_per_step": 359.46666666668415,
+        "cuda_us_per_step": 361.7600000000045,
         "cpu_us_per_step": 0.0
       },
       {
         "name": "void postgsu_add_rmsnorm_exact_1536_kernel<8, 64>(float const*, __half const*, __half const*, __half*, __half*, int, float)",
         "count_3steps": 84,
         "count_per_step": 28.0,
-        "cuda_us_per_step": 258.8266666666459,
+        "cuda_us_per_step": 250.40000000000387,
         "cpu_us_per_step": 0.0
       },
       {
         "name": "void add_rmsnorm_exact_1536_kernel<64>(__half const*, __half const*, __half const*, __half*, __half*, float)",
         "count_3steps": 84,
         "count_per_step": 28.0,
-        "cuda_us_per_step": 209.65333333333547,
+        "cuda_us_per_step": 206.9866666666397,
         "cpu_us_per_step": 0.0
       },
       {
         "name": "hipLaunchKernel",
         "count_3steps": 516,
         "count_per_step": 172.0,
-        "cuda_us_per_step": 90.87966666666034,
-        "cpu_us_per_step": 4237.749000000026
+        "cuda_us_per_step": 90.55999999999767,
+        "cpu_us_per_step": 4309.841999999994
       },
       {
         "name": "aten::index_select",
         "count_3steps": 3,
         "count_per_step": 1.0,
-        "cuda_us_per_step": 9.919999999993403,
-        "cpu_us_per_step": 27.833666666665028
+        "cuda_us_per_step": 9.013333333331198,
+        "cpu_us_per_step": 29.46333333333426
       },
       {
         "name": "void at::native::(anonymous namespace)::indexSelectSmallIndex<c10::Half, long, unsigned int, 2, 2, -2>(at::cuda::detail::TensorInfo<c10::Hal",
         "count_3steps": 3,
         "count_per_step": 1.0,
-        "cuda_us_per_step": 9.919999999993403,
+        "cuda_us_per_step": 9.013333333331198,
         "cpu_us_per_step": 0.0
       },
       {
         "name": "void rmsnorm_exact_1536_kernel<64>(__half const*, __half const*, __half*, float)",
         "count_3steps": 3,
         "count_per_step": 1.0,
-        "cuda_us_per_step": 7.573333333328871,
+        "cuda_us_per_step": 7.359999999995732,
         "cpu_us_per_step": 0.0
       },
       {
         "name": "gather_cos_sin_f16_kernel(long const*, unsigned int const*, unsigned int const*, unsigned int*, unsigned int*, long)",
         "count_3steps": 3,
         "count_per_step": 1.0,
-        "cuda_us_per_step": 5.120000000005045,
+        "cuda_us_per_step": 4.960000000006403,
         "cpu_us_per_step": 0.0
       },
       {
@@ -150,170 +151,170 @@
         "count_3steps": 264,
         "count_per_step": 88.0,
         "cuda_us_per_step": 0.0,
-        "cpu_us_per_step": 111.25100000001028
+        "cpu_us_per_step": 105.19800000000191
       },
       {
         "name": "aten::view",
         "count_3steps": 90,
         "count_per_step": 30.0,
         "cuda_us_per_step": 0.0,
-        "cpu_us_per_step": 39.530666666673575
+        "cpu_us_per_step": 41.22400000000564
       },
       {
         "name": "aten::empty",
         "count_3steps": 96,
         "count_per_step": 32.0,
         "cuda_us_per_step": 0.0,
-        "cpu_us_per_step": 319.30166666665787
+        "cpu_us_per_step": 307.5533333333338
       },
       {
         "name": "aten::empty_like",
         "count_3steps": 339,
         "count_per_step": 113.0,
         "cuda_us_per_step": 0.0,
-        "cpu_us_per_step": 175.90700000000678
+        "cpu_us_per_step": 176.13600000002285
       },
       {
         "name": "aten::empty_strided",
         "count_3steps": 339,
         "count_per_step": 113.0,
         "cuda_us_per_step": 0.0,
-        "cpu_us_per_step": 777.2943333333287
+        "cpu_us_per_step": 759.1683333333189
       },
       {
         "name": "aten::select",
         "count_3steps": 168,
         "count_per_step": 56.0,
         "cuda_us_per_step": 0.0,
-        "cpu_us_per_step": 141.46833333332438
+        "cpu_us_per_step": 137.65133333332858
       },
       {
         "name": "aten::linear",
         "count_3steps": 84,
         "count_per_step": 28.0,
         "cuda_us_per_step": 0.0,
-        "cpu_us_per_step": 72.36500000000883
+        "cpu_us_per_step": 73.78766666668268
       },
       {
         "name": "aten::t",
         "count_3steps": 84,
         "count_per_step": 28.0,
         "cuda_us_per_step": 0.0,
-        "cpu_us_per_step": 42.49800000000823
+        "cpu_us_per_step": 37.003333333339924
       },
       {
         "name": "aten::transpose",
         "count_3steps": 84,
         "count_per_step": 28.0,
         "cuda_us_per_step": 0.0,
-        "cpu_us_per_step": 70.47099999998689
+        "cpu_us_per_step": 68.43266666664965
       },
       {
         "name": "aten::matmul",
         "count_3steps": 84,
         "count_per_step": 28.0,
         "cuda_us_per_step": 0.0,
-        "cpu_us_per_step": 161.4389999999927
+        "cpu_us_per_step": 161.8963333333487
       },
       {
         "name": "hipExtModuleLaunchKernel",
         "count_3steps": 84,
         "count_per_step": 28.0,
         "cuda_us_per_step": 0.0,
-        "cpu_us_per_step": 717.1630000000079
+        "cpu_us_per_step": 721.0846666666631
       },
       {
         "name": "hipDeviceSynchronize",
         "count_3steps": 2,
         "count_per_step": 0.6666666666666666,
         "cuda_us_per_step": 0.0,
-        "cpu_us_per_step": 12519.55666666667
+        "cpu_us_per_step": 12670.992333333335
       }
     ]
   },
   "decode_b1": {
     "label": "decode_b1",
-    "eager_ms": 7.843966176733375,
-    "graph_per_step_sync_ms": 3.49845583550632,
-    "graph_nosync_ms": 4.209416708908975,
+    "eager_ms": 7.708230195567012,
+    "graph_per_step_sync_ms": 3.5642549861222506,
+    "graph_nosync_ms": 4.277312755584717,
     "total_gpu_kernels_per_step": 201.0,
-    "total_gpu_kernel_time_ms": 4.2826119999999985,
+    "total_gpu_kernel_time_ms": 4.280478999999997,
     "top_events": [
       {
         "name": "_Z31gu_mmac_sw_only_k128_lb4_kernelPKDF16_S0_P6__halfii",
         "count_3steps": 84,
         "count_per_step": 28.0,
-        "cuda_us_per_step": 1498.3996666666546,
+        "cuda_us_per_step": 1500.8530000000076,
         "cpu_us_per_step": 0.0
       },
       {
         "name": "_Z27down_split8_lds_dbuf_kernelPKDF16_S0_Pfii",
         "count_3steps": 84,
         "count_per_step": 28.0,
-        "cuda_us_per_step": 902.0263333333302,
+        "cuda_us_per_step": 900.2666666666628,
         "cpu_us_per_step": 0.0
       },
       {
         "name": "_Z38fused_qkv_rope_kv2_m1batch_slot_kernelPKDF16_S0_S0_PK6__halfS3_PKlS5_PS1_S6_S6_ii",
         "count_3steps": 84,
         "count_per_step": 28.0,
-        "cuda_us_per_step": 467.5196666666743,
+        "cuda_us_per_step": 468.3730000000117,
         "cpu_us_per_step": 0.0
       },
       {
         "name": "_Z27lm_head_lds_k128_lb3_kernelPKDF16_S0_P6__halfi",
         "count_3steps": 3,
         "count_per_step": 1.0,
-        "cuda_us_per_step": 402.29333333333005,
+        "cuda_us_per_step": 402.1866666666683,
         "cpu_us_per_step": 0.0
       },
       {
         "name": "sdpa_decode_h12_512t_prefetch_kernel(__half const*, __half const*, __half const*, long const*, long const*, __half*, int)",
         "count_3steps": 84,
         "count_per_step": 28.0,
-        "cuda_us_per_step": 402.1866666666562,
+        "cuda_us_per_step": 401.012999999999,
         "cpu_us_per_step": 0.0
       },
       {
         "name": "_Z28o_proj_split4_lds_k96_kernelPKDF16_S0_Pfi",
         "count_3steps": 84,
         "count_per_step": 28.0,
-        "cuda_us_per_step": 247.040000000013,
+        "cuda_us_per_step": 247.14666666666503,
         "cpu_us_per_step": 0.0
       },
       {
         "name": "void postgsu_add_rmsnorm_exact_1536_kernel<8, 256>(float const*, __half const*, __half const*, __half*, __half*, int, float)",
         "count_3steps": 84,
         "count_per_step": 28.0,
-        "cuda_us_per_step": 191.68000000000757,
+        "cuda_us_per_step": 189.5999999999864,
         "cpu_us_per_step": 0.0
       },
       {
         "name": "void postgsu_add_rmsnorm_exact_1536_kernel<4, 256>(float const*, __half const*, __half const*, __half*, __half*, int, float)",
         "count_3steps": 84,
         "count_per_step": 28.0,
-        "cuda_us_per_step": 148.90633333333244,
+        "cuda_us_per_step": 148.79999999999805,
         "cpu_us_per_step": 0.0
       },
       {
         "name": "aten::index_select",
         "count_3steps": 3,
         "count_per_step": 1.0,
-        "cuda_us_per_step": 6.346666666666958,
-        "cpu_us_per_step": 19.947333333334104
+        "cuda_us_per_step": 6.239999999997963,
+        "cpu_us_per_step": 22.43700000000183
       },
       {
         "name": "void at::native::(anonymous namespace)::indexSelectSmallIndex<c10::Half, long, unsigned int, 2, 2, -2>(at::cuda::detail::TensorInfo<c10::Hal",
         "count_3steps": 3,
         "count_per_step": 1.0,
-        "cuda_us_per_step": 6.346666666666958,
+        "cuda_us_per_step": 6.239999999997963,
         "cpu_us_per_step": 0.0
       },
       {
         "name": "void rmsnorm_exact_1536_kernel<256>(__half const*, __half const*, __half*, float)",
         "count_3steps": 3,
         "count_per_step": 1.0,
-        "cuda_us_per_step": 5.013333333333624,
+        "cuda_us_per_step": 4.90666666666948,
         "cpu_us_per_step": 0.0
       },
       {
@@ -328,135 +329,135 @@
         "count_3steps": 183,
         "count_per_step": 61.0,
         "cuda_us_per_step": 0.0,
-        "cpu_us_per_step": 61.857666666670134
+        "cpu_us_per_step": 59.210999999988616
       },
       {
         "name": "hipLaunchKernel",
         "count_3steps": 600,
         "count_per_step": 200.0,
         "cuda_us_per_step": 0.0,
-        "cpu_us_per_step": 3834.2380000000085
+        "cpu_us_per_step": 3938.885666666673
       },
       {
         "name": "aten::empty_like",
         "count_3steps": 339,
         "count_per_step": 113.0,
         "cuda_us_per_step": 0.0,
-        "cpu_us_per_step": 207.8326666666611
+        "cpu_us_per_step": 208.7800000000133
       },
       {
         "name": "aten::empty_strided",
         "count_3steps": 339,
         "count_per_step": 113.0,
         "cuda_us_per_step": 0.0,
-        "cpu_us_per_step": 826.6106666666564
+        "cpu_us_per_step": 809.8306666666534
       },
       {
         "name": "aten::select",
         "count_3steps": 168,
         "count_per_step": 56.0,
         "cuda_us_per_step": 0.0,
-        "cpu_us_per_step": 135.05333333333513
+        "cpu_us_per_step": 147.71266666667452
       },
       {
         "name": "hipDeviceSynchronize",
         "count_3steps": 2,
         "count_per_step": 0.6666666666666666,
         "cuda_us_per_step": 0.0,
-        "cpu_us_per_step": 7815.691333333333
+        "cpu_us_per_step": 7850.32
       }
     ]
   },
   "decode_b10": {
     "label": "decode_b10",
-    "eager_ms": 7.887397985905409,
-    "graph_per_step_sync_ms": 3.836348745971918,
-    "graph_nosync_ms": 4.7343555605039,
+    "eager_ms": 7.717972295358777,
+    "graph_per_step_sync_ms": 3.827889636158943,
+    "graph_nosync_ms": 4.733583913184702,
     "total_gpu_kernels_per_step": 201.0,
-    "total_gpu_kernel_time_ms": 4.862505333333332,
+    "total_gpu_kernel_time_ms": 4.86778533333333,
     "top_events": [
       {
         "name": "_Z27gu_mmac_lds_k128_lb4_kernelPKDF16_S0_P6__halfii",
         "count_3steps": 84,
         "count_per_step": 28.0,
-        "cuda_us_per_step": 1599.5733333333312,
+        "cuda_us_per_step": 1603.0396666666784,
         "cpu_us_per_step": 0.0
       },
       {
         "name": "_Z31down_split8_lds_k160_lb4_kernelPKDF16_S0_Pfii",
         "count_3steps": 84,
         "count_per_step": 28.0,
-        "cuda_us_per_step": 1152.639999999997,
+        "cuda_us_per_step": 1156.159333333361,
         "cpu_us_per_step": 0.0
       },
       {
         "name": "_Z38fused_qkv_rope_kv2_m1batch_slot_kernelPKDF16_S0_S0_PK6__halfS3_PKlS5_PS1_S6_S6_ii",
         "count_3steps": 84,
         "count_per_step": 28.0,
-        "cuda_us_per_step": 554.7196666666908,
+        "cuda_us_per_step": 555.893333333331,
         "cpu_us_per_step": 0.0
       },
       {
         "name": "sdpa_decode_h12_512t_prefetch_kernel(__half const*, __half const*, __half const*, long const*, long const*, __half*, int)",
         "count_3steps": 84,
         "count_per_step": 28.0,
-        "cuda_us_per_step": 512.6929999999629,
+        "cuda_us_per_step": 512.5863333333278,
         "cpu_us_per_step": 0.0
       },
       {
         "name": "_Z27lm_head_lds_k128_lb3_kernelPKDF16_S0_P6__halfi",
         "count_3steps": 3,
         "count_per_step": 1.0,
-        "cuda_us_per_step": 419.67999999999785,
+        "cuda_us_per_step": 418.88000000000466,
         "cpu_us_per_step": 0.0
       },
       {
         "name": "_Z28o_proj_split4_lds_k96_kernelPKDF16_S0_Pfi",
         "count_3steps": 84,
         "count_per_step": 28.0,
-        "cuda_us_per_step": 254.50633333337223,
+        "cuda_us_per_step": 253.2266666666619,
         "cpu_us_per_step": 0.0
       },
       {
         "name": "void postgsu_add_rmsnorm_exact_1536_kernel<8, 256>(float const*, __half const*, __half const*, __half*, __half*, int, float)",
         "count_3steps": 84,
         "count_per_step": 28.0,
-        "cuda_us_per_step": 190.07966666665985,
+        "cuda_us_per_step": 190.82666666663863,
         "cpu_us_per_step": 0.0
       },
       {
         "name": "void postgsu_add_rmsnorm_exact_1536_kernel<4, 256>(float const*, __half const*, __half const*, __half*, __half*, int, float)",
         "count_3steps": 84,
         "count_per_step": 28.0,
-        "cuda_us_per_step": 149.01333333331664,
+        "cuda_us_per_step": 148.0533333333345,
         "cpu_us_per_step": 0.0
       },
       {
         "name": "aten::index_select",
         "count_3steps": 3,
         "count_per_step": 1.0,
-        "cuda_us_per_step": 9.866666666666182,
-        "cpu_us_per_step": 19.546333333332523
+        "cuda_us_per_step": 9.653333333328192,
+        "cpu_us_per_step": 24.250333333332776
       },
       {
         "name": "void at::native::(anonymous namespace)::indexSelectSmallIndex<c10::Half, long, unsigned int, 2, 2, -2>(at::cuda::detail::TensorInfo<c10::Hal",
         "count_3steps": 3,
         "count_per_step": 1.0,
-        "cuda_us_per_step": 9.866666666666182,
+        "cuda_us_per_step": 9.653333333328192,
         "cpu_us_per_step": 0.0
       },
       {
         "name": "void rmsnorm_exact_1536_kernel<256>(__half const*, __half const*, __half*, float)",
         "count_3steps": 3,
         "count_per_step": 1.0,
-        "cuda_us_per_step": 5.066666666670547,
+        "cuda_us_per_step": 4.90666666666948,
         "cpu_us_per_step": 0.0
       },
       {
         "name": "gather_cos_sin_f16_kernel(long const*, unsigned int const*, unsigned int const*, unsigned int*, unsigned int*, long)",
         "count_3steps": 3,
         "count_per_step": 1.0,
-        "cuda_us_per_step": 4.800000000000485,
+        "cuda_us_per_step": 4.906666666667054,
         "cpu_us_per_step": 0.0
       },
       {
@@ -464,42 +465,42 @@
         "count_3steps": 183,
         "count_per_step": 61.0,
         "cuda_us_per_step": 0.0,
-        "cpu_us_per_step": 61.21533333334079
+        "cpu_us_per_step": 60.194333333346925
       },
       {
         "name": "hipLaunchKernel",
         "count_3steps": 600,
         "count_per_step": 200.0,
         "cuda_us_per_step": 0.0,
-        "cpu_us_per_step": 4577.681333333345
+        "cpu_us_per_step": 4652.618666666663
       },
       {
         "name": "aten::empty_like",
         "count_3steps": 339,
         "count_per_step": 113.0,
         "cuda_us_per_step": 0.0,
-        "cpu_us_per_step": 202.56533333332777
+        "cpu_us_per_step": 206.16699999996376
       },
       {
         "name": "aten::empty_strided",
         "count_3steps": 339,
         "count_per_step": 113.0,
         "cuda_us_per_step": 0.0,
-        "cpu_us_per_step": 833.6123333333367
+        "cpu_us_per_step": 822.8750000000233
       },
       {
         "name": "aten::select",
         "count_3steps": 168,
         "count_per_step": 56.0,
         "cuda_us_per_step": 0.0,
-        "cpu_us_per_step": 130.37233333334163
+        "cpu_us_per_step": 149.5416666666563
       },
       {
         "name": "hipDeviceSynchronize",
         "count_3steps": 2,
         "count_per_step": 0.6666666666666666,
         "cuda_us_per_step": 0.0,
-        "cpu_us_per_step": 12241.875333333337
+        "cpu_us_per_step": 12299.543333333335
       }
     ]
   }

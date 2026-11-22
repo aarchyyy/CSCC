@@ -1,23 +1,24 @@
 # CSCC 先导杯竞赛仓库
 
-## 第一题：Qwen2.5-1.5B-Instruct 推理优化（20261118-v4.1，0-ULP 合并LDS矩阵核、融合归约归一化与UVA直写）
+## 第一题：Qwen2.5-1.5B-Instruct 推理优化（20261122-v4.2，跨线程槽位隔离、跨卡安全降级与全链路融合）
 
-- **最新交付目录**：[`team_submission/`](team_submission/)、[`team_submission/report.md`](team_submission/report.md)，标准归档包 [`P1终极融合交付_20261118.zip`](P1终极融合交付_20261118.zip)。在 16 槽位 2-Head KV 缓存、单图位置无关解码与 `B=1..16` 共享权重批解码架构上，进一步完成零溢出 4-Chunk 合并 LDS `v_mmac` 解码/短 Prefill MLP（`M=2..32`）、192-WG Split-4 `o_proj`、跨算子融合 `postgsu_add_rmsnorm_exact_1536_kernel`（每步解码省去 56 次核发射）、零溢出合并 LDS `lm_head_lds_k128_lb3_kernel` 以及图内 H2D + UVA 锁页主机直写。
+- **最新交付目录**：[`team_submission/`](team_submission/)、[`team_submission/report.md`](team_submission/report.md)，标准归档包 [`P1终极融合交付_20261122.zip`](P1终极融合交付_20261122.zip)（与 [`team_submission.zip`](team_submission.zip) 逐字节一致）。在 `v4.1 (da1a345)` 全套零溢出合并 LDS `v_mmac`、融合 `PostGSU+Add+RMSNorm`、`lm_head` 核及图内 H2D + UVA 主机直写基础上，保持全部 `.hip` 核源码逐字节不变并进一步修复跨线程/`FAST_BATCH_DECODE=0`/`width>64` 共享 KV 槽位冲突、非 `gfx936` 安全降级与直接入口自动 JIT、以及正式入口环境变量净化强约束。
 
-### 1. 实机性能对比（20261118-v4.1 vs 官方 Baseline & 前序版本）
+### 1. 实机性能对比（20261122-v4.2 vs 官方 Baseline & 前序版本）
 
-测试环境为海光 DCU BW（`gfx936`，80 CUs，64 GiB HBM2e，DTK 25.04）。下表汇集同环境官方 `BaselineRunner`（[`第一题_4/code/results_baseline_formal.json`](第一题_4/code/results_baseline_formal.json) 三轮中位数）、同日 `v3 (70b0e6e)` 与本版 `v4.1` 独立三轮练习评测中位数（[`team_submission/evidence/ultimate_full3.json`](team_submission/evidence/ultimate_full3.json)）：
+测试环境为海光 DCU BW（`gfx936`，80 CUs，64 GiB HBM2e，DTK 25.04）。下表汇集同环境官方 `BaselineRunner`（[`第一题_4/code/results_baseline_formal.json`](第一题_4/code/results_baseline_formal.json) 三轮中位数）、`v3 (70b0e6e)`、`v4.1 (da1a345)` 与本版 `v4.2` 独立三轮练习评测中位数（[`team_submission/evidence/ultimate_full3.json`](team_submission/evidence/ultimate_full3.json)）：
 
-| 核心指标 | 评分权重 | 官方 Baseline (`BW` 三轮中位) | 前序 `v3 (70b0e6e)` | **最新 `v4.1` (`ultimate_full3`)** | **vs 官方 Baseline** | `run.sh` 重编译三轮中位 |
-| :--- | ---: | ---: | ---: | ---: | ---: | ---: |
-| **Decode 批吞吐** | 45% | 31.92 tok/s | 1,151.67 tok/s | **1,883.18 tok/s** | **58.99x (+5799.46%)** | 1,881.89 tok/s |
-| **Prefill 吞吐** | 25% | 319.55 tok/s | 1,431.82 tok/s | **1,856.28 tok/s** | **5.81x (+480.90%)** | 1,860.64 tok/s |
-| **TTFT（首字延迟）** | 15% | 32.8583 ms | 7.3333 ms | **5.6565 ms** | **5.81x (−82.79%)** | 5.6432 ms |
-| **TPOT（逐字延迟）** | 15% | 31.4165 ms | 4.5760 ms | **4.4863 ms** | **7.00x (−85.72%)** | 4.4787 ms |
-| **C 集进程峰值已分配显存** | 防 OOM | 5,565.29 MiB | — | **5,916.64 MiB**（0 OOM） | 含 16 槽共享池 | — |
+| 核心指标 | 评分权重 | 官方 Baseline (`BW` 三轮中位) | `v3 (70b0e6e)` | `v4.1 (da1a345)` | **最新 `v4.2` (`ultimate_full3`)** | **vs 官方 Baseline** | `run.sh` 重编译三轮中位 |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| **Decode 批吞吐** | 45% | 31.92 tok/s | 1,151.67 tok/s | 1,883.18 tok/s | **1,903.00 tok/s** | **59.62x (+5861.55%)** | 1,903.52 tok/s |
+| **Prefill 吞吐** | 25% | 319.55 tok/s | 1,431.82 tok/s | 1,856.28 tok/s | **1,866.66 tok/s** | **5.84x (+484.14%)** | 1,864.30 tok/s |
+| **TTFT（首字延迟）** | 15% | 32.8583 ms | 7.3333 ms | 5.6565 ms | **5.6250 ms** | **5.84x (−82.88%)** | 5.6321 ms |
+| **TPOT（逐字延迟）** | 15% | 31.4165 ms | 4.5760 ms | 4.4863 ms | **4.4548 ms** | **7.05x (−85.82%)** | 4.4517 ms |
+| **C 集进程峰值已分配显存** | 防 OOM | 5,565.29 MiB | — | 5,916.64 MiB | **5,916.64 MiB**（0 OOM） | 含 16 槽共享池 | — |
 
-- **同模型 8 轮 `ABBA BAAB` 配对消融**（[`team_submission/evidence/paired_ultimate.json`](team_submission/evidence/paired_ultimate.json)，同一内存模型交替运行未修改 `13deb1b` 对照与本版）：TTFT **10.9069 → 5.8248 ms（−46.60%）**，Prefill **962.70 → 1,802.64 tok/s（+87.25%，1.872x）**，TPOT **7.5678 → 4.6461 ms（−38.61%）**，Decode **241.72 → 1,826.14 tok/s（+655.48%，7.555x，批墙钟 10.5907 → 1.4019 s）**；本版单/批 10/10 一致且 4 轮输出哈希完全确定。
-- **门禁、初始化与合规边界**：全图池初始化约 **70.76 s**（在请求计时外）。累计六轮官方练习评测（`ultimate_full3` + `smoke_verification` 退出码 `0`）`A` 单/批各 `10/10 exact`、`C` 四条（8K–32K）`position_match_rate` 均为 `1.0` 且无 OOM；通过 18 项真实 GPU 图捕获 `lm_head` `NaN`/`Inf` 立即停机检查、512 组真实权重边界激活校验及 5 项 CLI 负向参数拦截检查。保持原始 FP16 权重（`QUANTIZATION=none`）、`SDPBackend.MATH`、`TOKEN_SEMANTICS=standard`、`REPLAY_CHUNK=1` 及每次前向 `isfinite` 检查；预留 `W8A16Linear` 默认关闭。正式 `evaluation_policy.json` 的 C 阈值仍为 `null`，以上 `v4.1` 结果为 `practice_policy.json`（`0.98`）练习策略下的自测通过（`BaselineRunner` 来自同机早期独立运行，仅作跨时段对照），不等同正式比赛最终验收；历史 `70b0e6e`（v3）、`13deb1b` 与 `c384103` 凭证归档于 `team_submission/evidence/history/`。详见 [`problem-1/experiments/20261118-v4-apex/README.md`](problem-1/experiments/20261118-v4-apex/README.md)。
+- **同模型 8 轮 `ABBA BAAB` 配对消融**（[`team_submission/evidence/paired_ultimate.json`](team_submission/evidence/paired_ultimate.json)，同一内存模型交替运行未修改 `13deb1b` 对照与本版）：TTFT **10.8794 → 5.7997 ms（−46.69%）**，Prefill **965.13 → 1,810.43 tok/s（+87.58%，1.876x）**，TPOT **7.4370 → 4.6135 ms（−37.97%）**，Decode **242.40 → 1,843.83 tok/s（+660.67%，7.607x，批墙钟 10.5612 → 1.3884 s）**；本版单/批 10/10 一致且 4 轮输出哈希完全确定，与未打补丁 HF `M=1` 对比 8/10 一致。
+- **跨线程、可移植性与全量门禁**（[`team_submission/evidence/cross_thread_and_portability_gate.json`](team_submission/evidence/cross_thread_and_portability_gate.json)）：全图池初始化约 **71.14 s**；累计六轮官方练习评测（`ultimate_full3` + `smoke_verification` 退出码 `0`）`A` 单/批各 `10/10 exact`、`C` 四条（8K–32K）`position_match_rate` 均为 `1.0` 且无 OOM；通过审计复现脚本 `p1_thread_gpu.py`（`[4, 4, 4]`）、7 组真 Qwen 跨线程/`FAST_BATCH_DECODE=0`/`width>64`/`W=10->batch=6` 矩阵、18 项真实 `lm_head` `NaN`/`Inf` 停机检查、512 组真实权重边界激活校验、6 项 CLI/污染环境拦截检查，以及 `gfx906`/`gfx926`/`gfx928` 交叉编译与模拟非 `gfx936` 降级（A 单/批 `10/10`）/自动 JIT 复验。
+- **合规与边界说明**：`run.sh` 与 `candidate_support.py` 强制锁定原始 FP16 权重（`QUANTIZATION=none`）、`SDPBackend.MATH`（`FAST_SDPA=0`）、`TOKEN_SEMANTICS=standard`、`REPLAY_CHUNK=1` 及每次前向 `isfinite` 检查；预留 `W8A16Linear` 默认关闭。正式 `evaluation_policy.json` 的 C 阈值仍为 `null`，以上 `v4.2` 结果为 `practice_policy.json`（`0.98`）练习策略下的自测通过，不等同正式比赛最终验收；非 `gfx936` 卡型目前完成交叉编译与 BW 模拟降级验证，尚未在物理 Z200/K100/Z100 实体机实测；历史 `da1a345`（v4.1）、`70b0e6e`（v3）、`13deb1b` 与 `c384103` 凭证归档于 `team_submission/evidence/history/`。详见 [`problem-1/experiments/20261122-p1-fix/README.md`](problem-1/experiments/20261122-p1-fix/README.md)。
 
 复现：
 
@@ -33,7 +34,7 @@ bash run.sh --formal --policy "$CONTEST_CODE_DIR/config/practice_policy.json"
 
 - **最新交付目录**：[`P2融合交付_20261118/`](P2融合交付_20261118/)（前序版本归档于 [`P2融合交付_20261112/`](P2融合交付_20261112/)）
   - 标准提交包（无 `.bin` 数据集与可执行文件）：[`P2融合交付_20261118/P2融合优化标准源码包_20261118.zip`](P2融合交付_20261118/P2融合优化标准源码包_20261118.zip)
-  - 完整归档包（含公开数据集与原始验证日志）：[`P2融合交付_20261118/P2融合完整版_20261118.zip`](P2融合交付_20261118/P2融合完整版_20261118.zip)
+  - 完整归档包（含公开数据集、核验脚本与汇总结果；完整原始日志归档于仓库 [`验证/`](P2融合交付_20261118/验证/) 目录）：[`P2融合交付_20261118/P2融合完整版_20261118.zip`](P2融合交付_20261118/P2融合完整版_20261118.zip)
   - 技术报告（符合 `<= 20 页` PDF 提交规范）：[`P2融合交付_20261118/交付包/3_技术报告/report.pdf`](P2融合交付_20261118/交付包/3_技术报告/report.pdf)（4 页，同源 Markdown 见 [`P2深度优化技术报告_20261118.md`](P2融合交付_20261118/交付包/3_技术报告/P2深度优化技术报告_20261118.md)）
   - 交付说明：[`P2融合交付_20261118/交付说明.md`](P2融合交付_20261118/交付说明.md)
 - **源码 SHA256**：`2228806fb444bf03a8f63e196d85be856e850932633f1766f9ff49dc5d5a454a`（[`solution_template.hip`](P2融合交付_20261118/标准源码包/1_源代码/solution_template.hip)，共 1,945 行）
@@ -51,10 +52,10 @@ bash run.sh --formal --policy "$CONTEST_CODE_DIR/config/practice_policy.json"
 | `misaligned_250x130x40_d30.bin` | 250×130×40 | 30.00% | 34 us | 29 us | 10.18 us | **6.62 us** | **1.5372x** | **4.31x** | 117.78 GFLOP/s |
 | `uniform_1024x1024x256_d50.bin` | 1024×1024×256 | 50.00% | 2,106 us | 1,345 us | 109.85 us | **110.70 us** | 0.9923x | **11.99x** | 2,424.82 GFLOP/s |
 | `uniform_2048x2048x512_d10.bin` | 2048×2048×512 | 10.00% | 4,738 us | 1,219 us | 164.21 us | **154.21 us** | **1.0648x** | **7.91x** | 2,785.09 GFLOP/s |
-| **公开 6 静态算例合计 / 几何平均** | — | — | **10.367 ms*** | **5.215 ms** | **397.19 us** | **358.85 us** (`run_all` **0.364 ms**) | **GM 1.1977x** | **GM 12.21x**（总和 **14.33x**） | — |
+| **公开 6 静态算例合计 / 几何平均** | — | — | **10.327 ms** | **5.215 ms** | **397.19 us** | **358.85 us** (`run_all` **0.364 ms**) | **GM 1.1977x** | **GM 12.21x**（总和 **14.33x**） | — |
 
 > **多维评测汇总与基准口径说明**：
-> 1. **Z200 官方基线**（显示合计 `10.367 ms`）为赛题组在 Z200SM_80（`gfx906`，16 GiB HBM2）上运行 `spmm_naive` 的历史参考；**BW 同机朴素基线**（合计 `5.215 ms`）为本次在 BW（`gfx936`，64 GiB HBM2e）同一 `run_all.sh` 进程内实测的 `spmm_naive` 耗时（本版同脚本合计 `0.364 ms`，综合耗时比 `14.33x`，等权几何平均 `12.21x`）。
+> 1. **Z200 官方基线**（六项加总 `10.327 ms`）为赛题组在 Z200SM_80（`gfx906`，16 GiB HBM2）上运行 `spmm_naive` 的历史参考；**BW 同机朴素基线**（合计 `5.215 ms`）为本次在 BW（`gfx936`，64 GiB HBM2e）同一 `run_all.sh` 进程内实测的 `spmm_naive` 耗时（本版同脚本合计 `0.364 ms`，综合耗时比 `14.33x`，等权几何平均 `12.21x`）。
 > 2. **相对 11-12 冻结版（`724010a9`）演进收益**：公开 6 静态算例几何平均 **`1.1977x`**（`397.19 -> 358.85 us`）；公开 8 动态帧（`frame_00..07`）8/8 全部加速，几何平均 **`1.0395x`**（`59.16 -> 56.92 us`）；14 项公开算例整体几何平均 **`1.1046x`**；`holdout` 12 组未见分布几何平均 **`1.8081x`**（最高 `6.1462x`）；`shape_probe` 64 组跨维度网格几何平均 **`2.0213x`**（62/64 `>= 1.00x`，最高 `4.7459x`）。
 
 ### 2. 核心微架构创新与工程边界
@@ -74,7 +75,7 @@ HIPCC=hipcc bash verify.sh    # 运行 Stage3、动态切换、扩展重行、�
 
 ---
 
-## 模拟答辩与源码研习资料（2026-11-18 全面同步版）
+## 模拟答辩与源码研习资料（2026-11-22 审计核验同步版）
 
-- **两题最新模拟答辩总库**：[`模拟答辩_20261118/`](模拟答辩_20261118/)（含 P1 v4.1 专场、P2 `2228806f` 专场、两题考前速查精华版 `.md` 与 `.docx`）
+- **两题最新模拟答辩总库**：[`模拟答辩_20261118/`](模拟答辩_20261118/)（含 P1 v4.2 专场、P2 `2228806f` 专场、两题考前速查精华版 `.md` 与 `.docx`）
 - **分题源码导读与答辩演练**：第一题 [`problem-1/study/`](problem-1/study/) · 第二题 [`problem-2/study/`](problem-2/study/)

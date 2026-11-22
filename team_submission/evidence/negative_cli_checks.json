@@ -6,6 +6,7 @@
       "args": [
         "--quick"
       ],
+      "extra_env": {},
       "returncode": 2,
       "expected": 2,
       "passed": true,
@@ -17,6 +18,7 @@
         "--out",
         "/tmp/illegal.json"
       ],
+      "extra_env": {},
       "returncode": 2,
       "expected": 2,
       "passed": true,
@@ -27,6 +29,7 @@
       "args": [
         "--prepare-reference"
       ],
+      "extra_env": {},
       "returncode": 2,
       "expected": 2,
       "passed": true,
@@ -37,6 +40,7 @@
       "args": [
         "--policy"
       ],
+      "extra_env": {},
       "returncode": 2,
       "expected": 2,
       "passed": true,
@@ -47,10 +51,29 @@
       "args": [
         "--formal"
       ],
+      "extra_env": {},
       "returncode": 2,
       "expected": "!= 0",
       "passed": true,
-      "output_tail": "k: 1024 tokens\nBaseline attention: sdpa_math （强制非Flash math）\nModel: /public/home/xdzs2026_b0113/models/Qwen2.5-1.5B-Instruct-989aa798\nENVIRONMENT PASS（完整权重SHA256在参考生成/评测时核验）\n==> 模式: formal；提交: /public/home/xdzs2026_b0113/20261118-v4-apex/delivery_candidate/team_submission/submission；A/C均最多生成256 token\nSTATUS: ERROR — ValueError: C集阈值尚未确定：请组委会修改config/evaluation_policy.json中的min_position_match_rate"
+      "output_tail": "nk: 1024 tokens\nBaseline attention: sdpa_math （强制非Flash math）\nModel: /public/home/xdzs2026_b0113/models/Qwen2.5-1.5B-Instruct-989aa798\nENVIRONMENT PASS（完整权重SHA256在参考生成/评测时核验）\n==> 模式: formal；提交: /public/home/xdzs2026_b0113/20261122-p1-fix/delivery_candidate/team_submission/submission；A/C均最多生成256 token\nSTATUS: ERROR — ValueError: C集阈值尚未确定：请组委会修改config/evaluation_policy.json中的min_position_match_rate"
+    },
+    {
+      "case": "sanitize_polluted_env_formal",
+      "args": [
+        "--formal"
+      ],
+      "extra_env": {
+        "TOKEN_SEMANTICS": "legacy_baseline",
+        "QUANTIZATION": "int8",
+        "FAST_SDPA": "1",
+        "REPLAY_CHUNK": "8",
+        "FAST_BATCH_DECODE": "0",
+        "SMALL_QKV": "0"
+      },
+      "returncode": 2,
+      "expected": "!= 0",
+      "passed": true,
+      "output_tail": "nk: 1024 tokens\nBaseline attention: sdpa_math （强制非Flash math）\nModel: /public/home/xdzs2026_b0113/models/Qwen2.5-1.5B-Instruct-989aa798\nENVIRONMENT PASS（完整权重SHA256在参考生成/评测时核验）\n==> 模式: formal；提交: /public/home/xdzs2026_b0113/20261122-p1-fix/delivery_candidate/team_submission/submission；A/C均最多生成256 token\nSTATUS: ERROR — ValueError: C集阈值尚未确定：请组委会修改config/evaluation_policy.json中的min_position_match_rate"
     }
   ]
 }

@@ -1,0 +1,267 @@
+{
+  "status": "PASS",
+  "kind": "p1_v42_cross_thread_env_and_portability_gate",
+  "script_sha256": "a330818db7dc9530fe00f413ff806418e0730f0b7411ed724c7f0e8bbf3f8b59",
+  "sources": {
+    "candidate_support.py": "755b591368745bec193db85c4e854045d26d8e5c438a91480a8d6cd85c6198a7",
+    "kernels/build.sh": "8f3553b2ac2363dc1f866f990027f5b824e695d76e4ca0648e1c96e1cca1dcde",
+    "kernels/build_mlp.sh": "5adaa6432cbe32e4f5aa6f2ec46b7eb5eef78d3c0551f807606d8a3da5f4a252",
+    "kernels/rope_exact.hip": "e8f05cf6e673ba715bcb7576632b81978aa9b4b15c98c1813da66b14a981afc7",
+    "logits_reduce.hip": "bab34fd8c0fe2cade0b4b96b6f43e3ee7fb4ad737e7ed492f18a6fa7a8cbbb37",
+    "mlp_gemv.build.json": "7230b36fa50c8a05536f3be7caeba88b5ad09713126d2197a2d2850ef517744a",
+    "mlp_gemv.so": "c53ede5f397d17d3e8520486d5aa670f06205b926f5c98c34b36aa8643b4cd13",
+    "mlp_gemv_probe.hip": "6a4e633186282a6f9c7658ebea5dfeeeddcea57129d919a82baaa935a5367403",
+    "native_027.py": "1c2f477a01ce27d13938925802edaf5364422f62cdbafec3e69481dca03c9f64",
+    "rope_exact.build.json": "0b794c5992d8c269a9924f02810da26ef887c6e4e6146b6ec020ca5dbd175a78",
+    "rope_exact.hip": "e8f05cf6e673ba715bcb7576632b81978aa9b4b15c98c1813da66b14a981afc7",
+    "rope_exact.py": "a92bd8deb9d6f2811f820899946e588cad182f5daf83200872b197a53e183af4",
+    "rope_exact.so": "0411eb462e1128d33bae8150a95c3c25aaa8d3dab129884bfef81bf93d8d3c91",
+    "smallwidth_config.json": "f3aa601abc37e95496b9316cfe0987b390677ffc4e583a090c83cb9f18a66b23",
+    "smallwidth_qkv.hip": "f5b943eac5a0465c2db5eba6d099c633f0054bdde56ed4768a387faa70d44ded",
+    "smallwidth_qkv.py": "c280585d39b3d696a8223b0fd4a7862c160f9a05e9ef51b6ee51315038c39789",
+    "source-manifest.json": "90ef6b63573ae50a99eac0bb7fd1f6e96a5c716302a3c7abba3c9ca2b562f647",
+    "submission.py": "6921871189594600b66753d8d6c0704c182ff5c50c9374b191254cb8ff305a00"
+  },
+  "arch": "gfx936:sramecc+:xnack-",
+  "torch": "2.4.1",
+  "hip": "6.1.25065",
+  "cpu_slot_isolation": {
+    "passed": true,
+    "distinct_threads": 2,
+    "observed_slots": [
+      0,
+      1
+    ],
+    "tokens": [
+      [
+        11
+      ],
+      [
+        22
+      ]
+    ]
+  },
+  "audit_p1_thread_gpu": {
+    "passed": true,
+    "exit_code": 0,
+    "script_sha256": "d222209a0c61baa46a820a1cf1b9eac04ad515d7066234a54f4281104d69f045",
+    "summary": {
+      "matches_per_trial": [
+        4,
+        4,
+        4
+      ],
+      "default_environment": true
+    }
+  },
+  "real_qwen_7group_matrix": {
+    "passed": true,
+    "tests": {
+      "test1_caller_batch4": {
+        "matches": 4,
+        "total": 4,
+        "caller_host_slot": 0
+      },
+      "test2_cross_thread_batch4_3rounds": {
+        "matches_per_round": [
+          4,
+          4,
+          4
+        ],
+        "lane_host_slots": [
+          0,
+          1,
+          2,
+          3
+        ]
+      },
+      "test3_cross_thread_batch1_x4": {
+        "matches": 4,
+        "total": 4
+      },
+      "test4_same_thread_fast_batch_decode_0": {
+        "matches": 4,
+        "total": 4,
+        "lane_host_slots": [
+          0,
+          1,
+          2,
+          3
+        ]
+      },
+      "test5_cross_thread_width_gt_64": {
+        "prompt_lens": [
+          143,
+          150
+        ],
+        "matches": 2,
+        "total": 2,
+        "lane_host_slots": [
+          0,
+          1,
+          2,
+          3
+        ]
+      },
+      "test6_wave10_then_cross_thread_batch6": {
+        "wave10_matches": 10,
+        "lane_host_slots_after_wave10": [
+          8,
+          9,
+          6,
+          7
+        ],
+        "cross_batch6_matches": 6,
+        "lane_host_slots_after_cross6": [
+          0,
+          1,
+          2,
+          3
+        ]
+      },
+      "test7_caller_recovery": {
+        "matches": 4,
+        "total": 4,
+        "caller_host_slot": 0
+      }
+    }
+  },
+  "compliance_env_checks": {
+    "passed": true,
+    "direct_rejections": [
+      {
+        "env": {
+          "TOKEN_SEMANTICS": "legacy_baseline"
+        },
+        "passed": true,
+        "message": "REJECTED_VALUE_ERROR:Strict candidate requires TOKEN_SEMANTICS=standard"
+      },
+      {
+        "env": {
+          "QUANTIZATION": "int8"
+        },
+        "passed": true,
+        "message": "REJECTED_VALUE_ERROR:Strict candidate requires QUANTIZATION=none"
+      },
+      {
+        "env": {
+          "QUANTIZATION": "w8a16"
+        },
+        "passed": true,
+        "message": "REJECTED_VALUE_ERROR:Strict candidate requires QUANTIZATION=none"
+      },
+      {
+        "env": {
+          "FAST_SDPA": "1"
+        },
+        "passed": true,
+        "message": "REJECTED_VALUE_ERROR:Strict candidate requires FAST_SDPA=0"
+      },
+      {
+        "env": {
+          "REPLAY_CHUNK": "8"
+        },
+        "passed": true,
+        "message": "REJECTED_VALUE_ERROR:Strict candidate requires REPLAY_CHUNK=1"
+      }
+    ],
+    "run_sh_sanitization": {
+      "TOKEN_SEMANTICS": "standard",
+      "QUANTIZATION": "none",
+      "FAST_SDPA": "0",
+      "REPLAY_CHUNK": "1",
+      "FAST_BATCH_DECODE": null,
+      "SMALL_QKV": null,
+      "PREFIX_GRAPH": null
+    }
+  },
+  "portability_checks": {
+    "passed": true,
+    "cross_compile": [
+      {
+        "arch": "gfx906",
+        "source": "kernels/rope_exact.hip",
+        "passed": true
+      },
+      {
+        "arch": "gfx906",
+        "source": "mlp_gemv_probe.hip",
+        "passed": true
+      },
+      {
+        "arch": "gfx906",
+        "source": "logits_reduce.hip",
+        "passed": true
+      },
+      {
+        "arch": "gfx926",
+        "source": "kernels/rope_exact.hip",
+        "passed": true
+      },
+      {
+        "arch": "gfx926",
+        "source": "mlp_gemv_probe.hip",
+        "passed": true
+      },
+      {
+        "arch": "gfx926",
+        "source": "logits_reduce.hip",
+        "passed": true
+      },
+      {
+        "arch": "gfx928",
+        "source": "kernels/rope_exact.hip",
+        "passed": true
+      },
+      {
+        "arch": "gfx928",
+        "source": "mlp_gemv_probe.hip",
+        "passed": true
+      },
+      {
+        "arch": "gfx928",
+        "source": "logits_reduce.hip",
+        "passed": true
+      }
+    ],
+    "simulated_mismatch_default_fallback": {
+      "small_qkv_enabled": false,
+      "a_single_exact": 1.0,
+      "a_batch_exact": 1.0
+    },
+    "simulated_mismatch_explicit_graph_cross_thread": {
+      "matches": 4,
+      "total": 4,
+      "lane_slots": [
+        0,
+        1
+      ]
+    },
+    "direct_create_runner_auto_jit": {
+      "auto_jit_rope": true,
+      "auto_jit_mlp": true,
+      "matches": 4,
+      "total": 4
+    }
+  },
+  "sources_after": {
+    "candidate_support.py": "755b591368745bec193db85c4e854045d26d8e5c438a91480a8d6cd85c6198a7",
+    "kernels/build.sh": "8f3553b2ac2363dc1f866f990027f5b824e695d76e4ca0648e1c96e1cca1dcde",
+    "kernels/build_mlp.sh": "5adaa6432cbe32e4f5aa6f2ec46b7eb5eef78d3c0551f807606d8a3da5f4a252",
+    "kernels/rope_exact.hip": "e8f05cf6e673ba715bcb7576632b81978aa9b4b15c98c1813da66b14a981afc7",
+    "logits_reduce.hip": "bab34fd8c0fe2cade0b4b96b6f43e3ee7fb4ad737e7ed492f18a6fa7a8cbbb37",
+    "mlp_gemv.build.json": "7230b36fa50c8a05536f3be7caeba88b5ad09713126d2197a2d2850ef517744a",
+    "mlp_gemv.so": "c53ede5f397d17d3e8520486d5aa670f06205b926f5c98c34b36aa8643b4cd13",
+    "mlp_gemv_probe.hip": "6a4e633186282a6f9c7658ebea5dfeeeddcea57129d919a82baaa935a5367403",
+    "native_027.py": "1c2f477a01ce27d13938925802edaf5364422f62cdbafec3e69481dca03c9f64",
+    "rope_exact.build.json": "0b794c5992d8c269a9924f02810da26ef887c6e4e6146b6ec020ca5dbd175a78",
+    "rope_exact.hip": "e8f05cf6e673ba715bcb7576632b81978aa9b4b15c98c1813da66b14a981afc7",
+    "rope_exact.py": "a92bd8deb9d6f2811f820899946e588cad182f5daf83200872b197a53e183af4",
+    "rope_exact.so": "0411eb462e1128d33bae8150a95c3c25aaa8d3dab129884bfef81bf93d8d3c91",
+    "smallwidth_config.json": "f3aa601abc37e95496b9316cfe0987b390677ffc4e583a090c83cb9f18a66b23",
+    "smallwidth_qkv.hip": "f5b943eac5a0465c2db5eba6d099c633f0054bdde56ed4768a387faa70d44ded",
+    "smallwidth_qkv.py": "c280585d39b3d696a8223b0fd4a7862c160f9a05e9ef51b6ee51315038c39789",
+    "source-manifest.json": "90ef6b63573ae50a99eac0bb7fd1f6e96a5c716302a3c7abba3c9ca2b562f647",
+    "submission.py": "6921871189594600b66753d8d6c0704c182ff5c50c9374b191254cb8ff305a00"
+  }
+}

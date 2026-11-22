@@ -24,6 +24,14 @@ def require_finite_logits(logits):
         raise FloatingPointError("Non-finite model logits")
 
 
+def _fast_decode_ops_active() -> bool:
+    if os.environ.get('FAST_DECODE_OPS', '1') != '1':
+        return False
+    op = ExactPrefixCache.DEFAULT_OPERATOR
+    small_qkv = getattr(op, '_small_qkv', None)
+    return bool(small_qkv is not None and getattr(small_qkv, 'enabled', True))
+
+
 class ExactPrefixCache(Cache):
     """2-head slot-mapped KV cache supporting both 1-lane and 16-slot shared pools."""
     DEFAULT_OPERATOR = None
@@ -93,7 +101,7 @@ class ExactPrefixCache(Cache):
 
 class ExactPrefixGraph:
     @torch.inference_mode()
-    def __init__(self, runner, capacity, clear_kv=True, shared_kv=None, max_slots=1):
+    def __init__(self, runner, capacity, clear_kv=True, shared_kv=None, max_slots=1, default_slot=0):
         self.runner, self.model, self.device = runner, runner.model, runner.device
         if getattr(self.model.config, 'sliding_window', None) is not None:
             raise ValueError('Prefix graph requires full attention')
@@ -103,11 +111,16 @@ class ExactPrefixGraph:
         if type(clear_kv) is not bool:
             raise TypeError('clear_kv must be bool')
         self.clear_kv = clear_kv
+        default_slot = int(default_slot)
+        if not 0 <= default_slot < int(max_slots):
+            raise ValueError(f'Invalid default_slot={default_slot} for max_slots={max_slots}')
+        self.default_slot = default_slot
         storage = StaticCache(
             self.model.config, batch_size=1, max_cache_len=capacity,
             device=self.device, dtype=next(self.model.parameters()).dtype,
         )
         self.cache = ExactPrefixCache(storage, runner=runner, shared_kv=shared_kv, max_slots=max_slots)
+        self.cache.set_slot(self.default_slot)
         self.token = torch.zeros((1, 1), dtype=torch.long, device=self.device)
         self.position = self.cache.d_positions[:1]
         self.d_step_result = torch.zeros(2, dtype=torch.long, device=self.device)
@@ -186,7 +199,7 @@ class ExactPrefixGraph:
                 self.host_step_result.copy_(self.d_step_result, non_blocking=True)
 
     def _step(self, past_length):
-        if os.environ.get('FAST_DECODE_OPS', '1') == '1' and self.capacity <= 1024:
+        if _fast_decode_ops_active() and self.capacity <= 1024:
             self._step_pos_indep()
             self.step_results[past_length].copy_(self.d_step_result)
             if self.device.type == 'cuda':
@@ -247,11 +260,11 @@ class ExactPrefixGraph:
         if side is not current:
             side.wait_stream(current)
 
-        if os.environ.get('FAST_DECODE_OPS', '1') == '1' and self.capacity <= 1024:
+        if _fast_decode_ops_active() and self.capacity <= 1024:
             if self.memory_info()[0] < 1024 ** 3:
                 raise RuntimeError('Prefix graph memory budget reached before capture')
             with torch.cuda.stream(side), sdpa_kernel(SDPBackend.MATH):
-                self.cache.set_slot(0)
+                self.cache.set_slot(self.default_slot)
                 for _ in range(3):
                     self.position.fill_(1)
                     self.token.zero_()
@@ -277,6 +290,9 @@ class ExactPrefixGraph:
             print(f'PREFIX GRAPH INITIALIZATION: {self.setup}', flush=True)
             return
 
+        with torch.cuda.stream(side):
+            self.cache.set_slot(self.default_slot)
+        side.synchronize()
         for pos in range(1, self.capacity):
             if self.memory_info()[0] < 1024 ** 3:
                 raise RuntimeError(f'Prefix graph memory budget reached after {len(self.graphs)} shapes')
@@ -309,6 +325,9 @@ class ExactPrefixGraph:
 
     @torch.inference_mode()
     def eager_prefill_into_slot(self, encoded, slot=0):
+        slot = int(slot)
+        if not 0 <= slot < self.cache.max_slots:
+            raise ValueError(f'Slot {slot} out of bounds for max_slots={self.cache.max_slots}')
         width = len(encoded)
         ids = torch.tensor([encoded], dtype=torch.long, device=self.device)
         positions = torch.arange(width, dtype=torch.long, device=self.device)
@@ -382,9 +401,10 @@ class ExactPrefixGraph:
         return ttft, start, width, int(first_tok)
 
     @torch.inference_mode()
-    def generate_encoded(self, encoded, max_new_tokens):
+    def generate_encoded(self, encoded, max_new_tokens, slot=None):
         if not self.supports(encoded, max_new_tokens):
             raise ValueError('Request exceeds prefix graph capacity')
+        slot = self.default_slot if slot is None else int(slot)
         width = len(encoded)
         steps = max_new_tokens - (self.runner.semantics == 'standard')
         if any(pos not in self.graphs for pos in range(width, width + steps)):
@@ -392,7 +412,7 @@ class ExactPrefixGraph:
         CHUNK = int(os.environ.get("REPLAY_CHUNK", "1"))
         if CHUNK != 1:
             raise ValueError("Strict finite checking requires REPLAY_CHUNK=1")
-        ttft, start, width, first_tok = self.eager_prefill_into_slot(encoded, slot=0)
+        ttft, start, width, first_tok = self.eager_prefill_into_slot(encoded, slot=slot)
         tokens = [int(first_tok)] if self.runner.semantics == 'standard' else []
         eos_id = self.runner.tokenizer.eos_token_id
         graphs = self.graphs
@@ -525,7 +545,7 @@ class PrefillGraphBank:
         side = current if current.cuda_stream != default.cuda_stream else torch.cuda.Stream(device=g.device)
         if side is not current:
             side.wait_stream(current)
-        g.cache.set_slot(0)
+        g.cache.set_slot(getattr(g, 'default_slot', 0))
         for width in range(1, self.max_width + 1):
             if g.memory_info()[0] < 1024 ** 3:
                 raise RuntimeError(f'Prefill graph memory budget reached after {len(self.graphs)} shapes')
@@ -595,10 +615,10 @@ class PrefillGraphBank:
         return ttft, start, width, int(first_tok)
 
     @torch.inference_mode()
-    def generate_encoded(self, encoded, count):
+    def generate_encoded(self, encoded, count, slot=0):
         self._owner()
         if len(encoded) not in self.graphs:
-            return self.original_generate(encoded, count)
+            return self.original_generate(encoded, count, slot=slot)
         g = self.graph
         if not g.supports(encoded, count):
             raise ValueError('Request exceeds existing decode graph capacity')
@@ -610,7 +630,7 @@ class PrefillGraphBank:
         if CHUNK != 1:
             raise ValueError("Strict finite checking requires REPLAY_CHUNK=1")
         with sdpa_kernel(SDPBackend.MATH):
-            ttft, start, width, first_tok = self._prefill(encoded, slot=0, sync_before=True)
+            ttft, start, width, first_tok = self._prefill(encoded, slot=slot, sync_before=True)
             tokens = [first_tok] if g.runner.semantics == 'standard' else []
             eos_id = g.runner.tokenizer.eos_token_id
             decode_graph = g.decode_graph
@@ -693,6 +713,10 @@ class ExactPrefixGraphPool:
         self._closed = False
         if num_lanes is None:
             num_lanes = int(os.environ.get('PREFIX_GRAPH_LANES', '4'))
+        if num_lanes < 1:
+            raise ValueError('PREFIX_GRAPH_LANES must be a positive integer')
+        if not clear_kv and num_lanes > self.MAX_BATCH_SLOTS:
+            raise ValueError(f'PREFIX_GRAPH_LANES={num_lanes} exceeds MAX_BATCH_SLOTS={self.MAX_BATCH_SLOTS}')
         self.num_lanes = num_lanes
         self.executors = [
             ThreadPoolExecutor(max_workers=1, thread_name_prefix=f'prefix-lane-{i}')
@@ -751,7 +775,7 @@ class ExactPrefixGraphPool:
             self.caller_tid = threading.get_ident()
             self.caller_lane = None
             self.batch_decode_graphs = {}
-            if not clear_kv and capacity <= 1024 and os.environ.get('FAST_DECODE_OPS', '1') == '1':
+            if not clear_kv and capacity <= 1024 and _fast_decode_ops_active():
                 self._initialize_caller_and_batch_decode()
         except BaseException:
             self.close()
@@ -899,7 +923,8 @@ class ExactPrefixGraphPool:
                 graph = ExactPrefixGraph(
                     proxy, capacity, clear_kv,
                     shared_kv=shared_kv if not clear_kv else None,
-                    max_slots=16 if (shared_kv is not None and not clear_kv) else 1,
+                    max_slots=int(shared_kv[0].shape[1]) if (shared_kv is not None and not clear_kv) else 1,
+                    default_slot=0 if clear_kv else lane_index,
                 )
                 graph.capture()
             return SimpleNamespace(graph=graph, stream=stream, capture_thread_id=threading.get_ident(), prefill_bank=None)
@@ -950,13 +975,14 @@ class ExactPrefixGraphPool:
         with self._lane_context(lane):
             bank = getattr(lane, 'prefill_bank', None)
             generator = bank.generate_encoded if bank is not None else lane.graph.generate_encoded
+            slot = 0 if self.clear_kv else lane_index
             results = []
             while True:
                 item = self._next_work(lane_index, work_queue)
                 if item is None:
                     break
                 index, ids = item
-                results.append((index, generator(ids, count)))
+                results.append((index, generator(ids, count, slot=slot)))
             return results
 
     @torch.inference_mode()
@@ -1242,8 +1268,10 @@ class BatchedGreedyRunner:
         self.semantics = os.environ.get("TOKEN_SEMANTICS", "standard")
         if self.semantics not in ("legacy_baseline", "standard"):
             raise ValueError("TOKEN_SEMANTICS must be legacy_baseline or standard")
+        small_qkv = getattr(ExactPrefixCache.DEFAULT_OPERATOR, '_small_qkv', None)
+        small_qkv_ready = True if small_qkv is None else bool(getattr(small_qkv, 'enabled', True))
         graph_config = {
-            'PREFIX_GRAPH': os.environ.get('PREFIX_GRAPH', '1'),
+            'PREFIX_GRAPH': os.environ.get('PREFIX_GRAPH', '1' if small_qkv_ready else '0'),
             'PREFIX_GRAPH_LANES': os.environ.get('PREFIX_GRAPH_LANES', '4'),
             'PREFIX_GRAPH_CAPACITY': os.environ.get('PREFIX_GRAPH_CAPACITY', '512'),
             'PREFIX_CLEAR_KV': os.environ.get('PREFIX_CLEAR_KV', '0'),

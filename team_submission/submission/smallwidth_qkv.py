@@ -13,6 +13,7 @@ import ctypes
 import hashlib
 import json
 import os
+import shutil
 import subprocess
 import tempfile
 import threading
@@ -34,9 +35,37 @@ class SmallQKV:
             if os.environ.get(env_name, default_val) not in ('0', '1'):
                 raise ValueError(f'{env_name} must be 0 or 1')
         self.config = json.loads((here / 'smallwidth_config.json').read_text())
-        arch = torch.cuda.get_device_properties(0).gcnArchName
-        if not torch.version.hip or arch != self.config['arch']:
-            raise RuntimeError('Small-width native ops require the validated gfx936 architecture')
+        self._tls = threading.local()
+        self.dispatches = 0
+        self.prefill_mlp_dispatches = 0
+        self.decode_attn_dispatches = 0
+        self.decode_mlp_dispatches = 0
+        self.fused_postgsu_norm_dispatches = 0
+        self.lm_head_dispatches = 0
+        self.enabled = False
+
+        arch = torch.cuda.get_device_properties(0).gcnArchName if torch.cuda.is_available() else 'none'
+        all_disabled = all(
+            os.environ.get(k, '1') == '0'
+            for k in ('SMALL_QKV', 'FAST_PREFILL_MLP', 'FAST_DECODE_OPS', 'FAST_LM_HEAD')
+        )
+        if not torch.version.hip or arch != self.config['arch'] or all_disabled:
+            self.build = dict(
+                arch=arch,
+                enabled=False,
+                reason=(
+                    'disabled by environment flags'
+                    if all_disabled
+                    else f"architecture {arch!r} differs from validated {self.config['arch']!r}; using portable HIP/PyTorch path"
+                ),
+            )
+            print('SMALL_QKV_BUILD ' + json.dumps(self.build), flush=True)
+            return
+
+        hipcc = shutil.which(os.environ.get('HIPCC', '/opt/dtk/bin/hipcc')) or shutil.which('hipcc')
+        if hipcc is None:
+            raise RuntimeError('HIP compiler unavailable for small-width kernels')
+
         self.parameters = self.config['parameters']
         for m in range(2, 65):
             p = self.parameters[str(m)]
@@ -53,7 +82,7 @@ class SmallQKV:
         source = here / 'smallwidth_qkv.hip'
         target = os.path.join(self.build_dir.name, 'smallwidth_qkv.so')
         command = [
-            '/opt/dtk/bin/hipcc', '-O3', '-std=c++17', '-shared', '-fPIC',
+            hipcc, '-O3', '-std=c++17', '-shared', '-fPIC',
             '-fno-fast-math', '-ffp-contract=off', f'--offload-arch={arch}',
             str(source), '-o', target,
         ]
@@ -92,15 +121,10 @@ class SmallQKV:
         self.run_lm_head.argtypes = [ctypes.c_void_p] * 3 + [ctypes.c_int, ctypes.c_void_p]
         self.run_lm_head.restype = ctypes.c_int
 
-        self._tls = threading.local()
-        self.dispatches = 0
-        self.prefill_mlp_dispatches = 0
-        self.decode_attn_dispatches = 0
-        self.decode_mlp_dispatches = 0
-        self.fused_postgsu_norm_dispatches = 0
-        self.lm_head_dispatches = 0
+        self.enabled = True
         self.build = dict(
             arch=arch,
+            enabled=True,
             source_sha256=sha(source),
             config_sha256=sha(here / 'smallwidth_config.json'),
             library_sha256=hashlib.sha256(open(target, 'rb').read()).hexdigest(),
@@ -122,6 +146,8 @@ class SmallQKV:
         return bufs
 
     def can_fuse_norm(self, norm_module, residual, hidden_states):
+        if not self.enabled:
+            return False
         if os.environ.get('FUSED_POSTGSU_NORM', '1') != '1' or norm_module is None or residual is None:
             return False
         if getattr(norm_module, '_forward_hooks', None) or getattr(norm_module, '_forward_pre_hooks', None):
@@ -145,7 +171,7 @@ class SmallQKV:
     # Short Prefill Attention (Batch = 1, M = 2..64, initial past_len=0)
     # ------------------------------------------------------------------
     def supported(self, module, x, past, output_attentions, positions):
-        if os.environ.get('SMALL_QKV', '1') == '0':
+        if not self.enabled or os.environ.get('SMALL_QKV', '1') == '0':
             return False
         if x.ndim != 3 or x.shape[0] != 1 or not 2 <= x.shape[1] <= 64:
             return False
@@ -243,7 +269,7 @@ class SmallQKV:
     # Short Prefill 0-ULP Coalesced-LDS MLP (Batch = 1, M = 2..32)
     # ------------------------------------------------------------------
     def prefill_mlp_supported(self, module, x):
-        if os.environ.get('FAST_PREFILL_MLP', '1') != '1':
+        if not self.enabled or os.environ.get('FAST_PREFILL_MLP', '1') != '1':
             return False
         w_gu = getattr(module, '_packed_gate_up', None)
         w_d = getattr(module.down_proj, 'weight', None)
@@ -292,7 +318,7 @@ class SmallQKV:
     # Position-Independent Single & Batched Decode Attention (B = 1..16)
     # ------------------------------------------------------------------
     def decode_attn_supported(self, module, x, attention_mask, past, output_attentions, cache_position, positions):
-        if os.environ.get('FAST_DECODE_OPS', '1') == '0':
+        if not self.enabled or os.environ.get('FAST_DECODE_OPS', '1') == '0':
             return False
         if (past is None or not getattr(past, '_is_slot_cache2', False)
                 or past.max_cache_len > 1024 or attention_mask is not None
@@ -360,7 +386,7 @@ class SmallQKV:
     # Single & Batched Decode MLP (B = 1..16)
     # ------------------------------------------------------------------
     def decode_mlp_supported(self, module, x):
-        if os.environ.get('FAST_DECODE_OPS', '1') == '0':
+        if not self.enabled or os.environ.get('FAST_DECODE_OPS', '1') == '0':
             return False
         w_gu = getattr(module, '_packed_gate_up', None)
         w_d = getattr(module.down_proj, 'weight', None)
@@ -410,7 +436,7 @@ class SmallQKV:
     # Zero-Spill 4-Chunk Unrolled Coalesced-LDS LM-Head (M = 1..16)
     # ------------------------------------------------------------------
     def lm_head_supported(self, module, x):
-        if os.environ.get('FAST_LM_HEAD', '1') != '1':
+        if not self.enabled or os.environ.get('FAST_LM_HEAD', '1') != '1':
             return False
         w = getattr(module, 'weight', None)
         return (

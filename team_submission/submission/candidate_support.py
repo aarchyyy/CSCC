@@ -4,6 +4,7 @@ import ctypes
 import importlib.util
 import json
 import os
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -15,7 +16,7 @@ import weakref
 import torch
 import transformers.models.qwen2.modeling_qwen2 as qwen
 
-FROZEN_SHA = '683886a107a2371a7a63a8b60260d1c2094bd6ca0316fda23b61e8872fe25389'
+FROZEN_SHA = '1c2f477a01ce27d13938925802edaf5364422f62cdbafec3e69481dca03c9f64'
 
 
 def sha(path):
@@ -31,21 +32,49 @@ def construct(model_id, mode, here):
         raise ValueError('FUSED_CROSS_NORM must be 0 or 1')
     if int(os.environ.get('REPLAY_CHUNK', '1')) != 1:
         raise ValueError('Strict candidate requires REPLAY_CHUNK=1')
+    if os.environ.get('TOKEN_SEMANTICS', 'standard') != 'standard':
+        raise ValueError('Strict candidate requires TOKEN_SEMANTICS=standard')
+    if os.environ.get('QUANTIZATION', 'none').lower() != 'none':
+        raise ValueError('Strict candidate requires QUANTIZATION=none')
+    if os.environ.get('FAST_SDPA', '0') != '0':
+        raise ValueError('Strict candidate requires FAST_SDPA=0')
     if mode not in ('rope', 'combined'):
         raise ValueError('Unknown production variant')
     if sha(here / 'native_027.py') != FROZEN_SHA:
         raise ValueError('Adapted native source differs')
+    hipcc = shutil.which(os.environ.get('HIPCC', '/opt/dtk/bin/hipcc')) or shutil.which('hipcc')
     build = json.loads((here / 'rope_exact.build.json').read_text())
     hip_path = here / 'kernels' / 'rope_exact.hip'
     if not hip_path.exists():
         hip_path = here / 'rope_exact.hip'
-    if (sha(here / 'rope_exact.so') != build['library_sha256']
-            or sha(hip_path) != build['source_sha256']):
-        raise ValueError('RoPE source/binary differs from the validated build')
-    if torch.cuda.is_available():
-        architecture = torch.cuda.get_device_properties(0).gcnArchName
-        if architecture != build['arch']:
-            raise RuntimeError('RoPE binary architecture differs from this device; build the supplied source for the target first')
+    if sha(hip_path) != build['source_sha256']:
+        raise ValueError('RoPE source differs from the validated build')
+    architecture = torch.cuda.get_device_properties(0).gcnArchName if torch.cuda.is_available() else build['arch']
+    if not architecture.startswith('gfx') or any(c not in 'abcdefghijklmnopqrstuvwxyz0123456789_:+-' for c in architecture):
+        raise ValueError(f'Unexpected DCU architecture: {architecture!r}')
+    rope_build_dir = None
+    if not torch.cuda.is_available() or architecture == build['arch']:
+        if sha(here / 'rope_exact.so') != build['library_sha256']:
+            raise ValueError('RoPE binary differs from the validated build')
+        rope_lib_path = here / 'rope_exact.so'
+    else:
+        if hipcc is None:
+            raise RuntimeError('HIP compiler unavailable for RoPE compilation')
+        rope_build_dir = tempfile.TemporaryDirectory(prefix='qwen_rope_exact_')
+        rope_lib_path = os.path.join(rope_build_dir.name, 'rope_exact.so')
+        rope_cmd = [
+            hipcc, '-O3', '-shared', '-fPIC', '-fno-fast-math', '-ffp-contract=off',
+            f'--offload-arch={architecture}', str(hip_path), '-o', rope_lib_path,
+        ]
+        rope_res = subprocess.run(rope_cmd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+        if rope_res.returncode:
+            raise RuntimeError(f'RoPE HIP compilation failed: {rope_res.stdout}')
+        build = {
+            'command': rope_cmd,
+            'source_sha256': sha(hip_path),
+            'library_sha256': hashlib.sha256(open(rope_lib_path, 'rb').read()).hexdigest(),
+            'arch': architecture,
+        }
     name = '_frozen_027_' + mode
     spec = importlib.util.spec_from_file_location(name, here / 'native_027.py')
     native = importlib.util.module_from_spec(spec)
@@ -68,36 +97,41 @@ def construct(model_id, mode, here):
     qkv_dispatches = 0
 
     operator = ExactRope(
-        here / 'rope_exact.so',
+        rope_lib_path,
         native_rope=original_rope,
         native_rmsnorm=original_rmsnorm,
         native_mlp=original_mlp,
         native_repeat_kv=original_repeat_kv,
     )
+    if rope_build_dir is not None:
+        operator._rope_build_dir = rope_build_dir
 
     # Independent MLP GEMV experiment: compile source for this device before
     # graph capture and only select it for a single contiguous FP16 token.
     source = here / 'mlp_gemv_probe.hip'
-    architecture = torch.cuda.get_device_properties(0).gcnArchName
-    if not architecture.startswith('gfx') or any(c not in 'abcdefghijklmnopqrstuvwxyz0123456789_:+-' for c in architecture):
-        raise ValueError(f'Unexpected DCU architecture: {architecture!r}')
     prepared_library = here / 'mlp_gemv.so'
     prepared_meta = here / 'mlp_gemv.build.json'
+    use_prebuilt_mlp = False
     if prepared_library.exists() or prepared_meta.exists():
         if not prepared_library.is_file() or not prepared_meta.is_file():
             raise RuntimeError('Incomplete MLP build artifacts')
         build_info = json.loads(prepared_meta.read_text())
-        if (build_info.get('source_sha256') != sha(source)
-                or build_info.get('library_sha256') != sha(prepared_library)
-                or build_info.get('arch') != architecture):
-            raise RuntimeError('MLP build artifacts do not match source or DCU architecture')
+        if build_info.get('source_sha256') != sha(source):
+            raise RuntimeError('MLP build artifacts do not match source')
+        if build_info.get('arch') == architecture:
+            if build_info.get('library_sha256') != sha(prepared_library):
+                raise RuntimeError('MLP build artifacts do not match binary')
+            use_prebuilt_mlp = True
+    if use_prebuilt_mlp:
         mlp_library_path = str(prepared_library)
         command = ['prebuilt_by_run_sh']
     else:
+        if hipcc is None:
+            raise RuntimeError('HIP compiler unavailable for MLP compilation')
         # Also permit a direct create_runner entry without invoking run.sh.
         mlp_build_dir = tempfile.TemporaryDirectory(prefix='qwen_mlp_gemv_')
         mlp_library_path = os.path.join(mlp_build_dir.name, 'mlp_gemv.so')
-        command = ['/opt/dtk/bin/hipcc', '-O3', '-shared', '-fPIC', '-fno-fast-math',
+        command = [hipcc, '-O3', '-shared', '-fPIC', '-fno-fast-math',
                    '-ffp-contract=off', f'--offload-arch={architecture}', str(source), '-o', mlp_library_path]
         result = subprocess.run(command, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
         if result.returncode:
@@ -116,7 +150,8 @@ def construct(model_id, mode, here):
         if small_qkv.prefill_mlp_supported(module, x):
             return small_qkv.forward_prefill_mlp(module, x)
         weight = getattr(module, '_packed_gate_up', None)
-        if not (torch.version.hip and x.device.type == 'cuda' and x.dtype == torch.float16
+        if not (small_qkv.enabled
+                and torch.version.hip and x.device.type == 'cuda' and x.dtype == torch.float16
                 and not x.requires_grad and x.is_contiguous() and x.numel() == 1536
                 and x.shape[-1] == 1536 and isinstance(weight, torch.Tensor)
                 and weight.device == x.device and weight.dtype == torch.float16
@@ -133,10 +168,12 @@ def construct(model_id, mode, here):
 
     # Isolated experiment: prepare this library before any Graph capture.
     # Keep the CDLL and temporary-directory owner alive through the operator.
+    if hipcc is None:
+        raise RuntimeError('HIP compiler unavailable for logits reduction compilation')
     logits_source = here / 'logits_reduce.hip'
     logits_build_dir = tempfile.TemporaryDirectory(prefix='qwen_logits_reduce_')
     logits_library_path = os.path.join(logits_build_dir.name, 'logits_reduce.so')
-    logits_command = ['/opt/dtk/bin/hipcc', '-O3', '-std=c++17', '-shared', '-fPIC',
+    logits_command = [hipcc, '-O3', '-std=c++17', '-shared', '-fPIC',
                       '-fno-fast-math', '-ffp-contract=off',
                       f'--offload-arch={architecture}', str(logits_source), '-o', logits_library_path]
     logits_result = subprocess.run(logits_command, stdout=subprocess.PIPE,

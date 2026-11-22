@@ -2,6 +2,9 @@
 set -euo pipefail
 TARGET_DIR="$(cd "${1:-$(dirname "$0")/..}" && pwd)"
 HIPCC="${HIPCC:-/opt/dtk/bin/hipcc}"
+if ! command -v "$HIPCC" >/dev/null 2>&1 && command -v hipcc >/dev/null 2>&1; then
+    HIPCC="hipcc"
+fi
 command -v "$HIPCC" >/dev/null || { echo 'MLP HIP compiler unavailable' >&2; exit 1; }
 ARCH="${OFFLOAD_ARCH:-$(python3 -c 'import torch; print(torch.cuda.get_device_properties(0).gcnArchName)')}"
 SOURCE="$TARGET_DIR/mlp_gemv_probe.hip"
