@@ -10,14 +10,14 @@
 
 | 核心指标 | 评分权重 | 官方 Baseline (`BW` 三轮中位) | `v3 (70b0e6e)` | `v4.1 (da1a345)` | **最新 `v4.2` (`ultimate_full3`)** | **vs 官方 Baseline** | `run.sh` 重编译三轮中位 |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| **Decode 批吞吐** | 45% | 31.92 tok/s | 1,151.67 tok/s | 1,883.18 tok/s | **1,904.05 tok/s** | **59.65x (+5864.84%)** | 1,902.94 tok/s |
-| **Prefill 吞吐** | 25% | 319.55 tok/s | 1,431.82 tok/s | 1,856.28 tok/s | **1,856.28 tok/s** | **5.81x (+480.90%)** | 1,867.63 tok/s |
-| **TTFT（首字延迟）** | 15% | 32.8583 ms | 7.3333 ms | 5.6565 ms | **5.6565 ms** | **5.81x (−82.79%)** | 5.6221 ms |
-| **TPOT（逐字延迟）** | 15% | 31.4165 ms | 4.5760 ms | 4.4863 ms | **4.4508 ms** | **7.06x (−85.83%)** | 4.4486 ms |
+| **Decode 批吞吐** | 45% | 31.92 tok/s | 1,151.67 tok/s | 1,883.18 tok/s | **1,903.92 tok/s** | **59.64x (+5864.42%)** | 1,902.68 tok/s |
+| **Prefill 吞吐** | 25% | 319.55 tok/s | 1,431.82 tok/s | 1,856.28 tok/s | **1,862.06 tok/s** | **5.83x (+482.70%)** | 1,863.16 tok/s |
+| **TTFT（首字延迟）** | 15% | 32.8583 ms | 7.3333 ms | 5.6565 ms | **5.6389 ms** | **5.83x (−82.84%)** | 5.6356 ms |
+| **TPOT（逐字延迟）** | 15% | 31.4165 ms | 4.5760 ms | 4.4863 ms | **4.4487 ms** | **7.06x (−85.84%)** | 4.4482 ms |
 | **C 集进程峰值已分配显存** | 防 OOM | 5,565.29 MiB | — | 5,916.64 MiB | **5,916.64 MiB**（0 OOM） | 含 16 槽共享池 | — |
 
-- **同模型 8 轮 `ABBA BAAB` 配对消融**（[`team_submission/evidence/paired_ultimate.json`](team_submission/evidence/paired_ultimate.json)，同一内存模型交替运行未修改 `13deb1b` 对照与本版）：TTFT **10.8459 → 5.7809 ms（−46.70%）**，Prefill **968.11 → 1,816.32 tok/s（+87.62%，1.876x）**，TPOT **7.4243 → 4.6183 ms（−37.80%）**，Decode **242.34 → 1,844.02 tok/s（+660.92%，7.609x，批墙钟 10.5636 → 1.3883 s）**；本版单/批 10/10 一致且 4 轮输出哈希完全确定，与未打补丁 HF `M=1` 对比 8/10 一致。
-- **跨线程、可移植性与全量门禁**（[`team_submission/evidence/cross_thread_and_portability_gate.json`](team_submission/evidence/cross_thread_and_portability_gate.json)）：全图池初始化约 **71.10 s**；累计六轮官方练习评测（`ultimate_full3` + `smoke_verification` 退出码 `0`）`A` 单/批各 `10/10 exact`、`C` 四条（8K–32K）`position_match_rate` 均为 `1.0` 且无 OOM；通过审计复现脚本 `p1_thread_gpu.py`（`[4, 4, 4]`）、7 组真 Qwen 跨线程/`FAST_BATCH_DECODE=0`/`width>64`/`W=10->batch=6` 矩阵、18 项真实 `lm_head` `NaN`/`Inf` 停机检查、512 组真实权重边界激活校验、6 项 CLI/污染环境拦截检查、`gfx906`/`gfx926`/`gfx928` 交叉编译、模拟非 `gfx936` 降级（A 单/批 `10/10`）与自动 JIT、`FUSED_QKV=0` 默认及显式图短预填充回退（`16/16` 单/批一致）、同进程多 `runner` 全局补丁隔离/幂等 `close()`，以及捕获流对齐后的 `v4_profile.py` 剖析校验（`decode_b1` `4.398 ms` / `event 4.367 ms`，`decode_b10` `4.964 ms` / `event 4.988 ms`）。
+- **同模型 8 轮 `ABBA BAAB` 配对消融**（[`team_submission/evidence/paired_ultimate.json`](team_submission/evidence/paired_ultimate.json)，同一内存模型交替运行未修改 `13deb1b` 对照与本版）：TTFT **10.8377 → 5.7867 ms（−46.61%）**，Prefill **968.85 → 1,814.52 tok/s（+87.29%，1.873x）**，TPOT **7.4464 → 4.6117 ms（−38.07%）**，Decode **241.61 → 1,843.89 tok/s（+663.17%，7.632x，批墙钟 10.5956 → 1.3884 s）**；本版单/批 10/10 一致且 4 轮输出哈希完全确定，与未打补丁 HF `M=1` 对比 8/10 一致。
+- **跨线程、可移植性与全量门禁**（[`team_submission/evidence/cross_thread_and_portability_gate.json`](team_submission/evidence/cross_thread_and_portability_gate.json)）：全图池初始化约 **71.80 s**；累计六轮官方练习评测（`ultimate_full3` + `smoke_verification` 退出码 `0`）`A` 单/批各 `10/10 exact`、`C` 四条（8K–32K）`position_match_rate` 均为 `1.0` 且无 OOM；通过审计复现脚本 `p1_thread_gpu.py`（`[4, 4, 4]`）、7 组真 Qwen 跨线程/`FAST_BATCH_DECODE=0`/`width>64`/`W=10->batch=6` 矩阵、18 项真实 `lm_head` `NaN`/`Inf` 停机检查、512 组真实权重边界激活校验、6 项 CLI/污染环境拦截检查、`gfx906`/`gfx926`/`gfx928` 交叉编译、模拟非 `gfx936` 降级（A 单/批 `10/10`）与自动 JIT、`FUSED_QKV=0` 默认及显式图短预填充回退（`16/16` 单/批一致）、同进程多 `runner` 全局补丁隔离/幂等 `close()` 与外部未打标 `qwen.repeat_kv` 隔离（`untagged_kv_heads: before=during=after=24`，审计复现脚本 `p1_direct.py` 退出码 `0`），以及捕获流对齐后的 `v4_profile.py` 剖析校验（`decode_b1` `4.450 ms` / `event 4.451 ms`，`decode_b10` `5.088 ms` / `event 5.019 ms`）。
 - **合规与边界说明**：`run.sh` 与 `candidate_support.py` 强制锁定原始 FP16 权重（`QUANTIZATION=none`）、`SDPBackend.MATH`（`FAST_SDPA=0`）、`TOKEN_SEMANTICS=standard`、`REPLAY_CHUNK=1` 及每次前向 `isfinite` 检查；预留 `W8A16Linear` 默认关闭。正式 `evaluation_policy.json` 的 C 阈值仍为 `null`，以上 `v4.2` 结果为 `practice_policy.json`（`0.98`）练习策略下的自测通过，不等同正式比赛最终验收；非 `gfx936` 卡型目前完成交叉编译与 BW 模拟降级验证，尚未在物理 Z200/K100/Z100 实体机实测；历史 `da1a345`（v4.1）、`70b0e6e`（v3）、`13deb1b` 与 `c384103` 凭证归档于 `team_submission/evidence/history/`。详见 [`problem-1/experiments/20261122-p1-fix/README.md`](problem-1/experiments/20261122-p1-fix/README.md)。
 
 复现：
@@ -63,7 +63,7 @@ bash run.sh --formal --policy "$CONTEST_CODE_DIR/config/practice_policy.json"
 1. **三级编译期寻址 `dense_f4_ptr<AddrMode>`（`L527–L540`）与 AMDGPU 标量统一性保护 `vector4_fast_p4`（`L542–L607`）**：零开销分流 `pow2` 位移、`idx32` 32 位字节步长与 64 位安全回退；保护顶层单行控制流使编译器稳定生成 `2 × s_load_dwordx16` 标量突发预取并将 `csr_large_final` 压至 **47 VGPR / 80 SGPR**（跨越 `gfx936` 每 CU 20 waves 占用率台阶）。
 2. **大行数单核三模态 `csr_large_final`（`L1392–L1574`）与中行数双模态 `csr_mid_4wave_2row_vector4`（`L711–L802`）**：零主从同步单核分流双四行 BSR K-Split（`B` 矩阵带宽需求压至 1/4，局部失配自动退回精确尾循环）、8-Wave `FP64` 树归约重行拆分与标量突发均匀路径；中行数按 2 行/CTA 铺满 80 CU 并在重尾帧激活 4-Wave `FP64` 协同。
 3. **全区间宽/窄/小行数专用核、高精度标量回退与超大行/掩码接口（`L669–L1983`）**：含 24-VGPR `csr_dual4_full_b2_fast`、`csr_dual4_partial_fast`、`csr_quad4_b2_fast`、`csr_wave64_narrow64_fast`、小行数融合长尾核；`csr_wave64_scalar_tile2`（`L1587–L1664`）全路径采用 `FP64` 累加并通过审计 `fp32_bounded` 标量反例（`max_abs_err=0.000000e+00`）；`ns_spmm`（`L1794`）与 `ns_spmm_fused_mask`（`L1963`）按 `MAX_M_CHUNK = 2^24` Host 行分块并通过 BW `M=2^28, N=K=1` 空 CSR 与跨片实机检验，掩码核改用 `size_t` 消除 `K > INT_MAX - 31` 有符号溢出。
-4. **合规与边界说明**：算子纯 HIP/C++17 实现，未调用任何第三方 SpMM/GEMM 库，无文件名/种子特判或跨调用结构缓存；公开 18/18 与独立对抗 9 套件全部 PASS；对齐主路径轻行仍用 FP32 累加、重尾行采用局部 FP64 并行归约（受非结合律与 `deg >= 775` 极值反例约束）；运行性能采集自 `BW (gfx936)`，`Z200 (gfx906)` 已通过零警告交叉编译与零溢出汇编核验。
+4. **合规与边界说明**：算子纯 HIP/C++17 实现，未调用任何第三方 SpMM/GEMM 库，无文件名/种子特判或跨调用结构缓存；公开 18/18 与独立对抗 9 套件全部 PASS；对齐主路径轻行仍用 FP32 累加、重尾行采用局部 FP64 并行归约（常规 `U(-0.5, 0.5)` 随机分布安全裕量极大；极端位级对抗相消下与官方朴素基线一样受 FP32 舍入约束，重行跨片受 IEEE-754 并行非结合律约束）；运行性能采集自 `BW (gfx936)`，`Z200 (gfx906)` 已通过零警告交叉编译与零溢出汇编核验。
 
 ### 3. 一键复现命令
 

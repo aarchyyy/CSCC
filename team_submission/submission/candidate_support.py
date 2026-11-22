@@ -34,9 +34,6 @@ def _active_ctx_for_thread():
     ctx = getattr(_THREAD_CTX, 'ctx', None)
     if ctx is not None and not ctx['closed']:
         return ctx
-    for candidate_ctx in reversed(_ACTIVE_CONTEXTS):
-        if not candidate_ctx['closed']:
-            return candidate_ctx
     return None
 
 
@@ -147,12 +144,17 @@ def patched_attn_forward(
         attn_output = self.o_proj(attn_output)
 
         return attn_output, None, past_key_value
-    return _ORIGINAL_QWEN['attn'](
-        self, hidden_states, attention_mask=attention_mask, position_ids=position_ids,
-        past_key_value=past_key_value, output_attentions=output_attentions,
-        use_cache=use_cache, cache_position=cache_position,
-        position_embeddings=position_embeddings, **kwargs,
-    )
+    prev_ctx = getattr(_THREAD_CTX, 'ctx', None)
+    _THREAD_CTX.ctx = ctx
+    try:
+        return _ORIGINAL_QWEN['attn'](
+            self, hidden_states, attention_mask=attention_mask, position_ids=position_ids,
+            past_key_value=past_key_value, output_attentions=output_attentions,
+            use_cache=use_cache, cache_position=cache_position,
+            position_embeddings=position_embeddings, **kwargs,
+        )
+    finally:
+        _THREAD_CTX.ctx = prev_ctx
 
 
 def patched_sdpa_forward(
@@ -172,8 +174,13 @@ def patched_sdpa_forward(
     small_qkv = ctx['small_qkv']
     operator = ctx['operator']
     if small_qkv.supported(self, hidden_states, past_key_value, output_attentions, position_embeddings):
-        return small_qkv.forward(self, hidden_states, attention_mask, past_key_value,
-                                 cache_position, position_embeddings)
+        prev_ctx = getattr(_THREAD_CTX, 'ctx', None)
+        _THREAD_CTX.ctx = ctx
+        try:
+            return small_qkv.forward(self, hidden_states, attention_mask, past_key_value,
+                                     cache_position, position_embeddings)
+        finally:
+            _THREAD_CTX.ctx = prev_ctx
     if small_qkv.decode_attn_supported(self, hidden_states, attention_mask, past_key_value,
                                        output_attentions, cache_position, position_embeddings):
         return small_qkv.forward_decode_attn(self, hidden_states, past_key_value,

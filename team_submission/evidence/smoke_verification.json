@@ -2,15 +2,15 @@
   "status": "PASS",
   "scope": "fresh actual run.sh 3-round execution + 6 negative/env CLI checks; practice 0.98 self-test, not formal C acceptance",
   "script_sha256": "e1fdc6f1aee1bef054ef65fc1dee3ebdd191e31682984472f0dd87b95b42f16b",
-  "result_sha256": "53523cd87261132a48c333717a409d7d1a0d10f3b6a63936a8f0d3f0e9e5592e",
+  "result_sha256": "910daad5bc66658afe15d3483aaaacc0c855be20925cedfb2c12c7a691f11f7a",
   "exit_code_observed": 0,
-  "smoke_wall_s": 336.3868394801393,
+  "smoke_wall_s": 336.369649999775,
   "runtime_sources_unchanged": true,
   "recompiled_prebuilt_libraries_byte_identical": true,
   "official_inputs_sources_policy_references_unchanged": true,
   "original_model_and_tokenizer_files_unchanged": true,
   "sources_after": {
-    "candidate_support.py": "cae4262650d9200ca4243cd146e475d7eccbecd9d85bc16572294a4d7e3b7049",
+    "candidate_support.py": "51e8faf01c0eee2b7c4568dac5a746929843a6ccfb93971faba532455b86cf19",
     "kernels/build.sh": "8f3553b2ac2363dc1f866f990027f5b824e695d76e4ca0648e1c96e1cca1dcde",
     "kernels/build_mlp.sh": "5adaa6432cbe32e4f5aa6f2ec46b7eb5eef78d3c0551f807606d8a3da5f4a252",
     "kernels/rope_exact.hip": "e8f05cf6e673ba715bcb7576632b81978aa9b4b15c98c1813da66b14a981afc7",
@@ -26,7 +26,7 @@
     "smallwidth_config.json": "f3aa601abc37e95496b9316cfe0987b390677ffc4e583a090c83cb9f18a66b23",
     "smallwidth_qkv.hip": "f5b943eac5a0465c2db5eba6d099c633f0054bdde56ed4768a387faa70d44ded",
     "smallwidth_qkv.py": "7210378a5f1733f5d6cbb318f3d68f9da6ee189a89af265b2c1e82e60ebdd058",
-    "source-manifest.json": "e51304573eff80ea5f6e1047ce84d14a8239fce36450332cc14dbd7d97c20bfe",
+    "source-manifest.json": "e0dbcf3e5ac71836806e46c1008668c41003bc0a11e1565a2b96e542242df927",
     "submission.py": "6921871189594600b66753d8d6c0704c182ff5c50c9374b191254cb8ff305a00"
   },
   "small_qkv_build": {
@@ -46,14 +46,14 @@
       "--offload-arch=gfx936:sramecc+:xnack-",
       "/public/home/xdzs2026_b0113/20261122-p1-fix/delivery_candidate/team_submission/submission/smallwidth_qkv.hip",
       "-o",
-      "/tmp/qwen_smallwidth_qkv_w42a7cyh/smallwidth_qkv.so"
+      "/tmp/qwen_smallwidth_qkv_9sqfzj2y/smallwidth_qkv.so"
     ]
   },
   "performance_median": {
-    "ttft_ms": 5.62210027128458,
-    "tpot_ms": 4.448647363768781,
-    "prefill_tokens_per_sec": 1867.6294433291707,
-    "decode_tokens_per_sec": 1902.937600766533,
+    "ttft_ms": 5.635598674416542,
+    "tpot_ms": 4.448237365257799,
+    "prefill_tokens_per_sec": 1863.1560915907614,
+    "decode_tokens_per_sec": 1902.679856445934,
     "c_process_peak_allocated_mb": 5916.6416015625
   }
 }
