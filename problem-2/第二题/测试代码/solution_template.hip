@@ -1597,70 +1597,70 @@ __global__ void csr_wave64_scalar_tile2(
     if (j0 >= size_t(N)) return;
     const bool valid1 = (j1 < size_t(N));
     const bool full_tile1 = (tile_base + 128 <= size_t(N));
-    float acc0 = 0.f;
-    float acc1 = 0.f;
+    double acc0 = 0.0;
+    double acc1 = 0.0;
     const int end = rp[row + 1];
     int p = rp[row];
 
     if (full_tile1) {
         for (; end - p >= 4; p += 4) {
-            const float w0 = val[p];
+            const double w0 = double(val[p]);
             const size_t b0 = size_t(ci[p]) * size_t(N);
-            acc0 += w0 * B[b0 + j0];
-            acc1 += w0 * B[b0 + j1];
+            acc0 += w0 * double(B[b0 + j0]);
+            acc1 += w0 * double(B[b0 + j1]);
 
-            const float w1 = val[p + 1];
+            const double w1 = double(val[p + 1]);
             const size_t b1 = size_t(ci[p + 1]) * size_t(N);
-            acc0 += w1 * B[b1 + j0];
-            acc1 += w1 * B[b1 + j1];
+            acc0 += w1 * double(B[b1 + j0]);
+            acc1 += w1 * double(B[b1 + j1]);
 
-            const float w2 = val[p + 2];
+            const double w2 = double(val[p + 2]);
             const size_t b2 = size_t(ci[p + 2]) * size_t(N);
-            acc0 += w2 * B[b2 + j0];
-            acc1 += w2 * B[b2 + j1];
+            acc0 += w2 * double(B[b2 + j0]);
+            acc1 += w2 * double(B[b2 + j1]);
 
-            const float w3 = val[p + 3];
+            const double w3 = double(val[p + 3]);
             const size_t b3 = size_t(ci[p + 3]) * size_t(N);
-            acc0 += w3 * B[b3 + j0];
-            acc1 += w3 * B[b3 + j1];
+            acc0 += w3 * double(B[b3 + j0]);
+            acc1 += w3 * double(B[b3 + j1]);
         }
         for (; p < end; ++p) {
-            const float a = val[p];
+            const double a = double(val[p]);
             const size_t b = size_t(ci[p]) * size_t(N);
-            acc0 += a * B[b + j0];
-            acc1 += a * B[b + j1];
+            acc0 += a * double(B[b + j0]);
+            acc1 += a * double(B[b + j1]);
         }
     } else {
         for (; end - p >= 4; p += 4) {
-            const float w0 = val[p];
+            const double w0 = double(val[p]);
             const size_t b0 = size_t(ci[p]) * size_t(N);
-            acc0 += w0 * B[b0 + j0];
-            if (valid1) acc1 += w0 * B[b0 + j1];
+            acc0 += w0 * double(B[b0 + j0]);
+            if (valid1) acc1 += w0 * double(B[b0 + j1]);
 
-            const float w1 = val[p + 1];
+            const double w1 = double(val[p + 1]);
             const size_t b1 = size_t(ci[p + 1]) * size_t(N);
-            acc0 += w1 * B[b1 + j0];
-            if (valid1) acc1 += w1 * B[b1 + j1];
+            acc0 += w1 * double(B[b1 + j0]);
+            if (valid1) acc1 += w1 * double(B[b1 + j1]);
 
-            const float w2 = val[p + 2];
+            const double w2 = double(val[p + 2]);
             const size_t b2 = size_t(ci[p + 2]) * size_t(N);
-            acc0 += w2 * B[b2 + j0];
-            if (valid1) acc1 += w2 * B[b2 + j1];
+            acc0 += w2 * double(B[b2 + j0]);
+            if (valid1) acc1 += w2 * double(B[b2 + j1]);
 
-            const float w3 = val[p + 3];
+            const double w3 = double(val[p + 3]);
             const size_t b3 = size_t(ci[p + 3]) * size_t(N);
-            acc0 += w3 * B[b3 + j0];
-            if (valid1) acc1 += w3 * B[b3 + j1];
+            acc0 += w3 * double(B[b3 + j0]);
+            if (valid1) acc1 += w3 * double(B[b3 + j1]);
         }
         for (; p < end; ++p) {
-            const float a = val[p];
+            const double a = double(val[p]);
             const size_t b = size_t(ci[p]) * size_t(N);
-            acc0 += a * B[b + j0];
-            if (valid1) acc1 += a * B[b + j1];
+            acc0 += a * double(B[b + j0]);
+            if (valid1) acc1 += a * double(B[b + j1]);
         }
     }
-    C[row * size_t(N) + j0] = acc0;
-    if (valid1) C[row * size_t(N) + j1] = acc1;
+    C[row * size_t(N) + j0] = float(acc0);
+    if (valid1) C[row * size_t(N) + j1] = float(acc1);
 }
 
 void launch_wave64_scalar_tile2(int M, int N, const int* rp, const int* ci,
@@ -1692,8 +1692,8 @@ void launch_coop_wide8(int M, int N, const int* rp, const int* ci,
     return;
 }
 
-extern "C" void ns_spmm(int M, int N, int K, const int* rp, const int* ci,
-                         const float* val, const float* B, float* C, hipStream_t stream) {
+static void ns_spmm_chunk(int M, int N, int K, const int* rp, const int* ci,
+                          const float* val, const float* B, float* C, hipStream_t stream) {
     if (M <= 0 || N <= 0) return;
     const unsigned int uN = static_cast<unsigned int>(N);
     const bool aligned4 = (((reinterpret_cast<std::uintptr_t>(B) |
@@ -1790,6 +1790,24 @@ extern "C" void ns_spmm(int M, int N, int K, const int* rp, const int* ci,
     else launch_wave64_scalar_tile2(M, N, rp, ci, val, B, C, stream);
     return;
 }
+
+extern "C" void ns_spmm(int M, int N, int K, const int* rp, const int* ci,
+                         const float* val, const float* B, float* C, hipStream_t stream) {
+    if (M <= 0 || N <= 0) return;
+    constexpr size_t MAX_M_CHUNK = 1u << 24;
+    if (size_t(M) <= MAX_M_CHUNK) {
+        ns_spmm_chunk(M, N, K, rp, ci, val, B, C, stream);
+        return;
+    }
+    for (size_t row_off = 0; row_off < size_t(M); ) {
+        const size_t rem = size_t(M) - row_off;
+        const int chunk_m = int(rem > MAX_M_CHUNK ? MAX_M_CHUNK : rem);
+        ns_spmm_chunk(chunk_m, N, K, rp + row_off, ci, val, B,
+                      C + row_off * size_t(N), stream);
+        row_off += size_t(chunk_m);
+    }
+    return;
+}
 // ---------------------------------------------------------------------------
 // Fused-Mask GEMM: C[M x N] = sum_{k: mask[k]==1} W[M x K][:, k] * B[k, :]
 // ---------------------------------------------------------------------------
@@ -1806,7 +1824,7 @@ __global__ void kernel_fused_mask_vector4(
     if (j >= size_t(N)) return;
 
     float4 acc{0.f, 0.f, 0.f, 0.f};
-    const int num_words = (K + 31) / 32;
+    const int num_words = int((size_t(K) + 31u) / 32u);
     const size_t w_row = row * size_t(K);
     const bool valid4 = j + 3 < size_t(N);
 
@@ -1820,10 +1838,10 @@ __global__ void kernel_fused_mask_vector4(
             unsigned int m = mask;
             while (m != 0u) {
                 const int bit = __builtin_ctz(m);
-                const int k = w * 32 + bit;
+                const size_t k = size_t(w) * 32u + size_t(bit);
                 m &= (m - 1u);
                 const float w_val = W[w_row + k];
-                const size_t b_base = size_t(k) * size_t(N);
+                const size_t b_base = k * size_t(N);
                 const float4 b_val = *reinterpret_cast<const float4*>(B + b_base + j);
                 acc.x += w_val * b_val.x;
                 acc.y += w_val * b_val.y;
@@ -1842,10 +1860,10 @@ __global__ void kernel_fused_mask_vector4(
             unsigned int m = mask;
             while (m != 0u) {
                 const int bit = __builtin_ctz(m);
-                const int k = w * 32 + bit;
+                const size_t k = size_t(w) * 32u + size_t(bit);
                 m &= (m - 1u);
                 const float w_val = W[w_row + k];
-                const size_t b_base = size_t(k) * size_t(N);
+                const size_t b_base = k * size_t(N);
                 for (int q = 0; q < 4 && j + q < size_t(N); ++q) {
                     reinterpret_cast<float*>(&acc)[q] += w_val * B[b_base + j + q];
                 }
@@ -1875,7 +1893,7 @@ __global__ void kernel_fused_mask_scalar(
 
     float acc0 = 0.f;
     float acc1 = 0.f;
-    const int num_words = (K + 31) / 32;
+    const int num_words = int((size_t(K) + 31u) / 32u);
     const size_t w_row = row * size_t(K);
 
     if (full_tile1) {
@@ -1888,10 +1906,10 @@ __global__ void kernel_fused_mask_scalar(
             unsigned int m = mask;
             while (m != 0u) {
                 const int bit = __builtin_ctz(m);
-                const int k = w * 32 + bit;
+                const size_t k = size_t(w) * 32u + size_t(bit);
                 m &= (m - 1u);
                 const float w_val = W[w_row + k];
-                const size_t b_base = size_t(k) * size_t(N);
+                const size_t b_base = k * size_t(N);
                 acc0 += w_val * B[b_base + j0];
                 acc1 += w_val * B[b_base + j1];
             }
@@ -1906,10 +1924,10 @@ __global__ void kernel_fused_mask_scalar(
             unsigned int m = mask;
             while (m != 0u) {
                 const int bit = __builtin_ctz(m);
-                const int k = w * 32 + bit;
+                const size_t k = size_t(w) * 32u + size_t(bit);
                 m &= (m - 1u);
                 const float w_val = W[w_row + k];
-                const size_t b_base = size_t(k) * size_t(N);
+                const size_t b_base = k * size_t(N);
                 acc0 += w_val * B[b_base + j0];
                 if (valid1) acc1 += w_val * B[b_base + j1];
             }
@@ -1919,13 +1937,10 @@ __global__ void kernel_fused_mask_scalar(
     if (valid1) C[row * size_t(N) + j1] = acc1;
 }
 
-extern "C" void ns_spmm_fused_mask(int M, int N, int K,
-                                   const float* W, const float* B,
-                                   const unsigned int* mask_words,
-                                   float* C, hipStream_t stream) {
-    if (M <= 0 || N <= 0 || !C) return;
-    if (K == 0) { (void)hipMemsetAsync(C, 0, size_t(M) * size_t(N) * sizeof(float), stream); return; }
-    if (K < 0 || !W || !B || !mask_words) return;
+static void ns_spmm_fused_mask_chunk(int M, int N, int K,
+                                     const float* W, const float* B,
+                                     const unsigned int* mask_words,
+                                     float* C, hipStream_t stream) {
     const bool aligned = (((reinterpret_cast<std::uintptr_t>(B) |
                             reinterpret_cast<std::uintptr_t>(C)) & 15u) |
                           (static_cast<unsigned int>(N) & 3u)) == 0;
@@ -1942,4 +1957,27 @@ extern "C" void ns_spmm_fused_mask(int M, int N, int K,
         hipLaunchKernelGGL(kernel_fused_mask_scalar, grid, block, 0, stream,
                            M, N, K, W, B, mask_words, C);
     }
+    return;
+}
+
+extern "C" void ns_spmm_fused_mask(int M, int N, int K,
+                                   const float* W, const float* B,
+                                   const unsigned int* mask_words,
+                                   float* C, hipStream_t stream) {
+    if (M <= 0 || N <= 0 || !C) return;
+    if (K == 0) { (void)hipMemsetAsync(C, 0, size_t(M) * size_t(N) * sizeof(float), stream); return; }
+    if (K < 0 || !W || !B || !mask_words) return;
+    constexpr size_t MAX_M_CHUNK = 1u << 24;
+    if (size_t(M) <= MAX_M_CHUNK) {
+        ns_spmm_fused_mask_chunk(M, N, K, W, B, mask_words, C, stream);
+        return;
+    }
+    for (size_t row_off = 0; row_off < size_t(M); ) {
+        const size_t rem = size_t(M) - row_off;
+        const int chunk_m = int(rem > MAX_M_CHUNK ? MAX_M_CHUNK : rem);
+        ns_spmm_fused_mask_chunk(chunk_m, N, K, W + row_off * size_t(K), B, mask_words,
+                                 C + row_off * size_t(N), stream);
+        row_off += size_t(chunk_m);
+    }
+    return;
 }

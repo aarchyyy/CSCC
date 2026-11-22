@@ -4,7 +4,7 @@
   "script_sha256": "59950c47c70a3147c1cf686ac24e382e01267967dbe7df236d26ad6076f95f21",
   "model_path": "/public/home/xdzs2026_b0113/models/Qwen2.5-1.5B-Instruct-989aa798",
   "sources": {
-    "candidate_support.py": "755b591368745bec193db85c4e854045d26d8e5c438a91480a8d6cd85c6198a7",
+    "candidate_support.py": "cae4262650d9200ca4243cd146e475d7eccbecd9d85bc16572294a4d7e3b7049",
     "kernels/build.sh": "8f3553b2ac2363dc1f866f990027f5b824e695d76e4ca0648e1c96e1cca1dcde",
     "kernels/build_mlp.sh": "5adaa6432cbe32e4f5aa6f2ec46b7eb5eef78d3c0551f807606d8a3da5f4a252",
     "kernels/rope_exact.hip": "e8f05cf6e673ba715bcb7576632b81978aa9b4b15c98c1813da66b14a981afc7",
@@ -19,8 +19,8 @@
     "rope_exact.so": "0411eb462e1128d33bae8150a95c3c25aaa8d3dab129884bfef81bf93d8d3c91",
     "smallwidth_config.json": "f3aa601abc37e95496b9316cfe0987b390677ffc4e583a090c83cb9f18a66b23",
     "smallwidth_qkv.hip": "f5b943eac5a0465c2db5eba6d099c633f0054bdde56ed4768a387faa70d44ded",
-    "smallwidth_qkv.py": "c280585d39b3d696a8223b0fd4a7862c160f9a05e9ef51b6ee51315038c39789",
-    "source-manifest.json": "90ef6b63573ae50a99eac0bb7fd1f6e96a5c716302a3c7abba3c9ca2b562f647",
+    "smallwidth_qkv.py": "7210378a5f1733f5d6cbb318f3d68f9da6ee189a89af265b2c1e82e60ebdd058",
+    "source-manifest.json": "e51304573eff80ea5f6e1047ce84d14a8239fce36450332cc14dbd7d97c20bfe",
     "submission.py": "6921871189594600b66753d8d6c0704c182ff5c50c9374b191254cb8ff305a00"
   },
   "model_weights_sha256": {
@@ -56,7 +56,7 @@
       "decode_token_equal": true,
       "finite_true": true,
       "output_token_sha256": "0b9b9732b01e8a0441f4be15440de52b8a3f7e47728851a517628e5189b19012",
-      "median_step_ms": 4.223346710205078
+      "median_step_ms": 4.266440635547042
     },
     {
       "sample_index": 1,
@@ -65,7 +65,7 @@
       "decode_token_equal": true,
       "finite_true": true,
       "output_token_sha256": "1611310c48dfc13f21d4e9b4ecdec50757dee5c61468d6abf70122c01debc109",
-      "median_step_ms": 4.212825791910291
+      "median_step_ms": 4.268781980499625
     },
     {
       "sample_index": 2,
@@ -74,7 +74,7 @@
       "decode_token_equal": true,
       "finite_true": true,
       "output_token_sha256": "d6e7e388458351e97bb8987d7798ab29d034d0a0fdfe24212cfafe0e07d57b18",
-      "median_step_ms": 4.202325828373432
+      "median_step_ms": 4.2602368630468845
     }
   ],
   "fault_injections": [
@@ -208,7 +208,7 @@
   "candidate_setup": {
     "mode": "rope",
     "native_sha256": "1c2f477a01ce27d13938925802edaf5364422f62cdbafec3e69481dca03c9f64",
-    "initialization_s": 6.813613132108003,
+    "initialization_s": 6.855182280763984,
     "rope_build": {
       "command": [
         "/opt/dtk/bin/hipcc",
@@ -244,7 +244,7 @@
         "--offload-arch=gfx936:sramecc+:xnack-",
         "/public/home/xdzs2026_b0113/20261122-p1-fix/candidate/submission/logits_reduce.hip",
         "-o",
-        "/tmp/qwen_logits_reduce_d1b6bafg/logits_reduce.so"
+        "/tmp/qwen_logits_reduce_bk9dv7sk/logits_reduce.so"
       ]
     },
     "small_qkv_build": {
@@ -264,7 +264,7 @@
         "--offload-arch=gfx936:sramecc+:xnack-",
         "/public/home/xdzs2026_b0113/20261122-p1-fix/candidate/submission/smallwidth_qkv.hip",
         "-o",
-        "/tmp/qwen_smallwidth_qkv_b4fzof0y/smallwidth_qkv.so"
+        "/tmp/qwen_smallwidth_qkv_dn3vcxdb/smallwidth_qkv.so"
       ]
     },
     "small_qkv_prefill_attn_dispatches": 0,
@@ -278,7 +278,7 @@
     "scope": "Generic setup before capture; finite checks run inside inference timing."
   },
   "sources_after": {
-    "candidate_support.py": "755b591368745bec193db85c4e854045d26d8e5c438a91480a8d6cd85c6198a7",
+    "candidate_support.py": "cae4262650d9200ca4243cd146e475d7eccbecd9d85bc16572294a4d7e3b7049",
     "kernels/build.sh": "8f3553b2ac2363dc1f866f990027f5b824e695d76e4ca0648e1c96e1cca1dcde",
     "kernels/build_mlp.sh": "5adaa6432cbe32e4f5aa6f2ec46b7eb5eef78d3c0551f807606d8a3da5f4a252",
     "kernels/rope_exact.hip": "e8f05cf6e673ba715bcb7576632b81978aa9b4b15c98c1813da66b14a981afc7",
@@ -293,8 +293,8 @@
     "rope_exact.so": "0411eb462e1128d33bae8150a95c3c25aaa8d3dab129884bfef81bf93d8d3c91",
     "smallwidth_config.json": "f3aa601abc37e95496b9316cfe0987b390677ffc4e583a090c83cb9f18a66b23",
     "smallwidth_qkv.hip": "f5b943eac5a0465c2db5eba6d099c633f0054bdde56ed4768a387faa70d44ded",
-    "smallwidth_qkv.py": "c280585d39b3d696a8223b0fd4a7862c160f9a05e9ef51b6ee51315038c39789",
-    "source-manifest.json": "90ef6b63573ae50a99eac0bb7fd1f6e96a5c716302a3c7abba3c9ca2b562f647",
+    "smallwidth_qkv.py": "7210378a5f1733f5d6cbb318f3d68f9da6ee189a89af265b2c1e82e60ebdd058",
+    "source-manifest.json": "e51304573eff80ea5f6e1047ce84d14a8239fce36450332cc14dbd7d97c20bfe",
     "submission.py": "6921871189594600b66753d8d6c0704c182ff5c50c9374b191254cb8ff305a00"
   }
 }

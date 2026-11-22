@@ -28,7 +28,7 @@ def sha(path):
 class SmallQKV:
     def __init__(self, here):
         for env_name in (
-            'SMALL_QKV', 'FAST_PREFILL_MLP', 'FAST_PREFILL_O',
+            'FUSED_QKV', 'SMALL_QKV', 'FAST_PREFILL_MLP', 'FAST_PREFILL_O',
             'FAST_DECODE_OPS', 'DECODE_B1_DPP', 'FUSED_POSTGSU_NORM', 'FAST_LM_HEAD',
         ):
             default_val = '0' if env_name in ('FAST_PREFILL_O', 'DECODE_B1_DPP') else '1'
@@ -49,15 +49,18 @@ class SmallQKV:
             os.environ.get(k, '1') == '0'
             for k in ('SMALL_QKV', 'FAST_PREFILL_MLP', 'FAST_DECODE_OPS', 'FAST_LM_HEAD')
         )
-        if not torch.version.hip or arch != self.config['arch'] or all_disabled:
+        fused_qkv_disabled = os.environ.get('FUSED_QKV', '1') == '0'
+        if not torch.version.hip or arch != self.config['arch'] or all_disabled or fused_qkv_disabled:
+            if all_disabled:
+                reason = 'disabled by environment flags'
+            elif fused_qkv_disabled:
+                reason = 'disabled because FUSED_QKV=0 (small-width QKV/decode kernels require packed QKV weights)'
+            else:
+                reason = f"architecture {arch!r} differs from validated {self.config['arch']!r}; using portable HIP/PyTorch path"
             self.build = dict(
                 arch=arch,
                 enabled=False,
-                reason=(
-                    'disabled by environment flags'
-                    if all_disabled
-                    else f"architecture {arch!r} differs from validated {self.config['arch']!r}; using portable HIP/PyTorch path"
-                ),
+                reason=reason,
             )
             print('SMALL_QKV_BUILD ' + json.dumps(self.build), flush=True)
             return
@@ -171,13 +174,35 @@ class SmallQKV:
     # Short Prefill Attention (Batch = 1, M = 2..64, initial past_len=0)
     # ------------------------------------------------------------------
     def supported(self, module, x, past, output_attentions, positions):
-        if not self.enabled or os.environ.get('SMALL_QKV', '1') == '0':
+        if not self.enabled or os.environ.get('SMALL_QKV', '1') == '0' or os.environ.get('FUSED_QKV', '1') != '1':
             return False
-        if x.ndim != 3 or x.shape[0] != 1 or not 2 <= x.shape[1] <= 64:
+        if (x.ndim != 3 or x.shape[0] != 1 or not 2 <= x.shape[1] <= 64 or x.shape[2] != 1536
+                or not torch.version.hip or x.dtype != torch.float16 or x.device.type != 'cuda'
+                or x.requires_grad or not x.is_contiguous() or x.data_ptr() % 8 != 0):
             return False
         if output_attentions or positions is None:
             return False
-        return past is None or past.get_seq_length(module.layer_idx) == 0
+        if not (past is None or past.get_seq_length(module.layer_idx) == 0):
+            return False
+        w = getattr(module, '_packed_qkv_weight', None)
+        b = getattr(module, '_packed_qkv_bias', None)
+        wo = getattr(module.o_proj, 'weight', None)
+        cos, sin = positions
+        if (not isinstance(w, torch.Tensor) or w.dtype != x.dtype or w.device != x.device
+                or tuple(w.shape) != (2048, 1536) or not w.is_contiguous() or w.data_ptr() % 8 != 0
+                or not isinstance(wo, torch.Tensor) or wo.dtype != x.dtype or wo.device != x.device
+                or tuple(wo.shape) != (1536, 1536) or not wo.is_contiguous() or wo.data_ptr() % 8 != 0
+                or getattr(module.o_proj, 'bias', None) is not None
+                or module.num_heads != 12 or module.num_key_value_heads != 2):
+            return False
+        if b is not None and (not isinstance(b, torch.Tensor) or b.dtype != x.dtype or b.device != x.device
+                              or tuple(b.shape) != (2048,) or not b.is_contiguous()):
+            return False
+        return all(
+            isinstance(t, torch.Tensor) and t.dtype == x.dtype and t.device == x.device
+            and tuple(t.shape) == (1, x.shape[1], 128) and t.is_contiguous()
+            for t in (cos, sin)
+        )
 
     def forward(self, module, x, attention_mask, past, cache_position, positions):
         m = x.shape[1]
@@ -318,7 +343,7 @@ class SmallQKV:
     # Position-Independent Single & Batched Decode Attention (B = 1..16)
     # ------------------------------------------------------------------
     def decode_attn_supported(self, module, x, attention_mask, past, output_attentions, cache_position, positions):
-        if not self.enabled or os.environ.get('FAST_DECODE_OPS', '1') == '0':
+        if not self.enabled or os.environ.get('FAST_DECODE_OPS', '1') == '0' or os.environ.get('FUSED_QKV', '1') != '1':
             return False
         if (past is None or not getattr(past, '_is_slot_cache2', False)
                 or past.max_cache_len > 1024 or attention_mask is not None
