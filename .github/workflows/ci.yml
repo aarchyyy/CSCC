@@ -1,0 +1,25 @@
+name: Offline Evidence & Contract Verification
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.10
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+
+      - name: Run P1 & P2 compliance, integrity, and security tests
+        run: python3 -m unittest discover -s tests -v
+
+      - name: Recompute P2 6x200 benchmark summary from 299 raw DCU logs
+        run: bash problems/p2-dynamic-spmm/evidence/benchmark_6x200/run_6x200_repro.sh --recompute-only

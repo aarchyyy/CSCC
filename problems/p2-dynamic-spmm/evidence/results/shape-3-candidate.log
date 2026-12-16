@@ -1,0 +1,130 @@
+PASS checker_selftest: correct/global-tolerance accepted; wrong/NaN/Inf/unwritten/both-guards rejected
+PASS case=shape_M32_N128_P2 M=32 K=127 N=128 nnz=3148 max_error=0 tolerance=0.00189492187
+TIMING_STATIC case=shape_M32_N128_P2 M=32 K=127 N=128 nnz=3148 iters=50 event_us=15.100320578 batch_call_wait_wall_us=15.912240000 serial_call_wait_wall_us=28.591260000
+PASS case=shape_M32_N128_P3 M=32 K=127 N=128 nnz=16705 max_error=0 tolerance=0.00644921875
+TIMING_STATIC case=shape_M32_N128_P3 M=32 K=127 N=128 nnz=16705 iters=50 event_us=370.068969727 batch_call_wait_wall_us=370.824820000 serial_call_wait_wall_us=477.804300000
+PASS case=shape_M32_N256_P2 M=32 K=127 N=256 nnz=3536 max_error=0 tolerance=0.00190214844
+TIMING_STATIC case=shape_M32_N256_P2 M=32 K=127 N=256 nnz=3536 iters=50 event_us=17.350139618 batch_call_wait_wall_us=17.987080000 serial_call_wait_wall_us=30.605880000
+PASS case=shape_M32_N256_P3 M=32 K=127 N=256 nnz=16728 max_error=0 tolerance=0.00786972656
+TIMING_STATIC case=shape_M32_N256_P3 M=32 K=127 N=256 nnz=16728 iters=50 event_us=372.503890991 batch_call_wait_wall_us=373.175260000 serial_call_wait_wall_us=476.559880000
+PASS case=shape_M32_N320_P2 M=32 K=127 N=320 nnz=3329 max_error=0 tolerance=0.00179785156
+TIMING_STATIC case=shape_M32_N320_P2 M=32 K=127 N=320 nnz=3329 iters=50 event_us=15.942200422 batch_call_wait_wall_us=16.568060000 serial_call_wait_wall_us=29.205660000
+PASS case=shape_M32_N320_P3 M=32 K=127 N=320 nnz=16680 max_error=0 tolerance=0.00717988281
+TIMING_STATIC case=shape_M32_N320_P3 M=32 K=127 N=320 nnz=16680 iters=50 event_us=348.677825928 batch_call_wait_wall_us=349.312880000 serial_call_wait_wall_us=444.059580000
+PASS case=shape_M32_N384_P2 M=32 K=127 N=384 nnz=4082 max_error=0 tolerance=0.00193203125
+TIMING_STATIC case=shape_M32_N384_P2 M=32 K=127 N=384 nnz=4082 iters=50 event_us=15.929440260 batch_call_wait_wall_us=16.550460000 serial_call_wait_wall_us=29.620660000
+PASS case=shape_M32_N384_P3 M=32 K=127 N=384 nnz=16703 max_error=0 tolerance=0.00823984375
+TIMING_STATIC case=shape_M32_N384_P3 M=32 K=127 N=384 nnz=16703 iters=50 event_us=371.590576172 batch_call_wait_wall_us=372.259640000 serial_call_wait_wall_us=471.730420000
+PASS case=shape_M64_N128_P2 M=64 K=127 N=128 nnz=6804 max_error=0 tolerance=0.00200019531
+TIMING_STATIC case=shape_M64_N128_P2 M=64 K=127 N=128 nnz=6804 iters=50 event_us=16.927880049 batch_call_wait_wall_us=17.548280000 serial_call_wait_wall_us=30.341480000
+PASS case=shape_M64_N128_P3 M=64 K=127 N=128 nnz=16968 max_error=0 tolerance=0.00877597656
+TIMING_STATIC case=shape_M64_N128_P3 M=64 K=127 N=128 nnz=16968 iters=50 event_us=370.976791382 batch_call_wait_wall_us=371.859840000 serial_call_wait_wall_us=475.722280000
+PASS case=shape_M64_N256_P2 M=64 K=127 N=256 nnz=7735 max_error=0 tolerance=0.00205644531
+TIMING_STATIC case=shape_M64_N256_P2 M=64 K=127 N=256 nnz=7735 iters=50 event_us=16.185499430 batch_call_wait_wall_us=16.799880000 serial_call_wait_wall_us=29.616060000
+PASS case=shape_M64_N256_P3 M=64 K=127 N=256 nnz=16994 max_error=0 tolerance=0.00781484375
+TIMING_STATIC case=shape_M64_N256_P3 M=64 K=127 N=256 nnz=16994 iters=50 event_us=373.069534302 batch_call_wait_wall_us=373.765480000 serial_call_wait_wall_us=477.636520000
+PASS case=shape_M64_N320_P2 M=64 K=127 N=320 nnz=6620 max_error=0 tolerance=0.00195292969
+TIMING_STATIC case=shape_M64_N320_P2 M=64 K=127 N=320 nnz=6620 iters=50 event_us=16.374280453 batch_call_wait_wall_us=16.997660000 serial_call_wait_wall_us=29.372260000
+PASS case=shape_M64_N320_P3 M=64 K=127 N=320 nnz=16988 max_error=0 tolerance=0.00930839844
+TIMING_STATIC case=shape_M64_N320_P3 M=64 K=127 N=320 nnz=16988 iters=50 event_us=373.754806519 batch_call_wait_wall_us=374.424680000 serial_call_wait_wall_us=445.701200000
+PASS case=shape_M64_N384_P2 M=64 K=127 N=384 nnz=6727 max_error=0 tolerance=0.00212910156
+TIMING_STATIC case=shape_M64_N384_P2 M=64 K=127 N=384 nnz=6727 iters=50 event_us=15.839920044 batch_call_wait_wall_us=16.473660000 serial_call_wait_wall_us=29.018660000
+PASS case=shape_M64_N384_P3 M=64 K=127 N=384 nnz=17044 max_error=0 tolerance=0.0104
+TIMING_STATIC case=shape_M64_N384_P3 M=64 K=127 N=384 nnz=17044 iters=50 event_us=372.424011230 batch_call_wait_wall_us=373.162060000 serial_call_wait_wall_us=475.230060000
+PASS case=shape_M128_N128_P2 M=128 K=127 N=128 nnz=13141 max_error=0 tolerance=0.002171875
+TIMING_STATIC case=shape_M128_N128_P2 M=128 K=127 N=128 nnz=13141 iters=50 event_us=16.659140587 batch_call_wait_wall_us=17.282080000 serial_call_wait_wall_us=30.079080000
+PASS case=shape_M128_N128_P3 M=128 K=127 N=128 nnz=17638 max_error=0 tolerance=0.0052203125
+TIMING_STATIC case=shape_M128_N128_P3 M=128 K=127 N=128 nnz=17638 iters=50 event_us=371.403770447 batch_call_wait_wall_us=372.083040000 serial_call_wait_wall_us=474.621060000
+PASS case=shape_M128_N256_P2 M=128 K=127 N=256 nnz=14051 max_error=0 tolerance=0.00203730469
+TIMING_STATIC case=shape_M128_N256_P2 M=128 K=127 N=256 nnz=14051 iters=50 event_us=16.467159986 batch_call_wait_wall_us=17.089060000 serial_call_wait_wall_us=30.320480000
+PASS case=shape_M128_N256_P3 M=128 K=127 N=256 nnz=17668 max_error=0 tolerance=0.00913632812
+TIMING_STATIC case=shape_M128_N256_P3 M=128 K=127 N=256 nnz=17668 iters=50 event_us=373.112564087 batch_call_wait_wall_us=373.808480000 serial_call_wait_wall_us=477.098500000
+PASS case=shape_M128_N320_P2 M=128 K=127 N=320 nnz=14500 max_error=0 tolerance=0.002171875
+TIMING_STATIC case=shape_M128_N320_P2 M=128 K=127 N=320 nnz=14500 iters=50 event_us=16.412719488 batch_call_wait_wall_us=19.318700000 serial_call_wait_wall_us=29.616260000
+PASS case=shape_M128_N320_P3 M=128 K=127 N=320 nnz=17643 max_error=0 tolerance=0.00724667969
+TIMING_STATIC case=shape_M128_N320_P3 M=128 K=127 N=320 nnz=17643 iters=50 event_us=372.648391724 batch_call_wait_wall_us=373.329480000 serial_call_wait_wall_us=444.749380000
+PASS case=shape_M128_N384_P2 M=128 K=127 N=384 nnz=14199 max_error=0 tolerance=0.00209023438
+TIMING_STATIC case=shape_M128_N384_P2 M=128 K=127 N=384 nnz=14199 iters=50 event_us=17.750339508 batch_call_wait_wall_us=18.367500000 serial_call_wait_wall_us=31.324500000
+PASS case=shape_M128_N384_P3 M=128 K=127 N=384 nnz=17587 max_error=0 tolerance=0.0118822266
+TIMING_STATIC case=shape_M128_N384_P3 M=128 K=127 N=384 nnz=17587 iters=50 event_us=374.072494507 batch_call_wait_wall_us=374.738880000 serial_call_wait_wall_us=473.306240000
+PASS case=shape_M256_N128_P2 M=256 K=127 N=128 nnz=28074 max_error=0 tolerance=0.0021
+TIMING_STATIC case=shape_M256_N128_P2 M=256 K=127 N=128 nnz=28074 iters=50 event_us=16.396759748 batch_call_wait_wall_us=17.127280000 serial_call_wait_wall_us=30.009060000
+PASS case=shape_M256_N128_P3 M=256 K=127 N=128 nnz=18985 max_error=0 tolerance=0.00831542969
+TIMING_STATIC case=shape_M256_N128_P3 M=256 K=127 N=128 nnz=18985 iters=50 event_us=371.199989319 batch_call_wait_wall_us=371.895040000 serial_call_wait_wall_us=474.885460000
+PASS case=shape_M256_N256_P2 M=256 K=127 N=256 nnz=28960 max_error=0 tolerance=0.00208203125
+TIMING_STATIC case=shape_M256_N256_P2 M=256 K=127 N=256 nnz=28960 iters=50 event_us=16.992000341 batch_call_wait_wall_us=17.634460000 serial_call_wait_wall_us=30.987680000
+PASS case=shape_M256_N256_P3 M=256 K=127 N=256 nnz=19259 max_error=0 tolerance=0.00647089844
+TIMING_STATIC case=shape_M256_N256_P3 M=256 K=127 N=256 nnz=19259 iters=50 event_us=373.273582458 batch_call_wait_wall_us=373.942680000 serial_call_wait_wall_us=477.591700000
+PASS case=shape_M256_N320_P2 M=256 K=127 N=320 nnz=28121 max_error=0 tolerance=0.002175
+TIMING_STATIC case=shape_M256_N320_P2 M=256 K=127 N=320 nnz=28121 iters=50 event_us=21.625521183 batch_call_wait_wall_us=22.262560000 serial_call_wait_wall_us=33.630740000
+PASS case=shape_M256_N320_P3 M=256 K=127 N=320 nnz=18977 max_error=0 tolerance=0.00670332031
+TIMING_STATIC case=shape_M256_N320_P3 M=256 K=127 N=320 nnz=18977 iters=50 event_us=373.391113281 batch_call_wait_wall_us=374.108680000 serial_call_wait_wall_us=444.651200000
+PASS case=shape_M256_N384_P2 M=256 K=127 N=384 nnz=28785 max_error=0 tolerance=0.0020703125
+TIMING_STATIC case=shape_M256_N384_P2 M=256 K=127 N=384 nnz=28785 iters=50 event_us=21.599919796 batch_call_wait_wall_us=22.226940000 serial_call_wait_wall_us=33.149520000
+PASS case=shape_M256_N384_P3 M=256 K=127 N=384 nnz=18866 max_error=0 tolerance=0.00707304687
+TIMING_STATIC case=shape_M256_N384_P3 M=256 K=127 N=384 nnz=18866 iters=50 event_us=374.415168762 batch_call_wait_wall_us=375.088280000 serial_call_wait_wall_us=472.341220000
+PASS case=shape_M511_N128_P2 M=511 K=127 N=128 nnz=56239 max_error=0 tolerance=0.00208242188
+TIMING_STATIC case=shape_M511_N128_P2 M=511 K=127 N=128 nnz=56239 iters=50 event_us=19.615919590 batch_call_wait_wall_us=20.317920000 serial_call_wait_wall_us=32.534900000
+PASS case=shape_M511_N128_P3 M=511 K=127 N=128 nnz=21634 max_error=0 tolerance=0.00833066406
+TIMING_STATIC case=shape_M511_N128_P3 M=511 K=127 N=128 nnz=21634 iters=50 event_us=370.652008057 batch_call_wait_wall_us=371.275620000 serial_call_wait_wall_us=476.866480000
+PASS case=shape_M511_N256_P2 M=511 K=127 N=256 nnz=53280 max_error=0 tolerance=0.00213476562
+TIMING_STATIC case=shape_M511_N256_P2 M=511 K=127 N=256 nnz=53280 iters=50 event_us=20.239939690 batch_call_wait_wall_us=20.858720000 serial_call_wait_wall_us=32.897320000
+PASS case=shape_M511_N256_P3 M=511 K=127 N=256 nnz=21692 max_error=0 tolerance=0.0076390625
+TIMING_STATIC case=shape_M511_N256_P3 M=511 K=127 N=256 nnz=21692 iters=50 event_us=373.314476013 batch_call_wait_wall_us=373.993480000 serial_call_wait_wall_us=478.138120000
+PASS case=shape_M511_N320_P2 M=511 K=127 N=320 nnz=58607 max_error=0 tolerance=0.002278125
+TIMING_STATIC case=shape_M511_N320_P2 M=511 K=127 N=320 nnz=58607 iters=50 event_us=36.095900536 batch_call_wait_wall_us=36.738180000 serial_call_wait_wall_us=47.832540000
+PASS case=shape_M511_N320_P3 M=511 K=127 N=320 nnz=21280 max_error=0 tolerance=0.00666171875
+TIMING_STATIC case=shape_M511_N320_P3 M=511 K=127 N=320 nnz=21280 iters=50 event_us=374.053688049 batch_call_wait_wall_us=374.762080000 serial_call_wait_wall_us=446.324200000
+PASS case=shape_M511_N384_P2 M=511 K=127 N=384 nnz=53939 max_error=0 tolerance=0.002121875
+TIMING_STATIC case=shape_M511_N384_P2 M=511 K=127 N=384 nnz=53939 iters=50 event_us=29.497520924 batch_call_wait_wall_us=30.146260000 serial_call_wait_wall_us=41.223240000
+PASS case=shape_M511_N384_P3 M=511 K=127 N=384 nnz=21496 max_error=0 tolerance=0.00754335938
+TIMING_STATIC case=shape_M511_N384_P3 M=511 K=127 N=384 nnz=21496 iters=50 event_us=374.456977844 batch_call_wait_wall_us=375.152100000 serial_call_wait_wall_us=475.312480000
+PASS case=shape_M512_N128_P2 M=512 K=127 N=128 nnz=56171 max_error=0 tolerance=0.0020734375
+TIMING_STATIC case=shape_M512_N128_P2 M=512 K=127 N=128 nnz=56171 iters=50 event_us=22.822339535 batch_call_wait_wall_us=23.466380000 serial_call_wait_wall_us=34.860940000
+PASS case=shape_M512_N128_P3 M=512 K=127 N=128 nnz=21431 max_error=0 tolerance=0.00652753906
+TIMING_STATIC case=shape_M512_N128_P3 M=512 K=127 N=128 nnz=21431 iters=50 event_us=371.359367371 batch_call_wait_wall_us=372.137240000 serial_call_wait_wall_us=475.912080000
+PASS case=shape_M512_N256_P2 M=512 K=127 N=256 nnz=51351 max_error=0 tolerance=0.00225664063
+TIMING_STATIC case=shape_M512_N256_P2 M=512 K=127 N=256 nnz=51351 iters=50 event_us=19.817539454 batch_call_wait_wall_us=20.512920000 serial_call_wait_wall_us=33.263720000
+PASS case=shape_M512_N256_P3 M=512 K=127 N=256 nnz=21467 max_error=0 tolerance=0.0073984375
+TIMING_STATIC case=shape_M512_N256_P3 M=512 K=127 N=256 nnz=21467 iters=50 event_us=373.989830017 batch_call_wait_wall_us=374.653080000 serial_call_wait_wall_us=478.677520000
+PASS case=shape_M512_N320_P2 M=512 K=127 N=320 nnz=57529 max_error=0 tolerance=0.0022390625
+TIMING_STATIC case=shape_M512_N320_P2 M=512 K=127 N=320 nnz=57529 iters=50 event_us=28.966341019 batch_call_wait_wall_us=29.591860000 serial_call_wait_wall_us=40.771040000
+PASS case=shape_M512_N320_P3 M=512 K=127 N=320 nnz=21644 max_error=0 tolerance=0.00889921875
+TIMING_STATIC case=shape_M512_N320_P3 M=512 K=127 N=320 nnz=21644 iters=50 event_us=373.276329041 batch_call_wait_wall_us=373.985280000 serial_call_wait_wall_us=446.965820000
+PASS case=shape_M512_N384_P2 M=512 K=127 N=384 nnz=53315 max_error=0 tolerance=0.00216738281
+TIMING_STATIC case=shape_M512_N384_P2 M=512 K=127 N=384 nnz=53315 iters=50 event_us=27.871921062 batch_call_wait_wall_us=28.531240000 serial_call_wait_wall_us=40.070200000
+PASS case=shape_M512_N384_P3 M=512 K=127 N=384 nnz=21280 max_error=0 tolerance=0.00710390625
+TIMING_STATIC case=shape_M512_N384_P3 M=512 K=127 N=384 nnz=21280 iters=50 event_us=373.417053223 batch_call_wait_wall_us=374.162280000 serial_call_wait_wall_us=477.481900000
+PASS case=shape_M513_N128_P2 M=513 K=127 N=128 nnz=54546 max_error=0 tolerance=0.00211328125
+TIMING_STATIC case=shape_M513_N128_P2 M=513 K=127 N=128 nnz=54546 iters=50 event_us=21.715140343 batch_call_wait_wall_us=22.359360000 serial_call_wait_wall_us=33.814940000
+PASS case=shape_M513_N128_P3 M=513 K=127 N=128 nnz=21364 max_error=0 tolerance=0.00929101562
+TIMING_STATIC case=shape_M513_N128_P3 M=513 K=127 N=128 nnz=21364 iters=50 event_us=370.473022461 batch_call_wait_wall_us=371.192220000 serial_call_wait_wall_us=473.676440000
+PASS case=shape_M513_N256_P2 M=513 K=127 N=256 nnz=56769 max_error=0 tolerance=0.00213007813
+TIMING_STATIC case=shape_M513_N256_P2 M=513 K=127 N=256 nnz=56769 iters=50 event_us=19.510339499 batch_call_wait_wall_us=20.152300000 serial_call_wait_wall_us=32.534520000
+PASS case=shape_M513_N256_P3 M=513 K=127 N=256 nnz=21766 max_error=0 tolerance=0.00714570313
+TIMING_STATIC case=shape_M513_N256_P3 M=513 K=127 N=256 nnz=21766 iters=50 event_us=372.713050842 batch_call_wait_wall_us=373.467280000 serial_call_wait_wall_us=480.816140000
+PASS case=shape_M513_N320_P2 M=513 K=127 N=320 nnz=57630 max_error=0 tolerance=0.0021484375
+TIMING_STATIC case=shape_M513_N320_P2 M=513 K=127 N=320 nnz=57630 iters=50 event_us=64.431881905 batch_call_wait_wall_us=65.053020000 serial_call_wait_wall_us=76.718400000
+PASS case=shape_M513_N320_P3 M=513 K=127 N=320 nnz=21201 max_error=0 tolerance=0.00856660156
+TIMING_STATIC case=shape_M513_N320_P3 M=513 K=127 N=320 nnz=21201 iters=50 event_us=1270.841598511 batch_call_wait_wall_us=1271.534160000 serial_call_wait_wall_us=1358.666960000
+PASS case=shape_M513_N384_P2 M=513 K=127 N=384 nnz=55895 max_error=0 tolerance=0.0023015625
+TIMING_STATIC case=shape_M513_N384_P2 M=513 K=127 N=384 nnz=55895 iters=50 event_us=31.228740215 batch_call_wait_wall_us=32.109100000 serial_call_wait_wall_us=43.423080000
+PASS case=shape_M513_N384_P3 M=513 K=127 N=384 nnz=21559 max_error=0 tolerance=0.01029375
+TIMING_STATIC case=shape_M513_N384_P3 M=513 K=127 N=384 nnz=21559 iters=50 event_us=374.175567627 batch_call_wait_wall_us=374.973080000 serial_call_wait_wall_us=473.304640000
+PASS case=shape_M1024_N128_P2 M=1024 K=127 N=128 nnz=110236 max_error=0 tolerance=0.00214433594
+TIMING_STATIC case=shape_M1024_N128_P2 M=1024 K=127 N=128 nnz=110236 iters=50 event_us=31.852738857 batch_call_wait_wall_us=32.495320000 serial_call_wait_wall_us=43.978480000
+PASS case=shape_M1024_N128_P3 M=1024 K=127 N=128 nnz=26567 max_error=0 tolerance=0.00912011719
+TIMING_STATIC case=shape_M1024_N128_P3 M=1024 K=127 N=128 nnz=26567 iters=50 event_us=291.836433411 batch_call_wait_wall_us=292.544380000 serial_call_wait_wall_us=393.911000000
+PASS case=shape_M1024_N256_P2 M=1024 K=127 N=256 nnz=109381 max_error=0 tolerance=0.00210683594
+TIMING_STATIC case=shape_M1024_N256_P2 M=1024 K=127 N=256 nnz=109381 iters=50 event_us=35.260720253 batch_call_wait_wall_us=35.925580000 serial_call_wait_wall_us=48.208160000
+PASS case=shape_M1024_N256_P3 M=1024 K=127 N=256 nnz=26527 max_error=0 tolerance=0.00813496094
+TIMING_STATIC case=shape_M1024_N256_P3 M=1024 K=127 N=256 nnz=26527 iters=50 event_us=294.822063446 batch_call_wait_wall_us=295.701060000 serial_call_wait_wall_us=401.566720000
+PASS case=shape_M1024_N320_P2 M=1024 K=127 N=320 nnz=111042 max_error=0 tolerance=0.00212421875
+TIMING_STATIC case=shape_M1024_N320_P2 M=1024 K=127 N=320 nnz=111042 iters=50 event_us=81.830282211 batch_call_wait_wall_us=82.501280000 serial_call_wait_wall_us=93.547280000
+PASS case=shape_M1024_N320_P3 M=1024 K=127 N=320 nnz=26610 max_error=0 tolerance=0.00752539063
+TIMING_STATIC case=shape_M1024_N320_P3 M=1024 K=127 N=320 nnz=26610 iters=50 event_us=1263.900833130 batch_call_wait_wall_us=1264.914280000 serial_call_wait_wall_us=1360.076780000
+PASS case=shape_M1024_N384_P2 M=1024 K=127 N=384 nnz=111659 max_error=0 tolerance=0.00236386719
+TIMING_STATIC case=shape_M1024_N384_P2 M=1024 K=127 N=384 nnz=111659 iters=50 event_us=46.403121948 batch_call_wait_wall_us=47.117740000 serial_call_wait_wall_us=58.599320000
+PASS case=shape_M1024_N384_P3 M=1024 K=127 N=384 nnz=26868 max_error=0 tolerance=0.00825273438
+TIMING_STATIC case=shape_M1024_N384_P3 M=1024 K=127 N=384 nnz=26868 iters=50 event_us=373.004417419 batch_call_wait_wall_us=373.710880000 serial_call_wait_wall_us=472.024420000
+SHAPE_PROBE_PASS cases=64

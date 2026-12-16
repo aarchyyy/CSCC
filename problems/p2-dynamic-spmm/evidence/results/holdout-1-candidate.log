@@ -1,0 +1,26 @@
+PASS checker_selftest: correct/global-tolerance accepted; wrong/NaN/Inf/unwritten/both-guards rejected
+PASS case=holdout_N128_P2 M=65 K=127 N=128 nnz=6477 max_error=0 tolerance=0.00189492187
+TIMING_STATIC case=holdout_N128_P2 M=65 K=127 N=128 nnz=6477 iters=200 event_us=16.164029837 batch_call_wait_wall_us=16.357455000 serial_call_wait_wall_us=29.504315000
+PASS case=holdout_N128_P3 M=65 K=127 N=128 nnz=17097 max_error=0 tolerance=0.00846015625
+TIMING_STATIC case=holdout_N128_P3 M=65 K=127 N=128 nnz=17097 iters=200 event_us=368.629684448 batch_call_wait_wall_us=368.832495000 serial_call_wait_wall_us=475.574520000
+PASS case=holdout_N256_P2 M=65 K=127 N=256 nnz=7763 max_error=0 tolerance=0.001959375
+TIMING_STATIC case=holdout_N256_P2 M=65 K=127 N=256 nnz=7763 iters=200 event_us=16.748780012 batch_call_wait_wall_us=16.921515000 serial_call_wait_wall_us=30.282475000
+PASS case=holdout_N256_P3 M=65 K=127 N=256 nnz=17081 max_error=0 tolerance=0.00733105469
+TIMING_STATIC case=holdout_N256_P3 M=65 K=127 N=256 nnz=17081 iters=200 event_us=370.568847656 batch_call_wait_wall_us=370.776225000 serial_call_wait_wall_us=476.422190000
+PASS case=holdout_N384_P2 M=65 K=127 N=384 nnz=7342 max_error=0 tolerance=0.00203144531
+TIMING_STATIC case=holdout_N384_P2 M=65 K=127 N=384 nnz=7342 iters=200 event_us=16.879980564 batch_call_wait_wall_us=17.074470000 serial_call_wait_wall_us=30.204870000
+PASS case=holdout_N384_P3 M=65 K=127 N=384 nnz=17107 max_error=0 tolerance=0.00888046875
+TIMING_STATIC case=holdout_N384_P3 M=65 K=127 N=384 nnz=17107 iters=200 event_us=370.761337280 batch_call_wait_wall_us=370.958080000 serial_call_wait_wall_us=474.906315000
+PASS case=holdout_N512_P2 M=65 K=127 N=512 nnz=7199 max_error=0 tolerance=0.00211347656
+TIMING_STATIC case=holdout_N512_P2 M=65 K=127 N=512 nnz=7199 iters=200 event_us=35.469584465 batch_call_wait_wall_us=35.688515000 serial_call_wait_wall_us=50.343240000
+PASS case=holdout_N512_P3 M=65 K=127 N=512 nnz=17012 max_error=0 tolerance=0.00842714844
+TIMING_STATIC case=holdout_N512_P3 M=65 K=127 N=512 nnz=17012 iters=200 event_us=585.164642334 batch_call_wait_wall_us=585.381895000 serial_call_wait_wall_us=642.842155000
+PASS case=tail_N3 M=9 K=17 N=3 nnz=70 max_error=0 tolerance=0.00117675781
+TIMING_STATIC case=tail_N3 M=9 K=17 N=3 nnz=70 iters=200 event_us=5.670390129 batch_call_wait_wall_us=5.838740000 serial_call_wait_wall_us=17.165470000
+PASS case=tail_N127 M=9 K=17 N=127 nnz=129 max_error=0 tolerance=0.00133300781
+TIMING_STATIC case=tail_N127 M=9 K=17 N=127 nnz=129 iters=200 event_us=9.367194772 batch_call_wait_wall_us=9.545950000 serial_call_wait_wall_us=21.280285000
+PASS case=tail_N260 M=9 K=17 N=260 nnz=145 max_error=0 tolerance=0.00129941406
+TIMING_STATIC case=tail_N260 M=9 K=17 N=260 nnz=145 iters=200 event_us=8.574395180 batch_call_wait_wall_us=8.762435000 serial_call_wait_wall_us=20.366270000
+PASS case=tail_N516 M=9 K=17 N=516 nnz=130 max_error=0 tolerance=0.0013359375
+TIMING_STATIC case=tail_N516 M=9 K=17 N=516 nnz=130 iters=200 event_us=6.524795294 batch_call_wait_wall_us=6.705005000 serial_call_wait_wall_us=17.869335000
+HOLDOUT_PASS cases=12

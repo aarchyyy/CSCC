@@ -1,0 +1,66 @@
+﻿# 分区1: 多阶段端到端性能演进对照 (BW gfx936)
+版本/口径,TTFT(ms),Prefill(tok/s),TPOT(ms),Decode批吞吐(tok/s),C峰值显存(MiB),证据来源与口径说明
+"官方BaselineRunner(历史3轮中位, C=0.95)",32.8583,319.55,31.4165,31.92,5565.29,"官方发布包历史存档 第一题_4/code/results_baseline_formal.json (SHA256 e17ccbcbc590567f..., 非学生提交包内文件)"
+13deb1b对照(同模型配对4轮中位),10.8377,968.85,7.4464,241.61,-,evidence/paired_ultimate.json (同模型8轮ABBA/BAAB)
+"70b0e6e(v3, 独立3轮练习中位)",7.3333,1431.82,4.5760,1151.67,5905.39,evidence/history_refs/70b0e6e_v3_ultimate_full3.json
+"da1a345(v4.1, 独立3轮练习中位)",5.6565,1856.28,4.4863,1883.18,5916.64,evidence/history_refs/da1a345_v41_ultimate_full3.json
+v4.2终版(同模型配对4轮中位),5.7867,1814.52,4.6117,1843.89,-,evidence/paired_ultimate.json (内部kind含v4_1标识但代码哈希绑定11430e4; BatchWall=1.3884s)
+v4.2终版(独立3轮练习中位),5.6389,1862.06,4.4487,1903.92,5916.64,"evidence/ultimate_full3.json (practice_policy=0.98, 与v4.1处于同量级)"
+v4.2终版(run.sh重编译3轮中位),5.6356,1863.16,4.4482,1902.68,5916.64,evidence/smoke_verification.json (exit=0)
+
+# 分区2: v4.2 独立三轮练习自测逐轮明细 (evidence/ultimate_full3.json)
+轮次,TTFT(ms),Prefill(tok/s),TPOT(ms),Decode批吞吐(tok/s),C峰值显存(MiB),A_single_exact,A_batch_exact,C_min_pos_rate,KV_OOM
+Run 1,5.6319,1864.37,4.4487,1907.40,5917.14,1.0000 (10/10),1.0000 (10/10),1.0000,False
+Run 2,5.6389,1862.06,4.4528,1900.47,5916.64,1.0000 (10/10),1.0000 (10/10),1.0000,False
+Run 3,5.6417,1861.13,4.4477,1903.92,5916.39,1.0000 (10/10),1.0000 (10/10),1.0000,False
+
+# 分区3: 同模型 8 轮 ABBA BAAB 配对对照相对变化 (evidence/paired_ultimate.json)
+指标,13deb1b对照中位,v4.2候选中位,相对变化/倍率,序列对齐一致性说明
+TTFT (ms),10.8377,5.7867,-46.61%,"vs 未打补丁HF M=1 B集(无硬阈值): 8/10 exact, mean=88.91%, min=21.09%"
+Prefill (tok/s),968.85,1814.52,+87.29% (1.873x),候选单条==批量: 10/10
+TPOT (ms),7.4464,4.6117,-38.07%,4轮确定性: 4/4
+Decode批吞吐 (tok/s),241.61,1843.89,7.632x (+663.17%),"对照组13deb1b vs HF M=1: 7/10 exact, mean=80.16%, min=21.09%"
+批墙钟时间 (s),10.5956,1.3884,7.632x,-
+
+# 分区4: Eager 3步算子剖析 (torch.profiler) 与固定 pos=128 独立图对照 (evidence/phase6_profile_v4.json)
+算子模块,decode_b1_eager(us/step),decode_b10_eager(us/step),权重字节数与等效带宽口径说明（等效BW=权重字节/profiled耗时）
+MLP Gate+Up+SiLU (28层),1509.0,1603.1,"1,541,406,720 B (B=1 等效BW 1021.5 GB/s)"
+MLP Down_proj Split8 (28层),901.7,1157.7,"770,703,360 B (B=1 等效BW 854.8 GB/s)"
+融合 QKV+RoPE+2H SlotKV (28层),474.6,561.3,"176,160,768 B权重 (+114,688 B偏置)"
+词表投影 lm_head (1次),404.1,420.0,"466,747,392 B (B=1 等效BW 1155.2 GB/s; 简化Roofline不单独证明v_mmac指令级HBM受限)"
+GQA2 解码注意力 SDPA (28层),399.9,512.1,2-Head 14 MiB/槽 (较旧版自研12头静态图池 key_cache12 缩减 6.00x)
+融合 PostGSU+Add+RMSNorm (56次),305.1,305.4,"175,104 B参数 (57处RMSNorm总计); 56处二合一融合(GSU归约+残差+Norm)"
+注意力 O_proj Split4 (28层),247.4,254.5,"132,120,576 B (192-WG Split-4)"
+Eager 3步全部GPU内核加和(total_gpu_kernel_time_ms),4263.5,4840.9,torch.profiler Eager 3步均值口径
+独立固定pos=128模型图(graph_nosync_ms),4450.3,5088.4,测量固定pos=128独立runner.model(...)前向图(与端到端4.4487ms同量级; 生产步仍在UVA写回后轻同步判定finite/EOS); event: 4.451 / 5.019 ms; prefill_m10: 5.503 ms
+
+# 分区5: 全部正确性、并发隔离、移植性与边界门禁结果
+门禁名称,状态,实测关键结果,包内证据文件
+独立3轮练习评测,PASS,"3轮 A_single/A_batch 10/10 exact, C min_pos=1.0, 0 OOM (policy=0.98, sha256=938c72c6715b..., 非正式null)",evidence/ultimate_full3.json
+run.sh重编译冒烟,PASS,"exit=0, recompiled_byte_identical=True",evidence/smoke_verification.json
+负向CLI与环境净化,PASS,6/6 PASS (exit=2拦截非合规参数及null正式策略),evidence/negative_cli_checks.json
+跨线程/非gfx936降级/多实例隔离,PASS,"audit_p1_thread_gpu matches=[4, 4, 4], untagged_kv_heads={'before': 24, 'during': 24, 'after': 24} (非gfx936仅交叉编译与模拟降级)",evidence/cross_thread_and_portability_gate.json
+真权重边缘激活门禁,PASS,256 Prefill + 256 Decode = 512/512 PASS,evidence/ultimate_edge_gate.json
+计时区间非有限值注入,PASS,18/18 NaN/Inf点立即拦截报错,evidence/production_fault.json
+标准交付包校验,PASS,结构/依赖/入口契约校验通过,evidence/package_validation.json
+
+# 分区6: 终版核心源码文件 SHA256 清单 (commit 11430e4)
+文件名称,SHA256
+submission/candidate_support.py,51e8faf01c0eee2b7c4568dac5a746929843a6ccfb93971faba532455b86cf19
+submission/kernels/build.sh,8f3553b2ac2363dc1f866f990027f5b824e695d76e4ca0648e1c96e1cca1dcde
+submission/kernels/build_mlp.sh,5adaa6432cbe32e4f5aa6f2ec46b7eb5eef78d3c0551f807606d8a3da5f4a252
+submission/kernels/rope_exact.hip,e8f05cf6e673ba715bcb7576632b81978aa9b4b15c98c1813da66b14a981afc7
+submission/logits_reduce.hip,bab34fd8c0fe2cade0b4b96b6f43e3ee7fb4ad737e7ed492f18a6fa7a8cbbb37
+submission/mlp_gemv.build.json,7230b36fa50c8a05536f3be7caeba88b5ad09713126d2197a2d2850ef517744a
+submission/mlp_gemv.so,c53ede5f397d17d3e8520486d5aa670f06205b926f5c98c34b36aa8643b4cd13
+submission/mlp_gemv_probe.hip,6a4e633186282a6f9c7658ebea5dfeeeddcea57129d919a82baaa935a5367403
+submission/native_027.py,1c2f477a01ce27d13938925802edaf5364422f62cdbafec3e69481dca03c9f64
+submission/rope_exact.build.json,0b794c5992d8c269a9924f02810da26ef887c6e4e6146b6ec020ca5dbd175a78
+submission/rope_exact.hip,e8f05cf6e673ba715bcb7576632b81978aa9b4b15c98c1813da66b14a981afc7
+submission/rope_exact.py,a92bd8deb9d6f2811f820899946e588cad182f5daf83200872b197a53e183af4
+submission/rope_exact.so,0411eb462e1128d33bae8150a95c3c25aaa8d3dab129884bfef81bf93d8d3c91
+submission/smallwidth_config.json,f3aa601abc37e95496b9316cfe0987b390677ffc4e583a090c83cb9f18a66b23
+submission/smallwidth_qkv.hip,f5b943eac5a0465c2db5eba6d099c633f0054bdde56ed4768a387faa70d44ded
+submission/smallwidth_qkv.py,7210378a5f1733f5d6cbb318f3d68f9da6ee189a89af265b2c1e82e60ebdd058
+submission/source-manifest.json,e0dbcf3e5ac71836806e46c1008668c41003bc0a11e1565a2b96e542242df927
+submission/submission.py,6921871189594600b66753d8d6c0704c182ff5c50c9374b191254cb8ff305a00

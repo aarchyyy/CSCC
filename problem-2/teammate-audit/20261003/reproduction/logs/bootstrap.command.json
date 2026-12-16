@@ -1,9 +1,0 @@
-{
-  "command": [
-    "dcu-run",
-    "set -e\ncd /root/private_data/cscc-p2-audit-repro-20261003-01\ntar xzf upload.tar.gz\nln -s /root/private_data/cscc-problem2-20261003-113747/package package\nmkdir -p logs\nsha256sum candidates/*.hip candidates/CMakeLists.txt validation/validate_spmm.hip\npython3 tools/check_manifest.py package source-manifest.json"
-  ],
-  "started_utc": "2026-10-03T05:12:40.992325+00:00",
-  "exit_code": 0,
-  "finished_utc": "2026-10-03T05:12:42.759246+00:00"
-}

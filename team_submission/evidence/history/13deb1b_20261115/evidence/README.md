@@ -1,4 +1,0 @@
-当前源码证据：qkv_full3/paired_qkv/production_fault/integration_screen。fusion_fast_*为组件筛查；flash_gate为拒绝证据。history/c384103全部为旧基底，不能单独证明新QKV。正式C阈值未定，本包为练习通过。包装入口复测完成后另加team_submission_smoke.json。
-八轮数据的原始汇总错误与离线恢复分别保存于paired_qkv_raw_finalizer_failure.json与paired_qkv.json.postprocessing_recovery；finalize_paired.py仅为审查源码，需要完整研究目录才能重放复算。runtime_static_audit.json中的top指c384103在候选接入之前的顶层状态。
-包装入口三轮已PASS，详见team_submission_smoke.json及smoke_verification.json；文档/清单在测试后汇总，运行文件及构建库与实测字节相同。
-补充flash_prefill_only_gate.json仅测试短Prefill Flash且Decode保留MATH，A9/10 exact，已拒绝；当前运行源码没有Flash接入。
